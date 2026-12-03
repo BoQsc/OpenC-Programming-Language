@@ -1,4 +1,4 @@
-openc.native_release_plan.v1	1	2085
+openc.native_release_plan.v1	1	2087
 compiler/selfhost/SH25_WINDOWS_1_0_FINALIZATION_PLAN.md
 compiler/selfhost/SH25_COMPLETION_EVIDENCE.md
 compiler/selfhost/SH26_COMPLETION_EVIDENCE.md
@@ -2084,3 +2084,5 @@ compiler/selfhost/source/sh28_windows_compat_backend.p
 compiler/selfhost/verify_sh28_initialization.py
 compiler/selfhost/verify_sh28_workbench_qualification.py
 tests/sh28_core_differential/flow_returning_branch.p
+compiler/selfhost/test_sh28_deferred_execution.py
+compiler/selfhost/test_sh28_offline.py

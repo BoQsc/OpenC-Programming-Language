@@ -54,7 +54,13 @@ unsafe void native_indirect(ref IrContext context, ref NativeFunction function,
         x64_emit_u8(function.code, operation);
     }
     x64_emit_u8(function.code, 3);
-    if !store_value { native_normalize(context, function, type_id); }
+    if !store_value {
+        usize kind = read_record_field(context.type_data, type_id, 0);
+        // The byte MOVZX above already produces the exact unsigned value.
+        if width != 1 || (kind != 3 && kind != 5 && kind != 6) {
+            native_normalize(context, function, type_id);
+        }
+    }
 }
 
 unsafe void native_condition(ref X64Code code, usize condition) {

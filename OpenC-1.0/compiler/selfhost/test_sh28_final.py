@@ -26,6 +26,8 @@ import verify_sh27_statement_handoff as handoff
 import verify_sh28_workbench_ci as ui_ci
 import verify_sh28_core_differential as core_differential
 import verify_sh28_workbench_qualification as ui_qualification
+import test_coff_hash_fallback as hash_fallback
+import test_frontend_publication as publication
 
 
 def offline_evidence(identity="d" * 64):
@@ -44,6 +46,66 @@ def offline_evidence(identity="d" * 64):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_publication_fixture_validates_selected_medium_without_unrelated_version_edit(self):
+        original = json.loads(publication.DEFAULT_SUITE.read_text(encoding="utf-8"))
+        medium = next(row for row in original["workloads"] if row["id"] == "medium_audit")
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            suite = root / "suite.json"
+            document = {**original, "workloads": [medium,
+                {"id": "compiler_self_build", "project": "unused-missing-project/openc.project.json"}]}
+            suite.write_text(json.dumps(document), encoding="utf-8")
+            selected, proof = publication.load_medium_fixture(root / "selected", suite)
+            self.assertEqual(selected, medium)
+            self.assertEqual(proof["suite_sha256"], final.sha(suite))
+            self.assertEqual(proof["selected_id"], "medium_audit")
+            bad = copy.deepcopy(document)
+            bad["workloads"][0]["edit"]["old"] = "missing-publication-edit-marker"
+            suite.write_text(json.dumps(bad), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "edit marker"):
+                publication.load_medium_fixture(root / "bad-marker", suite)
+            suite.write_text(json.dumps({**original, "workloads": [medium, medium]}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                publication.load_medium_fixture(root / "duplicate", suite)
+
+    def test_cache_cold_contract_rejects_null_waivers_and_incomplete_pairs(self):
+        value = {"status": "PASS", "null_floor_seconds": 1000000,
+                 "pairs": {"cold": [{} for _ in range(11)]},
+                 "summary": {"cold": {"direct_seconds": 100,
+                     "candidate_seconds": 105, "paired_delta_seconds": 5}}}
+        self.assertTrue(performance.strict_cache_cold_checks(value)["passed"])
+        self.assertFalse(performance.strict_cache_cold_checks(value, 31)["passed"])
+        extended = copy.deepcopy(value)
+        extended["pairs"]["cold"] = [{} for _ in range(31)]
+        self.assertTrue(performance.strict_cache_cold_checks(extended, 31)["passed"])
+        for field in ("candidate_seconds", "paired_delta_seconds"):
+            bad = copy.deepcopy(value)
+            bad["summary"]["cold"][field] += .001
+            self.assertFalse(performance.strict_cache_cold_checks(bad)["passed"])
+        short = copy.deepcopy(value)
+        short["pairs"]["cold"].pop()
+        self.assertFalse(performance.strict_cache_cold_checks(short)["passed"])
+        bad = copy.deepcopy(value)
+        bad["summary"]["cold"]["direct_seconds"] = float("nan")
+        self.assertFalse(performance.strict_cache_cold_checks(bad)["passed"])
+        self.assertFalse(performance.strict_cache_cold_checks({})["passed"])
+        self.assertFalse(performance.strict_cache_cold_checks({"summary": []})["passed"])
+
+    def test_hash_fault_targets_exactly_one_active_api_and_rejects_stale_anchors(self):
+        for library, api in (("crypt32.dll", "CryptHashCertificate2"), ("bcrypt.dll", "BCryptHash")):
+            original = f'native_windows_dynamic_prepare(function, "{library}", "{api}");'
+            changed, proof = hash_fallback.unavailable_runtime(original)
+            self.assertEqual(proof["api"], api)
+            self.assertEqual(proof["anchor_matches"], 1)
+            self.assertNotIn(f'"{api}"', changed)
+            self.assertIn(f'"{library}", "OpenC_SH27_MissingHash"', changed)
+            with self.assertRaises(ValueError):
+                hash_fallback.unavailable_runtime(original + original)
+        with self.assertRaises(ValueError):
+            hash_fallback.unavailable_runtime("unrecognized optional hash")
+        with self.assertRaises(ValueError):
+            hash_fallback.unavailable_runtime('"crypt32.dll", "CryptHashCertificate2"; "bcrypt.dll", "BCryptHash"')
+
     def test_core_streaming_checkpoint_preserves_rows_raw_bytes_and_previous_checkpoint_on_error(self):
         with tempfile.TemporaryDirectory() as temporary:
             report = Path(temporary) / "report.json"
@@ -125,7 +187,7 @@ class EvidenceTests(unittest.TestCase):
         project = Path("C:/candidate/input/openc.project.json")
         rows = {g.name: g for g in final.gates(final.ROOT, Path("openc.exe"), Path("proof"), source_project=project)}
         for name in ("native-worker-pool", "integer-boundaries", "statement-handoff", "test_native_object_cache",
-                     "test_native_object_cache_retry", "test_cache_file_hash", "native-performance"):
+                     "test_native_object_cache_retry", "test_cache_file_hash", "test_coff_hash_fallback", "test_frontend_publication", "native-performance"):
             self.assertIn("--source-project", rows[name].command)
             self.assertEqual(rows[name].command[rows[name].command.index("--source-project") + 1], str(project))
         self.assertNotIn("--module-coff", rows["native-cleanup"].command)

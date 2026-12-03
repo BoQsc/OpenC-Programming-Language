@@ -509,6 +509,23 @@ unsafe void c_native_cache_cold_run(ptr byte raw) {
             options.frontend_projections, options.frontend_projection_length,
             options.cache_compiler_hash, false, options.cache_type_count, cache, timings);
     }
+    // Key construction has consumed the borrowed rows/projections. The native
+    // chunks read only frozen semantic tables and never this frontend owner.
+    // Flush at most 1.5 MiB on this existing worker while lowering runs.
+    // Larger snapshots retain the existing post-lowering allocation lifetime;
+    // all callbacks join before linking, and only a successful PE build may
+    // atomically commit the pending frontend file in the coordinating caller.
+    if prepared && work.parallel && options.cache_type_count != 0 &&
+        options.cache_type_count <= base.types.length &&
+        native_frontend_publication_size(frontend,
+            options.cache_type_count, base.symbols.length) <= 1572864 {
+        PackedBuffer semantic_types = base.types;
+        semantic_types.length = options.cache_type_count;
+        frontend.prepare_parallel = true;
+        native_frontend_prepare_publish(frontend, options.cache_prefix,
+            base.type_data, semantic_types, base.symbol_data,
+            base.detail_data, base.symbols);
+    }
     if !prepared {
         module_cache_destroy(cache);
         cache = module_cache_empty();

@@ -14,6 +14,14 @@ if ([string]$request.sha256 -notmatch '^[0-9a-f]{64}$') { throw 'Invalid executa
 if (![string]::Equals([IO.Path]::GetDirectoryName($program),$ownedDirectory,[StringComparison]::OrdinalIgnoreCase) -or
     [IO.Path]::GetFileName($program) -ne 'openc.exe') { throw 'Rule must target the exact owned copy of openc.exe' }
 
+function ProgramHash {
+    # No Get-FileHash autoload: an inherited PS7 module path can hide that
+    # Windows PowerShell cmdlet. Stream the complete file through .NET SHA256.
+    $stream = [IO.File]::OpenRead($program)
+    $sha256 = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha256.ComputeHash($stream)).Replace('-','').ToLowerInvariant() }
+    finally { $sha256.Dispose(); $stream.Dispose() }
+}
 function OwnedRules([string]$store) {
     try { return @(Get-NetFirewallRule -PolicyStore $store -Name $ruleName -ErrorAction Stop) }
     catch {
@@ -39,7 +47,7 @@ function RemoveOwned {
     }
 }
 function VerifyActive {
-    $actualHash = (Get-FileHash -LiteralPath $program -Algorithm SHA256).Hash.ToLowerInvariant()
+    $actualHash = ProgramHash
     if ($actualHash -ne [string]$request.sha256) { throw 'Copied executable changed' }
     $service = Get-Service -Name MpsSvc -ErrorAction Stop
     if ([string]$service.Status -ne 'Running') { throw 'Windows Firewall MpsSvc is not running' }
@@ -70,7 +78,7 @@ try {
         if (@(OwnedRules 'PersistentStore').Count -ne 0 -or @(OwnedRules 'ActiveStore').Count -ne 0) {
             throw 'Owned firewall name already exists; refusing to alter an existing rule'
         }
-        $actualHash = (Get-FileHash -LiteralPath $program -Algorithm SHA256).Hash.ToLowerInvariant()
+        $actualHash = ProgramHash
         if ($actualHash -ne [string]$request.sha256) { throw 'Copied executable identity differs' }
         try {
             New-NetFirewallRule -PolicyStore PersistentStore -Name $ruleName -DisplayName $ruleName `

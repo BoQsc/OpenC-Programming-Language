@@ -72,6 +72,14 @@ jobs:
             $observation | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 "$env:PROOF/offline-prerequisites.json"
           }
 
+      - name: Verify the exact-copy firewall helper lifecycle before expensive builds
+        shell: pwsh
+        run: |
+          python OpenC-1.0/compiler/selfhost/sh28_offline.py `
+            --probe-executable .github/bootstrap/openc-stage0.exe `
+            --output "$env:PROOF/offline-helper-probe"
+          if ($LASTEXITCODE -ne 0) { throw 'Offline helper lifecycle probe failed; no shipping qualification is claimed' }
+
       - name: Configure pinned MSVC comparator
         uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
         with:
@@ -134,8 +142,12 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Checkout is not clean' }
           python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_final.py -v
           if ($LASTEXITCODE -ne 0) { throw 'Final matrix harness tests failed' }
+          python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_deferred_execution.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Deferred execution protocol tests failed' }
           python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_workbench_metrics.py -v
           if ($LASTEXITCODE -ne 0) { throw 'UI qualification evidence tests failed' }
+          python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_offline.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Offline helper regression tests failed' }
           python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_verify_sh27_worker_pool.py -v
           if ($LASTEXITCODE -ne 0) { throw 'Worker fault location safety tests failed' }
           python -m unittest discover -s OpenC-1.0/tests/python -p test_sh28_size_budget.py -v

@@ -7,20 +7,40 @@ from ctypes import wintypes
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import struct
 import tempfile
 import traceback
 
-from benchmark_sh27_production import ROOT, MIB, sha256
+from benchmark_sh27_production import ROOT, MIB, sha256, copy_compiler_project
 from benchmark_sh27_representative import DEFAULT_SUITE, load_suite, stage_project
 from windows_process_measure import run_measured
+
+
+def load_medium_fixture(directory: Path, suite_path: Path = DEFAULT_SUITE) -> tuple[dict, dict]:
+    """Validate the unchanged fixture this verifier actually executes."""
+    document = json.loads(suite_path.read_text(encoding="utf-8"))
+    selected = [row for row in document.get("workloads", []) if row.get("id") == "medium_audit"]
+    if len(selected) != 1:
+        raise ValueError("expected exactly one medium_audit publication fixture")
+    directory.mkdir(parents=True, exist_ok=True)
+    selected_path = directory / "publication-suite.json"
+    if selected_path.exists():
+        raise ValueError("fresh publication fixture destination required")
+    selected_path.write_text(json.dumps({**document, "workloads": selected}, indent=2) + "\n", encoding="utf-8")
+    # Keep every selected-fixture schema, input, edit, output and comparator
+    # assertion. The historical SH27 compiler-version edit is not this test's
+    # workload and cannot validate the current SH28 compiler project.
+    checked = load_suite(selected_path)
+    return checked["workloads"][0], {"suite": str(suite_path.resolve()),
+        "suite_sha256": sha256(suite_path), "selected_id": "medium_audit",
+        "selected_suite_sha256": sha256(selected_path)}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--source-project", type=Path, help="exact candidate source snapshot for the failed-PE compiler")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     report = {"schema": "openc.sh27.frontend_publication.v1", "status": "FAIL",
@@ -30,8 +50,7 @@ def main() -> int:
         parent.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="fp-", dir=parent) as temporary:
             root = Path(temporary)
-            workload = next(w for w in load_suite(DEFAULT_SUITE)["workloads"]
-                            if w["id"] == "medium_audit")
+            workload, report["fixture"] = load_medium_fixture(root / "fixture")
             project, _ = stage_project(workload, root / "app")
             # Named declarations make the incoming type-prefix order differ
             # as well as symbol/projection order in this unsorted manifest.
@@ -156,15 +175,10 @@ def main() -> int:
 
             # An owned compiler variant forces PE failure while a real frontend
             # temporary is prepared. Source fallback builds use --no-cache.
-            canonical = ROOT / "compiler/selfhost"
             owned = root / "owned"
-            shutil.copytree(canonical / "source", owned / "source")
-            data = json.loads((canonical / "openc.project.json").read_text())
-            for name in ("standard_library_directory", "runtime_directory"):
-                data[name] = str((canonical / data[name]).resolve())
-            data["output_directory"] = "build"
+            data, report["source_project"] = copy_compiler_project(args.source_project, owned)
             owned_project = owned / "openc.project.json"
-            owned_project.write_text(json.dumps(data, indent=2) + "\n")
+            owned_project.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
             target = owned / "source/backend_native_object_cache.p"
             code = target.read_text()
             link = ("publication.written = native_write_image_options(\n"

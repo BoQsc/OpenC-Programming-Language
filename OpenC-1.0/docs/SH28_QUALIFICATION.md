@@ -26,8 +26,10 @@ python compiler/selfhost/sh28_generate_content.py --check
 
 The registration command preserves existing contract and native source-release
 plan members, adds SH-28 compiler, verifier, fixture and documentation inputs,
-and refreshes inventory hashes. It deliberately does not edit the compiler
-project. Run it after all source edits, before the freeze; do not regenerate
+explicitly includes the historical filenames `test_frontend_publication.py`
+and `test_coff_hash_fallback.py`, and refreshes inventory hashes. It deliberately
+does not edit the compiler project. Run it after all source edits, before the
+freeze; do not regenerate
 authored inputs midway through qualification.
 It does not normalize line endings. Normalize intended authored text to its
 Git attribute form before regenerating content, registering inventories and
@@ -143,13 +145,23 @@ independent one/two-byte allocations across functions and content checks. All
 live adjacency, parent-selection, COFF ownership, identity and bounded-reader
 oracles remain mandatory. The authored historical probe stays unchanged.
 
-The full-compiler object-cache, late-read retry, mapped-file hash fault probes
-and compiler cache-performance fixture also accept `--source-project`. The
-matrix propagates the same candidate snapshot to each. Their copied compiler
+The full-compiler object-cache, late-read retry, mapped-file and optional hash
+fault probes, frontend publication gate and compiler cache-performance fixture
+also accept `--source-project`. The matrix propagates the same candidate
+snapshot to each. Their copied compiler
 projects contain only declared snapshot inputs, with per-file hashes and source
 project identity retained in `source_project` provenance. Fault-injection edits
 affect only those owned copies. Reading current canonical compiler sources
 while testing an older candidate cannot qualify these snapshot-scoped gates.
+
+The frontend publication gate validates the selected `medium_audit` fixture's
+schema, inputs, edit markers and output contract independently of unrelated
+compiler-version edits in the representative suite. It checks publication under
+a locked frontend cache, recovery after unlocking, reordered source ownership,
+and a failed PE link with prepared frontend state. Failed publication must
+preserve the existing cache and unrelated temporary files; subsequent builds
+must recover the expected output and cache behavior. These are required
+qualification checks, not a claim that the current candidate has passed them.
 
 Separate `switch` and `initialization` gates require all Native/VM control-flow
 and structured-initialization fixtures to pass. `native-cleanup` and
@@ -206,14 +218,28 @@ freeze. The final consumer verifies the exact contract/hash and fixed limits;
 report-provided larger bounds cannot grant a pass. Worker memory and maximum
 warm-evaluation latency remain 128 MiB and 100 ms respectively.
 
-`verify_sh28_native_performance.py --compiler C --output FRESH_DIR` runs eleven
+`verify_sh28_native_performance.py --compiler C --output FRESH_DIR` runs 31
 alternating pairs against the exact qualified SH-27 v1.0.1 compiler (an explicit
 `--baseline` must match the same pin),
 executes all generated programs, preserves the frozen production corpus memory limits and
 requires compile medians within 1.05x baseline without a noise-floor waiver.
 It also runs the complete twenty-sample pinned C/D comparison, the five-sample
-function/file scaling comparisons and both eleven-pair native cache performance
-gates. Missing comparison tools fail.
+function/file scaling comparisons, an eleven-pair compiler cache gate and a
+31-pair medium cache gate. Missing comparison tools fail. The larger protected
+and medium sample counts are fixed before the final source freeze to improve
+precision for short builds; every observation is retained, and the five-percent
+bounds remain unchanged. Earlier failed eleven-pair diagnostics remain failures
+and cannot be substituted for either final clean matrix.
+Within each protected pair, both compilers finish in the recorded alternating
+order before either generated program executes. The correctness runs then
+execute in that same order, with the original environment, working directory,
+memory/output limits, timeouts and payload/output checks. Executable SHA256 is
+checked before and after each run. Deferred observations remain
+`passed=false, execution_pending=true` until completed and cannot qualify or
+produce a valid ratio. This separates generated-program disk/allocation work
+from the other compiler within the pair; it does not skip execution or claim
+that interleaving explains every earlier failure. Historical observations stay
+unchanged. Production/comparator callers retain immediate execution by default.
 The frozen production corpus declares 512 MiB private/working-set ceilings for
 both OpenC and comparator processes. These production limits are distinct from
 256/64 MiB bootstrap and native workflow/cache limits; those guards are unchanged.
@@ -228,7 +254,12 @@ The corpus snapshots preserve the original bytes and hashes. Parallel comparator
 lanes retain per-compiler limits; the outer Python process tree has no aggregate
 memory cap that would combine independent 512 MiB allowances. Native workflow
 and cache samples continue to enforce their own 256/64 MiB guards.
-`--diagnostic-no-comparators` or fewer than eleven pairs is diagnostic only and
+Each required cold-cache fixture must also pass SH28's strict median
+candidate/direct ratio and paired median delta bounds within five percent,
+using the complete required observations. The older benchmark's null-floor
+allowance cannot qualify these cold-cache results. Missing, nonfinite or invalid
+observations cannot establish passing performance evidence.
+`--diagnostic-no-comparators` or fewer than 31 protected pairs is diagnostic only and
 cannot pass qualification.
 Ratios whose samples were killed by a resource guard are invalid throughput
 evidence even if the numeric ratio is below 1.05. In particular, a baseline

@@ -116,6 +116,10 @@ unsafe void native_scope_call(ref IrContext context, ref NativeFunction function
 
 unsafe void native_scope_cleanup(ref IrContext context, ref NativeFunction function,
     usize before_instruction) {
+    // The existing per-function IR pass counts scope.register instructions,
+    // including actions with no captured operands. With none, this scan emits
+    // no bytes; retain the caller-unwind pad and its relocation unchanged.
+    if function.scope_count == 0 { return; }
     usize index = before_instruction;
     while index != 0 {
         index = index - 1;

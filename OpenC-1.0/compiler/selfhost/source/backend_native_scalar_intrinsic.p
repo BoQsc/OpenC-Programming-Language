@@ -240,6 +240,9 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
     DCompilerCallSpan call_span = d_compiler_call_span(
         context, kind, one, two
     );
+    // Every compiler-only matcher, including the constant fallback, requires
+    // a source span belonging to openc.selfhost.main.
+    if !call_span.found { return false; }
     if sh28_native_intrinsic(context, call_span, function, instruction, result) {
         return true;
     }

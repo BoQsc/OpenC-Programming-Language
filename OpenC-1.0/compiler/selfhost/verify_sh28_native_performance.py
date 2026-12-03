@@ -1,15 +1,20 @@
 """Protect SH-27 native throughput and run its complete pinned comparator gates.
 
-Eleven alternated baseline/candidate pairs cover every fixed SH-27 native corpus
-workload and the real file/allocation program. Each process builds and executes
-a fresh program. Candidate median compile time must be <=1.05x baseline, with
+Thirty-one alternated baseline/candidate pairs cover every fixed SH-27 native
+corpus workload and the real file/allocation program. Both compilers finish
+before either emitted program executes, in the same recorded side order.
+Each exact executable still runs with all correctness and resource checks.
+Pending executions cannot qualify. Candidate median compile time must be <=1.05x baseline, with
 no noise-floor waiver. Complete comparator/caching gates are separate recorded
 commands; absent tools or incomplete runs fail rather than silently skip.
+Cold cache lanes also require both the median ratio and paired delta to stay
+within five percent; their older benchmark's null allowance cannot qualify SH-28.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -41,7 +46,8 @@ def snapshot_corpus(source: Path, destination: Path) -> dict:
 def summary(rows):
     baseline = statistics.median(row["baseline"]["elapsed_seconds"] for row in rows)
     candidate = statistics.median(row["candidate"]["elapsed_seconds"] for row in rows)
-    valid = all(row[side]["passed"] for row in rows for side in ("baseline", "candidate"))
+    valid = all(row[side]["passed"] and not row[side].get("execution_pending", False)
+                for row in rows for side in ("baseline", "candidate"))
     # A guard-killed compile duration is not a throughput sample. Do not expose
     # a plausible speedup from earlier termination, or filter failed pairs out.
     ratio = candidate / baseline if valid and baseline > 0 else None
@@ -51,12 +57,61 @@ def summary(rows):
             "passed": ratio is not None and ratio <= 1.05}
 
 
+def run_protected_pair(*, baseline: Path, compiler: Path, inputs: dict,
+                       sample_root: Path, order: list[str],
+                       max_private_bytes: int, max_working_set_bytes: int) -> dict:
+    """Compile both sides before running either side's correctness workload."""
+    if sorted(order) != ["baseline", "candidate"]:
+        raise ValueError("a protected pair requires each compiler side exactly once")
+    common = dict(environment=os.environ.copy(), input_record=inputs,
+        sample_interval=.01, max_private_bytes=max_private_bytes,
+        max_working_set_bytes=max_working_set_bytes,
+        max_output_bytes=2*MIB, execution_timeout=30)
+    observed = {}
+    for side in order:
+        observed[side] = production.run_sample(tool="openc",
+            executable=baseline if side == "baseline" else compiler,
+            sample_root=sample_root / side, compiler_timeout=180,
+            defer_program_execution=True, **common)
+    for side in order:
+        production.finish_sample_execution(observed[side],
+            sample_root=sample_root / side,
+            require_empty_output="expected_output_file" not in inputs, **common)
+    return observed
+
+
+def strict_cache_cold_checks(value: dict, minimum_pairs: int = 11) -> dict:
+    """Apply SH-28's strict bound independently of the older null allowance."""
+    summaries = value.get("summary")
+    cold = summaries.get("cold", {}) if isinstance(summaries, dict) else {}
+    if not isinstance(cold, dict):
+        cold = {}
+    direct = cold.get("direct_seconds")
+    candidate = cold.get("candidate_seconds")
+    delta = cold.get("paired_delta_seconds")
+    valid = all(type(number) in (int, float) and math.isfinite(number)
+                for number in (direct, candidate, delta))
+    valid = valid and direct > 0 and candidate >= 0
+    pairs = value.get("pairs")
+    rows = pairs.get("cold", []) if isinstance(pairs, dict) else []
+    count = len(rows) if isinstance(rows, list) else 0
+    ratio = candidate / direct if valid else None
+    ratio_pass = ratio is not None and ratio <= 1.05
+    paired_pass = valid and delta <= .05 * direct
+    return {"minimum_pairs": minimum_pairs, "observed_pairs": count,
+            "maximum_ratio": 1.05, "noise_floor_waiver": False,
+            "candidate_to_direct_median_ratio": ratio,
+            "median_ratio_within_five_percent": ratio_pass,
+            "paired_delta_within_five_percent": paired_pass,
+            "passed": count >= minimum_pairs and ratio_pass and paired_pass}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, default=BASELINE)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--pairs", type=int, default=11)
+    parser.add_argument("--pairs", type=int, default=31)
     parser.add_argument("--source-project", type=Path, help="exact candidate source snapshot for the compiler cache fixture")
     parser.add_argument("--diagnostic-no-comparators", action="store_true", help="development only: report remains PARTIAL")
     args = parser.parse_args()
@@ -65,15 +120,24 @@ def main():
     baseline = args.baseline.resolve(strict=True)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    partial = args.pairs < 11 or args.diagnostic_no_comparators
+    partial = args.pairs < 31 or args.diagnostic_no_comparators
     report = {"schema": "openc.sh28.native_performance.v1", "status": "FAIL", "partial": partial,
               "compiler": {"path": str(compiler), "sha256": production.sha256(compiler)},
               "baseline": {"path": str(baseline), "sha256": production.sha256(baseline),
                            "role": "qualified SH-27 v1.0.1 compiler",
                            "expected_sha256": EXPECTED_SHA256, "expected_bytes": EXPECTED_BYTES},
               "limits": {"native_workflow_private_bytes": 256 * MIB, "native_workflow_working_set_bytes": 64 * MIB,
-                         "maximum_compile_median_ratio": 1.05, "minimum_pairs": 11},
+                         "maximum_compile_median_ratio": 1.05, "minimum_pairs": 31,
+                         "compiler_cache_pairs": 11, "medium_cache_pairs": 31,
+                         "cache_cold_maximum_median_ratio": 1.05, "cache_cold_null_waiver": False},
               "order_policy": "baseline/candidate for even pair, candidate/baseline for odd pair",
+              "protected_pair_execution_policy": {
+                  "phases": "compile_both_then_execute_both",
+                  "compile_and_execution_order": "recorded pair order, unchanged",
+                  "execution_pending_qualifies": False,
+                  "executable_identity": "compiled output SHA256 checked before and after execution",
+                  "rationale": "Separate emitted-program disk/allocation activity from the other compiler in the pair; no correctness run is skipped.",
+                  "scope": "protected SH28 pairs only; production comparator run_sample defaults remain immediate"},
               "protected_workloads": {}, "commands": [], "errors": []}
 
     def save():
@@ -101,6 +165,9 @@ def main():
                 passed = passed and value.get("claims", {}).get("broad_production_parity") is True
             else:
                 passed = passed and value.get("status") == "PASS"
+                required_pairs = 31 if name == "medium-cache-performance" else 11
+                row["strict_cold_checks"] = strict_cache_cold_checks(value, required_pairs)
+                passed = passed and row["strict_cold_checks"]["passed"]
             row["status"] = "PASS" if passed else "FAIL"
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
             row["error"] = str(error)
@@ -140,14 +207,10 @@ def main():
             report["protected_workloads"][name] = record
             for pair in range(args.pairs):
                 row = {"pair": pair + 1, "order": ["baseline", "candidate"] if pair % 2 == 0 else ["candidate", "baseline"]}
-                for side in row["order"]:
-                    observed = production.run_sample(tool="openc", executable=baseline if side == "baseline" else compiler,
-                        environment=os.environ.copy(), input_record=inputs, sample_root=output / "samples" / name / f"pair-{pair + 1:02d}" / side,
-                        sample_interval=.01, max_private_bytes=production_private, max_working_set_bytes=production_ws,
-                        max_output_bytes=2*MIB, execution_timeout=30, compiler_timeout=180)
-                    if "expected_output_file" not in inputs:
-                        observed["passed"] = observed["passed"] and observed.get("program_stdout_bytes") == 0 and observed.get("program_stderr_bytes") == 0
-                    row[side] = observed
+                row.update(run_protected_pair(baseline=baseline, compiler=compiler,
+                    inputs=inputs, sample_root=output / "samples" / name / f"pair-{pair + 1:02d}",
+                    order=row["order"], max_private_bytes=production_private,
+                    max_working_set_bytes=production_ws))
                 record["pairs"].append(row)
                 for side in ("baseline", "candidate"):
                     sample = row[side]
@@ -187,8 +250,9 @@ def main():
                     "--expected-ldc-version", "1.43.0", "--output", path], path)
             for fixture in ("compiler", "medium"):
                 path = output / (fixture + "-cache-performance.json")
+                cache_pairs = 31 if fixture == "medium" else 11
                 command = [sys.executable, HERE / "benchmark_native_object_cache.py", compiler,
-                    "--fixture", fixture, "--pairs", "11", "--ordinary-build", "--enforce", "--report", path]
+                    "--fixture", fixture, "--pairs", str(cache_pairs), "--ordinary-build", "--enforce", "--report", path]
                 if fixture == "compiler" and args.source_project:
                     command += ["--source-project", args.source_project.resolve(strict=True)]
                 external(fixture + "-cache-performance", command, path)

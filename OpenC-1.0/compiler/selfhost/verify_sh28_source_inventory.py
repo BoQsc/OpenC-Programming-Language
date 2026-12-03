@@ -25,6 +25,10 @@ def required_paths(root: Path) -> tuple[set[str], set[str]]:
         source.update((selfhost / name).resolve().relative_to(root.resolve()).as_posix() for name in members)
     for pattern in ("build_sh28.py", "bootstrap_sh28.py", "register_sh28_sources.py", "sh28_*.py", "test_sh28*.py", "verify_sh28*.py"):
         source.update(path.relative_to(root).as_posix() for path in selfhost.glob(pattern))
+    # These final-matrix tests retain historical filenames outside the SH-28 globs.
+    source.update("compiler/selfhost/" + name for name in (
+        "test_frontend_publication.py", "test_coff_hash_fallback.py",
+    ))
     non_source = {"compiler/selfhost/sh28_content_manifest.json",
                   "compiler/selfhost/SH28_CONTENT_INTEGRATION.md",
                   "compiler/selfhost/SH28_SOURCE_RELEASE_ADDITIONS.tsv",

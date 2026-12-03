@@ -46,10 +46,14 @@ unsafe usize ir_lower_node(
     }
     // Materialize the referent in explicit value contexts. Address/borrow
     // modes returned above; unknown contexts keep the original identity.
-    if value != 0 && kind != 51 && expected != semantic_type_error() &&
-        expected < context.types.length && type_id < context.types.length &&
-        read_record_field(context.type_data, expected, 0) != 12 &&
-        read_record_field(context.type_data, type_id, 0) == 12 {
+    // Equal types cannot require a ref-to-value conversion. Most arithmetic
+    // operands take this path; inspect expected-type metadata only for refs.
+    if type_id == expected { return value; }
+    if value != 0 && type_id < context.types.length &&
+        read_record_field(context.type_data, type_id, 0) == 12 &&
+        kind != 51 && expected != semantic_type_error() &&
+        expected < context.types.length &&
+        read_record_field(context.type_data, expected, 0) != 12 {
         usize element = ir_type_element(context, type_id);
         if !semantic_type_resource(context.type_data, element) {
             usize first = context.operands.length; ir_operand_empty(context, value);

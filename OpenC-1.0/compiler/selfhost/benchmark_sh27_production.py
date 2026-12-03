@@ -482,18 +482,21 @@ def build_command(
 
 def sample_passed(sample: dict[str, object]) -> bool:
     return bool(
-        int(sample["exit_code"]) == 0
+        not sample.get("execution_pending", False)
+        and int(sample["exit_code"]) == 0
         and not sample.get("timed_out")
         and not sample["memory_limit_exceeded"]
         and not sample["stdout_truncated"]
         and not sample["stderr_truncated"]
         and sample.get("output_exists")
+        and sample.get("program_exit_code") is not None
         and int(sample.get("program_exit_code", -1)) == 0
         and not sample.get("program_timed_out")
         and not sample.get("program_memory_limit_exceeded")
         and not sample.get("program_stdout_truncated")
         and not sample.get("program_stderr_truncated")
         and sample.get("program_output_matches", True)
+        and sample.get("program_output_unchanged", True)
     )
 
 
@@ -598,6 +601,93 @@ def bootstrap_current_compiler(
     return outputs[2], record
 
 
+def finish_sample_execution(
+    measured: dict[str, object], *, environment: dict[str, str],
+    input_record: dict[str, object], sample_root: Path,
+    sample_interval: float, max_private_bytes: int,
+    max_working_set_bytes: int, max_output_bytes: int,
+    execution_timeout: int, output_filename: str = "program.exe",
+    require_empty_output: bool = False,
+) -> dict[str, object]:
+    """Complete one pending sample using its exact compiled executable.
+
+    Compilation elapsed time is never changed. The caller supplies the same
+    environment and runtime guards used by run_sample. A pending observation
+    cannot qualify; completion persists the raw runtime measurement, including
+    failures, and checks executable identity both before and after execution.
+    """
+    if not measured.get("execution_pending"):
+        raise ValueError("sample execution is not pending")
+    if Path(output_filename).name != output_filename or not output_filename.endswith(".exe"):
+        raise ValueError("output_filename must be a plain .exe filename")
+    output = sample_root / output_filename
+    if measured.get("output_path") != str(output.resolve()):
+        raise ValueError("execution output does not match the compiled sample path")
+    measured["passed"] = False
+    measured["program_output_unchanged"] = False
+    measured["program_silence_required"] = require_empty_output
+    try:
+        if int(measured["exit_code"]) == 0 and output.is_file():
+            expected_hash = measured.get("output_sha256")
+            before = sha256(output)
+            measured["program_sha256_before_execution"] = before
+            if before != expected_hash:
+                measured["program_execution_error"] = "compiled executable changed before execution"
+            else:
+                executed = run_measured(
+                    [str(output)], cwd=sample_root, environment=environment,
+                    sample_interval=sample_interval,
+                    max_private_bytes=max_private_bytes,
+                    max_working_set_bytes=max_working_set_bytes,
+                    max_captured_output_bytes=max_output_bytes,
+                    timeout_seconds=execution_timeout,
+                )
+                measured["program_measurement"] = executed
+                measured["program_exit_code"] = executed["exit_code"]
+                measured["program_elapsed_seconds"] = executed["elapsed_seconds"]
+                measured["program_timed_out"] = executed["timed_out"]
+                measured["program_memory_limit_exceeded"] = executed["memory_limit_exceeded"]
+                measured["program_peak_private_bytes"] = executed["peak_private_bytes"]
+                measured["program_peak_job_private_bytes"] = executed["peak_job_private_bytes"]
+                measured["program_peak_working_set_bytes"] = executed["peak_working_set_bytes"]
+                measured["program_stdout_truncated"] = executed["stdout_truncated"]
+                measured["program_stderr_truncated"] = executed["stderr_truncated"]
+                measured["program_stdout_bytes"] = len(str(executed["stdout"]).encode("utf-8"))
+                measured["program_stderr_bytes"] = len(str(executed["stderr"]).encode("utf-8"))
+                measured["program_stdout_sha256"] = hashlib.sha256(str(executed["stdout"]).encode("utf-8")).hexdigest()
+                measured["program_stderr_sha256"] = hashlib.sha256(str(executed["stderr"]).encode("utf-8")).hexdigest()
+                if "expected_output_file" in input_record:
+                    payload = sample_root / str(input_record["expected_output_file"])
+                    measured["program_payload_exists"] = payload.is_file()
+                    measured["program_payload_bytes"] = payload.stat().st_size if payload.is_file() else None
+                    measured["program_payload_sha256"] = sha256(payload) if payload.is_file() else None
+                    measured["program_output_matches"] = bool(
+                        str(executed["stdout"]).splitlines() == [input_record["expected_stdout_line"]]
+                        and not executed["stderr"]
+                        and measured["program_payload_bytes"] == input_record["expected_output_bytes"]
+                        and measured["program_payload_sha256"] == input_record["expected_output_sha256"])
+                else:
+                    measured["program_output_matches"] = True
+                if require_empty_output:
+                    measured["program_output_matches"] = bool(measured["program_output_matches"]
+                        and measured["program_stdout_bytes"] == 0 and measured["program_stderr_bytes"] == 0)
+                after = sha256(output) if output.is_file() else None
+                measured["program_sha256_after_execution"] = after
+                measured["program_output_unchanged"] = after == expected_hash
+                if not measured["program_output_unchanged"]:
+                    measured["program_execution_error"] = "compiled executable changed during execution"
+    except Exception as error:
+        measured["program_execution_error"] = repr(error)
+        raise
+    finally:
+        measured["execution_pending"] = False
+        measured["passed"] = bool(sample_passed(measured)
+            and measured.get("compiler_configuration_verified") is True)
+        (sample_root / (output_filename + ".measurement.json")).write_text(
+            json.dumps(measured, indent=2) + "\n", encoding="utf-8")
+    return measured
+
+
 def run_sample(
     *,
     tool: str,
@@ -613,7 +703,14 @@ def run_sample(
     compiler_timeout: int | None = None,
     openc_source_chunks: int | str = "default",
     output_filename: str = "program.exe",
+    defer_program_execution: bool = False,
 ) -> dict[str, object]:
+    """Measure compilation, then execute immediately unless explicitly deferred.
+
+    Deferred samples persist passed=False/execution_pending=True and must be
+    completed by finish_sample_execution before entering qualification totals.
+    Existing production/comparator callers retain immediate execution.
+    """
     disk_free_before = require_disk_headroom(sample_root)
     sample_root.mkdir(parents=True, exist_ok=True)
     if Path(output_filename).name != output_filename or not output_filename.endswith(".exe"):
@@ -639,6 +736,7 @@ def run_sample(
     measured["output_exists"] = output.is_file()
     measured["output_bytes"] = output.stat().st_size if output.is_file() else None
     measured["output_sha256"] = sha256(output) if output.is_file() else None
+    measured["output_path"] = str(output.resolve())
     measured["compiler_timings"] = (
         json.loads(timing.read_text(encoding="utf-8"))
         if tool == "openc" and timing.is_file() else None
@@ -650,58 +748,21 @@ def run_sample(
     measured["program_stdout_truncated"] = False
     measured["program_stderr_truncated"] = False
     measured["program_output_matches"] = False
-    if int(measured["exit_code"]) == 0 and output.is_file():
-        executed = run_measured(
-            [str(output)], cwd=sample_root, environment=environment,
-            sample_interval=sample_interval,
-            max_private_bytes=max_private_bytes,
-            max_working_set_bytes=max_working_set_bytes,
-            max_captured_output_bytes=max_output_bytes,
-            timeout_seconds=execution_timeout,
-        )
-        measured["program_exit_code"] = executed["exit_code"]
-        measured["program_elapsed_seconds"] = executed["elapsed_seconds"]
-        measured["program_timed_out"] = executed["timed_out"]
-        measured["program_memory_limit_exceeded"] = executed["memory_limit_exceeded"]
-        measured["program_peak_private_bytes"] = executed["peak_private_bytes"]
-        measured["program_peak_job_private_bytes"] = executed[
-            "peak_job_private_bytes"
-        ]
-        measured["program_peak_working_set_bytes"] = executed["peak_working_set_bytes"]
-        measured["program_stdout_truncated"] = executed["stdout_truncated"]
-        measured["program_stderr_truncated"] = executed["stderr_truncated"]
-        measured["program_stdout_bytes"] = len(str(executed["stdout"]).encode("utf-8"))
-        measured["program_stderr_bytes"] = len(str(executed["stderr"]).encode("utf-8"))
-        measured["program_stdout_sha256"] = hashlib.sha256(
-            str(executed["stdout"]).encode("utf-8")
-        ).hexdigest()
-        measured["program_stderr_sha256"] = hashlib.sha256(
-            str(executed["stderr"]).encode("utf-8")
-        ).hexdigest()
-        if "expected_output_file" in input_record:
-            payload = sample_root / str(input_record["expected_output_file"])
-            measured["program_payload_exists"] = payload.is_file()
-            measured["program_payload_bytes"] = payload.stat().st_size if payload.is_file() else None
-            measured["program_payload_sha256"] = sha256(payload) if payload.is_file() else None
-            measured["program_output_matches"] = bool(
-                str(executed["stdout"]).splitlines() == [input_record["expected_stdout_line"]]
-                and not executed["stderr"]
-                and measured["program_payload_bytes"] == input_record["expected_output_bytes"]
-                and measured["program_payload_sha256"] == input_record["expected_output_sha256"]
-            )
-        else:
-            measured["program_output_matches"] = True
-    measured["passed"] = bool(
-        sample_passed(measured)
-        and (tool != "openc" or str(openc_source_chunks) == "default"
+    measured["compiler_configuration_verified"] = bool(
+        tool != "openc" or str(openc_source_chunks) == "default"
              or (isinstance(measured["compiler_timings"], dict)
                  and measured["compiler_timings"].get("status") == "PASS"))
-    )
-    # Preserve every completed observation even if a later auxiliary lane
-    # fails before the aggregate report can be written.
-    (sample_root / (output_filename + ".measurement.json")).write_text(
-        json.dumps(measured, indent=2) + "\n", encoding="utf-8")
-    return measured
+    measured["execution_pending"] = True
+    measured["passed"] = False
+    if defer_program_execution:
+        (sample_root / (output_filename + ".measurement.json")).write_text(
+            json.dumps(measured, indent=2) + "\n", encoding="utf-8")
+        return measured
+    return finish_sample_execution(measured, environment=environment,
+        input_record=input_record, sample_root=sample_root,
+        sample_interval=sample_interval, max_private_bytes=max_private_bytes,
+        max_working_set_bytes=max_working_set_bytes, max_output_bytes=max_output_bytes,
+        execution_timeout=execution_timeout, output_filename=output_filename)
 
 
 def emit_parity_annotations(

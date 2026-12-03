@@ -5,11 +5,14 @@ requirement. Every rule has a fresh name and exact executable path; this module
 never changes profile settings, adapters, unrelated applications or rules.
 """
 from __future__ import annotations
+import argparse
 from contextlib import contextmanager
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
+import shutil
 import uuid
 
 HELPER = Path(__file__).with_name("sh28_offline_rule.ps1")
@@ -17,12 +20,19 @@ HELPER = Path(__file__).with_name("sh28_offline_rule.ps1")
 
 def _operation(operation: str, request: Path, evidence: Path) -> dict:
     response = evidence / (operation + ".json")
-    command = ["powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive",
+    # pwsh -> Python -> powershell.exe inherits pwsh's module search path.
+    # Resolve only the Windows inbox host/modules for this private child; never
+    # alter the caller's environment or load incompatible PS7 Utility modules.
+    windows_powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0"
+    environment = os.environ.copy()
+    environment["PSModulePath"] = str(windows_powershell / "Modules")
+    command = [str(windows_powershell / "powershell.exe"), "-NoLogo", "-NoProfile", "-NonInteractive",
                "-ExecutionPolicy", "Bypass", "-File", str(HELPER.resolve(strict=True)),
                "-Operation", operation, "-RequestPath", str(request),
                "-ResponsePath", str(response)]
-    result = subprocess.run(command, capture_output=True, timeout=60)
+    result = subprocess.run(command, capture_output=True, timeout=60, env=environment)
     record = {"operation": operation, "exit_code": result.returncode,
+              "powershell_executable": command[0], "module_path": environment["PSModulePath"],
               "stdout": result.stdout.decode("utf-8", "replace"),
               "stderr": result.stderr.decode("utf-8", "replace")}
     if response.is_file():
@@ -85,3 +95,58 @@ def offline_copied_executable(copied: Path, evidence: Path):
             raise
         finally:
             (evidence/"report.json").write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
+
+
+def helper_probe(source: Path, output: Path) -> dict:
+    """Early host preflight only: rule lifecycle on a seed copy, never execute it."""
+    source = source.resolve(strict=True)
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    copied_directory = output / "copy"
+    copied_directory.mkdir()
+    copied = copied_directory / "openc.exe"
+    shutil.copyfile(source, copied)
+    identity = hashlib.sha256(source.read_bytes()).hexdigest()
+    report = {
+        "schema": "openc.sh28.offline_helper_probe.v1", "status": "FAIL",
+        "scope": "HELPER_PROBE_ONLY_NOT_SHIPPING_QUALIFICATION",
+        "source_executable": str(source), "copied_executable": str(copied),
+        "sha256": identity, "initial_product_files": sorted(p.name for p in copied_directory.iterdir()),
+        "seed_executed": False, "shipping_qualification": False, "release_verdict": False,
+    }
+    evidence = output / "offline"
+    try:
+        if report["initial_product_files"] != ["openc.exe"] or hashlib.sha256(copied.read_bytes()).hexdigest() != identity:
+            raise RuntimeError("Helper probe copy identity differs")
+        # Enter verifies the actual active rule, exit re-verifies it and checks
+        # exact-rule removal in both stores. There is intentionally no workload.
+        with offline_copied_executable(copied, evidence) as isolation:
+            report["offline"] = isolation
+        if (isolation.get("status") != "PASS" or isolation.get("network_isolation_asserted") is not True
+                or isolation.get("cleanup_verified") is not True):
+            raise RuntimeError("Helper probe rule lifecycle did not pass")
+        if hashlib.sha256(source.read_bytes()).hexdigest() != identity:
+            raise RuntimeError("Helper probe source changed")
+        report["status"] = "PASS"
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+        report["error"] = str(error)
+    finally:
+        if (evidence / "report.json").is_file():
+            report["offline"] = json.loads((evidence / "report.json").read_text(encoding="utf-8"))
+        (output / "helper-probe.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Early offline helper rule-lifecycle probe; never shipping qualification.")
+    parser.add_argument("--probe-executable", type=Path, required=True, help="retained seed; copied alone and never executed")
+    parser.add_argument("--output", type=Path, required=True, help="fresh probe evidence directory")
+    args = parser.parse_args()
+    report = helper_probe(args.probe_executable, args.output)
+    print(json.dumps({"status": report["status"], "scope": report["scope"],
+                      "report": str(args.output.resolve() / "helper-probe.json")}), flush=True)
+    return 0 if report["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

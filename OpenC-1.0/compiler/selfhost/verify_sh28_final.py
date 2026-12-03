@@ -209,7 +209,8 @@ def gates(root: Path, compiler: Path, output: Path, baseline: Path | None = None
     next(g for g in result if g.name == "integer-boundaries").command.append("--current-cleanup")
     next(g for g in result if g.name == "statement-handoff").command.append("--current-contract")
     for script in ("test_native_object_cache.py", "test_native_object_cache_retry.py", "test_cache_file_hash.py",
-                   "verify_sh27_hash_context.py", "test_native_frontend_edges.py", "test_coff_hash_fallback.py", "test_coff_bounded_reader.py"):
+                   "verify_sh27_hash_context.py", "test_native_frontend_edges.py", "test_coff_hash_fallback.py", "test_coff_bounded_reader.py",
+                   "test_frontend_publication.py"):
         name = script.removesuffix(".py")
         result.append(Gate(name, command(script, compiler, "--report", output / (name + ".json")),
                            str(output / (name + ".json")), "exit", 2400))
@@ -231,7 +232,7 @@ def gates(root: Path, compiler: Path, output: Path, baseline: Path | None = None
         next(g for g in result if g.name == "native-worker-pool").command += ["--source-project", str(source_project)]
         next(g for g in result if g.name == "integer-boundaries").command += ["--source-project", str(source_project)]
         next(g for g in result if g.name == "statement-handoff").command += ["--source-project", str(source_project)]
-        for name in ("test_native_object_cache", "test_native_object_cache_retry", "test_cache_file_hash", "native-performance"):
+        for name in ("test_native_object_cache", "test_native_object_cache_retry", "test_cache_file_hash", "test_coff_hash_fallback", "test_frontend_publication", "native-performance"):
             next(g for g in result if g.name == name).command += ["--source-project", str(source_project)]
     return result
 

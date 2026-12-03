@@ -31,6 +31,8 @@ CASES += [
     ("conditional-registration", NOTE+ZERO+'i32 main(){if zero()!=0{scope note("inactive;");}scope note("active;");i32 x=9;return x/zero();}', 'active;', True),
     ("same-frame-lifo", NOTE+ZERO+'i32 main(){scope note("first;");scope note("second;");i32 x=9;return x/zero();}', 'second;first;', True),
     ("normal-return-once", NOTE+'i32 main(){scope note("first;");scope note("second;");return 0;}', 'second;first;', False),
+    ("zero-capture-return", 'void emit(){io.print("zero;");}i32 main(){scope emit();return 0;}', 'zero;', False),
+    ("zero-capture-fault", ZERO+'void emit(){io.print("zero;");}i32 main(){scope emit();i32 n=9;return n/zero();}', 'zero;', True),
     ("normal-callee-not-repeated", NOTE+ZERO+'void done(){scope note("done;");}i32 main(){scope note("outer;");done();i32 x=9;return x/zero();}', 'done;outer;', True),
     ("optional-failure", NOTE+'i32 main(){scope note("optional;");optional i32 n=none;return n.value;}', 'optional;', True),
     ("bounds-failure", NOTE+'usize index(){return 3;}i32 main(){scope note("bounds;");i32[1] a={1};return a[index()];}', 'bounds;', True),

@@ -566,6 +566,13 @@ unsafe bool native_frontend_materialize(
     return state.enabled;
 }
 
+unsafe usize native_frontend_publication_size(
+    ref NativeFrontendState state, usize type_count, usize symbol_count
+) {
+    return 112 + state.rows.length + type_count * record_stride() +
+        symbol_count * record_stride() * 2 + state.projections.length + 64;
+}
+
 unsafe bool native_frontend_prepare_publish(
     ref NativeFrontendState state, text prefix,
     ptr byte type_data, ref PackedBuffer types, ptr byte symbol_data,
@@ -579,7 +586,7 @@ unsafe bool native_frontend_prepare_publish(
     usize symbol_offset = type_offset + types.length * record_stride();
     usize detail_offset = symbol_offset + symbols.length * record_stride();
     usize projection_offset = detail_offset + symbols.length * record_stride();
-    usize size = projection_offset + state.projections.length + 64;
+    usize size = native_frontend_publication_size(state, types.length, symbols.length);
     if size > 8388608 { return false; }
     DBuffer output = d_buffer_create(size);
     ptr byte output_cleanup_owner = reinterpret(ptr byte, &output); scope d_buffer_destroy_owner(output_cleanup_owner);
@@ -596,9 +603,10 @@ unsafe bool native_frontend_prepare_publish(
     d_put_raw(output, symbol_data, symbols.length * record_stride());
     d_put_raw(output, detail_data, symbols.length * record_stride());
     d_put(output, d_buffer_text(state.projections));
-    // Key preparation and all native workers have joined before publication.
-    // These inputs are now owned by the serialized snapshot, so do not keep
-    // their source projection pages resident alongside PE linking scratch.
+    // Key preparation has consumed the borrowed rows/projections. Cold native
+    // chunks read only frozen semantic tables and may still be running here.
+    // The serialized snapshot now owns these bytes; all workers join before
+    // linking, and the coordinating caller commits only after PE success.
     if state.rows.data != null { d_buffer_destroy(state.rows); }
     if state.projections.data != null { d_buffer_destroy(state.projections); }
     if state.type_scratch.data != null { d_buffer_destroy(state.type_scratch); }

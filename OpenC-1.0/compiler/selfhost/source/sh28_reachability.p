@@ -63,7 +63,10 @@ unsafe Sh28Reachability sh28_reachable_block(ref IrContext context,usize block) 
         }
         if result.terminal {
             result.errors=result.errors+sh28_unreachable_diagnostic(context,statement);
-        } else {
+        } else if kind!=12 && kind!=13 && kind!=23 {
+            // Declarations, expression statements and scope registrations do
+            // not transfer control. Their semantic checks run independently;
+            // avoid constructing and returning an empty flow record for each.
             Sh28Reachability current=sh28_reachable_statement(context,statement);
             result.errors=result.errors+current.errors;
             result.terminal=current.terminal;
