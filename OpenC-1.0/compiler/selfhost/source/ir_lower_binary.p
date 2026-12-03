@@ -4,26 +4,6 @@ import system.memory;
 import system.path;
 import system.text;
 
-// Preserve the existing source-pattern compatibility rule, but discover its
-// function-owned fact at most once per lowering. State is 0 unknown, 1 absent,
-// 2 present; the owner key also protects direct internal-context callers.
-// This is not a replacement for general pointer-bounds analysis.
-unsafe bool ir_function_has_single_byte_allocation(ref IrContext context) {
-    if context.function_alloc_probe_state != 0 &&
-        context.function_alloc_probe_node == context.function_node {
-        return context.function_alloc_probe_state == 2;
-    }
-    context.function_alloc_probe_node = context.function_node;
-    context.function_alloc_probe_state = 1;
-    if flow_span_contains_ascii(context.source,
-        read_record_field(context.syntax_data, context.function_node, 1),
-        read_record_field(context.syntax_data, context.function_node, 2),
-        "memory.alloc(1)") {
-        context.function_alloc_probe_state = 2;
-    }
-    return context.function_alloc_probe_state == 2;
-}
-
 // Consume already-resolved assignment facts and publish one checked local
 // mutation instead of reconstructing four generic IR operations.
 unsafe bool ir_try_compact_update(ref IrContext context, usize node,
@@ -80,8 +60,6 @@ unsafe bool ir_try_compact_update(ref IrContext context, usize node,
         read_record_field(context.syntax_data, literal, 1),
         read_record_field(context.syntax_data, literal, 2));
     if !amount.valid || amount.value < 0 || amount.value > 127 { return false; }
-    if operation == 0 && amount.value > 1 &&
-        ir_function_has_single_byte_allocation(context) { return false; }
     usize first = context.operands.length;
     ir_operand_empty(context, destination);
     result = ir_emit_value(context, ir_op_local_update_immediate(),
@@ -110,6 +88,7 @@ unsafe usize ir_lower_binary(
         usize operand_expected = ir_node_type(
             context, left_node, semantic_type_error()
         );
+        operand_expected = resolution_value_read_type(context.type_data, operand_expected, semantic_type_void());
         ResolutionInteger left_integer = acceptance_integer_value(
             context, left_node
         );
@@ -121,6 +100,7 @@ unsafe usize ir_lower_binary(
                 usize right_type = ir_node_type(
                     context, right_node, semantic_type_error()
                 );
+                right_type = resolution_value_read_type(context.type_data, right_type, semantic_type_void());
                 usize right_node_kind = read_record_field(
                     context.syntax_data, right_node, 0
                 );
@@ -202,27 +182,6 @@ unsafe usize ir_lower_binary(
         bool pointer_fault = ir_pointer_binary_fault(
             context, node, left_node, right_node
         );
-        if !pointer_fault && right_kind == 29 && flow_node_operator(
-            context.source, context.syntax_data, node, "+"
-        ) {
-            // This legacy rule can only affect a literal RHS. Probe lazily on
-            // the first eligible operation, then consume the local fact without
-            // a helper call or source scan on each subsequent binary node.
-            if context.function_alloc_probe_state == 0 ||
-                context.function_alloc_probe_node != context.function_node {
-                ir_function_has_single_byte_allocation(context);
-            }
-            if context.function_alloc_probe_state == 2 {
-                ResolutionInteger forced_amount = resolution_parse_integer(
-                    context.source,
-                    read_record_field(context.syntax_data, right_node, 1),
-                    read_record_field(context.syntax_data, right_node, 2)
-                );
-                if forced_amount.valid && forced_amount.value > 1 {
-                    pointer_fault = true;
-                }
-            }
-        }
         if pointer_fault {
             ir_emit_void(
                 context, ir_op_target_fault(), node,
@@ -268,12 +227,67 @@ unsafe usize ir_lower_binary(
         if expected_type < context.types.length && read_record_field(
             context.type_data, expected_type, 0
         ) == 12 { expected_type = ir_type_element(context, expected_type); }
+        bool compound = operator_length > 1;
         usize compact_result = 0;
-        if context.native_compact_updates && ir_try_compact_update(context, node,
-            left_node, right_node, destination, expected_type, type_id, compact_result) {
+        if !compound && context.native_compact_updates && ir_try_compact_update(
+            context, node, left_node, right_node, destination,
+            expected_type, type_id, compact_result
+        ) {
             return compact_result;
         }
+        usize previous = 0;
+        if compound {
+            // The address is already evaluated. Snapshot its old value before
+            // the RHS, which may call functions or mutate the same binding.
+            usize left_kind = read_record_field(context.syntax_data, left_node, 0);
+            if left_kind == 35 && flow_node_operator(
+                context.source, context.syntax_data, left_node, "*"
+            ) {
+                usize child = ir_right_expression(
+                    context, left_node,
+                    read_record_field(context.syntax_data, left_node, 3) +
+                    read_record_field(context.syntax_data, left_node, 4)
+                );
+                // This may emit an alignment branch using the pointer SSA
+                // value. Finish that guard before publishing load operands.
+                if ir_pointer_deref_fault(context, child) {
+                    ir_emit_void(
+                        context, ir_op_target_fault(), left_node,
+                        2, 12, 0, context.operands.length, 0
+                    );
+                }
+                // A raw pointer value denotes the storage; a normal load
+                // copies the pointer itself, so use the existing deref op.
+                usize load_first = context.operands.length;
+                ir_operand_empty(context, destination);
+                previous = ir_emit_value(
+                    context, ir_op_unary(), expected_type, left_node,
+                    1, read_record_field(context.syntax_data, left_node, 3),
+                    1, load_first, 1
+                );
+            } else {
+                usize load_first = context.operands.length;
+                ir_operand_empty(context, destination);
+                previous = ir_emit_value(
+                    context, ir_op_load(), expected_type, left_node,
+                    0, 0, 0, load_first, 1
+                );
+            }
+        }
+        // The explicit value context also materializes a ref RHS exactly
+        // once; loading again here would dereference the scalar result.
         usize value = ir_lower_node(context, right_node, expected_type, 0);
+        if compound {
+            usize operation_first = context.operands.length;
+            ir_operand_empty(context, previous);
+            ir_operand_empty(context, value);
+            // Every grammar operator is the corresponding binary operator
+            // followed by '=' (including the three-byte shift assignments).
+            value = ir_emit_value(
+                context, ir_op_binary(), expected_type, node,
+                1, operator_start, operator_length - 1, operation_first, 2
+            );
+        }
         usize first = context.operands.length;
         usize immediate = 0;
         if read_record_field(context.syntax_data, left_node, 0) == 39 ||

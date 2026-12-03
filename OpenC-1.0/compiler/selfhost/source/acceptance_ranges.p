@@ -125,6 +125,7 @@ unsafe usize acceptance_validate_slice_aliases(ref IrContext context) {
                                 acceptance_range_bounds(context, right_range);
                             if left_bounds.lower < right_bounds.upper &&
                                 right_bounds.lower < left_bounds.upper {
+                                acceptance_report_node(context, "slice_aliases", "overlapping_mutable_ranges", right_range);
                                 errors = errors + 1;
                             }
                         }
@@ -160,9 +161,8 @@ unsafe bool acceptance_symbol_exported(
 ) {
     if context.symbol_export_cache != null &&
         symbol < context.symbols.length {
-        usize cached = read_usize(
-            context.symbol_export_cache, symbol * size_of(usize)
-        );
+        // Three states (unknown/private/exported) need one byte per symbol.
+        usize cached = cast(usize, *(context.symbol_export_cache + symbol));
         if cached != 0 { return cached == 2; }
         bool exported = resolution_is_exported(
             context.project_source, context.project_root,
@@ -170,10 +170,7 @@ unsafe bool acceptance_symbol_exported(
         );
         usize encoded_export = 1;
         if exported { encoded_export = 2; }
-        write_usize(
-            context.symbol_export_cache, symbol * size_of(usize),
-            encoded_export
-        );
+        *(context.symbol_export_cache + symbol) = cast(byte, encoded_export);
         return exported;
     }
     return resolution_is_exported(
@@ -220,6 +217,15 @@ unsafe usize acceptance_validate_calls(ref IrContext context) {
                 context.syntax_data, call, 4
             );
             usize target = ir_select_call(context, call);
+            if target >= context.symbols.length {
+                usize callee = read_record_field(context.syntax_data, call, 3);
+                usize declaration = context.symbols.length;
+                if callee < context.syntax.length { declaration = ir_resolve_name(context, callee); }
+                if declaration < context.symbols.length && read_record_field(context.symbol_data, declaration, 0) == resolution_symbol_function() {
+                    acceptance_report_node(context, "calls", "overload_selection", call);
+                    errors = errors + 1;
+                }
+            }
             if target < context.symbols.length && read_record_field(
                 context.detail_data, target, 0
             ) != context.module_index && !acceptance_symbol_exported(
@@ -295,6 +301,14 @@ unsafe usize acceptance_validate_calls(ref IrContext context) {
                             errors = errors + 1;
                         }
                     }
+                    if target < context.symbols.length && argument < acceptance_parameter_count(context, target) {
+                        usize mode_parameter = acceptance_parameter_at(context, target, argument);
+                        bool out_argument = read_record_field(context.syntax_data, value, 0) == 51;
+                        if out_argument != (read_record_field(context.detail_data, mode_parameter, 3) == 1) {
+                            acceptance_report_node(context, "calls", "parameter_mode", call);
+                            errors = errors + 1;
+                        }
+                    }
                     if target < context.symbols.length &&
                         argument < acceptance_parameter_count(
                             context, target
@@ -309,6 +323,13 @@ unsafe usize acceptance_validate_calls(ref IrContext context) {
                         usize actual = ir_node_type(
                             context, value, semantic_type_error()
                         );
+                        if acceptance_kind(context, actual) == 12 && acceptance_kind(context, expected) != 12 &&
+                            (semantic_type_resource(context.type_data, ir_type_element(context, actual)) ||
+                             flow_field_declaration_owned(context.project_source, context.project_root, context.source_data,
+                                 context.symbol_data, context.detail_data, parameter)) {
+                            acceptance_report_node(context, "calls", "borrowed_owner", call);
+                            errors = errors + 1;
+                        }
                         if acceptance_kind(context, expected) == 12 &&
                             !acceptance_const_type(context, expected) &&
                             read_record_field(context.syntax_data, value, 0) == 27 {

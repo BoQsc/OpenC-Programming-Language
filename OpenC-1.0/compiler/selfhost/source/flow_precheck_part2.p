@@ -120,6 +120,7 @@ unsafe void flow_analyze_initialization(
     ptr byte module_data,
     ref PackedBuffer modules,
     ptr byte source_data,
+    ptr byte type_data,
     ptr byte symbol_data,
     ptr byte detail_data,
     ref PackedBuffer symbols,
@@ -201,25 +202,24 @@ unsafe void flow_analyze_initialization(
                                 module_index, source_record, symbol,
                                 read_record_field(syntax_data, name, 1), source
                             );
-                            bool definite = assignment < syntax.length &&
-                                flow_control_parent(
-                                    syntax_data, syntax, assignment
-                                ) >= syntax.length;
-                            usize assignment_count =
-                                flow_assignment_count_for_symbol(
-                                    project_source, project_root,
-                                    module_data, modules, source_data,
-                                    symbol_data, detail_data, symbols,
-                                    syntax_data, syntax,
-                                    module_index, source_record, symbol,
-                                    read_record_field(syntax_data, name, 1),
-                                    source
-                                );
-                            if assignment_count >= 2 { definite = true; }
-                            if flow_out_proof_initializes(
+                            Sh28InitContext proof_context=Sh28InitContext{
+                                project_source=project_source,project_root=project_root,source=source,
+                                module_data=module_data,modules=modules,source_data=source_data,
+                                type_data=type_data,symbol_data=symbol_data,detail_data=detail_data,symbols=symbols,
+                                syntax_data=syntax_data,syntax=syntax,module_index=module_index,
+                                source_record=source_record,symbol=symbol,before=read_record_field(syntax_data,name,1)
+                            };
+                            bool definite=assignment<syntax.length &&
+                                flow_control_parent(syntax_data,syntax,assignment)>=syntax.length;
+                            if !definite && flow_out_proof_initializes(
                                 syntax_data, syntax, function_node,
                                 name, source
                             ) { definite = true; }
+                            if !definite {
+                                Sh28InitProof proof=sh28_init_block(proof_context,
+                                    flow_largest_direct_block(syntax_data,syntax,function_node),false,0);
+                                definite=proof.initialized || proof.exit_kind!=0;
+                            }
                             if !definite {
                                 usize repeat = flow_init_repeat(
                                     syntax_data, syntax, assignment

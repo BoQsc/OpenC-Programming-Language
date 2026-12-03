@@ -31,6 +31,8 @@ i32 main() {
     if negative % 3 != -1 { return 8; }
     if false && fail_divide(0) == 0 { return 9; }
     if !(true || fail_divide(0) == 0) { return 10; }
+    // Keep all five authored functions reachable and positively execute divide.
+    if fail_divide(2) != 5 { return 13; }
     u64 wide = cast(u64, 1) << cast(usize, 40);
     if wide >> cast(usize, 40) != cast(u64, 1) { return 11; }
     if cast(i32, cast(u32, 123)) != 123 { return 12; }

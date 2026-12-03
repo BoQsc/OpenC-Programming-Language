@@ -1473,7 +1473,8 @@
       "automatable": true,
       "execution_state": "PASS_WINDOWS_X86_64_RC9",
       "fixtures": [
-        "diagnostic/critical_unreachable_statement"
+        "diagnostic/critical_unreachable_statement",
+        "invalid/flow_unreachable_after_return"
       ],
       "phase": "flow",
       "required_evidence": "fixture_execution",
@@ -3635,7 +3636,7 @@
       "automatable": true,
       "execution_state": "PASS_WINDOWS_X86_64_RC9",
       "fixtures": [
-        "invalid/flow_unreachable_after_return"
+        "valid/flow_out_early_return"
       ],
       "phase": "flow",
       "required_evidence": "fixture_execution",

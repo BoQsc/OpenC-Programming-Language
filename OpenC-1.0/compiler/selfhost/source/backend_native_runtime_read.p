@@ -63,14 +63,14 @@ unsafe void native_file_read(ref IrContext context, ref NativeFunction function,
         usize first_output = 1;
         if bounded { first_output = 2; }
         usize data_value = d_operand_value(context, instruction, first_output);
-        native_output_address(function, data_value, 11);
+        native_output_address(context, function, data_value, 11);
         x64_mov_r64_memory(function.code, 0, 4, 536); x64_mov_memory_r64(function.code, 11, 0, 0);
         usize length_value = d_operand_value(context, instruction, first_output + 1);
-        native_output_address(function, length_value, 11);
+        native_output_address(context, function, length_value, 11);
         x64_mov_r64_memory(function.code, 0, 4, 528); x64_mov_memory_r64(function.code, 11, 0, 0);
     } else {
         usize output_value = d_operand_value(context, instruction, 1);
-        native_output_address(function, output_value, 11);
+        native_output_address(context, function, output_value, 11);
         x64_mov_r64_memory(function.code, 0, 4, 536); x64_mov_memory_r64(function.code, 11, 0, 0);
         x64_mov_r64_memory(function.code, 0, 4, 528); x64_mov_memory_r64(function.code, 11, 8, 0);
     }
@@ -168,7 +168,7 @@ unsafe void native_file_read_cached(ref IrContext context, ref NativeFunction fu
     native_counter_increment(function, 56);
     x64_mov_r64_memory(function.code, 10, 4, 544);
     usize output_value = d_operand_value(context, instruction, 1);
-    native_output_address(function, output_value, 11);
+    native_output_address(context, function, output_value, 11);
     x64_mov_r64_memory(function.code, 0, 10, 24); x64_mov_memory_r64(function.code, 11, 0, 0);
     x64_mov_r64_memory(function.code, 0, 10, 32); x64_mov_memory_r64(function.code, 11, 8, 0);
     native_status_success(function, result);
@@ -186,7 +186,7 @@ unsafe void native_file_read_cached(ref IrContext context, ref NativeFunction fu
     native_load(function, path_value, 0); x64_mov_memory_r64(function.code, 10, 8, 0);
     x64_mov_r64_memory(function.code, 0, 4, native_slot(function, path_value) + 8);
     x64_mov_memory_r64(function.code, 10, 16, 0);
-    native_output_address(function, output_value, 11);
+    native_output_address(context, function, output_value, 11);
     x64_mov_r64_memory(function.code, 0, 11, 0); x64_mov_memory_r64(function.code, 10, 24, 0);
     x64_mov_r64_memory(function.code, 0, 11, 8); x64_mov_memory_r64(function.code, 10, 32, 0);
     native_skip_end(function.code, read_failed); native_skip_end(function.code, finished);

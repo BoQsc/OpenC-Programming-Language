@@ -97,6 +97,7 @@ unsafe usize acceptance_validate_type_refs(ref IrContext context) {
                 kind = acceptance_kind(context, element);
             }
             if !acceptance_known_named_type(context, element) {
+                acceptance_report_node(context, "type_refs", "unknown_named_type", node);
                 errors = errors + 1;
             }
         }
@@ -117,6 +118,8 @@ unsafe usize acceptance_validate_fields(ref IrContext context) {
             );
             usize kind = acceptance_kind(context, type_id);
             if kind == 1 || kind == 11 || kind == 12 || kind == 15 {
+                acceptance_report_node(context, "fields", "forbidden_field_type",
+                    read_record_field(context.detail_data, symbol, 1));
                 errors = errors + 1;
             }
         }
@@ -145,24 +148,38 @@ unsafe usize acceptance_validate_locals(ref IrContext context) {
                 );
                 usize kind = acceptance_kind(context, expected);
                 usize initializer = ir_local_initializer_root(context, node);
-                if kind == 1 { errors = errors + 1; }
+                if kind == 1 {
+                    acceptance_report_node(context, "locals", "void_object", node);
+                    errors = errors + 1;
+                }
                 if kind == 12 && initializer >= context.syntax.length {
+                    acceptance_report_node(context, "locals", "reference_requires_initializer", node);
                     errors = errors + 1;
                 }
                 if kind == 14 && acceptance_resource(
                     context, read_record_field(context.type_data, expected, 1)
-                ) { errors = errors + 1; }
+                ) {
+                    acceptance_report_node(context, "locals", "optional_resource", node);
+                    errors = errors + 1;
+                }
                 if kind == 15 && acceptance_resource(
                     context, read_record_field(context.type_data, expected, 1)
-                ) { errors = errors + 1; }
+                ) {
+                    acceptance_report_node(context, "locals", "storage_resource", node);
+                    errors = errors + 1;
+                }
                 if acceptance_prefix_has(context, node, "optional") &&
                     flow_span_contains_ascii(
                         context.source,
                         read_record_field(context.syntax_data, node, 1),
                         read_record_field(context.syntax_data, node, 2), "[]"
-                    ) { errors = errors + 1; }
+                    ) {
+                    acceptance_report_node(context, "locals", "optional_slice", node);
+                    errors = errors + 1;
+                }
                 if acceptance_prefix_has(context, node, "const") &&
                     acceptance_resource(context, expected) {
+                    acceptance_report_node(context, "locals", "const_resource_owner", node);
                     errors = errors + 1;
                 }
                 if initializer < context.syntax.length {
@@ -171,7 +188,10 @@ unsafe usize acceptance_validate_locals(ref IrContext context) {
                     );
                     if !acceptance_can_initialize(
                         context, initializer, actual, expected
-                    ) { errors = errors + 1; }
+                    ) {
+                        acceptance_report_node(context, "locals", "initializer_type", initializer);
+                        errors = errors + 1;
+                    }
                 }
             }
         }

@@ -79,8 +79,7 @@ unsafe void native_com_initialize(
     native_windows_dynamic_close(function);
     usize failed = native_jump(function.code);
     native_skip_end(function.code, initialized);
-    native_output_address(
-        function, d_operand_value(context, instruction, 1), 11
+    native_output_address(context, function, d_operand_value(context, instruction, 1), 11
     );
     x64_mov_r64_memory(function.code, 0, 4, 600);
     x64_mov_memory_r64(function.code, 11, 0, 0);
@@ -121,8 +120,7 @@ unsafe void native_com_create_stream(
     native_skip_end(function.code, available);
     x64_mov_r64_imm64(function.code, 1, cast(u64, 0));
     x64_mov_r64_imm64(function.code, 2, cast(u64, 1));
-    native_output_address(
-        function, d_operand_value(context, instruction, 0), 8
+    native_output_address(context, function, d_operand_value(context, instruction, 0), 8
     );
     x64_mov_r64_memory(function.code, 0, 4, 608);
     x64_call_r64(function.code, 0);
@@ -146,8 +144,7 @@ unsafe void native_com_query_interface(
     native_load(function, d_operand_value(context, instruction, 2), 0);
     x64_mov_memory_r64(function.code, 4, 624, 0);
     native_windows_stack_address(function, 2, 616);
-    native_output_address(
-        function, d_operand_value(context, instruction, 3), 8
+    native_output_address(context, function, d_operand_value(context, instruction, 3), 8
     );
     x64_mov_r64_memory(function.code, 0, 4, 608);
     x64_call_r64(function.code, 0);
@@ -189,8 +186,7 @@ unsafe void native_winrt_initialize(
     native_windows_dynamic_close(function);
     usize failed = native_jump(function.code);
     native_skip_end(function.code, initialized);
-    native_output_address(
-        function, d_operand_value(context, instruction, 1), 11
+    native_output_address(context, function, d_operand_value(context, instruction, 1), 11
     );
     x64_mov_r64_memory(function.code, 0, 4, 600);
     x64_mov_memory_r64(function.code, 11, 0, 0);
@@ -234,8 +230,7 @@ unsafe void native_winrt_string_create(
     native_skip_end(function.code, available);
     x64_mov_r64_memory(function.code, 1, 4, 504);
     x64_mov_r64_memory(function.code, 2, 4, 496);
-    native_output_address(
-        function, d_operand_value(context, instruction, 1), 8
+    native_output_address(context, function, d_operand_value(context, instruction, 1), 8
     );
     x64_mov_r64_memory(function.code, 0, 4, 608);
     x64_call_r64(function.code, 0);
@@ -284,8 +279,7 @@ unsafe void native_winrt_activation_factory(
     x64_mov_memory_r64(function.code, 4, 624, 0);
     native_load(function, d_operand_value(context, instruction, 0), 1);
     native_windows_stack_address(function, 2, 616);
-    native_output_address(
-        function, d_operand_value(context, instruction, 3), 8
+    native_output_address(context, function, d_operand_value(context, instruction, 3), 8
     );
     x64_mov_r64_memory(function.code, 0, 4, 608);
     x64_call_r64(function.code, 0);
@@ -305,8 +299,7 @@ unsafe void native_winrt_inspectable_call(
     x64_mov_r64_memory(function.code, 0, 1, 0);
     x64_mov_r64_memory(function.code, 0, 0, vtable_offset);
     x64_mov_memory_r64(function.code, 4, 608, 0);
-    native_output_address(
-        function, d_operand_value(context, instruction, 1), 2
+    native_output_address(context, function, d_operand_value(context, instruction, 1), 2
     );
     x64_mov_r64_memory(function.code, 0, 4, 608);
     x64_call_r64(function.code, 0);

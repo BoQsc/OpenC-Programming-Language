@@ -22,7 +22,12 @@ class PatchLocationTests(unittest.TestCase):
         (source / "main.p").write_text(self.source, encoding="utf-8")
         (source.parent / "openc.project.json").write_text(json.dumps({
             "modules": {"openc.selfhost.main": ["source/main.p"]}}), encoding="utf-8")
-        functions = len(self.names) + 3
+        runtime_entries = getattr(self, "runtime_entries", 3)
+        if runtime_entries == 4:
+            (source / "backend_native_image.p").write_text("    pe32_put_u32(pdata, layout.text_rva + 256);\n")
+            (source.parent / "openc.project.json").write_text(json.dumps({
+                "modules": {"openc.selfhost.main": ["source/main.p", "source/backend_native_image.p"]}}))
+        functions = len(self.names) + runtime_entries
         text_bytes = functions * 192
         self.pdata_raw = 512 + text_bytes
         pdata_bytes = (functions * 12 + 63) // 64 * 64
@@ -45,8 +50,14 @@ class PatchLocationTests(unittest.TestCase):
         for index in range(functions):
             struct.pack_into("<III", self.image, self.pdata_raw + index * 12,
                 4096 + index * 192, 4096 + (index + 1) * 192, 16384)
+        if runtime_entries == 4:
+            for index in range(3):
+                struct.pack_into("<III", self.image, self.pdata_raw + index * 12,
+                                 4096 + index * 64, 4096 + (index + 1) * 64, 16384)
+            struct.pack_into("<III", self.image, self.pdata_raw + 36,
+                             4096 + 256, 4096 + 4 * 192, 16384)
         for index, (_, count) in enumerate(verifier.PHASES.values()):
-            offset = 512 + (index + 5) * 192
+            offset = 512 + (index + 2 + runtime_entries) * 192
             for number in range(count):
                 at = offset + number * 16
                 self.image[at:at + len(verifier.CREATE_CALL)] = verifier.CREATE_CALL
@@ -67,6 +78,18 @@ class PatchLocationTests(unittest.TestCase):
     def test_rejects_non_pe(self):
         self.image[:2] = b"XX"
         with self.assertRaises(ValueError):
+            self.locate()
+
+    def test_sh28_console_entry_shifts_authored_function_join(self):
+        self.runtime_entries = 4
+        self.setUp()
+        _, locations, _ = self.locate()
+        self.assertEqual(locations["flow"], [1856, 1872, 1888, 1904])
+        (self.root / "compiler/selfhost/source/backend_native_image.p").write_text("    pe32_put_u32(pdata, layout.text_rva + 512);\n")
+        struct.pack_into("<I", self.image, self.pdata_raw + 36, 4096 + 512)
+        self.assertEqual(self.locate()[1]["flow"], [1856, 1872, 1888, 1904])
+        struct.pack_into("<I", self.image, self.pdata_raw + 36, 4096 + 257)
+        with self.assertRaisesRegex(ValueError, "console entry"):
             self.locate()
 
     def test_rejects_wrong_architecture(self):

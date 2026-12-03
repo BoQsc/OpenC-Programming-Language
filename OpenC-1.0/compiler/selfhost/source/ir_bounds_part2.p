@@ -196,6 +196,14 @@ unsafe usize ir_direct_block(
     usize parent,
     usize requested
 ) {
+    // Case/default nodes own their body span. Resolve a switch's ordinal
+    // through its label instead of treating labels as ordinary body children.
+    if parent < context.syntax.length &&
+        read_record_field(context.syntax_data,parent,0)==17 {
+        usize item=ir_switch_item(context,parent,requested);
+        if item>=context.syntax.length { return context.syntax.length; }
+        return ir_direct_block(context,item,0);
+    }
     if context.control_block_first != null &&
         context.block_next != null && parent < context.syntax.length {
         usize encoded = read_usize(

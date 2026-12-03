@@ -13,13 +13,29 @@ unsafe void native_path_join(ref NativeFunction function, usize left, usize righ
     native_load(function, right, 0); x64_mov_memory_r64(function.code, 4, 432, 0);
     x64_mov_r64_memory(function.code, 0, 4, native_slot(function, right) + 8);
     x64_mov_memory_r64(function.code, 4, 440, 0);
-    // A Windows drive-qualified right operand is already absolute. Returning
-    // it directly also avoids allocating and caching a meaningless
-    // "base/C:\\..." spelling when project/test manifests use absolute paths.
+    // A rooted right operand replaces the base, including one-character roots
+    // and UNC paths. Guard the length before reading any byte. Drive roots
+    // require an ASCII letter, colon and separator; C:relative stays relative.
     x64_mov_r64_memory(function.code, 10, 4, 440);
+    x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133);
+    x64_emit_u8(function.code, 210);
+    usize relative_empty = native_skip(function.code, 4);
+    x64_mov_r64_memory(function.code, 11, 4, 432);
+    x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 15);
+    x64_emit_u8(function.code, 182);
+    x64_emit_memory_modrm(function.code, 0, 11, 0);
+    x64_alu_r64_imm8(function.code, 7, 0, 47);
+    usize rooted_slash = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 0, 92);
+    usize rooted_backslash = native_skip(function.code, 4);
     x64_mov_r64_imm64(function.code, 11, cast(u64, 3));
     x64_cmp_r64_r64(function.code, 10, 11);
     usize relative_short = native_skip(function.code, 2);
+    x64_alu_r64_imm8(function.code, 1, 0, 32);
+    x64_alu_r64_imm8(function.code, 7, 0, 97);
+    usize relative_letter_low = native_skip(function.code, 2);
+    x64_alu_r64_imm8(function.code, 7, 0, 122);
+    usize relative_letter_high = native_skip(function.code, 7);
     x64_mov_r64_memory(function.code, 11, 4, 432);
     x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 15);
     x64_emit_u8(function.code, 182);
@@ -37,6 +53,8 @@ unsafe void native_path_join(ref NativeFunction function, usize left, usize righ
     x64_cmp_r64_r64(function.code, 0, 10);
     usize relative_no_separator = native_skip(function.code, 5);
     native_skip_end(function.code, absolute_slash);
+    native_skip_end(function.code, rooted_slash);
+    native_skip_end(function.code, rooted_backslash);
     x64_mov_r64_memory(function.code, 0, 4, 432);
     native_store(function, result, 0);
     x64_mov_r64_memory(function.code, 0, 4, 440);
@@ -44,7 +62,10 @@ unsafe void native_path_join(ref NativeFunction function, usize left, usize righ
         function.code, 4, native_slot(function, result) + 8, 0
     );
     usize absolute_finished = native_jump(function.code);
+    native_skip_end(function.code, relative_empty);
     native_skip_end(function.code, relative_short);
+    native_skip_end(function.code, relative_letter_low);
+    native_skip_end(function.code, relative_letter_high);
     native_skip_end(function.code, relative_no_colon);
     native_skip_end(function.code, relative_no_separator);
     native_data_address(function, 48, 11);

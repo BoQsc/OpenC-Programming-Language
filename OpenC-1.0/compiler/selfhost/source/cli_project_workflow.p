@@ -102,7 +102,7 @@ unsafe usize cli_project_source_hash(text project_path) {
             project_source, project_root, source_data, source_record
         );
         text source;
-        status source_loaded = file.read_text(source_path, out source);
+        status source_loaded = sh28_content_read_source(source_path, out source);
         if !source_loaded.ok { return 0; }
         hash = cli_hash_text(hash, source_path);
         hash = cli_hash_text(hash, source);
@@ -189,10 +189,21 @@ unsafe i32 cli_format_project(
     usize source_record = 0;
     usize changed_count = 0;
     usize error_count = 0;
+    usize editable_count = 0;
     while source_record < sources.length {
         text source_path = project_source_record_path(
             project_source, project_root, source_data, source_record
         );
+        if sh28_content_is_virtual(source_path) {
+            // Embedded libraries participate in validation and hashing, but
+            // formatting a user project must never write built-in resources.
+            text embedded_source;
+            status embedded_read = sh28_content_read(source_path, out embedded_source);
+            if !embedded_read.ok { error_count = error_count + 1; }
+            source_record = source_record + 1;
+            continue;
+        }
+        editable_count = editable_count + 1;
         usize formatted = cli_format_one(source_path, write);
         if formatted != 2 {
             if formatted == 1 {
@@ -208,7 +219,7 @@ unsafe i32 cli_format_project(
     }
     if !cli_write_format_record(
         output_path, project_path, write,
-        sources.length, changed_count, error_count
+        editable_count, changed_count, error_count
     ) {
         io.error("error: format record could not be written\n");
         return 1;

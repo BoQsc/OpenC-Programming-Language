@@ -1,0 +1,260 @@
+name: OpenC SH-28 complete final-source matrix
+
+on:
+  push:
+    branches: [master, codex/sh28-single-binary-workbench]
+    paths:
+      - OpenC-1.0/**
+      - SH28_SINGLE_BINARY_WORKBENCH_PLAN.md
+      - .github/bootstrap/**
+      - .github/workflows/openc-sh28.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openc-sh28-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    name: Independent complete matrix ${{ matrix.replica }}
+    runs-on: windows-2025
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [A, B]
+    env:
+      PROOF: OpenC-1.0/build-output/z28/hosted-${{ matrix.replica }}
+    steps:
+      - name: Check out exact candidate and pinned transition history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configure the qualification harness Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.13.5'
+
+      - name: Record read-only offline qualification prerequisites
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:PROOF | Out-Null
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+          $observation = [ordered]@{
+            read_only = $true
+            image_os = $env:ImageOS
+            image_version = $env:ImageVersion
+            administrator_token = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+            status = 'FAIL'
+          }
+          try {
+            $observation.firewall_service = [string](Get-Service MpsSvc -ErrorAction Stop).Status
+            $observation.active_profiles = @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop |
+              Select-Object Name,Enabled,AllowLocalFirewallRules)
+            if (-not $observation.administrator_token) { throw 'Offline rule tests require an administrator token' }
+            if ($observation.firewall_service -ne 'Running') { throw 'Windows Firewall service is not running' }
+            if ($observation.active_profiles.Count -ne 3 -or
+                @($observation.active_profiles | Where-Object { [string]$_.Enabled -ne 'True' }).Count -ne 0) {
+              throw 'Offline qualification requires all existing active firewall profiles enabled; this probe changes no policy'
+            }
+            $observation.status = 'PASS'
+          } catch {
+            $observation.error = $_.Exception.Message
+            throw
+          } finally {
+            $observation | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 "$env:PROOF/offline-prerequisites.json"
+          }
+
+      - name: Configure pinned MSVC comparator
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+        with:
+          arch: x64
+          toolset: 14.44
+
+      - name: Install exact Clang comparator from the official LLVM release
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'LLVM-20.1.8-win64.exe'
+          $install = Join-Path $env:RUNNER_TEMP 'openc-sh28-llvm-20.1.8'
+          Invoke-WebRequest 'https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.8/LLVM-20.1.8-win64.exe' -OutFile $installer
+          $digest = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne '3197846a2b19063687dd56e93e34cd941e3548d907f23a6131571321bdf9fe7b') { throw 'Clang installer identity mismatch' }
+          $process = Start-Process -FilePath $installer -ArgumentList @('/S', "/D=$install") -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Clang installation failed' }
+          & "$install/bin/clang-cl.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned clang-cl is unavailable' }
+          "$install/bin" >> $env:GITHUB_PATH
+
+      - name: Install pinned LDC comparator
+        uses: dlang-community/setup-dlang@0a7469b93f791d83f30932c6fd105796c6966e20 # v2.0.0
+        with:
+          compiler: ldc-1.43.0
+
+      - name: Install pinned DMD comparator
+        uses: dlang-community/setup-dlang@0a7469b93f791d83f30932c6fd105796c6966e20 # v2.0.0
+        with:
+          compiler: dmd-2.112.0
+
+      - name: Install external screenshot and schema verification dependencies
+        run: python -m pip install Pillow==11.3.0 jsonschema==4.23.0
+
+      - name: Verify all pinned comparators before freezing source
+        shell: pwsh
+        run: |
+          $pins = @(
+            @{ name = 'cl.exe'; version = '19.44'; arguments = @() },
+            @{ name = 'clang-cl.exe'; version = '20.1.8'; arguments = @('--version') },
+            @{ name = 'dmd.exe'; version = '2.112.0'; arguments = @('--version') },
+            @{ name = 'ldc2.exe'; version = '1.43.0'; arguments = @('--version') }
+          )
+          $observations = foreach ($pin in $pins) {
+            $tool = (Get-Command $pin.name -ErrorAction Stop).Source
+            $arguments = $pin.arguments
+            $version = (& $tool @arguments 2>&1 | Out-String)
+            if (-not $version.Contains($pin.version)) { throw "Wrong comparator version: $tool`n$version" }
+            [ordered]@{ path = $tool; expected_version = $pin.version; output = $version }
+          }
+          New-Item -ItemType Directory -Force -Path $env:PROOF | Out-Null
+          $observations | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 "$env:PROOF/toolchain-preflight.json"
+          $global:LASTEXITCODE = 0
+
+      - name: Require clean final source and validate harness safety
+        shell: pwsh
+        run: |
+          $revision = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $revision -ne $env:GITHUB_SHA) { throw 'Checkout revision mismatch' }
+          $changes = git status --porcelain
+          if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Checkout is not clean' }
+          python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_final.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Final matrix harness tests failed' }
+          python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_workbench_metrics.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'UI qualification evidence tests failed' }
+          python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_verify_sh27_worker_pool.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Worker fault location safety tests failed' }
+          python -m unittest discover -s OpenC-1.0/tests/python -p test_sh28_size_budget.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'PE boundary tests failed' }
+          python OpenC-1.0/compiler/selfhost/verify_sh28_source_inventory.py --require-plan
+          if ($LASTEXITCODE -ne 0) { throw 'Source inventory/release plan incomplete' }
+          python OpenC-1.0/compiler/selfhost/sh28_generate_content.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Embedded bundle stale' }
+
+      - name: Freeze all final authored inputs before any build
+        shell: cmd
+        run: >-
+          python OpenC-1.0\compiler\selfhost\verify_sh28_final.py
+          --freeze-source --output %PROOF%\freeze
+
+      - name: Rebuild untouched SH-27 source and demand the qualified v1.0.1 hash
+        shell: cmd
+        run: >-
+          python OpenC-1.0\compiler\selfhost\sh28_sh27_baseline.py
+          --method pinned --output %PROOF%\sh27-baseline
+
+      - name: Build one shipping candidate through twenty guarded full-source generations
+        shell: cmd
+        run: >-
+          python OpenC-1.0\compiler\selfhost\bootstrap_sh28.py
+          --output %PROOF%\bootstrap --generations 20
+
+      - name: Run every gate against the one frozen shipping compiler
+        shell: pwsh
+        run: |
+          $freezePath = "$env:PROOF/freeze/source-freeze.json"
+          $freeze = Get-Content -Raw -LiteralPath $freezePath | ConvertFrom-Json
+          $compiler = (Resolve-Path -LiteralPath "$env:PROOF/bootstrap/candidate/stage20/openc.exe").Path
+          $digest = (Get-FileHash -LiteralPath $compiler -Algorithm SHA256).Hash.ToLowerInvariant()
+          python OpenC-1.0/compiler/selfhost/verify_sh28_final.py `
+            --compiler $compiler --sha256 $digest `
+            --source-freeze $freezePath --source-fingerprint $freeze.fingerprint `
+            --bootstrap-report "$env:PROOF/bootstrap/bootstrap-result.json" `
+            --baseline "$env:PROOF/sh27-baseline/openc.exe" `
+            --output "$env:PROOF/matrix"
+          if ($LASTEXITCODE -ne 0) { throw 'Complete SH-28 matrix did not pass' }
+
+      - name: Summarize actual results and unresolved release conditions
+        if: always()
+        shell: pwsh
+        run: |
+          $path = "$env:PROOF/matrix/final-matrix.json"
+          "### SH-28 complete matrix ${{ matrix.replica }}" >> $env:GITHUB_STEP_SUMMARY
+          if (Test-Path -LiteralPath $path) {
+            $report = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+            $summary = [ordered]@{
+              revision = $report.revision
+              status = $report.status
+              source_fingerprint = $report.source_fingerprint
+              compiler_sha256 = $report.compiler.sha256
+              compiler_bytes = $report.compiler.bytes
+              failed_gates = $report.failed_gates
+              preflight_errors = $report.preflight_errors
+              remaining_release_gates = $report.remaining_release_gates
+            }
+            '```json' >> $env:GITHUB_STEP_SUMMARY
+            $summary | ConvertTo-Json -Depth 6 >> $env:GITHUB_STEP_SUMMARY
+            '```' >> $env:GITHUB_STEP_SUMMARY
+            if ($report.revision -and $report.revision -ne $env:GITHUB_SHA) { throw 'Evidence revision mismatch' }
+          } else {
+            'No complete matrix report: inspect retained preflight/bootstrap failures.' >> $env:GITHUB_STEP_SUMMARY
+          }
+
+      - name: Retain exact binaries, packages and all raw failure observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: OpenC-SH28-${{ matrix.replica }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: OpenC-1.0/build-output/z28/hosted-${{ matrix.replica }}/**
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Retain compact matrix identity for independent comparison
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: OpenC-SH28-matrix-${{ matrix.replica }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: OpenC-1.0/build-output/z28/hosted-${{ matrix.replica }}/matrix/final-matrix.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  compare:
+    name: Compare both independently qualified candidate identities
+    needs: proof
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: OpenC-SH28-matrix-*-${{ github.sha }}-${{ github.run_attempt }}
+          path: OpenC-1.0/build-output/z28/independent-matrices
+      - name: Reject stale, partial, missing or different source/compiler matrices
+        shell: pwsh
+        run: |
+          $base = 'OpenC-1.0/build-output/z28/independent-matrices'
+          $first = "$base/OpenC-SH28-matrix-A-${{ github.sha }}-${{ github.run_attempt }}/final-matrix.json"
+          $second = "$base/OpenC-SH28-matrix-B-${{ github.sha }}-${{ github.run_attempt }}/final-matrix.json"
+          python OpenC-1.0/compiler/selfhost/verify_sh28_final_pair.py `
+            --first $first --second $second --revision $env:GITHUB_SHA `
+            --output "$base/independent-pair.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Independent final qualification identities disagree' }
+          $pair = Get-Content -Raw -LiteralPath "$base/independent-pair.json" | ConvertFrom-Json
+          if ($pair.code_qualification_complete -ne $true) { throw 'Code qualification is incomplete' }
+          "SH-28 code qualification: complete on two independent final-source matrices." >> $env:GITHUB_STEP_SUMMARY
+          "Publication remains a separate owner-authorized release action." >> $env:GITHUB_STEP_SUMMARY
+      - name: Retain independent comparison evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: OpenC-SH28-independent-pair-${{ github.sha }}-${{ github.run_attempt }}
+          path: OpenC-1.0/build-output/z28/independent-matrices/**
+          if-no-files-found: warn
+          retention-days: 30

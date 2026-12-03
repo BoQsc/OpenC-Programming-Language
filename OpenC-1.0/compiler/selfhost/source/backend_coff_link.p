@@ -187,15 +187,28 @@ unsafe CoffLinkObject coff_link_parse(ref DBuffer object) {
     );
     if !result.code.ok || !result.constants.ok || !result.data.ok ||
         !result.unwind_index.ok || !result.unwind_data.ok ||
-        result.code.size < 32 || result.data.size != 96 ||
+        result.code.size < 40 || result.data.size != 128 ||
         result.constants.count != 0 || result.data.count != 0 ||
         result.unwind_data.count != 0 ||
         result.constants.reloc != 0 || result.data.reloc != 0 ||
         result.unwind_data.reloc != 0 ||
-        result.unwind_index.size % 12 != 0 ||
+        result.unwind_index.size < 12 || result.unwind_index.size % 12 != 0 ||
         result.unwind_index.count != result.unwind_index.size / 4 ||
         result.symbol_count < 7 + result.unwind_index.size / 12 +
             pe32_import_count() { return result; }
+    // Prefix schema 8: helper is the first runtime-function row and symbol 7.
+    usize helper_start = pe_coff_read_u32(object.data, object.length, result.unwind_index.raw, valid);
+    usize helper_end = pe_coff_read_u32(object.data, object.length, result.unwind_index.raw + 4, valid);
+    usize helper_unwind = pe_coff_read_u32(object.data, object.length, result.unwind_index.raw + 8, valid);
+    if !valid || helper_start != 32 || helper_end <= 39 || helper_end > result.code.size ||
+        helper_end - 32 > 4096 || helper_unwind != 0 || result.unwind_data.size < 8 { return result; }
+    if pe_coff_read_u32(object.data, object.length, result.code.raw + 32, valid) != 149717320 ||
+        pe_coff_read_u32(object.data, object.length, result.code.raw + 35, valid) != 1032 ||
+        !valid { return result; }
+    // Exact Win64 allocation-only unwind for the helper's 1032-byte frame.
+    if pe_coff_read_u32(object.data, object.length, result.unwind_data.raw, valid) != 132865 ||
+        pe_coff_read_u32(object.data, object.length, result.unwind_data.raw + 4, valid) != 8454407 ||
+        !valid { return result; }
     usize text_relocations = result.unwind_data.raw +
         result.unwind_data.size;
     usize pdata_relocations = text_relocations + result.code.reloc_prefix +
@@ -560,12 +573,16 @@ unsafe bool coff_link_validate_symbols(
                 ) || row_symbol.section != index + 1 ||
                     row_symbol.value != 0 ||
                     row_symbol.storage_class != 3 { return false; }
-            } else if index < 7 {
+            } else if index < 8 {
                 text expected = "$openc_checked_fault";
                 usize expected_value = 0;
                 if index == 6 {
                     expected = "$openc_target_fault";
                     expected_value = 16;
+                }
+                if index == 7 {
+                    expected = "$openc_console_write";
+                    expected_value = 32;
                 }
                 if !coff_link_bytes_text(
                     name, row_symbol.name.length, expected
@@ -573,10 +590,17 @@ unsafe bool coff_link_validate_symbols(
                     row_symbol.value != expected_value ||
                     row_symbol.storage_class != 3 { return false; }
             } else if index < 7 + functions {
+                bool row_valid = true;
+                usize row_at = parsed.unwind_index.raw + (index - 7) * 12;
+                usize function_start = pe_coff_read_u32(object.data, object.length, row_at, row_valid);
+                usize function_end = pe_coff_read_u32(object.data, object.length, row_at + 4, row_valid);
+                usize helper_end = pe_coff_read_u32(object.data, object.length, parsed.unwind_index.raw + 4, row_valid);
                 if !coff_link_stable_name(
                     name, row_symbol.name.length
                 ) || row_symbol.section != 1 ||
-                    row_symbol.value < 32 ||
+                    !row_valid || row_symbol.value < helper_end ||
+                    row_symbol.value != function_start || function_end <= function_start ||
+                    function_end > parsed.code.size ||
                     row_symbol.value >= parsed.code.size ||
                     row_symbol.storage_class != 2 {
                     return false;
@@ -628,7 +652,8 @@ unsafe CoffLinkValue coff_link_target(
     usize symbol_index,
     usize text_base,
     usize rdata_base,
-    usize xdata_base
+    usize xdata_base,
+    usize checked_start
 ) {
     CoffLinkValue target = CoffLinkValue{
         value = 0, ok = false
@@ -646,7 +671,7 @@ unsafe CoffLinkValue coff_link_target(
         return target;
     }
     if symbol_index == 2 {
-        // Every restricted object carries the same checked all-zero 96-byte
+        // Every restricted object carries the same checked all-zero 128-byte
         // runtime template; all of its data relocations address the one
         // writable PE section, never an object-private copy.
         target.value = layout.data_rva;
@@ -658,13 +683,19 @@ unsafe CoffLinkValue coff_link_target(
         target.ok = true;
         return target;
     }
-    if symbol_index == 5 || symbol_index == 6 {
+    if symbol_index == 5 || symbol_index == 6 || symbol_index == 7 {
+        if symbol_index == 5 {
+            target.value = layout.text_rva + checked_start;
+            target.ok = true;
+            return target;
+        }
         target.value = layout.text_rva + text_base;
         if symbol_index == 6 { target.value = target.value + 16; }
+        if symbol_index == 7 { target.value = target.value + 32; }
         target.ok = true;
         return target;
     }
-    if symbol_index < 7 { return target; }
+    if symbol_index < 8 { return target; }
     if symbol_index < 7 + functions {
         bool valid = true;
         usize value = pe_coff_read_u32(
@@ -703,7 +734,8 @@ unsafe bool coff_link_text_relocations(
     ref DBuffer definitions,
     ptr byte slots,
     ptr byte bases,
-    ref Pe32RuntimeLayout layout
+    ref Pe32RuntimeLayout layout,
+    usize checked_start
 ) {
     usize cursor = 0;
     usize object_index = 0;
@@ -736,14 +768,15 @@ unsafe bool coff_link_text_relocations(
                 parsed.code.size - offset < 4 { return false; }
             CoffLinkValue target = coff_link_target(
                 bundle, object, parsed, definitions, slots, layout,
-                symbol, text_base, rdata_base, xdata_base
+                symbol, text_base, rdata_base, xdata_base, checked_start
             );
             if !target.ok { return false; }
             usize addend = pe_coff_read_u32(
                 code.data, code.length, text_base + offset, valid
             );
             if !valid || addend > 2147483647 { return false; }
-            if symbol == 2 && addend >= 96 { return false; }
+            if symbol == 2 && addend >= 128 { return false; }
+            if (symbol == 5 || symbol == 6 || symbol == 7) && addend != 0 { return false; }
             usize source_rva = layout.text_rva + text_base + offset;
             i64 delta = cast(i64, target.value) + cast(i64, addend) -
                 cast(i64, source_rva + 4);
@@ -838,7 +871,7 @@ unsafe bool coff_link_entry_name(
     ref DBuffer objects,
     ref DBuffer name
 ) {
-    if context.symbols.length > 16384 { return false; }
+    if context.symbols.length > module_cache_symbol_limit() { return false; }
     usize entry = context.symbols.length;
     usize cursor = 0;
     while cursor < objects.length {
@@ -933,7 +966,7 @@ unsafe status coff_link_emit_pe(
         pe32_section_read_only_data()
     );
     Pe32Section data_section = native_section(
-        ".data", 96, layout.data_rva,
+        ".data", 128, layout.data_rva,
         rdata_section.raw_pointer + rdata_section.raw_size,
         pe32_section_read_write_data()
     );
@@ -1049,12 +1082,30 @@ unsafe status coff_link_bundle_with_entry(
             io.error("error[OPENC-COFF-LINK-SYMBOLS]: symbols rejected\n");
         }
     }
+    // The restricted COFF path shares the same checked-failure dispatcher as
+    // direct native images. Object-local INT3 placeholders are not cleanup.
+    usize checked_start = x64_align_up(code.length, 16);
+    if ok {
+        ok = coff_link_bundle_reserve(code, checked_start - code.length + 512);
+        if ok { pe32_pad_to(code, checked_start + 512); }
+    }
     Pe32RuntimeLayout layout = coff_link_layout(
         code, constants, pdata, xdata
     );
     if ok {
+        Pe32RuntimeLayout runtime_layout = layout;
+        runtime_layout.text_rva = layout.text_rva + checked_start;
+        X64Code runtime = x64_code_create(512, 1);
+        x64_pop_r64(runtime, 10);
+        native_checked_dispatch(runtime, runtime_layout, pdata.length / 12, 0);
+        native_fault_stub(runtime, runtime_layout, layout.checked_message_offset, 22);
+        ok = runtime.ok && runtime.bytes.length <= 512;
+        if ok { text.copy_utf8_unchecked(code.data + checked_start, d_buffer_text(runtime.bytes)); }
+        x64_code_destroy(runtime);
+    }
+    if ok {
         ok = coff_link_text_relocations(
-            bundle, code, definitions, slots, bases, layout
+            bundle, code, definitions, slots, bases, layout, checked_start
         ) && coff_link_pdata_relocations(
             bundle, pdata, bases, layout
         );

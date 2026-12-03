@@ -223,9 +223,9 @@ unsafe void native_emit_function(
         // four fault relocations. A checked float-to-integer cast can
         // contribute six, so retain the wider bound for any function that
         // contains a cast. Reserve one final slot for malformed fallthrough.
-        relocation_capacity = context.instructions.length * 4 + 1;
+        relocation_capacity = context.instructions.length * 4 + 2;
         if function_has_cast {
-            relocation_capacity = context.instructions.length * 6 + 1;
+            relocation_capacity = context.instructions.length * 6 + 2;
         }
     }
     if !function_has_call {
@@ -352,6 +352,7 @@ unsafe void native_emit_function(
     }
     // A malformed fallthrough must not enter the next function.
     x64_call_symbol(function.code, cast(usize, 4294967295), 0);
+    native_checked_cleanup_pad(context, function);
     index = 0;
     while index < function.branch_count && function.code.ok {
         usize offset = read_record_field(function.branch_patches, index, 0);

@@ -48,6 +48,55 @@ unsafe usize native_fault_stub(
     return code.bytes.length;
 }
 
+// R10 is the return PC identifying a generated frame; RSP is that frame's
+// original base. The standard PE function table bounds the search, so reaching
+// a foreign caller or the image entry stub terminates the pending failure.
+unsafe void native_checked_dispatch(
+    ref X64Code code, ref Pe32RuntimeLayout layout, usize function_count,
+    usize first_record
+) {
+    pe32_runtime_lea_rip(code, layout, 11, 0);
+    x64_binary_r64_r64(code, 41, 10, 11);
+    pe32_runtime_lea_rip(code, layout, 8, layout.pdata_rva + first_record * 12);
+    x64_mov_r64_imm64(code, 9, cast(u64, function_count));
+    usize loop = code.bytes.length;
+    x64_emit_u8(code, 77); x64_emit_u8(code, 133); x64_emit_u8(code, 201);
+    usize exhausted = native_skip(code, 4);
+    // Load the table's 32-bit image RVAs with zero extension.
+    x64_emit_rex(code, false, 0, 0, 8); x64_emit_u8(code, 139);
+    x64_emit_memory_modrm(code, 0, 8, 0);
+    x64_cmp_r64_r64(code, 10, 0);
+    usize before = native_skip(code, 2);
+    x64_emit_rex(code, false, 2, 0, 8); x64_emit_u8(code, 139);
+    x64_emit_memory_modrm(code, 2, 8, 4);
+    x64_cmp_r64_r64(code, 10, 2);
+    usize after = native_skip(code, 3);
+    x64_add_r64_r64(code, 2, 11);
+    x64_mov_r64_imm64(code, 1, cast(u64, 16));
+    x64_binary_r64_r64(code, 41, 2, 1);
+    x64_mov_r64_memory(code, 1, 2, 0);
+    x64_mov_r64_imm64(code, 8, cast(u64, 1329812814));
+    x64_cmp_r64_r64(code, 1, 8);
+    usize foreign = native_skip(code, 5);
+    x64_mov_r64_memory(code, 2, 2, 8);
+    x64_add_r64_r64(code, 0, 11);
+    x64_add_r64_r64(code, 0, 2);
+    // Tail-enter the frame cleanup without adding another return address.
+    x64_emit_u8(code, 255); x64_emit_u8(code, 224);
+    native_skip_end(code, before);
+    native_skip_end(code, after);
+    x64_add_r64_imm8(code, 8, 12);
+    x64_alu_r64_imm8(code, 5, 9, 1);
+    x64_emit_u8(code, 233);
+    usize back = code.bytes.length; x64_emit_u32(code, 0);
+    x64_patch_u32(code, back,
+        cast(u32, cast(u64, 4294967296) - cast(u64, back + 4 - loop)));
+    native_skip_end(code, exhausted);
+    native_skip_end(code, foreign);
+    // native_fault_stub expects the Win64 stack alignment of a called function.
+    x64_sub_rsp(code, 8);
+}
+
 unsafe status native_write_image_options(
     ref IrContext context,
     ref DBuffer objects,
@@ -58,6 +107,11 @@ unsafe status native_write_image_options(
         io.error("error[OPENC-NATIVE-BUDGET]: native object stream exceeds 512 MiB\n");
         return status{ code = 1 };
     }
+    NativeFunction console = sh28_console_runtime();
+    ptr byte console_cleanup_owner = reinterpret(ptr byte, &console);
+    scope sh28_console_runtime_destroy_owner(console_cleanup_owner);
+    if !sh28_console_runtime_valid(console) { return status{ code = 1 }; }
+    usize console_unwind = x64_unwind_allocation_size(7, console.frame_size);
     ptr byte addresses = memory.alloc((context.symbols.length + 1) * size_of(usize));
     scope memory.free(addresses);
     usize index = 0;
@@ -65,9 +119,9 @@ unsafe status native_write_image_options(
         write_usize(addresses, index * size_of(usize), 0); index = index + 1;
     }
     usize cursor = 0;
-    usize code_size = 256;
-    usize unwind_size = 24;
-    usize constant_size = 0;
+    usize code_size = 512 + console.code.bytes.length;
+    usize unwind_size = 24 + console_unwind;
+    usize constant_size = console.constants.length;
     usize function_count = 0;
     usize entry = context.symbols.length;
     while cursor < objects.length && objects.ok {
@@ -104,7 +158,7 @@ unsafe status native_write_image_options(
     layout.rdata_rva = x64_align_up(layout.text_rva + code_size, 4096);
     layout.data_rva = x64_align_up(layout.rdata_rva + 1536 + constant_size, 4096);
     layout.pdata_rva = layout.data_rva + 4096;
-    layout.xdata_rva = x64_align_up(layout.pdata_rva + (function_count + 3) * 12, 4096);
+    layout.xdata_rva = x64_align_up(layout.pdata_rva + (function_count + 4) * 12, 4096);
     layout.tls_rva = x64_align_up(layout.xdata_rva + unwind_size, 4096);
     layout.reloc_rva = layout.tls_rva + 4096;
     usize edata_rva = 0;
@@ -147,6 +201,8 @@ unsafe status native_write_image_options(
     usize entry_end = code.bytes.length;
     while code.bytes.length < 32 && code.ok { x64_nop(code); }
     usize checked_start = code.bytes.length;
+    x64_pop_r64(code, 10);
+    native_checked_dispatch(code, layout, function_count, 4);
     usize checked_end = native_fault_stub(
         code, layout, layout.checked_message_offset, 22
     );
@@ -155,8 +211,10 @@ unsafe status native_write_image_options(
     usize target_end = native_fault_stub(
         code, layout, layout.target_message_offset, 19
     );
-    while code.bytes.length < 256 && code.ok { x64_nop(code); }
-    DBuffer pdata = d_buffer_create((function_count + 3) * 12 + 512);
+    if code.bytes.length > 512 { code.ok = false; }
+    while code.bytes.length < 512 && code.ok { x64_nop(code); }
+    native_copy_range(code.bytes, console.code.bytes, 0, console.code.bytes.length);
+    DBuffer pdata = d_buffer_create((function_count + 4) * 12 + 512);
     DBuffer xdata = d_buffer_create(unwind_size + 512);
     usize stub = 0;
     while stub < 3 {
@@ -173,13 +231,18 @@ unsafe status native_write_image_options(
         pe32_put_u16(xdata, 0);
         stub = stub + 1;
     }
-    bool linked = true;
+    pe32_put_u32(pdata, layout.text_rva + 512);
+    pe32_put_u32(pdata, layout.text_rva + 512 + console.code.bytes.length);
+    pe32_put_u32(pdata, layout.xdata_rva + xdata.length);
+    bool linked = x64_put_unwind_allocation(xdata, 7, console.frame_size);
+    if linked { linked = sh28_console_patch_pe(console, code, layout, 512, checked_start); }
     if !dll {
-        linked = x64_apply_relative32(
+        linked = linked && x64_apply_relative32(
             code, 0, read_usize(addresses, entry * size_of(usize))
         );
     }
     DBuffer constant_data = d_buffer_create(constant_size + 512);
+    native_copy_range(constant_data, console.constants, 0, console.constants.length);
     cursor = 0;
     while cursor < objects.length && linked {
         usize symbol = native_read_u32(objects, cursor);
@@ -207,7 +270,11 @@ unsafe status native_write_image_options(
             else if target == cast(usize, 4294967294) {
                 destination = target_start;
             }
+            else if target == cast(usize, 4294967293) {
+                destination = 512;
+            }
             else if target >= cast(usize, 3221225472) {
+                if target - cast(usize, 3221225472) >= 128 { linked = false; break; }
                 destination = layout.data_rva - layout.text_rva +
                     target - cast(usize, 3221225472);
             }
@@ -244,7 +311,7 @@ unsafe status native_write_image_options(
     }
     Pe32Section text_section = native_section(".text", code.bytes.length, layout.text_rva, 1024, pe32_section_code());
     Pe32Section rdata_section = native_section(".rdata", 1536 + constant_size, layout.rdata_rva, text_section.raw_pointer + text_section.raw_size, pe32_section_read_only_data());
-    Pe32Section data_section = native_section(".data", 96, layout.data_rva, rdata_section.raw_pointer + rdata_section.raw_size, pe32_section_read_write_data());
+    Pe32Section data_section = native_section(".data", 128, layout.data_rva, rdata_section.raw_pointer + rdata_section.raw_size, pe32_section_read_write_data());
     Pe32Section pdata_section = native_section(".pdata", pdata.length, layout.pdata_rva, data_section.raw_pointer + data_section.raw_size, pe32_section_read_only_data());
     Pe32Section xdata_section = native_section(".xdata", xdata.length, layout.xdata_rva, pdata_section.raw_pointer + pdata_section.raw_size, pe32_section_read_only_data());
     Pe32Section tls_section = native_section(".tls", 8, layout.tls_rva, xdata_section.raw_pointer + xdata_section.raw_size, pe32_section_read_write_data());

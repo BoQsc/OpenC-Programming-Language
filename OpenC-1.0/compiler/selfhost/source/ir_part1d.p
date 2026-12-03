@@ -107,6 +107,7 @@ text ir_static_text(usize code) {
     if code == 10 { return "target-fault"; }
     if code == 11 { return "invalid pointer operation"; }
     if code == 12 { return "invalid pointer dereference"; }
+    if code == 14 { return "length"; }
     return "==";
 }
 

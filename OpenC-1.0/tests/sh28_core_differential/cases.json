@@ -1,0 +1,656 @@
+{
+  "programs": [
+    {
+      "id": "hosted/arguments-stderr",
+      "source": "arguments.p",
+      "expected": "accept",
+      "args": [
+        "alpha",
+        "\u0423\u043a\u0440\u0430\u0457\u043d\u0430",
+        "two words"
+      ],
+      "stdout": "3:alpha:\u0423\u043a\u0440\u0430\u0457\u043d\u0430:two words\n",
+      "return": 23,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/file-text-effects",
+      "source": "file_text.p",
+      "expected": "accept",
+      "stdout": "payload \ud83d\ude42\n",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/file-handle-bytes",
+      "source": "file_handle.p",
+      "expected": "accept",
+      "stdout": "4\n",
+      "return": 0,
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "file",
+        "memory",
+        "text"
+      ]
+    },
+    {
+      "id": "hosted/memory-bytes-copy-clear",
+      "source": "memory_bytes.p",
+      "expected": "accept",
+      "stdout": "0\n",
+      "return": 0,
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "memory"
+      ]
+    },
+    {
+      "id": "hosted/path-public-exports",
+      "source": "path_public.p",
+      "expected": "accept",
+      "stdout": "true\n",
+      "return": 0,
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "path",
+        "memory"
+      ]
+    },
+    {
+      "id": "hosted/process-run",
+      "source": "process_run.p",
+      "expected": "accept",
+      "stdout": "7:child\n",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/text-utf8-status",
+      "source": "text_utf8.p",
+      "expected": "accept",
+      "stdout": "2:5:128578:false\n",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "core/ref-struct-alias",
+      "source": "ref_struct.p",
+      "expected": "accept",
+      "stdout": "9:9\n",
+      "return": 9,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "core/fault-keeps-prior-effects",
+      "source": "fault_effects.p",
+      "expected": "checked_failure",
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "core/rejected-program-does-no-io",
+      "source": "rejected_effects.p",
+      "expected": "reject",
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "core/const-views-components",
+      "source": "const_views_components.p",
+      "expected": "accept",
+      "stdout": "1:2:10\n",
+      "return": 13,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/io-overloads",
+      "source": "io_overloads.p",
+      "expected": "accept",
+      "stdout": "-1:-2:-3:-4:1:2:3:4:-5:5:true:text\n",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/text-encode-decode",
+      "source": "text_bytes.p",
+      "expected": "accept",
+      "stdout": "true:-1\n",
+      "return": 0,
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "text",
+        "memory"
+      ]
+    },
+    {
+      "id": "hosted/file-raw-and-owned-bytes",
+      "source": "file_bytes.p",
+      "expected": "accept",
+      "stdout": "3:66\n",
+      "return": 0,
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "file",
+        "memory",
+        "text"
+      ]
+    },
+    {
+      "id": "hosted/process-locations",
+      "source": "process_locations.p",
+      "expected": "accept",
+      "stdout": "true:true:true\n",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/file-write-simple",
+      "source": "file_simple.p",
+      "expected": "accept",
+      "stdout": "true\n",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/text-simple",
+      "source": "text_simple.p",
+      "expected": "accept",
+      "stdout": "2:5\n",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/memory-raw",
+      "source": "memory_raw.p",
+      "expected": "accept",
+      "stdout": "65\n",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/memory-words",
+      "source": "memory_words.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "42\n",
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/text-buffers",
+      "source": "text_buffers.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "abcdbc:90\n",
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/text-slice-concat",
+      "source": "text_slice_concat.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "b!\n",
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/path-intrinsics",
+      "source": "path_intrinsics.p",
+      "expected": "accept",
+      "return": 0,
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/file-read-cached",
+      "source": "file_cached.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "cache\n",
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "hosted/process-clock",
+      "source": "process_clock.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "true\n",
+      "surface": "core-or-native-intrinsics"
+    },
+    {
+      "id": "core/optional-local",
+      "source": "optional_local.p",
+      "expected": "accept",
+      "return": 42,
+      "stdout": "",
+      "surface": "core-or-native-intrinsics",
+      "rules": [
+        "OPENC-OPTIONAL-PRESENT-001"
+      ]
+    },
+    {
+      "id": "core/resource-complete-lifecycle",
+      "source": "resource_complete.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "7\n7\n",
+      "surface": "core-or-native-intrinsics",
+      "rules": [
+        "OPENC-RESOURCE-INIT-001",
+        "OPENC-OWN-RETURN-001",
+        "OPENC-OWN-PRODUCE-001",
+        "OPENC-OWN-SCOPE-BORROW-001",
+        "OPENC-CLEANUP-ONCE-001"
+      ]
+    },
+    {
+      "id": "core/when-complete",
+      "source": "when_complete.p",
+      "expected": "accept",
+      "return": 2,
+      "stdout": "",
+      "surface": "core-or-native-intrinsics",
+      "rules": [
+        "OPENC-WHEN-CONTEXT-001",
+        "OPENC-WHEN-EXPR-001",
+        "OPENC-WHEN-STRUCTURED-001"
+      ],
+      "completes": [
+        "valid/when_context_expression"
+      ]
+    },
+    {
+      "id": "hosted/file-raw-intrinsics",
+      "source": "file_raw.p",
+      "expected": "accept",
+      "stdout": "3:66\n",
+      "return": 0,
+      "surface": "native-intrinsics"
+    },
+    {
+      "id": "core/full-resource-initializer-lifecycle",
+      "source": "resource_initializer_full.p",
+      "expected": "accept",
+      "return": 8,
+      "stdout": "allocate:8\ndestroy:8:8\n",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/resource_initializer_lifecycle"
+      ],
+      "rules": [
+        "OPENC-RESOURCE-FIELD-DEFAULT-001",
+        "OPENC-RESOURCE-FIELD-VIEW-001",
+        "OPENC-RESOURCE-INIT-001",
+        "OPENC-RESOURCE-INIT-COMMIT-001",
+        "OPENC-RESOURCE-INIT-OWNER-001",
+        "OPENC-RESOURCE-INIT-PLACEMENT-001",
+        "OPENC-RESOURCE-INIT-REQUIRED-001",
+        "OPENC-RESOURCE-INIT-RESERVE-001",
+        "OPENC-RESOURCE-INIT-ROLLBACK-001",
+        "OPENC-RESOURCE-OPAQUE-DISCHARGE-001"
+      ]
+    },
+    {
+      "id": "core/full-resource-return-transfers",
+      "source": "resource_return_full.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "make:9\ndestroy:9\n",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/resource_return_transfers"
+      ],
+      "rules": [
+        "OPENC-OWN-EXIT-001",
+        "OPENC-OWN-PRODUCE-001",
+        "OPENC-OWN-PRODUCER-PLACEMENT-001",
+        "OPENC-OWN-RETURN-001"
+      ]
+    },
+    {
+      "id": "core/full-scope-bound-owner-borrow",
+      "source": "scope_owner_borrow_full.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "inspect:7\ndestroy:7\n",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/scope_bound_owner_borrow"
+      ],
+      "rules": [
+        "OPENC-OWN-SCOPE-BORROW-001"
+      ]
+    },
+    {
+      "id": "core/full-byte-pointer-object-representation",
+      "source": "byte_representation_full.p",
+      "expected": "accept",
+      "return": 42,
+      "stdout": "",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/byte_pointer_object_representation"
+      ],
+      "rules": [
+        "OPENC-BYTE-DISTINCT-001",
+        "OPENC-PTR-BYTE-001"
+      ]
+    },
+    {
+      "id": "core/full-domain-own-call",
+      "source": "domain_own_full.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "done:3\ndestroy:3\n",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/domain_own_call"
+      ],
+      "rules": [
+        "OPENC-OWN-CALL-001",
+        "OPENC-OWN-CONSUME-ARG-001"
+      ],
+      "completion_note": "Canonical done(R r) uses an invalid unmarked by-value resource parameter under OPENC-RESOURCE-NOCOPY-001. This executable variant uses explicit own R. Canonical source remains an acceptance observation, not an execution claim."
+    },
+    {
+      "id": "core/full-enum-switch",
+      "source": "enum_switch_full.p",
+      "expected": "accept",
+      "return": 123,
+      "stdout": "",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/enum_switch"
+      ],
+      "rules": [
+        "OPENC-ENUM-DISTINCT-001",
+        "OPENC-ENUM-IMPLICIT-001",
+        "OPENC-SWITCH-CASE-001",
+        "OPENC-SWITCH-DOMAIN-001",
+        "OPENC-SWITCH-ENUM-001",
+        "OPENC-SWITCH-EXECUTE-001"
+      ]
+    },
+    {
+      "id": "core/full-parameter-modes-visible",
+      "source": "parameter_modes_full.p",
+      "expected": "accept",
+      "return": 1,
+      "stdout": "read:1\nconsume:5\n",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/parameter_modes_visible"
+      ],
+      "rules": [
+        "OPENC-OUT-MODE-001",
+        "OPENC-OWN-MODE-001",
+        "OPENC-PARAM-OUT-001",
+        "OPENC-PARAM-OWN-001",
+        "OPENC-PARAM-REF-001"
+      ]
+    },
+    {
+      "id": "core/full-resource-contains-resource",
+      "source": "nested_resource_full.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "nested:11\n",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/resource_contains_resource"
+      ],
+      "rules": [
+        "OPENC-RESOURCE-FIELD-001"
+      ]
+    },
+    {
+      "id": "core/full-resource-domain-operations",
+      "source": "resource_domain_full.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "copy:4\ndestroy:4\ndestroy:4\n",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/resource_domain_operations"
+      ],
+      "rules": [
+        "OPENC-RESOURCE-COPY-001",
+        "OPENC-RESOURCE-DESTROY-001",
+        "OPENC-RESOURCE-MOVE-001"
+      ]
+    },
+    {
+      "id": "core/full-type-shapes-ref-ptr-optional-array-slice-storage",
+      "source": "type_shapes_full.p",
+      "expected": "accept",
+      "return": 2,
+      "stdout": "",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "valid/type_shapes_ref_ptr_optional_array_slice_storage"
+      ],
+      "rules": [
+        "OPENC-ARRAY-TYPE-001",
+        "OPENC-OPTIONAL-EXPLICIT-001",
+        "OPENC-PTR-TYPE-001",
+        "OPENC-SLICE-TYPE-001",
+        "OPENC-STORAGE-TYPE-001",
+        "OPENC-TYPE-CONSTRUCTORS-001",
+        "OPENC-TYPE-PREFIXORDER-001",
+        "OPENC-TYPE-SUFFIX-001"
+      ]
+    },
+    {
+      "id": "core/infinite-budget-boundary",
+      "source": "infinite_budget.p",
+      "expected": "budget",
+      "surface": "core-or-native-intrinsics",
+      "rules": []
+    },
+    {
+      "id": "core/full-unreachable-warning",
+      "source": "unreachable_warning_full.p",
+      "expected": "warning",
+      "return": 1,
+      "stdout": "",
+      "surface": "core-or-native-intrinsics",
+      "completes": [
+        "invalid/flow_unreachable_after_return"
+      ],
+      "rules": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "diagnostic_rule": "OPENC-STMT-UNREACHABLE-001"
+    },
+    {
+      "id": "core/compound-update",
+      "source": "compound_update.p",
+      "expected": "accept",
+      "return": 3,
+      "stdout": "",
+      "surface": "core-or-native-intrinsics",
+      "rules": [
+        "OPENC-ASSIGN-TARGET-001"
+      ]
+    },
+    {
+      "id": "hosted/text-boundaries",
+      "source": "text_boundaries.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "text-boundaries-ok\n",
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "text",
+        "memory"
+      ]
+    },
+    {
+      "id": "hosted/memory-boundaries",
+      "source": "memory_boundaries.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "memory-boundaries-ok\n",
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "memory"
+      ]
+    },
+    {
+      "id": "hosted/file-boundaries",
+      "source": "file_boundaries.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "file-boundaries-ok\n",
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "file",
+        "memory",
+        "text"
+      ]
+    },
+    {
+      "id": "hosted/path-boundaries",
+      "source": "path_boundaries.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "path-boundaries-ok\n",
+      "surface": "published-library-exports",
+      "required_libraries": [
+        "path",
+        "memory",
+        "text"
+      ]
+    },
+    {
+      "id": "core/compact-update-full",
+      "source": "compact_update_full.p",
+      "expected": "accept",
+      "return": 146,
+      "stdout": "15:128:3\n",
+      "surface": "core-or-native-intrinsics",
+      "rules": [
+        "OPENC-ASSIGN-TARGET-001",
+        "OPENC-WHILE-EXECUTE-001"
+      ]
+    },
+    {
+      "id": "core/flow-returning-branch",
+      "source": "flow_returning_branch.p",
+      "expected": "accept",
+      "return": 18,
+      "stdout": "",
+      "surface": "core-or-native-intrinsics",
+      "rules": [
+        "OPENC-FLOW-REACHABLE-001"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "cross-cell-ref-aggregate",
+      "input": "struct Pair { i32 x; i32 y; }\nPair p=Pair{x=2,y=3};\nref Pair q=p;\nq.x=9;\np.x\n:quit\n",
+      "stdout": "9\n"
+    },
+    {
+      "id": "no-replay-after-failure",
+      "input": "i32 n=1; io.println(\"once\");\nn=n+1;\nio.println(\"NEVER\"); i32 bad=true;\nn\n:quit\n",
+      "stdout": "once\n2\n",
+      "diagnostics": {
+        "SH28-CHECK": 1
+      }
+    },
+    {
+      "id": "cleanup-reset-and-shutdown",
+      "input": "void bye(){io.println(\"bye\");}\nscope bye(); io.println(\"now\");\ni32 bad=true;\n:reset\nvoid bye(){io.println(\"final\");}\nscope bye();\n:quit\n",
+      "stdout": "now\nbye\nfinal\n",
+      "diagnostics": {
+        "SH28-CHECK": 1
+      }
+    },
+    {
+      "id": "duplicate-no-commit",
+      "input": "i32 x=2;\ni32 x=3;\nx\n:quit\n",
+      "stdout": "2\n",
+      "diagnostics": {
+        "SH28-CHECK": 1
+      }
+    },
+    {
+      "id": "fault-invalidates-until-reset",
+      "input": "i32 x=2;\nx/0\nx\n:reset\n3\n:quit\n",
+      "stdout": "3\n",
+      "diagnostics": {
+        "SH28-RUNTIME": 1,
+        "SH28-SESSION": 1
+      }
+    },
+    {
+      "id": "type-query-no-mutation",
+      "input": "i32 x=2;\n:type x=x+1\nx\n:quit\n",
+      "stdout": "i32\n2\n"
+    },
+    {
+      "id": "cross-cell-move-rejected",
+      "input": "resource R { ptr byte p; } void r_destroy(own R r){}\nR r=R{p=null}; r_destroy(r);\nr_destroy(r);\n:quit\n",
+      "stdout": "",
+      "diagnostics": {
+        "SH28-CHECK": 1
+      }
+    },
+    {
+      "id": "cross-cell-borrow-and-reserved-owner-prevents-move",
+      "input": "resource R { ptr byte p; } void r_destroy(own R r){}\nR r=R{p=null}; scope r_destroy(r);\nref R q=r;\nr_destroy(r);\n:quit\n",
+      "stdout": "",
+      "diagnostics": {
+        "SH28-CHECK": 1
+      }
+    },
+    {
+      "id": "cross-cell-cleanup-borrow-rejects-mutation",
+      "input": "void show(ref i32 x){i32 n=x;io.print(n);}\ni32 x=2;\nscope show(x);\nx=7;\n:reset\n:quit\n",
+      "stdout": "2",
+      "diagnostics": {
+        "SH28-CHECK": 1
+      },
+      "rule": "OPENC-CLEANUP-REF-001"
+    },
+    {
+      "id": "failed-definition-not-visible",
+      "input": "i32 bad=true;\nbad\n:quit\n",
+      "stdout": "",
+      "diagnostics": {
+        "SH28-CHECK": 2
+      }
+    },
+    {
+      "id": "failed-definition-can-redeclare",
+      "input": "i32 bad=true;\n:vars\ni32 bad=7;\nbad\n:quit\n",
+      "stdout": "7\n",
+      "diagnostics": {
+        "SH28-CHECK": 1
+      }
+    },
+    {
+      "id": "type-insertion-old-value",
+      "input": "struct A { i32 x; }\nA a=A{x=7};\nstruct B { i64 y; }\nvoid bump(ref A q){q.x=11;}\na.x\nbump(a);\na.x\n:quit\n",
+      "stdout": "7\n11\n"
+    },
+    {
+      "id": "hypothetical-type-does-not-commit",
+      "input": "struct A { i32 x; }\nA a=A{x=7};\n:type struct Hypothetical { i64 y; } Hypothetical h=Hypothetical{y=99}; h\na.x\nstruct Hypothetical { i32 z; }\na.x=12;\na.x\n:quit\n",
+      "stdout": "Hypothetical\n7\n12\n"
+    },
+    {
+      "id": "slice-backing-alias-after-type-insertion",
+      "input": "i32[3] a={1,2,3};\ni32[] s=a;\nref i32 r=s[1];\nstruct Insert { i64 x; }\nr=9;\na[1]\ns[1]\n:quit\n",
+      "stdout": "9\n9\n"
+    },
+    {
+      "id": "cleanup-once-after-type-insertion",
+      "input": "void bye(){io.println(\"bye\");}\nscope bye();\nstruct Insert { i64 x; }\n:reset\n:quit\n",
+      "stdout": "bye\n"
+    },
+    {
+      "id": "ref-scalar-value-to-io-overload",
+      "input": "void show(ref i32 x){io.print(x);}\ni32 x=2;\nshow(x);\n:quit\n",
+      "stdout": "2"
+    }
+  ]
+}

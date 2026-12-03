@@ -22,9 +22,13 @@ unsafe usize acceptance_validate_conditions(ref IrContext context) {
                     context, node,
                     read_record_field(context.syntax_data, body, 1)
                 );
-                if condition < context.syntax.length && ir_node_type(
-                    context, condition, semantic_type_error()
-                ) != semantic_type_bool() { errors = errors + 1; }
+                if condition < context.syntax.length && resolution_value_read_type(
+                    context.type_data, ir_node_type(context, condition, semantic_type_error()),
+                    semantic_type_bool()
+                ) != semantic_type_bool() {
+                    acceptance_report_node(context, "conditions", "requires_bool", condition);
+                    errors = errors + 1;
+                }
             }
         }
         node_index = node_index + 1;
@@ -85,7 +89,10 @@ unsafe usize acceptance_validate_index_ranges(ref IrContext context) {
                     );
                     if direct_value.valid && direct_value.value > cast(i64,
                         read_record_field(context.type_data, base_type, 2)
-                    ) { errors = errors + 1; }
+                    ) {
+                        acceptance_report_node(context, "index_ranges", "direct_upper_out_of_bounds", direct_upper);
+                        errors = errors + 1;
+                    }
                 }
             }
             if kind == 40 {
@@ -95,12 +102,16 @@ unsafe usize acceptance_validate_index_ranges(ref IrContext context) {
                     read_record_field(context.syntax_data, node, 2) - 1
                 );
                 if base_kind != 10 && base_kind != 11 {
+                    acceptance_report_node(context, "index_ranges", "index_base_type", node);
                     errors = errors + 1;
                 }
                 if index < context.syntax.length &&
                     !acceptance_integer(context, ir_node_type(
                         context, index, semantic_type_error()
-                    )) { errors = errors + 1; }
+                    )) {
+                    acceptance_report_node(context, "index_ranges", "index_requires_integer", index);
+                    errors = errors + 1;
+                }
                 if base_kind == 10 && index < context.syntax.length {
                     ResolutionInteger value = acceptance_integer_value(
                         context, index
@@ -108,10 +119,14 @@ unsafe usize acceptance_validate_index_ranges(ref IrContext context) {
                     if value.valid && (value.value < 0 ||
                         value.value >= cast(i64, read_record_field(
                             context.type_data, base_type, 2
-                        ))) { errors = errors + 1; }
+                        ))) {
+                        acceptance_report_node(context, "index_ranges", "index_out_of_bounds", index);
+                        errors = errors + 1;
+                    }
                 }
             } else {
                 if base_kind != 10 && base_kind != 11 && base_kind != 7 {
+                    acceptance_report_node(context, "index_ranges", "range_base_type", node);
                     errors = errors + 1;
                 }
                 if base_kind == 10 {
@@ -134,7 +149,10 @@ unsafe usize acceptance_validate_index_ranges(ref IrContext context) {
                             );
                             if upper_value.valid && upper_value.value > cast(i64,
                                 read_record_field(context.type_data, base_type, 2)
-                            ) { errors = errors + 1; }
+                            ) {
+                                acceptance_report_node(context, "index_ranges", "upper_out_of_bounds", upper);
+                                errors = errors + 1;
+                            }
                         }
                         upper = upper + 1;
                     }
@@ -187,6 +205,9 @@ unsafe usize acceptance_validate_casts(ref IrContext context) {
             usize source_type = ir_node_type(
                 context, value, semantic_type_error()
             );
+            if kind == 42 {
+                source_type = resolution_value_read_type(context.type_data, source_type, semantic_type_void());
+            }
             usize target_kind = acceptance_kind(context, target);
             usize source_kind = acceptance_kind(context, source_type);
             if kind == 42 {
@@ -197,7 +218,10 @@ unsafe usize acceptance_validate_casts(ref IrContext context) {
                         context.source,
                         read_record_field(context.syntax_data, value, 1),
                         read_record_field(context.syntax_data, value, 2), 46
-                    ) { errors = errors + 1; }
+                    ) {
+                    acceptance_report_node(context, "casts", "fractional_float_to_integer", node);
+                    errors = errors + 1;
+                }
                 if target_kind == 4 && acceptance_integer(
                     context, source_type
                 ) && acceptance_bits(context, target) == 32 {
@@ -206,10 +230,12 @@ unsafe usize acceptance_validate_casts(ref IrContext context) {
                     );
                     if integer.valid && (integer.value > 16777216 ||
                         integer.value < -16777216) {
+                        acceptance_report_node(context, "casts", "integer_to_float_inexact", node);
                         errors = errors + 1;
                     }
                 }
                 if acceptance_integer(context, target) && source_kind == 13 {
+                    acceptance_report_node(context, "casts", "pointer_to_integer", node);
                     errors = errors + 1;
                 }
                 if starts_with_ascii(
@@ -217,21 +243,27 @@ unsafe usize acceptance_validate_casts(ref IrContext context) {
                     read_record_field(context.syntax_data, node, 1),
                     "cast_unchecked"
                 ) && acceptance_integer(context, target) && source_kind == 4 {
+                    acceptance_report_node(context, "casts", "unchecked_float_to_integer", node);
                     errors = errors + 1;
                 }
             } else {
                 if target_kind == 13 && acceptance_integer(
                     context, source_type
-                ) { errors = errors + 1; }
+                ) {
+                    acceptance_report_node(context, "casts", "integer_to_pointer", node);
+                    errors = errors + 1;
+                }
                 if !(target_kind == 13 && source_kind == 13) {
                     bool target_scalar = target_kind == 2 || target_kind == 3 ||
                         target_kind == 4 || target_kind == 6;
                     bool source_scalar = source_kind == 2 || source_kind == 3 ||
                         source_kind == 4 || source_kind == 6;
                     if !target_scalar || !source_scalar {
+                        acceptance_report_node(context, "casts", "reinterpret_non_scalar", node);
                         errors = errors + 1;
                     } else if acceptance_type_size(context, target) !=
                         acceptance_type_size(context, source_type) {
+                        acceptance_report_node(context, "casts", "reinterpret_size", node);
                         errors = errors + 1;
                     }
                 }
@@ -240,7 +272,10 @@ unsafe usize acceptance_validate_casts(ref IrContext context) {
             usize target = ir_resolve_type_node(
                 context, ir_type_ref_within(context, node)
             );
-            if target == semantic_type_void() { errors = errors + 1; }
+            if target == semantic_type_void() {
+                acceptance_report_node(context, "casts", "size_of_void", node);
+                errors = errors + 1;
+            }
         }
         node_index = node_index + 1;
     }

@@ -16,6 +16,7 @@ unsafe bool backend_native_scalar_emit_composite(
         return true;
     }
     if opcode == ir_op_slice_create() {
+        if d_operand_count(context, instruction) != 3 { function.code.ok = false; return true; }
         usize base = d_operand_value(context, instruction, 0);
         usize base_type = native_value_read(function, function.value_types, base);
         usize base_kind = read_record_field(context.type_data, base_type, 0);
@@ -31,7 +32,8 @@ unsafe bool backend_native_scalar_emit_composite(
         x64_cmp_r64_r64(function.code, 0, 10); native_require(function.code, 6);
         x64_binary_r64_r64(function.code, 41, 10, 0);
         x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 10);
-        NativeLayout element = native_layout(context, read_record_field(context.type_data, base_type, 1), 0);
+        NativeLayout element = native_layout(context, native_representation_type(context,
+            read_record_field(context.type_data, base_type, 1)), 0);
         x64_mov_r64_imm64(function.code, 10, cast(u64, element.size));
         x64_emit_u8(function.code, 73); x64_emit_u8(function.code, 15);
         x64_emit_u8(function.code, 175); x64_emit_u8(function.code, 194);
@@ -64,7 +66,8 @@ unsafe bool backend_native_scalar_emit_composite(
         if opcode == ir_op_optional_some() {
             x64_mov_r64_imm64(function.code, 0, cast(u64, 1)); native_store(function, result, 0);
             usize value = d_operand_value(context, instruction, 0);
-            NativeLayout element = native_layout(context, read_record_field(context.type_data, type_id, 1), 0);
+            NativeLayout element = native_layout(context, native_representation_type(context,
+                read_record_field(context.type_data, type_id, 1)), 0);
             native_address(function, result, 10);
             x64_add_r64_imm8(function.code, 10, x64_align_up(1, element.alignment));
             native_address(function, value, 11); native_copy_value(function, element.size);
@@ -91,17 +94,24 @@ unsafe bool backend_native_scalar_emit_composite(
             DBuffer name = d_buffer_create(256);
             d_put_operand_immediate(context, name, instruction, argument);
             if opcode == ir_op_array_create() {
-                NativeLayout element = native_layout(context, read_record_field(context.type_data, type_id, 1), 0);
+                NativeLayout element = native_layout(context, native_representation_type(context,
+                    read_record_field(context.type_data, type_id, 1)), 0);
                 offset = argument * element.size;
             } else { offset = native_field_offset(context, type_id, d_buffer_text(name)); }
             d_buffer_destroy(name);
             if offset == cast(usize, 4294967295) { function.code.ok = false; return true; }
             usize value = d_operand_value(context, instruction, argument);
             usize member_type = native_value_read(function, function.value_types, value);
+            if c_type_is_reference(context, member_type) {
+                usize referent_type = native_representation_type(context,
+                    read_record_field(context.type_data, member_type, 1));
+                if !native_scalar_type(context, referent_type) &&
+                    !semantic_type_resource(context.type_data, referent_type) { member_type = referent_type; }
+            }
             if opcode == ir_op_array_create() {
                 NativeLayout member = native_layout(context, member_type, 0);
-                NativeLayout element = native_layout(context,
-                    read_record_field(context.type_data, type_id, 1), 0);
+                NativeLayout element = native_layout(context, native_representation_type(context,
+                    read_record_field(context.type_data, type_id, 1)), 0);
                 if !member.valid || !element.valid || element.size == 0 ||
                     member.size > element.size || offset > result_layout.size ||
                     member.size > result_layout.size - offset {
@@ -140,7 +150,8 @@ unsafe bool backend_native_scalar_emit_composite(
         if base_kind == 10 || base_kind == 11 {
             native_sequence_address(context, function, base, base_type, 11);
             native_load(function, d_operand_value(context, instruction, 1), 0);
-            NativeLayout element = native_layout(context, read_record_field(context.type_data, base_type, 1), 0);
+            NativeLayout element = native_layout(context, native_representation_type(context,
+                read_record_field(context.type_data, base_type, 1)), 0);
             x64_mov_r64_imm64(function.code, 10, cast(u64, element.size));
             x64_emit_u8(function.code, 73); x64_emit_u8(function.code, 15);
             x64_emit_u8(function.code, 175); x64_emit_u8(function.code, 194);

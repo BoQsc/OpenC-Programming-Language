@@ -17,9 +17,9 @@ unsafe NodeResult parse_switch_statement(
     context.loop_depth = context.loop_depth + 1;
     while !parser_at_end(context) && !parser_check(context, "}") {
         if parser_match(context, "case") {
+            usize case_begin = previous_token(context);
             parse_control_condition(context);
             NodeResult case_body = parse_block(context);
-            usize case_begin = previous_token(context);
             make_node(
                 context, 18,
                 token_start(context, case_begin),
@@ -29,10 +29,12 @@ unsafe NodeResult parse_switch_statement(
                 )
             );
         } else if parser_match(context, "default") {
+            usize default_begin = previous_token(context);
             NodeResult default_body = parse_block(context);
             make_node(
-                context, 19,
-                default_body.start, default_body.length
+                context, 19, token_start(context, default_begin),
+                combined_length(token_start(context, default_begin),
+                    default_body.start, default_body.length)
             );
         } else {
             parser_error(context, 26, current_token(context));

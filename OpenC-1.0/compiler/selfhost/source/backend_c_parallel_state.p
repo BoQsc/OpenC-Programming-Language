@@ -35,6 +35,8 @@ unsafe IrContext c_parallel_base(ref IrContext base) {
     worker.native_layout_state_cache = base.native_layout_state_cache;
     worker.suppress_acceptance_diagnostics =
         base.suppress_acceptance_diagnostics;
+    worker.acceptance_diagnostic_sink = base.acceptance_diagnostic_sink;
+    worker.tooling_entry_symbol = base.tooling_entry_symbol;
     worker.profile_type_queries_enabled =
         base.profile_type_queries_enabled;
     return worker;
@@ -241,13 +243,11 @@ unsafe CParallelChunk c_native_source_chunk(
     // attempted append for the result check below before any shared write.
     chunk.base.types.capacity = base.types.length;
 
-    usize export_bytes = (base.symbols.length + 1) * size_of(usize);
+    usize export_bytes = base.symbols.length + 1;
     chunk.owned_export_cache = memory.alloc(export_bytes);
     usize symbol = 0;
     while symbol <= base.symbols.length {
-        write_usize(
-            chunk.owned_export_cache, symbol * size_of(usize), 0
-        );
+        *(chunk.owned_export_cache + symbol) = cast(byte, 0);
         symbol = symbol + 1;
     }
     chunk.base.symbol_export_cache = ir_pointer_alias(

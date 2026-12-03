@@ -70,11 +70,28 @@ unsafe void native_scope_call(ref IrContext context, ref NativeFunction function
         usize value = d_operand_value(context, instruction, argument);
         usize type_id = native_value_read(function, function.value_types, value);
         usize parameter = c_call_parameter(context, instruction, argument);
+        if parameter >= context.symbols.length { function.code.ok = false; return; }
+        usize expected = read_record_field(context.symbol_data, parameter, 4);
+        bool reference = c_type_is_reference(context, type_id);
+        bool borrowed = c_type_is_reference(context, expected) ||
+            read_record_field(context.detail_data, parameter, 3) == 1;
         bool owned_address = parameter < context.symbols.length &&
             d_parameter_owned(context, parameter) && !c_type_is_pointer_like(context,
-                read_record_field(context.symbol_data, parameter, 4));
-        if native_indirect_aggregate(context, type_id) || owned_address {
-            native_address(function, value, 0);
+                expected);
+        if borrowed {
+            // Borrow-mode IR carries the original lvalue address, including
+            // address-of results whose type is a raw pointer to that lvalue.
+            native_value_address(context, function, value, 0);
+        } else if reference && !native_indirect_aggregate(context, expected) {
+            native_value_address(context, function, value, 11);
+            if native_scalar_type(context, expected) {
+                native_indirect(context, function, expected, false);
+            } else {
+                NativeLayout layout = native_layout(context, expected, 0);
+                native_small_aggregate_bits(context, function, layout.size);
+            }
+        } else if native_indirect_aggregate(context, type_id) || owned_address || reference {
+            native_output_address(context, function, value, 0);
         }
         else { native_load(function, value, 0); }
         x64_mov_memory_r64(function.code, 4, argument * 8, 0);
@@ -84,6 +101,16 @@ unsafe void native_scope_call(ref IrContext context, ref NativeFunction function
     x64_mov_r64_memory(function.code, 2, 4, 8);
     x64_mov_r64_memory(function.code, 8, 4, 16);
     x64_mov_r64_memory(function.code, 9, 4, 24);
+    argument = 0;
+    while argument < count && argument < 4 {
+        usize parameter = c_call_parameter(context, instruction, argument);
+        usize expected = read_record_field(context.symbol_data, parameter, 4);
+        if native_float_type(context, expected) {
+            x64_mov_r64_memory(function.code, 0, 4, argument * 8);
+            x64_movq_xmm_r64(function.code, argument, 0);
+        }
+        argument = argument + 1;
+    }
     x64_call_symbol(function.code, target, 0);
 }
 
@@ -115,6 +142,25 @@ unsafe void native_checked_require(
     native_scope_cleanup(context, function, instruction);
     x64_call_symbol(function.code, cast(usize, 4294967295), 0);
     native_skip_end(function.code, satisfied);
+}
+
+// One cold pad per frame serves all checked operations and caller unwinding.
+// The shared dispatcher restores this frame's original RSP before entering.
+unsafe void native_checked_cleanup_pad(
+    ref IrContext context, ref NativeFunction function
+) {
+    usize landing = function.code.bytes.length;
+    native_scope_cleanup(context, function, context.instructions.length);
+    // Abandon this failed invocation and continue at its caller's cleanup
+    // pad. No normal return, result store, or post-failure statement executes.
+    x64_mov_r64_memory(function.code, 10, 4, function.frame_size);
+    x64_add_rsp(function.code, function.frame_size + 8);
+    x64_push_r64(function.code, 10);
+    x64_jump_symbol(function.code, cast(usize, 4294967295), 0);
+    // The image dispatcher locates this offset using the function's .pdata
+    // range. It never interprets foreign code or changes nonvolatile registers.
+    x64_emit_u64(function.code, cast(u64, 1329812814));
+    x64_emit_u64(function.code, cast(u64, landing));
 }
 
 struct NativeInteger {

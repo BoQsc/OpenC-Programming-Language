@@ -475,7 +475,7 @@ unsafe usize resolution_function_for_node(
     usize source_record
 ) {
     usize function = resolution_smallest_parent(
-        syntax_data, syntax, node, 2, 0, 0
+        syntax_data, syntax, node, 2, 999, 998
     );
     return resolution_find_owner_symbol(
         symbol_data, detail_data, symbols,

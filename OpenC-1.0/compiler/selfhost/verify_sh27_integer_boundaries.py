@@ -29,12 +29,13 @@ def execute(binary: Path) -> dict[str, object]:
     )
 
 
-def compact_oracle_compiler(compiler: Path, root: Path) -> tuple[Path, dict[str, object]]:
+def compact_oracle_compiler(compiler: Path, root: Path, source_project: Path | None = None) -> tuple[Path, dict[str, object]]:
     """Build the same source with compact emission disabled as a detecting oracle."""
-    canonical = ROOT / "compiler/selfhost"
+    project_input = (source_project or ROOT / "compiler/selfhost/openc.project.json").resolve(strict=True)
+    canonical = project_input.parent
     source_root = root / "oracle-source"
     source_root.mkdir(exist_ok=False)
-    manifest = json.loads((canonical / "openc.project.json").read_text(encoding="utf-8"))
+    manifest = json.loads(project_input.read_text(encoding="utf-8"))
     original_hashes = {}
     for name in manifest["modules"]["openc.selfhost.main"]:
         original = canonical / name
@@ -42,7 +43,8 @@ def compact_oracle_compiler(compiler: Path, root: Path) -> tuple[Path, dict[str,
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(original, destination)
         original_hashes[name] = sha256(original)
-    changed = source_root / "source/backend_c_project.p"
+    changed = source_root / next(name for name in manifest["modules"]["openc.selfhost.main"]
+                                 if Path(name).name == "backend_c_project.p")
     text = changed.read_text(encoding="utf-8")
     marker = "context.native_compact_updates = timings.emission_mode == 2;"
     if text.count(marker) != 1:
@@ -60,6 +62,7 @@ def compact_oracle_compiler(compiler: Path, root: Path) -> tuple[Path, dict[str,
         max_captured_output_bytes=2*MIB, timeout_seconds=180)
     passed = measurement["exit_code"] == 0 and not measurement["memory_limit_exceeded"] and not measurement["timed_out"] and not measurement["stdout_truncated"] and not measurement["stderr_truncated"] and binary.is_file()
     record = {"status": "PASS" if passed else "FAIL", "measurement": measurement,
+        "source_project": str(project_input), "source_project_sha256": sha256(project_input),
         "compiler_sha256": sha256(compiler), "source_sha256": original_hashes,
         "oracle_source_sha256": sha256(changed),
         "oracle_compiler_sha256": sha256(binary) if binary.is_file() else None}
@@ -69,15 +72,16 @@ def compact_oracle_compiler(compiler: Path, root: Path) -> tuple[Path, dict[str,
     return binary, record
 
 
-def verify_compact_updates(compiler: Path, baseline: Path | None, runs: Path) -> dict[str, object]:
+def verify_compact_updates(compiler: Path, baseline: Path | None, runs: Path, *, current_cleanup: bool = False,
+                           source_project: Path | None = None) -> dict[str, object]:
     repo = ROOT.parent
-    b = ROOT / "compiler/selfhost"
+    b = source_project.parent if source_project else ROOT / "compiler/selfhost"
     root = runs / "compact-updates"
     root.mkdir(exist_ok=False)
     candidate = compiler
     oracle_record = None
     if baseline is None:
-        baseline, oracle_record = compact_oracle_compiler(compiler, root)
+        baseline, oracle_record = compact_oracle_compiler(compiler, root, source_project)
     else:
         baseline = baseline.resolve(strict=True)
     types={'i8':(-128,127),'u8':(0,255),'i16':(-32768,32767),'u16':(0,65535),'i32':(-2147483648,2147483647),'u32':(0,4294967295),'i64':(-9223372036854775808,9223372036854775807),'u64':(0,18446744073709551615),'isize':(-9223372036854775808,9223372036854775807),'usize':(0,18446744073709551615)}
@@ -126,11 +130,18 @@ def verify_compact_updates(compiler: Path, baseline: Path | None, runs: Path) ->
         usize value = 0; value = value + 2; return 0;
     }
     ''',70,False)
+    if current_cleanup:
+        # SH28 implements this scope cleanup natively. Requiring the historical
+        # target-fault fallback would reject that supported behavior. Keep the
+        # old expectation by default for SH27, and retain the other three
+        # noncompact fallback byte-equality controls in both modes.
+        source, _, _ = cases.pop('compatibility_fallback')
+        cases['scope_cleanup_compact_update'] = (source, 0, True)
     for n,(low,high) in types.items():
      for suffix,initial,op in (('overflow',high,'+'),('underflow',low,'-')):
       cases[n+'_'+suffix]=(f'i32 main() {{ {n} value = {initial}; value = value {op} 1; return 0; }}\n',70,True)
-    report={'schema':'openc.sh27.compact_update_boundaries.v1','status':'INCOMPLETE','baseline_sha256':sha256(baseline),'candidate_sha256':sha256(candidate),'cases':{}}
-    compiler_manifest = json.loads((b / 'openc.project.json').read_text())
+    report={'schema':'openc.sh27.compact_update_boundaries.v1','status':'INCOMPLETE','baseline_sha256':sha256(baseline),'candidate_sha256':sha256(candidate),'cases':{},'cleanup_contract':'SH28 native scope cleanup' if current_cleanup else 'SH27 compatibility fallback'}
+    compiler_manifest = json.loads((source_project or b / 'openc.project.json').read_text())
     for name, (source, expected, compact) in cases.items():
         folder = root / name
         folder.mkdir(exist_ok=False)
@@ -205,6 +216,8 @@ def main() -> int:
     parser.add_argument("--compiler", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline-compiler", type=Path, help="optional pre-cut differential compiler; otherwise build the source with compact emission disabled")
+    parser.add_argument("--current-cleanup", action="store_true", help="require implemented SH28 scope cleanup instead of the historical SH27 target-fault fallback")
+    parser.add_argument("--source-project", type=Path, help="exact candidate build snapshot used for the uncompacted oracle")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     output = args.output.resolve()
@@ -242,7 +255,8 @@ def main() -> int:
             "serial_adaptive_binary_exact": len(hashes) == 1,
             "passed": passed_case, "samples": samples,
         }
-    compact = verify_compact_updates(compiler, args.baseline_compiler, runs)
+    compact = verify_compact_updates(compiler, args.baseline_compiler, runs, current_cleanup=args.current_cleanup,
+                                     source_project=args.source_project.resolve(strict=True) if args.source_project else None)
     passed = all(case["passed"] for case in cases.values()) and compact["status"] == "PASS"
     report = {
         "schema": "openc.sh27.integer_boundaries.v1",

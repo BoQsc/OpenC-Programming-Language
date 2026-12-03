@@ -13,6 +13,15 @@ optional future target work.
 
 ## Critical-path priority
 
+SH-28 is the selected next milestone: **single-binary OpenC workbench**.
+Its complete executable must compile and create programs, execute scripts,
+evaluate code and retain REPL sessions, with both a terminal text interface
+and a native graphical window. The owner selected a 10 MiB executable target
+and a hard 12 MiB ceiling. Required content is embedded for offline copied-alone
+use. Implementation and parallel verification are underway; the scope, architecture,
+parallel workstreams and end-to-end gates are recorded in
+[SH28_SINGLE_BINARY_WORKBENCH_PLAN.md](../SH28_SINGLE_BINARY_WORKBENCH_PLAN.md).
+
 SH-27 completed (2026-11-02): released compiler `7c6f7bba...` combines compact checked
 native updates with early owned compiler-identity hashing. The cold-build
 architecture wins both planned hosted comparisons above noise. Full native
@@ -43,12 +52,12 @@ production-performance milestone. Windows concepts remain outside Core, and
 Linux/freestanding remain nonblocking targets. The architecture is in
 `compiler/design/WINDOWS_NATIVE_INDEPENDENCE.md`.
 
-The remaining SH-27 engineering work has an ordered implementation and
-closure checklist in
+The completed SH-27 engineering work retains its ordered implementation and
+closure evidence in
 [`compiler/selfhost/SH27_EXECUTION_PLAN.md`](compiler/selfhost/SH27_EXECUTION_PLAN.md),
 with measurement history and redesign rationale in
 [`compiler/selfhost/SH27_COMPLETION_ROADMAP.md`](compiler/selfhost/SH27_COMPLETION_ROADMAP.md).
-The broad candidate results and immediate next cuts are indexed in
+The historical candidate results and architectural decisions are indexed in
 [`compiler/selfhost/SH27_CANDIDATE_PORTFOLIO.md`](compiler/selfhost/SH27_CANDIDATE_PORTFOLIO.md).
 The new branch-batch workflow enforces a gain on commit-triggered runs, but
 that screen is not the final 1.25x C/D target; the full clean comparator and

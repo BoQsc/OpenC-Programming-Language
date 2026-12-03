@@ -29,7 +29,10 @@ unsafe usize acceptance_validate_function(
     bool function_unsafe = acceptance_prefix_has(
         context, function_node, "unsafe"
     );
-    if !function_unsafe && !acceptance_function_has_guard(
+    // Script top-level execution is not a callable safe wrapper. Its explicit
+    // unsafe regions still pass through the ordinary lexical flow checks.
+    bool tooling_entry = context.tooling_entry_symbol == function_symbol + 1 && context.source_record == 0;
+    if !function_unsafe && !tooling_entry && !acceptance_function_has_guard(
         context, function_node
     ) && acceptance_function_calls_unsafe(context, function_node) {
         acceptance_report_node(
@@ -65,7 +68,8 @@ unsafe usize acceptance_validate_function(
         }
         parameter_index = parameter_index + 1;
     }
-    return errors;
+    Sh28Reachability reachability = sh28_reachable_block(context, body);
+    return errors + reachability.errors;
 }
 
 unsafe usize acceptance_validate_returns(ref IrContext context) {

@@ -47,12 +47,12 @@ export status read_text(text path, out text value) {
     scope close(file);
 
     memory.Bytes bytes;
-    status read = read_all(ref file, out bytes);
+    status read = read_all(file, out bytes);
     if !read.ok {
         return read;
     }
     scope memory.bytes_destroy(bytes);
-    return text.decode_utf8(ref bytes, out value);
+    return text.decode_utf8(bytes, out value);
 }
 
 export status write_text(text path, text value) {
@@ -63,11 +63,11 @@ export status write_text(text path, text value) {
     }
     scope close(file);
 
-    status written = write_all(ref file, value);
+    status written = write_all(file, value);
     if !written.ok {
         return written;
     }
-    return flush(ref file);
+    return flush(file);
 }
 
 export unsafe status write_bytes(

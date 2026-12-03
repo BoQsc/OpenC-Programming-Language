@@ -120,10 +120,21 @@ unsafe usize ir_indexed_call_selection(
                 usize parameter_type = read_record_field(
                     context.symbol_data, parameter, 4
                 );
+                bool argument_out = argument_node < context.syntax.length &&
+                    read_record_field(context.syntax_data, argument_node, 0) == 51;
+                if argument_out != (read_record_field(context.detail_data, parameter, 3) == 1) { valid = false; }
+                if read_record_field(context.type_data, argument_type, 0) == 12 &&
+                    read_record_field(context.type_data, parameter_type, 0) != 12 {
+                    if semantic_type_resource(context.type_data, read_record_field(context.type_data, argument_type, 1)) ||
+                        flow_field_declaration_owned(context.project_source, context.project_root, context.source_data,
+                            context.symbol_data, context.detail_data, parameter) { valid = false; }
+                }
+                argument_type = resolution_value_read_type(context.type_data, argument_type, parameter_type);
+                parameter_type = resolution_unqualified_value_type(context.type_data, parameter_type);
                 if argument_type != parameter_type {
                     if resolution_lossless(
                         context.type_data, argument_type, parameter_type
-                    ) { conversions = conversions + 1; }
+                    ) { conversions = 1; }
                     else { valid = false; }
                 }
                 argument = argument + 1;
@@ -218,6 +229,24 @@ unsafe usize ir_select_call(ref IrContext context, usize call) {
             context.module_index, context.source_record,
             call, context.source
         );
+        if selected < context.symbols.length && read_record_field(context.symbol_data, selected, 0) == resolution_symbol_function() {
+            usize declared = selected;
+            usize candidate = 0; usize matches = 0;
+            text declaration_source;
+            status loaded = project_read_source_record(context.project_source, context.project_root, context.source_data,
+                read_record_field(context.symbol_data, declared, 1), out declaration_source);
+            if loaded.ok {
+                while candidate < context.symbols.length {
+                    if read_record_field(context.symbol_data, candidate, 0) == resolution_symbol_function() &&
+                        read_record_field(context.detail_data, candidate, 0) == read_record_field(context.detail_data, declared, 0) &&
+                        resolution_symbol_name_equals(context.project_source, context.project_root, context.source_data,
+                            context.symbol_data, candidate, declaration_source, read_record_field(context.symbol_data, declared, 2),
+                            read_record_field(context.symbol_data, declared, 3)) { matches = matches + 1; }
+                    candidate = candidate + 1;
+                }
+                if matches > 1 { selected = context.symbols.length; }
+            }
+        }
     }
     // A failed overload/name selection can be transient while the fused pass
     // changes source/function context and completes argument indexing. Keep

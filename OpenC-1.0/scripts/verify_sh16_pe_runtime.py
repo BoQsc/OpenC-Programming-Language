@@ -239,7 +239,10 @@ def main() -> int:
         type=Path,
         default=ROOT / "build-output/selfhost-sh16/final/sh16-verification.json",
     )
+    parser.add_argument("--current-runtime", action="store_true",
+                        help="SH28 runtime: exact extended imports and location-independent TLS relocation coverage")
     args = parser.parse_args()
+    expected_imports = EXPECTED_IMPORTS + (["CreateDirectoryW", "SetFilePointerEx"] if args.current_runtime else [])
     compiler = args.compiler.resolve()
     source = args.source.resolve()
     output = args.output.resolve()
@@ -356,14 +359,16 @@ def main() -> int:
             "subsystem_is_only_console_gui_header_difference": len(console.data) == len(gui.data)
             and sum(left != right for left, right in zip(console.data, gui.data)) == 1,
             "only_documented_kernel32_imported": list(imports) == ["KERNEL32.dll"],
-            "complete_expected_import_set": flattened_imports == EXPECTED_IMPORTS,
+            "complete_expected_import_set": flattened_imports == expected_imports,
             "no_crt_imports": not any(
                 name.lower().startswith(FORBIDDEN_CRT_PREFIXES) for name in imports
             ),
             "import_and_iat_directories_present": console.directories[1][1] == 40
-            and console.directories[12][1] == (len(EXPECTED_IMPORTS) + 1) * 8,
+            and console.directories[12][1] == (len(expected_imports) + 1) * 8,
             "active_dir64_base_relocations": relocations
-            == [(10, 0x2580), (10, 0x2588), (10, 0x2590), (10, 0x3018)],
+            == ([(10, tls_rva), (10, tls_rva + 8), (10, tls_rva + 16),
+                 (10, section_map[".data"].rva + 24)] if args.current_runtime else
+                [(10, 0x2580), (10, 0x2588), (10, 0x2590), (10, 0x3018)]),
             "tls_directory_complete": tls
             == {
                 "start_raw_data": console.image_base + 0x6000,

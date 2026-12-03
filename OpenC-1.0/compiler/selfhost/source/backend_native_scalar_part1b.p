@@ -76,6 +76,9 @@ unsafe usize native_skip(ref X64Code code, usize condition) {
 }
 
 unsafe void native_skip_end(ref X64Code code, usize offset) {
+    if !code.ok || offset > code.bytes.length || code.bytes.length - offset < 4 {
+        code.ok = false; return;
+    }
     x64_patch_u32(code, offset, cast(u32, code.bytes.length - offset - 4));
 }
 
@@ -141,13 +144,16 @@ unsafe void native_normalize(ref IrContext context, ref NativeFunction function,
     usize kind = read_record_field(context.type_data, type_id, 0);
     usize bits = read_record_field(context.type_data, type_id, 3);
     if kind == 6 { bits = 8; }
+    // Foreign out bool stores update one byte. Its padded local frame slot can
+    // retain unrelated upper bytes, just like narrow integer out parameters.
+    if kind == 5 { bits = 8; }
     if bits == 0 || bits >= 64 { return; }
     if kind == 2 {
         x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 193);
         x64_emit_u8(function.code, 224); x64_emit_u8(function.code, 64 - bits);
         x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 193);
         x64_emit_u8(function.code, 248); x64_emit_u8(function.code, 64 - bits);
-    } else if kind == 3 || kind == 6 {
+    } else if kind == 3 || kind == 5 || kind == 6 {
         x64_mov_r64_imm64(function.code, 10, (cast(u64, 1) << bits) - cast(u64, 1));
         x64_binary_r64_r64(function.code, 33, 0, 10);
     }

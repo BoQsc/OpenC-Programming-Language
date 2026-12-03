@@ -117,7 +117,10 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
         // The default policy keeps tiny projects serial and caps the input
         // size on which it will duplicate native worker state. Four chunks
         // target substantial multi-file work; two cover the middle range.
-        if sources.length >= 4 && total_source_length >= 196608 &&
+        // Each flow worker retains private indexes and parse scratch. Bound
+        // concurrency for projects with hundreds of units so their live set
+        // stays inside the same 64 MiB compiler working-set contract.
+        if sources.length >= 4 && sources.length <= 256 && total_source_length >= 196608 &&
             total_source_length <= 3145728 {
             artifact_options.source_chunks = 4;
         } else if sources.length >= 2 &&
@@ -149,7 +152,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     DBuffer project_cache_key = DBuffer{
         data = null, length = 0, capacity = 0, ok = true
     };
-    scope d_buffer_destroy(project_cache_key);
+    ptr byte project_cache_key_cleanup_owner = reinterpret(ptr byte, &project_cache_key); scope d_buffer_destroy_owner(project_cache_key_cleanup_owner);
     if c_backend && validate_semantics && timings.emission_mode == 2 &&
         artifact_options.kind == native_artifact_module_coff_set() &&
         (artifact_options.source_chunks == 1 ||
@@ -210,10 +213,14 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     };
     ptr byte type_data = memory.alloc(types.capacity * record_stride());
     scope memory.free(type_data);
-    ptr byte symbol_data = memory.alloc(symbols.capacity * record_stride());
-    scope memory.free(symbol_data);
-    ptr byte detail_data = memory.alloc(symbols.capacity * record_stride());
-    scope memory.free(detail_data);
+    DBuffer symbol_arena = d_buffer_create(symbols.capacity * record_stride());
+    ptr byte symbol_arena_owner = reinterpret(ptr byte, &symbol_arena);
+    scope d_buffer_destroy_owner(symbol_arena_owner);
+    ptr byte symbol_data = symbol_arena.data;
+    DBuffer detail_arena = d_buffer_create(symbols.capacity * record_stride());
+    ptr byte detail_arena_owner = reinterpret(ptr byte, &detail_arena);
+    scope d_buffer_destroy_owner(detail_arena_owner);
+    ptr byte detail_data = detail_arena.data;
     // Flow diagnostics are needed only through validation. Do not keep this
     // source-sized arena live during native emission and its worker copies.
     ptr byte error_data = null;
@@ -443,6 +450,19 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     }
     timings.resolution_ms =
         process.monotonic_milliseconds() - phase_started;
+    // Resolution has collected every global, parameter and local symbol.
+    // Later phases only read these records. Release the conservative source-
+    // sized spare capacity before validation and parallel emission coexist.
+    usize frozen_symbol_bytes = (symbols.length + 1) * record_stride();
+    ptr byte frozen_symbols = memory.alloc(frozen_symbol_bytes);
+    ptr byte frozen_details = memory.alloc(frozen_symbol_bytes);
+    text.copy_utf8_unchecked(frozen_symbols, text.from_utf8(symbol_data, frozen_symbol_bytes));
+    text.copy_utf8_unchecked(frozen_details, text.from_utf8(detail_data, frozen_symbol_bytes));
+    memory.free(symbol_arena.data); memory.free(detail_arena.data);
+    symbol_arena.data = frozen_symbols; detail_arena.data = frozen_details;
+    symbol_arena.capacity = frozen_symbol_bytes; detail_arena.capacity = frozen_symbol_bytes;
+    symbol_data = frozen_symbols; detail_data = frozen_details;
+    symbols.capacity = symbols.length + 1;
     if frontend.saved.data != null {
         d_buffer_destroy(frontend.saved);
         frontend.saved = DBuffer{data = null, length = 0, capacity = 0, ok = true};
@@ -974,7 +994,8 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                 profile_type_assignment_uncached = 0,
                 profile_type_call_uncached = 0,
                 profile_type_other_uncached = 0,
-                suppress_acceptance_diagnostics = false
+                suppress_acceptance_diagnostics = false,
+        acceptance_diagnostic_sink = null, tooling_entry_symbol = 0
             };
             ir_initialize_local_values(context);
             usize node = 0;

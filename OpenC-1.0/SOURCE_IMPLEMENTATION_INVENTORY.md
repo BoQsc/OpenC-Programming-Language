@@ -29,6 +29,14 @@ first-party editor, resilience, deterministic VSIX, clean-profile validation,
 and finalization gates. SH-26 adds hash-locked GitHub publication evidence;
 SH-27 adds bounded public-asset verification and production-performance plans.
 
+The authored SH-28 sources add the embedded content provider and deterministic
+compressed bundle, project templates, synchronized process-owned content cache,
+script/evaluation/session implementation, editor/terminal and native window
+hosts, and shared Win64 bridges. The source contract records the generated bundle
+units, their generator and manifest, build/size helpers, and verification tools.
+This registration is structural inventory evidence; it does not claim that the
+complete SH-28 workbench or its release qualification has finished.
+
 ## Legacy bootstrap and comparison material
 
 The earlier D implementation under `compiler/source/` and
@@ -94,3 +102,19 @@ SOURCE_COMPLETENESS_REPORT.json
 These records establish source presence only. They do not establish
 compilation, execution, conformance, platform correctness, or release
 readiness. Those claims require the separate executed evidence.
+
+While SH-28 source integration is active, inventory hashes are **draft working-tree
+snapshots**, not release hash pins. Refresh them after compiler integration is
+finished, immediately before freezing qualification inputs. The raw workspace
+SHA-256 is retained alongside `canonical_lf_sha256`; the latter explicitly
+accounts for Git CRLF/LF checkout conversion in source-eligibility checks.
+The final qualification fingerprint still hashes every actual checkout byte.
+
+`compiler/selfhost/verify_sh28_source_inventory.py` checks SH-28 coverage and
+the explicit `compiler/selfhost/SH28_SOURCE_RELEASE_ADDITIONS.tsv` integration
+list. `register_sh28_sources.py` refreshes the contract, release-plan membership
+and hashes without editing the canonical compiler project. Use `--require-plan`
+as the eligibility gate. It rejects missing canonical module registrations,
+missing release inputs and stale source-content hashes. The inventory check
+never edits that plan. Source presence remains separate from execution and
+release qualification; see `docs/SH28_QUALIFICATION.md`.

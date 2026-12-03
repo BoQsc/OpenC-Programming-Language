@@ -122,10 +122,23 @@ unsafe ResolutionCallSelection resolution_select_call(
                 usize parameter_type = read_record_field(
                     symbol_data, parameter, 4
                 );
+                usize mode_token = semantic_token_at_or_after(token_data, tokens, read_record_field(argument_data, argument, 0));
+                bool argument_out = mode_token < tokens.length && span_equals_ascii(source,
+                    read_record_field(token_data, mode_token, 1), read_record_field(token_data, mode_token, 2), "out");
+                if argument_out != (read_record_field(detail_data, parameter, 3) == 1) { valid = false; }
+                if read_record_field(type_data, argument_type, 0) == 12 &&
+                    read_record_field(type_data, parameter_type, 0) != 12 {
+                    if semantic_type_resource(type_data, read_record_field(type_data, argument_type, 1)) ||
+                        flow_field_declaration_owned(project_source, project_root, source_data, symbol_data, detail_data, parameter) {
+                        valid = false;
+                    }
+                }
+                argument_type = resolution_value_read_type(type_data, argument_type, parameter_type);
+                parameter_type = resolution_unqualified_value_type(type_data, parameter_type);
                 if argument_type != parameter_type {
                     if resolution_lossless(
                         type_data, argument_type, parameter_type
-                    ) { conversions = conversions + 1; }
+                    ) { conversions = 1; }
                     else { valid = false; }
                 }
                 argument = argument + 1;

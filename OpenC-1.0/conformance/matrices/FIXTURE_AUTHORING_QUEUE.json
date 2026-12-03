@@ -1787,7 +1787,8 @@
       "authoring_status": "AUTHORED",
       "execution_status": "PASS_WINDOWS_X86_64_RC9",
       "fixtures": [
-        "diagnostic/critical_unreachable_statement"
+        "diagnostic/critical_unreachable_statement",
+        "invalid/flow_unreachable_after_return"
       ],
       "required_fixture_kinds": [
         "source-invalid",
@@ -4394,7 +4395,7 @@
       "authoring_status": "AUTHORED",
       "execution_status": "PASS_WINDOWS_X86_64_RC9",
       "fixtures": [
-        "invalid/flow_unreachable_after_return"
+        "valid/flow_out_early_return"
       ],
       "required_fixture_kinds": [
         "source-invalid",

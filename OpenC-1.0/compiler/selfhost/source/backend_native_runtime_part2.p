@@ -119,45 +119,12 @@ unsafe void native_create_directory(
     native_skip_end(function.code, finished);
 }
 
-// RDX=data and R8=byte count. Handle and cursor survive partial writes and
-// volatile-register clobbers in frame-local runtime scratch slots.
+// One shared UTF-8/UTF-16 output routine per linked image/object. The runtime
+// owns its own frame; callers provide RDX=data, R8=bytes, RCX=stderr flag.
 unsafe void native_write_console(ref NativeFunction function, bool error_stream) {
-    x64_mov_memory_r64(function.code, 4, 160, 2);
-    x64_mov_memory_r64(function.code, 4, 168, 8);
-    u64 handle = pe32_u64_minus_eleven();
-    if error_stream { handle = handle - cast(u64, 1); }
-    x64_mov_r64_imm64(function.code, 1, handle);
-    native_import(function, 8);
-    x64_mov_memory_r64(function.code, 4, 176, 0);
-    usize loop_start = function.code.bytes.length;
-    x64_mov_r64_memory(function.code, 8, 4, 168);
-    x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133);
-    x64_emit_u8(function.code, 192);
-    usize done = native_skip(function.code, 4);
-    x64_mov_r64_imm64(function.code, 10, cast(u64, 1048576));
-    x64_cmp_r64_r64(function.code, 8, 10);
-    usize small = native_skip(function.code, 6);
-    x64_mov_r64_r64(function.code, 8, 10); native_skip_end(function.code, small);
-    x64_mov_r64_memory(function.code, 1, 4, 176);
-    x64_mov_r64_memory(function.code, 2, 4, 160);
-    x64_emit_rex(function.code, true, 9, 0, 4); x64_emit_u8(function.code, 141);
-    x64_emit_memory_modrm(function.code, 9, 4, 184);
-    x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
-    x64_mov_memory_r64(function.code, 4, 184, 0);
-    x64_mov_memory_r64(function.code, 4, 32, 0);
-    native_import(function, 14); native_runtime_nonzero(function);
-    x64_mov_r64_memory(function.code, 0, 4, 184); native_runtime_nonzero(function);
-    x64_mov_r64_memory(function.code, 10, 4, 168);
-    x64_cmp_r64_r64(function.code, 0, 10); native_require(function.code, 6);
-    x64_binary_r64_r64(function.code, 41, 10, 0);
-    x64_mov_memory_r64(function.code, 4, 168, 10);
-    x64_mov_r64_memory(function.code, 10, 4, 160);
-    x64_add_r64_r64(function.code, 10, 0);
-    x64_mov_memory_r64(function.code, 4, 160, 10);
-    usize repeat = native_jump(function.code);
-    x64_patch_u32(function.code, repeat, cast(u32, cast(u64, 4294967296) -
-        cast(u64, repeat + 4 - loop_start)));
-    native_skip_end(function.code, done);
+    usize channel = 0; if error_stream { channel = 1; }
+    x64_mov_r64_imm64(function.code, 1, cast(u64, channel));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
 }
 
 unsafe void native_stack_address(
@@ -194,21 +161,21 @@ unsafe void native_process_failure_outputs(
         output_operand = 3;
     }
     usize exit_value = d_operand_value(context, instruction, exit_operand);
-    native_output_address(function, exit_value, 11);
+    native_output_address(context, function, exit_value, 11);
     x64_mov_r64_imm64(function.code, 0, ~cast(u64, 0));
     x64_mov_memory_r64(function.code, 11, 0, 0);
     usize output_value = d_operand_value(context, instruction, output_operand);
-    native_output_address(function, output_value, 11);
+    native_output_address(context, function, output_value, 11);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
     x64_mov_memory_r64(function.code, 11, 0, 0);
     x64_mov_memory_r64(function.code, 11, 8, 0);
     if d_operand_count(context, instruction) == 6 {
         usize private_value = d_operand_value(context, instruction, 4);
-        native_output_address(function, private_value, 11);
+        native_output_address(context, function, private_value, 11);
         x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
         x64_mov_memory_r64(function.code, 11, 0, 0);
         usize working_set_value = d_operand_value(context, instruction, 5);
-        native_output_address(function, working_set_value, 11);
+        native_output_address(context, function, working_set_value, 11);
         x64_mov_memory_r64(function.code, 11, 0, 0);
     }
     native_status_failure(function, result, status_code);

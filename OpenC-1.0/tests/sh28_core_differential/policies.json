@@ -1,0 +1,21 @@
+{
+  "native_timeout_vm_budget": [
+    "core/infinite-budget-boundary"
+  ],
+  "link_incomplete_canonical_fixtures": [
+    "valid/resource_initializer_lifecycle",
+    "valid/resource_return_transfers",
+    "valid/scope_bound_owner_borrow",
+    "valid/when_context_expression"
+  ],
+  "notes": [
+    "Only the explicit while-true supplement is an intentional nonterminating budget probe. The three finite canonical loops require completed execution and the anchored return values.",
+    "Prototype-only fixtures retain frontend coverage; separately complete variants must execute successfully. No fake main result establishes behavior.",
+    "Native plan kind, profile, rejection phase and declared diagnostic identity remain authoritative. Diagnostic disagreements are reported independently of behavior parity."
+  ],
+  "expected_terminating_returns": {
+    "valid/flow_loop_preinitialized": 4,
+    "valid/slice_sum": 6,
+    "valid/subslice": 5
+  }
+}

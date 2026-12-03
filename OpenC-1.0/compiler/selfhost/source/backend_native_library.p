@@ -18,8 +18,7 @@ unsafe void native_library_load(
     native_status_failure(function, result, 1);
     usize finished = native_jump(function.code);
     native_skip_end(function.code, loaded);
-    native_output_address(
-        function, d_operand_value(context, instruction, 1), 11
+    native_output_address(context, function, d_operand_value(context, instruction, 1), 11
     );
     x64_mov_memory_r64(function.code, 11, 0, 0);
     native_status_success(function, result);
@@ -42,8 +41,7 @@ unsafe void native_library_symbol(
     native_status_failure(function, result, 1);
     usize finished = native_jump(function.code);
     native_skip_end(function.code, resolved);
-    native_output_address(
-        function, d_operand_value(context, instruction, 2), 11
+    native_output_address(context, function, d_operand_value(context, instruction, 2), 11
     );
     x64_mov_memory_r64(function.code, 11, 0, 0);
     native_status_success(function, result);

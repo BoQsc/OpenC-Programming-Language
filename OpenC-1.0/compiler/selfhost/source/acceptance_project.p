@@ -69,6 +69,7 @@ unsafe usize acceptance_validate_enums(ref IrContext context) {
                                     acceptance_enum_explicit(context, right);
                                 if right_value.valid &&
                                     right_value.value == left_value.value {
+                                    acceptance_report_node(context, "enums", "duplicate_explicit_value", right);
                                     errors = errors + 1;
                                 }
                             }
@@ -210,6 +211,10 @@ unsafe usize acceptance_validate_duplicate_functions(
                             ) && acceptance_same_signature(
                                 context, left, candidate
                             ) {
+                            acceptance_report_span(context, "duplicate_functions", "same_parameter_signature",
+                                read_record_field(context.symbol_data, candidate, 1),
+                                read_record_field(context.symbol_data, candidate, 2),
+                                read_record_field(context.symbol_data, candidate, 3));
                             errors = errors + 1;
                         }
                         encoded = read_usize(
@@ -230,6 +235,10 @@ unsafe usize acceptance_validate_duplicate_functions(
                         read_record_field(context.detail_data, right, 0) &&
                     acceptance_symbol_named(context, left, right) &&
                     acceptance_same_signature(context, left, right) {
+                    acceptance_report_span(context, "duplicate_functions", "same_parameter_signature",
+                        read_record_field(context.symbol_data, right, 1),
+                        read_record_field(context.symbol_data, right, 2),
+                        read_record_field(context.symbol_data, right, 3));
                     errors = errors + 1;
                 }
                 right = right + 1;

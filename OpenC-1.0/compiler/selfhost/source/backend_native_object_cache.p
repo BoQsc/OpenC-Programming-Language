@@ -63,10 +63,11 @@ unsafe bool native_object_cache_valid(
             usize offset = native_read_u32(object, after_unwind + relocation * 8);
             usize target = native_read_u32(object, after_unwind + relocation * 8 + 4);
             if offset > code || code - offset < 4 { return false; }
-            if target == cast(usize, 4294967295) || target == cast(usize, 4294967294) {
-                // Shared checked-failure and unsupported-target routines.
+            if target == cast(usize, 4294967295) || target == cast(usize, 4294967294) ||
+                target == cast(usize, 4294967293) {
+                // Exact shared checked-failure, target-fault and console sentinels.
             } else if target >= cast(usize, 3221225472) {
-                if target - cast(usize, 3221225472) >= 96 { return false; }
+                if target - cast(usize, 3221225472) >= 128 { return false; }
             } else if target >= cast(usize, 2147483648) {
                 if target - cast(usize, 2147483648) > constants { return false; }
             } else if target >= cast(usize, 1073741824) {
@@ -197,9 +198,9 @@ unsafe bool native_object_cache_index_fresh(
     return objects.ok && cursor == objects.length;
 }
 
-// Publication borrows only the immutable encoded bundle/path. The parent
-// owns linking and its context/options. Both callbacks finish before any
-// borrowed owner can be released; unavailable pool setup runs both serially.
+// The publication worker releases its encoded bundle after the file write.
+// Linking reads the separate function stream. Both callbacks join before
+// the parent touches the encoded owner again; unavailable setup is serial.
 struct NativeCachePublication {
     ptr byte context;
     ptr byte objects;
@@ -208,6 +209,7 @@ struct NativeCachePublication {
     text cache_path;
     ptr byte data;
     usize length;
+    ptr byte encoded_owner;
     bool published;
     status written;
 }
@@ -219,6 +221,12 @@ unsafe void native_object_cache_publish_pool(
 ) {
     publication.published = module_cache_publish(
         publication.cache_path, publication.data, publication.length);
+    // The writer no longer needs these bytes. Release them while PE linking
+    // is still in flight, rather than retaining a second full compiler image
+    // beside the linker's code/constants and frontend publication scratch.
+    ref DBuffer encoded = *(reinterpret(ptr DBuffer, publication.encoded_owner));
+    d_buffer_destroy(encoded);
+    encoded = DBuffer{data = null, length = 0, capacity = 0, ok = true};
 }
 
 unsafe void native_object_cache_link_main(ref NativeCachePublication publication) {
@@ -391,6 +399,7 @@ unsafe status native_object_cache_write_image(
                     context = reinterpret(ptr byte, &context), objects = image_objects,
                     options = reinterpret(ptr byte, &options), output_path = output_path,
                     cache_path = d_buffer_text(path), data = next.data, length = next.length,
+                    encoded_owner = reinterpret(ptr byte, &next),
                     published = false, written = status{code = 1}};
                 i32 launch = native_object_cache_publish_link_jobs(&publication);
                 if launch != 0 {

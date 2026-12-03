@@ -240,6 +240,12 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
     DCompilerCallSpan call_span = d_compiler_call_span(
         context, kind, one, two
     );
+    if sh28_native_intrinsic(context, call_span, function, instruction, result) {
+        return true;
+    }
+    if sh28_content_native_intrinsic(context, call_span, function, instruction, result) {
+        return true;
+    }
     bool identity_start = native_compiler_span_is(call_span, "native_frontend_start_identity");
     bool identity_join = native_compiler_span_is(call_span, "native_frontend_join_identity");
     if identity_start || identity_join {

@@ -41,7 +41,7 @@ invalid/flow_for_not_guaranteed	invalid	reject	OPENC-SAFE-INIT-001	native-projec
 invalid/flow_if_missing_else	invalid	reject	OPENC-SAFE-INIT-001	native-projects/invalid__flow_if_missing_else.json	invalid/flow_if_missing_else/main.p	0		
 invalid/flow_move_one_branch	invalid	reject	OPENC-OWN-USE-AFTER-MOVE-001	native-projects/invalid__flow_move_one_branch.json	invalid/flow_move_one_branch/main.p	0		
 invalid/flow_optional_proof_invalidated	invalid	reject	OPENC-SYNTAX-TOP-DECL-001	native-projects/invalid__flow_optional_proof_invalidated.json	invalid/flow_optional_proof_invalidated/main.p	0		
-invalid/flow_unreachable_after_return	invalid	warning	OPENC-FLOW-REACHABLE-001	native-projects/invalid__flow_unreachable_after_return.json	invalid/flow_unreachable_after_return/main.p	0		
+invalid/flow_unreachable_after_return	invalid	warning	OPENC-STMT-UNREACHABLE-001	native-projects/invalid__flow_unreachable_after_return.json	invalid/flow_unreachable_after_return/main.p	0		
 invalid/flow_while_only_initialization	invalid	reject	OPENC-SAFE-INIT-001	native-projects/invalid__flow_while_only_initialization.json	invalid/flow_while_only_initialization/main.p	0		
 invalid/for_variable_scope	invalid	reject	OPENC-NAME-UNKNOWN-001	native-projects/invalid__for_variable_scope.json	invalid/for_variable_scope/main.p	0		
 invalid/historical_int_type_rejected	invalid	reject	OPENC-TYPE-MISMATCH-001	native-projects/invalid__historical_int_type_rejected.json	invalid/historical_int_type_rejected/main.p	0		

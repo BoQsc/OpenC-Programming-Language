@@ -100,6 +100,8 @@ unsafe void native_heap_allocate_named_r8(ref NativeFunction function, text live
     x64_mov_r64_r64(function.code, 10, 0);
     x64_mov_r64_memory(function.code, 11, 4, 456);
     x64_mov_memory_r64(function.code, 10, 0, 11);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 0));
+    x64_mov_memory_r64(function.code, 10, 8, 11);
     x64_mov_r64_r64(function.code, 9, 10); x64_add_r64_imm8(function.code, 9, 16);
     x64_mov_r64_r64(function.code, 0, 9);
 }
@@ -133,6 +135,13 @@ unsafe void native_heap_free_r8(ref NativeFunction function) {
     x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133);
     x64_emit_u8(function.code, 192); usize empty = native_skip(function.code, 4);
     x64_alu_r64_imm8(function.code, 5, 8, 16);
+    // Over-aligned Hosted allocations publish a view with an original-view
+    // pointer in the reserved header word. Ordinary allocations keep it zero.
+    x64_mov_r64_memory(function.code, 11, 8, 8);
+    x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133); x64_emit_u8(function.code, 219);
+    usize ordinary_allocation = native_skip(function.code, 4);
+    x64_mov_r64_r64(function.code, 8, 11); x64_alu_r64_imm8(function.code, 5, 8, 16);
+    native_skip_end(function.code, ordinary_allocation);
     x64_mov_memory_r64(function.code, 4, 456, 8);
     x64_mov_r64_memory(function.code, 11, 8, 0);
     native_data_address(function, 32, 10);
@@ -185,17 +194,41 @@ unsafe void native_copy_bytes(ref NativeFunction function) {
     native_skip_end(function.code, done);
 }
 
+unsafe usize native_constant_ascii_offset(ref NativeFunction function, text value, bool wide) {
+    usize width = 1; if wide { width = 2; }
+    usize size = (text.byte_length(value) + 1) * width;
+    usize at = 0;
+    while at <= function.constants.length && size <= function.constants.length - at {
+        bool same = true; usize index = 0;
+        while index < size {
+            u8 expected = 0;
+            if index < size - width && (!wide || index % 2 == 0) {
+                expected = byte_at_or_zero(value, index / width);
+            }
+            if cast(u8, *(function.constants.data + at + index)) != expected { same = false; break; }
+            index = index + 1;
+        }
+        if same { return at; }
+        at = at + 1;
+    }
+    return function.constants.length;
+}
+
 unsafe void native_constant_ascii(ref NativeFunction function, text value,
     bool wide, usize register_code) {
-    usize start = function.constants.length;
+    // Runtime expansions repeatedly reference the same loader names and fatal
+    // messages. Share their terminated bytes within this function's pool.
+    usize start = native_constant_ascii_offset(function, value, wide);
     usize index = 0;
-    while index < text.byte_length(value) {
-        d_put_byte(function.constants, byte_at_or_zero(value, index));
+    if start == function.constants.length {
+        while index < text.byte_length(value) {
+            d_put_byte(function.constants, byte_at_or_zero(value, index));
+            if wide { d_put_byte(function.constants, 0); }
+            index = index + 1;
+        }
+        d_put_byte(function.constants, 0);
         if wide { d_put_byte(function.constants, 0); }
-        index = index + 1;
     }
-    d_put_byte(function.constants, 0);
-    if wide { d_put_byte(function.constants, 0); }
     x64_emit_rex(function.code, true, register_code, 0, 5);
     x64_emit_u8(function.code, 141);
     x64_emit_u8(function.code, 5 + (register_code & 7) * 8);

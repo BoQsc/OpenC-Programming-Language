@@ -12,7 +12,7 @@ unsafe void native_lsp_read_frame(
     usize result
 ) {
     usize output_value = d_operand_value(context, instruction, 0);
-    native_output_address(function, output_value, 11);
+    native_output_address(context, function, output_value, 11);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
     x64_mov_memory_r64(function.code, 11, 0, 0);
     x64_mov_memory_r64(function.code, 11, 8, 0);
@@ -174,7 +174,7 @@ unsafe void native_lsp_read_frame(
     x64_add_r64_memory(function.code, 11, 4, 608);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
     native_runtime_store_byte(function, 11, 0);
-    native_output_address(function, output_value, 11);
+    native_output_address(context, function, output_value, 11);
     x64_mov_r64_memory(function.code, 0, 4, 648);
     x64_mov_memory_r64(function.code, 11, 0, 0);
     x64_mov_r64_memory(function.code, 0, 4, 608);

@@ -10,6 +10,11 @@ import system.text;
 // source-partition path authenticates each saved object and selectively skips
 // validation only for unchanged source groups with a matching project
 // declaration projection and global flow flags.
+// Match the supported self-host declaration scale without reserving storage
+// for the maximum. Cache buffers still allocate only the actual record count;
+// serialized frontend/object size limits remain independent bounds.
+usize module_cache_symbol_limit() { return 65536; }
+
 struct ModuleCacheState {
     bool enabled;
     bool native_objects;
@@ -479,7 +484,7 @@ unsafe i32 module_cache_project_try(
         }
     }
     DBuffer path = d_buffer_create(text.byte_length(cache_prefix) + 110);
-    scope d_buffer_destroy(path);
+    ptr byte path_cleanup_owner = reinterpret(ptr byte, &path); scope d_buffer_destroy_owner(path_cleanup_owner);
     module_cache_project_record_path(cache_prefix, key, path);
     if !path.ok { return 0; }
     ptr byte data;
@@ -507,7 +512,7 @@ unsafe i32 module_cache_project_try(
     if !span_equals_ascii(d_buffer_text(entry_prefix), 0, 7, "$openc$") ||
         !module_cache_lower_hex(data + 80, 64) { return 0; }
     DBuffer checksum = d_buffer_create(65);
-    scope d_buffer_destroy(checksum);
+    ptr byte checksum_cleanup_owner = reinterpret(ptr byte, &checksum); scope d_buffer_destroy_owner(checksum_cleanup_owner);
     module_cache_digest(data, length - 64, checksum);
     if !checksum.ok { return 0; }
     digit = 0;
@@ -553,7 +558,7 @@ unsafe i32 module_cache_project_try(
         module_index = module_index + 1;
     }
     DBuffer manifest_path = d_buffer_create(text.byte_length(output_prefix) + 20);
-    scope d_buffer_destroy(manifest_path);
+    ptr byte manifest_path_cleanup_owner = reinterpret(ptr byte, &manifest_path); scope d_buffer_destroy_owner(manifest_path_cleanup_owner);
     d_put(manifest_path, output_prefix); d_put(manifest_path, ".modules.json");
     if !manifest_path.ok || d_buffer_text(manifest_path) == linked_output {
         io.error("error[OPENC-COFF-LINK-PATH]: linked output collides with manifest\n");
@@ -562,7 +567,7 @@ unsafe i32 module_cache_project_try(
     DBuffer manifest = d_buffer_create(
         unit_count * (text.byte_length(output_prefix) + 1024) + 4096
     );
-    scope d_buffer_destroy(manifest);
+    ptr byte manifest_cleanup_owner = reinterpret(ptr byte, &manifest); scope d_buffer_destroy_owner(manifest_cleanup_owner);
     // Once authenticated inputs are accepted, invalidate a prior COMPLETE
     // output before replacing any object or PE at this output prefix.
     status invalidated = status{ code = 1 };
@@ -643,7 +648,7 @@ unsafe i32 module_cache_project_try(
     d_put(manifest, "\n]}\n");
     if !manifest.ok { return module_cache_project_dispose(bundle, -1); }
     DBuffer entry = d_buffer_create(72);
-    scope d_buffer_destroy(entry);
+    ptr byte entry_cleanup_owner = reinterpret(ptr byte, &entry); scope d_buffer_destroy_owner(entry_cleanup_owner);
     d_put_raw(entry, data + 73, 71);
     if !entry.ok { return module_cache_project_dispose(bundle, -1); }
     status linked = coff_link_bundle_with_entry(bundle, entry, linked_output);
@@ -663,7 +668,7 @@ unsafe bool module_cache_prepare(
     text prefix, usize entry_module, ref ModuleCacheState cache, ref BuildTimings timings
 ) {
     if context.modules.length == 0 || context.modules.length > 64 ||
-        timings.source_bytes > 4194304 || context.symbols.length > 16384 {
+        timings.source_bytes > 4194304 || context.symbols.length > module_cache_symbol_limit() {
         return false;
     }
     usize name_index = 0;
@@ -937,7 +942,7 @@ unsafe bool source_partition_cache_prepare(
     }
     if partitions < 2 || partitions > 32 || source_count < partitions ||
         context.modules.length == 0 || context.modules.length > 64 ||
-        timings.source_bytes > 4194304 || context.symbols.length > 16384 {
+        timings.source_bytes > 4194304 || context.symbols.length > module_cache_symbol_limit() {
         return false;
     }
     cache.keys = d_buffer_create(partitions * 64 + 1);
@@ -945,13 +950,31 @@ unsafe bool source_partition_cache_prepare(
     cache.saved = d_buffer_create(1024);
     cache.entry = d_buffer_create(80);
     cache.offsets = memory.alloc((partitions + 1) * size_of(usize));
-    ptr byte starts = memory.alloc((partitions + 1) * size_of(usize));
-    if cache.offsets == null || starts == null || !cache.keys.ok ||
+    if cache.offsets == null || !cache.keys.ok ||
         !cache.hashes.ok || !cache.saved.ok || !cache.entry.ok {
-        memory.free(starts);
         return false;
     }
-    scope memory.free(starts);
+    // Hash each source group's exact length-delimited stream independently.
+    // Retaining the whole project content duplicates megabytes of source
+    // pages while the cold cache job overlaps all native workers.
+    usize content_capacity = 0;
+    usize sizing_bytes = 0;
+    usize sizing_partition = 1;
+    usize sizing_source = 0;
+    while sizing_source < source_count {
+        if sizing_partition < partitions &&
+            sizing_source == source_count * sizing_partition / partitions {
+            if sizing_bytes > content_capacity { content_capacity = sizing_bytes; }
+            sizing_bytes = 0; sizing_partition = sizing_partition + 1;
+        }
+        text source;
+        status loaded = project_read_source_record(context.project_source,
+            context.project_root, context.source_data, sizing_source, out source);
+        if !loaded.ok || text.byte_length(source) > 131072 { return false; }
+        sizing_bytes = sizing_bytes + text.byte_length(source) + 24;
+        sizing_source = sizing_source + 1;
+    }
+    if sizing_bytes > content_capacity { content_capacity = sizing_bytes; }
     usize native_interface_bytes = 0;
     if cache.native_objects { native_interface_bytes = timings.source_bytes; }
     DBuffer interface = d_buffer_create(
@@ -959,11 +982,11 @@ unsafe bool source_partition_cache_prepare(
         text.byte_length(context.project_root) + source_count * 80 +
         context.symbols.length * 32 + native_interface_bytes + 4096
     );
-    scope d_buffer_destroy(interface);
-    DBuffer contents = d_buffer_create(
-        timings.source_bytes + source_count * 24 + 1
-    );
-    scope d_buffer_destroy(contents);
+    ptr byte interface_cleanup_owner = reinterpret(ptr byte, &interface); scope d_buffer_destroy_owner(interface_cleanup_owner);
+    DBuffer contents = d_buffer_create(content_capacity + 1);
+    ptr byte contents_cleanup_owner = reinterpret(ptr byte, &contents); scope d_buffer_destroy_owner(contents_cleanup_owner);
+    DBuffer content_hashes = d_buffer_create(partitions * 64 + 1);
+    ptr byte hashes_cleanup_owner = reinterpret(ptr byte, &content_hashes); scope d_buffer_destroy_owner(hashes_cleanup_owner);
     if cache.native_objects {
         d_put(interface, "openc-native-object-cache-v5:windows-x86_64-llp64\n");
         cache.stable_offsets = memory.alloc((partitions + 1) * size_of(usize));
@@ -1056,7 +1079,10 @@ unsafe bool source_partition_cache_prepare(
     while source_record < source_count && ok {
         while next_partition < partitions &&
             source_record == source_count * next_partition / partitions {
-            write_usize(starts, next_partition * size_of(usize), contents.length);
+            if next_partition != 0 {
+                module_cache_digest(contents.data, contents.length, content_hashes);
+                contents.length = 0;
+            }
             next_partition = next_partition + 1;
         }
         text source;
@@ -1108,30 +1134,26 @@ unsafe bool source_partition_cache_prepare(
         if !borrowed_projection { d_buffer_destroy(projected); }
         source_record = source_record + 1;
     }
-    write_usize(starts, partitions * size_of(usize), contents.length);
     ok = ok && source_record == source_count && next_partition == partitions;
+    if ok { module_cache_digest(contents.data, contents.length, content_hashes); }
+    ok = ok && content_hashes.ok && content_hashes.length == partitions * 64;
     DBuffer base_hash = d_buffer_create(65);
     if ok { module_cache_digest(interface.data, interface.length, base_hash); }
     ok = ok && base_hash.ok && base_hash.length == 64;
     usize partition = 0;
     while partition < partitions && ok {
-        usize start = read_usize(starts, partition * size_of(usize));
-        usize end = read_usize(starts, (partition + 1) * size_of(usize));
-        if start >= end || end > contents.length { ok = false; break; }
-        DBuffer content_hash = d_buffer_create(65);
-        module_cache_digest(contents.data + start, end - start, content_hash);
         DBuffer key = d_buffer_create(150);
         d_put(key, d_buffer_text(base_hash));
         d_put(key, ":"); d_put_usize(key, partition);
-        d_put(key, ":"); d_put(key, d_buffer_text(content_hash));
-        if key.ok && content_hash.ok {
+        d_put(key, ":"); d_put_raw(key, content_hashes.data + partition * 64, 64);
+        if key.ok {
             if cache.native_objects { module_cache_compiler_hash(key.data, key.length, cache.keys); }
             else { module_cache_digest(key.data, key.length, cache.keys); }
             d_put(cache.hashes,
                 "0000000000000000000000000000000000000000000000000000000000000000");
             ok = cache.keys.ok && cache.hashes.ok;
         } else { ok = false; }
-        d_buffer_destroy(key); d_buffer_destroy(content_hash);
+        d_buffer_destroy(key);
         partition = partition + 1;
     }
     d_buffer_destroy(base_hash);
@@ -1183,7 +1205,17 @@ unsafe bool source_partition_cache_prepare(
                     hit = native_object_cache_read_hit(
                         prefix, partition, partitions, context, entry_module, cache);
                 }
-            } else { hit = module_cache_read_hit(prefix, partition, cache); }
+            } else {
+                hit = module_cache_read_hit(prefix, partition, cache);
+                // Discovery needs only the authenticated decision. The COFF
+                // writer reopens hits after validation, so retain one object's
+                // scratch instead of repeatedly growing a full compiler bundle.
+                if hit {
+                    write_usize(cache.offsets, partition * size_of(usize),
+                        source_partition_evicted_offset());
+                }
+                cache.saved.length = 0;
+            }
             if hit {
                 timings.object_cache_hits = timings.object_cache_hits + 1;
             } else {
@@ -1272,7 +1304,7 @@ unsafe status module_cache_write_set(
     ref ModuleCacheState cache, ref BuildTimings timings
 ) {
     DBuffer manifest_path = d_buffer_create(text.byte_length(prefix) + 20);
-    scope d_buffer_destroy(manifest_path);
+    ptr byte manifest_path_cleanup_owner = reinterpret(ptr byte, &manifest_path); scope d_buffer_destroy_owner(manifest_path_cleanup_owner);
     d_put(manifest_path, prefix); d_put(manifest_path, ".modules.json");
     if d_buffer_text(manifest_path) == linked_output {
         io.error("error[OPENC-COFF-LINK-PATH]: linked output collides with manifest\n");
@@ -1546,6 +1578,7 @@ unsafe status source_partition_cache_write_set(
             d_buffer_destroy(object_path); d_buffer_destroy(digest);
         }
         if owned { d_buffer_destroy(object); }
+        else if hit { cache.saved.length = 0; }
         partition = partition + 1;
     }
     d_put(manifest, "\n]}\n");

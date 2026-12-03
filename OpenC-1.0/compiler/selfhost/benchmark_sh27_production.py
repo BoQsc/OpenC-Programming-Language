@@ -26,6 +26,7 @@ REPOSITORY = ROOT.parent
 SCHEMA = "openc.sh27.production_comparators.v1"
 MIB = 1024 * 1024
 MIN_FREE_DISK_BYTES = 256 * MIB
+CACHE_WRITER_CONCURRENCY = 2
 
 
 def require_disk_headroom(directory: Path, minimum_bytes: int = MIN_FREE_DISK_BYTES) -> int:
@@ -47,6 +48,41 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: source.read(MIB), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def copy_compiler_project(source_project: Path | None, destination: Path) -> tuple[dict, dict]:
+    """Copy only declared compiler inputs from one explicit build snapshot."""
+    selected = (source_project or ROOT / "compiler/selfhost/openc.project.json").resolve(strict=True)
+    data = json.loads(selected.read_text(encoding="utf-8"))
+    destination.mkdir(parents=True, exist_ok=True)
+    inputs = []
+    copied = {}
+    for module, names in data["modules"].items():
+        rewritten = []
+        for name in names:
+            original = (selected.parent / name).resolve(strict=True)
+            relative = "source/" + original.name
+            if relative in copied and copied[relative] != original:
+                raise ValueError("ambiguous compiler snapshot basename: " + relative)
+            copied[relative] = original
+            target = destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original, target)
+            identity = sha256(original)
+            if identity != sha256(target):
+                raise ValueError("compiler snapshot input changed during copy: " + str(original))
+            rewritten.append(relative)
+            inputs.append({"module": module, "input": str(original), "copied": relative,
+                           "bytes": target.stat().st_size, "sha256": identity})
+        data["modules"][module] = rewritten
+    for name in ("standard_library_directory", "runtime_directory"):
+        if name in data:
+            data[name] = str((selected.parent / data[name]).resolve(strict=True))
+    data["output_directory"] = "build"
+    provenance = {"path": str(selected), "sha256": sha256(selected), "inputs": inputs,
+                  "scope": "explicit candidate snapshot" if source_project else "current canonical project"}
+    (destination / "source-project-provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+    return data, provenance
 
 
 def percentile(values: list[float], fraction: float) -> float:

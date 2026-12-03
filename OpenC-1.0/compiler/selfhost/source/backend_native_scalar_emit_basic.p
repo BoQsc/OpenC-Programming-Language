@@ -163,6 +163,11 @@ unsafe bool backend_native_scalar_emit_basic(
         ) {
             x64_mov_r64_r64(function.code, 11, 0);
             native_indirect(context, function, type_id, false);
+        } else if opcode == ir_op_load() {
+            // Out/foreign writes update the declared scalar width. A frame
+            // slot may contain unrelated upper bytes; normalize every value
+            // load before it enters the integer ABI or another expression.
+            native_normalize(context, function, native_representation_type(context, type_id));
         }
         if opcode == ir_op_store() && ((c_type_is_reference(context, destination_type) &&
             !d_operand_immediate_is(context, instruction, 0, "bind")) ||

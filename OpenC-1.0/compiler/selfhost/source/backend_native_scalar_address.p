@@ -20,11 +20,13 @@ unsafe void native_value_address(ref IrContext context, ref NativeFunction funct
 // as an address loaded an uninitialized `out ptr` value and made raw file reads
 // write through address zero.
 unsafe void native_output_address(
+    ref IrContext context,
     ref NativeFunction function,
     usize value,
     usize reg
 ) {
-    if native_value_read(
+    usize type_id = native_value_read(function, function.value_types, value);
+    if c_type_is_reference(context, type_id) || native_value_read(
         function, function.address_values, value
     ) != 0 {
         native_load(function, value, reg);

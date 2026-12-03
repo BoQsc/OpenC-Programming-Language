@@ -110,6 +110,11 @@ unsafe void flow_analyze_status_out(
             if !flow_call_stable_status_local(
                 symbol_data, detail_data, symbols,
                 syntax_data, syntax, source_record, record
+            ) && !sh28_flow_exact_out_forward(
+                project_source, project_root, module_data, modules, source_data,
+                type_data, symbol_data, detail_data, symbols, token_data, tokens,
+                syntax_data, syntax, module_index, source_record,
+                function_node, function_owner, record, selected, source
             ) {
                 flow_record_error(
                     error_data, errors, source_record,
@@ -226,6 +231,12 @@ unsafe void flow_analyze_cleanup(
                         flow_phase_name(), flow_rule_scope_action()
                     );
                 } else {
+                    flow_cleanup_borrows(
+                        project_source, project_root, module_data, modules, source_data,
+                        type_data, symbol_data, detail_data, symbols, token_data, tokens,
+                        syntax_data, syntax, module_index, source_record, function_node,
+                        scope_node, action, selected, source, error_data, errors
+                    );
                     if read_record_field(symbol_data, selected, 4) !=
                         semantic_type_void() {
                         flow_record_error(

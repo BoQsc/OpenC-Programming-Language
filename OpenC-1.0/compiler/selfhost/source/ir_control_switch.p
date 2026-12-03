@@ -10,7 +10,20 @@ unsafe void ir_lower_switch(ref IrContext context, usize statement) {
         context, subject_node, semantic_type_error(), 0
     );
     usize after_block = ir_add_block(context, 12);
-    usize dispatch_block = context.current_block;
+    usize dispatch_block = ir_add_block(context, 15);
+    usize entry_first = context.operands.length;
+    ir_operand_block(context, dispatch_block);
+    ir_emit_void(context,ir_op_branch(),statement,0,0,0,entry_first,1);
+    usize default_item = context.syntax.length;
+    usize default_block = after_block;
+    usize scan = 0;
+    usize candidate = ir_switch_item(context, statement, scan);
+    while candidate < context.syntax.length {
+        if read_record_field(context.syntax_data,candidate,0)==19 {
+            default_item=candidate;default_block=ir_add_block(context,14);break;
+        }
+        scan=scan+1;candidate=ir_switch_item(context,statement,scan);
+    }
     write_usize(
         context.break_data,
         context.break_depth * size_of(usize), after_block
@@ -26,7 +39,8 @@ unsafe void ir_lower_switch(ref IrContext context, usize statement) {
         );
         usize case_name = 13;
         if item_kind == 19 { case_name = 14; }
-        usize case_block = ir_add_block(context, case_name);
+        usize case_block = default_block;
+        if item != default_item { case_block = ir_add_block(context, case_name); }
         context.current_block = dispatch_block;
         if item_kind == 18 {
             usize case_node = ir_switch_case_expression(context, body);
@@ -47,12 +61,7 @@ unsafe void ir_lower_switch(ref IrContext context, usize statement) {
             write_record_field(
                 context.instruction_detail, comparison_record, 1, 13
             );
-            usize next_block = after_block;
-            if ir_switch_item(
-                context, statement, item_index + 1
-            ) < context.syntax.length {
-                next_block = ir_add_block(context, 15);
-            }
+            usize next_block = ir_add_block(context, 15);
             usize branch_first = context.operands.length;
             ir_operand_empty(context, compare);
             ir_operand_block(context, case_block);
@@ -62,15 +71,9 @@ unsafe void ir_lower_switch(ref IrContext context, usize statement) {
                 0, 0, 0, branch_first, 3
             );
             dispatch_block = next_block;
-        } else {
-            usize default_first = context.operands.length;
-            ir_operand_block(context, case_block);
-            ir_emit_void(
-                context, ir_op_branch(), item,
-                0, 0, 0, default_first, 1
-            );
-            dispatch_block = after_block;
         }
+        // A default label is the fallback after every explicit comparison,
+        // independent of its textual position among the cases.
         context.current_block = case_block;
         if body < context.syntax.length { ir_lower_block(context, body); }
         usize exit_first = context.operands.length;
@@ -81,6 +84,10 @@ unsafe void ir_lower_switch(ref IrContext context, usize statement) {
         );
         item_index = item_index + 1;
     }
+    context.current_block = dispatch_block;
+    usize fallback_first = context.operands.length;
+    ir_operand_block(context, default_block);
+    ir_emit_void(context,ir_op_branch(),statement,0,0,0,fallback_first,1);
     context.break_depth = context.break_depth - 1;
     context.current_block = after_block;
 }

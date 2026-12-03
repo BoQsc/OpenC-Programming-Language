@@ -436,9 +436,11 @@ unsafe usize ir_node_type_uncached(
         return expected;
     }
     if kind == 39 || kind == 40 || kind == 41 {
-        usize root = ir_expression_child_after(
-            context, node,
-            read_record_field(context.syntax_data, node, 1), false
+        // Resolve the complete receiver, just as lowering does. The first
+        // expression at this position may be an inner name in a[0].field or
+        // matrix[0][1]; using it skips a projection and assigns the wrong type.
+        usize root = ir_left_expression(
+            context, node, read_record_field(context.syntax_data, node, 3)
         );
         usize base_type = ir_node_type(
             context, root, semantic_type_error()
