@@ -72,14 +72,12 @@ unsafe usize acceptance_validate_project(
     );
     scope memory.free(enum_item_value);
     ptr byte symbol_export_cache = memory.alloc(
-        (symbols.length + 1) * size_of(usize)
+        symbols.length + 1
     );
     scope memory.free(symbol_export_cache);
     usize export_symbol = 0;
     while export_symbol <= symbols.length {
-        write_usize(
-            symbol_export_cache, export_symbol * size_of(usize), 0
-        );
+        *(symbol_export_cache + export_symbol) = cast(byte, 0);
         export_symbol = export_symbol + 1;
     }
     ptr byte parameter_last = memory.alloc(
@@ -492,7 +490,8 @@ unsafe usize acceptance_validate_project(
                 profile_type_assignment_uncached = 0,
                 profile_type_call_uncached = 0,
                 profile_type_other_uncached = 0,
-                suppress_acceptance_diagnostics = false
+                suppress_acceptance_diagnostics = false,
+        acceptance_diagnostic_sink = null, tooling_entry_symbol = 0
             };
             ir_initialize_node_indexes(context);
             ir_initialize_parent_position_caches(context);

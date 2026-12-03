@@ -49,7 +49,7 @@ unsafe void native_text_scalar_slice(ref IrContext context, ref NativeFunction f
     x64_mov_memory_r64(function.code, 4, 384, 8); native_skip_end(function.code, end_not_upper);
     x64_cmp_r64_r64(function.code, 11, 10); native_require(function.code, 6);
     usize out_value = d_operand_value(context, instruction, 3);
-    native_output_address(function, out_value, 11);
+    native_output_address(context, function, out_value, 11);
     x64_mov_r64_memory(function.code, 0, 4, 376);
     x64_mov_memory_r64(function.code, 11, 0, 0);
     x64_mov_r64_memory(function.code, 10, 4, 384);

@@ -34,6 +34,7 @@ unsafe usize acceptance_validate_assignments(ref IrContext context) {
             if direct_name {
                 usize left_symbol = ir_resolve_name(context, left);
                 if left_symbol >= context.symbols.length {
+                    acceptance_report_node(context, "assignments", "unresolved_destination", left);
                     errors = errors + 1;
                 } else {
                     usize symbol_kind = read_record_field(
@@ -42,6 +43,7 @@ unsafe usize acceptance_validate_assignments(ref IrContext context) {
                     if symbol_kind != resolution_symbol_variable() &&
                         symbol_kind != resolution_symbol_parameter() &&
                         symbol_kind != resolution_symbol_field() {
+                        acceptance_report_node(context, "assignments", "destination_symbol_kind", left);
                         errors = errors + 1;
                     }
                     expected = read_record_field(
@@ -54,14 +56,17 @@ unsafe usize acceptance_validate_assignments(ref IrContext context) {
                                 context.detail_data, left_symbol, 1
                             ), "const"
                         ) {
+                        acceptance_report_node(context, "assignments", "const_destination", left);
                         errors = errors + 1;
                     }
                 }
             } else {
                 if !acceptance_lvalue(context, left) {
+                    acceptance_report_node(context, "assignments", "destination_not_lvalue", node);
                     errors = errors + 1;
                 }
                 if !acceptance_mutable(context, left) {
+                    acceptance_report_node(context, "assignments", "immutable_destination", node);
                     errors = errors + 1;
                 }
                 expected = ir_node_type(
@@ -76,7 +81,10 @@ unsafe usize acceptance_validate_assignments(ref IrContext context) {
             );
             if !acceptance_can_initialize(
                 context, right, actual, expected
-            ) { errors = errors + 1; }
+            ) {
+                acceptance_report_node(context, "assignments", "value_type", node);
+                errors = errors + 1;
+            }
         }
         node_index = node_index + 1;
     }
@@ -110,6 +118,8 @@ unsafe usize acceptance_validate_binary(ref IrContext context) {
             usize right_type = ir_node_type(
                 context, right, semantic_type_error()
             );
+            left_type = resolution_value_read_type(context.type_data, left_type, semantic_type_void());
+            right_type = resolution_value_read_type(context.type_data, right_type, semantic_type_void());
             bool logical = flow_node_operator(
                 context.source, context.syntax_data, node, "&&"
             ) || flow_node_operator(

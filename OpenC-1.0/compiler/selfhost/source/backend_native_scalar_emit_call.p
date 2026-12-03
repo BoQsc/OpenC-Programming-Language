@@ -35,10 +35,14 @@ unsafe bool backend_native_scalar_emit_call(
             usize parameter = c_call_parameter(context, instruction, argument);
             bool address = false;
             bool slice_conversion = false;
+            usize expected_type = semantic_type_error();
+            usize parameter_mode = 0;
             if parameter < context.symbols.length {
                 usize mode = read_record_field(context.detail_data, parameter, 3);
                 usize actual = native_value_read(function, function.value_types, value);
                 usize expected = read_record_field(context.symbol_data, parameter, 4);
+                expected_type = native_representation_type(context, expected);
+                parameter_mode = mode;
                 slice_conversion = read_record_field(context.type_data, actual, 0) == 10 &&
                     read_record_field(context.type_data, expected, 0) == 11;
                 address = mode == 1 && !c_type_is_reference(context, expected) &&
@@ -63,7 +67,14 @@ unsafe bool backend_native_scalar_emit_call(
             }
             else {
                 usize actual = native_value_read(function, function.value_types, value);
-                if native_indirect_aggregate(context, actual) {
+                bool reference_value = parameter_mode != 1 && c_type_is_reference(context, actual) &&
+                    native_representation_type(context, read_record_field(context.type_data, actual, 1)) == expected_type &&
+                    !native_scalar_type(context, expected_type) && !semantic_type_resource(context.type_data, expected_type);
+                if reference_value && !native_indirect_aggregate(context, expected_type) {
+                    NativeLayout layout = native_layout(context, expected_type, 0);
+                    native_value_address(context, function, value, 11);
+                    native_small_aggregate_bits(context, function, layout.size);
+                } else if native_indirect_aggregate(context, actual) {
                     if native_value_read(function,
                         function.address_values, value) != 0 {
                         native_load(function, value, 0);
@@ -120,13 +131,32 @@ unsafe bool backend_native_scalar_emit_call(
         if opcode == ir_op_return() {
             usize returned_type = native_value_read(function, function.value_types,
                 d_operand_value(context, instruction, 0));
+            usize declared_return = native_representation_type(context,
+                read_record_field(context.symbol_data, context.function_symbol, 4));
+            bool reference_value = c_type_is_reference(context, returned_type) &&
+                native_representation_type(context, read_record_field(context.type_data, returned_type, 1)) == declared_return &&
+                !native_scalar_type(context, declared_return) && !semantic_type_resource(context.type_data, declared_return);
             if function.indirect_return {
-                NativeLayout layout = native_layout(context, returned_type, 0);
-                native_address(function, d_operand_value(context, instruction, 0), 11);
+                usize copied_type = returned_type;
+                if reference_value { copied_type = declared_return; }
+                NativeLayout layout = native_layout(context, copied_type, 0);
+                if reference_value { native_value_address(context, function, d_operand_value(context, instruction, 0), 11); }
+                else { native_address(function, d_operand_value(context, instruction, 0), 11); }
                 x64_mov_r64_memory(function.code, 10, 4, 240);
                 native_copy_value(function, layout.size);
                 x64_mov_r64_memory(function.code, 0, 4, 240);
             } else {
+                if reference_value {
+                    // This return operand is a final SSA reference load. Its
+                    // one-word slot can hold the small by-value return until
+                    // cleanup finishes, without re-reading a mutated referent.
+                    usize returned = d_operand_value(context, instruction, 0);
+                    NativeLayout layout = native_layout(context, declared_return, 0);
+                    if !layout.valid || layout.size > 8 { function.code.ok = false; return true; }
+                    native_value_address(context, function, returned, 11);
+                    native_small_aggregate_bits(context, function, layout.size);
+                    native_store(function, returned, 0);
+                }
                 native_load(function, d_operand_value(context, instruction, 0), 0);
                 if native_float_type(context, returned_type) {
                     x64_movq_xmm_r64(function.code, 0, 0);

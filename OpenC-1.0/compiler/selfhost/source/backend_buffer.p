@@ -37,6 +37,13 @@ unsafe void d_buffer_destroy(ref DBuffer buffer) {
     buffer.ok = false;
 }
 
+// Scope captures its arguments at registration. Use a stable owner address
+// when a later compilation phase replaces an arena's allocation.
+unsafe void d_buffer_destroy_owner(ptr byte owner) {
+    ref DBuffer buffer = *(reinterpret(ptr DBuffer, owner));
+    d_buffer_destroy(buffer);
+}
+
 unsafe void d_put_byte(ref DBuffer buffer, u8 value) {
     if !buffer.ok || buffer.length >= buffer.capacity {
         buffer.ok = false;

@@ -424,7 +424,7 @@ unsafe void flow_validate_source(
                 flow_analyze_initialization(
                     project_source, project_root,
                     module_data, modules, source_data,
-                    symbol_data, detail_data, symbols,
+                    type_data, symbol_data, detail_data, symbols,
                     syntax_data, syntax, module_index, source_record,
                     function_node, function_owner,
                     source_symbol_first, source_symbol_end,

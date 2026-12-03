@@ -19,7 +19,7 @@ def main() -> int:
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
-    report = {"schema": "openc.sh27.frontend_edges.v1", "status": "FAIL", "cases": []}
+    report = {"schema": "openc.sh27.frontend_edges.v1", "status": "FAIL", "cases": [], "builds": []}
     try:
         with tempfile.TemporaryDirectory(prefix="fe-", dir=ROOT / "build-output") as temporary:
             root = Path(temporary)
@@ -47,12 +47,18 @@ def main() -> int:
                 sample = run_measured(command, cwd=root, sample_interval=0.01,
                     max_private_bytes=256 * MIB, max_working_set_bytes=64 * MIB,
                     max_captured_output_bytes=MIB, timeout_seconds=60)
+                result = {"command": command, "measurement": sample,
+                          "timings": None, "sha256": sha256(image) if image.exists() else None}
+                report["builds"].append(result)
+                # Crashes can leave no timing file. Preserve their actual exit
+                # and guard evidence instead of replacing it with FileNotFound.
+                args.report.parent.mkdir(parents=True, exist_ok=True)
+                args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
                 assert not sample["memory_limit_exceeded"] and not sample["timed_out"], sample
                 assert not sample["stdout_truncated"] and not sample["stderr_truncated"]
-                data = json.loads(timing.read_text())
-                result = {"measurement": sample, "timings": data,
-                          "sha256": sha256(image) if image.exists() else None}
+                result["timings"] = json.loads(timing.read_text()) if timing.is_file() else None
                 if sample["exit_code"] == 0:
+                    assert result["timings"] is not None, "successful build omitted required timings"
                     executed = run_measured([str(image)], cwd=root, sample_interval=0.01,
                         max_private_bytes=128 * MIB, max_working_set_bytes=64 * MIB,
                         max_captured_output_bytes=MIB, timeout_seconds=10)

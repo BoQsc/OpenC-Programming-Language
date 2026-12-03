@@ -9,15 +9,29 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from benchmark_sh27_production import MIB, ROOT, sha256
+from benchmark_sh27_production import MIB, ROOT, sha256, copy_compiler_project
 from test_module_coff_set import build, coff_symbols
 from windows_process_measure import run_measured
+
+
+def unavailable_runtime(runtime: str) -> tuple[str, dict]:
+    implementations = (("crypt32.dll", "CryptHashCertificate2"), ("bcrypt.dll", "BCryptHash"))
+    matches = [(library, api, runtime.count(f'"{library}", "{api}"'))
+               for library, api in implementations if f'"{library}", "{api}"' in runtime]
+    if len(matches) != 1 or matches[0][2] != 1:
+        raise ValueError("expected exactly one recognized optional SHA API callsite: " + repr(matches))
+    library, api, count = matches[0]
+    original = f'"{library}", "{api}"'
+    replacement = f'"{library}", "OpenC_SH27_MissingHash"'
+    return runtime.replace(original, replacement), {"library": library, "api": api,
+        "anchor_matches": count, "missing_api": "OpenC_SH27_MissingHash"}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--source-project", type=Path, help="exact candidate source snapshot for the unavailable-API compiler")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     report = {"schema": "openc.sh27.coff_hash_fallback.v1", "status": "FAIL",
@@ -31,15 +45,15 @@ def main() -> int:
         source_volume_runs.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="hash-", dir=source_volume_runs) as temporary:
             directory = Path(temporary)
-            canonical = ROOT / "compiler/selfhost"
-            project = json.loads((canonical / "openc.project.json").read_text())
+            canonical = directory / "compiler-input"
+            project, report["source_project"] = copy_compiler_project(args.source_project, canonical)
             runtime_path = canonical / "source/backend_native_cache.p"
             runtime = runtime_path.read_text(encoding="utf-8")
-            original = '"crypt32.dll", "CryptHashCertificate2"'
-            assert runtime.count(original) == 1
+            changed, report["hash_runtime"] = unavailable_runtime(runtime)
             changed_runtime = directory / "missing-hash.p"
-            changed_runtime.write_text(runtime.replace(original,
-                '"crypt32.dll", "OpenC_SH27_MissingHash"'), encoding="utf-8")
+            changed_runtime.write_text(changed, encoding="utf-8")
+            report["hash_runtime"]["original_source_sha256"] = sha256(runtime_path)
+            report["hash_runtime"]["fault_source_sha256"] = sha256(changed_runtime)
             for name, files in project["modules"].items():
                 project["modules"][name] = [os.path.relpath(
                     changed_runtime if filename == "source/backend_native_cache.p"
@@ -79,7 +93,7 @@ def main() -> int:
             # The old host emits its runtime hooks into generation 1. Only
             # generations 2/3 prove that our missing API reaches the runtime.
             fault_bytes = current.read_bytes()
-            assert b"CryptHashCertificate2\0" not in fault_bytes
+            assert report["hash_runtime"]["api"].encode() + b"\0" not in fault_bytes
             assert b"OpenC_SH27_MissingHash\0" in fault_bytes
             beta = "import alpha;\ni32 main() { i32 x = 0;\n" + (
                 "x = x + alpha.add(0, 1);\n" * 64) + "return x; }\n"

@@ -192,4 +192,5 @@ struct IrObserveState {
     PackedBuffer types;
     usize next_value;
     usize emitted_functions;
+    bool native_compact_updates;
 }

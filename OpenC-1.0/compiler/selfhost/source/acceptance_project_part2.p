@@ -219,6 +219,7 @@ unsafe usize acceptance_validate_overload_calls(ref IrContext context) {
                             }
                         }
                         if exact == 0 && viable > 1 {
+                            acceptance_report_node(context, "overload_calls", "ambiguous_lossless_conversion", call);
                             errors = errors + 1;
                         }
                     }

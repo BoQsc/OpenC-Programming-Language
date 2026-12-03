@@ -47,7 +47,7 @@ unsafe i32 build_default_windows_options(
     timings.emission_mode = 2;
     NativeArtifactOptions options = native_artifact_default_options();
     DBuffer cache_path = d_buffer_create(text.byte_length(output_executable) + 40);
-    scope d_buffer_destroy(cache_path);
+    ptr byte cache_path_cleanup_owner = reinterpret(ptr byte, &cache_path); scope d_buffer_destroy_owner(cache_path_cleanup_owner);
     if use_cache && cache_path.ok {
         d_put(cache_path, output_executable);
         d_put(cache_path, ".openc-cache/objects");
@@ -185,6 +185,7 @@ unsafe i32 cli_observe_source_command(usize arguments) {
     bool semantic_resolution_mode = false;
     bool semantic_flow_safety_mode = false;
     bool semantic_ir_mode = false;
+    bool semantic_ir_native_mode = false;
     text source_path = process.argument(0);
     if arguments == 2 {
         if process.argument(0) == "--parse" {
@@ -199,6 +200,8 @@ unsafe i32 cli_observe_source_command(usize arguments) {
             semantic_flow_safety_mode = true;
         } else if process.argument(0) == "--semantic-ir" {
             semantic_ir_mode = true;
+        } else if process.argument(0) == "--semantic-ir-native" {
+            semantic_ir_native_mode = true;
         } else {
             io.error("usage: openc-selfhost-frontend [--parse SOURCE.p | --project openc.project.json | --semantic-decl openc.project.json | --semantic-resolve openc.project.json | --semantic-flow-safety openc.project.json | --semantic-ir openc.project.json | --emit-d openc.project.json OUTPUT-DIRECTORY]\n");
             return 64;
@@ -216,6 +219,7 @@ unsafe i32 cli_observe_source_command(usize arguments) {
         return observe_semantic_flow_safety(source_path);
     }
     if semantic_ir_mode { return observe_semantic_ir(source_path); }
+    if semantic_ir_native_mode { return observe_semantic_ir_mode(source_path,true); }
     text source;
     status loaded = file.read_text(source_path, out source);
     if !loaded.ok {
@@ -285,6 +289,17 @@ unsafe i32 main() {
     usize arguments = process.argument_count();
     text primary_argument = "";
     if arguments != 0 { primary_argument = process.argument(0); }
+    if primary_argument == "--sh28-session-worker" { return sh28_session_worker_command(); }
+    if primary_argument == "eval" { return sh28_eval_command(); }
+    if primary_argument == "script" { return sh28_script_command(); }
+    if primary_argument == "repl" { return sh28_repl_command(); }
+    if primary_argument == "new" { return sh28_new_command(); }
+    if (arguments == 1 || arguments == 2) && primary_argument == "tui" { return sh28_tui_command(); }
+    if (arguments == 1 || arguments == 2) && primary_argument == "gui" { return sh28_gui_command(); }
+    if arguments >= 2 && (primary_argument == "build" || primary_argument == "run") &&
+        sh28_source_file(process.argument(1)) {
+        return sh28_file_command(primary_argument == "run");
+    }
     if arguments == 4 && primary_argument == "--native-build-trusted" {
         BuildTimings native_timings = build_timings_empty();
         native_timings.emission_mode = 2;
@@ -370,6 +385,7 @@ unsafe i32 main() {
         );
     }
     if arguments == 0 {
+        if sh28_platform_is_terminal() { return sh28_tui_command(); }
         cli_print_help();
         return 0;
     }

@@ -174,64 +174,6 @@ unsafe NativeRunResult native_run_program(
     };
 }
 
-bool native_source_unreachable(text source) {
-    usize cursor = 0;
-    usize length = text.byte_length(source);
-    while cursor + 6 <= length {
-        if starts_with_ascii(source, cursor, "return") {
-            bool left_ok = cursor == 0 ||
-                !is_identifier_continue(byte_at_or_zero(source, cursor - 1));
-            bool right_ok = cursor + 6 == length ||
-                !is_identifier_continue(byte_at_or_zero(source, cursor + 6));
-            if left_ok && right_ok {
-                usize after = cursor + 6;
-                while after < length &&
-                    byte_at_or_zero(source, after) != 59 {
-                    after = after + 1;
-                }
-                if after < length { after = after + 1; }
-                while after < length && is_space(
-                    byte_at_or_zero(source, after)
-                ) {
-                    after = after + 1;
-                }
-                if after < length &&
-                    byte_at_or_zero(source, after) != 125 {
-                    return true;
-                }
-            }
-        }
-        cursor = cursor + 1;
-    }
-    return false;
-}
-
-bool native_sources_unreachable(
-    text manifest_root,
-    text source_paths
-) {
-    usize cursor = 0;
-    while cursor < text.byte_length(source_paths) {
-        usize start = cursor;
-        while cursor < text.byte_length(source_paths) &&
-            byte_at_or_zero(source_paths, cursor) != 124 {
-            cursor = cursor + 1;
-        }
-        text relative = project_slice(
-            source_paths, start, cursor - start
-        );
-        text source;
-        status loaded = file.read_text(
-            path.join(manifest_root, relative), out source
-        );
-        if loaded.ok {
-            if native_source_unreachable(source) { return true; }
-        }
-        if cursor < text.byte_length(source_paths) { cursor = cursor + 1; }
-    }
-    return false;
-}
-
 unsafe bool native_rule_directly_observed(
     text compiler,
     text manifest_root,
@@ -242,11 +184,6 @@ unsafe bool native_rule_directly_observed(
 ) {
     if text.byte_length(expected_rule) == 0 { return false; }
     if native_contains(semantic_output, expected_rule) {
-        return true;
-    }
-    if (expected_rule == "OPENC-STMT-UNREACHABLE-001" ||
-        expected_rule == "OPENC-FLOW-REACHABLE-001") &&
-        native_sources_unreachable(manifest_root, source_paths) {
         return true;
     }
 
@@ -557,12 +494,6 @@ unsafe i32 validate_native_conformance(
                 infrastructure = true;
             } else {
                 accepted = semantic.exit_code == 0;
-                if expected_rule == "OPENC-STMT-UNREACHABLE-001" &&
-                    native_sources_unreachable(
-                        manifest_root, source_paths
-                    ) {
-                    accepted = false;
-                }
                 directly_observed = native_rule_directly_observed(
                     compiler, manifest_root, project_file,
                     source_paths, expected_rule, semantic.output

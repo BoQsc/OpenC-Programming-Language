@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 import tempfile
 
-from benchmark_sh27_production import MIB, ROOT, sha256
+from benchmark_sh27_production import MIB, ROOT, sha256, copy_compiler_project
 from windows_process_measure import run_measured
 
 SOURCE = """import system.text;
@@ -90,6 +90,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--source-project", type=Path, help="exact candidate build snapshot")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     report = {"schema": "openc.sh27.cache_file_hash.v1", "status": "FAIL",
@@ -127,13 +128,14 @@ def main() -> int:
                     "--worker", str(library), str(root), "available" if available else "unavailable"]))
 
             probe(compiler, "mapped", True)
-            canonical = ROOT / "compiler/selfhost"
+            canonical = root / "compiler-input"
+            source_data, report["source_project"] = copy_compiler_project(args.source_project, canonical)
             runtime = (canonical / "source/backend_native_cache.p").read_text(encoding="utf-8")
             for api in ("CreateFileMappingW", "MapViewOfFile", "UnmapViewOfFile"):
                 fault = root / f"missing-{api}.p"
-                assert runtime.count(f'"{api}"') == 1
+                assert runtime.count(f'"{api}"') == 1, (api, "optional-import anchor count", runtime.count(f'"{api}"'))
                 fault.write_text(runtime.replace(f'"{api}"', f'"OpenC_Missing_{api}"'), encoding="utf-8")
-                data = json.loads((canonical / "openc.project.json").read_text())
+                data = json.loads(json.dumps(source_data))
                 for module, files in data["modules"].items():
                     data["modules"][module] = [os.path.relpath(
                         fault if name == "source/backend_native_cache.p" else canonical / name,
@@ -146,6 +148,8 @@ def main() -> int:
                 current = compiler
                 hashes = []
                 builds = []
+                api_report = {"status": "FAIL", "builds": builds, "fault_generation_hashes": hashes}
+                report["fallbacks"][api] = api_report
                 for generation in range(1, 4):
                     output = root / f"{api}-{generation}.exe"
                     builds.append(guarded([str(current), "build", f"--project={project}", f"--output={output}"]))
@@ -158,13 +162,15 @@ def main() -> int:
                 for repeat in range(2):
                     builds.append(guarded([str(current), "build", f"--project={project}",
                         f"--output={target}", f"--timings={timing}"]))
-                    assert sha256(target) == hashes[2]
+                    assert sha256(target) == hashes[2], (api, "cached output differs from fixed point", repeat, sha256(target), hashes[2])
                 timings = json.loads(timing.read_text())
-                assert timings["frontend_cache"]["predeclare_hits"] == sum(map(len, data["modules"].values()))
-                assert timings["frontend_cache"]["resolution_hits"] == sum(map(len, data["modules"].values()))
-                assert timings["object_cache"]["hits"] == 32
-                report["fallbacks"][api] = {"builds": builds, "sha256": hashes[2],
-                    "frontend_cache": timings["frontend_cache"], "object_cache": timings["object_cache"]}
+                api_report.update(sha256=hashes[2], frontend_cache=timings.get("frontend_cache"),
+                                  object_cache=timings.get("object_cache"))
+                expected_sources = sum(map(len, data["modules"].values()))
+                assert timings["frontend_cache"]["predeclare_hits"] == expected_sources, (api, "predeclare_hits", expected_sources, timings.get("frontend_cache"))
+                assert timings["frontend_cache"]["resolution_hits"] == expected_sources, (api, "resolution_hits", expected_sources, timings.get("frontend_cache"))
+                assert timings["object_cache"]["hits"] == 32, (api, "object_cache hits", timings.get("object_cache"))
+                api_report["status"] = "PASS"
                 print(f"file mapping unavailable: {api} PASS", flush=True)
             report["status"] = "PASS"
     except Exception as error:

@@ -138,6 +138,14 @@ unsafe i32 c_emit_project(
              artifact_options.source_chunks == 4)) {
         c_close_lowering_types(base);
     }
+    // Parallel native workers already enforce this exact immutable closure.
+    // Size the coordinating indexes by the same live type set, rather than
+    // initializing source-sized spare slots that no worker can ever access.
+    if timings.emission_mode == 2 &&
+        (artifact_options.source_chunks == 2 || artifact_options.source_chunks == 4) &&
+        c_project_source_count(base) >= artifact_options.source_chunks {
+        base.types.capacity = base.types.length;
+    }
     usize native_layout_cache_bytes =
         (base.types.capacity + 1) * size_of(usize);
     ptr byte native_layout_sizes = memory.alloc(native_layout_cache_bytes);
@@ -214,14 +222,12 @@ unsafe i32 c_emit_project(
         (base.symbols.length + 1) * size_of(usize)
     );
     ptr byte symbol_export_cache = memory.alloc(
-        (base.symbols.length + 1) * size_of(usize)
+        base.symbols.length + 1
     );
     scope memory.free(symbol_export_cache);
     usize export_symbol = 0;
     while export_symbol <= base.symbols.length {
-        write_usize(
-            symbol_export_cache, export_symbol * size_of(usize), 0
-        );
+        *(symbol_export_cache + export_symbol) = cast(byte, 0);
         export_symbol = export_symbol + 1;
     }
     ptr byte parameter_last = memory.alloc(

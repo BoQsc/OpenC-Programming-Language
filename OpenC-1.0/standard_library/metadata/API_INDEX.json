@@ -1,5 +1,20 @@
 {
-  "evidence_state": "D_LIBRARY_BUILT_TESTED_HOSTED_PROGRAM_EXECUTED_WINDOWS_X86_64_RC6",
+  "evidence_state": "AUTHORED_CURRENT_OPENC_API_INVENTORY_EXECUTION_QUALIFICATION_SEPARATE",
+  "historical_evidence_state": "D_LIBRARY_BUILT_TESTED_HOSTED_PROGRAM_EXECUTED_WINDOWS_X86_64_RC6",
+  "candidate_version": "1.1.0",
+  "function_inventory": {
+    "distinct_module_qualified_function_names": 36,
+    "signatures_including_overloads": 47,
+    "resource_type_declarations_counted_as_functions": false,
+    "per_module_names_and_signatures": {
+      "system.file": [11, 11],
+      "system.io": [3, 14],
+      "system.memory": [5, 5],
+      "system.path": [3, 3],
+      "system.process": [6, 6],
+      "system.text": [8, 8]
+    }
+  },
   "modules": {
     "system.file": {
       "exports": [
@@ -10,6 +25,9 @@
         "write_all(ref File,text)",
         "read_text(text,out text)",
         "write_text(text,text)",
+        "write_bytes(text,ptr const byte,usize)",
+        "read_bytes(text,out memory.Bytes)",
+        "read_bytes_raw(text,out ptr byte,out usize)",
         "flush(ref File)",
         "close(own File)"
       ],
@@ -48,7 +66,8 @@
     "system.path": {
       "exports": [
         "join(text,text,out memory.Bytes)",
-        "is_absolute(text)"
+        "is_absolute(text)",
+        "normalize(text)"
       ],
       "source": "standard_library/system.path/source/path.p"
     },
@@ -56,7 +75,10 @@
       "exports": [
         "argument_count()",
         "argument(usize)",
-        "current_directory()"
+        "current_directory()",
+        "executable_directory()",
+        "executable_path()",
+        "run(text,out i32,out text)"
       ],
       "source": "standard_library/system.process/source/process.p"
     },

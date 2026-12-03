@@ -101,6 +101,7 @@ unsafe usize acceptance_validate_aggregates(ref IrContext context) {
                             ) && !acceptance_field_default(
                                 context, field_symbol
                             ) {
+                            acceptance_report_node(context, "aggregates", "missing_required_field", node);
                             errors = errors + 1;
                         }
                         if indexed {

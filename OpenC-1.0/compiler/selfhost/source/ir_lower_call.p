@@ -283,33 +283,31 @@ unsafe usize ir_lower_call_range(
         usize base_value = ir_lower_node(
             context, base_node, semantic_type_error(), 0
         );
+        // Every slice has explicit bounds in typed IR. Omitted endpoints
+        // are zero and the already-evaluated base's length, respectively.
+        usize index_type = semantic_builtin_type("usize", 0, 5);
         usize lower_value = 0;
         if lower_node < context.syntax.length {
-            lower_value = ir_lower_node(
-                context, lower_node, semantic_type_error(), 0
-            );
+            lower_value = ir_lower_node(context, lower_node, index_type, 0);
+        } else {
+            lower_value = ir_emit_value(context, ir_op_const_integer(), index_type,
+                node, 4, 0, 0, context.operands.length, 0);
         }
         usize upper_value = 0;
         if upper_node < context.syntax.length {
-            upper_value = ir_lower_node(
-                context, upper_node, semantic_type_error(), 0
-            );
+            upper_value = ir_lower_node(context, upper_node, index_type, 0);
+        } else {
+            usize length_first = context.operands.length;
+            ir_operand_empty(context, base_value);
+            upper_value = ir_emit_value(context, ir_op_aggregate_field(), index_type,
+                node, 2, 14, 0, length_first, 1);
         }
         usize first = context.operands.length;
         ir_operand_empty(context, base_value);
-        usize range_count = 1;
-        if lower_node < context.syntax.length {
-            ir_operand_empty(context, lower_value);
-            range_count = range_count + 1;
-        }
-        if upper_node < context.syntax.length {
-            ir_operand_empty(context, upper_value);
-            range_count = range_count + 1;
-        }
-        return ir_emit_value(
-            context, ir_op_slice_create(), type_id, node,
-            2, 5, 0, first, range_count
-        );
+        ir_operand_empty(context, lower_value);
+        ir_operand_empty(context, upper_value);
+        return ir_emit_value(context, ir_op_slice_create(), type_id, node,
+            2, 5, 0, first, 3);
     }
     return 0;
 }

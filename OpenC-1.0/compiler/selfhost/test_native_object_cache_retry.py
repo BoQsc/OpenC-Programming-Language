@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from benchmark_sh27_production import MIB, ROOT, sha256
+from benchmark_sh27_production import MIB, ROOT, sha256, copy_compiler_project
 from windows_process_measure import run_measured
 
 
@@ -15,6 +15,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiler", type=Path)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--source-project", type=Path, help="exact candidate build snapshot")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     report = {"schema": "openc.sh27.native_cache_retry.v1", "status": "FAIL",
@@ -24,12 +25,7 @@ def main() -> int:
         parent.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="nr-", dir=parent) as temporary:
             root = Path(temporary)
-            canonical = ROOT / "compiler/selfhost"
-            shutil.copytree(canonical / "source", root / "source")
-            data = json.loads((canonical / "openc.project.json").read_text())
-            for name in ("standard_library_directory", "runtime_directory"):
-                data[name] = str((canonical / data[name]).resolve())
-            data["output_directory"] = "build"
+            data, report["source_project"] = copy_compiler_project(args.source_project, root)
             project = root / "openc.project.json"
             project.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
             source = root / "source/backend_native_object_cache.p"

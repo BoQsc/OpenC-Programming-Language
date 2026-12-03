@@ -126,6 +126,8 @@ unsafe text project_source_record_path(
         read_record_field(source_data, source_record, 0),
         read_record_field(source_data, source_record, 1)
     );
+    // Virtual resources are explicit and never joined to a filesystem root.
+    if sh28_content_is_virtual(relative) { return relative; }
     // Resolve leading lexical parent/current segments before handing the
     // path to the Windows provider.  Besides producing the target-normalized
     // spelling required by Hosted 1.0, this prevents an existing path near
@@ -173,7 +175,7 @@ unsafe status project_read_source_record(
         project_source, project_root, source_data, source_record
     );
     text loaded_source;
-    status loaded = file.read_text_cached(source_path, out loaded_source);
+    status loaded = sh28_content_read_source_cached(source_path, out loaded_source);
     if !loaded.ok { return loaded; }
     source = source_without_initial_bom(loaded_source);
     ptr byte source_representation = reinterpret(ptr byte, &source);

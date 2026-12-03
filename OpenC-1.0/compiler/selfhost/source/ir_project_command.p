@@ -5,6 +5,12 @@ import system.path;
 import system.text;
 
 unsafe i32 observe_semantic_ir(text project_path) {
+    return observe_semantic_ir_mode(project_path,false);
+}
+
+// Observe the same checked local-update lowering used by the native backend.
+// The ordinary semantic observation remains the unoptimized Core form.
+unsafe i32 observe_semantic_ir_mode(text project_path,bool native_updates) {
     io.println("OPENC-SEMANTIC-IR-OBSERVATION 1");
     text project_source;
     status loaded_project = file.read_text(project_path, out project_source);
@@ -196,7 +202,8 @@ unsafe i32 observe_semantic_ir(text project_path) {
         IrObserveState state = IrObserveState{
             types = types,
             next_value = next_value,
-            emitted_functions = 0
+            emitted_functions = 0,
+            native_compact_updates = native_updates
         };
         usize source_first = read_record_field(module_data, module_index, 2);
         usize source_count = read_record_field(module_data, module_index, 3);

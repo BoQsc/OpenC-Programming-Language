@@ -1,7 +1,7 @@
 import system.text;
 
-// CryptHashCertificate2 hashes arbitrary input bytes with the documented CNG
-// SHA256 provider. Native program images reserve .data+0 for this immutable
+// BCryptHash hashes arbitrary input bytes with the documented Windows 10
+// SHA256 pseudo-handle (BCRYPT_SHA256_ALG_HANDLE = 0x41). Native program images reserve .data+0 for this immutable
 // resolver; +8 is TLS and +16 the argument snapshot. The separate SH-16 probe
 // image owns its own data layout and never calls this compiler-private hook.
 // A winning initializer retains one DLL reference until process exit. Losing
@@ -12,7 +12,7 @@ unsafe void native_cache_prepare_sha(ref NativeFunction function) {
     x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
     x64_emit_u8(function.code, 192);
     usize cached = native_skip(function.code, 5);
-    native_windows_dynamic_prepare(function, "crypt32.dll", "CryptHashCertificate2");
+    native_windows_dynamic_prepare(function, "bcrypt.dll", "BCryptHash");
     x64_mov_r64_memory(function.code, 11, 4, 608);
     x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133);
     x64_emit_u8(function.code, 219);
@@ -53,7 +53,7 @@ unsafe void native_cache_sha256(
     native_store(function, result, 0);
     usize done = native_jump(function.code);
     native_skip_end(function.code, available);
-    native_constant_ascii(function, "SHA256", true, 1);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 65));
     x64_mov_r64_imm64(function.code, 2, cast(u64, 0));
     x64_mov_r64_imm64(function.code, 8, cast(u64, 0));
     native_load(function, d_operand_value(context, instruction, 0), 9);
@@ -62,11 +62,14 @@ unsafe void native_cache_sha256(
     native_load(function, d_operand_value(context, instruction, 2), 0);
     x64_mov_memory_r64(function.code, 4, 40, 0);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 32));
-    x64_mov_memory_r64(function.code, 4, 616, 0);
-    native_windows_stack_address(function, 0, 616);
+
+
     x64_mov_memory_r64(function.code, 4, 48, 0);
     x64_mov_r64_memory(function.code, 0, 4, 608);
     x64_call_r64(function.code, 0);
+    // BCRYPT_SUCCESS tests signed 32-bit NTSTATUS >= 0, not a Win32 BOOL.
+    x64_emit_u8(function.code, 133); x64_emit_u8(function.code, 192);
+    native_condition(function.code, 9);
     native_store(function, result, 0);
     native_skip_end(function.code, done);
 }
@@ -157,16 +160,19 @@ unsafe void native_cache_file_sha256(
     x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133); x64_emit_u8(function.code, 192);
     usize map_failed = native_skip(function.code, 4);
 
-    native_constant_ascii(function, "SHA256", true, 1);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 65));
     x64_mov_r64_imm64(function.code, 2, cast(u64, 0));
     x64_mov_r64_imm64(function.code, 8, cast(u64, 0));
     x64_mov_r64_memory(function.code, 9, 4, 680);
     x64_mov_r64_memory(function.code, 0, 4, 664); x64_mov_memory_r64(function.code, 4, 32, 0);
     native_load(function, d_operand_value(context, instruction, 2), 0);
     x64_mov_memory_r64(function.code, 4, 40, 0);
-    x64_mov_r64_imm64(function.code, 0, cast(u64, 32)); x64_mov_memory_r64(function.code, 4, 616, 0);
-    native_windows_stack_address(function, 0, 616); x64_mov_memory_r64(function.code, 4, 48, 0);
+    x64_mov_r64_imm64(function.code, 0, cast(u64, 32));
+     x64_mov_memory_r64(function.code, 4, 48, 0);
     x64_mov_r64_memory(function.code, 0, 4, 624); x64_call_r64(function.code, 0);
+    // BCRYPT_SUCCESS tests signed 32-bit NTSTATUS >= 0, not a Win32 BOOL.
+    x64_emit_u8(function.code, 133); x64_emit_u8(function.code, 192);
+    native_condition(function.code, 9);
     native_store(function, result, 0);
     x64_mov_r64_memory(function.code, 1, 4, 680);
     x64_mov_r64_memory(function.code, 0, 4, 648); x64_call_r64(function.code, 0);

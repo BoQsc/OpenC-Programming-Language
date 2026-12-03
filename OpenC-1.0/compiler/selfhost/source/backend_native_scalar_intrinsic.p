@@ -240,6 +240,22 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
     DCompilerCallSpan call_span = d_compiler_call_span(
         context, kind, one, two
     );
+    // Every compiler-only matcher, including the constant fallback, requires
+    // a source span belonging to openc.selfhost.main.
+    if !call_span.found { return false; }
+    if native_compiler_span_is(call_span, "compiler_release_argument_library") {
+        if d_operand_count(context, instruction) != 0 {
+            function.code.ok = false; return true;
+        }
+        native_release_argument_library(function);
+        return true;
+    }
+    if sh28_native_intrinsic(context, call_span, function, instruction, result) {
+        return true;
+    }
+    if sh28_content_native_intrinsic(context, call_span, function, instruction, result) {
+        return true;
+    }
     bool identity_start = native_compiler_span_is(call_span, "native_frontend_start_identity");
     bool identity_join = native_compiler_span_is(call_span, "native_frontend_join_identity");
     if identity_start || identity_join {

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import struct
@@ -48,7 +49,7 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(command: list[str], *, timeout: int = 120) -> subprocess.CompletedProcess[str]:
+def run(command: list[str], *, timeout: int = 120, environment: dict | None = None) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         command,
         cwd=ROOT,
@@ -57,6 +58,7 @@ def run(command: list[str], *, timeout: int = 120) -> subprocess.CompletedProces
         encoding="utf-8",
         errors="replace",
         timeout=timeout,
+        env=environment,
     )
 
 
@@ -124,6 +126,7 @@ def pe_imports(path: Path) -> set[str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--compiler", type=Path, required=True)
+    parser.add_argument("--native-only", action="store_true", help="SH28 native backend; retain the entire twelve-module behavior probe")
     parser.add_argument(
         "--output",
         type=Path,
@@ -131,6 +134,10 @@ def main() -> int:
     )
     args = parser.parse_args()
     compiler = args.compiler.resolve()
+    native_environment = None
+    if args.native_only:
+        native_environment = dict(os.environ)
+        native_environment["PATH"] = str(Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32")
     checks: dict[str, bool] = {}
     manifest = json.loads(
         (ROOT / "standard_library/openc.project.json").read_text(encoding="utf-8")
@@ -257,7 +264,7 @@ def main() -> int:
                 "check",
                 f"--project={PROJECT}",
                 f"--output={check_record}",
-            ]
+            ], environment=native_environment
         )
         checks["full_project_check_passes"] = (
             checked.returncode == 0
@@ -267,8 +274,7 @@ def main() -> int:
         executable = temporary / "sh18-probe.exe"
         generated = temporary / "sh18-probe.c"
         record = temporary / "sh18-probe.build.json"
-        built = run(
-            [
+        build_command = [
                 str(compiler),
                 "--windows-build",
                 str(PROJECT),
@@ -279,7 +285,10 @@ def main() -> int:
                 str(record),
                 str(ROOT / "third_party/tinycc-win64/tcc.exe"),
             ]
-        )
+        if args.native_only:
+            build_command = [str(compiler), "build", f"--project={PROJECT}",
+                             f"--output={executable}", f"--timings={record}", "--no-cache"]
+        built = run(build_command, environment=native_environment)
         checks["native_windows_build_passes"] = built.returncode == 0 and executable.is_file()
         build_record = json.loads(record.read_text(encoding="utf-8")) if record.is_file() else {}
         checks["native_build_record_passes"] = (
@@ -292,7 +301,18 @@ def main() -> int:
             f"oc_windows_{name}_" in generated.read_text(encoding="utf-8")
             for name in MODULES
         )
-        executed = run([str(executable)], timeout=30) if executable.is_file() else None
+        if args.native_only:
+            checks["native_build_record_passes"] = (
+                build_record.get("schema") == "openc.native_build_timings.v1"
+                and build_record.get("status") == "PASS"
+                and build_record.get("source_files") == sum(len(v) for v in
+                    json.loads(PROJECT.read_text(encoding="utf-8"))["modules"].values())
+                and build_record.get("phases_ms", {}).get("tinycc") == 0)
+            del checks["generated_c_has_all_friendly_symbols"]
+            checks["native_image_without_generated_c_or_external_toolchain"] = (
+                not generated.exists() and built.returncode == 0 and executable.is_file()
+                and built.stdout == "")
+        executed = run([str(executable)], timeout=30, environment=native_environment) if executable.is_file() else None
         checks["full_behavior_probe_exits_zero"] = executed is not None and executed.returncode == 0
         checks["utf8_console_behavior"] = executed is not None and executed.stdout == EXPECTED_STDOUT
         checks["file_roundtrip_and_cleanup"] = not (ROOT / "build-output/sh18-friendly-✓.txt").exists()
@@ -310,6 +330,9 @@ def main() -> int:
             "kernel32.dll",
             "msvcrt.dll",
         }
+        if args.native_only:
+            del checks["legacy_msvcrt_dependency_explicitly_bounded_to_sh19"]
+            checks["native_crt_free_kernel32_only"] = imports == {"kernel32.dll"}
         artifacts = {
             "compiler_sha256": sha256(compiler),
             "executable_sha256": sha256(executable) if executable.is_file() else "",
@@ -318,6 +341,8 @@ def main() -> int:
             "stdout": executed.stdout if executed is not None else "",
             "exit_code": executed.returncode if executed is not None else None,
             "build_record": build_record,
+            "build_command": build_command, "build_exit": built.returncode,
+            "build_stdout": built.stdout, "build_stderr": built.stderr,
         }
 
     elapsed = time.perf_counter() - started
@@ -333,7 +358,7 @@ def main() -> int:
         "elapsed_seconds": round(elapsed, 3),
         "disclosures": {
             "linux_freestanding": "optional future work; not an SH-18 gate",
-            "legacy_backend": "TinyCC/generated C/msvcrt remain only until SH-19",
+            "legacy_backend": "native-only SH28 adapter" if args.native_only else "TinyCC/generated C/msvcrt remain only until SH-19",
             "historical_rule_id_compatibility_matches": 93,
         },
     }

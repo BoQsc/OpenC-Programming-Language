@@ -87,6 +87,7 @@ text flow_phase_text(usize phase) {
 }
 
 text flow_rule_text(usize rule) {
+    if rule == flow_rule_cleanup_ref() { return "OPENC-CLEANUP-REF-001"; }
     if rule == flow_rule_safe_init() { return "OPENC-SAFE-INIT-001"; }
     if rule == flow_rule_status_duplicate() { return "OPENC-STATUS-FIELD-DUPLICATE-001"; }
     if rule == flow_rule_status_code() { return "OPENC-STATUS-CODE-001"; }

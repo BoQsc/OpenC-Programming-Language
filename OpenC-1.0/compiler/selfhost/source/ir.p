@@ -88,6 +88,7 @@ struct IrContext {
     ptr byte aggregate_field_first;
     ptr byte field_next;
     ptr byte enum_item_value;
+    // One byte per symbol: 0 unknown, 1 private, 2 exported.
     ptr byte symbol_export_cache;
     ptr byte native_layout_size_cache;
     ptr byte native_layout_alignment_cache;
@@ -127,6 +128,8 @@ struct IrContext {
     usize profile_type_call_uncached;
     usize profile_type_other_uncached;
     bool suppress_acceptance_diagnostics;
+    ptr byte acceptance_diagnostic_sink;
+    usize tooling_entry_symbol;
 }
 
 struct IrBounds {

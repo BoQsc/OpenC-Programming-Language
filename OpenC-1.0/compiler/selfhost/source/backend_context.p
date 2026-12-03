@@ -140,6 +140,7 @@ unsafe IrContext backend_base_context(
         profile_type_assignment_uncached = 0,
         profile_type_call_uncached = 0,
         profile_type_other_uncached = 0,
-        suppress_acceptance_diagnostics = false
+        suppress_acceptance_diagnostics = false,
+        acceptance_diagnostic_sink = null, tooling_entry_symbol = 0
     };
 }

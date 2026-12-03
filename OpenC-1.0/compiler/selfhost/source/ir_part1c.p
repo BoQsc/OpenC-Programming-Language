@@ -188,6 +188,30 @@ unsafe usize ir_largest_direct_block(
         if body == 0 { return context.syntax.length; }
         return body - 1;
     }
+    // Loops already own an ordered list of their body blocks. The largest
+    // body also contains any smaller nested block, so
+    // there is no need to scan every block in the source for each loop.
+    if context.control_block_first != null && context.block_next != null &&
+        parent < context.syntax.length {
+        usize kind = read_record_field(context.syntax_data, parent, 0);
+        if kind == 15 || kind == 16 {
+            usize encoded = read_usize(
+                context.control_block_first, parent * size_of(usize)
+            );
+            usize largest = context.syntax.length;
+            usize largest_length = 0;
+            while encoded != 0 {
+                usize block = encoded - 1;
+                usize length = read_record_field(context.syntax_data, block, 2);
+                if largest == context.syntax.length || length > largest_length {
+                    largest = block;
+                    largest_length = length;
+                }
+                encoded = read_usize(context.block_next, block * size_of(usize));
+            }
+            return largest;
+        }
+    }
     if context.block_nodes == null {
         return flow_largest_direct_block(
             context.syntax_data, context.syntax, parent

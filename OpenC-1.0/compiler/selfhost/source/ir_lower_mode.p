@@ -18,7 +18,10 @@ unsafe usize ir_lower_mode(
         usize actual_type = ir_node_type(context, node, semantic_type_error());
         if actual_type < context.types.length &&
             read_record_field(context.type_data, actual_type, 0) == 12 {
-            return ir_lower_node(context, node, expected, 0);
+            // Taking the address of a borrow preserves its referent identity.
+            // A pointer destination is not a request for a by-value referent
+            // read; materializing here makes &ref point at copied payload bits.
+            return ir_lower_node(context, node, actual_type, 0);
         }
         bool direct_address = kind == 39 || kind == 40 ||
             (kind == 35 && flow_node_operator(

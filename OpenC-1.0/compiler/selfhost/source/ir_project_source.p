@@ -158,7 +158,7 @@ unsafe bool ir_observe_emit_source(
         function_symbol = 0,
         function_alloc_probe_node = 0,
         function_alloc_probe_state = 0,
-                native_compact_updates = false,
+                native_compact_updates = state.native_compact_updates,
         function_result = semantic_type_void(),
         function_local_first = 0,
         function_local_end = 0,
@@ -260,7 +260,8 @@ unsafe bool ir_observe_emit_source(
         profile_type_assignment_uncached = 0,
         profile_type_call_uncached = 0,
         profile_type_other_uncached = 0,
-        suppress_acceptance_diagnostics = false
+        suppress_acceptance_diagnostics = false,
+        acceptance_diagnostic_sink = null, tooling_entry_symbol = 0
     };
     ir_initialize_local_values(context);
     ir_initialize_node_indexes(context);

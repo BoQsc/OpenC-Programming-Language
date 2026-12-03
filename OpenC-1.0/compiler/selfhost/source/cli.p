@@ -72,30 +72,21 @@ unsafe void cli_json_text(ref DBuffer output, text value) {
 }
 
 text cli_version() {
-    text version;
-    status loaded = file.read_text(
-        path.join(process.executable_directory(), "VERSION"),
-        out version
-    );
-    if loaded.ok {
-        usize length = text.byte_length(version);
-        while length != 0 && (
-            byte_at_or_zero(version, length - 1) == 10 ||
-            byte_at_or_zero(version, length - 1) == 13 ||
-            byte_at_or_zero(version, length - 1) == 32 ||
-            byte_at_or_zero(version, length - 1) == 9
-        ) {
-            length = length - 1;
-        }
-        return project_slice(version, 0, length);
-    }
-    return "1.0.1";
+    return "1.1.0";
 }
 
 void cli_print_help() {
-    io.println("OpenC native compiler");
+    io.println("OpenC compiler and workbench");
     io.println("");
     io.println("usage:");
+    io.println("  openc [tui]                          terminal workbench");
+    io.println("  openc gui                            native graphical workbench");
+    io.println("  openc repl                           persistent plain prompt");
+    io.println("  openc eval EXPRESSION                 evaluate once");
+    io.println("  openc script FILE.p [-- ARGS...]       execute a script");
+    io.println("  openc new DIRECTORY [--template=console|window|script]");
+    io.println("  openc build FILE.p [--output=PROGRAM.exe] [--timings=FILE.json]");
+    io.println("  openc run FILE.p [-- ARGS...]");
     io.println("  openc check --project=PROJECT [--output=CHECK-RECORD.json]");
     io.println("  openc build --project=PROJECT --output=OUTPUT.exe [--timings=TIMINGS.json] [--no-cache]");
     io.println("  openc run --project=PROJECT [-- PROGRAM-ARGUMENTS...]");
@@ -170,14 +161,10 @@ unsafe TextSpan cli_json_field(text object, text field) {
 }
 
 unsafe i32 cli_explain(text requested_rule) {
-    text index_path = path.join(
-        process.executable_directory(),
-        "standard/core/metadata/OpenC_Core_Rule_Index.json"
-    );
     text index;
-    status loaded = file.read_text(index_path, out index);
+    status loaded = sh28_content_read("@openc/standard/core/metadata/OpenC_Core_Rule_Index.json", out index);
     if !loaded.ok {
-        io.error("error: canonical rule index is not available beside openc.exe\n");
+        io.error("error: embedded canonical rule index is unavailable\n");
         return 1;
     }
     DBuffer needle = d_buffer_create(
@@ -190,13 +177,7 @@ unsafe i32 cli_explain(text requested_rule) {
     d_buffer_destroy(needle);
     if found > text.byte_length(index) {
         text plan;
-        status plan_loaded = file.read_text(
-            path.join(
-                process.executable_directory(),
-                "conformance/fixtures/NATIVE_PLAN.tsv"
-            ),
-            out plan
-        );
+        status plan_loaded = sh28_content_read("@openc/conformance/fixtures/NATIVE_PLAN.tsv", out plan);
         if plan_loaded.ok && native_contains(plan, requested_rule) {
             io.print("rule: ");
             io.println(requested_rule);
@@ -476,37 +457,5 @@ unsafe bool cli_put_program_argument(
 }
 
 unsafe i32 cli_run_project(text project_path, usize argument_start) {
-    if cli_check_project(project_path, "", false) != 0 { return 1; }
-    text executable = path.join(
-        process.executable_directory(), "openc-run.exe"
-    );
-    if build_default_windows(project_path, executable, "") != 0 {
-        io.error("error: native build failed before run\n");
-        return 1;
-    }
-    DBuffer command = d_buffer_create(65536);
-    native_put_quoted(command, executable);
-    usize argument = argument_start;
-    while argument < process.argument_count() {
-        if !cli_put_program_argument(
-            command, process.argument(argument)
-        ) {
-            d_buffer_destroy(command);
-            io.error("error: program arguments containing quotes are not supported\n");
-            return 64;
-        }
-        argument = argument + 1;
-    }
-    i32 exit_code;
-    text output;
-    status ran = process.run(
-        d_buffer_text(command), out exit_code, out output
-    );
-    d_buffer_destroy(command);
-    if !ran.ok {
-        io.error("error: compiled OpenC program could not be launched\n");
-        return 1;
-    }
-    io.print(output);
-    return exit_code;
+    return sh28_run_project(project_path, argument_start);
 }

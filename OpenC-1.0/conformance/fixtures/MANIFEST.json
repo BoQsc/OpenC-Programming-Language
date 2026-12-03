@@ -587,7 +587,7 @@
       "path": "conformance/fixtures/invalid/flow_unreachable_after_return",
       "provenance": "OpenC Standard Draft 0.10 validation/invalid/flow_unreachable_after_return",
       "rules": [
-        "OPENC-FLOW-REACHABLE-001"
+        "OPENC-STMT-UNREACHABLE-001"
       ],
       "source_files": [
         "conformance/fixtures/invalid/flow_unreachable_after_return/main.p"
@@ -2973,6 +2973,7 @@
         "OPENC-FLOW-OUT-MERGE-001",
         "OPENC-FLOW-OUT-PREDICATE-001",
         "OPENC-FLOW-OUT-SUCCESS-001",
+        "OPENC-FLOW-REACHABLE-001",
         "OPENC-FUNCTION-OUTSUCCESS-001",
         "OPENC-OUT-PROOF-LOST-001"
       ],
@@ -4263,7 +4264,7 @@
       "invalid/out_read_inside_callee"
     ],
     "OPENC-FLOW-REACHABLE-001": [
-      "invalid/flow_unreachable_after_return"
+      "valid/flow_out_early_return"
     ],
     "OPENC-FLOW-STATE-001": [
       "valid/flow_state_branch_merge"
@@ -5051,7 +5052,8 @@
       "invalid/missing_semicolon"
     ],
     "OPENC-STMT-UNREACHABLE-001": [
-      "diagnostic/critical_unreachable_statement"
+      "diagnostic/critical_unreachable_statement",
+      "invalid/flow_unreachable_after_return"
     ],
     "OPENC-STORAGE-COMMIT-001": [
       "valid/typed_storage"

@@ -98,7 +98,7 @@ unsafe void flow_observe_source(
                 flow_analyze_initialization(
                     project_source, project_root,
                     module_data, modules, source_data,
-                    symbol_data, detail_data, symbols,
+                    type_data, symbol_data, detail_data, symbols,
                     syntax_data, syntax, module_index, source_record,
                     function_node, 0, 0, symbols.length,
                     source, error_data, errors

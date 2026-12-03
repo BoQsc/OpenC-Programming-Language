@@ -99,6 +99,7 @@ unsafe usize acceptance_validate_pointer_order(ref IrContext context) {
             if left_symbol != right_symbol &&
                 acceptance_symbol_allocated(context, left_symbol) &&
                 acceptance_symbol_allocated(context, right_symbol) {
+                acceptance_report_node(context, "pointer_order", "different_allocation_origins", node);
                 errors = errors + 1;
             }
         }

@@ -61,22 +61,22 @@ unsafe void native_process_results(
         output_operand = 3;
     }
     usize exit_value = d_operand_value(context, instruction, exit_operand);
-    native_output_address(function, exit_value, 11);
+    native_output_address(context, function, exit_value, 11);
     x64_mov_r64_memory(function.code, 0, 4, 832);
     x64_mov_memory_r64(function.code, 11, 0, 0);
     usize output_value = d_operand_value(context, instruction, output_operand);
-    native_output_address(function, output_value, 11);
+    native_output_address(context, function, output_value, 11);
     x64_mov_r64_memory(function.code, 0, 4, 800);
     x64_mov_memory_r64(function.code, 11, 0, 0);
     x64_mov_r64_memory(function.code, 0, 4, 808);
     x64_mov_memory_r64(function.code, 11, 8, 0);
     if d_operand_count(context, instruction) == 6 {
         usize private_value = d_operand_value(context, instruction, 4);
-        native_output_address(function, private_value, 11);
+        native_output_address(context, function, private_value, 11);
         x64_mov_r64_memory(function.code, 0, 4, 1408);
         x64_mov_memory_r64(function.code, 11, 0, 0);
         usize working_set_value = d_operand_value(context, instruction, 5);
-        native_output_address(function, working_set_value, 11);
+        native_output_address(context, function, working_set_value, 11);
         x64_mov_r64_memory(function.code, 0, 4, 1144);
         x64_mov_memory_r64(function.code, 11, 0, 0);
     }

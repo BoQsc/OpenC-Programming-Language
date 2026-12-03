@@ -139,12 +139,10 @@ unsafe bool acceptance_lossless(
         }
     }
     if expected_kind == 12 {
-        return acceptance_lossless(
-            context, actual,
-            read_record_field(context.type_data, expected, 1)
-        );
+        return resolution_lossless(context.type_data, actual, expected);
     }
     if actual_kind == 12 {
+        if semantic_type_resource(context.type_data, ir_type_element(context, actual)) { return false; }
         return acceptance_lossless(
             context,
             read_record_field(context.type_data, actual, 1), expected
@@ -313,6 +311,10 @@ unsafe bool acceptance_can_initialize(
     usize actual,
     usize expected
 ) {
+    // The later lvalue-formation fallback must not remove const from an
+    // existing borrow (including reference-valued return expressions).
+    if acceptance_kind(context, expected) == 12 &&
+        acceptance_const_type(context, actual) && !acceptance_const_type(context, expected) { return false; }
     if acceptance_lossless(context, actual, expected) { return true; }
     if acceptance_literal_fits(context, node, expected) { return true; }
     if node < context.syntax.length {
@@ -327,10 +329,7 @@ unsafe bool acceptance_can_initialize(
             context, actual,
             read_record_field(context.type_data, expected, 1)
         ) { return true; }
-        if expected_kind == 12 && acceptance_lossless(
-            context, actual,
-            read_record_field(context.type_data, expected, 1)
-        ) {
+        if expected_kind == 12 && resolution_lossless(context.type_data, actual, expected) {
             usize node_kind = read_record_field(context.syntax_data, node, 0);
             return node_kind == 27 || node_kind == 39 || node_kind == 40;
         }

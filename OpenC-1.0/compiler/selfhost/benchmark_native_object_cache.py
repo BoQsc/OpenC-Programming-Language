@@ -10,7 +10,7 @@ import shutil
 import statistics
 import tempfile
 
-from benchmark_sh27_production import MIB, ROOT, sha256
+from benchmark_sh27_production import MIB, ROOT, sha256, copy_compiler_project
 from windows_process_measure import run_measured
 
 
@@ -51,6 +51,7 @@ def main() -> int:
                         help="1..7 interleaved cold observations per comparison block; keeps every raw sample")
     parser.add_argument("--enforce", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--source-project", type=Path, help="exact candidate build snapshot for the compiler fixture")
     args = parser.parse_args()
     if not 1 <= args.pairs <= 31 or args.report.exists():
         parser.error("pairs must be 1..31 and report must not exist")
@@ -91,12 +92,7 @@ def main() -> int:
             project_dir = root / "project"
             project_dir.mkdir()
             if args.fixture == "compiler":
-                canonical = ROOT / "compiler/selfhost"
-                shutil.copytree(canonical / "source", project_dir / "source")
-                data = json.loads((canonical / "openc.project.json").read_text())
-                for name in ("standard_library_directory", "runtime_directory"):
-                    data[name] = str((canonical / data[name]).resolve())
-                data["output_directory"] = "build"
+                data, report["source_project"] = copy_compiler_project(args.source_project, project_dir)
                 edited = project_dir / "source/main.p"
                 old = b"return value >= 48 && value <= 57;"
             else:

@@ -130,10 +130,16 @@ unsafe usize acceptance_validate_storage(ref IrContext context) {
                     bool destroyed = acceptance_destroy_between(
                         context, first_result, first_start, second_start
                     );
-                    if !destroyed { errors = errors + 1; }
+                    if !destroyed {
+                        acceptance_report_node(context, "storage", "reconstruct_live_object", second);
+                        errors = errors + 1;
+                    }
                     else if acceptance_symbol_used_after(
                         context, first_result, second_start
-                    ) { errors = errors + 1; }
+                    ) {
+                        acceptance_report_node(context, "storage", "old_reference_after_reconstruct", second);
+                        errors = errors + 1;
+                    }
                 }
                 second = second + 1;
             }
@@ -144,7 +150,10 @@ unsafe usize acceptance_validate_storage(ref IrContext context) {
                     read_record_field(context.syntax_data, first, 1) +
                         read_record_field(context.syntax_data, first, 2) +
                         text.byte_length(context.source)
-                ) { errors = errors + 1; }
+                ) {
+                acceptance_report_node(context, "storage", "live_object_at_exit", first);
+                errors = errors + 1;
+            }
         }
         first = first + 1;
     }
@@ -174,7 +183,10 @@ unsafe usize acceptance_validate_storage(ref IrContext context) {
                         acceptance_symbol_used_after(
                             context, local,
                             read_record_field(context.syntax_data, destroy_node, 1)
-                        ) { errors = errors + 1; }
+                        ) {
+                        acceptance_report_node(context, "storage", "destroy_with_active_reference", destroy_node);
+                        errors = errors + 1;
+                    }
                 }
                 local = local + 1;
             }

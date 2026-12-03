@@ -12,8 +12,34 @@ import subprocess
 import tempfile
 
 from verify_sh18_windows_modules import pe_imports
+from verify_sh16_pe_runtime import PeImage
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def unwind_contract(image: PeImage, expected: int) -> list[tuple[int, int, int]]:
+    rva, size = image.directories[3]
+    if not rva or size != expected * 12:
+        raise ValueError(f"expected {expected} unwind entries, got {size} bytes")
+    rows = image.runtime_functions()
+    sections = {s.name: s for s in image.sections}
+    code, unwind = sections[".text"], sections[".xdata"]
+    previous_end = code.rva
+    for start, end, info in rows:
+        if not code.rva <= previous_end <= start < end <= code.rva + code.virtual_size:
+            raise ValueError("unwind function ranges overlap or leave .text")
+        if not unwind.rva <= info < unwind.rva + unwind.virtual_size:
+            raise ValueError("unwind info outside .xdata")
+        at = image.rva_offset(info)
+        version, prolog, slots, frame = image.data[at:at + 4]
+        encoded_bytes = 4 + ((slots + 1) // 2) * 4
+        if (version != 1 or prolog > end - start or frame != 0
+                or info + encoded_bytes > unwind.rva + unwind.virtual_size):
+            raise ValueError("invalid or truncated x64 unwind info")
+        previous_end = end
+    if rows[0][0] != image.entry_rva:
+        raise ValueError("startup entry has no unwind record")
+    return rows
 
 
 def run(command: list[str], cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
@@ -27,6 +53,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--compiler", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--current-runtime", action="store_true", help="SH28 four runtime entries plus five exercised authored functions")
     args = parser.parse_args()
     compiler = args.compiler.resolve()
     checks: dict[str, bool] = {}
@@ -49,9 +76,12 @@ def main() -> int:
             pe = struct.unpack_from("<I", first, 0x3C)[0]
             optional = pe + 24
             pdata_rva, pdata_size = struct.unpack_from("<II", first, optional + 112 + 3 * 8)
-            checks["unwind_for_startup_failures_and_five_functions"] = (
-                pdata_rva != 0 and pdata_size == 96
-            )
+            try:
+                observations["unwind_functions"] = unwind_contract(PeImage(binary), 9 if args.current_runtime else 8)
+                checks["unwind_for_startup_failures_and_five_functions"] = True
+            except (ValueError, KeyError, struct.error) as error:
+                observations["unwind_error"] = str(error)
+                checks["unwind_for_startup_failures_and_five_functions"] = False
             second = work / "scalars-again.exe"
             repeated = run([str(compiler), "--native-build", str(project), str(second)], work)
             checks["deterministic_pe_bytes"] = repeated.returncode == 0 and second.read_bytes() == first

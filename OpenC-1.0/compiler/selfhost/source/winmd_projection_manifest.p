@@ -114,7 +114,8 @@ unsafe i32 emit_windows_winmd_projection(
     WinmdReader reader;
     status parsed = winmd_parse(input_data, input_length, out reader);
     if !parsed.ok { io.error(parsed.message); io.error("\n"); d_buffer_destroy(input_hash); return 1; }
-    scope winmd_reader_destroy(reader);
+    ptr byte reader_cleanup_owner = reinterpret(ptr byte, &reader);
+    scope winmd_reader_destroy_owner(reader_cleanup_owner);
     WinmdAttributeStats attributes = winmd_attribute_stats();
     usize attribute_row = 1;
     while attribute_row <= winmd_table_count(reader, 12) {

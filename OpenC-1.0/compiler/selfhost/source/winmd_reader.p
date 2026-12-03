@@ -381,6 +381,10 @@ unsafe void winmd_reader_destroy(ref WinmdReader reader) {
     memory.free(reader.table_data);
     reader.ok = false;
 }
+unsafe void winmd_reader_destroy_owner(ptr byte owner) {
+    ref WinmdReader reader = *(reinterpret(ptr WinmdReader, owner));
+    winmd_reader_destroy(reader);
+}
 
 unsafe usize winmd_row_offset(
     ref WinmdReader reader,

@@ -3,10 +3,10 @@
   "empty": [],
   "evidence_state": "STRUCTURAL_SOURCE_CHECK_ONLY",
   "missing": [],
-  "required_files": 527,
-  "required_non_source_files": 103,
-  "required_source_files": 424,
+  "required_files": 723,
+  "required_non_source_files": 119,
+  "required_source_files": 604,
   "schema": "openc.source_completeness_result.v2",
   "source_complete_by_inventory": true,
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

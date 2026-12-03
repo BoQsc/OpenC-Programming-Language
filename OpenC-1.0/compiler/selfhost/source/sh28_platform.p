@@ -1,0 +1,217 @@
+import system.io;
+import system.memory;
+import system.text;
+
+// Small, private Win64 bridge. The native backend replaces these bodies;
+// the portable bodies permit bootstrap continuity with a prior OpenC seed.
+unsafe usize sh28_platform_word(ptr byte value) { return 0; }
+unsafe ptr byte sh28_platform_pointer(usize value) { return null; }
+unsafe usize sh28_platform_call(usize address, ptr byte arguments, usize count) { return 0; }
+unsafe usize sh28_gui_callback_address() { return 0; }
+unsafe usize sh28_platform_read_byte() { return 256; }
+unsafe bool sh28_platform_is_terminal() { return false; }
+
+external(c, "ocw_library_load_system") status win_resources_load_runtime(
+    ptr const byte name, out usize module
+);
+external(c, "ocw_library_symbol") status win_resources_symbol_runtime(
+    usize module, ptr const byte name, out usize address
+);
+external(c, "ocw_library_close") void win_resources_close_runtime(usize module);
+
+// Returns owned UTF-16LE storage, including a zero terminator. Decode valid
+// UTF-8 explicitly; no narrowing conversion or locale-dependent codepage.
+unsafe ptr byte sh28_platform_utf16(text value) {
+    usize length = text.byte_length(value);
+    if length > 1048576 { return null; }
+    ptr byte data = memory.alloc(length * 2 + 10);
+    if data == null { return null; }
+    usize index = 0;
+    usize output = 0;
+    bool valid = true;
+    while index < length && valid {
+        usize first = cast(usize, byte_at_or_zero(value, index));
+        usize scalar = first;
+        usize count = 1;
+        usize minimum = 0;
+        if first >= 194 && first <= 223 { scalar = first & 31; count = 2; minimum = 128; }
+        else if first >= 224 && first <= 239 { scalar = first & 15; count = 3; minimum = 2048; }
+        else if first >= 240 && first <= 244 { scalar = first & 7; count = 4; minimum = 65536; }
+        else if first >= 128 { valid = false; }
+        if count > length - index { valid = false; }
+        usize at = 1;
+        while valid && at < count {
+            usize continuation = cast(usize, byte_at_or_zero(value, index + at));
+            if continuation < 128 || continuation > 191 { valid = false; }
+            else { scalar = scalar * 64 + (continuation & 63); }
+            at = at + 1;
+        }
+        if scalar < minimum || scalar > 1114111 ||
+            (scalar >= 55296 && scalar <= 57343) || scalar == 0 { valid = false; }
+        if valid {
+            if scalar > 65535 {
+                scalar = scalar - 65536;
+                usize high = 55296 + (scalar >> 10);
+                *(data + output) = cast(byte, high & 255);
+                *(data + output + 1) = cast(byte, high >> 8);
+                output = output + 2;
+                scalar = 56320 + (scalar & 1023);
+            }
+            *(data + output) = cast(byte, scalar & 255);
+            *(data + output + 1) = cast(byte, scalar >> 8);
+            output = output + 2;
+            index = index + count;
+        }
+    }
+    if !valid { memory.free(data); return null; }
+    *(data + output) = cast(byte, 0);
+    *(data + output + 1) = cast(byte, 0);
+    return data;
+}
+
+unsafe status sh28_platform_library_open(text name, out usize module) {
+    ptr byte wide = sh28_platform_utf16(name);
+    if wide == null { return status{ code = 1 }; }
+    scope memory.free(wide);
+    usize handle;
+    status loaded = win_resources_load_runtime(wide, out handle);
+    if !loaded.ok { return loaded; }
+    module = handle;
+    return status{ code = 0 };
+}
+
+unsafe status sh28_platform_symbol(usize module, text name, out usize address) {
+    usize length = text.byte_length(name);
+    if length == 0 || length > 255 || module == 0 { return status{ code = 1 }; }
+    ptr byte ascii = memory.alloc(length + 1);
+    if ascii == null { return status{ code = 1 }; }
+    scope memory.free(ascii);
+    usize index = 0;
+    while index < length {
+        u8 value = byte_at_or_zero(name, index);
+        if value == 0 || value > 127 { return status{ code = 1 }; }
+        *(ascii + index) = cast(byte, value);
+        index = index + 1;
+    }
+    *(ascii + length) = cast(byte, 0);
+    usize resolved_address;
+    status resolved = win_resources_symbol_runtime(module, ascii, out resolved_address);
+    if !resolved.ok { return resolved; }
+    address = resolved_address;
+    return status{ code = 0 };
+}
+
+unsafe void sh28_platform_library_close(usize module) {
+    if module != 0 { win_resources_close_runtime(module); }
+}
+
+// On success the returned text owns its buffer. Call release_text after use.
+unsafe status sh28_platform_read_line(out text line) {
+    text result;
+    if sh28_platform_is_terminal() {
+        text console_line;
+        status read = sh28_platform_read_console_line(out console_line);
+        if !read.ok { return read; }
+        result = console_line;
+    } else {
+        text pipe_line;
+        status pipe_read = sh28_platform_read_pipe_line(out pipe_line);
+        if !pipe_read.ok { return pipe_read; }
+        result = pipe_line;
+    }
+    line = result; return status{code = 0};
+}
+
+unsafe status sh28_platform_read_pipe_line(out text line) {
+    DBuffer buffer = d_buffer_create(65537);
+    while buffer.ok && buffer.length < 65537 {
+        usize value = sh28_platform_read_byte();
+        if value >= 256 {
+            if buffer.length == 0 { d_buffer_destroy(buffer); return status{ code = 1 }; }
+            break;
+        }
+        if value == 10 { break; }
+        if value != 13 { d_put_byte(buffer, cast(u8, value)); }
+    }
+    if !buffer.ok || buffer.length >= 65537 { d_buffer_destroy(buffer); return status{ code = 2 }; }
+    line = d_buffer_text(buffer);
+    return status{ code = 0 };
+}
+
+unsafe void sh28_platform_put_scalar(ref DBuffer buffer, usize scalar) {
+    if scalar < 128 { d_put_byte(buffer, cast(u8, scalar)); }
+    else if scalar < 2048 {
+        d_put_byte(buffer, cast(u8, (scalar >> 6) | cast(usize, 192)));
+        d_put_byte(buffer, cast(u8, (scalar & 63) | cast(usize, 128)));
+    } else if scalar < 65536 {
+        d_put_byte(buffer, cast(u8, (scalar >> 12) | cast(usize, 224)));
+        d_put_byte(buffer, cast(u8, ((scalar >> 6) & 63) | cast(usize, 128)));
+        d_put_byte(buffer, cast(u8, (scalar & 63) | cast(usize, 128)));
+    } else {
+        d_put_byte(buffer, cast(u8, (scalar >> 18) | cast(usize, 240)));
+        d_put_byte(buffer, cast(u8, ((scalar >> 12) & 63) | cast(usize, 128)));
+        d_put_byte(buffer, cast(u8, ((scalar >> 6) & 63) | cast(usize, 128)));
+        d_put_byte(buffer, cast(u8, (scalar & 63) | cast(usize, 128)));
+    }
+}
+
+// ReadConsoleW keeps input Unicode independent of the console's code page.
+// Pipes retain their exact UTF-8 bytes. No shared console settings are changed.
+unsafe status sh28_platform_read_console_line(out text line) {
+    usize kernel; status opened = sh28_platform_library_open("kernel32.dll", out kernel);
+    if !opened.ok { return status{code = 1}; }
+    scope sh28_platform_library_close(kernel);
+    usize get_input; status found_input = sh28_platform_symbol(kernel, "GetStdHandle", out get_input);
+    usize read_console; status found_read = sh28_platform_symbol(kernel, "ReadConsoleW", out read_console);
+    if !found_input.ok || !found_read.ok { return status{code = 1}; }
+    ptr byte arguments = memory.alloc(48); scope memory.free(arguments);
+    ptr byte wide = memory.alloc(65536); scope memory.free(wide);
+    if arguments == null || wide == null { return status{code = 1}; }
+    write_usize(arguments, 0, ~cast(usize, 9));
+    usize handle = sh28_platform_call(get_input, arguments, 1);
+    DBuffer buffer = d_buffer_create(65537);
+    usize failure = 0; usize pending = 0; bool complete = false;
+    while buffer.ok && !complete && failure == 0 {
+        write_usize(arguments, 0, handle);
+        write_usize(arguments, 8, sh28_platform_word(wide));
+        write_usize(arguments, 16, 32768);
+        write_usize(arguments, 24, sh28_platform_word(arguments + 40));
+        write_usize(arguments, 32, 0); write_usize(arguments, 40, 0);
+        usize received = sh28_platform_call(read_console, arguments, 5);
+        usize units = read_usize(arguments, 40);
+        if (received & 4294967295) == 0 || units == 0 {
+            if buffer.length == 0 { failure = 1; } else { complete = true; }
+        } else if units > 32768 { failure = 2; }
+        usize index = 0;
+        while failure == 0 && !complete && index < units && buffer.ok {
+            usize scalar = cast(usize, *(wide + index * 2)) | (cast(usize, *(wide + index * 2 + 1)) << 8);
+            index = index + 1;
+            if pending != 0 {
+                if scalar >= 56320 && scalar <= 57343 {
+                    scalar = 65536 + (pending - 55296) * 1024 + scalar - 56320;
+                } else { sh28_platform_put_scalar(buffer, 65533); }
+                pending = 0;
+            }
+            if scalar >= 55296 && scalar <= 56319 { pending = scalar; }
+            else if scalar == 13 || scalar == 10 { complete = true; }
+            else if scalar == 26 && buffer.length == 0 { failure = 1; }
+            else {
+                if scalar >= 56320 && scalar <= 57343 { scalar = 65533; }
+                sh28_platform_put_scalar(buffer, scalar);
+            }
+        }
+    }
+    if !buffer.ok || buffer.length > 65536 { failure = 2; }
+    if failure != 0 {
+        d_buffer_destroy(buffer);
+        if failure == 1 { return status{code = 1}; }
+        return status{code = 2};
+    }
+    line = d_buffer_text(buffer); return status{code = 0};
+}
+
+unsafe void sh28_platform_release_text(text value) {
+    ptr byte representation = reinterpret(ptr byte, &value);
+    usize address = read_usize(representation, 0);
+    if address != 0 { memory.free(sh28_platform_pointer(address)); }
+}

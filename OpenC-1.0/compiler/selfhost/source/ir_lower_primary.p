@@ -122,9 +122,9 @@ unsafe usize ir_lower_primary(
         if flow_node_operator(context.source, context.syntax_data, node, "&") {
             return ir_lower_node(context, child, expected, 2);
         }
-        usize value = ir_lower_node(
-            context, child, semantic_type_error(), 0
-        );
+        usize child_expected = resolution_value_read_type(context.type_data,
+            ir_node_type(context, child, semantic_type_error()), semantic_type_void());
+        usize value = ir_lower_node(context, child, child_expected, 0);
         if flow_node_operator(
             context.source, context.syntax_data, node, "*"
         ) && ir_pointer_deref_fault(context, child) {

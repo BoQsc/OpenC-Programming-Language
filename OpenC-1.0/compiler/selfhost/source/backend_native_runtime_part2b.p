@@ -34,6 +34,26 @@ unsafe bool native_runtime_call(ref IrContext context, ref NativeFunction functi
     DCompilerCallSpan call_span = native_runtime_call_span(
         context, detail_kind, detail_one, detail_two
     );
+    bool first_party_bridge = detail_kind == 7;
+    if detail_kind == 3 && detail_one < context.symbols.length {
+        CExternalLinkSpan external_link = c_external_link_span(context, detail_one);
+        first_party_bridge = external_link.found;
+        if external_link.found {
+            // Published modules call private runtime_* declarations. Dispatch
+            // their declared ABI name, independent of the local identifier.
+            call_span = DCompilerCallSpan{found = true, source = context.source,
+                start = external_link.start, length = external_link.length};
+        }
+    }
+    if first_party_bridge {
+        if sh28_hosted_runtime(context, call_span, function, instruction, result) { return true; }
+        text hosted_alias = sh28_hosted_alias_name(project_slice(call_span.source, call_span.start, call_span.length));
+        if text.byte_length(hosted_alias) != 0 {
+            call_span = DCompilerCallSpan{found = true, source = hosted_alias, start = 0, length = text.byte_length(hosted_alias)};
+            detail_kind = 7;
+        }
+        if sh28_windows_runtime(context, call_span, function, instruction, result) { return true; }
+    }
     if detail_kind == 3 {
         if !native_runtime_name(
             call_span, "lsp_read_frame", "ocb_lsp_read_frame"
@@ -510,16 +530,27 @@ unsafe bool native_runtime_call(ref IrContext context, ref NativeFunction functi
     if println || print || error_stream {
         usize value = d_operand_value(context, instruction, 0);
         usize type_id = native_value_read(function, function.value_types, value);
+        bool reference = c_type_is_reference(context, type_id);
+        if reference { type_id = read_record_field(context.type_data, type_id, 1); }
         if c_type_is_text(context, type_id) {
-            native_load(function, value, 2);
-            x64_mov_r64_memory(function.code, 8, 4, native_slot(function, value) + 8);
+            if reference {
+                native_value_address(context, function, value, 11);
+                x64_mov_r64_memory(function.code, 2, 11, 0);
+                x64_mov_r64_memory(function.code, 8, 11, 8);
+            } else {
+                native_load(function, value, 2);
+                x64_mov_r64_memory(function.code, 8, 4, native_slot(function, value) + 8);
+            }
             native_write_console(function, error_stream);
         } else {
             usize kind = read_record_field(context.type_data, type_id, 0);
             if error_stream || (kind != 2 && kind != 3 && kind != 5 && kind != 6) {
                 function.code.ok = false; return true;
             }
-            native_load(function, value, 0);
+            if reference {
+                native_value_address(context, function, value, 11);
+                native_indirect(context, function, type_id, false);
+            } else { native_load(function, value, 0); }
             if kind == 5 { native_write_bool(function); }
             else { native_write_integer(function, kind == 2); }
         }

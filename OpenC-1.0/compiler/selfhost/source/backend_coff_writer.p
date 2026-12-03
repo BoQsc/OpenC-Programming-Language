@@ -84,6 +84,9 @@ unsafe DBuffer native_build_coff_object_prepared(
     ref DBuffer prepared_hashes,
     ptr byte prepared_offsets
 ) {
+    NativeFunction console = sh28_console_runtime();
+    ptr byte console_cleanup_owner = reinterpret(ptr byte, &console);
+    scope sh28_console_runtime_destroy_owner(console_cleanup_owner);
     DBuffer stable_hashes = DBuffer{
         data = null, length = 0, capacity = 0, ok = true
     };
@@ -160,11 +163,12 @@ unsafe DBuffer native_build_coff_object_prepared(
     }
     usize cursor = 0;
     usize external_count = 0;
-    usize code_size = 32;
-    usize constant_size = 0;
-    usize unwind_size = 0;
+    usize code_size = 32 + console.code.bytes.length;
+    usize constant_size = console.constants.length;
+    usize unwind_size = x64_unwind_allocation_size(7, console.frame_size);
     usize function_count = 0;
-    usize text_relocations = 0;
+    usize text_relocations = console.code.relocations.length;
+    if !sh28_console_runtime_valid(console) { objects.ok = false; }
     while cursor < objects.length && objects.ok {
         symbol = native_read_u32(objects, cursor);
         usize size = native_read_u32(objects, cursor + 8);
@@ -183,7 +187,7 @@ unsafe DBuffer native_build_coff_object_prepared(
         write_usize(
             symbol_indices,
             symbol * size_of(usize),
-            7 + function_count
+            8 + function_count
         );
         code_size = code_size + size;
         constant_size = constant_size + constants;
@@ -192,11 +196,11 @@ unsafe DBuffer native_build_coff_object_prepared(
         cursor = cursor + 24 + size + unwind + relocations * 8 + constants;
         function_count = function_count + 1;
     }
-    relocation_count = text_relocations + function_count * 3;
+    relocation_count = text_relocations + (function_count + 1) * 3;
     DBuffer text_data = d_buffer_create(code_size + 16);
     DBuffer rdata = d_buffer_create(constant_size + 4);
-    DBuffer data = d_buffer_create(96);
-    DBuffer pdata = d_buffer_create(function_count * 12 + 4);
+    DBuffer data = d_buffer_create(128);
+    DBuffer pdata = d_buffer_create((function_count + 1) * 12 + 4);
     DBuffer xdata = d_buffer_create(unwind_size + 4);
     bool text_relocation_overflow = text_relocations > 65535;
     usize text_relocation_records = text_relocations;
@@ -208,7 +212,7 @@ unsafe DBuffer native_build_coff_object_prepared(
         text_characteristics = 1632632864;
     }
     DBuffer text_reloc = d_buffer_create(text_relocation_records * 10 + 4);
-    DBuffer pdata_reloc = d_buffer_create(function_count * 30 + 4);
+    DBuffer pdata_reloc = d_buffer_create((function_count + 1) * 30 + 4);
     // COFF's overflow record is a synthetic first relocation whose address
     // contains the physical table count, including this record itself.
     if text_relocation_overflow {
@@ -220,6 +224,32 @@ unsafe DBuffer native_build_coff_object_prepared(
     d_put_byte(text_data, 204);
     d_put_byte(text_data, 195);
     pe32_pad_to(text_data, 32);
+    native_copy_range(text_data, console.code.bytes, 0, console.code.bytes.length);
+    native_copy_range(rdata, console.constants, 0, console.constants.length);
+    pe32_put_u32(pdata, 32);
+    pe32_put_u32(pdata, 32 + console.code.bytes.length);
+    pe32_put_u32(pdata, 0);
+    coff_put_relocation(pdata_reloc, 0, 0, 3);
+    coff_put_relocation(pdata_reloc, 4, 0, 3);
+    coff_put_relocation(pdata_reloc, 8, 4, 3);
+    if !x64_put_unwind_allocation(xdata, 7, console.frame_size) { objects.ok = false; }
+    usize helper_relocation = 0;
+    while helper_relocation < console.code.relocations.length && objects.ok {
+        usize offset = read_record_field(console.code.relocation_data, helper_relocation, 0);
+        usize target = read_record_field(console.code.relocation_data, helper_relocation, 2);
+        usize target_symbol = 5;
+        usize addend = 0;
+        if target != cast(usize, 4294967295) {
+            if target >= cast(usize, 2147483648) {
+                target_symbol = 1; addend = target - cast(usize, 2147483648);
+            } else {
+                target_symbol = 8 + function_count + target - cast(usize, 1073741824);
+            }
+        }
+        coff_patch_i32(text_data, 32 + offset, addend);
+        coff_put_relocation(text_reloc, 32 + offset, target_symbol, 4);
+        helper_relocation = helper_relocation + 1;
+    }
     cursor = 0;
     while cursor < objects.length && objects.ok {
         symbol = native_read_u32(objects, cursor);
@@ -257,14 +287,16 @@ unsafe DBuffer native_build_coff_object_prepared(
                 target_symbol = 5;
             } else if target == cast(usize, 4294967294) {
                 target_symbol = 6;
+            } else if target == cast(usize, 4294967293) {
+                target_symbol = 7;
             } else if target >= cast(usize, 3221225472) {
                 target_symbol = 2;
                 addend = target - cast(usize, 3221225472);
                 // The restricted module link shares the one canonical
-                // 96-byte zero-initialized OpenC runtime data area. Reject
+                // 128-byte zero-initialized OpenC runtime data area. Reject
                 // pointers outside it rather than inventing module-local
                 // writable globals.
-                if module_set && addend >= 96 { objects.ok = false; }
+                if module_set && addend >= 128 { objects.ok = false; }
             } else if target >= cast(usize, 2147483648) {
                 target_symbol = 1;
                 addend = read_usize(
@@ -275,7 +307,7 @@ unsafe DBuffer native_build_coff_object_prepared(
                 if imported >= pe32_import_count() {
                     objects.ok = false;
                 } else {
-                    target_symbol = 7 + function_count + imported;
+                    target_symbol = 8 + function_count + imported;
                 }
             } else if target < context.symbols.length {
                 target_symbol = read_usize(
@@ -297,7 +329,7 @@ unsafe DBuffer native_build_coff_object_prepared(
                             target * size_of(usize), at_plus_one
                         );
                     }
-                    target_symbol = 7 + function_count +
+                    target_symbol = 8 + function_count +
                         pe32_import_count() + at_plus_one - 1;
                 }
             } else {
@@ -323,7 +355,7 @@ unsafe DBuffer native_build_coff_object_prepared(
     }
     pe32_pad_to(text_data, code_size);
     pe32_pad_to(rdata, constant_size);
-    pe32_pad_to(data, 96);
+    pe32_pad_to(data, 128);
     pe32_pad_to(xdata, unwind_size);
     usize headers_size = 220;
     usize text_raw = headers_size;
@@ -334,7 +366,7 @@ unsafe DBuffer native_build_coff_object_prepared(
     usize text_reloc_at = xdata_raw + xdata.length;
     usize pdata_reloc_at = text_reloc_at + text_reloc.length;
     usize symbol_table_at = pdata_reloc_at + pdata_reloc.length;
-    usize symbol_count = 7 + function_count +
+    usize symbol_count = 8 + function_count +
         pe32_import_count() + external_count;
     DBuffer output = d_buffer_create(
         symbol_table_at + symbol_count * 18 +
@@ -359,7 +391,7 @@ unsafe DBuffer native_build_coff_object_prepared(
     );
     coff_put_section_header(
         output, ".pdata", pdata.length, pdata_raw,
-        pdata_reloc_at, function_count * 3, 1076887616
+        pdata_reloc_at, (function_count + 1) * 3, 1076887616
     );
     coff_put_section_header(
         output, ".xdata", xdata.length, xdata_raw, 0, 0, 1076887616
@@ -382,6 +414,7 @@ unsafe DBuffer native_build_coff_object_prepared(
     coff_put_symbol(output, ".xdata", 0, 5, 0, 3, strings);
     coff_put_symbol(output, "$openc_checked_fault", 0, 1, 32, 3, strings);
     coff_put_symbol(output, "$openc_target_fault", 16, 1, 32, 3, strings);
+    coff_put_symbol(output, "$openc_console_write", 32, 1, 32, 3, strings);
     usize local_exported_count = 0;
     cursor = 0;
     while cursor < objects.length {

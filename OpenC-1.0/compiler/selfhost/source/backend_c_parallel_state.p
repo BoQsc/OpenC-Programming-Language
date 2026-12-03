@@ -35,6 +35,8 @@ unsafe IrContext c_parallel_base(ref IrContext base) {
     worker.native_layout_state_cache = base.native_layout_state_cache;
     worker.suppress_acceptance_diagnostics =
         base.suppress_acceptance_diagnostics;
+    worker.acceptance_diagnostic_sink = base.acceptance_diagnostic_sink;
+    worker.tooling_entry_symbol = base.tooling_entry_symbol;
     worker.profile_type_queries_enabled =
         base.profile_type_queries_enabled;
     return worker;
@@ -241,13 +243,11 @@ unsafe CParallelChunk c_native_source_chunk(
     // attempted append for the result check below before any shared write.
     chunk.base.types.capacity = base.types.length;
 
-    usize export_bytes = (base.symbols.length + 1) * size_of(usize);
+    usize export_bytes = base.symbols.length + 1;
     chunk.owned_export_cache = memory.alloc(export_bytes);
     usize symbol = 0;
     while symbol <= base.symbols.length {
-        write_usize(
-            chunk.owned_export_cache, symbol * size_of(usize), 0
-        );
+        *(chunk.owned_export_cache + symbol) = cast(byte, 0);
         symbol = symbol + 1;
     }
     chunk.base.symbol_export_cache = ir_pointer_alias(
@@ -508,6 +508,23 @@ unsafe void c_native_cache_cold_run(ptr byte raw) {
             options.source_partitions, options.source_chunks, options.frontend_rows,
             options.frontend_projections, options.frontend_projection_length,
             options.cache_compiler_hash, false, options.cache_type_count, cache, timings);
+    }
+    // Key construction has consumed the borrowed rows/projections. The native
+    // chunks read only frozen semantic tables and never this frontend owner.
+    // Flush at most 1.5 MiB on this existing worker while lowering runs.
+    // Larger snapshots retain the existing post-lowering allocation lifetime;
+    // all callbacks join before linking, and only a successful PE build may
+    // atomically commit the pending frontend file in the coordinating caller.
+    if prepared && work.parallel && options.cache_type_count != 0 &&
+        options.cache_type_count <= base.types.length &&
+        native_frontend_publication_size(frontend,
+            options.cache_type_count, base.symbols.length) <= 1572864 {
+        PackedBuffer semantic_types = base.types;
+        semantic_types.length = options.cache_type_count;
+        frontend.prepare_parallel = true;
+        native_frontend_prepare_publish(frontend, options.cache_prefix,
+            base.type_data, semantic_types, base.symbol_data,
+            base.detail_data, base.symbols);
     }
     if !prepared {
         module_cache_destroy(cache);

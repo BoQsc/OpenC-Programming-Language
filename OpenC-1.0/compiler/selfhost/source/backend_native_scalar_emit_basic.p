@@ -150,7 +150,6 @@ unsafe bool backend_native_scalar_emit_basic(
             } else { native_value_address(context, function, destination, 10); }
             native_copy_value(function, layout.size); return true;
         }
-        native_load(function, source, 0);
         usize destination_type = native_value_read(
             function, function.value_types, destination);
         usize source_type = native_value_read(function, function.value_types, source);
@@ -161,8 +160,25 @@ unsafe bool backend_native_scalar_emit_basic(
                 function, function.address_values, source
             ) != 0
         ) {
+            native_load(function, source, 0);
             x64_mov_r64_r64(function.code, 11, 0);
             native_indirect(context, function, type_id, false);
+        } else if opcode == ir_op_load() && result_layout.size == 1 {
+            // Read only the declared byte. MOVZX clears stale upper bytes
+            // after foreign/out writes; MOVSX preserves signed i8 values.
+            usize representation = native_representation_type(context, type_id);
+            usize kind = read_record_field(context.type_data, representation, 0);
+            if kind == 2 { x64_emit_u8(function.code, 72); }
+            x64_emit_u8(function.code, 15);
+            usize operation = 182;
+            if kind == 2 { operation = 190; }
+            x64_emit_u8(function.code, operation);
+            x64_emit_memory_modrm(function.code, 0, 4, native_slot(function, source));
+        } else {
+            native_load(function, source, 0);
+            if opcode == ir_op_load() {
+                native_normalize(context, function, native_representation_type(context, type_id));
+            }
         }
         if opcode == ir_op_store() && ((c_type_is_reference(context, destination_type) &&
             !d_operand_immediate_is(context, instruction, 0, "bind")) ||

@@ -144,6 +144,7 @@ unsafe usize acceptance_validate_import_aliases(ref IrContext context) {
                     ) && !acceptance_value_shadows_builtin_alias(
                         context, start, dot
                     )) {
+                    acceptance_report_node(context, "import_aliases", "unavailable_or_ambiguous_alias", node);
                     errors = errors + 1;
                 }
             }
@@ -257,7 +258,10 @@ unsafe usize acceptance_validate_optional_proofs(ref IrContext context) {
                                         ) && span_equals_ascii(
                                             context.source, name_start + dot,
                                             6, ".value"
-                                        ) { errors = errors + 1; }
+                                        ) {
+                                        acceptance_report_node(context, "optional_proofs", "value_after_proof_invalidation", name);
+                                        errors = errors + 1;
+                                    }
                                 }
                                 name = name + 1;
                             }

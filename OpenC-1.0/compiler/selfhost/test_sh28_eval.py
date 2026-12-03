@@ -1,0 +1,116 @@
+"""Native-oracle cases for SH-28, intentionally independent of executor internals."""
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Case:
+    name: str
+    expression: str
+    body: str = ""
+    declarations: str = ""
+    expected: str | None = None
+    checked_failure: bool = False
+
+CASES = [
+    Case('compound-add', 'value', 'i32 value=1; value+=2;', expected='3\n'),
+    Case('compound-subtract', 'value', 'i32 value=9; value-=3;', expected='6\n'),
+    Case('compound-multiply', 'value', 'i32 value=7; value*=3;', expected='21\n'),
+    Case('compound-divide', 'value', 'i32 value=17; value/=3;', expected='5\n'),
+    Case('compound-remainder', 'value', 'i32 value=17; value%=3;', expected='2\n'),
+    Case('compound-bitwise-and', 'value', 'u32 value=85; value&=15;', expected='5\n'),
+    Case('compound-bitwise-or', 'value', 'u32 value=5; value|=8;', expected='13\n'),
+    Case('compound-bitwise-xor', 'value', 'u32 value=85; value^=15;', expected='90\n'),
+    Case('compound-left-shift', 'value', 'u32 value=3; value<<=4;', expected='48\n'),
+    Case('compound-right-shift', 'value', 'u32 value=48; value>>=2;', expected='12\n'),
+    Case('compound-signed-right-shift', 'value', 'i32 value=-17; value>>=2;', expected='-5\n'),
+    Case('compound-signed-division', 'value', 'i32 value=-17; value/=3;', expected='-5\n'),
+    Case('compound-narrow-add', 'value', 'i8 value=120; value+=7;', expected='127\n'),
+    Case('compound-narrow-bits', 'value', 'u8 value=240; value|=15;', expected='255\n'),
+    Case('compound-f64', 'value==3.75', 'f64 value=1.5; value+=2.25;', expected='true\n'),
+    Case('compound-f32', 'value==cast(f32,2.25)', 'f32 value=cast(f32,1.5); value*=cast(f32,1.5);', expected='true\n'),
+    Case('compound-rhs-binary-is-not-plain-update', 'value', 'i32 value=1; value+=value+2;', expected='4\n'),
+    Case('compound-right-associative', 'a*10+b', 'i32 a=1; i32 b=2; a+=b*=3;', expected='76\n'),
+    Case('compound-read-before-rhs', 'value', 'i32 value=1; value+=change(value);', 'i32 change(ref i32 x){x=100;return 2;}', expected='3\n'),
+    Case('ref-scalar-read-value', 'fetch(value)', 'i32 value=42;', 'i32 fetch(ref i32 x){i32 n=x;return n;}', expected='42\n'),
+    Case('compound-ref-target', 'value', 'i32 value=4; ref i32 r=value; r+=3;', expected='7\n'),
+    Case('compound-ref-rhs', 'value', 'i32 value=1; i32 y=2; ref i32 r=y; value+=r;', expected='3\n'),
+    Case('compound-ref-const-rhs', 'value', 'i32 value=1; i32 y=2; ref const i32 r=y; value+=r;', expected='3\n'),
+    Case('compound-float-ref-rhs', 'value==3.75', 'f64 value=1.5; f64 y=2.25; ref f64 r=y; value+=r;', expected='true\n'),
+    Case('compound-field-target', 'p.x', 'P p=P{x=5}; p.x*=3;', 'struct P{i32 x;}', expected='15\n'),
+    Case('compound-index-target-once', 'values[0]*10+calls.count', 'Counter calls=Counter{count=0}; i32[1] values={10}; values[pick(calls)]+=rhs();', 'struct Counter{i32 count;} usize pick(ref Counter n){n.count=n.count+1;io.print("L");return 0;} i32 rhs(){io.print("R");return 3;}', expected='LR131\n'),
+    Case('compound-pointer-target-once', 'value*10+calls.count', 'Counter calls=Counter{count=0}; i32 value=10; unsafe {*pick(calls,&value)+=rhs();}', 'struct Counter{i32 count;} unsafe ptr i32 pick(ref Counter n,ptr i32 p){n.count=n.count+1;io.print("L");return p;} i32 rhs(){io.print("R");return 3;}', expected='LR131\n'),
+    Case('compound-finite-while', 'value', 'i32 value=1; while value<4 {value+=1;}', expected='4\n'),
+    Case('compound-finite-for', 'sum', 'i32 sum=0; for i32 i=0; i<4; i+=1 {sum+=i;}', expected='6\n'),
+    Case('pointer-conditional-reassignment', 'answer', 'i32 x=42; i32 answer=0; unsafe {ptr i32 p=null; if true {p=&x;} answer=*p;}', expected='42\n'),
+    Case('pointer-owner-castback', 'answer', 'i32 x=42; i32 answer=0; unsafe {ptr byte view=reinterpret(ptr byte,&x); ptr i32 p=reinterpret(ptr i32,view); answer=*p;}', expected='42\n'),
+    Case('pointer-aligned-parameter', 'answer', 'i32 x=42; i32 answer=0; unsafe {answer=read_pointer(&x);}', 'unsafe i32 read_pointer(ptr i32 p){return *p;}', expected='42\n'),
+    Case('pointer-inside-byte-allocation', 'answer', 'u8 answer=0; unsafe {ptr byte p=memory.alloc(8); scope memory.free(p); ptr byte q=p+1; *q=cast(byte,65); answer=cast(u8,*q);}', expected='65\n'),
+    Case('pointer-self-update-inside-bounds', 'answer', 'u8 answer=0; unsafe {ptr byte base=memory.alloc(8); scope memory.free(base); ptr byte p=base; p=p+1; *p=cast(byte,65); answer=cast(u8,*p);}', expected='65\n'),
+    Case('pointer-reassigned-extent', 'answer', 'u8 answer=0; unsafe {ptr byte a=memory.alloc(1); ptr byte b=memory.alloc(8); scope memory.free(a); scope memory.free(b); ptr byte p=a; if true {p=b;} ptr byte q=p+4; *q=cast(byte,66); answer=cast(u8,*q);}', expected='66\n'),
+    Case('scalar-add-near-byte-allocation', 'answer', 'i32 answer=1; unsafe {ptr byte p=memory.alloc(1); scope memory.free(p); answer=answer+2;}', expected='3\n'),
+    Case('saturating-add', 'saturating_add(cast(i8, 120), cast(i8, 120))'),
+    Case('saturating-sub', 'saturating_sub(cast(u8, 1), cast(u8, 2))'),
+    Case('saturating-mul', 'saturating_mul(cast(i64, -9223372036854775807 - 1), cast(i64, -1))'),
+    Case('reinterpret-f32-compare', 'ok', 'bool ok=false; u32 bits=0x3f800000; unsafe { f32 value=reinterpret(f32,bits); ok=value==1.0; }'),
+    Case('when-declaration', 'value', 'i32 value=1; when true {value=selected(value);}', 'when true { i32 selected(i32 x) {return x+1;} }'),
+    Case('unsafe-function-call-in-block', 'value', 'i32 value=0; unsafe {value=selected();}', 'unsafe i32 selected(){return 37;}'),
+    Case('module-constant', 'get_value()', declarations='const i32 VALUE=7; i32 get_value() { return VALUE; }'),
+    Case('aggregate-size', 'size_of(Point)', declarations='struct Point { i8 x; i64 y; }'),
+    Case('aggregate-alignment', 'align_of(Point)', declarations='struct Point { i8 x; i64 y; }'),
+    Case('raw-pointer-arithmetic', 'ok', 'ptr byte p=memory.alloc(8); scope memory.free(p); bool ok = (p+1) > p;'),
+    Case('pointer-equality', 'p == q', 'i32 x=4; ptr i32 p=&x; ptr i32 q=p;'),
+    # byte is a storage type; the public IO overloads accept u8 explicitly.
+    Case('raw-memory', 'cast(u8,*p)', 'ptr byte p=memory.alloc(8); scope memory.free(p); *p=cast(byte,65);'),
+    Case('address-local', '*p', 'i32 x=4; ptr i32 p=&x;'),
+    Case('pointer-store', 'x', 'i32 x=4; ptr i32 p=&x; *p=9;'),
+    Case('struct-field-update', 'p.x', 'Point p=Point{x=4}; p.x=9;', 'struct Point { i32 x; }'),
+    Case('status-message', 's.message', 'status s=status{code=1, message="detail"};'),
+    Case('signed-complement', '~cast(i8, 0)'),
+    Case('signed-left-shift', 'cast(i32, -1) << 1'),
+    Case('precedence', '1 + 2 * 3'),
+    Case('signed-division', '-17 / 3'),
+    Case('signed-remainder', '-17 % 3'),
+    Case('bitwise', '(cast(u32, 85) ^ cast(u32, 15)) & cast(u32, 127)'),
+    Case('shift', 'cast(u32, 3) << cast(u32, 4)'),
+    Case('short-circuit-and', 'false && (1 / 0 == 0)'),
+    Case('short-circuit-or', 'true || (1 / 0 == 0)'),
+    Case('loop', 'sum', 'i32 sum = 0; for i32 i = 0; i < 10; i = i + 1 { sum = sum + i; }'),
+    Case('while', 'n', 'i32 n = 0; while n < 7 { n = n + 1; }'),
+    Case('conditional', 'x', 'i32 x = 1; if false { x = 8; } else { x = 13; }'),
+    Case('recursive-call', 'factorial(6)', declarations='i32 factorial(i32 x) { if x <= 1 { return 1; } return x * factorial(x - 1); }'),
+    Case('ref-mutation', 'x', 'i32 x = 1; ref i32 r = x; r = 9;'),
+    Case('function-ref', 'x', 'i32 x = 1; bump(x);', 'void bump(ref i32 x) { x = 7; }'),
+    Case('fixed-array', 'a[2]', 'i32[3] a = {2,4,8};'),
+    Case('array-copy', 'a[1]', 'i32[3] a = {2,4,8}; i32[3] b = a; b[1] = 90;'),
+    Case('struct-field', 'p.y', 'Point p = Point{x = 4, y = 9};', 'struct Point { i32 x; i32 y; }'),
+    Case('struct-order', 'p.x', 'Point p = Point{y = 9, x = 4};', 'struct Point { i32 x; i32 y; }'),
+    Case('struct-copy', 'a.x', 'Point a = Point{x = 4}; Point b = a; b.x = 9;', 'struct Point { i32 x; }'),
+    Case('optional-present', 'n.present', 'optional i32 n = 42;'),
+    Case('optional-none', 'n.present', 'optional i32 n = none;'),
+    Case('status-ok', 's.ok', 'status s = status{code = 0};'),
+    Case('text-comparison', '"hello" == "hello"'),
+    Case('text-escape', '"hello\\nworld"'),
+    Case('text-scalar-length', 'text.length("a€😀")'),
+    Case('text-byte-length', 'text.byte_length("a€😀")'),
+    Case('path-join', 'joined', 'text joined=""; memory.Bytes bytes; status s=path.join("alpha", "beta",out bytes); if s.ok {scope memory.bytes_destroy(bytes); text value; status decoded=text.decode_utf8(bytes,out value); if decoded.ok {joined=value;}}'),
+    Case('float64-bits', 'reinterpret(u64, 1.5 + 2.25)'),
+    Case('float32-bits', 'reinterpret(u32, cast(f32, 1.5) + cast(f32, 2.25))'),
+    Case('integer-to-float-bits', 'reinterpret(u64, cast(f64, 42))'),
+    Case('unchecked-narrowing', 'cast_unchecked(i8, 255)'),
+]
+
+# A raw pointer cleanup observes the actual destination after failure without
+# registering a safe cleanup borrow that would prohibit its mutation.
+for name, initial, operation in [
+    ('add', '2147483647', '+=1'),
+    ('subtract', '-2147483647-1', '-=1'),
+    ('multiply', '1073741824', '*=2'),
+    ('divide-zero', '9', '/=0'),
+    ('remainder-zero', '9', '%=0'),
+    ('left-shift', '1073741824', '<<=1'),
+    ('right-shift-width', '9', '>>=32'),
+    ('division-minimum', '-2147483647-1', '/=-1'),
+]:
+    expected = '-2147483648' if initial == '-2147483647-1' else initial
+    CASES.append(Case('compound-checked-' + name, '0',
+        'unsafe {i32 value=' + initial + '; ptr i32 p=&value; scope observe(p); value' + operation + '; io.print("BAD");}',
+        'unsafe void observe(ptr i32 p){io.print(*p);}', expected=expected, checked_failure=True))

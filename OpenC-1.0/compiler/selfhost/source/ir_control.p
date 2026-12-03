@@ -198,11 +198,23 @@ unsafe void ir_lower_scope_statement(
                 usize child = ir_root_in_bounds(
                     context, scope_bounds.start, scope_bounds.end
                 );
+                usize expected = semantic_type_error();
+                usize mode = 0;
+                if selected < context.symbols.length {
+                    usize parameter = ir_parameter_at(context, selected, argument);
+                    if parameter < context.symbols.length {
+                        expected = read_record_field(context.symbol_data, parameter, 4);
+                        if read_record_field(context.type_data, expected, 0) == 12 {
+                            expected = semantic_type_error(); mode = 2;
+                        }
+                    }
+                }
+                // Match ordinary argument lowering at registration: value
+                // parameters copy a referent now; reference parameters retain
+                // the original lvalue until the cleanup executes.
                 write_usize(
                     scope_values, scope_count * size_of(usize),
-                    ir_lower_node(
-                        context, child, semantic_type_error(), 0
-                    )
+                    ir_lower_node(context, child, expected, mode)
                 );
                 scope_count = scope_count + 1;
             }

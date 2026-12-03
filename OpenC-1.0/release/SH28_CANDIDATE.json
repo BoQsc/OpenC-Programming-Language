@@ -1,0 +1,30 @@
+{
+  "schema": "openc.sh28.candidate_metadata.v1",
+  "version": "1.1.0",
+  "core_authority": "OpenC Core 1.0",
+  "status": "QUALIFICATION_TRACKED_PER_REVISION",
+  "qualification_workflow": ".github/workflows/openc-sh28.yml",
+  "qualification_authority": "Two complete passing independent jobs and their passing final-source/compiler identity comparison for this exact revision; no outcome is asserted by this metadata.",
+  "released": false,
+  "published": false,
+  "compatibility": "additive minor tooling features; Core module grammar unchanged",
+  "hosted_api_additions": ["system.path.normalize(text) -> text"],
+  "hosted_api_inventory": {
+    "distinct_module_qualified_function_names": 36,
+    "function_signatures_including_overloads": 47,
+    "resource_type_declarations_counted_as_functions": false,
+    "execution_qualification": "pending final same-binary matrix"
+  },
+  "target": "windows-x86_64",
+  "workbench_minimum_os": "Windows 10 1809 or Windows 11",
+  "complete_executable_target_bytes": 10485760,
+  "complete_executable_hard_limit_bytes": 12582912,
+  "native_build_private_bytes": 268435456,
+  "native_build_working_set_bytes": 67108864,
+  "final_compiler_sha256": null,
+  "frozen_source_fingerprint": null,
+  "independent_review": "not claimed",
+  "proposal_record": "maintenance/SH28_SCRIPT_SESSION_PROPOSAL.md",
+  "qualification": "docs/SH28_QUALIFICATION.md",
+  "release_notes": "release/SH28_RELEASE_DRAFT.md"
+}

@@ -76,13 +76,19 @@ unsafe void native_text_trim(ref NativeFunction function, usize value, usize res
     x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 15);
     x64_emit_u8(function.code, 182); x64_emit_u8(function.code, 0);
     x64_mov_r64_imm64(function.code, 10, cast(u64, 32));
-    x64_cmp_r64_r64(function.code, 0, 10); usize no_leading_space = native_skip(function.code, 5);
+    x64_cmp_r64_r64(function.code, 0, 10); usize leading_space = native_skip(function.code, 4);
+    x64_mov_r64_imm64(function.code, 10, cast(u64, 9));
+    x64_cmp_r64_r64(function.code, 0, 10); usize no_leading_space = native_skip(function.code, 2);
+    x64_mov_r64_imm64(function.code, 10, cast(u64, 13));
+    x64_cmp_r64_r64(function.code, 0, 10); usize no_leading_control = native_skip(function.code, 7);
+    native_skip_end(function.code, leading_space);
     x64_add_r64_imm8(function.code, 8, 1);
     x64_emit_u8(function.code, 73); x64_emit_u8(function.code, 255); x64_emit_u8(function.code, 201);
     usize repeat_leading = native_jump(function.code);
     x64_patch_u32(function.code, repeat_leading, cast(u32, cast(u64, 4294967296) -
         cast(u64, repeat_leading + 4 - leading)));
-    native_skip_end(function.code, no_leading_space); native_skip_end(function.code, no_leading);
+    native_skip_end(function.code, no_leading_space); native_skip_end(function.code, no_leading_control);
+    native_skip_end(function.code, no_leading);
     usize trailing = function.code.bytes.length;
     x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133);
     x64_emit_u8(function.code, 201); usize no_trailing = native_skip(function.code, 4);
@@ -91,12 +97,18 @@ unsafe void native_text_trim(ref NativeFunction function, usize value, usize res
     x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 15);
     x64_emit_u8(function.code, 182); x64_emit_u8(function.code, 3);
     x64_mov_r64_imm64(function.code, 10, cast(u64, 32));
-    x64_cmp_r64_r64(function.code, 0, 10); usize no_trailing_space = native_skip(function.code, 5);
+    x64_cmp_r64_r64(function.code, 0, 10); usize trailing_space = native_skip(function.code, 4);
+    x64_mov_r64_imm64(function.code, 10, cast(u64, 9));
+    x64_cmp_r64_r64(function.code, 0, 10); usize no_trailing_space = native_skip(function.code, 2);
+    x64_mov_r64_imm64(function.code, 10, cast(u64, 13));
+    x64_cmp_r64_r64(function.code, 0, 10); usize no_trailing_control = native_skip(function.code, 7);
+    native_skip_end(function.code, trailing_space);
     x64_emit_u8(function.code, 73); x64_emit_u8(function.code, 255); x64_emit_u8(function.code, 201);
     usize repeat_trailing = native_jump(function.code);
     x64_patch_u32(function.code, repeat_trailing, cast(u32, cast(u64, 4294967296) -
         cast(u64, repeat_trailing + 4 - trailing)));
-    native_skip_end(function.code, no_trailing_space); native_skip_end(function.code, no_trailing);
+    native_skip_end(function.code, no_trailing_space); native_skip_end(function.code, no_trailing_control);
+    native_skip_end(function.code, no_trailing);
     x64_mov_memory_r64(function.code, 4, native_slot(function, result), 8);
     x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 9);
 }

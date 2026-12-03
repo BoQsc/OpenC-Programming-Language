@@ -21,9 +21,12 @@ unsafe usize ir_lower_conversion(
                 read_record_field(context.syntax_data, type_node, 2);
         }
         usize child = ir_expression_child_after(context, node, after, true);
-        usize value = ir_lower_node(
-            context, child, semantic_type_error(), 0
-        );
+        usize child_expected = semantic_type_error();
+        if kind == 42 {
+            child_expected = resolution_value_read_type(context.type_data,
+                ir_node_type(context, child, semantic_type_error()), semantic_type_void());
+        }
+        usize value = ir_lower_node(context, child, child_expected, 0);
         usize first = context.operands.length;
         ir_operand_empty(context, value);
         usize opcode = ir_op_cast();

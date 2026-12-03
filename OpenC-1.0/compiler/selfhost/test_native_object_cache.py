@@ -11,7 +11,7 @@ import shutil
 import struct
 import tempfile
 
-from benchmark_sh27_production import MIB, ROOT, sha256
+from benchmark_sh27_production import MIB, ROOT, sha256, copy_compiler_project, CACHE_WRITER_CONCURRENCY
 from windows_process_measure import run_measured
 
 
@@ -20,6 +20,7 @@ def main() -> int:
     parser.add_argument("compiler", type=Path)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--ordinary-build", action="store_true")
+    parser.add_argument("--source-project", type=Path, help="exact candidate build snapshot")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     report = {"schema": "openc.sh27.native_object_cache.v1", "status": "FAIL",
@@ -30,13 +31,8 @@ def main() -> int:
         run_parent.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="nc-", dir=run_parent) as temporary:
             root = Path(temporary)
-            canonical = ROOT / "compiler/selfhost"
             project_dir = root / "project"
-            shutil.copytree(canonical / "source", project_dir / "source")
-            project_data = json.loads((canonical / "openc.project.json").read_text())
-            for name in ("standard_library_directory", "runtime_directory"):
-                project_data[name] = str((canonical / project_data[name]).resolve())
-            project_data["output_directory"] = "build"
+            project_data, report["source_project"] = copy_compiler_project(args.source_project, project_dir)
             project = project_dir / "openc.project.json"
             project.write_text(json.dumps(project_data, indent=2) + "\n", encoding="utf-8")
             prefix = root / "cache/objects"
@@ -259,8 +255,8 @@ def main() -> int:
             race_prefix = root / "race/objects"
             if args.ordinary_build: race_prefix = root / "race.exe.openc-cache/objects"
             race_prefix.parent.mkdir()
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                futures = [pool.submit(build, f"writer-{i}", True, race_prefix) for i in range(2)]
+            with ThreadPoolExecutor(max_workers=CACHE_WRITER_CONCURRENCY) as pool:
+                futures = [pool.submit(build, f"writer-{i}", True, race_prefix) for i in range(CACHE_WRITER_CONCURRENCY)]
                 results = [f.result() for f in futures]
             assert all(r["sha256"] == direct["sha256"] for r in results)
             recovered = build("after-concurrent-writers", True, race_prefix)

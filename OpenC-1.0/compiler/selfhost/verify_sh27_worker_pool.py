@@ -31,7 +31,28 @@ PHASES = {"parse": ("resolution_parse_sources_parallel", 3),
 CREATE_CALL = bytes.fromhex("4c8b9c24c005000041ffd3")
 
 
-def patch_locations(data: bytes) -> tuple[dict[str, tuple[int, int, int, int]], dict[str, list[int]], dict[str, str]]:
+def fallback_observed(name: str, timing: dict, cached: bool) -> bool:
+    observed = True
+    if name.startswith(("missing-", "flow-")):
+        observed = timing.get("flow_threads_launched") is False
+    if name.startswith(("missing-", "native-")):
+        observed = observed and timing.get("native_parallel_profile", {}).get("launch_completed") is False
+    if cached:
+        expected_cold_preparation = name.startswith(("publication-", "identity-"))
+        expected_publication = not name.startswith(("missing-", "publication-"))
+        # This bounded fixture prepares its frontend on the earlier cold worker.
+        # Failing publication setup cannot undo that already joined work. The
+        # publication flag must independently prove the injected fallback.
+        expected_frontend = expected_publication or expected_cold_preparation
+        expected_identity = not name.startswith(("missing-", "identity-"))
+        observed = observed and timing.get("object_cache", {}).get("prepare_parallel") is expected_cold_preparation
+        observed = observed and timing.get("object_cache", {}).get("publish_parallel") is expected_publication
+        observed = observed and timing.get("frontend_cache", {}).get("prepare_parallel") is expected_frontend
+        observed = observed and timing.get("frontend_cache", {}).get("identity_parallel") is expected_identity
+    return observed
+
+
+def patch_locations(data: bytes, source_project: Path | None = None) -> tuple[dict[str, tuple[int, int, int, int]], dict[str, list[int]], dict[str, str]]:
     if data[:2] != b"MZ":
         raise ValueError("not a PE image")
     pe = struct.unpack_from("<I", data, 60)[0]
@@ -55,24 +76,33 @@ def patch_locations(data: bytes) -> tuple[dict[str, tuple[int, int, int, int]], 
     ranges = [struct.unpack_from("<III", data, raw + at)[:2] for at in range(0, size, 12)]
     if any(a >= b for a, b in ranges) or any(a[1] > b[0] for a, b in zip(ranges, ranges[1:])):
         raise ValueError("unordered native function table")
-    root = ROOT / "compiler/selfhost"
-    manifest = json.loads((root / "openc.project.json").read_text(encoding="utf-8"))
+    project = (source_project or ROOT / "compiler/selfhost/openc.project.json").resolve(strict=True)
+    root = project.parent
+    manifest = json.loads(project.read_text(encoding="utf-8"))
     names = []
     hashes = {}
+    console_offset = None
     for filename in manifest["modules"]["openc.selfhost.main"]:
         source = (root / filename).read_bytes()
         hashes[filename] = hashlib.sha256(source).hexdigest()
         names.extend(m.group(1) for m in re.finditer(
             r"(?m)^(?:unsafe\s+)?(?:[A-Za-z_]\w*(?:\s+\w+)?)\s+([A-Za-z_]\w*)\s*\(",
             source.decode("utf-8")))
-    if len(names) + 3 != len(ranges) or names[:2] != ["source_without_initial_bom", "record_stride"]:
-        raise ValueError("compiler/current source map mismatch")
+        if Path(filename).name == "backend_native_image.p":
+            anchors = re.findall(r"(?m)^\s*pe32_put_u32\(pdata,\s*layout\.text_rva\s*\+\s*(\d+)\);", source.decode("utf-8"))
+            if len(anchors) == 1:
+                console_offset = int(anchors[0])
     _, text_rva, text_size, text_raw = sections[".text"]
+    runtime_entries = len(ranges) - len(names)
+    if runtime_entries not in (3, 4) or names[:2] != ["source_without_initial_bom", "record_stride"]:
+        raise ValueError(f"compiler/source map mismatch: {len(names)} authored functions, {len(ranges)} unwind entries; project={project}")
+    if runtime_entries == 4 and (console_offset is None or ranges[3][0] != text_rva + console_offset):
+        raise ValueError(f"fourth runtime function is not the SH28 console entry at snapshot .text+{console_offset}")
     matches = {}
     for phase, (name, expected) in PHASES.items():
         if names.count(name) != 1:
             raise ValueError("ambiguous phase function")
-        start, end = ranges[names.index(name) + 3]
+        start, end = ranges[names.index(name) + runtime_entries]
         if start < text_rva or end > text_rva + text_size:
             raise ValueError("phase outside .text")
         offset = text_raw + start - text_rva
@@ -88,7 +118,7 @@ def patch_locations(data: bytes) -> tuple[dict[str, tuple[int, int, int, int]], 
 
 def measured(command: list[str]) -> dict[str, object]:
     sample = run_measured(command, cwd=ROOT, sample_interval=.01,
-        max_private_bytes=256 * MIB, max_working_set_bytes=128 * MIB,
+        max_private_bytes=256 * MIB, max_working_set_bytes=64 * MIB,
         max_captured_output_bytes=2 * MIB, timeout_seconds=60)
     sample["command"] = command
     return sample
@@ -113,6 +143,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--source-project", type=Path, help="immutable build snapshot project for this exact compiler")
     args = parser.parse_args()
     compiler = args.compiler.resolve(strict=True)
     output = args.output.resolve()
@@ -122,7 +153,7 @@ def main() -> int:
     if compiler.stat().st_size > 16 * MIB:
         parser.error("compiler image exceeds fault-test budget")
     data = compiler.read_bytes()
-    sections, sites, source_hashes = patch_locations(data)
+    sections, sites, source_hashes = patch_locations(data, args.source_project)
     runs = output.parent / (output.stem + "-runs")
     runs.mkdir(parents=True, exist_ok=False)
     projects = {}
@@ -160,12 +191,9 @@ def main() -> int:
         positions = [raw + m.start() for m in re.finditer(re.escape(encoded), data[raw:raw + raw_size])]
         if not positions:
             raise ValueError("expected dynamic API name absent")
-        patched = bytearray(data)
-        for at in positions:
-            patched[at] = ord("Z")
-        variants["missing-" + name] = (patched, {"rdata_name_offsets": positions},
+        variants["missing-" + name] = ({"rdata_name_offsets": positions},
             ("parse-flow2", "flow4"), "4", False)
-        variants["missing-cold-" + name] = (patched,
+        variants["missing-cold-" + name] = (
             {"rdata_name_offsets": positions}, ("parse-flow2",), "4", True)
     tests = [("parse", sites["parse"], "parse-flow2", "4", False),
              ("flow-two", sites["flow"][:1], "parse-flow2", "4", False),
@@ -178,17 +206,30 @@ def main() -> int:
              ("identity", sites["identity"], "parse-flow2", "4", True)]
     for phase, locations, profile, chunks, cached in tests:
         for index, at in enumerate(locations):
-            patched = bytearray(data)
             replacement = b"\x31\xc0" + b"\x90" * (len(CREATE_CALL) - 2)
-            patched[at:at + len(CREATE_CALL)] = replacement
-            variants[f"{phase}-create-{index + 1}"] = (patched,
+            variants[f"{phase}-create-{index + 1}"] = (
                 {"phase": phase, "creation_ordinal": index + 1, "file_offset": at,
                  "original_hex": CREATE_CALL.hex(), "replacement_hex": replacement.hex()}, (profile,), chunks, cached)
     results = {}
-    for name, (patched, mutation, profiles, chunks, cached) in variants.items():
+    report = {"schema": "openc.sh27.worker_pool_faults.v5", "status": "FAIL",
+        "compiler": {"path": str(compiler), "sha256": sha256(compiler)},
+        "source_project": str((args.source_project or ROOT / "compiler/selfhost/openc.project.json").resolve()),
+        "source_map_sha256": source_hashes, "checks": {}, "controls": controls, "faults": results}
+    for name, (mutation, profiles, chunks, cached) in variants.items():
         test_compiler = runs / (name + ".exe")
+        # Retain patch recipes, not 28 complete compiler images in Python RAM.
+        # Each immutable owned copy is materialized just before its tests.
+        patched = bytearray(data)
+        if "rdata_name_offsets" in mutation:
+            for at in mutation["rdata_name_offsets"]:
+                patched[at] = ord("Z")
+        else:
+            at = mutation["file_offset"]
+            assert patched[at:at + len(CREATE_CALL)] == CREATE_CALL
+            patched[at:at + len(CREATE_CALL)] = bytes.fromhex(mutation["replacement_hex"])
         with test_compiler.open("xb") as binary_copy:
             binary_copy.write(patched)
+        del patched
         profile_results = {}
         for profile in profiles:
             control = controls[profile]
@@ -206,18 +247,7 @@ def main() -> int:
             execution = measured([valid["binary"]]) if valid["binary_sha256"] else None
             vm, im = valid["measurement"], invalid["measurement"]
             timing = valid["timings"] or {}
-            expected_fallback = True
-            if name.startswith("missing-") or name.startswith("flow-"):
-              expected_fallback = timing.get("flow_threads_launched") is False
-            if name.startswith("missing-") or name.startswith("native-"):
-              expected_fallback = expected_fallback and timing.get("native_parallel_profile", {}).get("launch_completed") is False
-            if cached:
-              expected_fallback = expected_fallback and timing.get("object_cache", {}).get("prepare_parallel") is name.startswith(("publication-", "identity-"))
-              expected_publication = not name.startswith(("missing-", "publication-"))
-              expected_fallback = expected_fallback and timing.get("object_cache", {}).get("publish_parallel") is expected_publication
-              expected_fallback = expected_fallback and timing.get("frontend_cache", {}).get("prepare_parallel") is expected_publication
-              expected_identity = not name.startswith(("missing-", "identity-"))
-              expected_fallback = expected_fallback and timing.get("frontend_cache", {}).get("identity_parallel") is expected_identity
+            expected_fallback = fallback_observed(name, timing, cached)
             passed = bool(guarded(vm) and vm["exit_code"] == 0 and valid["binary_sha256"] == expected_hash and
                 guarded(im) and im["exit_code"] != 0 and invalid["binary_sha256"] is None and
                 diagnostic(im) == invalid_diagnostic and expected_fallback and
@@ -227,6 +257,7 @@ def main() -> int:
                 "expected_fallback_observed": expected_fallback, "passed": passed}
         results[name] = {"mutation": mutation, "compiler_sha256": sha256(test_compiler),
             "profiles": profile_results, "passed": all(r["passed"] for r in profile_results.values())}
+        output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"worker setup {name}: {results[name]['passed']}", flush=True)
     checks = {"controls_build_with_exact_bytes": all(c["serial"]["binary_sha256"] is not None and
             c["parallel"]["binary_sha256"] == c["serial"]["binary_sha256"] and all(
@@ -244,6 +275,7 @@ def main() -> int:
     report = {"schema": "openc.sh27.worker_pool_faults.v5", "status": "PASS" if all(checks.values()) else "FAIL",
         "compiler": {"path": str(compiler), "sha256": sha256(compiler)},
         "script_sha256": sha256(Path(__file__)), "source_map_sha256": source_hashes,
+        "source_project": str((args.source_project or ROOT / "compiler/selfhost/openc.project.json").resolve()),
         "checks": checks, "controls": controls, "faults": results}
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"SH-27 worker pool faults: {report['status']}; report={output}")

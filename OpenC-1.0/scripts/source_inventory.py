@@ -45,6 +45,12 @@ def main() -> int:
             if present:
                 record["bytes"] = path.stat().st_size
                 record["sha256"] = digest(path)
+                # Git's text checkout conversion can change CRLF/LF bytes on
+                # Windows. Retain the raw workspace hash above and an explicit
+                # canonical text hash for portable source eligibility checks.
+                raw = path.read_bytes()
+                canonical = raw.replace(b"\r\n", b"\n")
+                record["canonical_lf_sha256"] = hashlib.sha256(canonical).hexdigest()
                 if record["bytes"] == 0:
                     empty.append(relative)
             else:
