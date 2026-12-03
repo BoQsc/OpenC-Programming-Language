@@ -1,4 +1,4 @@
-openc.sh28.release_source_additions.v1	1	428
+openc.sh28.release_source_additions.v1	1	430
 compiler/selfhost/SH28_CONTENT_INTEGRATION.md
 compiler/selfhost/SH28_SHARED_CONSOLE_LAYOUT.md
 compiler/selfhost/SH28_SOURCE_RELEASE_ADDITIONS.tsv
@@ -319,6 +319,8 @@ compiler/selfhost/test_sh28_eval.py
 compiler/selfhost/test_sh28_final.py
 compiler/selfhost/test_sh28_offline.py
 compiler/selfhost/test_sh28_workbench_metrics.py
+compiler/selfhost/test_verify_sh27_worker_pool.py
+compiler/selfhost/verify_sh27_worker_pool.py
 compiler/selfhost/verify_sh28_cleanup_ref.py
 compiler/selfhost/verify_sh28_compound_assignments.py
 compiler/selfhost/verify_sh28_console_layout.py

@@ -1,7 +1,8 @@
-"""Windows helper regressions: real PowerShell, simulated firewall cmdlets.
+"""Windows helper regressions: real PowerShell/CIM, simulated policy providers.
 
 These tests never create a firewall rule and do not claim offline qualification.
 The actual helper's hash, active-policy validation, rollback and cleanup execute.
+Firewall cmdlets and the read-only COM mask getter are simulated.
 """
 from __future__ import annotations
 
@@ -28,6 +29,40 @@ $global:offlineTestState='STATE'
 $global:offlineTestFault='FAULT'
 $global:offlineTestProgram=(Get-Content -Raw -LiteralPath $RequestPath | ConvertFrom-Json).program
 $global:offlineTestActiveQueries=0
+$global:offlineTestMaskReads=0
+function New-Object {
+    [CmdletBinding()]param([string]$ComObject)
+    if ($ComObject -ne 'HNetCfg.FwPolicy2') {throw 'Unexpected COM object in test'}
+    $global:offlineTestMaskReads+=1
+    $mask=[int]4
+    if ($global:offlineTestFault -eq 'mask-zero') {$mask=[int]0}
+    if ($global:offlineTestFault -eq 'mask-eight') {$mask=[int]8}
+    if ($global:offlineTestFault -eq 'mask-negative') {$mask=[int]-1}
+    if ($global:offlineTestFault -eq 'mask-huge') {$mask=[int]0x7fffffff}
+    if ($global:offlineTestFault -eq 'mask-array') {$mask=[int[]]@(4)}
+    if ($global:offlineTestFault -eq 'mask-bool') {$mask=$true}
+    if ($global:offlineTestFault -eq 'mask-float') {$mask=[double]4}
+    if ($global:offlineTestFault -eq 'mask-string') {$mask='4'}
+    if ($global:offlineTestFault -eq 'mask-null') {$mask=$null}
+    if ($global:offlineTestFault -eq 'all-active-inactive' -or $global:offlineTestFault -eq 'all-active-full') {$mask=[int]7}
+    if ($global:offlineTestFault -eq 'multi-active') {$mask=[int]3}
+    if ($global:offlineTestFault -eq 'mask-change' -and $global:offlineTestMaskReads -ge 3) {$mask=[int]7}
+    $policy=[pscustomobject]@{CurrentProfileTypes=$mask}
+    $policy | Add-Member -MemberType ScriptMethod -Name FirewallEnabled -Value {
+        param($bit)
+        if ($global:offlineTestFault -eq 'com-disabled') {return $false}
+        if ($global:offlineTestFault -eq 'com-enabled-integer') {return [int]1}
+        return $true
+    }
+    $policy | Add-Member -MemberType ScriptMethod -Name ExcludedInterfaces -Value {
+        param($bit)
+        if ($global:offlineTestFault -eq 'excluded-interface') {return 'Ethernet'}
+        if ($global:offlineTestFault -eq 'unknown-exclusion') {return [int]1}
+        if ($global:offlineTestFault -eq 'empty-exclusion') {return ''}
+        return $null
+    }
+    return $policy
+}
 function Get-FileHash { throw 'Get-FileHash MUST NOT be called by the helper' }
 function Get-NetFirewallRule {
     [CmdletBinding()]param([string]$PolicyStore,[string]$Name)
@@ -43,9 +78,12 @@ function Get-NetFirewallRule {
     if ($global:offlineTestFault -eq 'mixed-disabled') {$enforcement=[uint16[]]@(1,2)}
     if ($global:offlineTestFault -eq 'unknown-status') {$enforcement=[uint16[]]@(65535)}
     if ($global:offlineTestFault -eq 'empty-status') {$enforcement=[uint16[]]@()}
-    if ($global:offlineTestFault -eq 'delayed-full' -and $global:offlineTestActiveQueries -lt 3) {
-        $enforcement=[uint16[]]@(0)
-    }
+    if ($global:offlineTestFault -eq 'delayed-full' -and $PolicyStore -eq 'ActiveStore' -and $global:offlineTestActiveQueries -lt 3) {return}
+    if ($global:offlineTestFault -in @('inactive-profile','all-active-inactive','mask-change','multi-active')) {$enforcement=[uint16[]]@(5,1)}
+    if ($global:offlineTestFault -eq 'all-inactive') {$enforcement=[uint16[]]@(5,5)}
+    if ($global:offlineTestFault -eq 'mixed-zero') {$enforcement=[uint16[]]@(1,0)}
+    if ($global:offlineTestFault -eq 'zero-status') {$enforcement=[uint16[]]@(0)}
+    if ($PolicyStore -eq 'PersistentStore') {$enforcement=[uint16[]]@(0)}
     if ($global:offlineTestFault -eq 'boolean-status') {
         $enforcement=[bool[]]@($true);$enforcementType=[Microsoft.Management.Infrastructure.CimType]::BooleanArray
     }
@@ -100,7 +138,10 @@ function Get-NetFirewallProfile {
         $enabled=[uint16]1
         if ($global:offlineTestFault -eq 'disabled-profile' -and $name -eq 'Public') {$enabled=[uint16]0}
         if ($global:offlineTestFault -eq 'unconfigured-profile' -and $name -eq 'Public') {$enabled=[uint16]2}
-        [pscustomobject]@{Name=$name;Enabled=$enabled;AllowLocalFirewallRules=[uint16]1}
+        $merge=[uint16]1
+        if ($global:offlineTestFault -eq 'local-merge-disabled' -and $name -eq 'Public') {$merge=[uint16]0}
+        if ($global:offlineTestFault -eq 'duplicate-profile' -and $name -eq 'Public') {$name='Private'}
+        [pscustomobject]@{Name=$name;Enabled=$enabled;AllowLocalFirewallRules=$merge;DisabledInterfaceAliases=[string[]]@()}
     }
 }
 & 'HELPER' -Operation $Operation -RequestPath $RequestPath -ResponsePath $ResponsePath
@@ -166,7 +207,7 @@ class OfflineHelperTests(unittest.TestCase):
             self.assertFalse(Path(str(state)+".created").exists())
 
     def test_unenforced_rule_and_disabled_profile_are_rejected_and_rolled_back(self):
-        for fault,error in (("unenforced","not fully enforced"),("disabled-profile","profiles must already")):
+        for fault,error in (("unenforced","not fully enforced"),("disabled-profile","profiles must all")):
             with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
                 root=Path(temporary);copied,wrapper,state=self.fixture(root,fault)
                 launched=False
@@ -264,8 +305,8 @@ class OfflineHelperTests(unittest.TestCase):
                 response=result["offline"][operation]["response"]
                 snapshots=[r for r in response["observations"] if r["phase"]=="active-rule"]
                 self.assertEqual([r["attempt"] for r in snapshots],[1,2,3])
-                values=[[e["value"] for e in r["rules"][0]["EnforcementStatus"]["values"]] for r in snapshots]
-                self.assertEqual(values,[[0],[0],[1,1,1]])
+                values=[[e["value"] for e in r["rules"][0]["EnforcementStatus"]["values"]] if r["rules"] else [] for r in snapshots]
+                self.assertEqual(values,[[],[],[1,1,1]])
 
     def test_empty_status_never_becomes_a_pass_and_bounded_wait_is_retained(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -311,10 +352,104 @@ class OfflineHelperTests(unittest.TestCase):
                 result=offline.helper_probe(source,root/"probe")
             self.assertEqual(result["status"],"FAIL")
             create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
-            self.assertIn("profiles must already",create["error"])
+            self.assertIn("profiles must all",create["error"])
             profiles=next(r for r in create["observations"] if r["phase"]=="profiles")
             self.assertEqual(profiles["raw_profiles"][2]["Enabled"]["values"][0]["value"],2)
             self.assertTrue(create["rollback_verified"])
+
+    def test_inactive_profile_reason_is_consistent_with_public_active_mask(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);source,wrapper,state=self.fixture(root,"inactive-profile")
+            with patch.object(offline,"HELPER",wrapper):
+                result=offline.helper_probe(source,root/"probe")
+            self.assertEqual(result["status"],"PASS",result.get("error"))
+            for operation in ("create","verify"):
+                evidence=result["offline"][operation]["response"]["evidence"]
+                self.assertEqual(evidence["active_profile_mask"],4)
+                self.assertEqual([(p["name"],p["active"]) for p in evidence["active_profile_evidence"]],
+                                 [("Domain",False),("Private",False),("Public",True)])
+                raw=evidence["active_rule"]["enforcement_status_raw"]
+                self.assertEqual([x["value"] for x in raw["values"]],[5,1])
+                self.assertEqual([x["text"] for x in raw["adapter"]["values"]],["ProfileInactive","Enforced"])
+            removal=result["offline"]["remove"]["response"]
+            snapshot=next(r for r in removal["observations"] if r["phase"]=="remove-before")
+            self.assertEqual(snapshot["persistent_rules"][0]["EnforcementStatus"]["values"][0]["value"],0)
+            self.assertFalse(state.exists())
+
+    def test_inactive_reason_and_denials_cannot_pass_in_inconsistent_context(self):
+        for fault in ("all-active-inactive","all-inactive","mixed-zero","zero-status","local-merge-disabled","duplicate-profile"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);source,wrapper,state=self.fixture(root,fault)
+                with patch.object(offline,"HELPER",wrapper):
+                    result=offline.helper_probe(source,root/"probe")
+                self.assertEqual(result["status"],"FAIL")
+                create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
+                self.assertTrue(create["rollback_verified"])
+                self.assertTrue(any("profile" in r["phase"] for r in create["observations"]))
+                self.assertFalse(state.exists())
+
+    def test_bad_com_profile_masks_fail_closed_with_raw_types(self):
+        for fault in ("mask-zero","mask-eight","mask-bool","mask-float","mask-string","mask-null","mask-negative","mask-huge","mask-array"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);source,wrapper,state=self.fixture(root,fault)
+                with patch.object(offline,"HELPER",wrapper):
+                    result=offline.helper_probe(source,root/"probe")
+                self.assertEqual(result["status"],"FAIL")
+                create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
+                self.assertIn("integer active profile mask",create["error"])
+                mask=next(r for r in create["observations"] if r["phase"]=="initial-profile-context")
+                self.assertIn("current_profile_types",mask)
+                self.assertTrue(create["rollback_verified"])
+
+    def test_changed_active_mask_revalidates_instead_of_accepting_stale_rule(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);source,wrapper,state=self.fixture(root,"mask-change")
+            with patch.object(offline,"HELPER",wrapper):
+                result=offline.helper_probe(source,root/"probe")
+            self.assertEqual(result["status"],"FAIL")
+            create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
+            change=next(r for r in create["observations"] if r["phase"]=="active-profile-changed")
+            self.assertEqual((change["before"],change["after"]),(4,7))
+            self.assertTrue(change["revalidation_required"])
+            self.assertTrue(create["rollback_verified"])
+
+    def test_multiple_active_bits_and_all_active_full_contexts(self):
+        for fault,mask,names in (("multi-active",3,["Domain","Private"]),("all-active-full",7,["Domain","Private","Public"])):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);source,wrapper,state=self.fixture(root,fault)
+                with patch.object(offline,"HELPER",wrapper):
+                    result=offline.helper_probe(source,root/"probe")
+                self.assertEqual(result["status"],"PASS",result.get("error"))
+                evidence=result["offline"]["create"]["response"]["evidence"]
+                self.assertEqual(evidence["active_profile_mask"],mask)
+                self.assertEqual([p["name"] for p in evidence["active_profile_evidence"] if p["active"]],names)
+                self.assertEqual(evidence["active_rule"]["enforcement_status"],"FullOnActiveProfiles")
+
+    def test_com_enabled_and_excluded_interface_getters_fail_closed(self):
+        for fault,error in (("com-disabled","Boolean true"),("com-enabled-integer","Boolean true"),
+                            ("excluded-interface","interface aliases"),("unknown-exclusion","interface aliases")):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);source,wrapper,state=self.fixture(root,fault)
+                with patch.object(offline,"HELPER",wrapper):
+                    result=offline.helper_probe(source,root/"probe")
+                self.assertEqual(result["status"],"FAIL")
+                create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
+                self.assertIn(error,create["error"])
+                getters=[r for r in create["observations"] if r["phase"].endswith("-firewall-enabled") or r["phase"].endswith("-excluded-interfaces")]
+                self.assertTrue(getters)
+                self.assertTrue(all(r["read_only"] is True and r["bit"]==4 for r in getters))
+                self.assertTrue(create["rollback_verified"])
+
+    def test_null_or_empty_interface_exclusion_does_not_invent_an_excluded_alias(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);source,wrapper,state=self.fixture(root,"empty-exclusion")
+            with patch.object(offline,"HELPER",wrapper):
+                result=offline.helper_probe(source,root/"probe")
+            self.assertEqual(result["status"],"PASS",result.get("error"))
+            evidence=result["offline"]["create"]["response"]["evidence"]
+            active=[p for p in evidence["active_profile_evidence"] if p["active"]]
+            self.assertTrue(all(p["com_firewall_enabled"] is True for p in active))
+            self.assertEqual(active[0]["com_excluded_interfaces"]["values"][0]["value"],"")
 
 
 if __name__=="__main__":

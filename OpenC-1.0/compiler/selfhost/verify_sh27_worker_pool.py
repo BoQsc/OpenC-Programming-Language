@@ -31,6 +31,27 @@ PHASES = {"parse": ("resolution_parse_sources_parallel", 3),
 CREATE_CALL = bytes.fromhex("4c8b9c24c005000041ffd3")
 
 
+def fallback_observed(name: str, timing: dict, cached: bool) -> bool:
+    observed = True
+    if name.startswith(("missing-", "flow-")):
+        observed = timing.get("flow_threads_launched") is False
+    if name.startswith(("missing-", "native-")):
+        observed = observed and timing.get("native_parallel_profile", {}).get("launch_completed") is False
+    if cached:
+        expected_cold_preparation = name.startswith(("publication-", "identity-"))
+        expected_publication = not name.startswith(("missing-", "publication-"))
+        # This bounded fixture prepares its frontend on the earlier cold worker.
+        # Failing publication setup cannot undo that already joined work. The
+        # publication flag must independently prove the injected fallback.
+        expected_frontend = expected_publication or expected_cold_preparation
+        expected_identity = not name.startswith(("missing-", "identity-"))
+        observed = observed and timing.get("object_cache", {}).get("prepare_parallel") is expected_cold_preparation
+        observed = observed and timing.get("object_cache", {}).get("publish_parallel") is expected_publication
+        observed = observed and timing.get("frontend_cache", {}).get("prepare_parallel") is expected_frontend
+        observed = observed and timing.get("frontend_cache", {}).get("identity_parallel") is expected_identity
+    return observed
+
+
 def patch_locations(data: bytes, source_project: Path | None = None) -> tuple[dict[str, tuple[int, int, int, int]], dict[str, list[int]], dict[str, str]]:
     if data[:2] != b"MZ":
         raise ValueError("not a PE image")
@@ -226,18 +247,7 @@ def main() -> int:
             execution = measured([valid["binary"]]) if valid["binary_sha256"] else None
             vm, im = valid["measurement"], invalid["measurement"]
             timing = valid["timings"] or {}
-            expected_fallback = True
-            if name.startswith("missing-") or name.startswith("flow-"):
-              expected_fallback = timing.get("flow_threads_launched") is False
-            if name.startswith("missing-") or name.startswith("native-"):
-              expected_fallback = expected_fallback and timing.get("native_parallel_profile", {}).get("launch_completed") is False
-            if cached:
-              expected_fallback = expected_fallback and timing.get("object_cache", {}).get("prepare_parallel") is name.startswith(("publication-", "identity-"))
-              expected_publication = not name.startswith(("missing-", "publication-"))
-              expected_fallback = expected_fallback and timing.get("object_cache", {}).get("publish_parallel") is expected_publication
-              expected_fallback = expected_fallback and timing.get("frontend_cache", {}).get("prepare_parallel") is expected_publication
-              expected_identity = not name.startswith(("missing-", "identity-"))
-              expected_fallback = expected_fallback and timing.get("frontend_cache", {}).get("identity_parallel") is expected_identity
+            expected_fallback = fallback_observed(name, timing, cached)
             passed = bool(guarded(vm) and vm["exit_code"] == 0 and valid["binary_sha256"] == expected_hash and
                 guarded(im) and im["exit_code"] != 0 and invalid["binary_sha256"] is None and
                 diagnostic(im) == invalid_diagnostic and expected_fallback and

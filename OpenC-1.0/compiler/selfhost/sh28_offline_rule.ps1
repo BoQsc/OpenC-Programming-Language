@@ -82,10 +82,10 @@ function ScalarIs($value,[string]$label,[decimal]$number) {
 }
 function AnyProfile($rule) {
     $profiles = RawProperty $rule 'Profiles'
-    $profile = RawProperty $rule 'Profile'
-    if (!$profiles.present -and !$profile.present) { return $false }
+    $fieldProfile = RawProperty $rule 'Profile'
+    if (!$profiles.present -and !$fieldProfile.present) { return $false }
     if ($profiles.present -and !(ScalarIs (FieldValue $rule 'Profiles') 'Any' 0)) { return $false }
-    if ($profile.present -and !(ScalarIs $rule.PSObject.Properties['Profile'].Value 'Any' 0)) { return $false }
+    if ($fieldProfile.present -and !(ScalarIs $rule.PSObject.Properties['Profile'].Value 'Any' 0)) { return $false }
     return $true
 }
 function RawRules($rules) {
@@ -103,7 +103,74 @@ function Observe($row) {
     # Persist before any assertion, rollback or provider call can throw.
     SaveResponse
 }
-function EnforcementState($rule) {
+function CurrentProfileContext($profiles,[string]$phase) {
+    $policy = $null
+    try {
+        $policy = New-Object -ComObject HNetCfg.FwPolicy2 -ErrorAction Stop
+        $mask = $policy.CurrentProfileTypes
+        Observe @{phase=$phase;source='HNetCfg.FwPolicy2.CurrentProfileTypes';read_only=$true;
+                  current_profile_types=(DescribeValue $mask);utc=[DateTime]::UtcNow.ToString('o')}
+        if (!(IsInteger $mask) -or [decimal]$mask -lt 1 -or [decimal]$mask -gt 7) {
+            throw 'CurrentProfileTypes must be an integer active profile mask in 1..7'
+        }
+        $rows = @(foreach ($name in @('Domain','Private','Public')) {
+            $bit = 1; if ($name -eq 'Private') { $bit=2 }; if ($name -eq 'Public') { $bit=4 }
+            $matching = @($profiles | Where-Object { (FieldValue $_ 'Name') -ceq $name })
+            $enabled = $false; $merge = $null; $disabledInterfaces = $null
+            if ($matching.Count -eq 1) {
+                $enabled = ScalarIs (FieldValue $matching[0] 'Enabled') 'True' 1
+                $merge = RawProperty $matching[0] 'AllowLocalFirewallRules'
+                $disabledInterfaces = RawProperty $matching[0] 'DisabledInterfaceAliases'
+            }
+            @{name=$name;bit=$bit;active=(([int]$mask -band $bit) -ne 0);
+              matching_profiles=$matching.Count;enabled=$enabled;
+              local_rule_merge=$merge;disabled_interface_aliases=$disabledInterfaces}
+        })
+        Observe @{phase=($phase+'-decoded');active_mask=$mask;profiles=$rows;
+                  enforcement_array_is_not_a_per_profile_vector=$true}
+        if ($profiles.Count -ne 3 -or @($rows | Where-Object { $_.matching_profiles -ne 1 -or !$_.enabled }).Count -ne 0) {
+            throw 'Exactly named Domain Private Public profiles must all have firewall enabled'
+        }
+        foreach ($row in $rows) {
+            if ($row.active) {
+                # These are read-only indexed COM property getters. NetSecurity
+                # ActiveStore remains mandatory; local COM settings alone are
+                # never treated as proof of effective GPO policy.
+                $firewallEnabled = $policy.FirewallEnabled($row.bit)
+                Observe @{phase=($phase+'-firewall-enabled');profile=$row.name;bit=$row.bit;
+                          source='HNetCfg.FwPolicy2.FirewallEnabled';read_only=$true;
+                          value=(DescribeValue $firewallEnabled)}
+                if ($firewallEnabled -isnot [bool] -or !$firewallEnabled) {
+                    throw 'Currently active profile COM FirewallEnabled must be Boolean true'
+                }
+                $excludedInterfaces = $policy.ExcludedInterfaces($row.bit)
+                Observe @{phase=($phase+'-excluded-interfaces');profile=$row.name;bit=$row.bit;
+                          source='HNetCfg.FwPolicy2.ExcludedInterfaces';read_only=$true;
+                          value=(DescribeValue $excludedInterfaces)}
+                foreach ($excluded in @($excludedInterfaces)) {
+                    if ($null -ne $excluded -and ($excluded -isnot [string] -or $excluded.Length -ne 0)) {
+                        throw 'Currently active profile has excluded or unrecognized interface aliases'
+                    }
+                }
+                $row.com_firewall_enabled = $firewallEnabled
+                $row.com_excluded_interfaces = DescribeValue $excludedInterfaces
+                $matchingProfile = @($profiles | Where-Object { (FieldValue $_ 'Name') -ceq $row.name })[0]
+                if (ScalarIs (FieldValue $matchingProfile 'AllowLocalFirewallRules') 'False' 0) {
+                    throw 'Currently active profile explicitly disallows local firewall rules'
+                }
+            }
+        }
+        return @{mask=[int]$mask;profiles=$rows}
+    } catch {
+        Observe @{phase=($phase+'-error');error=$_.Exception.Message}
+        throw
+    } finally {
+        if ($null -ne $policy -and [Runtime.InteropServices.Marshal]::IsComObject($policy)) {
+            [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($policy)
+        }
+    }
+}
+function EnforcementState($rule,[int]$activeMask) {
     # MSFT_NetFirewallRule.EnforcementStatus is uint16 ARRAY, Full=1.
     # Never stringify the array as a scalar or accept Full mixed with denial.
     # The NetSecurity ETS adapter formats this property; read the actual CIM
@@ -111,23 +178,23 @@ function EnforcementState($rule) {
     $value = FieldValue $rule 'EnforcementStatus'
     $values = @($value)
     if ($values.Count -eq 0) { return 'Unproven' }
-    $unproven = $false
+    $unproven = $false; $full = $false
     foreach ($entry in $values) {
         if ($null -eq $entry) { $unproven=$true; continue }
         if ($entry -is [string]) {
-            if ($entry -ceq 'Full' -or $entry -ceq '1') { continue }
-            if ($entry -ceq '' -or $entry -ceq 'NotApplicable' -or $entry -ceq 'Invalid' -or $entry -ceq '0') {
-                $unproven=$true; continue
-            }
+            if ($entry -ceq 'Full' -or $entry -ceq '1') { $full=$true; continue }
+            if (($entry -ceq 'InactiveProfile' -or $entry -ceq '5') -and $activeMask -ne 7) { continue }
+            if ($entry -ceq '') { $unproven=$true; continue }
             return 'Denied'
         }
         if (IsInteger $entry) {
-            if ([decimal]$entry -eq 1) { continue }
-            if ([decimal]$entry -eq 0) { $unproven=$true; continue }
+            if ([decimal]$entry -eq 1) { $full=$true; continue }
+            if ([decimal]$entry -eq 5 -and $activeMask -ne 7) { continue }
         }
         return 'Denied'
     }
     if ($unproven) { return 'Unproven' }
+    if (!$full) { return 'Denied' }
     return 'Full'
 }
 function OwnedRules([string]$store) {
@@ -172,15 +239,16 @@ function VerifyActive {
                   @{Name=(RawProperty $_ 'Name');Enabled=(RawProperty $_ 'Enabled');
                     AllowLocalFirewallRules=(RawProperty $_ 'AllowLocalFirewallRules')}
               })}
-    if ($profiles.Count -ne 3 -or @($profiles | Where-Object { !(ScalarIs (FieldValue $_ 'Enabled') 'True' 1) }).Count -ne 0) {
-        throw 'All active policy profiles must already have Windows Firewall enabled; no profiles are changed'
-    }
+    $initialContext = CurrentProfileContext $profiles 'initial-profile-context'
     $timer = [Diagnostics.Stopwatch]::StartNew()
     $attempt = 0
     while ($true) {
         $attempt += 1
+        $profiles = @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop)
+        $context = CurrentProfileContext $profiles 'active-profile-context'
         $rules = @(OwnedRules 'ActiveStore')
         Observe @{phase='active-rule';attempt=$attempt;elapsed_ms=$timer.ElapsedMilliseconds;
+                  active_profile_mask=$context.mask;profile_evidence=$context.profiles;
                   trace_policy_store=$false;rule_count=$rules.Count;rules=@(RawRules $rules)}
         if ($rules.Count -gt 1) { throw 'Exact owned rule is ambiguous in effective ActiveStore policy' }
         if ($rules.Count -eq 1) {
@@ -191,7 +259,7 @@ function VerifyActive {
                 !(ScalarIs (FieldValue $rule 'Enabled') 'True' 1) -or !(AnyProfile $rule)) {
                 throw 'Owned outbound block has incorrect active policy attributes'
             }
-            $enforcement = EnforcementState $rule
+            $enforcement = EnforcementState $rule $context.mask
             $primary = FieldValue $rule 'PrimaryStatus'
             $primaryOK = ScalarIs $primary 'OK' 1
             $primaryUnknown = ($null -eq $primary -or ($primary -is [string] -and $primary -ceq '') -or
@@ -199,7 +267,12 @@ function VerifyActive {
             if ($enforcement -eq 'Denied' -or (!$primaryOK -and !$primaryUnknown)) {
                 throw 'Owned outbound block is not fully enforced by active policy'
             }
-            if ($enforcement -eq 'Full' -and $primaryOK) { break }
+            if ($enforcement -eq 'Full' -and $primaryOK) {
+                $profiles = @(Get-NetFirewallProfile -PolicyStore ActiveStore -ErrorAction Stop)
+                $confirmed = CurrentProfileContext $profiles 'active-profile-confirmation'
+                if ($confirmed.mask -eq $context.mask) { break }
+                Observe @{phase='active-profile-changed';before=$context.mask;after=$confirmed.mask;revalidation_required=$true}
+            }
         }
         # Only absence/unknown enforcement can be propagation. Explicit policy
         # denial or wrong identity/attributes fails immediately, never retried.
@@ -211,8 +284,11 @@ function VerifyActive {
     return @{
         rule_name=$ruleName; program=$program; sha256=$actualHash; service=[string]$service.Status
         profiles=@($profiles | Select-Object Name,Enabled,AllowLocalFirewallRules)
+        active_profile_mask=$confirmed.mask;active_profile_evidence=$confirmed.profiles;
+        enforcement_predicate='active-profiles-v2: nonempty raw codes, at least one Full=1; only 1/5; 5 requires inactive profile (mask != 7); stable valid COM mask; Any rule; all three profiles enabled; active COM Boolean enabled and no excluded interfaces'
         active_rule=@{direction='Outbound';action='Block';enabled='True';
-            profile='Any';primary_status='OK';enforcement_status='Full';
+            profile='Any';primary_status='OK';enforcement_status='FullOnActiveProfiles';
+            enforcement_scope='stable observed CurrentProfileTypes';
             enforcement_status_raw=(RawProperty $rule 'EnforcementStatus')}
     }
 }
