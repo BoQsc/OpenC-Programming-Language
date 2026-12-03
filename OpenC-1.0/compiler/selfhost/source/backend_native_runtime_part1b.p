@@ -192,8 +192,8 @@ unsafe void native_command_arguments(ref NativeFunction function) {
     x64_emit_memory_modrm(function.code, 2, 4, 496);
     x64_mov_r64_memory(function.code, 11, 4, 488); x64_call_r64(function.code, 11);
     native_runtime_nonzero(function); x64_mov_memory_r64(function.code, 4, 504, 0);
-    // The parsed argv allocation is independent of the loaded Shell32 module.
-    x64_mov_r64_memory(function.code, 1, 4, 480); native_import(function, 22);
+    // The published argument snapshot retains the winning Shell32 reference
+    // until process exit; only a losing initializer releases its own load.
     x64_mov_r64_imm64(function.code, 8, cast(u64, 16));
     native_heap_allocate_named_r8(function,
         "fatal[OPENC-NATIVE-ALLOC-BUDGET]: argument snapshot exceeds live allocation budget\n");
@@ -211,6 +211,7 @@ unsafe void native_command_arguments(ref NativeFunction function) {
     usize published = native_jump(function.code);
     native_skip_end(function.code, lost_race);
     x64_mov_memory_r64(function.code, 4, 552, 0);
+    x64_mov_r64_memory(function.code, 1, 4, 480); native_import(function, 22);
     x64_mov_r64_memory(function.code, 1, 4, 504); native_import(function, 21);
     x64_mov_r64_memory(function.code, 8, 4, 544);
     native_heap_free_r8(function);

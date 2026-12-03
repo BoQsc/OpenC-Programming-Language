@@ -11,10 +11,19 @@ from ctypes import wintypes as W
 import json
 import math
 from pathlib import Path
+import sys
 import threading
 import time
 
 from windows_process_measure import _process_memory
+
+
+def configure_utf8_output():
+    """Keep verifier logs lossless without changing product console code pages."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="strict")
 
 
 class Entry(C.Structure):

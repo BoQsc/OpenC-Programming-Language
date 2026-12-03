@@ -19,11 +19,13 @@ from sh28_size_budget import inspect
 from sh28_offline import offline_copied_executable
 from verify_sh28_workbench_copyalone import require_offline_pass
 from verify_sh28_workbench_qualification import complete
+from verify_sh28_workbench_metrics import configure_utf8_output
 
 HERE = Path(__file__).resolve().parent
 
 
 def main() -> int:
+    configure_utf8_output()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -47,7 +49,7 @@ def main() -> int:
         command = [sys.executable, str(HERE / script), *map(str, arguments)]
         started = time.monotonic()
         result = subprocess.run(command, cwd=output, capture_output=True,
-                                text=True, encoding="utf-8", errors="replace", timeout=timeout)
+                                text=True, encoding="utf-8", errors="strict", timeout=timeout)
         (output / (name + ".stdout")).write_text(result.stdout, encoding="utf-8")
         (output / (name + ".stderr")).write_text(result.stderr, encoding="utf-8")
         report["checks"].append({"name": name, "command": command, "exit_code": result.returncode,

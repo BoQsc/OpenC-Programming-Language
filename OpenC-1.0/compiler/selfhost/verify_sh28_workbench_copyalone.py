@@ -18,6 +18,7 @@ import subprocess
 import sys
 import time
 from verify_sh28_workbench_qualification import generated_programs, summarize
+from verify_sh28_workbench_metrics import configure_utf8_output
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -45,6 +46,7 @@ def require_offline_pass(isolation, executable, identity):
         raise RuntimeError("Offline unique rule absence was not verified in both policy stores")
 
 def main():
+    configure_utf8_output()
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable",type=Path,required=True)
     parser.add_argument("--output",type=Path)
@@ -81,7 +83,7 @@ def main():
                 test=Path(__file__).with_name(f"verify_sh28_workbench_{interface}.py")
                 command=[sys.executable,str(test),"--executable",str(executable),"--integration","--source-argument","--projects","--output",str(dest/f"{interface}-evidence")]
                 start=time.perf_counter()
-                result=subprocess.run(command,cwd=dest,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=60)
+                result=subprocess.run(command,cwd=dest,capture_output=True,text=True,encoding="utf-8",errors="strict",timeout=60)
                 (dest/f"{interface}.stdout").write_text(result.stdout,encoding="utf-8")
                 (dest/f"{interface}.stderr").write_text(result.stderr,encoding="utf-8")
                 report["checks"].append({"interface":interface,"command":command,"exit_code":result.returncode,
@@ -93,7 +95,7 @@ def main():
             if args.probe_executable:
                 test=Path(__file__).with_name("verify_sh28_workbench_tui.py")
                 command=[sys.executable,str(test),"--executable",str(executable),"--plain-repl","--probe-executable",str(args.probe_executable.resolve(strict=True)),"--output",str(dest/"repl-evidence")]
-                start=time.perf_counter();result=subprocess.run(command,cwd=dest,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=30)
+                start=time.perf_counter();result=subprocess.run(command,cwd=dest,capture_output=True,text=True,encoding="utf-8",errors="strict",timeout=30)
                 (dest/"repl.stdout").write_text(result.stdout,encoding="utf-8");(dest/"repl.stderr").write_text(result.stderr,encoding="utf-8")
                 report["checks"].append({"interface":"plain-repl","command":command,"exit_code":result.returncode,"elapsed_seconds":round(time.perf_counter()-start,6)})
                 print(result.stdout.strip(),flush=True)

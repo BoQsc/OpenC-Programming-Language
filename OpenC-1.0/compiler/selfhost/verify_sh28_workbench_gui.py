@@ -8,7 +8,43 @@ import subprocess
 import struct
 import json
 import time
-from verify_sh28_workbench_metrics import OwnedMetrics
+from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
+
+
+class MonitorInfo(C.Structure):
+    _fields_=[("size",W.DWORD),("monitor",W.RECT),("work",W.RECT),("flags",W.DWORD)]
+
+
+def geometry_rectangles(work_area, max_track, min_track):
+    """Choose two distinct, exact outer rectangles without asking Win32 to clamp."""
+    left,top,right,bottom=work_area
+    available=(right-left-32,bottom-top-32)
+    width=min(1320,available[0],max_track[0])
+    height=min(880,available[1],max_track[1])
+    if width<=min_track[0] or height<=min_track[1]:
+        raise ValueError("Work area/track limits cannot support two distinct resize rectangles")
+    second_width=max(min_track[0],min(1200,width-64))
+    second_height=max(min_track[1],min(800,height-48))
+    x=left+16;y=top+16
+    second_x=x+min(8,(width-second_width)//2)
+    second_y=y+min(8,(height-second_height)//2)
+    return ((x,y,x+width,y+height),
+            (second_x,second_y,second_x+second_width,second_y+second_height))
+
+
+def native_geometry_plan(user,window):
+    monitor=user.MonitorFromWindow(window,2)  # MONITOR_DEFAULTTONEAREST
+    assert monitor,"No monitor for owned GUI window"
+    info=MonitorInfo();info.size=C.sizeof(info)
+    assert user.GetMonitorInfoW(monitor,C.byref(info)),"GetMonitorInfoW failed"
+    dpi=user.GetDpiForWindow(window);assert dpi>0
+    max_track=tuple(user.GetSystemMetricsForDpi(index,dpi) for index in (59,60))
+    min_track=tuple(user.GetSystemMetricsForDpi(index,dpi) for index in (34,35))
+    assert all(value>0 for value in max_track+min_track),"Invalid Win32 track limits"
+    work=tuple(getattr(info.work,field) for field in ("left","top","right","bottom"))
+    resize,dpi_change=geometry_rectangles(work,max_track,min_track)
+    return {"work_area":work,"max_track":max_track,"min_track":min_track,"monitor_dpi":dpi,
+            "resize_bounds":resize,"dpi_bounds":dpi_change}
 
 def capture_owned_window(user,window,dest):
     actual=W.RECT();user.GetWindowRect(window,C.byref(actual))
@@ -37,6 +73,7 @@ def capture_owned_window(user,window,dest):
 
 
 def main():
+    configure_utf8_output()
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--executable",type=Path,required=True)
     p.add_argument("--integration",action="store_true",help="test evaluator, native build/run/cancel and embedded templates")
@@ -67,6 +104,10 @@ def main():
     user.MoveWindow.argtypes=[W.HWND,C.c_int,C.c_int,C.c_int,C.c_int,W.BOOL]
     user.GetWindowRect.argtypes=[W.HWND,C.POINTER(W.RECT)]
     user.GetDpiForWindow.argtypes=[W.HWND];user.GetDpiForWindow.restype=W.UINT
+    user.MonitorFromWindow.argtypes=[W.HWND,W.DWORD];user.MonitorFromWindow.restype=W.HANDLE
+    user.GetMonitorInfoW.argtypes=[W.HANDLE,C.POINTER(MonitorInfo)];user.GetMonitorInfoW.restype=W.BOOL
+    user.GetSystemMetricsForDpi.argtypes=[C.c_int,W.UINT];user.GetSystemMetricsForDpi.restype=C.c_int
+    user.ScreenToClient.argtypes=[W.HWND,C.POINTER(W.POINT)];user.ScreenToClient.restype=W.BOOL
     user.GetWindowThreadProcessId.argtypes=[W.HWND,C.POINTER(W.DWORD)]
     enum_callback=C.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
     user.EnumWindows.argtypes=[enum_callback,W.LPARAM]
@@ -187,17 +228,60 @@ def main():
             set_text(command,":open "+str(rejected));user.PostMessageW(command,256,13,0)
             wait(lambda:text(command)=="" and "Open failed" in text(user.GetDlgItem(window,204)),"rejected "+name)
             assert text(editor).startswith(clip),"failed open changed the document"
-        user.MoveWindow(window,80,80,1320,880,True)
-        time.sleep(.15)
+        geometry=native_geometry_plan(user,window)
+        observations["geometry_environment"]=geometry
+        document_before_resize=text(editor)
+        def window_bounds():
+            bounds=W.RECT();assert user.GetWindowRect(window,C.byref(bounds))
+            return tuple(getattr(bounds,field) for field in ("left","top","right","bottom"))
+        def layout_snapshot():
+            client=W.RECT();assert user.GetClientRect(window,C.byref(client))
+            children={}
+            for name,control in (("editor",200),("terminal",201),("command",202),("browser",203),
+                                 ("status",204),("command_label",205)):
+                bounds=W.RECT();assert user.GetWindowRect(user.GetDlgItem(window,control),C.byref(bounds))
+                start=W.POINT(bounds.left,bounds.top);end=W.POINT(bounds.right,bounds.bottom)
+                assert user.ScreenToClient(window,C.byref(start)) and user.ScreenToClient(window,C.byref(end))
+                children[name]=(start.x,start.y,end.x,end.y)
+            return {"window_client_size":(client.right,client.bottom),"children":children}
+        def reflowed(record):
+            data=layout_snapshot();width,height=data["window_client_size"];parts=data["children"]
+            record["layout"]=data
+            if not all(0<=a<c<=width and 0<=b<d<=height for a,b,c,d in parts.values()):return False
+            e=parts["editor"];t=parts["terminal"];b=parts["browser"]
+            c=parts["command"];label=parts["command_label"];s=parts["status"]
+            return (b[0]==label[0]==s[0]==0 and e[0]==t[0]==c[0]==b[2]==label[2] and
+                    e[2]==t[2]==c[2]==s[2]==width and b[1]==e[1] and e[3]==t[1] and
+                    b[3]==t[3]==c[1]==label[1] and c[3]==label[3]==s[1] and s[3]==height)
+        before_bounds=window_bounds()
+        requested=geometry["resize_bounds"]
+        resize_record={"requested_window_size":[requested[2]-requested[0],requested[3]-requested[1]],
+            "before_window_bounds":before_bounds,"requested_window_bounds":requested}
+        observations["checks"]["resize"]=resize_record
+        def exact_bounds(record,target):
+            record["observed_window_bounds"]=window_bounds()
+            return record["observed_window_bounds"]==target
+        assert requested!=before_bounds,"Resize must change the actual window geometry"
+        assert user.MoveWindow(window,requested[0],requested[1],requested[2]-requested[0],requested[3]-requested[1],True)
+        wait(lambda:exact_bounds(resize_record,requested),"exact viewport-aware resize geometry")
+        wait(lambda:reflowed(resize_record),"native controls reflow after resize")
         rect=W.RECT();user.GetClientRect(editor,C.byref(rect));assert rect.right>700 and rect.bottom>300
-        observations["checks"]["resize"]={"requested_window_size":[1320,880],"editor_client_size":[rect.right,rect.bottom]}
-        # A real WM_DPICHANGED callback applies its suggested rectangle.
-        suggested=W.RECT(90,90,1290,890)
+        assert text(editor)==document_before_resize,"resize changed source text"
+        resize_record.update(editor_client_size=[rect.right,rect.bottom],document_preserved=True)
+        # A real WM_DPICHANGED callback applies a different exact rectangle,
+        # selected inside the same monitor work area and native track limits.
+        requested_dpi=geometry["dpi_bounds"]
+        assert requested_dpi!=requested
+        dpi_record={"injected_WM_DPICHANGED_dpi":144,"suggested_rectangle_applied":requested_dpi,
+            "actual_monitor_dpi":user.GetDpiForWindow(window),"physical_monitor_transition_certified":False}
+        observations["checks"]["dpi"]=dpi_record
+        suggested=W.RECT(*requested_dpi)
         user.SendMessageW(window,736,(144<<16)|144,C.addressof(suggested))
-        time.sleep(.1)
-        actual=W.RECT();user.GetWindowRect(window,C.byref(actual))
-        assert (actual.left,actual.top,actual.right,actual.bottom)==(90,90,1290,890), (tuple(getattr(actual,x) for x in ("left","top","right","bottom")),process.poll())
-        observations["checks"]["dpi"]={"injected_WM_DPICHANGED_dpi":144,"suggested_rectangle_applied":[90,90,1290,890],"actual_monitor_dpi":user.GetDpiForWindow(window),"physical_monitor_transition_certified":False}
+        wait(lambda:exact_bounds(dpi_record,requested_dpi),"exact viewport-aware WM_DPICHANGED rectangle")
+        wait(lambda:reflowed(dpi_record),"native controls reflow after DPI callback")
+        rect=W.RECT();user.GetClientRect(editor,C.byref(rect));assert rect.right>700 and rect.bottom>300
+        assert text(editor)==document_before_resize,"DPI callback changed source text"
+        dpi_record["document_preserved"]=True
         # Trigger terminal help through the actual command field, then Enter.
         set_text(command,":help")
         user.PostMessageW(command,256,13,0)

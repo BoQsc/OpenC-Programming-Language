@@ -10,9 +10,19 @@ import re
 import subprocess
 import threading
 import time
-from verify_sh28_workbench_metrics import OwnedMetrics
+from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
+
+def saved_source_frame(data):
+    """Recognize a fresh successful save, not the notice repeated in its prompt."""
+    for frame in data.split(b"\x1b[H")[1:]:
+        lines=re.sub(rb'\x1b\[[0-?]*[ -/]*[@-~]',b'',frame).splitlines()
+        if len(lines)<2 or not lines[1].startswith(b"File: "):continue
+        if lines[1].rstrip().endswith(b"*"):continue
+        if b"Saved" in lines and not any(line.startswith(b"Save: ") for line in lines):return True
+    return False
 
 def main():
+    configure_utf8_output()
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--executable",type=Path,required=True)
     p.add_argument("--integration",action="store_true")
@@ -79,6 +89,22 @@ def main():
             if k.WaitForSingleObject(proc,0)==0 and not drain_after_exit:raise AssertionError(f"TUI exited during {what}")
             time.sleep(.025)
         raise AssertionError(f"Timed out: {what}")
+    sync_events=[]
+    def save_source(expected,what):
+        begin=len(output);send(b"\x13")
+        wait(lambda:b"Save: " in output[begin:],what+" save prompt")
+        accepted=len(output);send(b"\r")
+        def saved():
+            transcript=bytes(output[accepted:])
+            if b"Save failed; source remains in editor" in transcript:
+                raise AssertionError(what+": product reported Save failed")
+            return saved_source_frame(transcript)
+        # Native saves open with share mode zero. Reading the source while
+        # waiting for completion can itself deny that open on Windows.
+        wait(saved,what+" save completion")
+        wait(lambda:source.read_text(encoding="utf-8")==expected,what)
+        sync_events.append({"check":what,"prompt_start":begin,"accept_start":accepted,
+                            "completion_end":len(output),"source_checked_after_save":True})
     try:
         if args.plain_repl:
             wait(lambda:b"openc>" in output,"plain REPL prompt")
@@ -99,18 +125,20 @@ def main():
         if not args.source_argument:send(b"\x10");send(":open "+str(source)+"\r")
         wait(lambda:b"Opened" in output,"open command")
         send(b"\x01");send("edited e\u0301 世界\r")
-        send(b"\x13\r")
         changed="edited e\u0301 世界\n"
-        wait(lambda:source.read_text(encoding="utf-8")==changed,"Unicode edit/save")
-        send(b"\x1a\x13\r") # undo newline, then save
-        wait(lambda:source.read_text(encoding="utf-8")==changed[:-1],"undo/save")
-        send(b"\x19\x13\r")
-        wait(lambda:source.read_text(encoding="utf-8")==changed,"redo/save")
-        send(b"\x06");send("世界\r")
+        save_source(changed,"Unicode edit/save")
+        send(b"\x1a") # undo newline, then save
+        save_source(changed[:-1],"undo/save")
+        send(b"\x19")
+        save_source(changed,"redo/save")
+        begin=len(output);send(b"\x06")
+        # ConPTY can represent the prompt's final blank as a cursor move.
+        wait(lambda:b"Find:" in output[begin:],"Find prompt")
+        send("世界\r")
         # Replacing the search selection proves the match location, rather
         # than treating an accepted Find prompt as a search result.
-        send("SEARCH");send(b"\x13\r")
-        wait(lambda:source.read_text(encoding="utf-8")=="edited e\u0301 SEARCH\n","search-selected Unicode replacement")
+        send("SEARCH")
+        save_source("edited e\u0301 SEARCH\n","search-selected Unicode replacement")
         before=len(output);assert k.ResizePseudoConsole(pty,120|(40<<16))==0
         def resized_geometry():
             # ConPTY compresses absolute positioning into CRLF and relative
@@ -122,7 +150,8 @@ def main():
             return False
         wait(resized_geometry,"resize redraw uses 120 columns and divider row 25")
         if args.integration:
-            send(b"\x01");send("i32 main() {return 0;}\r");send(b"\x13\r")
+            send(b"\x01");send("i32 main() {return 0;}\r")
+            save_source("i32 main() {return 0;}\n","valid selected source save")
             wait(lambda:"i32 main()" in source.read_text(encoding="utf-8"),"valid selected source for worker context")
             def submit(value,completion=True):
                 begin=len(output);send(b"\x10");send(value+"\r")
@@ -204,6 +233,7 @@ def main():
         if args.projects:print("PASS project TUI: selected-root/adjacent manifests, multi-module build/import, explicit context reset")
     finally:
         with lock:(dest/"terminal-output.bin").write_bytes(output)
+        (dest/"input-sync.json").write_text(json.dumps({"saves":sync_events,"timeout_seconds":5},indent=2)+"\n",encoding="utf-8")
         print("Saved source:",repr(source.read_text(encoding="utf-8")))
         if k.WaitForSingleObject(proc,0)!=0:k.TerminateProcess(proc,1)
         k.CloseHandle(iw);k.ClosePseudoConsole(pty);k.CloseHandle(orr);k.CloseHandle(proc)

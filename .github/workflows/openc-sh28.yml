@@ -28,6 +28,8 @@ jobs:
         replica: [A, B]
     env:
       PROOF: OpenC-1.0/build-output/z28/hosted-${{ matrix.replica }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
     steps:
       - name: Check out exact candidate and pinned transition history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -146,6 +148,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Deferred execution protocol tests failed' }
           python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_workbench_metrics.py -v
           if ($LASTEXITCODE -ne 0) { throw 'UI qualification evidence tests failed' }
+          python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_gui_geometry.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'GUI geometry regression tests failed' }
           python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_sh28_offline.py -v
           if ($LASTEXITCODE -ne 0) { throw 'Offline helper regression tests failed' }
           python -m unittest discover -s OpenC-1.0/compiler/selfhost -p test_verify_sh27_worker_pool.py -v
@@ -174,6 +178,14 @@ jobs:
         run: >-
           python OpenC-1.0\compiler\selfhost\bootstrap_sh28.py
           --output %PROOF%\bootstrap --generations 20
+
+      - name: Check the real shipping UI environment before the long complete matrix
+        shell: pwsh
+        run: |
+          $compiler = (Resolve-Path -LiteralPath "$env:PROOF/bootstrap/candidate/stage20/openc.exe").Path
+          python OpenC-1.0/compiler/selfhost/verify_sh28_workbench_ci.py `
+            --executable $compiler --output "$env:PROOF/ui-environment-probe" --gui --offline
+          if ($LASTEXITCODE -ne 0) { throw 'Shipping UI environment check failed; the complete matrix remains mandatory' }
 
       - name: Run every gate against the one frozen shipping compiler
         shell: pwsh

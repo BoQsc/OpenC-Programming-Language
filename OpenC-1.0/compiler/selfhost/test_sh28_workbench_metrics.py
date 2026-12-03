@@ -5,16 +5,20 @@ import threading
 from contextlib import contextmanager, redirect_stdout, redirect_stderr
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from verify_sh28_workbench_metrics import OwnedMetrics
+from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
 import verify_sh28_workbench_copyalone as copyalone
 import verify_sh28_workbench_ci as ci
 import verify_sh28_workbench_qualification as qualification
+import verify_sh28_workbench_tui as tui
 
 
 class Kernel:
@@ -27,6 +31,64 @@ class Kernel:
     def GetExitCodeProcess(self, handle, pointer):
         pointer._obj.value=self.exit_code
         return True
+
+
+class VerifierUtf8Tests(unittest.TestCase):
+    def legacy_environment(self):
+        return {**os.environ, "PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"}
+
+    def test_cp1252_parent_emits_exact_utf8_on_both_streams(self):
+        code = """
+import codecs, sys
+assert codecs.lookup(sys.stdout.encoding).name == 'cp1252'
+from verify_sh28_workbench_metrics import configure_utf8_output
+configure_utf8_output()
+assert sys.stdout.errors == sys.stderr.errors == 'strict'
+value = '\\u03c0\\U0001f642 \\u4e16\\u754c\\n'
+sys.stdout.write(value)
+sys.stderr.write(value)
+"""
+        result = subprocess.run([sys.executable, "-c", code],
+            cwd=Path(__file__).parent, env=self.legacy_environment(), capture_output=True)
+        expected = "π🙂 世界\n".encode("utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.replace(b"\r\n", b"\n"), expected)
+        self.assertEqual(result.stderr.replace(b"\r\n", b"\n"), expected)
+
+    def test_configuration_rejects_unencodable_surrogates(self):
+        streams = [io.TextIOWrapper(io.BytesIO(), encoding="cp1252", errors="replace")
+                   for _ in range(2)]
+        with patch("sys.stdout", streams[0]), patch("sys.stderr", streams[1]):
+            configure_utf8_output()
+            for stream in streams:
+                self.assertEqual(stream.errors, "strict")
+                with self.assertRaises(UnicodeEncodeError):
+                    stream.write("\ud800")
+
+    def test_ui_entrypoints_report_unicode_arguments_as_utf8(self):
+        for name in ("ci", "copyalone", "tui"):
+            with self.subTest(entrypoint=name):
+                script = Path(__file__).with_name("verify_sh28_workbench_" + name + ".py")
+                result = subprocess.run([sys.executable, str(script), "--executable", "unused.exe",
+                    "--output", "unused-output", "--unknown=π🙂世界"],
+                    env=self.legacy_environment(), capture_output=True)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("--unknown=π🙂世界", result.stderr.decode("utf-8", errors="strict"))
+
+
+class TuiSaveAcknowledgementTests(unittest.TestCase):
+    def frame(self,dirty=False,prompt=b"",notice=b"Saved"):
+        return (b"\x1b[H OpenC | F1 Help\r\nFile: source.p"+(b" *" if dirty else b"")+
+                b"\r\nedited source\r\n"+notice+b"\x1b[K\r\n"+prompt)
+
+    def test_stale_saved_notice_during_dirty_edit_or_save_prompt_is_not_completion(self):
+        self.assertFalse(tui.saved_source_frame(self.frame(dirty=True)))
+        self.assertFalse(tui.saved_source_frame(self.frame(prompt=b"Save: source.p")))
+
+    def test_only_clean_file_header_and_saved_notice_acknowledge_completion(self):
+        self.assertFalse(tui.saved_source_frame(self.frame(dirty=True,notice=b"Save failed; source remains in editor")))
+        self.assertFalse(tui.saved_source_frame(self.frame(notice=b"Opened")))
+        self.assertTrue(tui.saved_source_frame(self.frame()))
 
 
 class CancellationEvidenceTests(unittest.TestCase):
