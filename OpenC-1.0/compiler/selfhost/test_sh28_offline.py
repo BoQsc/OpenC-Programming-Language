@@ -21,9 +21,13 @@ from verify_sh28_workbench_copyalone import require_offline_pass
 MOCKS = r"""
 param([string]$Operation,[string]$RequestPath,[string]$ResponsePath)
 $ErrorActionPreference='Stop'
+# Import metadata/formatters only, before shadowing firewall commands. No
+# provider query or policy action. Returned rules are real client CIM instances.
+Import-Module NetSecurity -ErrorAction Stop
 $global:offlineTestState='STATE'
 $global:offlineTestFault='FAULT'
 $global:offlineTestProgram=(Get-Content -Raw -LiteralPath $RequestPath | ConvertFrom-Json).program
+$global:offlineTestActiveQueries=0
 function Get-FileHash { throw 'Get-FileHash MUST NOT be called by the helper' }
 function Get-NetFirewallRule {
     [CmdletBinding()]param([string]$PolicyStore,[string]$Name)
@@ -31,9 +35,44 @@ function Get-NetFirewallRule {
         if (!($global:offlineTestFault -eq 'active-stuck' -and $PolicyStore -eq 'ActiveStore' -and
               [IO.File]::Exists($global:offlineTestState+'.created'))) { return }
     }
-    $enforcement='Full';if ($global:offlineTestFault -eq 'unenforced') {$enforcement='NotApplicable'}
-    [pscustomobject]@{Name=$Name;Direction='Outbound';Action='Block';Enabled='True';Profile='Any';
-        PrimaryStatus='OK';EnforcementStatus=$enforcement}
+    if ($PolicyStore -eq 'ActiveStore') {$global:offlineTestActiveQueries+=1}
+    $enforcement=[uint16[]]@(1,1,1);$enforcementType=[Microsoft.Management.Infrastructure.CimType]::UInt16Array
+    if ($global:offlineTestFault -eq 'single-full') {$enforcement=[uint16[]]@(1)}
+    if ($global:offlineTestFault -eq 'double-full') {$enforcement=[uint16[]]@(1,1)}
+    if ($global:offlineTestFault -eq 'unenforced') {$enforcement=[uint16[]]@(1,16)}
+    if ($global:offlineTestFault -eq 'mixed-disabled') {$enforcement=[uint16[]]@(1,2)}
+    if ($global:offlineTestFault -eq 'unknown-status') {$enforcement=[uint16[]]@(65535)}
+    if ($global:offlineTestFault -eq 'empty-status') {$enforcement=[uint16[]]@()}
+    if ($global:offlineTestFault -eq 'delayed-full' -and $global:offlineTestActiveQueries -lt 3) {
+        $enforcement=[uint16[]]@(0)
+    }
+    if ($global:offlineTestFault -eq 'boolean-status') {
+        $enforcement=[bool[]]@($true);$enforcementType=[Microsoft.Management.Infrastructure.CimType]::BooleanArray
+    }
+    if ($global:offlineTestFault -eq 'float-status') {
+        $enforcement=[double[]]@(1);$enforcementType=[Microsoft.Management.Infrastructure.CimType]::Real64Array
+    }
+    $action=[uint16]4;if ($global:offlineTestFault -eq 'wrong-action') {$action=[uint16]2}
+    $rule=[Microsoft.Management.Infrastructure.CimInstance]::new('MSFT_NetFirewallRule','root/standardcimv2')
+    foreach ($pair in @{Name=$Name;InstanceID=$Name;Status='Simulated test rule';PolicyStoreSource=$PolicyStore}.GetEnumerator()) {
+        $rule.CimInstanceProperties.Add([Microsoft.Management.Infrastructure.CimProperty]::Create(
+            $pair.Key,$pair.Value,[Microsoft.Management.Infrastructure.CimType]::String,[Microsoft.Management.Infrastructure.CimFlags]::None))
+    }
+    foreach ($pair in @{Direction=[uint16]2;Action=$action;Enabled=[uint16]1;Profiles=[uint16]0;
+                       PrimaryStatus=[uint16]1;PolicyStoreSourceType=[uint16]1}.GetEnumerator()) {
+        $type=[Microsoft.Management.Infrastructure.CimType]::UInt16;$value=$pair.Value
+        if ($pair.Key -eq 'Direction') {
+            if ($global:offlineTestFault -eq 'array-direction') {$value=[uint16[]]@(2);$type=[Microsoft.Management.Infrastructure.CimType]::UInt16Array}
+            if ($global:offlineTestFault -eq 'boolean-direction') {$value=$true;$type=[Microsoft.Management.Infrastructure.CimType]::Boolean}
+        }
+        $rule.CimInstanceProperties.Add([Microsoft.Management.Infrastructure.CimProperty]::Create(
+            $pair.Key,$value,$type,[Microsoft.Management.Infrastructure.CimFlags]::None))
+    }
+    $rule.CimInstanceProperties.Add([Microsoft.Management.Infrastructure.CimProperty]::Create(
+        'StatusCode',[uint32]65536,[Microsoft.Management.Infrastructure.CimType]::UInt32,[Microsoft.Management.Infrastructure.CimFlags]::None))
+    $rule.CimInstanceProperties.Add([Microsoft.Management.Infrastructure.CimProperty]::Create(
+        'EnforcementStatus',$enforcement,$enforcementType,[Microsoft.Management.Infrastructure.CimFlags]::None))
+    return $rule
 }
 function Get-NetFirewallApplicationFilter {
     [CmdletBinding()]param($AssociatedNetFirewallRule)
@@ -58,9 +97,10 @@ function Get-Service {
 function Get-NetFirewallProfile {
     [CmdletBinding()]param($PolicyStore)
     foreach ($name in @('Domain','Private','Public')) {
-        $enabled='True'
-        if ($global:offlineTestFault -eq 'disabled-profile' -and $name -eq 'Public') {$enabled='False'}
-        [pscustomobject]@{Name=$name;Enabled=$enabled;AllowLocalFirewallRules='True'}
+        $enabled=[uint16]1
+        if ($global:offlineTestFault -eq 'disabled-profile' -and $name -eq 'Public') {$enabled=[uint16]0}
+        if ($global:offlineTestFault -eq 'unconfigured-profile' -and $name -eq 'Public') {$enabled=[uint16]2}
+        [pscustomobject]@{Name=$name;Enabled=$enabled;AllowLocalFirewallRules=[uint16]1}
     }
 }
 & 'HELPER' -Operation $Operation -RequestPath $RequestPath -ResponsePath $ResponsePath
@@ -96,6 +136,13 @@ class OfflineHelperTests(unittest.TestCase):
             self.assertTrue(Path(str(state)+".removed").exists())
             self.assertEqual(record["create"]["module_path"],
                              str(Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/Modules"))
+            raw=record["create"]["response"]["evidence"]["active_rule"]["enforcement_status_raw"]
+            self.assertEqual(raw["type"],"System.UInt16[]")
+            self.assertEqual([x["value"] for x in raw["values"]],[1,1,1])
+            self.assertTrue(all(x["type"]=="System.UInt16" for x in raw["values"]))
+            self.assertEqual(raw["cim_type"],"UInt16Array")
+            self.assertEqual(raw["source"],"CimInstanceProperties")
+            self.assertEqual([x["text"] for x in raw["adapter"]["values"]],["Enforced"]*3)
 
     def test_changed_binary_during_workload_still_fails_and_cleans_up(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -192,6 +239,82 @@ class OfflineHelperTests(unittest.TestCase):
             self.assertFalse(result["seed_executed"])
             self.assertTrue(result["offline"]["cleanup_verified"])
             self.assertFalse(state.exists())
+
+    def test_explicit_mixed_array_denial_is_retained_before_rollback(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);source,wrapper,state=self.fixture(root,"unenforced")
+            with patch.object(offline,"HELPER",wrapper):
+                result=offline.helper_probe(source,root/"probe")
+            self.assertEqual(result["status"],"FAIL")
+            create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
+            snapshots=[r for r in create["observations"] if r["phase"]=="active-rule"]
+            self.assertEqual(len(snapshots),1)  # explicit denial never waits
+            raw=snapshots[0]["rules"][0]["EnforcementStatus"]
+            self.assertEqual(raw["type"],"System.UInt16[]")
+            self.assertEqual([x["value"] for x in raw["values"]],[1,16])
+            self.assertTrue(create["rollback_verified"])
+
+    def test_unproven_status_can_propagate_to_full_with_all_samples_retained(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);source,wrapper,state=self.fixture(root,"delayed-full")
+            with patch.object(offline,"HELPER",wrapper):
+                result=offline.helper_probe(source,root/"probe")
+            self.assertEqual(result["status"],"PASS",result.get("error"))
+            for operation in ("create","verify"):
+                response=result["offline"][operation]["response"]
+                snapshots=[r for r in response["observations"] if r["phase"]=="active-rule"]
+                self.assertEqual([r["attempt"] for r in snapshots],[1,2,3])
+                values=[[e["value"] for e in r["rules"][0]["EnforcementStatus"]["values"]] for r in snapshots]
+                self.assertEqual(values,[[0],[0],[1,1,1]])
+
+    def test_empty_status_never_becomes_a_pass_and_bounded_wait_is_retained(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);source,wrapper,state=self.fixture(root,"empty-status")
+            with patch.object(offline,"HELPER",wrapper):
+                result=offline.helper_probe(source,root/"probe")
+            self.assertEqual(result["status"],"FAIL")
+            create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
+            self.assertIn("bounded 5000ms",create["error"])
+            snapshots=[r for r in create["observations"] if r["phase"]=="active-rule"]
+            self.assertLessEqual(len(snapshots),26)
+            self.assertGreater(len(snapshots),1)
+            self.assertTrue(all(r["rules"][0]["EnforcementStatus"]["values"]==[] for r in snapshots))
+            self.assertTrue(create["rollback_verified"])
+
+    def test_wrong_action_and_noninteger_status_do_not_wait_or_pass(self):
+        for fault in ("wrong-action","boolean-status","float-status","mixed-disabled","unknown-status","array-direction","boolean-direction"):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);source,wrapper,state=self.fixture(root,fault)
+                with patch.object(offline,"HELPER",wrapper):
+                    result=offline.helper_probe(source,root/"probe")
+                self.assertEqual(result["status"],"FAIL")
+                create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
+                snapshots=[r for r in create["observations"] if r["phase"]=="active-rule"]
+                self.assertEqual(len(snapshots),1)
+                self.assertTrue(create["rollback_verified"])
+
+    def test_single_and_multiple_raw_full_values_use_real_microsoft_formatter(self):
+        for fault,count in (("single-full",1),("double-full",2)):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);source,wrapper,state=self.fixture(root,fault)
+                with patch.object(offline,"HELPER",wrapper):
+                    result=offline.helper_probe(source,root/"probe")
+                self.assertEqual(result["status"],"PASS",result.get("error"))
+                raw=result["offline"]["create"]["response"]["evidence"]["active_rule"]["enforcement_status_raw"]
+                self.assertEqual([x["value"] for x in raw["values"]],[1]*count)
+                self.assertEqual([x["text"] for x in raw["adapter"]["values"]],["Enforced"]*count)
+
+    def test_profile_not_configured_is_not_truthy_enabled(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);source,wrapper,state=self.fixture(root,"unconfigured-profile")
+            with patch.object(offline,"HELPER",wrapper):
+                result=offline.helper_probe(source,root/"probe")
+            self.assertEqual(result["status"],"FAIL")
+            create=json.loads((root/"probe/offline/create.json").read_text(encoding="utf-8-sig"))
+            self.assertIn("profiles must already",create["error"])
+            profiles=next(r for r in create["observations"] if r["phase"]=="profiles")
+            self.assertEqual(profiles["raw_profiles"][2]["Enabled"]["values"][0]["value"],2)
+            self.assertTrue(create["rollback_verified"])
 
 
 if __name__=="__main__":
