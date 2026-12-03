@@ -14,12 +14,36 @@ from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
 
 def saved_source_frame(data):
     """Recognize a fresh successful save, not the notice repeated in its prompt."""
-    for frame in data.split(b"\x1b[H")[1:]:
+    frames=data.split(b"\x1b[H")[1:]
+    for index,frame in enumerate(frames):
+        # A following home starts the next render. For the last render, the
+        # final cursor-show marks completion; Saved alone can precede Save:.
+        if index==len(frames)-1:
+            end=frame.find(b"\x1b[?25h")
+            if end<0:continue
+            frame=frame[:end]
         lines=re.sub(rb'\x1b\[[0-?]*[ -/]*[@-~]',b'',frame).splitlines()
         if len(lines)<2 or not lines[1].startswith(b"File: "):continue
         if lines[1].rstrip().endswith(b"*"):continue
         if b"Saved" in lines and not any(line.startswith(b"Save: ") for line in lines):return True
     return False
+
+def finish_tui(kernel,proc,input_pipe,pty,output_pipe,metrics,diagnostics):
+    """Diagnostics must never prevent termination, handle closure or metrics."""
+    try:
+        diagnostics()
+    finally:
+        try:
+            if kernel.WaitForSingleObject(proc,0)!=0:kernel.TerminateProcess(proc,1)
+        finally:
+            try:kernel.CloseHandle(input_pipe)
+            finally:
+                try:kernel.ClosePseudoConsole(pty)
+                finally:
+                    try:kernel.CloseHandle(output_pipe)
+                    finally:
+                        try:kernel.CloseHandle(proc)
+                        finally:metrics.finish()
 
 def main():
     configure_utf8_output()
@@ -232,11 +256,10 @@ def main():
         if args.integration:print("PASS terminal integration: persistent worker, normalized export, project creation, native build/run/cancel")
         if args.projects:print("PASS project TUI: selected-root/adjacent manifests, multi-module build/import, explicit context reset")
     finally:
-        with lock:(dest/"terminal-output.bin").write_bytes(output)
-        (dest/"input-sync.json").write_text(json.dumps({"saves":sync_events,"timeout_seconds":5},indent=2)+"\n",encoding="utf-8")
-        print("Saved source:",repr(source.read_text(encoding="utf-8")))
-        if k.WaitForSingleObject(proc,0)!=0:k.TerminateProcess(proc,1)
-        k.CloseHandle(iw);k.ClosePseudoConsole(pty);k.CloseHandle(orr);k.CloseHandle(proc)
-        metrics.finish()
+        def diagnostics():
+            with lock:(dest/"terminal-output.bin").write_bytes(output)
+            (dest/"input-sync.json").write_text(json.dumps({"saves":sync_events,"timeout_seconds":5},indent=2)+"\n",encoding="utf-8")
+            print("Saved source:",repr(source.read_text(encoding="utf-8")))
+        finish_tui(k,proc,iw,pty,orr,metrics,diagnostics)
 
 if __name__=="__main__":main()

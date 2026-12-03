@@ -243,6 +243,13 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
     // Every compiler-only matcher, including the constant fallback, requires
     // a source span belonging to openc.selfhost.main.
     if !call_span.found { return false; }
+    if native_compiler_span_is(call_span, "compiler_release_argument_library") {
+        if d_operand_count(context, instruction) != 0 {
+            function.code.ok = false; return true;
+        }
+        native_release_argument_library(function);
+        return true;
+    }
     if sh28_native_intrinsic(context, call_span, function, instruction, result) {
         return true;
     }

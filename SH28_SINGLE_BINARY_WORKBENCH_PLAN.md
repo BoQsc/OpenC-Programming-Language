@@ -1,10 +1,19 @@
 # SH-28: single-binary OpenC workbench
 
-Status: **IMPLEMENTING; FINAL QUALIFICATION NOT COMPLETE**.
+Status: **FINAL QUALIFICATION IS RECORDED PER REVISION**.
 Scope recorded: 2026-12-03. The owner selected both a terminal text interface
 and a native graphical window, a 10 MiB executable target and a hard 12 MiB
 ceiling. This is the next milestone after completed SH-27. The earlier Linux
 target suggestion is not the selected SH-28 scope.
+
+This document records the design and acceptance criteria. Completion is not
+inferred from its status text: the `OpenC SH-28 complete final-source matrix`
+workflow must pass both independent complete matrices and their identity
+comparison on the same revision. Its `independent-pair.json` records
+`code_qualification_complete` and `milestone_complete`. Selected local gates,
+private candidates and a successful push cannot establish completion.
+Publishing a new release remains a separate owner-authorized action, recorded
+as `publication_verified`.
 
 ## 1. Finished product
 
@@ -228,9 +237,13 @@ scope/budget decision rather than discarding an unfavorable observation.
     jobs also support manual GitHub workflow dispatch. Every report identifies
     source, compiler, asset bundle, target and budgets.
 12. Deterministic packages are built twice, all required sources/manifests are
-    included, no open P0/P1 finding remains, and the owner-authorized new release
-    is published and downloaded back with exact hashes. Older releases stay
-    immutable. No independent review is claimed without an actual review.
+    included, and no open P0/P1 finding remains. No independent review is claimed
+    without an actual review.
+
+Release publication follows code qualification when separately authorized by
+the owner. It requires publishing the exact qualified assets and downloading
+them back with exact hashes. Older releases stay immutable. A passing code
+qualification report does not certify publication or download-back verification.
 
 ## 8. Scope and decision record
 

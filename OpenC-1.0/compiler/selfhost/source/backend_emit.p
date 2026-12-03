@@ -108,6 +108,10 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
         }
         module_index = module_index + 1;
     }
+    // The argument snapshot owns its independent LocalAlloc argv buffer.
+    // Release the optional Shell32 load before large semantic/worker arenas;
+    // small projects keep the startup gain without heap-allocation polling.
+    if total_source_length >= 1048576 { compiler_release_argument_library(); }
     timings.project_load_ms =
         process.monotonic_milliseconds() - phase_started;
     timings.source_files = sources.length;

@@ -8,11 +8,180 @@ import subprocess
 import struct
 import json
 import time
+import uuid
 from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
 
 
 class MonitorInfo(C.Structure):
     _fields_=[("size",W.DWORD),("monitor",W.RECT),("work",W.RECT),("flags",W.DWORD)]
+
+
+class GuiThreadInfo(C.Structure):
+    _fields_=[("size",W.DWORD),("flags",W.DWORD),
+              ("active",W.HWND),("focus",W.HWND),("capture",W.HWND),
+              ("menu",W.HWND),("move_size",W.HWND),("caret",W.HWND),("caret_rect",W.RECT)]
+
+
+def configure_mouse_api(user):
+    signatures={
+        "GetWindowThreadProcessId":([W.HWND,C.POINTER(W.DWORD)],W.DWORD),
+        "GetGUIThreadInfo":([W.DWORD,C.POINTER(GuiThreadInfo)],W.BOOL),
+        "GetForegroundWindow":([],W.HWND),"SetForegroundWindow":([W.HWND],W.BOOL),
+        "SetActiveWindow":([W.HWND],W.HWND),"BringWindowToTop":([W.HWND],W.BOOL),
+        "AttachThreadInput":([W.DWORD,W.DWORD,W.BOOL],W.BOOL),
+        "PeekMessageW":([C.POINTER(W.MSG),W.HWND,W.UINT,W.UINT,W.UINT],W.BOOL),
+        "GetAncestor":([W.HWND,W.UINT],W.HWND),
+        "IsWindowEnabled":([W.HWND],W.BOOL),"IsWindowVisible":([W.HWND],W.BOOL),
+        "GetCursorPos":([C.POINTER(W.POINT)],W.BOOL),
+        "SetCursorPos":([C.c_int,C.c_int],W.BOOL),
+        "ClientToScreen":([W.HWND,C.POINTER(W.POINT)],W.BOOL),
+        "WindowFromPoint":([W.POINT],W.HWND),
+    }
+    for name,(arguments,result) in signatures.items():
+        function=getattr(user,name);function.argtypes=arguments;function.restype=result
+
+
+def owned_mouse_click(user,window,button,owned_pid,wait,record):
+    """One native mouse pair, with observable foreground/hit/capture preconditions."""
+    record.update(messages=[],control="New",hardware_input_injected=False,attempts=1,states=[])
+    pid=W.DWORD();thread=user.GetWindowThreadProcessId(button,C.byref(pid))
+    assert thread and pid.value==owned_pid and user.GetAncestor(button,2)==window,"Mouse target is not owned"
+    original=W.POINT();assert user.GetCursorPos(C.byref(original)),"GetCursorPos failed"
+    target=None;pressed=False;released=False
+    def snapshot(stage):
+        info=GuiThreadInfo();info.size=C.sizeof(info)
+        assert user.GetGUIThreadInfo(thread,C.byref(info)),"GetGUIThreadInfo failed"
+        pointer=W.POINT();assert user.GetCursorPos(C.byref(pointer))
+        state={"stage":stage,"foreground":user.GetForegroundWindow(),"active":info.active,
+               "focus":info.focus,"capture":info.capture,"cursor":[pointer.x,pointer.y],
+               "hit":user.WindowFromPoint(pointer),"enabled":bool(user.IsWindowEnabled(button)),
+               "visible":bool(user.IsWindowVisible(button))}
+        record["states"].append(state)
+        return state
+    try:
+        snapshot("before")
+        if user.GetForegroundWindow()!=window:
+            # Share input only with this verifier-owned GUI, never another
+            # application's foreground queue. Detach before mouse input.
+            kernel=C.WinDLL("kernel32")
+            kernel.GetCurrentThreadId.restype=W.DWORD
+            caller=kernel.GetCurrentThreadId()
+            message=W.MSG();user.PeekMessageW(C.byref(message),None,0,0,0)
+            attached=caller!=thread and bool(user.AttachThreadInput(caller,thread,True))
+            record["activation_input_attached"]=attached
+            try:
+                user.BringWindowToTop(window);user.SetActiveWindow(window)
+                record["activation_return"]=bool(user.SetForegroundWindow(window))
+            finally:
+                if attached:
+                    record["activation_input_detached"]=bool(user.AttachThreadInput(caller,thread,False))
+                    assert record["activation_input_detached"],"Owned activation input detach failed"
+        wait(lambda:user.GetForegroundWindow()==window,"owned mouse foreground")
+        assert user.IsWindowEnabled(button) and user.IsWindowVisible(button),"Mouse target disabled/hidden"
+        client=W.RECT();assert user.GetClientRect(button,C.byref(client))
+        x=(client.left+client.right)//2;y=(client.top+client.bottom)//2
+        assert client.left<=x<client.right and client.top<=y<client.bottom,"Empty mouse target"
+        point=W.POINT(x,y);assert user.ClientToScreen(button,C.byref(point))
+        target=(point.x,point.y);record["target_screen"]=list(target)
+        assert user.SetCursorPos(*target),"SetCursorPos failed"
+        def ready():
+            state=snapshot("precondition")
+            return (state["foreground"]==window and state["cursor"]==list(target) and
+                    state["hit"]==button and state["enabled"] and state["visible"])
+        wait(ready,"owned mouse pointer hit-test")
+        packed=(y<<16)|(x&65535)
+        assert user.PostMessageW(button,513,1,packed),"Post mouse DOWN failed"
+        pressed=True;record["messages"].append("WM_LBUTTONDOWN")
+        wait(lambda:snapshot("down")["capture"]==button,"owned mouse press capture")
+        assert user.PostMessageW(button,514,0,packed),"Post mouse UP failed"
+        released=True;record["messages"].append("WM_LBUTTONUP")
+        wait(lambda:snapshot("up")["capture"]!=button,"owned mouse release capture")
+        record["button_state_after"]=user.SendMessageW(button,242,0,0) # BM_GETSTATE
+        assert not record["button_state_after"]&4,"Mouse button remains pushed"
+    except BaseException as error:
+        record["error"]=str(error)
+        raise
+    finally:
+        # A failed press still gets exactly one UP. WM_CANCELMODE executes on
+        # the owning GUI thread and releases any residual native capture.
+        if pressed and not released:
+            record["cleanup_up_posted"]=bool(user.PostMessageW(button,514,0,packed))
+            record["messages"].append("WM_LBUTTONUP")
+        if pressed:user.SendMessageW(button,31,0,0) # WM_CANCELMODE, never a click substitute
+        current=W.POINT()
+        if target is not None and user.GetCursorPos(C.byref(current)):
+            record["cursor_restored"]=False
+            if (current.x,current.y)==target:
+                record["cursor_restored"]=bool(user.SetCursorPos(original.x,original.y))
+        snapshot("cleanup")
+
+
+def native_range_color(window,start,end):
+    """Read a RichEdit TOM range; never borrow the renderer's live selection."""
+    ole=C.WinDLL("ole32");access=C.WinDLL("oleacc");automation=C.WinDLL("oleaut32")
+    ole.CoInitializeEx.argtypes=[C.c_void_p,W.DWORD];ole.CoInitializeEx.restype=C.c_long
+    ole.CoUninitialize.argtypes=[]
+    access.AccessibleObjectFromWindow.argtypes=[W.HWND,W.DWORD,C.c_void_p,C.POINTER(C.c_void_p)]
+    access.AccessibleObjectFromWindow.restype=C.c_long
+    automation.SysStringLen.argtypes=[C.c_void_p];automation.SysStringLen.restype=W.UINT
+    automation.SysFreeString.argtypes=[C.c_void_p]
+    initialized=ole.CoInitializeEx(None,2)
+    assert initialized>=0,"TOM COM initialization failed: "+hex(initialized&0xffffffff)
+    document=C.c_void_p();span=C.c_void_p();font=C.c_void_p();content=C.c_void_p()
+    def call(pointer,index,types,*arguments):
+        table=C.cast(pointer,C.POINTER(C.POINTER(C.c_void_p))).contents
+        function=C.WINFUNCTYPE(C.c_long,C.c_void_p,*types)(table[index])
+        result=function(pointer,*arguments)
+        assert result>=0,"TOM native call failed: "+hex(result&0xffffffff)
+    try:
+        iid=C.create_string_buffer(uuid.UUID("8cc497c0-a1df-11ce-8098-00aa0047be5d").bytes_le)
+        result=access.AccessibleObjectFromWindow(window,0xfffffff0,iid,C.byref(document)) # OBJID_NATIVEOM
+        assert result>=0 and document.value,"RichEdit native object unavailable: "+hex(result&0xffffffff)
+        call(document,24,[C.c_long,C.c_long,C.POINTER(C.c_void_p)],start,end,C.byref(span)) # ITextDocument.Range
+        call(span,7,[C.POINTER(C.c_void_p)],C.byref(content)) # ITextRange.GetText
+        actual=C.wstring_at(content,automation.SysStringLen(content)) if content.value else ""
+        call(span,18,[C.POINTER(C.c_void_p)],C.byref(font)) # ITextRange.GetFont
+        color=C.c_long();call(font,24,[C.POINTER(C.c_long)],C.byref(color)) # ITextFont.GetForeColor
+        return {"method":"ITextDocument.Range/ITextFont.GetForeColor","utf16_range":[start,end],
+                "text":actual,"COLORREF":color.value}
+    finally:
+        if content.value:automation.SysFreeString(content)
+        for pointer in (font,span,document):
+            if pointer.value:call(pointer,2,[]) # IUnknown.Release
+        ole.CoUninitialize()
+
+
+def observe_marker_color(window,read_text,wait,record,read_range=native_range_color):
+    """Acknowledge rendered explicit red within the existing five-second wait."""
+    record.update(method="native TOM range in unchanged terminal text",attempts=[])
+    deadline=time.monotonic()+5
+    def observe():
+        before=read_text()
+        attempt={"text_before":before};record["attempts"].append(attempt)
+        if "WORKBENCH-RUN" not in before:
+            attempt["outcome"]="marker not rendered";return False
+        marker=before.index("WORKBENCH-RUN")
+        start=len(before[:marker].encode("utf-16-le"))//2
+        result=read_range(window,start,start+1)
+        after=read_text();attempt.update(text_after=after,native_range=result)
+        if time.monotonic()>=deadline:
+            attempt["outcome"]="native query exceeded five-second deadline"
+            raise AssertionError("Native terminal color observation exceeded five-second deadline")
+        if before!=after:
+            attempt["outcome"]="terminal text changed during native query";return False
+        attempt["outcome"]="unchanged text epoch"
+        # TOM returns an automatic-color sentinel for CFE_AUTOCOLOR, rather
+        # than trusting a possibly stale CHARFORMAT crTextColor field.
+        assert result["text"]=="W",attempt
+        # The host first sets text, then formats native runs. Equal text
+        # snapshots alone do not prove that the formatting pass finished.
+        if result["COLORREF"]!=0xCD:
+            attempt["outcome"]="native range not yet explicit red";return False
+        assert result["COLORREF"]==0xCD,attempt
+        record.update(accepted_attempt=len(record["attempts"]),native_range=result)
+        return True
+    wait(observe,"stable native terminal marker color epoch")
+    return record["native_range"]
 
 
 def geometry_rectangles(work_area, max_track, min_track):
@@ -90,6 +259,7 @@ def main():
     original="original 世界\nline two\n"
     source.write_text(original,encoding="utf-8")
     user=C.WinDLL("user32",use_last_error=True)
+    configure_mouse_api(user)
     user.SetProcessDpiAwarenessContext.argtypes=[C.c_void_p]
     user.SetProcessDpiAwarenessContext(C.c_void_p(-4))
     kernel=C.WinDLL("kernel32",use_last_error=True)
@@ -198,9 +368,13 @@ def main():
         # Native mouse messages hit the button, exercising its real click path.
         new_button=user.GetDlgItem(window,100)
         user.SendMessageW(window,273,102,0)
-        user.SendMessageW(new_button,513,1,(10<<16)|10);user.SendMessageW(new_button,514,0,(10<<16)|10)
-        wait(lambda:text(editor)=="","mouse New action")
-        observations["checks"]["mouse"]={"messages":["WM_LBUTTONDOWN","WM_LBUTTONUP"],"control":"New","document_cleared":True,"hardware_input_injected":False}
+        wait(lambda:text(user.GetDlgItem(window,204))=="Saved" and
+             user.SendMessageW(editor,184,0,0)==0 and not text(window).endswith(" *"),"saved model before mouse New")
+        mouse_record={};observations["checks"]["mouse"]=mouse_record
+        owned_mouse_click(user,window,new_button,process.pid,wait,mouse_record)
+        wait(lambda:text(editor)=="" and text(window)=="OpenC - " and
+             user.SendMessageW(editor,184,0,0)==0,"mouse New action")
+        mouse_record.update(document_cleared=True,new_document_title=text(window),model_clean=True)
         set_text(command,":open "+str(source));user.PostMessageW(command,256,13,0)
         wait(lambda:text(editor)==changed,"open after new")
         time.sleep(.05) # allow the native control's selection restoration to finish
@@ -330,24 +504,10 @@ i32 main() {
             assert "alternate 世界" not in text(terminal),"alternate screen leaked into restored main grid"
             # Inspect the real rendered RichEdit character color at the red
             # generated-program marker, after ConPTY and the shared VT parser.
-            marker=text(terminal).index("WORKBENCH-RUN")
-            user.SendMessageW(terminal,177,marker,marker+1)
-            color=C.create_string_buffer(116);struct.pack_into("<I",color,0,116)
-            # RichEdit WM_USER messages do not marshal pointers across
-            # processes. Use memory in this verifier-owned child only.
-            kernel.VirtualAllocEx.argtypes=[W.HANDLE,C.c_void_p,C.c_size_t,W.DWORD,W.DWORD];kernel.VirtualAllocEx.restype=C.c_void_p
-            kernel.WriteProcessMemory.argtypes=[W.HANDLE,C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p]
-            kernel.ReadProcessMemory.argtypes=[W.HANDLE,C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p]
-            kernel.VirtualFreeEx.argtypes=[W.HANDLE,C.c_void_p,C.c_size_t,W.DWORD]
-            remote=kernel.VirtualAllocEx(int(process._handle),None,116,0x3000,4);assert remote
-            try:
-                assert kernel.WriteProcessMemory(int(process._handle),remote,color,116,None)
-                result_mask=user.SendMessageW(terminal,1082,1,remote)
-                assert kernel.ReadProcessMemory(int(process._handle),remote,color,116,None)
-            finally:kernel.VirtualFreeEx(int(process._handle),remote,0,0x8000)
-            rendered_color=struct.unpack_from("<I",color,20)[0]
-            assert rendered_color==0x000000CD,(hex(rendered_color),hex(result_mask),color.raw.hex(),marker,user.SendMessageW(terminal,176,0,0))
-            observations["checks"]["generated_vt"]={"scrollback_lines":600,"alternate_screen_restored":True,"red_marker_COLORREF":rendered_color}
+            vt_record={"scrollback_lines":600,"alternate_screen_restored":True}
+            observations["checks"]["generated_vt"]=vt_record
+            native_color=observe_marker_color(terminal,lambda:text(terminal),wait,vt_record)
+            vt_record["red_marker_COLORREF"]=native_color["COLORREF"]
             keypress_probe("running program keypress")
             cancellation_deadline=time.monotonic()+45;seen_programs=set()
             for sample in range(20):

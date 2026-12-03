@@ -555,6 +555,7 @@
       "compiler/selfhost/test_verify_sh27_worker_pool.py",
       "compiler/selfhost/tests/unbalanced.p",
       "compiler/selfhost/tests/unterminated_string.p",
+      "compiler/selfhost/verify_sh27_argument_snapshot.py",
       "compiler/selfhost/verify_sh27_project_batch.py",
       "compiler/selfhost/verify_sh27_worker_pool.py",
       "compiler/selfhost/verify_sh28_cleanup_ref.py",

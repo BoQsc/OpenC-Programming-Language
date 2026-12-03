@@ -170,7 +170,9 @@ unsafe void native_process_current_directory(ref NativeFunction function,
 unsafe void native_command_arguments(ref NativeFunction function) {
     // .data+16 holds an immutable {argc, argv} snapshot for this image.
     // TLS uses +8, +24 is the image anchor, and heap counters start at +32.
-    // A losing concurrent initializer releases its header and LocalAlloc argv.
+    // Recognized executable winners publish one Shell32 reference at +112.
+    // DLL/unknown winners, losers, and a requested release balance their loads.
+    // A losing initializer also releases its header and LocalAlloc argv.
     native_data_address(function, 16, 11);
     x64_mov_r64_memory(function.code, 0, 11, 0);
     x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
@@ -192,8 +194,8 @@ unsafe void native_command_arguments(ref NativeFunction function) {
     x64_emit_memory_modrm(function.code, 2, 4, 496);
     x64_mov_r64_memory(function.code, 11, 4, 488); x64_call_r64(function.code, 11);
     native_runtime_nonzero(function); x64_mov_memory_r64(function.code, 4, 504, 0);
-    // The published argument snapshot retains the winning Shell32 reference
-    // until process exit; only a losing initializer releases its own load.
+    // Only a recognized executable winner retains Shell32 until process exit.
+    // DLL/unknown-image winners and every losing initializer release theirs.
     x64_mov_r64_imm64(function.code, 8, cast(u64, 16));
     native_heap_allocate_named_r8(function,
         "fatal[OPENC-NATIVE-ALLOC-BUDGET]: argument snapshot exceeds live allocation budget\n");
@@ -207,6 +209,7 @@ unsafe void native_command_arguments(ref NativeFunction function) {
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
     native_atomic_compare_exchange_r10_r11(function);
     usize lost_race = native_skip(function.code, 5);
+    native_arguments_release_non_executable(function);
     x64_mov_r64_memory(function.code, 0, 4, 544);
     usize published = native_jump(function.code);
     native_skip_end(function.code, lost_race);
@@ -331,6 +334,106 @@ unsafe void native_utf8_path(ref NativeFunction function, usize value) {
     x64_mov_r64_memory(function.code, 10, 4, 496); x64_add_r64_r64(function.code, 10, 10);
     x64_add_r64_r64(function.code, 11, 10);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0)); x64_mov_memory_r64(function.code, 11, 0, 0);
+}
+
+
+// Only the winning initializer may retain a Shell32 reference, and only in
+// an executable image. DLLs (including externally linked COFF with a zero
+// anchor) release theirs. The normal CAS loser path always releases its load.
+unsafe void native_arguments_release_non_executable(ref NativeFunction function) {
+    Pe32RuntimeLayout layout = pe32_runtime_layout();
+    // Native PE and the internal COFF linker relocate .data+24 to .text.
+    // Both use the default text RVA. External COFF leaves this slot zero.
+    native_data_address(function, 24, 10);
+    x64_mov_r64_memory(function.code, 10, 10, 0);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, layout.text_rva));
+    x64_cmp_r64_r64(function.code, 10, 11);
+    usize missing_anchor = native_skip(function.code, 6);
+    x64_binary_r64_r64(function.code, 41, 10, 11);
+    // Require MZ, a bounded PE header, AMD64, PE32+, executable and !DLL.
+    x64_emit_rex(function.code, false, 0, 0, 10);
+    x64_emit_u8(function.code, 15); x64_emit_u8(function.code, 183);
+    x64_emit_memory_modrm(function.code, 0, 10, 0);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 23117));
+    x64_cmp_r64_r64(function.code, 0, 11);
+    usize missing_mz = native_skip(function.code, 5);
+    x64_emit_rex(function.code, false, 11, 0, 10);
+    x64_emit_u8(function.code, 139);
+    x64_emit_memory_modrm(function.code, 11, 10, 60);
+    x64_mov_r64_imm64(function.code, 0, cast(u64, 64));
+    x64_cmp_r64_r64(function.code, 11, 0);
+    usize short_header = native_skip(function.code, 2);
+    x64_mov_r64_imm64(function.code, 0, cast(u64, layout.section_alignment - 26));
+    x64_cmp_r64_r64(function.code, 11, 0);
+    usize long_header = native_skip(function.code, 7);
+    x64_add_r64_r64(function.code, 10, 11);
+    x64_emit_rex(function.code, false, 0, 0, 10);
+    x64_emit_u8(function.code, 139);
+    x64_emit_memory_modrm(function.code, 0, 10, 0);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 17744));
+    x64_cmp_r64_r64(function.code, 0, 11);
+    usize missing_pe = native_skip(function.code, 5);
+    x64_emit_rex(function.code, false, 0, 0, 10);
+    x64_emit_u8(function.code, 15); x64_emit_u8(function.code, 183);
+    x64_emit_memory_modrm(function.code, 0, 10, 4);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 34404));
+    x64_cmp_r64_r64(function.code, 0, 11);
+    usize wrong_machine = native_skip(function.code, 5);
+    x64_emit_rex(function.code, false, 0, 0, 10);
+    x64_emit_u8(function.code, 15); x64_emit_u8(function.code, 183);
+    x64_emit_memory_modrm(function.code, 0, 10, 24);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 523));
+    x64_cmp_r64_r64(function.code, 0, 11);
+    usize wrong_magic = native_skip(function.code, 5);
+    x64_emit_rex(function.code, false, 0, 0, 10);
+    x64_emit_u8(function.code, 15); x64_emit_u8(function.code, 183);
+    x64_emit_memory_modrm(function.code, 0, 10, 22);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 8194));
+    x64_binary_r64_r64(function.code, 33, 0, 11);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 2));
+    x64_cmp_r64_r64(function.code, 0, 11);
+    usize not_executable = native_skip(function.code, 5);
+    // .data+112: 0 = not published, 1 = release requested, otherwise owned
+    // HMODULE. A release request racing this publication prevents retention.
+    native_data_address(function, 112, 10);
+    x64_mov_r64_memory(function.code, 11, 4, 480);
+    x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
+    native_atomic_compare_exchange_r10_r11(function);
+    usize retained = native_skip(function.code, 4);
+    native_skip_end(function.code, missing_anchor);
+    native_skip_end(function.code, missing_mz);
+    native_skip_end(function.code, short_header);
+    native_skip_end(function.code, long_header);
+    native_skip_end(function.code, missing_pe);
+    native_skip_end(function.code, wrong_machine);
+    native_skip_end(function.code, wrong_magic);
+    native_skip_end(function.code, not_executable);
+    x64_mov_r64_memory(function.code, 1, 4, 480);
+    native_import(function, 22);
+    native_skip_end(function.code, retained);
+}
+
+// Older bootstrap compilers execute this portable no-op. A native compiler
+// recognizes the private zero-argument hook only in openc.selfhost.main.
+unsafe void compiler_release_argument_library() { }
+
+unsafe void native_release_argument_library(ref NativeFunction function) {
+    native_data_address(function, 112, 10);
+    usize retry = function.code.bytes.length;
+    x64_mov_r64_memory(function.code, 0, 10, 0);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 1));
+    x64_cmp_r64_r64(function.code, 0, 11);
+    usize already_released = native_skip(function.code, 4);
+    native_atomic_compare_exchange_r10_r11(function);
+    native_atomic_retry(function, retry);
+    // The successful CAS installs a permanent release request. Taking zero
+    // handles a not-yet-published winner; taking HMODULE releases it once.
+    x64_cmp_r64_r64(function.code, 0, 11);
+    usize no_handle = native_skip(function.code, 6);
+    x64_mov_r64_r64(function.code, 1, 0);
+    native_import(function, 22);
+    native_skip_end(function.code, no_handle);
+    native_skip_end(function.code, already_released);
 }
 
 // Read one Content-Length-framed JSON-RPC request from standard input. The

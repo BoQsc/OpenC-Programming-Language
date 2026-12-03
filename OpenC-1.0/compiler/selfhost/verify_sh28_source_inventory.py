@@ -28,6 +28,7 @@ def required_paths(root: Path) -> tuple[set[str], set[str]]:
     # These final-matrix tests retain historical filenames outside the SH-28 globs.
     source.update("compiler/selfhost/" + name for name in (
         "test_frontend_publication.py", "test_coff_hash_fallback.py",
+        "verify_sh27_argument_snapshot.py",
         "verify_sh27_worker_pool.py", "test_verify_sh27_worker_pool.py",
     ))
     non_source = {"compiler/selfhost/sh28_content_manifest.json",

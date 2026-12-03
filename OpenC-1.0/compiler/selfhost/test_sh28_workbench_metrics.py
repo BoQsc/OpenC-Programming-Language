@@ -12,7 +12,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
 import verify_sh28_workbench_copyalone as copyalone
@@ -79,7 +79,7 @@ sys.stderr.write(value)
 class TuiSaveAcknowledgementTests(unittest.TestCase):
     def frame(self,dirty=False,prompt=b"",notice=b"Saved"):
         return (b"\x1b[H OpenC | F1 Help\r\nFile: source.p"+(b" *" if dirty else b"")+
-                b"\r\nedited source\r\n"+notice+b"\x1b[K\r\n"+prompt)
+                b"\r\nedited source\r\n"+notice+b"\x1b[K\r\n"+prompt+b"\x1b[?25h")
 
     def test_stale_saved_notice_during_dirty_edit_or_save_prompt_is_not_completion(self):
         self.assertFalse(tui.saved_source_frame(self.frame(dirty=True)))
@@ -89,6 +89,46 @@ class TuiSaveAcknowledgementTests(unittest.TestCase):
         self.assertFalse(tui.saved_source_frame(self.frame(dirty=True,notice=b"Save failed; source remains in editor")))
         self.assertFalse(tui.saved_source_frame(self.frame(notice=b"Opened")))
         self.assertTrue(tui.saved_source_frame(self.frame()))
+
+    def test_chunked_save_prompt_never_exposes_a_premature_acknowledgement(self):
+        prompt=self.frame(prompt=b"Save: source.p")
+        for split in range(len(prompt)+1):
+            with self.subTest(split=split):
+                self.assertFalse(tui.saved_source_frame(prompt[:split]))
+        saved=self.frame()
+        for split in range(len(saved)):
+            with self.subTest(completion_split=split):
+                self.assertFalse(tui.saved_source_frame(saved[:split]))
+        self.assertTrue(tui.saved_source_frame(saved))
+
+    def test_next_render_boundary_completes_a_coalesced_frame(self):
+        saved=self.frame().removesuffix(b"\x1b[?25h")
+        self.assertFalse(tui.saved_source_frame(saved))
+        self.assertTrue(tui.saved_source_frame(saved+b"\x1b[H OpenC | F1 Help"))
+
+
+class TuiCleanupTests(unittest.TestCase):
+    def test_sharing_violation_in_saved_source_diagnostic_still_cleans_every_owner(self):
+        kernel=Mock();kernel.WaitForSingleObject.return_value=258
+        metrics=Mock();source=Mock()
+        source.read_text.side_effect=PermissionError("sharing violation")
+        with self.assertRaisesRegex(PermissionError,"sharing violation"):
+            tui.finish_tui(kernel,11,12,13,14,metrics,
+                lambda:source.read_text(encoding="utf-8"))
+        self.assertEqual(kernel.mock_calls,[call.WaitForSingleObject(11,0),
+            call.TerminateProcess(11,1),call.CloseHandle(12),call.ClosePseudoConsole(13),
+            call.CloseHandle(14),call.CloseHandle(11)])
+        metrics.finish.assert_called_once_with()
+
+    def test_termination_error_still_closes_handles_and_finishes_metrics(self):
+        kernel=Mock();kernel.WaitForSingleObject.return_value=258
+        kernel.TerminateProcess.side_effect=OSError("termination error")
+        metrics=Mock()
+        with self.assertRaisesRegex(OSError,"termination error"):
+            tui.finish_tui(kernel,11,12,13,14,metrics,lambda:None)
+        self.assertEqual(kernel.mock_calls[-4:],[call.CloseHandle(12),
+            call.ClosePseudoConsole(13),call.CloseHandle(14),call.CloseHandle(11)])
+        metrics.finish.assert_called_once_with()
 
 
 class CancellationEvidenceTests(unittest.TestCase):
