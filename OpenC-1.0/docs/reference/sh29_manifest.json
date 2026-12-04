@@ -7,18 +7,18 @@
     "core_chapters": 21,
     "core_rules": 466,
     "diagnostics": 466,
-    "examples": 8
+    "examples": 9
   },
   "inputs": [
     {
-      "bytes": 15579,
+      "bytes": 15699,
       "path": "compiler/selfhost/openc.project.json",
-      "sha256": "8d95575139bb97812f7120a6a08d59db54e3ce8733294a8dd609f5d7e46fa741"
+      "sha256": "eb1bb55f57c2f8b9de14c8780357e690767fff5bfa452e78d0bcade4e62fa9d7"
     },
     {
-      "bytes": 19807,
+      "bytes": 19813,
       "path": "compiler/selfhost/sh28_generate_content.py",
-      "sha256": "174b018a29cb6aa6741d7443f5860df577499a1bf81daeac11295acee79883b8"
+      "sha256": "2f9060e7a7e5af41757b0bb4eecf76db2233b6e0c6253667ee650b66a8479d6a"
     },
     {
       "bytes": 44019,
@@ -251,9 +251,9 @@
       "sha256": "5db6551825fafcc5632df8c858b649ed8e5694a5f021df703ce75996c3348ec6"
     },
     {
-      "bytes": 42153,
+      "bytes": 41900,
       "path": "compiler/selfhost/source/sh28_gui.p",
-      "sha256": "9f1c4092784ff6025a36570e004c4cdbc32f1080bd11e4d1ce17465aebe07483"
+      "sha256": "b86764bad215e1985b0a19d364a80d10a3b15c4dd6b100a29d1c6007ac271967"
     },
     {
       "bytes": 16770,
@@ -311,9 +311,9 @@
       "sha256": "ce132ac0ffb105bf1a0d1542a0b8ea643509d932de3a7de4118614a9d05896a5"
     },
     {
-      "bytes": 29188,
+      "bytes": 36522,
       "path": "docs/PRACTICAL_GUIDE.md",
-      "sha256": "d41a44a130b8ebc327dfefdd51e2466031039dd0209c3adfa903a18f19ad064a"
+      "sha256": "2a715aa0aa282a8795e877a8599a74744dcc3a55ae86d34d408ea614271d506f"
     },
     {
       "bytes": 10430,
@@ -321,9 +321,9 @@
       "sha256": "64add84ff4ab10077ba65cadd4804142e5c59a38ef23c21eec1dbb39628a300b"
     },
     {
-      "bytes": 16050,
+      "bytes": 16391,
       "path": "docs/WORKBENCH.md",
-      "sha256": "436982c119317c81fc9117a3d3a2012c395d4ce5d32e87a9e3017a5d72b37cca"
+      "sha256": "f1f67aaf73179971b773533202d12c7c44871495eab8bb40d493eaae78e9e600"
     },
     {
       "bytes": 46476,
@@ -346,14 +346,14 @@
       "sha256": "94badbdf9bc89f149963745bcfdb969bab83861354d6f8695a38137243e73982"
     },
     {
-      "bytes": 33032,
+      "bytes": 33020,
       "path": "docs/reference/sh29_commands.json",
-      "sha256": "e1d84daaaefe4c457d9875a0be5e44633f6c3c85fa5a3311e16a0aaf1e6c2b99"
+      "sha256": "8347324bf2802491632571bbf2b92e6774e1f4fec402ac10f599738c5c9266f1"
     },
     {
-      "bytes": 16194,
+      "bytes": 17702,
       "path": "docs/reference/sh30_guides.json",
-      "sha256": "d50c9f8f3208ce74803577216fa96de7df4f567c7ebe65e0b011d7e703562f71"
+      "sha256": "8fd6743dd84badb574ba5f7906f86f7951a7dd244cb5acded94e2ef948bfa9af"
     },
     {
       "bytes": 741,
@@ -411,9 +411,19 @@
       "sha256": "4841bdddd800c86b6fe53142d7b2453a7b67b51bab48a420a3aaf386ce47c338"
     },
     {
-      "bytes": 12706,
+      "bytes": 1737,
+      "path": "docs/sh29_examples/input/README.md",
+      "sha256": "9409516eb1c5bf07d3da4d3d0c46dfffa93e8c3538006d3a7b0fc640eee2ac23"
+    },
+    {
+      "bytes": 4433,
+      "path": "docs/sh29_examples/input/task.p",
+      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f"
+    },
+    {
+      "bytes": 15744,
       "path": "docs/sh29_examples/manifest.json",
-      "sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "bytes": 1687,
@@ -782,9 +792,9 @@
       "virtual_path": "@openc/docs/examples/eval/expression.p"
     },
     {
-      "bytes": 1335,
+      "bytes": 1435,
       "path": "docs/reference/sh29/resources/examples/files.tsv",
-      "sha256": "b20cd6c2f16a5993b4efc1fa50674005fcc7a61cc052cf584955571abb9894c9",
+      "sha256": "8c864f83c950bd1c47841d2d4a16b8d12e3bc682863d35773a597a04cc6e59aa",
       "virtual_path": "@openc/docs/examples/files.tsv"
     },
     {
@@ -806,10 +816,22 @@
       "virtual_path": "@openc/docs/examples/hello/openc.project.json"
     },
     {
-      "bytes": 732,
+      "bytes": 818,
       "path": "docs/reference/sh29/resources/examples/index.tsv",
-      "sha256": "01b01d3c51dc9a28de40262bbed64b33e8aa7f400cc2f7fc30035dd84b12df24",
+      "sha256": "947ac0f87261964dfb3eff5f7329ec58722a06f84d64248fef42ad9ec71bae3d",
       "virtual_path": "@openc/docs/examples/index.tsv"
+    },
+    {
+      "bytes": 1737,
+      "path": "docs/reference/sh29/resources/examples/input/README.md",
+      "sha256": "9409516eb1c5bf07d3da4d3d0c46dfffa93e8c3538006d3a7b0fc640eee2ac23",
+      "virtual_path": "@openc/docs/examples/input/README.md"
+    },
+    {
+      "bytes": 4433,
+      "path": "docs/reference/sh29/resources/examples/input/task.p",
+      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f",
+      "virtual_path": "@openc/docs/examples/input/task.p"
     },
     {
       "bytes": 1687,
@@ -884,9 +906,9 @@
       "virtual_path": "@openc/docs/examples/window/task.p"
     },
     {
-      "bytes": 91854,
+      "bytes": 91952,
       "path": "docs/reference/sh29/resources/index.tsv",
-      "sha256": "79cc616f5ea8c57d65e15f19a9ab47ef273f17fa3024a9b3dbce1f6708bb6e84",
+      "sha256": "e06e121eea3eeb02a90372d4fb582542fa7feeeb757c421a8d4e8e17aa6ab5cf",
       "virtual_path": "@openc/docs/index.tsv"
     },
     {
@@ -1142,6 +1164,12 @@
       "virtual_path": "@openc/docs/topics/example.hello.txt"
     },
     {
+      "bytes": 4030,
+      "path": "docs/reference/sh29/resources/topics/example.input.txt",
+      "sha256": "7cccb3b9157e75c703636eb3c6797fcfbeab9a2f15e230f0daccb9007684a44d",
+      "virtual_path": "@openc/docs/topics/example.input.txt"
+    },
+    {
       "bytes": 4491,
       "path": "docs/reference/sh29/resources/topics/example.report.txt",
       "sha256": "f030b41694b5e180a481455ceadd9b06f81ad0aeca6875984c5f0e2d3d0b078c",
@@ -1196,9 +1224,9 @@
       "virtual_path": "@openc/docs/topics/native.txt"
     },
     {
-      "bytes": 28071,
+      "bytes": 35172,
       "path": "docs/reference/sh29/resources/topics/practical-guide.txt",
-      "sha256": "c15a9f4d33a0abc9b6b9871286eeb4ea28a9f17c3297bcf2f677406708456d8b",
+      "sha256": "64ca258a15eec58ea82955b0bff481573f9f277db09637c2da1349c44b5d6580",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
     {
@@ -1238,9 +1266,9 @@
       "virtual_path": "@openc/docs/topics/windows-modules.txt"
     },
     {
-      "bytes": 15780,
+      "bytes": 16125,
       "path": "docs/reference/sh29/resources/topics/workbench.txt",
-      "sha256": "c669b676de399e246cf8040570a482c8f540c124073b0e91412c5f21a26cb317",
+      "sha256": "ef4b8c1a66d2ea8a4c31d0d4e86bf7ec4527ff519dac42afb8b60df645f78bb3",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     },
     {
@@ -1254,9 +1282,9 @@
       "sha256": "c77b58fb8529280cd6d5fdae9a1b7b2cede76e4b08ed14cb440d3b5b6f89532b"
     },
     {
-      "bytes": 27061,
+      "bytes": 27049,
       "path": "docs/reference/sh29_command_validation.json",
-      "sha256": "50c45d05382460c139c2c146528bf9ae61ca145844970142def29f43f028549e"
+      "sha256": "174e8f9e434cad007b244c91a63cd961be4868b7dea8d88df5d1da03280332ba"
     },
     {
       "bytes": 206653,
@@ -1264,9 +1292,9 @@
       "sha256": "f5989115884c261941cd0a0d5f6f6e39b3eb196e2bcf2c64836d553cfc2e6d58"
     },
     {
-      "bytes": 20370,
+      "bytes": 24123,
       "path": "docs/reference/sh29_examples.json",
-      "sha256": "693e6b52368ce961b74be54830dc196020cb2b0bffb24094ce6031474802a4b0"
+      "sha256": "be40c030f9445e1ee18b653588f5cbb00e935e65742a4f836a933c0fe4d3f112"
     },
     {
       "bytes": 30120,
@@ -1274,9 +1302,9 @@
       "sha256": "becb0abdc7800212132568cf139f6d40f8a27083f73aafbe7c8e3b2ff890a2ce"
     },
     {
-      "bytes": 130972,
+      "bytes": 131177,
       "path": "docs/reference/sh29_links.json",
-      "sha256": "784c55397b9225e71e6d6061ad4e1f22edcd38f38345b17fcdb72745d0fa1c9d"
+      "sha256": "5f0cd0a3ebe711f86468abb570041e5673e7a4a8baef21afa102d9c60e480d6b"
     },
     {
       "bytes": 2023,
@@ -1284,14 +1312,14 @@
       "sha256": "fcebb740d45e6ce1adfaa2b3ab942803c62a7a6038da2364cef91a3b9e84d190"
     },
     {
-      "bytes": 14057,
+      "bytes": 14301,
       "path": "docs/reference/sh29_search.json",
-      "sha256": "6490e357e0c771f84b308802c71a1d683a629cef4c1b9b37a3d2f44b7193d3e8"
+      "sha256": "ac175b269cfa63a570d6e2fc19c28aaa9544367c33442e90a88aa1b01553cdc7"
     },
     {
-      "bytes": 188237,
+      "bytes": 188750,
       "path": "docs/reference/sh29_topics.json",
-      "sha256": "7981fe944d357e729b5f50dd52a2710f9e730d68e5be4e1fcc49244791b7416d"
+      "sha256": "63b7f30e801fced7251bb4bcc46fa2f2861d406836ce9cc3e3b9bce9e7b2ccd5"
     }
   ],
   "producer": "scripts/generate_sh29_reference.py",
@@ -1353,10 +1381,10 @@
       "virtual_path": "@openc/docs/examples/eval/expression.p"
     },
     {
-      "decoded_bytes": 1335,
+      "decoded_bytes": 1435,
       "origin": "docs/sh29_examples/manifest.json",
       "path": "docs/reference/sh29/resources/examples/files.tsv",
-      "sha256": "b20cd6c2f16a5993b4efc1fa50674005fcc7a61cc052cf584955571abb9894c9",
+      "sha256": "8c864f83c950bd1c47841d2d4a16b8d12e3bc682863d35773a597a04cc6e59aa",
       "virtual_path": "@openc/docs/examples/files.tsv"
     },
     {
@@ -1381,11 +1409,25 @@
       "virtual_path": "@openc/docs/examples/hello/openc.project.json"
     },
     {
-      "decoded_bytes": 732,
+      "decoded_bytes": 818,
       "origin": "docs/sh29_examples/manifest.json",
       "path": "docs/reference/sh29/resources/examples/index.tsv",
-      "sha256": "01b01d3c51dc9a28de40262bbed64b33e8aa7f400cc2f7fc30035dd84b12df24",
+      "sha256": "947ac0f87261964dfb3eff5f7329ec58722a06f84d64248fef42ad9ec71bae3d",
       "virtual_path": "@openc/docs/examples/index.tsv"
+    },
+    {
+      "decoded_bytes": 1737,
+      "origin": "docs/sh29_examples/input/README.md",
+      "path": "docs/reference/sh29/resources/examples/input/README.md",
+      "sha256": "9409516eb1c5bf07d3da4d3d0c46dfffa93e8c3538006d3a7b0fc640eee2ac23",
+      "virtual_path": "@openc/docs/examples/input/README.md"
+    },
+    {
+      "decoded_bytes": 4433,
+      "origin": "docs/sh29_examples/input/task.p",
+      "path": "docs/reference/sh29/resources/examples/input/task.p",
+      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f",
+      "virtual_path": "@openc/docs/examples/input/task.p"
     },
     {
       "decoded_bytes": 1687,
@@ -1472,10 +1514,10 @@
       "virtual_path": "@openc/docs/examples/window/task.p"
     },
     {
-      "decoded_bytes": 91854,
+      "decoded_bytes": 91952,
       "origin": "docs/reference/sh29_manifest.json",
       "path": "docs/reference/sh29/resources/index.tsv",
-      "sha256": "79cc616f5ea8c57d65e15f19a9ab47ef273f17fa3024a9b3dbce1f6708bb6e84",
+      "sha256": "e06e121eea3eeb02a90372d4fb582542fa7feeeb757c421a8d4e8e17aa6ab5cf",
       "virtual_path": "@openc/docs/index.tsv"
     },
     {
@@ -1773,6 +1815,13 @@
       "virtual_path": "@openc/docs/topics/example.hello.txt"
     },
     {
+      "decoded_bytes": 4030,
+      "origin": "docs/sh29_examples/input/README.md",
+      "path": "docs/reference/sh29/resources/topics/example.input.txt",
+      "sha256": "7cccb3b9157e75c703636eb3c6797fcfbeab9a2f15e230f0daccb9007684a44d",
+      "virtual_path": "@openc/docs/topics/example.input.txt"
+    },
+    {
       "decoded_bytes": 4491,
       "origin": "docs/sh29_examples/report/README.md",
       "path": "docs/reference/sh29/resources/topics/example.report.txt",
@@ -1836,10 +1885,10 @@
       "virtual_path": "@openc/docs/topics/native.txt"
     },
     {
-      "decoded_bytes": 28071,
+      "decoded_bytes": 35172,
       "origin": "docs/PRACTICAL_GUIDE.md",
       "path": "docs/reference/sh29/resources/topics/practical-guide.txt",
-      "sha256": "c15a9f4d33a0abc9b6b9871286eeb4ea28a9f17c3297bcf2f677406708456d8b",
+      "sha256": "64ca258a15eec58ea82955b0bff481573f9f277db09637c2da1349c44b5d6580",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
     {
@@ -1885,18 +1934,18 @@
       "virtual_path": "@openc/docs/topics/windows-modules.txt"
     },
     {
-      "decoded_bytes": 15780,
+      "decoded_bytes": 16125,
       "origin": "docs/WORKBENCH.md",
       "path": "docs/reference/sh29/resources/topics/workbench.txt",
-      "sha256": "c669b676de399e246cf8040570a482c8f540c124073b0e91412c5f21a26cb317",
+      "sha256": "ef4b8c1a66d2ea8a4c31d0d4e86bf7ec4527ff519dac42afb8b60df645f78bb3",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     }
   ],
   "schema": "openc.sh29.reference_manifest.v1",
   "totals": {
-    "canonical_pages": 59,
-    "decoded_bytes": 892392,
-    "resources": 85,
-    "topic_rows": 924
+    "canonical_pages": 60,
+    "decoded_bytes": 910322,
+    "resources": 88,
+    "topic_rows": 925
   }
 }

@@ -105,7 +105,8 @@ def main():
                 if name=="OpenC.SH28.Workbench.v1":window=hwnd;return True
             return False
         wait(find,"owned native window")
-        wait(lambda:all(user.GetDlgItem(window,control) for control in tuple(range(100,116))+(200,201,204,206)),"UX controls")
+        wait(lambda:all(user.GetDlgItem(window,control) for control in tuple(control for control in range(100,116) if control!=114)+(200,201,204,206)),"UX controls")
+        assert not user.GetDlgItem(window,114), 'Default Apps button remains exposed'
         editor=user.GetDlgItem(window,200);terminal=user.GetDlgItem(window,201)
         guide=user.GetDlgItem(window,206);status=user.GetDlgItem(window,204)
         wait(lambda:"Welcome to OpenC" in text(terminal) and "Ready" in text(status),"welcome and ready")

@@ -1,4 +1,4 @@
-openc.native_release_plan.v1	1	2390
+openc.native_release_plan.v1	1	2399
 compiler/selfhost/SH25_WINDOWS_1_0_FINALIZATION_PLAN.md
 compiler/selfhost/SH25_COMPLETION_EVIDENCE.md
 compiler/selfhost/SH26_COMPLETION_EVIDENCE.md
@@ -2389,3 +2389,12 @@ icons/design-v1/source/success.png
 scripts/generate_workbench_icons.py
 scripts/requirements-workbench.txt
 compiler/selfhost/verify_sh31_repaint.py
+docs/reference/sh29/resources/examples/input/README.md
+docs/reference/sh29/resources/examples/input/task.p
+docs/reference/sh29/resources/topics/example.input.txt
+docs/sh29_examples/input/README.md
+docs/sh29_examples/input/task.p
+compiler/selfhost/source/sh28_content_data_104.p
+compiler/selfhost/source/sh28_content_data_105.p
+compiler/selfhost/source/sh28_content_data_106.p
+compiler/selfhost/verify_sh31_scroll.py

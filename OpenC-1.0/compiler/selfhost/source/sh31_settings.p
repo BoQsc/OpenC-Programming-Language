@@ -5,6 +5,7 @@ usize sh31_density_value(ref Sh31Design design,usize compact,usize comfortable) 
 usize sh31_source_top(ref Sh31Design design,usize dpi) {return sh31_density_value(design,40,56)*dpi/96+2*(sh31_density_value(design,30,42)*dpi/96);}
 usize sh31_tab_top(ref Sh31Design design,usize dpi) {return sh31_density_value(design,40,56)*dpi/96+sh31_density_value(design,30,42)*dpi/96;}
 usize sh31_close_width(ref Sh31Design design) {return sh31_density_value(design,22,26);}
+usize sh31_close_icon_size(ref Sh31Design design) {return sh31_density_value(design,7,9);}
 
 unsafe usize sh31_setting(ref Sh28Host host,ref Sh31Design design,text key,usize fallback) {
     Sh28Bytes section=sh28_wide("DesignV1");Sh28Bytes name=sh28_wide(key);Sh28Bytes path=sh28_wide(sh28_view(design.settings_path));

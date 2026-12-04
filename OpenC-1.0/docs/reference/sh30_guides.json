@@ -9,7 +9,28 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "hello",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
+    },
+    {
+      "case_ids": [
+        "unicode-name",
+        "empty-answer",
+        "crlf-answer",
+        "end-of-input",
+        "final-line",
+        "too-long"
+      ],
+      "case_sha256": {
+        "crlf-answer": "8a4535ac3a76b2c99cfe31762549d62a6e7b2b1c384a9069af442c5e2115a17e",
+        "empty-answer": "034404b3aa8e35ae1d8c75a9da9bbb27672e3d67f822ea3ce0dabef5290f612e",
+        "end-of-input": "6ef32c9044e2b7991987da33d501279d7568e650c4a46f6abaf1d819c19562bf",
+        "final-line": "bd61a351301f8bf30dd5c0bf90ce844819a3b709694dd40e12bdcabfe55a8a2c",
+        "too-long": "43db2c77559b321a831b9d1c32e3f1bed2934917084fe085c73597b4e923c710",
+        "unicode-name": "07e0a32d3ae68e8c34478a5501e9d22b9be6ff46e07a3f79633f11f9a3fcf8a0"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "input",
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -24,7 +45,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "arguments",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -35,7 +56,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "unicode",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -58,7 +79,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "report",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -75,7 +96,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "cleanup",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -88,7 +109,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "script",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -99,7 +120,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "eval",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -110,7 +131,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "window",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -121,7 +142,7 @@
       },
       "document": "docs/FOUNDATIONS.md",
       "example_id": "hello",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -132,7 +153,7 @@
       },
       "document": "docs/FOUNDATIONS.md",
       "example_id": "unicode",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -149,7 +170,7 @@
       },
       "document": "docs/ENGINEERING_PRACTICES.md",
       "example_id": "cleanup",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "case_ids": [
@@ -172,11 +193,11 @@
       },
       "document": "docs/ENGINEERING_PRACTICES.md",
       "example_id": "report",
-      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "manifest_sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     }
   ],
-  "example_case_count": 20,
-  "example_count": 8,
+  "example_case_count": 26,
+  "example_count": 9,
   "execution_verified": false,
   "inclusions": [
     {
@@ -185,6 +206,13 @@
       "path": "docs/sh29_examples/hello/main.p",
       "relative_path": "main.p",
       "sha256": "a8df95a454acecea8ec691bf7526b14f7339de047242893b5b2edf0b55211666"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "input",
+      "path": "docs/sh29_examples/input/task.p",
+      "relative_path": "task.p",
+      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f"
     },
     {
       "document": "docs/PRACTICAL_GUIDE.md",
@@ -335,9 +363,19 @@
       "sha256": "4841bdddd800c86b6fe53142d7b2453a7b67b51bab48a420a3aaf386ce47c338"
     },
     {
-      "bytes": 12706,
+      "bytes": 1737,
+      "path": "docs/sh29_examples/input/README.md",
+      "sha256": "9409516eb1c5bf07d3da4d3d0c46dfffa93e8c3538006d3a7b0fc640eee2ac23"
+    },
+    {
+      "bytes": 4433,
+      "path": "docs/sh29_examples/input/task.p",
+      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f"
+    },
+    {
+      "bytes": 15744,
       "path": "docs/sh29_examples/manifest.json",
-      "sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
+      "sha256": "d81edc5c5504ea3e0ba99037cb5f56c9dd88fc0cb690eac2a38ab5b71fa67db9"
     },
     {
       "bytes": 1687,
@@ -410,14 +448,14 @@
       "sha256": "f4167d24c8eb23712a9339f5b16359a3fa5948619fd53bfc4b5cca1b916295df"
     },
     {
-      "bytes": 14586,
+      "bytes": 15271,
       "path": "docs/sh30/authoring/PRACTICAL_GUIDE.md.in",
-      "sha256": "ed11b2f8619b6c988c228263f1dee3d3bd41da76df47ee7de191021ea39d479d"
+      "sha256": "3aaa9d0d740da6eb7e81ec3def3c0d56609e2e1bda2d2f2a4c35ad93b0673410"
     },
     {
-      "bytes": 9755,
+      "bytes": 10028,
       "path": "scripts/generate_sh30_guides.py",
-      "sha256": "d2a44fe255a574a07b26a0e93adecd4425254b617fe3bf4b9be6d51dd0d7d1ff"
+      "sha256": "0c1cc72f4e3e799662f96429798c776952561155232316d79bb9b5d178aeb66d"
     }
   ],
   "normalization": "UTF-8 without BOM; LF",
@@ -433,9 +471,9 @@
       "sha256": "ce132ac0ffb105bf1a0d1542a0b8ea643509d932de3a7de4118614a9d05896a5"
     },
     {
-      "bytes": 29188,
+      "bytes": 36522,
       "path": "docs/PRACTICAL_GUIDE.md",
-      "sha256": "d41a44a130b8ebc327dfefdd51e2466031039dd0209c3adfa903a18f19ad064a"
+      "sha256": "2a715aa0aa282a8795e877a8599a74744dcc3a55ae86d34d408ea614271d506f"
     }
   ],
   "producer": "scripts/generate_sh30_guides.py",

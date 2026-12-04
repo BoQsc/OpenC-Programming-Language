@@ -53,6 +53,76 @@
       ]
     },
     {
+      "id": "input",
+      "title": "Ask for a name in the Program terminal",
+      "source": "task.p",
+      "mode": "script",
+      "cases": [
+        {
+          "id": "unicode-name",
+          "args": [],
+          "stdin": "Ada 世界🙂\n",
+          "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "empty-answer",
+          "args": [],
+          "stdin": "\n",
+          "expected_stdout": "What is your name? Hello, stranger!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "crlf-answer",
+          "args": [],
+          "stdin": "Ada\r\n",
+          "expected_stdout": "What is your name? Hello, Ada!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "end-of-input",
+          "args": [],
+          "stdin": "",
+          "expected_stdout": "What is your name? No input received.\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "final-line",
+          "args": [],
+          "stdin": "Ada",
+          "expected_stdout": "What is your name? Hello, Ada!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "too-long",
+          "args": [],
+          "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+          "expected_stdout": "What is your name? Input is too long.\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "directory": "input",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 10,
+      "args": [],
+      "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
+    },
+    {
       "id": "arguments",
       "title": "Arguments and a useful usage failure",
       "source": "main.p",
@@ -450,7 +520,9 @@
       "cases": [
         {
           "id": "hidden-window",
-          "args": ["--hidden"],
+          "args": [
+            "--hidden"
+          ],
           "expected_stdout": "window_result=0\n",
           "expected_stderr": "",
           "expected_exit": 0
@@ -461,7 +533,9 @@
       "project": null,
       "target": "windows-x86_64",
       "run_timeout_seconds": 5,
-      "args": ["--hidden"],
+      "args": [
+        "--hidden"
+      ],
       "expected_stdout": "window_result=0\n",
       "expected_stderr": "",
       "expected_exit": 0,

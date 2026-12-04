@@ -60,6 +60,8 @@ def verify_expected_cases(text, identifier, example):
             for block in FENCE.finditer(section):
                 if block[2].strip() == "json":
                     json_blocks.append(json.loads(block[3]))
+            if "stdin" in case:
+                require(case["stdin"] in json_blocks, f"Standard input contract differs: {name}")
             for key in ("fixture_files", "expected_files"):
                 if case.get(key):
                     require(case[key] in json_blocks, f"Fixture/output contract differs: {name}/{key}")
@@ -98,8 +100,7 @@ def canonical_examples(root):
     document = json.loads((root / EXAMPLES).read_bytes())
     require(document["schema"] == "openc.sh29.examples.v1", "Unknown examples schema")
     examples = records(document["examples"], "example", "id")
-    require(len(examples) == 8, "Expected eight canonical examples")
-    require(sum(len(e["cases"]) for e in examples.values()) == 20, "Expected twenty canonical cases")
+    require(examples and all(example["cases"] for example in examples.values()), "Examples and executable cases are required")
     sources = {EXAMPLES: (root / EXAMPLES).read_bytes()}
     allowed = {}
     for identifier, example in examples.items():
@@ -117,6 +118,7 @@ def canonical_examples(root):
         if example.get("project"):
             require(identifier + "/" + example["project"] in allowed, "Project is not allowlisted")
         for case in example["cases"]:
+            require("stdin" not in case or isinstance(case["stdin"],str), "Standard input must be UTF-8 text")
             require(re.fullmatch(r"[a-z0-9-]+", case["id"]), "Invalid case ID")
             for fixture in case.get("fixture_files", []):
                 contained(root, fixture["path"])
@@ -190,9 +192,9 @@ def verify_shared_sources(root):
     by_document = {document: {row["example_id"] for row in expected_inclusions if row["document"] == document}
                    for document in documents}
     practical = "docs/PRACTICAL_GUIDE.md"
-    require(by_document[practical] == set(examples), "Practical guide must include all eight canonical sources")
+    require(by_document[practical] == set(examples), "Practical guide must include every canonical source")
     require({row["example_id"] for row in expected_cases if row["document"] == practical} == set(examples),
-            "Practical guide must include all twenty canonical cases")
+            "Practical guide must include every canonical case")
     for document in documents - {practical}:
         require(by_document[document] & by_document[practical], f"No shared canonical source in {document}")
     practical_paths = {row["path"] for row in expected_inclusions if row["document"] == practical}
@@ -213,7 +215,8 @@ def validate_example_report(root, executable, report_path):
     identity = sha(Path(executable).read_bytes())
     require(report["schema"] == "openc.sh29.reference.v1" and report["status"] == "PASS", "Reference execution report did not PASS")
     require(report["compiler_sha256"] == identity == report["copied_sha256_after"], "Execution report belongs to a different/changed compiler")
-    require(report["example_count"] == 8 and report["example_case_count"] == 20, "Incomplete execution counts")
+    case_count = sum(len(example["cases"]) for example in examples.values())
+    require(report["example_count"] == len(examples) and report["example_case_count"] == case_count, "Incomplete execution counts")
     require(report["examples_manifest_sha256"] == sha(sources[EXAMPLES]), "Execution report examples manifest is stale")
     reference = (root / REFERENCE).read_bytes()
     require(report["reference_manifest_sha256"] == sha(reference), "Execution report reference manifest is stale")
@@ -248,6 +251,10 @@ def validate_example_report(root, executable, report_path):
         for case in example["cases"]:
             row = rows[f"run-{identifier}-{case['id']}"]
             process_result(row, case.get("expected_exit", 0))
+            if "stdin" in case:
+                supplied = case["stdin"].encode("utf-8")
+                require(row["process"].get("stdin_bytes") == len(supplied) and
+                        row["process"].get("stdin_sha256") == sha(supplied), f"Executed standard input differs: {identifier}/{case['id']}")
             for stream in ("stdout", "stderr"):
                 expected = case.get("expected_" + stream, "")
                 require(row[stream] == expected and row[stream + "_sha256"] == sha(expected.encode("utf-8")),
@@ -255,7 +262,7 @@ def validate_example_report(root, executable, report_path):
             verified.append({"example_id": identifier, "case_id": case["id"], "status": "PASS",
                              "command_name": row["name"], "exit_code": row["exit_code"]})
     return {"path": str(Path(report_path).resolve()), "sha256": sha(raw), "compiler_sha256": identity,
-            "qualification_mode": report.get("qualification_mode"), "example_count": 8, "example_case_count": 20,
+            "qualification_mode": report.get("qualification_mode"), "example_count": len(examples), "example_case_count": case_count,
             "cases": verified}
 
 
@@ -304,13 +311,13 @@ def main(argv=None):
         root = args.root.resolve(strict=True)
         identity = sha(args.executable.read_bytes())
         report["compiler_sha256"] = identity
-        shared, _, _ = verify_shared_sources(root)
+        shared, examples, _ = verify_shared_sources(root)
         report["shared_sources"] = shared
         evidence = args.example_report or execute_examples(root, args.executable, args.output / "execution")
         report["execution"] = validate_example_report(root, args.executable, evidence)
         require(sha(args.executable.read_bytes()) == identity, "Candidate compiler changed")
         require(verify_shared_sources(root)[0] == shared, "Shared guide inputs changed during verification")
-        report.update(status="PASS", example_count=8, example_case_count=20,
+        report.update(status="PASS", example_count=len(examples), example_case_count=sum(len(example["cases"]) for example in examples.values()),
                       execution_mode="CONSUMED_REFERENCE_REPORT" if args.example_report else "EXECUTED_EXAMPLES_ONLY")
     except (OSError, ValueError, KeyError, TypeError, AssertionError, RuntimeError) as error:
         report["error"] = repr(error)

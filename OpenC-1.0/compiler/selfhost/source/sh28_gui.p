@@ -286,19 +286,15 @@ unsafe void sh28_gui_action(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, 
         if g.association_enabled {
             if sh28_shell_disable(process.executable_path()) {
                 if !sh28_gui_association_enabled() {sh28_status(w,".p automatic opening with OpenC disabled");}
-                else {sh28_status(w,"Windows still selects OpenC. Use Default Apps to choose another handler.");}
+                else {sh28_status(w,"Windows still selects OpenC. Choose another handler in Windows Settings.");}
             } else {sh28_status(w,"Could not disable the OpenC association; existing defaults were preserved");}
         } else {
             if sh28_shell_enable(process.executable_path()) {
                 if sh28_shell_is_default(process.executable_path()) { sh28_status(w, ".p files now open with OpenC automatically"); }
-                else { sh28_status(w, "OpenC registered; Windows kept another default. Use Default Apps to change it."); }
+                else { sh28_status(w, "OpenC registered; Windows kept another default. Change it in Windows Settings."); }
             } else { sh28_status(w, "Could not register OpenC for .p files"); }
         }
         sh28_gui_association_refresh(h,g,true);
-    }
-    if action == 14 {
-        if sh28_shell_defaults() { sh28_status(w, "Windows Default apps opened. Choose an application for .p files."); }
-        else { sh28_status(w, "Could not open Windows Default apps; open Settings > Apps > Default apps."); }
     }
     if action == 16 {
         if !sh29_launch(h, "docs --gui", "") { sh28_status(w, "Could not open the offline reference"); }
@@ -478,15 +474,15 @@ unsafe i32 sh28_gui_start_command(text initial_path,bool fresh) {
         text name = "New"; if i == 1 { name = "Open"; } if i == 2 { name = "Save"; } if i == 3 { name = "Undo"; } if i == 4 { name = "Redo"; }
         if i == 5 { name = "Find"; } if i == 6 { name = "Build"; } if i == 7 { name = "Run (F5)"; } if i == 8 { name = "Evaluate"; } if i == 9 { name = "Stop (F8)"; } if i == 10 { name = "Save As..."; }
         if i == 11 { name = "Show in Explorer"; } if i == 12 { name = "Copy Path"; }
-        if i == 13 { name = "Enable .p opening"; } if i == 14 { name = "Default Apps"; }
+        if i == 13 { name = "Enable .p opening"; }
         if i == 15 { name = "File not saved yet - click to save automatically and show in Explorer"; }
         if i == 16 { name = "Reference (F1)"; }
         usize button_style = 1342242816; if i == 15 { button_style = button_style + 256; } // BS_LEFT
-        memory.store_usize(g.buttons + i * 8, sh28_gui_create(h, "BUTTON", name, button_style, g.window, 100 + i)); i = i + 1;
+        usize button=0;if i!=14 {button=sh28_gui_create(h,"BUTTON",name,button_style,g.window,100+i);}memory.store_usize(g.buttons+i*8,button);i=i+1;
     }
     bool initialized=g.window!=0 && g.editor!=0 && g.terminal!=0 && g.command!=0 && g.browser!=0 && g.guide!=0 && g.status_window!=0 && g.status_separator!=0 && g.command_label!=0 && g.tabs!=0 && g.close_tab!=0 && g.output_label!=0;
     usize checked_button = 0; while checked_button < 17 {
-        if memory.load_usize(g.buttons + checked_button * 8) == 0 { initialized = false; }
+        if checked_button!=14 && memory.load_usize(g.buttons + checked_button * 8) == 0 { initialized = false; }
         checked_button = checked_button + 1;
     }
     if !initialized {
@@ -533,7 +529,7 @@ unsafe i32 sh28_gui_start_command(text initial_path,bool fresh) {
                 if key == 11 || key == 15 { sh28_gui_action(h, w, g, key); }
                 consumed = true;
             }
-            if message == 522 && target == g.terminal {if g.design!=null {ref Sh31Design design=*reinterpret(ptr Sh31Design,g.design);if !(design.panel==0 && g.showing_diagnostics) {sh31_panel_page(w,g,(key >> 16 & 32768)==0);consumed=true;}}else {sh28_terminal_page(w.terminal, (key >> 16 & 32768) == 0); consumed = true;}}
+            if message == 522 && target == g.terminal && (key&12)==0 {if g.design!=null {ref Sh31Design design=*reinterpret(ptr Sh31Design,g.design);if !(design.panel==0 && g.showing_diagnostics) {sh31_panel_wheel(h,w,g,key);consumed=true;}}else {sh28_terminal_page(w.terminal, (key >> 16 & 32768) == 0); consumed = true;}}
             if message == 256 || message == 258 { consumed = sh28_gui_key(h, w, g, target, message, key); }
             if message == 16 || (message == 274 && (key & 65520) == 61536) {
                 consumed = true; sh28_gui_sync_editor(h, w, g); if sh28_gui_discard(h, w, g) { w.quit = true; }

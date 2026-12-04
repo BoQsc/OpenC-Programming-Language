@@ -28,7 +28,7 @@ In the graphical workbench:
 
 Use the exact topic ID above: a general search for `hello` can return several
 pages. **Open example** needs an example topic. Other tasks below use
-`example.arguments`, `example.unicode`, `example.report`, `example.cleanup`,
+`example.input`, `example.arguments`, `example.unicode`, `example.report`, `example.cleanup`,
 `example.script`, `example.eval` and `example.window`. Eval is an expression
 resource; use the eval command described below rather than assuming every
 opened `.p` file is a native program. See the
@@ -65,6 +65,22 @@ writes text followed by a newline. Source and redirected text output are UTF-8;
 terminal fonts can still affect how characters look.
 
 ## 2. Choose the execution path for the task
+
+### Ask the user for a name
+
+Open `example.input` through Reference, choose **Open example**, then **Run (F5)**.
+Click the **Program** terminal, type a name, and press **Enter**. Do not type your
+answer into the source editor or REPL field. **Stop (F8)** cancels a waiting run.
+An empty answer uses `stranger`. The example keeps its greeting logic at the top
+and its bounded Windows input helper below; `system.io` does not yet expose a
+standard `read_line` operation. This example uses the Windows script evaluator,
+not the native linker. See its [instructions](sh29_examples/input/README.md).
+
+{{example:input/task.p}}
+
+{{cases:input}}
+
+### Compare execution paths
 
 | Task | Command shape | Source and result |
 | --- | --- | --- |

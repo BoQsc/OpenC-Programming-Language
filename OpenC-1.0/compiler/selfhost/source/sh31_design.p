@@ -16,14 +16,14 @@ struct Sh31Design {
     usize image_list;usize tree_action;usize editor_proc;
     usize button_proc;usize static_proc;usize font_size;usize notification;usize status_icon;Sh28Bytes settings_path;
     usize tab_proc;bool program_running;bool return_output;usize search_hint;bool search_hint_visible;usize density;
-    bool arranging;
+    bool arranging;usize highlight_begin;usize highlight_end;usize scroll_due;isize terminal_wheel;isize editor_wheel;isize horizontal_wheel;
 }
 unsafe void sh31_api_group(ref Sh28Host host,text library,text entries) {
     usize at=0;while at<text.byte_length(entries) {usize index=sh31_octet(entries,at);at=at+2;usize begin=at;while at<text.byte_length(entries) && sh28_byte(entries,at)!=124 {at=at+1;}sh28_host_bind(host,index,library,project_slice(entries,begin,at-begin));at=at+1;}
 }
 unsafe void sh31_api(ref Sh28Host host) {
     sh31_api_group(host,"gdi32.dll","80CreateSolidBrush|82SetTextColor|83SetBkColor|84SetBkMode|86CreateCompatibleDC|87CreateDIBSection|88DeleteDC|8aRoundRect|8bCreatePen|92CreateBitmap|96GetStockObject|bdCreateCompatibleBitmap|beBitBlt|");
-    sh31_api_group(host,"user32.dll","81FillRect|85DrawTextW|8cSetWindowLongPtrW|8eGetWindowLongPtrW|8fGetCursorPos|90WindowFromPoint|93CreateIconIndirect|94DestroyIcon|97SetCapture|98ReleaseCapture|9aGetWindowRect|9bScreenToClient|9cCreatePopupMenu|9dAppendMenuW|9eTrackPopupMenuEx|9fDestroyMenu|a6OpenClipboard|a7GetClipboardData|aaCloseClipboard|abCallWindowProcW|acGetDlgCtrlID|adGetParent|b1GetSystemMetrics|b6CheckMenuItem|baMapWindowPoints|bbRedrawWindow|bcGetDlgItem|");
+    sh31_api_group(host,"user32.dll","81FillRect|85DrawTextW|8cSetWindowLongPtrW|8eGetWindowLongPtrW|8fGetCursorPos|90WindowFromPoint|93CreateIconIndirect|94DestroyIcon|97SetCapture|98ReleaseCapture|9aGetWindowRect|9bScreenToClient|9cCreatePopupMenu|9dAppendMenuW|9eTrackPopupMenuEx|9fDestroyMenu|a6OpenClipboard|a7GetClipboardData|aaCloseClipboard|abCallWindowProcW|acGetDlgCtrlID|adGetParent|b1GetSystemMetrics|b6CheckMenuItem|baMapWindowPoints|bbRedrawWindow|bcGetDlgItem|bfSystemParametersInfoW|c0GetCapture|c1GetScrollInfo|");
     sh31_api_group(host,"msimg32.dll","89AlphaBlend|");
     sh31_api_group(host,"comctl32.dll","a3ImageList_Create|a4ImageList_Add|a5ImageList_Destroy|b5ImageList_AddMasked|");
     sh31_api_group(host,"kernel32.dll","a8GlobalLock|a9GlobalUnlock|b2GetPrivateProfileIntW|b3WritePrivateProfileStringW|b4CreateDirectoryW|");
@@ -85,7 +85,7 @@ text sh31_action_icon(usize control) {
     if control==107 {return "run";}if control==109 {return "stop";}if control==102 || control==110 {return "save";}
     if control==101 {return "open";}if control==100 {return "new";}if control==106 {return "build";}if control==108 {return "evaluate";}
     if control==105 || control==226 {return "find";}if control==111 || control==115 {return "explorer";}if control==112 {return "copy";}
-    if control==113 {return "association";}if control==114 || control==215 {return "settings";}if control==116 {return "reference";}
+    if control==113 {return "association";}if control==215 {return "settings";}if control==116 {return "reference";}
     if control==208 {return "close";}if control==214 {return "project";}if control==216 {return "output";}if control==217 {return "repl";}
     if control==218 {return "program";}if control==219 {return "clear";}if control==220 {return "copy";}if control==221 {return "add";}if control==222 {return "more";}if control==227 {return "bell";}if control==228 {return "success";}return "";
 }
@@ -120,7 +120,7 @@ unsafe bool sh31_draw_item_content(ref Sh28Host host,ref Sh28Workbench workbench
         usize previous_pen=sh28_os(host,116,dc,pen,0,0,0,0);usize inset=2*gui.dpi/96;sh28_os12(host,138,dc,inset,3*gui.dpi/96,width-inset,height-3*gui.dpi/96,8*gui.dpi/96,8*gui.dpi/96,0,0,0,0,0);
         sh28_os(host,116,dc,previous_pen,0,0,0,0);sh28_os(host,116,dc,previous_brush,0,0,0,0);sh28_os(host,61,pen,0,0,0,0,0);
     }
-    usize size=sh31_density_value(design,16,20)*gui.dpi/96;if control==208 {size=sh31_density_value(design,14,18)*gui.dpi/96;}usize left=sh31_density_value(design,8,12)*gui.dpi/96;if width<48*gui.dpi/96 && width>size {left=(width-size)/2;}usize text_left=left+size+sh31_density_value(design,7,9)*gui.dpi/96;
+    usize size=sh31_density_value(design,16,20)*gui.dpi/96;if control==208 {size=sh31_close_icon_size(design)*gui.dpi/96;}usize left=sh31_density_value(design,8,12)*gui.dpi/96;if width<48*gui.dpi/96 && width>size {left=(width-size)/2;}usize text_left=left+size+sh31_density_value(design,7,9)*gui.dpi/96;
     sh31_icon_draw(host,design,dc,icon_name,left,(height-size)/2,size);
     Sh28Bytes caption=sh28_bytes(256);sh28_gui_get_text(host,memory.load_usize(item+24),caption);usize color=1515561;
     if control==107 {color=16777215;}if (state&4)!=0 {color=7831945;}
@@ -128,7 +128,7 @@ unsafe bool sh31_draw_item_content(ref Sh28Host host,ref Sh28Workbench workbench
     if width>text_left+reserve+30*gui.dpi/96 {sh31_label(host,dc,sh28_view(caption),text_left,0,width-text_left-reserve,height,color,design.ui_font,34852);}
     if (control==100 || control==101 || control==102) && width>70*gui.dpi/96 {sh31_icon_draw(host,design,dc,"chevron",width-17*gui.dpi/96,(height-10*gui.dpi/96)/2,10*gui.dpi/96);}
     if control>=216 && control<=218 && active {sh31_fill(host,dc,design.blue,3,height-3,width-6,3);}
-    if control>=111 && control<=114 {usize stroke=gui.dpi/96;if stroke==0 {stroke=1;}sh31_fill(host,dc,design.edge,width-stroke,8*gui.dpi/96,stroke,height-16*gui.dpi/96);}
+    if control>=111 && control<=113 {usize stroke=gui.dpi/96;if stroke==0 {stroke=1;}sh31_fill(host,dc,design.edge,width-stroke,8*gui.dpi/96,stroke,height-16*gui.dpi/96);}
     sh28_free(caption);return true;
 }
 unsafe bool sh31_init(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
@@ -146,7 +146,7 @@ unsafe bool sh31_init(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui 
     design.blue=sh28_os(host,128,sh28_rgb_windows(556765),0,0,0,0,0);
     if !sh31_icons_init(host,design) {return false;}
 
-    usize index=0;while index<17 {if index!=3 && index!=4 {usize button=memory.load_usize(gui.buttons+index*8);usize style=sh28_os(host,142,button,4294967280,0,0,0,0);sh28_os(host,140,button,4294967280,(style&~cast(usize,15))|cast(usize,11),0,0,0);}index=index+1;}
+    usize index=0;while index<17 {if index!=3 && index!=4 && index!=14 {usize button=memory.load_usize(gui.buttons+index*8);usize style=sh28_os(host,142,button,4294967280,0,0,0,0);sh28_os(host,140,button,4294967280,(style&~cast(usize,15))|cast(usize,11),0,0,0);}index=index+1;}
     design.project_header=sh28_gui_create(host,"BUTTON","Project",1342242827,gui.window,214);
     design.settings=sh28_gui_create(host,"BUTTON","Settings",1342242827,gui.window,215);
     design.output_button=sh28_gui_create(host,"BUTTON","Output",1342242827,gui.window,216);
@@ -165,7 +165,7 @@ unsafe bool sh31_init(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui 
     design.notification=sh28_gui_create(host,"BUTTON","Notifications",1342242827,gui.window,227);design.status_icon=sh28_gui_create(host,"BUTTON","Status",1342242827,gui.window,228);
     usize close_style=sh28_os(host,142,gui.close_tab,4294967280,0,0,0,0);sh28_os(host,140,gui.close_tab,4294967280,(close_style&~cast(usize,15))|cast(usize,11),0,0,0);sh28_gui_text(host,gui.close_tab,"Close tab");
     sh28_gui_text(host,memory.load_usize(gui.buttons+16),"Save");sh28_gui_text(host,memory.load_usize(gui.buttons+80),"Save As...");
-    sh31_subclass(host,gui,gui.editor,0);index=0;while index<17 {if index!=3 && index!=4 {sh31_subclass(host,gui,memory.load_usize(gui.buttons+index*8),1);}index=index+1;}
+    sh31_subclass(host,gui,gui.editor,0);index=0;while index<17 {if index!=3 && index!=4 && index!=14 {sh31_subclass(host,gui,memory.load_usize(gui.buttons+index*8),1);}index=index+1;}
     sh31_subclass(host,gui,gui.close_tab,1);usize control=214;while control<=228 {if control!=223 && control!=224 && control!=225 {sh31_subclass(host,gui,sh28_os(host,188,gui.window,control,0,0,0,0),1);}control=control+1;}
 
     sh31_subclass(host,gui,gui.tabs,3);

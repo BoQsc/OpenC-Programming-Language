@@ -106,6 +106,15 @@ def verify_chrome(native, window, path, report, density):
 
     with Image.open(path) as capture:
         frame = capture.convert('RGB')
+    close = rectangle(208)
+    close_ink = [(column,row) for row in range(close[1],close[3]) for column in range(close[0],close[2])
+                 if all(channel<limit for channel,limit in zip(frame.getpixel((column,row)),(150,160,180)))]
+    assert close_ink, 'close glyph is missing'
+    glyph_width=max(point[0] for point in close_ink)-min(point[0] for point in close_ink)+1
+    glyph_height=max(point[1] for point in close_ink)-min(point[1] for point in close_ink)+1
+    glyph_limit=(7 if density=='compact' else 9)*dpi//96
+    assert glyph_width<=glyph_limit and glyph_height<=glyph_limit,(glyph_width,glyph_height,glyph_limit)
+    assert close[2]-close[0]==(22 if density=='compact' else 26)*dpi//96,'close click target was reduced'
     editor = rectangle(200)
     terminal = rectangle(201)
     gutter = rectangle(213)
@@ -158,7 +167,8 @@ def verify_chrome(native, window, path, report, density):
     assert ink
     assert abs(green_bounds[1] + green_bounds[3] - min(ink) - max(ink) - 1) <= max(4, 4 * dpi // 96), (green_bounds, min(ink), max(ink))
     report.setdefault('visual_chrome', []).append({'capture': path.name, 'density': density, 'dpi': dpi,
-        'border_probes': len(probes), 'status_icon_bounds': green_bounds, 'status_text_ink_rows': [min(ink), max(ink)]})
+        'border_probes': len(probes), 'status_icon_bounds': green_bounds, 'status_text_ink_rows': [min(ink), max(ink)],
+        'tab_close_ink': [glyph_width,glyph_height], 'tab_close_target_width': close[2]-close[0]})
 
 
 def verify(executable, output):
@@ -238,7 +248,8 @@ def verify(executable, output):
             assert bounds(207)[3] - bounds(207)[1] == 30 * dpi // 96
             report['checks'].append('Compact is the default: DPI-scaled 13 px chrome, 14 px editor, 40/30/30 rows')
 
-            for control in (107, 109, 102, 101, 100, 106, 108, 111, 112, 113, 114, 116,
+            assert not native.user.GetDlgItem(window,114), 'Default Apps button was not removed'
+            for control in (107, 109, 102, 101, 100, 106, 108, 111, 112, 113, 116,
                             211, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 227, 228):
                 assert native.user.IsWindowVisible(native.control(window, control)), control
                 rectangle = bounds(control)

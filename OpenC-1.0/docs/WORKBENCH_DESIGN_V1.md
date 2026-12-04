@@ -31,7 +31,8 @@ UI font/icon sizes are 13/16 logical units in Compact versus 16/20 in Comfortabl
 Main toolbar, integration row and tabs use 40/30/30 units versus 56/42/42.
 Project rows use 22 versus 26; status bars use 22 versus 26. Search width and
 button padding are bounded so large windows do not magnify empty controls.
-Tab close drawing, hit regions, splitters and tree imagery use the same density
+Tab close glyphs are 7/9 logical units, half their former size, while the 22/26-unit
+close hit targets remain easy to click. Splitters and tree imagery use density
 metrics. Windows DPI scaling remains enabled. Editor text defaults to 14 units
 for new profiles and is configured independently; saved font choices survive
 density changes and restart. Settings marks the active font and density.
@@ -90,8 +91,16 @@ their full command in `compiler/selfhost/gui_test_desktop.py --output FRESH_DIR
 -- COMMAND ARGUMENTS`. Physical foreground/mouse and Explorer integration gates
 belong on the hosted Windows desktop, not the user's active desktop.
 
-The editor formats a bounded visible region (16,384 UTF-16 units), rescheduling
-on edits and scrolling while retaining lexical context from preceding source.
+The editor caches a bounded colored region (4,096 UTF-16 units), with 1,024 units
+of backward prefetch. Scrolling inside it does not reapply formatting. A newly
+exposed region is colored after 150 ms of scroll inactivity and never while
+the editor owns mouse capture. Lexical context is retained from preceding source.
+Wheel fractions are retained separately for vertical, horizontal and terminal
+scrolling; zero-delta events do nothing. Normal Windows wheel line/character
+settings are read without changing them. Ctrl/Shift wheel gestures stay native.
+`verify_sh31_scroll.py` replays precision wheel and scrollbar messages on a private
+desktop, including reversals, idle anchors, source preservation and terminal history.
+It does not claim to emulate or certify a particular physical touchpad driver.
 Its source/undo ownership stays in the shared plain-text document model. The
 tree lazily loads at most 2,048 entries. Panel terminal grids/scrollback retain
 the existing bounds. Window chrome and native dialogs follow the installed

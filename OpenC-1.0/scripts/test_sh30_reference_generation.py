@@ -70,7 +70,6 @@ def make_fixture(root, fixture, synthetic):
         shutil.copyfile(root / relative, target)
     if synthetic:
         # A small independently authored consumer of the documented token API.
-        # The eight examples and twenty actual expectations stay canonical.
         practical = "# Practical guide test fixture\n\n"
         for example in examples:
             practical += f"## {example['id']}\n\n{{{{example:{example['id']}/{example['source']}}}}}\n\n{{{{cases:{example['id']}}}}}\n\n"
@@ -90,7 +89,8 @@ def assert_contract(fixture, outputs):
     document = json.loads(outputs[MANIFEST])
     assert document["schema"] == "openc.sh30.guides.v1"
     assert document["reference_first"] == ["reference", "practical-guide"]
-    assert document["example_count"] == 8 and document["example_case_count"] == 20
+    expected_examples = json.loads((fixture / EXAMPLES).read_bytes())["examples"]
+    assert document["example_count"] == len(expected_examples) and document["example_case_count"] == sum(len(example["cases"]) for example in expected_examples)
     assert document["execution_verified"] is False, "Generation must not invent execution evidence"
     assert {row["path"] for row in document["outputs"]} == OUTPUTS - {MANIFEST}
     for row in document["outputs"]:
@@ -102,7 +102,7 @@ def assert_contract(fixture, outputs):
     # This separate consumer parses whole fenced files, each case's arguments,
     # streams, fixtures, output files, absent files, and source/hash provenance.
     shared, examples, _ = verification.verify_shared_sources(fixture)
-    assert shared["inclusions"] and shared["cases"] and len(examples) == 8
+    assert shared["inclusions"] and shared["cases"] and len(examples) == len(expected_examples)
     return document
 
 
@@ -119,7 +119,7 @@ def run_tests(root, synthetic, report):
         assert snapshot(fixture) == baseline, "generate(root) wrote files"
         manifest = assert_contract(fixture, first)
         assert check(fixture)["exit_code"] == 0
-        report["cases"].append({"name": "deterministic-whole-files-and-twenty-results", "status": "PASS"})
+        report["cases"].append({"name": "deterministic-whole-files-and-all-results", "status": "PASS"})
 
         # A relocated tree with reverse insertion order and fresh interpreters
         # tests determinism across process hash seeds, not merely two calls.
@@ -301,14 +301,17 @@ def run_tests(root, synthetic, report):
 def run_report_probes(root, executable, example_report, report):
     """Use a real supplied execution report; never synthesize execution success."""
     verified = verification.validate_example_report(root, executable, example_report)
-    assert verified["example_count"] == 8 and verified["example_case_count"] == 20
+    expected_examples = json.loads((root / EXAMPLES).read_bytes())["examples"]
+    assert verified["example_count"] == len(expected_examples) and verified["example_case_count"] == sum(len(example["cases"]) for example in expected_examples)
     source = Path(example_report).read_bytes()
     report["example_report_sha256"] = sha(source)
-    report["cases"].append({"name": "consume-real-same-candidate-twenty-case-report", "status": "PASS"})
+    report["cases"].append({"name": "consume-real-same-candidate-all-case-report", "status": "PASS"})
     def run_row(doc):
         return next(row for row in doc["cases"] if row["name"] == "run-hello-unicode-greeting")
     def input_row(doc, path):
         return next(row for row in doc["source_inputs"] if row["path"] == path)
+    def stdin_run(doc):
+        return next(row for row in doc["cases"] if row["name"].startswith("run-") and "stdin_bytes" in row["process"])
     mutations = [
         ("failed-reference-report", lambda doc: doc.update(status="FAIL")),
         ("different-candidate", lambda doc: doc.update(compiler_sha256="0" * 64)),
@@ -322,6 +325,8 @@ def run_report_probes(root, executable, example_report, report):
         ("unclosed-process", lambda doc: run_row(doc)["process"].update(owned_job_closed=False)),
         ("invented-stream", lambda doc: run_row(doc).update(stdout="invented\n", stdout_sha256=sha(b"invented\n"))),
         ("wrong-stream-hash", lambda doc: run_row(doc).update(stdout_sha256="0" * 64)),
+        ("wrong-stdin-hash", lambda doc: stdin_run(doc)["process"].update(stdin_sha256="0" * 64)),
+        ("wrong-stdin-length", lambda doc: stdin_run(doc)["process"].update(stdin_bytes=99999)),
         ("missing-native-build", lambda doc: doc.update(cases=[row for row in doc["cases"] if row["name"] != "build-hello"])),
         ("stale-source", lambda doc: input_row(doc, "docs/sh29_examples/hello/main.p").update(sha256="0" * 64)),
         ("stale-fixture", lambda doc: input_row(doc, "docs/sh29_examples/report/input.txt").update(sha256="0" * 64)),

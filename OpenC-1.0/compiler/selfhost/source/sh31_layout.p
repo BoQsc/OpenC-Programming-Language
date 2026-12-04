@@ -77,7 +77,7 @@ unsafe void sh31_layout(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gu
     usize settings_width=sh31_density_value(design,30,36)*dpi/96;usize search_right=width-settings_width-20*dpi/96;usize search_left=used;usize search_limit=sh31_density_value(design,320,400)*dpi/96;if search_right>search_left+search_limit {search_left=search_right-search_limit;}usize search_height=sh31_density_value(design,28,32)*dpi/96;usize search_top=(toolbar-search_height)/2;
     usize search_inset=3*dpi/96;if search_right>search_left+search_inset*2 {sh31_move(host,gui,design.search,search_left+search_inset,search_top+search_inset,search_right-search_left-search_inset*2,search_height-search_inset*2);sh31_move(host,gui,design.search_hint,search_left+search_inset,search_top+search_inset,search_right-search_left-search_inset*2,search_height-search_inset*2);}
     sh31_move(host,gui,design.settings,width-settings_width-8*dpi/96,4*dpi/96,settings_width,toolbar-8*dpi/96);
-    usize shell_width=width-16*dpi/96;usize shell_limit=sh31_density_value(design,1000,1280)*dpi/96;if shell_width>shell_limit {shell_width=shell_limit;}usize shell=0;while shell<5 {usize action=11+shell;if shell==4 {action=16;}sh31_move(host,gui,memory.load_usize(gui.buttons+action*8),8*dpi/96+shell*shell_width/5,toolbar,shell_width/5,integration-stroke);shell=shell+1;}
+    usize shell_width=width-16*dpi/96;usize shell_limit=sh31_density_value(design,1000,1280)*dpi/96;if shell_width>shell_limit {shell_width=shell_limit;}usize shell=0;while shell<4 {usize action=11+shell;if shell==3 {action=16;}sh31_move(host,gui,memory.load_usize(gui.buttons+action*8),8*dpi/96+shell*shell_width/4,toolbar,shell_width/4,integration-stroke);shell=shell+1;}
     sh31_visible(host,memory.load_usize(gui.buttons+24),false);sh31_visible(host,memory.load_usize(gui.buttons+32),false);sh31_visible(host,memory.load_usize(gui.buttons+40),false);sh31_visible(host,memory.load_usize(gui.buttons+80),false);
     sh31_move(host,gui,design.project_header,8*dpi/96,toolbar+integration+stroke,sidebar-84*dpi/96,tab_height-stroke*2);
     sh31_move(host,gui,design.add_button,sidebar-72*dpi/96,toolbar+integration+stroke,32*dpi/96,tab_height-stroke*2);sh31_move(host,gui,design.project_menu,sidebar-38*dpi/96,toolbar+integration+stroke,32*dpi/96-stroke,tab_height-stroke*2);
@@ -117,6 +117,6 @@ unsafe bool sh31_draw_tab(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28
     usize size=sh31_density_value(design,14,18)*gui.dpi/96;sh31_icon_draw(host,design,dc,"code",left+sh31_density_value(design,8,12)*gui.dpi/96,top+(height-size)/2,size);
     ref Sh28GuiTab tab=*sh28_gui_tab_at(gui,index);usize offset=sh31_density_value(design,30,40)*gui.dpi/96;usize close=sh31_close_width(design)*gui.dpi/96;
     if width>offset+close {sh31_label(host,dc,sh28_view(tab.label),left+offset,top,width-offset-close,height,1515561,design.bold_font,34852);}
-    if index==gui.tab_active {sh31_fill(host,dc,design.blue,left,top+height-3,width,3);}else {sh31_icon_draw(host,design,dc,"close",left+width-close+(close-size)/2,top+(height-size)/2,size);}
+    if index==gui.tab_active {sh31_fill(host,dc,design.blue,left,top+height-3,width,3);}else {usize close_size=sh31_close_icon_size(design)*gui.dpi/96;sh31_icon_draw(host,design,dc,"close",left+width-close+(close-close_size)/2,top+(height-close_size)/2,close_size);}
     return true;
 }

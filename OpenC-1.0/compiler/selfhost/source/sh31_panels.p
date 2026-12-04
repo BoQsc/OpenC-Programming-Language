@@ -5,6 +5,16 @@ unsafe ptr Sh28Terminal sh31_terminal_pointer(ref Sh28Terminal terminal) {return
 unsafe void sh31_panel_page(ref Sh28Workbench workbench,ref Sh28Gui gui,bool up) {
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.panel==0 {sh28_terminal_page(design.output_terminal,up);}else if design.panel==1 {sh28_terminal_page(design.repl_terminal,up);}else {sh28_terminal_page(workbench.terminal,up);}
 }
+unsafe void sh31_panel_wheel(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui,usize key) {
+    ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);isize delta=sh31_wheel_delta(key);if delta==0 {return;}
+    usize lines=sh31_wheel_setting(host,104);if lines==0 {return;}
+    ptr Sh28Terminal terminal=sh31_terminal_pointer(design.output_terminal);if design.panel==1 {terminal=sh31_terminal_pointer(design.repl_terminal);}if design.panel==2 {terminal=sh31_terminal_pointer(workbench.terminal);}
+    if lines==4294967295 {lines=(*terminal).rows;if lines>1 {lines=lines-1;}}if lines>100 {lines=100;}
+    isize accumulated=design.terminal_wheel+delta*cast(isize,lines);isize rows=accumulated/120;design.terminal_wheel=accumulated%120;if rows==0 {return;}
+    usize viewport=(*terminal).viewport;if rows>0 {viewport=viewport+cast(usize,rows);if viewport>(*terminal).history_count {viewport=(*terminal).history_count;}}
+    else {usize distance=cast(usize,-rows);if distance>viewport {viewport=0;}else {viewport=viewport-distance;}}
+    if viewport!=(*terminal).viewport {(*terminal).viewport=viewport;(*terminal).generation=(*terminal).generation+1;}
+}
 
 unsafe bool sh31_capture_log(ref Sh28Workbench workbench,text value,bool plain) {
     if workbench.gui_tabs==null {return false;}ref Sh28Gui gui=*reinterpret(ptr Sh28Gui,workbench.gui_tabs);if gui.design==null {return false;}
@@ -15,7 +25,7 @@ unsafe bool sh31_capture_log(ref Sh28Workbench workbench,text value,bool plain) 
 unsafe void sh31_panel_select(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui,usize panel) {
     if gui.design==null {return;}ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if panel>2 {return;}
     usize previous=design.panel;if panel!=previous {
-        design.panel=panel;design.panel_generation=~cast(usize,0);if panel==1 || previous==1 {gui.width=0;sh31_layout(host,workbench,gui);}
+        design.panel=panel;design.terminal_wheel=0;design.panel_generation=~cast(usize,0);if panel==1 || previous==1 {gui.width=0;sh31_layout(host,workbench,gui);}
         usize old_button=design.output_button;if previous==1 {old_button=design.repl_button;}if previous==2 {old_button=design.program_button;}
         usize next_button=design.output_button;if panel==1 {next_button=design.repl_button;}if panel==2 {next_button=design.program_button;}
         sh28_os(host,73,old_button,0,0,0,0,0);sh28_os(host,73,next_button,0,0,0,0,0);

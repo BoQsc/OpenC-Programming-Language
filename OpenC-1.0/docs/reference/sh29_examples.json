@@ -57,6 +57,95 @@
       "virtual_entry": "@openc/docs/examples/hello/main.p"
     },
     {
+      "args": [],
+      "cases": [
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
+          "id": "unicode-name",
+          "stdin": "Ada 世界🙂\n"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Hello, stranger!\n",
+          "id": "empty-answer",
+          "stdin": "\n"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Hello, Ada!\n",
+          "id": "crlf-answer",
+          "stdin": "Ada\r\n"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? No input received.\n",
+          "id": "end-of-input",
+          "stdin": ""
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Hello, Ada!\n",
+          "id": "final-line",
+          "stdin": "Ada"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Input is too long.\n",
+          "id": "too-long",
+          "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+        }
+      ],
+      "directory": "input",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
+      "files": [
+        {
+          "decoded_bytes": 4433,
+          "origin": "docs/sh29_examples/input/task.p",
+          "relative_path": "task.p",
+          "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f",
+          "virtual_path": "@openc/docs/examples/input/task.p"
+        },
+        {
+          "decoded_bytes": 1737,
+          "origin": "docs/sh29_examples/input/README.md",
+          "relative_path": "README.md",
+          "sha256": "9409516eb1c5bf07d3da4d3d0c46dfffa93e8c3538006d3a7b0fc640eee2ac23",
+          "virtual_path": "@openc/docs/examples/input/README.md"
+        }
+      ],
+      "id": "input",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 10,
+      "source": "task.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "Ask for a name in the Program terminal",
+      "virtual_entry": "@openc/docs/examples/input/task.p"
+    },
+    {
       "args": [
         "Ada 世界🙂"
       ],

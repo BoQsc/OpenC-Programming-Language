@@ -73,6 +73,7 @@ def generate(root: Path = ROOT) -> dict[str, bytes]:
         for path in files:read(EXAMPLES + "/" + folder + "/" + relative(path))
         seen = set()
         for case in example["cases"]:
+            if "stdin" in case and not isinstance(case["stdin"],str):raise ValueError("standard input must be UTF-8 text")
             if not case.get("id") or case["id"] in seen:raise ValueError("duplicate or missing case ID")
             seen.add(case["id"])
             if not all(k in case for k in ("expected_stdout", "expected_exit")):
@@ -120,6 +121,8 @@ def generate(root: Path = ROOT) -> dict[str, bytes]:
                           "Arguments: `" + json.dumps(case.get("args",example.get("args",[])),ensure_ascii=False) + "`. Exit: `" + str(case["expected_exit"]) + "`."]
                 if case.get("fixture_files"):
                     lines += ["", "Input fixtures:", fenced(json.dumps(case["fixture_files"],ensure_ascii=False,indent=2),"json")]
+                if "stdin" in case:
+                    lines += ["", "Standard input:", fenced(json.dumps(case["stdin"],ensure_ascii=False),"json")]
                 for key,label in (("expected_stdout","Standard output"),("expected_stderr","Standard error")):
                     value = case.get(key, "")
                     lines += ["", label + (":" if value else ": empty.")]

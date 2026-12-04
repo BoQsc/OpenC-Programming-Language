@@ -9,7 +9,7 @@
     },
     {
       "id": "practical-guide",
-      "sha256": "c15a9f4d33a0abc9b6b9871286eeb4ea28a9f17c3297bcf2f677406708456d8b",
+      "sha256": "64ca258a15eec58ea82955b0bff481573f9f277db09637c2da1349c44b5d6580",
       "title": "Practical guide",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
@@ -291,7 +291,7 @@
     },
     {
       "id": "workbench",
-      "sha256": "c669b676de399e246cf8040570a482c8f540c124073b0e91412c5f21a26cb317",
+      "sha256": "ef4b8c1a66d2ea8a4c31d0d4e86bf7ec4527ff519dac42afb8b60df645f78bb3",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     },
@@ -318,6 +318,12 @@
       "sha256": "406e37c6920fd2495d55da810eae7815900952dcb138d88aa3e3995e28973882",
       "title": "Hello: a complete native program",
       "virtual_path": "@openc/docs/topics/example.hello.txt"
+    },
+    {
+      "id": "example.input",
+      "sha256": "7cccb3b9157e75c703636eb3c6797fcfbeab9a2f15e230f0daccb9007684a44d",
+      "title": "Ask for a name in the Program terminal",
+      "virtual_path": "@openc/docs/topics/example.input.txt"
     },
     {
       "id": "example.report",

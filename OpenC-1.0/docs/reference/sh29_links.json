@@ -358,6 +358,14 @@
     },
     {
       "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/input/README.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/input/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
       "target": "reference/TOOL_REFERENCE.md"
     },
     {

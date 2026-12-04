@@ -278,6 +278,29 @@ def verify_window_example(native, target, report):
     result['status']='PASS'
 
 
+def verify_input_example(native, target, report):
+    terminal=native.control(target,201);status=native.control(target,204);editor=native.control(target,200)
+    original=native.text(editor);result={'status':'FAIL','runs':[]};report['input_example']=result
+    for mode,name,greeting in [('Run button','Ada 世界🙂','Hello, Ada 世界🙂!'),('F5','','Hello, stranger!')]:
+        if mode=='Run button':native.action(target,107)
+        else:native.post(editor,256,116)
+        native.wait(lambda:native.text(status).startswith('Running your code') and
+                    'What is your name?' in native.text(terminal),'input example prompt',timeout=30)
+        encoded=(name+'\r').encode('utf-16-le')
+        for offset in range(0,len(encoded),2):native.post(terminal,258,int.from_bytes(encoded[offset:offset+2],'little'))
+        native.wait(lambda:native.text(status)=='Run finished successfully' and greeting in native.text(terminal),
+                    'input example greeting',timeout=20)
+        assert native.text(editor)==original
+        result['runs'].append({'start':mode,'answer':name,'expected_greeting':greeting,'output':native.text(terminal),'status':'PASS'})
+    native.action(target,107)
+    native.wait(lambda:native.text(status).startswith('Running your code') and
+                'What is your name?' in native.text(terminal),'waiting input before Stop',timeout=30)
+    native.action(target,109)
+    native.wait(lambda:native.text(status)=='Stopped','Stop cancels waiting input')
+    assert native.text(editor)==original
+    result.update(status='PASS',stop_while_waiting=True,source_preserved=True)
+
+
 def verify_reader(executable,cwd,environment,output,index,resources,examples):
     """Direct reader, then workbench F1, using the same copied binary."""
     output=Path(output);report={'status':'FAIL','foreground_calls':False,'clipboard_or_registry_changes':False,'checks':[]}
@@ -433,6 +456,7 @@ def verify_reader(executable,cwd,environment,output,index,resources,examples):
                 report['checks'].append({'name':'open-example-buffer-preserved','example':example['id'],
                     'directory':str(folder),'files':sorted(expected_files),'no_auto_execution_output':True,'same_process_tab':True})
                 if example['id']=='window':verify_window_example(native,target,report)
+                if example['id']=='input':verify_input_example(native,target,report)
                 closing=lifecycle('before-tab-close',example['id'],target)
                 assert closing['example_editor']['pid']==owner.pid,closing
                 assert closing['reader_exit_code']==259 and closing['reader']['is_window'],('Reader exited while opening example',closing)

@@ -51,6 +51,7 @@ example.arguments	Arguments and a useful usage failure	@openc/docs/topics/exampl
 example.cleanup	Scope cleanup on success and early return	@openc/docs/topics/example.cleanup.txt	example
 example.eval	Evaluate one expression without an executable	@openc/docs/topics/example.eval.txt	example
 example.hello	Hello: a complete native program	@openc/docs/topics/example.hello.txt	example
+example.input	Ask for a name in the Program terminal	@openc/docs/topics/example.input.txt	example
 example.report	Build a two-module UTF-8 report tool	@openc/docs/topics/example.report.txt	example
 example.script	A script with a function and program arguments	@openc/docs/topics/example.script.txt	example
 example.unicode	Unicode scalars, UTF-8 bytes and failed out	@openc/docs/topics/example.unicode.txt	example

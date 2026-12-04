@@ -59,11 +59,12 @@ def isolated_environment(state):
 
 class OwnedProcess:
     """A pre-resume Job owns every child; every exit closes the whole tree."""
-    def __init__(self,command,cwd,environment,evidence):
+    def __init__(self,command,cwd,environment,evidence,stdin_data=None):
         self.command=list(map(str,command));self.cwd=Path(cwd);self.environment=environment
         self.evidence=Path(evidence);self.evidence.mkdir(parents=True,exist_ok=False)
         self.record={'command':self.command,'cwd':str(self.cwd),'status':'FAIL'}
         self.kernel=None;self.job=None;self.handle=None;self.pid=0;self.streams=[]
+        self.stdin_data=stdin_data
 
     def __enter__(self):
         if os.name!='nt':raise RuntimeError('SH-29 native verification requires Windows')
@@ -73,7 +74,11 @@ class OwnedProcess:
         self.job=_create_job(self.kernel,(256 if self.native_build else 512)*MIB)
         inherited=[];thread=None
         try:
-            self.streams=[open(os.devnull,'rb'),(self.evidence/'stdout.bin').open('wb'),(self.evidence/'stderr.bin').open('wb')]
+            input_path=os.devnull
+            if self.stdin_data is not None:
+                input_path=self.evidence/'stdin.bin';input_path.write_bytes(self.stdin_data)
+                self.record.update(stdin_bytes=len(self.stdin_data),stdin_sha256=hashlib.sha256(self.stdin_data).hexdigest())
+            self.streams=[open(input_path,'rb'),(self.evidence/'stdout.bin').open('wb'),(self.evidence/'stderr.bin').open('wb')]
             current=_winapi.GetCurrentProcess()
             for stream in self.streams:
                 inherited.append(_winapi.DuplicateHandle(current,msvcrt.get_osfhandle(stream.fileno()),current,0,True,_winapi.DUPLICATE_SAME_ACCESS))
@@ -159,13 +164,14 @@ class Session:
 
     def save(self):write_json(self.output/self.report_filename,self.report)
 
-    def command(self,name,arguments,expected_exit=0,cwd=None,executable=None,timeout=30):
+    def command(self,name,arguments,expected_exit=0,cwd=None,executable=None,timeout=30,stdin=None):
         index=len(self.report['cases']);slug=re.sub(r'[^A-Za-z0-9._-]','_',name)[:56]
         if index%50==0:print('SH29 command',index,name,flush=True)
         dest=self.output/'commands'/f'{index:04d}-{slug}-{hashlib.sha256(name.encode()).hexdigest()[:8]}'
         row={'name':name,'status':'FAIL'};self.report['cases'].append(row)
         try:
-            with OwnedProcess([executable or self.exe,*arguments],cwd or self.cwd,self.env,dest) as process:
+            with OwnedProcess([executable or self.exe,*arguments],cwd or self.cwd,self.env,dest,
+                    stdin_data=None if stdin is None else stdin.encode('utf-8')) as process:
                 code=process.wait(timeout);row['process']=process.record
                 row['exit_code']=code
                 for stream in ('stdout','stderr'):
@@ -342,7 +348,7 @@ def verify_examples(session,root,manifest,resources):
             elif example['mode']=='eval':command=['eval',source.read_text(encoding='utf-8').rstrip('\n')];program=None
             else:raise ValueError('Unknown example mode '+example['mode'])
             result=session.command('run-'+identifier+'-'+case['id'],command,case.get('expected_exit',0),cwd=working,
-                executable=program,timeout=example.get('run_timeout_seconds',5))
+                executable=program,timeout=example.get('run_timeout_seconds',5),stdin=case.get('stdin'))
             assert result['stdout']==case['expected_stdout'] and result['stderr']==case.get('expected_stderr',''),result
             for file in case.get('expected_files',[]):assert contained(working,file['path']).read_bytes()==file['text'].encode('utf-8'),file
             for file in case.get('absent_files',[]):assert not contained(working,file).exists(),file

@@ -564,8 +564,8 @@ class Gui:
                     self.window = row['hwnd']; return True
             return False
         self.wait(find, 'owned associated GUI')
-        self.wait(lambda: all(self.desktop.user.GetDlgItem(self.window, i) for i in (107, 111, 112, 113, 114, 115, 200, 201, 204,207,208)), 'integration controls')
-        self.controls = {i:self.desktop.user.GetDlgItem(self.window, i) for i in (107,111,112,113,114,115,200,201,204,207,208)}
+        self.wait(lambda: all(self.desktop.user.GetDlgItem(self.window, i) for i in (107, 111, 112, 113, 115, 200, 201, 204,207,208)), 'integration controls')
+        self.controls = {i:self.desktop.user.GetDlgItem(self.window, i) for i in (107,111,112,113,115,200,201,204,207,208)}
         if source is not None:self.wait(lambda:self.text(self.controls[200]) == source, 'exact shell-opened source')
 
     def select_tab(self,index,source):
@@ -676,97 +676,6 @@ def validate_new_settings_frames(desktop, owned, before):
     return frames
 
 
-def settings_launch(desktop, gui):
-    existing = desktop.settings_windows()
-    if existing:
-        gui.click(114)
-        gui.wait(lambda:gui.text(gui.controls[204])=='Windows Default apps opened. Choose an application for .p files.', 'Default Apps Shell success')
-        assert any(desktop.user.IsWindow(row['hwnd']) and desktop.user.IsWindowVisible(row['hwnd']) for row in existing), 'existing Settings window is no longer visible'
-        return {'status':'PASS','existing_window_reused':True,'left_open':True,
-                'shell_success_status':gui.text(gui.controls[204]),'chooser_selection_tested':False}
-    before = {row['hwnd'] for row in desktop.windows()}
-    before_processes = set(desktop.settings_process_ids())
-    launched = W.FILETIME(); desktop.kernel.GetSystemTimeAsFileTime(C.byref(launched))
-    launched_at = (launched.dwHighDateTime << 32) | launched.dwLowDateTime
-    gui.click(114)
-    deadline = time.monotonic() + 10
-    owned = None
-    while time.monotonic() < deadline:
-        new = [row for row in desktop.settings_windows() if row['hwnd'] not in before]
-        if len(new) == 1:owned=new[0];break
-        assert len(new) < 2, 'Settings ownership ambiguous; no arbitrary window closure'
-        time.sleep(.05)
-    assert owned, 'Default Apps launch did not expose a uniquely new Settings window'
-    # UWP Settings can ignore frame-close messages on the hosted desktop.
-    # A fallback is permitted only for an exclusively new application process,
-    # never an existing Settings process or the shared ApplicationFrameHost.
-    app_pid = owned['application_pid']; app_handle = None
-    expected_image = Path(os.environ['SystemRoot'])/'ImmersiveControlPanel/SystemSettings.exe'
-    exclusive_host = os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted'
-    def validate_application(handle):
-        if app_pid in before_processes or desktop.kernel.GetProcessId(handle)!=app_pid:
-            raise RuntimeError('refusing cleanup of pre-existing or changed Settings process')
-        if canonical(desktop.image(handle))!=canonical(expected_image):
-            raise RuntimeError('unexpected Settings application image')
-        created=W.FILETIME();exited=W.FILETIME();kernel=W.FILETIME();user=W.FILETIME()
-        if not desktop.kernel.GetProcessTimes(handle,C.byref(created),C.byref(exited),C.byref(kernel),C.byref(user)):
-            raise RuntimeError('Settings creation time unavailable')
-        created_at=(created.dwHighDateTime << 32) | created.dwLowDateTime
-        if created_at < launched_at:raise RuntimeError('Settings process predates the test launch')
-        validate_new_settings_frames(desktop, owned, before)
-        return created_at
-    created_at = None
-    if exclusive_host and app_pid not in before_processes:
-        app_handle = desktop.kernel.OpenProcess(0x101001,False,app_pid)
-        if app_handle:
-            try:created_at=validate_application(app_handle)
-            except BaseException:
-                desktop.kernel.CloseHandle(app_handle);raise
-    def force_close():
-        if not app_handle or not exclusive_host:raise RuntimeError('Settings fallback requires an exclusive hosted desktop')
-        # The retained handle names the original application process even if a
-        # numeric PID is later reused. Never open/terminate the frame's PID.
-        state=desktop.kernel.WaitForSingleObject(app_handle,0)
-        terminated=False
-        if state==258:
-            try:
-                validate_application(app_handle)
-                if desktop.kernel.TerminateProcess(app_handle,1):terminated=True
-                elif desktop.kernel.WaitForSingleObject(app_handle,0)!=0:
-                    raise RuntimeError('owned Settings process cleanup failed')
-            except BaseException:
-                # Natural shutdown may win the race with validation/termination.
-                # A signaled retained handle is sufficient here; the caller
-                # still requires the frame to disappear before reporting PASS.
-                if desktop.kernel.WaitForSingleObject(app_handle,0)!=0:raise
-        elif state!=0:raise RuntimeError('Settings process state unavailable')
-        if desktop.kernel.WaitForSingleObject(app_handle,5000)!=0:raise RuntimeError('owned Settings process cleanup timed out')
-        if desktop.user.IsWindow(owned['hwnd']) and desktop.pid(owned['hwnd'])==owned['pid']:
-            desktop.user.PostMessageW(owned['hwnd'],274,61536,0)
-        return {'forced_owned_settings_cleanup':terminated,'settings_process_cleanup_fallback':True,'application_pid':app_pid,
-                'application_image':str(expected_image),'application_pid_absent_before_launch':True,
-                'exclusive_github_hosted_desktop':True,'launch_filetime':launched_at,'application_creation_filetime':created_at,
-                'preexisting_settings_process_ids':sorted(before_processes),'shared_frame_host_terminated':False}
-    try:
-        try:
-            gui.wait(lambda:gui.text(gui.controls[204])=='Windows Default apps opened. Choose an application for .p files.', 'Default Apps Shell success')
-        finally:
-            cleanup = close_owned_settings_window(desktop, owned, force_close=force_close if app_handle else None)
-            # Closing the original CoreWindow is insufficient if activation
-            # reparented it into a still-visible application frame. Close only
-            # additional roots belonging to the same proven-new application.
-            remaining = [row for row in desktop.settings_windows() if row['application_pid'] == app_pid]
-            closed_frames = []
-            for frame in remaining:
-                validate_new_settings_frames(desktop, owned, before)
-                closed_frames.append({**frame, **close_owned_settings_window(
-                    desktop, frame, timeout=5, force_close=force_close if app_handle else None)})
-            assert not [row for row in desktop.settings_windows() if row['application_pid'] == app_pid], 'owned Settings application still has a visible frame'
-            cleanup['additional_owned_frames_closed'] = closed_frames
-            cleanup['no_owned_visible_frames_remain'] = True
-    finally:
-        if app_handle:desktop.kernel.CloseHandle(app_handle)
-    return {'status':'PASS','new_window':owned,**cleanup,'chooser_selection_tested':False}
 
 
 class HelperTests(unittest.TestCase):
@@ -1252,7 +1161,8 @@ def run(executable, output):
             raise AssertionError('unnamed Reveal did not select the actual saved recovery file')
         assert 'Reveal unnamed' not in unnamed.text(unnamed.controls[201]), 'Reveal executed source'
         report['checks']['unnamed_reveal_autosaves']={'status':'PASS','path':str(saved),'source_utf8_exact':True,'explorer':selected,'no_save_dialog':True,'no_execution':True}
-        report['checks']['default_apps_launch']=settings_launch(desktop,unnamed)
+        assert not desktop.user.GetDlgItem(unnamed.window,114), 'Default Apps button remains exposed'
+        report['checks']['default_apps_button_absent']={'status':'PASS'}
         assert_choice_unchanged()
         assert os.environ.get('LOCALAPPDATA')==original_appdata
         assert report['compiler_sha256']==hashlib.sha256(executable.read_bytes()).hexdigest()

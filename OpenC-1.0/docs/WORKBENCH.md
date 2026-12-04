@@ -80,6 +80,10 @@ The plain-text editor adds syntax colors and a line-number gutter. Saved files
 remain UTF-8 source, never rich text. The status bar shows the current operation,
 a separator and contextual guidance, plus line/column and UTF-8 indicators.
 Tabs keep independent text, selection, scroll position and undo history.
+Tab close glyphs are deliberately small, with larger unchanged click targets.
+Precision touchpad deltas accumulate in both directions instead of being
+dropped or treated as full pages. Editor coloring is cached ahead of the visible
+region and deferred during scrolling/scrollbar capture so it does not fight navigation.
 
 Output retains compiler and run output. REPL retains its own evaluation input
 and results, with a command field shown only in that view. Program is the live
@@ -155,8 +159,8 @@ handler, and confirms when `.p` files will open with this binary. It does not
 open Settings. Enabling sets the ordinary per-user `.p` association directly,
 including replacing an ordinary legacy default. Registration alone preserves
 another default. A protected Windows UserChoice can still take precedence;
-the editor reports that case accurately. **Default Apps** and the explicit
-second command open Windows Settings for that separate choice. Keep the
+the editor reports that case accurately. The explicit second command opens
+Windows Settings for that separate choice; there is no Default Apps toolbar button. Keep the
 binary at the registered location, and register it again after moving it.
 
 The association button reflects Windows' current state: **Disable .p opening**

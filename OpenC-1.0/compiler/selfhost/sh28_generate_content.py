@@ -64,9 +64,9 @@ Windows integration
   tree, closable tabs, inline Find, settings and draggable/keyboard splitters.
   Output keeps build/run logs; REPL keeps evaluation input/results; Program
   accepts interactive child input. F2 selects Program or returns to the editor.
-  The graphical editor provides registration and default-app controls too.
+  The graphical editor provides direct per-user registration controls.
   Enable .p opening registers directly and verifies the active handler without
-  opening Settings. Default Apps is a separate, explicit action.
+  opening Settings. Use associate --default only to open Windows Settings.
   The button reads Windows' state and changes to Disable .p opening when active.
   Disable restores the recorded previous ordinary default, or releases only
   OpenC's default if none was recorded, plus its own automatic candidate entries.

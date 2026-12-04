@@ -59,14 +59,13 @@
         11,
         12,
         13,
-        14,
         15,
         16
       ],
       "function": "sh28_gui_action",
       "key_codes": [],
       "source": "compiler/selfhost/source/sh28_gui.p",
-      "tokens_sha256": "e981f1ae084dc503fa77ec963cc57916366e6049c921110266358692d9181d6e"
+      "tokens_sha256": "24a0d245e01f5f1e2c554ad91882547350b086fd26b7a03c9f8fe83215d3b4ca"
     },
     {
       "actions": [],

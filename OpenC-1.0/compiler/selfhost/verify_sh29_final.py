@@ -168,6 +168,8 @@ def main(milestone="SH-29") -> int:
              "--output", output / "design-v1", timeout=180)
         gate("design-v1-repaint", HERE / "verify_sh31_repaint.py", "--executable", compiler,
              "--output", output / "repaint", timeout=180)
+        gate("design-v1-scroll", HERE / "verify_sh31_scroll.py", "--executable", compiler,
+             "--output", output / "scroll", timeout=180)
         gate("windows-integration", HERE / "verify_sh28_windows_integration.py", "--executable", compiler,
              "--output", output / "windows", timeout=300)
         if source_inventory(ROOT)["fingerprint"] != frozen["fingerprint"]:
