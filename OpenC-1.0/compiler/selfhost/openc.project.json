@@ -308,6 +308,7 @@
       "source/sh28_flow_initialization.p",
       "source/sh28_windows_compat_backend.p",
       "source/sh28_shell.p",
+      "source/sh28_shell_view.p",
       "source/sh29_docs.p",
       "source/sh29_docs_gui.p",
       "source/sh29_reference_data.p",

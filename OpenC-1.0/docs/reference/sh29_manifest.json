@@ -11,9 +11,9 @@
   },
   "inputs": [
     {
-      "bytes": 15052,
+      "bytes": 15086,
       "path": "compiler/selfhost/openc.project.json",
-      "sha256": "dde72d0265610f94e626defeeabf8b36dc9eceb13085da71acc9b2d81231dfc9"
+      "sha256": "65621b1e66e99b9ae766f74d97e47173efb22c15f608b627cb97ca95975ed935"
     },
     {
       "bytes": 19446,
@@ -251,9 +251,9 @@
       "sha256": "5db6551825fafcc5632df8c858b649ed8e5694a5f021df703ce75996c3348ec6"
     },
     {
-      "bytes": 36668,
+      "bytes": 39151,
       "path": "compiler/selfhost/source/sh28_gui.p",
-      "sha256": "c8e72071f04aa20554ffd84a5ad344062e426dca063bb6ecfb5812b25fabb18c"
+      "sha256": "beba5e7598846ea7ed1d9b954d3c9e296c8040f49cf07ebf95545bb359882119"
     },
     {
       "bytes": 16770,
@@ -281,14 +281,14 @@
       "sha256": "73f9db3deadeb3e32e9ae17726f054d9a05f5b21f8660c50d5bea6e881946cf7"
     },
     {
-      "bytes": 15741,
+      "bytes": 16209,
       "path": "compiler/selfhost/source/sh29_docs.p",
-      "sha256": "70999dc5bc15997950e21a512b30f61945c1ed345679c35bb54b84f54c14b8a4"
+      "sha256": "92f5484f71344deabcab914c509a5d93e49d68aff8a01fc9a815066d1382edb3"
     },
     {
-      "bytes": 15332,
+      "bytes": 15549,
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "sha256": "4b155ec49a239526779635b8fbdf923c8c97d0ebde6dd294eabeae5015761a48"
+      "sha256": "ac2f68bcf226ef72c46400aef65af54e5cfa42a01bd8ab5ae3dee91c7c543a4f"
     },
     {
       "bytes": 8460,
@@ -333,7 +333,7 @@
     {
       "bytes": 33030,
       "path": "docs/reference/sh29_commands.json",
-      "sha256": "1f7f3044e9c19c0efd313b611f4c6cd358a546aaaea9489334f77ca438639cd8"
+      "sha256": "ed661f6caebbae8effa7232b28d363d7c7ed33d286619bc940abb1a324da4e12"
     },
     {
       "bytes": 741,
@@ -1218,7 +1218,7 @@
     {
       "bytes": 27059,
       "path": "docs/reference/sh29_command_validation.json",
-      "sha256": "fb48c713780ba485e5a90060a4ec723f8320fc047bb7f047c7b99ff4a937d65f"
+      "sha256": "69abc93f409b6592836cc1b87ebb418fb070eda441685e7ed3f598937aea3882"
     },
     {
       "bytes": 206653,

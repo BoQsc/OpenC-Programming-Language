@@ -605,6 +605,7 @@
       "compiler/selfhost/source/sh28_session.p",
       "compiler/selfhost/source/sh28_session_remap.p",
       "compiler/selfhost/source/sh28_shell.p",
+      "compiler/selfhost/source/sh28_shell_view.p",
       "compiler/selfhost/source/sh28_templates.p",
       "compiler/selfhost/source/sh28_terminal.p",
       "compiler/selfhost/source/sh28_terminal_control.p",

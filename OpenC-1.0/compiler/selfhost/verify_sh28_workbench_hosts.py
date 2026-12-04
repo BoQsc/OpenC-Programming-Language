@@ -47,6 +47,7 @@ unsafe bool sh28_source_has_entry(text source) { return true; }
 // Explorer. verify_sh28_windows_integration.py exercises the real helpers
 // through the complete shipping binary, including registry cleanup.
 unsafe bool sh28_shell_reveal(text path) { return false; }
+unsafe bool sh28_shell_view_select(text path) { return false; }
 unsafe bool sh28_shell_register(text executable) { return false; }
 unsafe bool sh28_shell_enable(text executable) { return false; }
 unsafe bool sh28_shell_is_default(text executable) { return false; }

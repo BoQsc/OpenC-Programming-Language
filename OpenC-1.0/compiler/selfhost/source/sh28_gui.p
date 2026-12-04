@@ -15,6 +15,8 @@ struct Sh28Gui {
     usize terminal_generation; usize browser_selection; usize high_surrogate;
     bool editor_valid; bool showing_diagnostics;
     usize association_check; bool association_enabled;
+    Sh28Bytes reveal_path; usize reveal_started; usize reveal_next; bool reveal_pending;
+    usize reveal_generation; usize reveal_selected_at;
     bool reference; ptr byte topic_map; usize topic_count;
     ptr byte reference_history; usize reference_count; usize reference_at;
     ptr byte reference_links; usize reference_link_count; usize reference_link_selection;
@@ -207,8 +209,41 @@ unsafe bool sh28_gui_copy_path(ref Sh28Host h, ref Sh28Gui g, text path) {
     }
     sh28_platform_library_close(kernel); sh28_platform_library_close(user); return copied;
 }
+unsafe void sh28_gui_reveal_tick(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g) {
+    if !g.reveal_pending || w.quit { return; }
+    usize now = sh28_os(h, 27, 0, 0, 0, 0, 0, 0);
+    if now - g.reveal_started >= 4000 {
+        g.reveal_pending = false; sh28_status(w, "Could not select file in Explorer"); return;
+    }
+    if now < g.reveal_next { return; }
+    g.reveal_next = now + 50;
+    usize generation = g.reveal_generation;
+    // Shell COM calls may reenter the window callback. Keep this pass's path
+    // alive independently and never finish a request superseded during COM.
+    Sh28Bytes path = sh28_bytes(g.reveal_path.length);
+    sh28_set(path, sh28_view(g.reveal_path));
+    bool selected = sh28_shell_view_select(sh28_view(path)); sh28_free(path);
+    if generation != g.reveal_generation || !g.reveal_pending || w.quit { return; }
+    if selected {
+        usize confirmed = sh28_os(h, 27, 0, 0, 0, 0, 0, 0);
+        if g.reveal_selected_at == 0 { g.reveal_selected_at = confirmed; }
+        else if confirmed - g.reveal_selected_at >= 150 {
+            g.reveal_pending = false; sh28_status(w, "Showing file in Explorer");
+        }
+    } else {
+        g.reveal_selected_at = 0;
+        if sh28_os(h, 27, 0, 0, 0, 0, 0, 0) - g.reveal_started >= 4000 {
+            g.reveal_pending = false; sh28_status(w, "Could not select file in Explorer");
+        }
+    }
+}
 unsafe void sh28_gui_action(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, usize action) {
     if g.reference { sh29_gui_action(h, w, g, action); return; }
+    usize reveal_generation = g.reveal_generation;
+    if action == 11 || action == 15 {
+        g.reveal_generation = g.reveal_generation + 1; reveal_generation = g.reveal_generation;
+        g.reveal_pending = false;
+    }
     sh28_gui_sync_editor(h, w, g);
     if !g.editor_valid && (action == 2 || action == 6 || action == 7 || action == 8 || action == 10) { return; }
     if action == 0 { if sh28_gui_discard(h, w, g) { sh28_new(w.document); sh28_gui_show_editor(h, w, g); } }
@@ -233,8 +268,16 @@ unsafe void sh28_gui_action(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, 
                 if sh28_gui_copy_path(h, g, sh28_view(w.document.path)) { sh28_status(w, "File location copied to clipboard"); }
                 else { sh28_status(w, "Could not copy file location; clipboard may be busy"); }
             } else {
-                if sh28_shell_reveal(sh28_view(w.document.path)) { sh28_status(w, "Showing file in Explorer"); }
-                else { sh28_status(w, "Could not show file in Explorer"); }
+                Sh28Bytes path = sh28_bytes(32768); sh28_set(path, sh28_view(w.document.path));
+                bool opened = sh28_shell_reveal(sh28_view(path));
+                if reveal_generation == g.reveal_generation && !w.quit {
+                    if opened && sh28_set(g.reveal_path, sh28_view(path)) {
+                        g.reveal_started = sh28_os(h, 27, 0, 0, 0, 0, 0, 0);
+                        g.reveal_next = g.reveal_started; g.reveal_pending = true; g.reveal_selected_at = 0;
+                        sh28_status(w, "Opening file in Explorer...");
+                    } else { sh28_status(w, "Could not show file in Explorer"); }
+                }
+                sh28_free(path);
             }
         }
     }
@@ -389,6 +432,7 @@ unsafe i32 sh28_gui_open_command(text initial_path) {
     Sh28Gui g = Sh28Gui{window = 0, editor = 0, terminal = 0, command = 0, browser = 0, status_window = 0, command_label = 0, guide = 0,
         buttons = memory.alloc(136), message = memory.alloc(48), edit_text = sh28_bytes(2097154), terminal_text = sh28_bytes(262144),
         width = 0, height = 0, dpi = 0, font = 0, revision = 0, terminal_generation = 0, browser_selection = ~cast(usize, 0), high_surrogate = 0, editor_valid = true, showing_diagnostics = false, association_check = 0, association_enabled = false,
+        reveal_path = sh28_bytes(32768), reveal_started = 0, reveal_next = 0, reveal_pending = false, reveal_generation = 0, reveal_selected_at = 0,
         reference = false, topic_map = null, topic_count = 0, reference_history = null, reference_count = 0, reference_at = 0,
         reference_links = null, reference_link_count = 0, reference_link_selection = ~cast(usize, 0)};
     ptr byte callback_context = memory.alloc(24);
@@ -463,6 +507,7 @@ unsafe i32 sh28_gui_open_command(text initial_path) {
         bool was_building = w.building;
         sh28_gui_sync_editor(h, w, g); sh28_workbench_tick(h, w); sh28_gui_layout(h, w, g);
         sh28_gui_association_refresh(h,g,false);
+        sh28_gui_reveal_tick(h, w, g);
         if was_building && !w.building && !w.program.running && w.program.exit_code != 0 && w.diagnostics.length > 0 { g.showing_diagnostics = true; g.terminal_generation = 0; }
         if w.focus==1 {sh28_os(h,43,g.terminal,0,0,0,0,0);w.focus=0;}
         if g.terminal_generation != w.terminal.generation {
@@ -506,7 +551,7 @@ unsafe i32 sh28_gui_open_command(text initial_path) {
         sh28_os(h, 90, 0, 0, 8, 1279, 4, 0);
     }
     sh28_os(h, 41, g.window, 0, 0, 0, 0, 0); if g.font != 0 { sh28_os(h, 61, g.font, 0, 0, 0, 0, 0); }
-    memory.free(callback_context); sh28_workbench_free(h, w); sh28_free(g.edit_text); sh28_free(g.terminal_text); memory.free(g.buttons); memory.free(g.message); sh28_host_free(h);
+    memory.free(callback_context); sh28_workbench_free(h, w); sh28_free(g.edit_text); sh28_free(g.terminal_text); sh28_free(g.reveal_path); memory.free(g.buttons); memory.free(g.message); sh28_host_free(h);
     if !initialized {return 1;}return 0;
 }
 

@@ -85,9 +85,9 @@ unsafe void sh29_gui_show(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, us
 }
 unsafe void sh29_gui_filter(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, text query) {
     sh28_os(h, 34, g.browser, 388, 0, 0, 0, 0); g.topic_count = 0;
-    text index = sh29_index(); usize row = 0;
-    while row < 4096 && text.byte_length(sh29_line(index, row)) > 0 {
-        text entry = sh29_line(index, row);
+    text index = sh29_index(); usize row = 0; usize at = 0;
+    while row < 4096 && at < text.byte_length(index) {
+        text entry = sh29_next_line(index, at); if text.byte_length(entry) == 0 { break; }
         if sh29_match(entry, query) {
             Sh28Bytes label = sh28_bytes(4096); sh28_put(label, sh29_field(entry, 0)); sh28_put(label, "  "); sh28_put(label, sh29_field(entry, 1));
             Sh28Bytes wide = sh28_wide(sh28_view(label)); sh28_os(h, 34, g.browser, 384, 0, sh28_address(wide.data), 0, 0); sh28_free(wide); sh28_free(label);
@@ -145,6 +145,7 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
     Sh28Gui g = Sh28Gui{window = 0, editor = 0, terminal = 0, command = 0, browser = 0, status_window = 0, command_label = 0, guide = 0,
         buttons = memory.alloc(128), message = memory.alloc(48), edit_text = sh28_bytes(2097154), terminal_text = sh28_bytes(4096),
         width = 0, height = 0, dpi = 0, font = 0, revision = 0, terminal_generation = 0, browser_selection = ~cast(usize, 0), high_surrogate = 0, editor_valid = true, showing_diagnostics = false, association_check = 0, association_enabled = false,
+        reveal_path = sh28_bytes(0), reveal_started = 0, reveal_next = 0, reveal_pending = false, reveal_generation = 0, reveal_selected_at = 0,
         reference = true, topic_map = memory.alloc(32768), topic_count = 0, reference_history = memory.alloc(512), reference_count = 0, reference_at = 0,
         reference_links = memory.alloc(4096), reference_link_count = 0, reference_link_selection = ~cast(usize, 0)};
     sh28_workbench_zero(g.buttons, 128); sh28_workbench_zero(g.reference_history, 512);
@@ -190,6 +191,6 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
         sh29_gui_layout(h, g); sh28_os(h, 90, 0, 0, 16, 1279, 4, 0);
     }
     sh28_os(h, 41, g.window, 0, 0, 0, 0, 0); if g.font != 0 { sh28_os(h, 61, g.font, 0, 0, 0, 0, 0); }
-    memory.free(context); memory.free(g.topic_map); memory.free(g.reference_history); memory.free(g.reference_links); sh28_free(g.edit_text); sh28_free(g.terminal_text); memory.free(g.buttons); memory.free(g.message);
+    memory.free(context); memory.free(g.topic_map); memory.free(g.reference_history); memory.free(g.reference_links); sh28_free(g.edit_text); sh28_free(g.terminal_text); sh28_free(g.reveal_path); memory.free(g.buttons); memory.free(g.message);
     sh28_workbench_free(h, w); sh28_host_free(h); if !initialized { return 1; } return 0;
 }

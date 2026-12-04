@@ -19,6 +19,15 @@ unsafe text sh29_line(text value, usize number) {
         } at = at + 1;
     } return "";
 }
+// Advance through sequential rows without rescanning the preceding bytes.
+unsafe text sh29_next_line(text value, ref usize at) {
+    usize size = text.byte_length(value); if at >= size { return ""; }
+    usize start = at;
+    while at < size && byte_at_or_zero(value, at) != 10 { at = at + 1; }
+    text line = project_slice(value, start, at - start);
+    if at < size { at = at + 1; }
+    return line;
+}
 unsafe text sh29_field(text value, usize number) {
     usize start = 0; usize field = 0; usize at = 0; usize size = text.byte_length(value);
     while at <= size {
@@ -69,9 +78,9 @@ unsafe bool sh29_contains(text value, text query) {
 unsafe text sh29_index() { return sh29_resource("@openc/docs/index.tsv"); }
 unsafe text sh29_examples() { return sh29_resource("@openc/docs/examples/index.tsv"); }
 unsafe usize sh29_topic(text name) {
-    text index = sh29_index(); usize row = 0;
-    while text.byte_length(sh29_line(index, row)) > 0 {
-        text entry = sh29_line(index, row);
+    text index = sh29_index(); usize row = 0; usize at = 0;
+    while at < text.byte_length(index) {
+        text entry = sh29_next_line(index, at); if text.byte_length(entry) == 0 { break; }
         if sh29_field(entry, 0) == name || sh29_field(entry, 2) == name { return row; }
         row = row + 1;
     } return 4096;
@@ -108,12 +117,12 @@ unsafe text sh29_topic_body(text entry) {
 unsafe void sh29_list(ref Sh28Bytes output, text query) {
     sh28_put(output, "OpenC reference - capabilities, language, APIs and tools\n");
     sh28_put(output, "Read: openc docs TOPIC | Search: openc docs --search TEXT | Window: openc docs --gui\n\n");
-    text index = sh29_index(); usize row = 0; usize found = 0;
-    while text.byte_length(sh29_line(index, row)) > 0 {
-        text entry = sh29_line(index, row);
+    text index = sh29_index(); usize at = 0; usize found = 0;
+    while at < text.byte_length(index) {
+        text entry = sh29_next_line(index, at); if text.byte_length(entry) == 0 { break; }
         if sh29_match(entry, query) {
             sh28_put(output, sh29_field(entry, 0)); sh28_put(output, "\t"); sh28_put(output, sh29_field(entry, 1)); sh28_put(output, "\n"); found = found + 1;
-        } row = row + 1;
+        }
     }
     if found == 0 { sh28_put(output, "No matching reference topics.\n"); }
     sh28_put(output, "\nExamples: openc docs --examples | openc docs --open-example ID\n");
