@@ -1,0 +1,125 @@
+11. Arrays, slices, bytes, and text
+===================================
+Source: standard/core/OpenC_Core_Current.md#11-arrays-slices-bytes-and-text
+
+11. Arrays, slices, bytes, and text
+
+[anchor:OPENC-ARRAY-DECL-001]
+### OPENC-ARRAY-DECL-001 — Array length is attached to the type
+
+C-style declarations such as i32 values[4]; are not OpenC syntax.
+
+[anchor:OPENC-ARRAY-INIT-001]
+### OPENC-ARRAY-INIT-001 — Fixed array initialization supplies exactly its positive length
+
+A fixed array length shall be a compile-time positive usize value. An array initializer supplies exactly that many compatible values. Partial implicit zero/default filling is not part of Core Candidate 2.
+
+[anchor:OPENC-ARRAY-INDEX-001]
+### OPENC-ARRAY-INDEX-001 — Fixed array indexing is checked
+
+A statically known out-of-bounds index is a diagnostic. A dynamic out-of-bounds index produces a defined checked failure.
+
+[anchor:OPENC-ARRAY-LENGTH-001]
+### OPENC-ARRAY-LENGTH-001 — Arrays expose .length
+
+For T[N], .length has type usize and value N.
+
+[anchor:OPENC-ARRAY-COPY-001]
+### OPENC-ARRAY-COPY-001 — Copyability follows the element type
+
+A fixed array is copyable only when its element type is copyable.
+
+[anchor:OPENC-SLICE-BOUNDED-001]
+### OPENC-SLICE-BOUNDED-001 — A slice carries start, length, provenance, lifetime, and mutability
+
+A slice is a non-owning bounded view over a contiguous live array or compatible provider region. Its abstract state includes element type, start, length, provenance, owner lifetime, and mutable/read-only capability. It is not a raw pointer and never silently loses its bounds.
+
+[anchor:OPENC-SLICE-LENGTH-001]
+### OPENC-SLICE-LENGTH-001 — Slices expose .length
+
+The property is read-only and has type usize.
+
+[anchor:OPENC-SLICE-FROMARRAY-001]
+### OPENC-SLICE-FROMARRAY-001 — Array-to-slice conversion creates a checked borrow
+
+A mutable array lvalue may form T[]; a const array or read-only view forms const T[]. The slice borrow lasts through its final use or declared escape bound. Temporary array values do not create escaping slices.
+
+[anchor:OPENC-SLICE-MUTATE-001]
+### OPENC-SLICE-MUTATE-001 — Only a mutable slice may assign elements
+
+T[] permits element assignment when borrow rules allow it. const T[] permits reads only. A mutable slice converts to a read-only slice without changing extent or lifetime; the reverse conversion is invalid.
+
+[anchor:OPENC-SLICE-RANGE-001]
+### OPENC-SLICE-RANGE-001 — Slice ranges are inclusive-exclusive and borrow the selected extent
+
+values[start..end] denotes the elements with indices start through end - 1. Both endpoints are checked against 0..values.length, and start <= end is required. The result retains provenance, owner lifetime, and constness.
+
+[anchor:OPENC-SLICE-ALIAS-001]
+### OPENC-SLICE-ALIAS-001 — Slice aliases obey the ordinary borrow exclusivity model
+
+Multiple read-only slices may overlap. A mutable slice requires exclusive mutable access to its extent. A mutable slice and any overlapping mutable or read-only borrow cannot coexist unless the compiler proves the extents disjoint under OPENC-SLICE-DISJOINT-001.
+
+[anchor:OPENC-ARRAY-NODECAY-001]
+### OPENC-ARRAY-NODECAY-001 — Arrays and slices do not become raw pointers implicitly
+
+Conversion to ptr T requires an unsafe explicit operation and does not transfer safe bounds information.
+
+[anchor:OPENC-BYTE-ARITH-001]
+### OPENC-BYTE-ARITH-001 — Byte arithmetic is explicit
+
+byte supports equality and bitwise operators. Arithmetic uses an explicit cast to an integer type and back.
+
+[anchor:OPENC-TEXT-LENGTH-001]
+### OPENC-TEXT-LENGTH-001 — Text .length counts Unicode scalar values
+
+For text value, value.length has type usize and reports the number of Unicode scalar values. Core defines no byte-length property because byte length depends on an explicit encoding contract outside the abstract text value.
+
+[anchor:OPENC-TEXT-NOINDEX-001]
+### OPENC-TEXT-NOINDEX-001 — Core text has no direct numeric indexing or slicing
+
+text[index] and numeric text ranges are not Core Candidate 2 operations. Their unit would be ambiguous across scalar values, grapheme clusters, and encodings. Hosted text APIs may provide explicit scalar iteration and encoding-aware operations under named contracts.
+
+[anchor:OPENC-TEXT-CONVERT-001]
+### OPENC-TEXT-CONVERT-001 — Text and bytes cross only through explicit encoding operations
+
+There is no implicit conversion between text, byte, byte[N], or byte slices. Encoding and decoding are library operations that name an encoding and define invalid-input behavior.
+
+[anchor:OPENC-SLICE-RANGE-EMPTY-001]
+### OPENC-SLICE-RANGE-EMPTY-001 — Empty ranges are valid
+
+A range with start == end produces a zero-length slice positioned at that boundary. A one-past boundary is valid only for an empty slice endpoint and is never dereferenceable.
+
+[anchor:OPENC-SLICE-RANGE-DEFAULT-001]
+### OPENC-SLICE-RANGE-DEFAULT-001 — Omitted slice endpoints have fixed meanings
+
+In values[..end], the start is zero. In values[start..], the end is values.length. In values[..], the complete extent is selected. Endpoint expressions evaluate left-to-right before bounds validation.
+
+[anchor:OPENC-SLICE-DISJOINT-001]
+### OPENC-SLICE-DISJOINT-001 — Proven disjoint mutable slices may coexist
+
+Two mutable slice borrows may coexist only when the compiler proves their viewed ranges do not overlap for their complete active lifetimes.
+
+[anchor:OPENC-TEXT-EQUALITY-001]
+### OPENC-TEXT-EQUALITY-001 — Text equality compares exact scalar sequences
+
+Two text values are equal only when they contain the same number of Unicode scalar values and each scalar is equal at the same position. Equality does not normalize, case-fold, or compare encoded byte sequences.
+
+[anchor:OPENC-TEXT-COPY-001]
+### OPENC-TEXT-COPY-001 — Text is an ordinary immutable value
+
+Assignment, parameter passing, and return copy the abstract text value. Implementations may share immutable storage internally, but observable lifetime and equality shall match value semantics.
+
+[anchor:OPENC-BYTE-DISTINCT-001]
+### OPENC-BYTE-DISTINCT-001 — Byte is a distinct eight-bit raw-data type
+
+byte has exactly 256 values but is not implicitly interchangeable with u8, integer text code points, or character data. Checked casts may cross the numeric boundary when values are representable.
+
+[anchor:OPENC-SLICE-COPY-001]
+### OPENC-SLICE-COPY-001 — Copying a slice creates another borrow view
+
+Copying a read-only slice creates another read borrow with the same extent and lifetime. Copying a mutable slice is permitted only when the resulting simultaneous borrow state remains valid; otherwise the copy is rejected as an alias conflict.
+
+[anchor:OPENC-SLICE-ESCAPE-001]
+### OPENC-SLICE-ESCAPE-001 — A slice cannot outlive its owner
+
+Returning, storing, or publishing a slice is valid only when the owner lifetime outlives the destination lifetime. A slice to a local array or constructed local object cannot escape that local lifetime.

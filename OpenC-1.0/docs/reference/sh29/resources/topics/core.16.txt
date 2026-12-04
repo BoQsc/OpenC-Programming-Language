@@ -1,0 +1,56 @@
+16. Diagnostics, rule identity, and validation
+==============================================
+Source: standard/core/OpenC_Core_Current.md#16-diagnostics-rule-identity-and-validation
+
+16. Diagnostics, rule identity, and validation
+
+[anchor:OPENC-DIAG-STRUCTURE-001]
+### OPENC-DIAG-STRUCTURE-001 — Every diagnostic has stable structured identity
+
+A machine-readable diagnostic contains schema version, primary rule ID, phase, category, severity, message, primary source span, zero or more related spans, and optional help/trace data. Human wording may improve without changing the stable identity fields.
+
+[anchor:OPENC-DIAG-QUALITY-001]
+### OPENC-DIAG-QUALITY-001 — A diagnostic explains the violated contract and relevant state
+
+A diagnostic identifies what was invalid, the declaration or operation that established the rule, and the flow/ownership/provenance locations needed to understand it. Suggested fixes are included only when they preserve the programmer's likely intent and are mechanically safe.
+
+[anchor:OPENC-DIAG-MACHINE-001]
+### OPENC-DIAG-MACHINE-001 — Machine-readable diagnostics are a required interface
+
+An implementation claiming Core Tooling support emits diagnostics in the normative versioned schema. Editors, fixtures, and conformance tools use structured fields rather than scraping human terminal text.
+
+[anchor:OPENC-DIAG-TRACE-001]
+### OPENC-DIAG-TRACE-001 — Diagnostics preserve original and transformed source traceability
+
+When a diagnostic originates in generated, expanded, or transformed source, it reports both the compiler-visible location and the user-authored origin chain. Core source processing does not hide the source unit where a declaration entered a logical module.
+
+
+[anchor:OPENC-DIAG-SPAN-001]
+### OPENC-DIAG-SPAN-001 — Machine-readable source spans use portable coordinates
+
+A source span is half-open and records a 1-based logical line, a 1-based Unicode-scalar column, a 0-based UTF-8 byte offset, and a UTF-8 byte length. A tab counts as one source scalar for the normative column; visual display width is UI-only. An initial BOM removed by OPENC-SOURCE-BOM-001 contributes no position. Related and expansion spans use the same coordinate system.
+
+[anchor:OPENC-DIAG-PHASE-001]
+### OPENC-DIAG-PHASE-001 — Core diagnostics use one stable phase taxonomy
+
+The Core phases are: source, lexical, syntax, declaration, name, type, constant, flow, ownership, borrow, unsafe, target, and runtime. A rejection fixture names one expected primary phase and rule ID.
+
+[anchor:OPENC-DIAG-SEVERITY-001]
+### OPENC-DIAG-SEVERITY-001 — Core distinguishes errors, warnings, notes, and help
+
+An error rejects the current compilation or reports a runtime checked failure. A warning does not change plain Core validity unless a selected validation overlay elevates it. note and help entries support one primary diagnostic and never replace its rule identity.
+
+[anchor:OPENC-DIAG-PRIMARY-001]
+### OPENC-DIAG-PRIMARY-001 — One primary rule identifies each rejection
+
+When one source defect violates several consequences, the implementation selects the earliest causal rule in the defined compilation phase order as primary and reports dependent violations as related diagnostics. Conformance tests rely on the primary identity, not wording order.
+
+[anchor:OPENC-GRAMMAR-AUTHORITY-001]
+### OPENC-GRAMMAR-AUTHORITY-001 — Normative EBNF is the only source-structure authority
+
+Lexical rules define tokens, the normative EBNF defines source structure, and prose defines semantic validity of parsed structures. Prose shall not introduce syntax absent from EBNF. Any disagreement is a specification defect, not implementation discretion.
+
+[anchor:OPENC-GRAMMAR-COVERAGE-001]
+### OPENC-GRAMMAR-COVERAGE-001 — Every grammar production has conformance coverage
+
+Before Core 1.0 freeze, every normative production has at least one accepted fixture and every significant rejection boundary has an invalid fixture with expected phase and rule ID. Directional or historical syntax is excluded from normative fixtures.

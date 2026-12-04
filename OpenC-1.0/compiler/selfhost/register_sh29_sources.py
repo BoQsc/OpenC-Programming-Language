@@ -1,0 +1,80 @@
+"""Register SH-29 authoring inputs and generated reference resources for source releases.
+
+--check is read-only. This structural check does not qualify the executable.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def required_paths(root: Path) -> dict[str, set[str]]:
+    groups: dict[str, set[str]] = {"compiler_selfhost": set(), "tools_python": set(),
+                                   "demos": set(), "required_non_source": set()}
+    patterns = (
+        ("compiler_selfhost", "compiler/selfhost/source/sh29*.p"),
+        ("tools_python", "compiler/selfhost/*sh29*.py"),
+        ("tools_python", "scripts/*sh29*.py"),
+        ("tools_python", "scripts/*reference*.py"),
+    )
+    for group, pattern in patterns:
+        groups[group].update(p.relative_to(root).as_posix() for p in root.glob(pattern) if p.is_file())
+    for folder in ("docs/reference", "docs/sh29_examples"):
+        for path in (root / folder).rglob("*"):
+            if path.is_file() and "__pycache__" not in path.parts:
+                group = "demos" if path.suffix == ".p" else "required_non_source"
+                groups[group].add(path.relative_to(root).as_posix())
+    groups["required_non_source"].update(p.relative_to(root).as_posix() for p in root.glob("docs/*.md"))
+    groups["required_non_source"].update(p.relative_to(root).as_posix() for p in root.glob("standard_library/*REFERENCE*.md"))
+    groups["required_non_source"].update(p.relative_to(root).as_posix() for p in root.glob("release/SH29*.json"))
+    return groups
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    root = args.root.resolve(strict=True)
+    groups = required_paths(root)
+    contract_path = root / "SOURCE_COMPLETENESS_CONTRACT.json"
+    contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    plan_path = root / "release/SH21_NATIVE_RELEASE_PLAN.tsv"
+    plan = plan_path.read_text(encoding="utf-8").splitlines()
+    entries = plan[1:]
+    required = set().union(*groups.values())
+    registered_source = {p for members in contract["groups"].values() for p in members}
+    registered_metadata = set(contract["required_non_source"])
+    missing = (required - set(entries)) | (groups["required_non_source"] - registered_metadata)
+    for group, members in groups.items():
+        if group != "required_non_source":
+            missing.update(members - registered_source)
+    empty = sorted(p for p in required if not (root / p).is_file() or not (root / p).stat().st_size)
+    if args.check:
+        report = {"status": "FAIL" if missing or empty else "PASS", "required_paths": len(required),
+                  "missing_registration": sorted(missing), "missing_or_empty": empty,
+                  "runtime_qualification": False}
+        print(json.dumps(report, indent=2))
+        return int(bool(missing or empty))
+    if empty:
+        raise ValueError(f"missing or empty SH-29 authoring inputs: {empty}")
+    for group, members in groups.items():
+        if group == "required_non_source":
+            contract[group] = sorted(registered_metadata | members)
+        else:
+            contract["groups"][group] = sorted(set(contract["groups"][group]) | (members - registered_source))
+            registered_source.update(members)
+    contract_path.write_text(json.dumps(contract, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    entries.extend(sorted(required - set(entries)))
+    plan_path.write_text(f"openc.native_release_plan.v1\t1\t{len(entries)}\n" + "\n".join(entries) + "\n", encoding="utf-8", newline="\n")
+    result = subprocess.run([sys.executable, str(root / "compiler/selfhost/register_sh28_sources.py"), "--root", str(root)], check=False)
+    return result.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

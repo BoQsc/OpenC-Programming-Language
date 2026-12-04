@@ -1,0 +1,102 @@
+15. Unsafe code and safe-wrapper obligations
+============================================
+Source: standard/core/OpenC_Core_Current.md#15-unsafe-code-and-safe-wrapper-obligations
+
+15. Unsafe code and safe-wrapper obligations
+
+[anchor:OPENC-UNSAFE-BOUNDARY-001]
+### OPENC-UNSAFE-BOUNDARY-001 — Unsafe operations are lexically visible
+
+A raw pointer dereference, raw address acquisition, raw pointer arithmetic, unchecked memory operation, reinterpretation, or foreign unchecked call requires an unsafe boundary.
+
+[anchor:OPENC-UNSAFE-LOCAL-001]
+### OPENC-UNSAFE-LOCAL-001 — Unsafe regions are no larger than necessary
+
+Unsafe regions should contain only the low-level operations that require special trust. Unrelated safe work should remain outside the unsafe block.
+
+[anchor:OPENC-UNSAFE-CALL-001]
+### OPENC-UNSAFE-CALL-001 — Unsafe calls require unsafe context
+
+A safe caller shall not invoke an unsafe function without entering an unsafe boundary.
+
+[anchor:OPENC-UNSAFE-CONTRACT-001]
+### OPENC-UNSAFE-CONTRACT-001 — Unsafe preconditions are documented and testable
+
+An exported unsafe function shall state the pointer validity, bounds, alignment, lifetime, aliasing, initialization, and ownership conditions required from the caller.
+
+[anchor:OPENC-CAST-UNCHECKED-INT-001]
+### OPENC-CAST-UNCHECKED-INT-001 — cast_unchecked is a deterministic integer conversion
+
+In OpenC Core Candidate 2, cast_unchecked(integer_type, integer_value) is defined only between fixed or machine integer types and byte. For an N-bit destination, it keeps the low N bits of the source's fixed representation and interprets those bits according to the destination type. This may change the mathematical value and therefore requires unsafe context.
+
+[anchor:OPENC-CAST-UNCHECKED-LIMIT-001]
+### OPENC-CAST-UNCHECKED-LIMIT-001 — Unchecked casts do not cover floating, pointer, enum, or aggregate conversion
+
+Float-to-integer truncation, inexact integer-to-float conversion, floating narrowing, pointer conversion, enum conversion, and aggregate conversion are not silently supplied by cast_unchecked in plain OpenC Core Candidate 2. A dedicated declared operation or future rule is required.
+
+[anchor:OPENC-REINTERPRET-VALUE-001]
+### OPENC-REINTERPRET-VALUE-001 — Value reinterpretation is limited to equal-size bit-complete scalars
+
+reinterpret(T, value) may copy the complete object-representation bits between equal-size fixed integers, machine integers, byte, f32, and f64. Every bit pattern of these destination categories is defined. bool, enum, text, status, optional, slice, struct, resource, safe reference, and storage values are not value-reinterpretation destinations in OpenC Core Candidate 2.
+
+[anchor:OPENC-REINTERPRET-SIZE-001]
+### OPENC-REINTERPRET-SIZE-001 — Value reinterpretation requires equal size
+
+If source and destination value sizes differ, the expression is invalid. Reinterpretation neither truncates nor pads.
+
+[anchor:OPENC-REINTERPRET-PTR-001]
+### OPENC-REINTERPRET-PTR-001 — Raw-pointer reinterpretation preserves address and provenance
+
+reinterpret(ptr U, pointer) may change the raw pointed-to type while preserving the same address, allocation/object provenance, lifetime bound, and constness. It shall not remove pointed-to constness. Dereference under the new pointer type is valid only when alignment, active-object type, byte-access, and target rules separately permit it.
+
+[anchor:OPENC-REINTERPRET-NOLIFETIME-001]
+### OPENC-REINTERPRET-NOLIFETIME-001 — Reinterpretation does not create an object lifetime
+
+Changing bits or a raw pointer's declared target type does not construct an object, initialize storage, legalize an inactive representation, or create unrelated provenance.
+
+[anchor:OPENC-UNSAFE-WRAPPER-001]
+### OPENC-UNSAFE-WRAPPER-001 — Safe wrappers enforce all caller-independent safety conditions
+
+A safe wrapper may contain unsafe operations only when it checks or structurally guarantees every condition necessary for safe callers.
+
+If a caller must uphold a condition that can violate memory or type safety, the wrapper itself is unsafe.
+
+[anchor:OPENC-UNSAFE-FAULT-001]
+### OPENC-UNSAFE-FAULT-001 — Unsafe faults are target-bounded, not arbitrary compiler behavior
+
+An implementation shall document the permitted consequences of invalid unsafe operations for each target and optimization mode.
+
+[anchor:OPENC-UNSAFE-NOASSUME-001]
+### OPENC-UNSAFE-NOASSUME-001 — Assertions and assumptions are distinct
+
+Core Candidate 2 defines no optimizer-assumption operation. Any future assumption facility that can invalidate safety shall be explicit and unsafe.
+
+[anchor:OPENC-UNSAFE-PROVENANCE-001]
+### OPENC-UNSAFE-PROVENANCE-001 — Unsafe pointer use obeys target provenance rules
+
+Unsafe does not permit a pointer to acquire unrelated allocation provenance merely through arithmetic, bit reinterpretation, or integer round-trip.
+
+[anchor:OPENC-UNSAFE-HISTORY-001]
+### OPENC-UNSAFE-HISTORY-001 — Defined effects before an unsafe fault remain defined
+
+An implementation may trap before a physical unsafe fault, but it shall preserve observable safe-code effects completed before the fault under OPENC-EXPR-ORDER-001 and the applicable OPENC-EVAL-* sequencing rules, except where the target itself physically prevents observation.
+
+[anchor:OPENC-UNSAFE-PRECONDITION-001]
+### OPENC-UNSAFE-PRECONDITION-001 — Every unsafe operation has a finite caller obligation
+
+An unsafe operation shall state every condition required for defined behavior: provenance, extent, alignment, lifetime, initialization, constness, aliasing, ownership, and target capability as applicable. Conditions not stated by the operation are not silently imposed on callers.
+
+[anchor:OPENC-SAFE-GUARANTEE-001]
+### OPENC-SAFE-GUARANTEE-001 — Safe Core preserves memory, lifetime, type, and bounds safety
+
+A valid safe Core program does not read uninitialized values, access outside a live object or slice extent, dereference null or invalid raw pointers, use an object after lifetime end, duplicate a unique ownership obligation, violate borrow exclusivity, or reinterpret storage as an unrelated live value. Environmental denial of service and logic correctness remain outside this guarantee unless separately specified.
+
+[anchor:OPENC-SAFE-WRAPPER-001]
+### OPENC-SAFE-WRAPPER-001 — A safe wrapper owns every caller-independent proof obligation
+
+A safe wrapper around unsafe implementation work validates or structurally guarantees every precondition that a safe caller cannot be required to know. If correctness still depends on caller-supplied provenance, alignment, lifetime, initialization, aliasing, or ownership facts, the wrapper is declared unsafe.
+
+[anchor:OPENC-EXTENSION-SAFETY-001]
+### OPENC-EXTENSION-SAFETY-001 — Extensions cannot silently weaken Core safety
+
+An implementation extension may add syntax or capabilities only when declared in active context and conformance records. It shall not make invalid safe Core operations silently valid, reinterpret a Core rule, or remove a required diagnostic while claiming plain Core conformance.

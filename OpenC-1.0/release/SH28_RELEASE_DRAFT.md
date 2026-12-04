@@ -1,6 +1,11 @@
 # OpenC 1.1.0 SH-28 release draft
 
-**Draft implementation candidate. Not published or release-qualified.**
+**Historical pre-publication draft, retained for the SH-28 qualification trail.**
+
+Version 1.1.0 has since been published; see [current publication status](PUBLICATION_STATUS.md)
+for the exact released binary and qualification link. The future-tense and
+pending statements below describe the draft checkpoint, not today's publication
+status. Later source-tree previews require their own qualification.
 
 The candidate adds a single Windows x86-64 compiler/workbench executable with
 native compilation, script execution, expression evaluation, persistent REPL,

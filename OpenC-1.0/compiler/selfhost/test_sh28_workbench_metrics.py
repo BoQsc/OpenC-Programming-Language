@@ -277,9 +277,11 @@ class ProductQualificationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);exe=root/"candidate.exe";exe.write_bytes(b"MZ")
             output=root/"ci"
-            results=[SimpleNamespace(returncode=0,stdout="",stderr="") for _ in range(3)]
-            results.append(SimpleNamespace(returncode=1,stdout="",stderr="AccessDenied injected"))
-            with patch.object(ci.sys,"argv",["verify","--executable",str(exe),"--output",str(output),"--gui","--offline"]), patch.object(ci,"inspect",return_value={"status":"PASS"}), patch.object(ci.subprocess,"run",side_effect=results) as launch, redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            def result(command, **kwargs):
+                if Path(command[1]).name=="verify_sh28_workbench_copyalone.py":
+                    return SimpleNamespace(returncode=1,stdout="",stderr="AccessDenied injected")
+                return SimpleNamespace(returncode=0,stdout="",stderr="")
+            with patch.object(ci.sys,"argv",["verify","--executable",str(exe),"--output",str(output),"--gui","--offline"]), patch.object(ci,"inspect",return_value={"status":"PASS"}), patch.object(ci.subprocess,"run",side_effect=result) as launch, redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
                 self.assertEqual(ci.main(),1)
             self.assertIn("--offline",launch.call_args_list[-1].args[0])
             report=json.loads((output/"ui-ci.json").read_text())

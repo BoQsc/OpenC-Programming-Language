@@ -1,0 +1,171 @@
+19. Exact numeric execution
+===========================
+Source: standard/core/OpenC_Core_Current.md#19-exact-numeric-execution
+
+19. Exact numeric execution
+
+[anchor:OPENC-NUM-TWOS-001]
+### OPENC-NUM-TWOS-001 — Signed fixed-width integers are two's complement
+
+For signed type iN, the range is -2^(N-1) through 2^(N-1)-1, and its object representation is two's complement without padding bits.
+
+[anchor:OPENC-NUM-UNSIGNED-001]
+### OPENC-NUM-UNSIGNED-001 — Unsigned fixed-width integers have range zero through 2^N minus one
+
+For unsigned type uN, the range is 0 through 2^N-1, with no padding bits.
+
+[anchor:OPENC-NUM-BYTE8-001]
+### OPENC-NUM-BYTE8-001 — A byte contains exactly eight bits
+
+byte has values 0 through 255 and an eight-bit object representation. It remains semantically distinct from u8.
+
+[anchor:OPENC-NUM-MACHINE-001]
+### OPENC-NUM-MACHINE-001 — Machine integers use the target pointer width
+
+usize and isize use the target's declared pointer width. usize represents every valid object size and byte offset; isize represents signed pointer differences supported by the target.
+
+[anchor:OPENC-NUM-LITERAL-CONTEXT-001]
+### OPENC-NUM-LITERAL-CONTEXT-001 — Integer literals are context-typed when possible
+
+An integer literal takes the expected integer type when the literal value is representable by that type.
+
+[anchor:OPENC-NUM-LITERAL-DEFAULT-001]
+### OPENC-NUM-LITERAL-DEFAULT-001 — Unconstrained integer literals have one default across all bases
+
+An unconstrained decimal, hexadecimal, or binary integer literal has type i32 when its exact mathematical value is representable, otherwise i64 when representable. A larger value requires an expected representable integer type and otherwise produces a diagnostic. Literal base does not change the default signed type rule.
+
+[anchor:OPENC-NUM-LITERAL-NEGATIVE-001]
+### OPENC-NUM-LITERAL-NEGATIVE-001 — A negative literal is unary minus applied to a positive literal
+
+The minimum signed value is accepted when the complete constant expression is representable. Implementations shall not reject -2147483648 merely because the positive token exceeds i32.
+
+[anchor:OPENC-NUM-ADD-001]
+### OPENC-NUM-ADD-001 — Ordinary integer add, subtract, multiply, and unary minus are checked
+
+For a destination integer type, ordinary +, -, *, and unary - compute the mathematical result and succeed only when it is representable. A compile-time known failure is a diagnostic; a runtime failure is a checked failure. No operation wraps silently.
+
+[anchor:OPENC-NUM-DIV-001]
+### OPENC-NUM-DIV-001 — Signed integer division truncates toward zero
+
+For nonzero divisor, signed integer division truncates the exact mathematical quotient toward zero.
+
+[anchor:OPENC-NUM-REM-001]
+### OPENC-NUM-REM-001 — Integer remainder follows the dividend sign
+
+For a % b, a == (a / b) * b + (a % b) and the nonzero remainder has the sign of a.
+
+[anchor:OPENC-NUM-DIV-MIN-001]
+### OPENC-NUM-DIV-MIN-001 — Minimum divided by negative one is checked overflow
+
+For a signed type, minimum / -1 and the corresponding remainder operation are checked failures because the quotient is not representable.
+
+[anchor:OPENC-NUM-DIVZERO-001]
+### OPENC-NUM-DIVZERO-001 — Integer division and remainder by zero are checked failures
+
+A compile-time zero divisor is rejected. A runtime zero divisor produces a checked failure after evaluating operands in the defined order. It does not produce a value and does not become optimizer undefined behavior.
+
+[anchor:OPENC-NUM-BITWISE-001]
+### OPENC-NUM-BITWISE-001 — Ordinary bitwise operations use unsigned integers or byte
+
+&, |, ^, and ~ operate on matching unsigned integer types and byte. Signed operands require explicit conversion.
+
+[anchor:OPENC-NUM-SHIFT-001]
+### OPENC-NUM-SHIFT-001 — Shift counts are checked before shifting
+
+The right operand of << or >> shall be nonnegative and less than the bit width of the left operand type. A statically invalid count is rejected; a runtime invalid count produces a checked failure.
+
+[anchor:OPENC-NUM-SHIFTRIGHT-001]
+### OPENC-NUM-SHIFTRIGHT-001 — Right shift of unsigned values is logical
+
+Unsigned right shift inserts zero bits.
+
+[anchor:OPENC-NUM-SHIFTLEFT-001]
+### OPENC-NUM-SHIFTLEFT-001 — Ordinary left shift is checked
+
+A left shift whose mathematical result is outside the destination type range is a checked failure. Core defines no separate wrapping-shift intrinsic; programmers use an explicit valid count and the fixed wrapping arithmetic intrinsics when modulo arithmetic is required.
+
+[anchor:OPENC-NUM-WRAP-001]
+### OPENC-NUM-WRAP-001 — Wrapping intrinsics compute modulo 2^N
+
+Core defines the built-in overloads wrap_add(T,T) -> T, wrap_sub(T,T) -> T, and wrap_mul(T,T) -> T for every signed or unsigned integer type, including isize and usize. They return the low N bits of the mathematical result. Signed results use the fixed two's-complement interpretation. They are safe operations and do not checked-fail for overflow.
+
+[anchor:OPENC-NUM-SATURATE-001]
+### OPENC-NUM-SATURATE-001 — Saturating intrinsics clamp to the destination range
+
+Core defines the built-in overloads saturating_add(T,T) -> T, saturating_sub(T,T) -> T, and saturating_mul(T,T) -> T for every signed or unsigned integer type, including isize and usize. A result below the minimum becomes the minimum; a result above the maximum becomes the maximum. These operations do not checked-fail for overflow.
+
+
+[anchor:OPENC-NUM-INTRINSIC-001]
+### OPENC-NUM-INTRINSIC-001 — Core arithmetic variants are a closed intrinsic set
+
+The six overload families named by OPENC-NUM-WRAP-001 and OPENC-NUM-SATURATE-001 are the complete Core 1.0 arithmetic-variant intrinsic set. Core defines no separate unchecked arithmetic operation because deterministic modulo arithmetic is already expressed by wrapping intrinsics. Division by zero and invalid shift counts remain checked failures.
+
+[anchor:OPENC-NUM-CAST-INT-001]
+### OPENC-NUM-CAST-INT-001 — Integer-to-integer cast succeeds only when the value is representable
+
+A checked integer cast preserves the mathematical value. Otherwise it produces a defined checked failure.
+
+[anchor:OPENC-NUM-CAST-FLOATINT-001]
+### OPENC-NUM-CAST-FLOATINT-001 — Float-to-integer cast requires a finite integral value in range
+
+cast(integer_type, floating_value) succeeds only when the source is finite, has no fractional component, and lies within the destination range.
+
+[anchor:OPENC-NUM-CAST-INTFLOAT-001]
+### OPENC-NUM-CAST-INTFLOAT-001 — Integer-to-float cast requires exact representation
+
+A checked integer-to-floating cast succeeds only when the destination floating type represents the integer exactly.
+
+[anchor:OPENC-NUM-CAST-FLOAT-001]
+### OPENC-NUM-CAST-FLOAT-001 — Floating narrowing cast requires exact representation
+
+A checked f64 to f32 cast succeeds only when the value, including signed zero and non-finite category, is exactly representable under the destination model.
+
+[anchor:OPENC-NUM-UNCHECKEDCAST-001]
+### OPENC-NUM-UNCHECKEDCAST-001 — Unchecked integer conversion uses low-bit modulo semantics
+
+The exact integer semantics of cast_unchecked are defined by OPENC-CAST-UNCHECKED-INT-001 and OPENC-NUM-UNCHECKEDCAST-001 and use the fixed representation rules of this chapter. The operation does not inherit a target-specific C conversion rule.
+
+[anchor:OPENC-NUM-FLOAT-FORMAT-001]
+### OPENC-NUM-FLOAT-FORMAT-001 — Floating formats are fixed
+
+f32 and f64 use IEEE 754 binary32 and binary64 value sets and encodings respectively.
+
+[anchor:OPENC-NUM-FLOAT-ROUND-001]
+### OPENC-NUM-FLOAT-ROUND-001 — Ordinary floating arithmetic uses round-to-nearest, ties-to-even
+
+Ordinary floating arithmetic uses round-to-nearest, ties-to-even. Hidden process rounding-mode changes shall not alter ordinary Core expression meaning.
+
+[anchor:OPENC-NUM-FLOAT-NONFINITE-001]
+### OPENC-NUM-FLOAT-NONFINITE-001 — Infinity and NaN are defined values
+
+Positive infinity, negative infinity, and NaN are defined floating values. NaN comparisons follow IEEE behavior: equality with NaN is false and inequality is true.
+
+[anchor:OPENC-NUM-FLOAT-DIVZERO-001]
+### OPENC-NUM-FLOAT-DIVZERO-001 — Floating division by zero follows IEEE behavior
+
+A finite nonzero value divided by signed zero produces the correspondingly signed infinity. Zero divided by zero produces NaN. These are defined floating results, not integer-style checked failures.
+
+[anchor:OPENC-NUM-FLOAT-ORDER-001]
+### OPENC-NUM-FLOAT-ORDER-001 — Floating comparisons are ordered except for NaN
+
+<, <=, >, and >= are false when either operand is NaN.
+
+[anchor:OPENC-NUM-CONST-001]
+### OPENC-NUM-CONST-001 — Compile-time numeric evaluation matches runtime semantics
+
+Constant evaluation uses the same ranges, rounding, checked-failure rules, casts, shifts, and comparison semantics as runtime evaluation.
+
+[anchor:OPENC-NUM-AUTHORITY-001]
+### OPENC-NUM-AUTHORITY-001 — The numeric execution chapter is authoritative
+
+Rules in expression, conversion, constant-evaluation, and target chapters defer to this chapter for exact numeric results. Duplicate summaries do not define alternative algorithms.
+
+[anchor:OPENC-NUM-COMPOUND-001]
+### OPENC-NUM-COMPOUND-001 — Compound assignment uses one checked arithmetic operation
+
+x op= y evaluates x once, evaluates y, applies the corresponding ordinary checked operation, converts exactly to the destination type, and stores only on success. A checked failure leaves the destination unchanged.
+
+[anchor:OPENC-NUM-FLOAT-CONST-001]
+### OPENC-NUM-FLOAT-CONST-001 — Compile-time floating evaluation matches runtime format and rounding
+
+A constant floating expression uses the same f32 or f64 value format, round-to-nearest ties-to-even mode, NaN comparison behavior, and non-finite values as runtime evaluation. An implementation shall not use wider host arithmetic when that changes the required result.

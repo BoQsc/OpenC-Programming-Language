@@ -1,0 +1,3974 @@
+{
+  "local_links": [
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "REFERENCE.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../release/PUBLICATION_STATUS.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../release/SH19_COMPILER_CAPABLE_NATIVE_BACKEND_EVIDENCE.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "REFERENCE.md#language"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard/core/OpenC_Core_Current.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../tools/specs/PROJECT_AND_BUILD_CONTEXT_SPEC.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "WORKBENCH.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "REFERENCE.md#development-tools"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "WORKBENCH.md#offline-reference-sh-29"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../release/SH15_WINDOWS_X64_ABI_MACHINE_CODE_EVIDENCE.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard/native/OpenC_Native_Current.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard_library/system.io/README.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard_library/system.file/README.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard_library/system.memory/README.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard_library/system.path/README.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard_library/system.process/README.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard_library/system.text/README.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard_library/WINDOWS_MODULES.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "reference/API_CATALOG.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../compiler/selfhost/sh28_generate_content.py"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../standard_library/openc.project.json"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "WORKBENCH.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "DEVELOPER_GUIDE.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "DEVELOPER_REFERENCE_PLAN.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "SH29_QUALIFICATION.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "REFERENCE.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "CAPABILITIES.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "reference/API_CATALOG.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/hello/README.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/manifest.json"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/arguments/README.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/unicode/README.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#12-optional-values-status-and-recoverable-failure"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/report/main.p"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/report/summary.p"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/report/openc.project.json"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/cleanup/README.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/script/task.p"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/eval/expression.p"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "WORKBENCH.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/window/README.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "sh29_examples/manifest.json"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "BEGINNER_GUIDE_STATUS.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "CAPABILITIES.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../release/PUBLICATION_STATUS.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/grammar/OpenC_Core_Grammar.ebnf"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#terms"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#1-conformance-terms-and-safety-outcomes"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#2-source-translation-and-build-context"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#3-lexical-grammar"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#4-modules-imports-and-visibility"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#5-type-system"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#6-declarations-constants-initialization-and-scope"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#7-expressions-and-conversions"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#appendix-a-operator-precedence"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#8-statements-and-control-flow"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#9-functions-and-overload-resolution"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#10-structs-enums-and-resources"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#11-arrays-slices-bytes-and-text"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#12-optional-values-status-and-recoverable-failure"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#13-ownership-borrowing-and-lifetimes"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#14-typed-storage-raw-pointers-and-memory"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#15-unsafe-code-and-safe-wrapper-obligations"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#16-diagnostics-rule-identity-and-validation"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#17-deterministic-evaluation-and-sequencing"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#18-flow-sensitive-state-analysis"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#19-exact-numeric-execution"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#20-scope-actions-cleanup-and-termination"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/OpenC_Core_Current.md#21-target-model-and-portability"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/metadata/OpenC_Core_Rule_Index.json"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "reference/API_CATALOG.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard_library/system.io/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard_library/system.file/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard_library/system.memory/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard_library/system.path/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard_library/system.process/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard_library/system.text/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard_library/WINDOWS_MODULES.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard_library/WINDOWS_API_REFERENCE.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/native/OpenC_Native_Current.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "CAPABILITIES.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "reference/TOOL_REFERENCE.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "WORKBENCH.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../standard/tooling/OpenC_Tooling_Current.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../tools/specs/COMPILER_DRIVER_SPEC.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../tools/specs/PROJECT_AND_BUILD_CONTEXT_SPEC.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../tools/specs/FORMATTER_SPEC.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../tools/specs/TEST_TOOL_SPEC.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../conformance/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../tools/specs/LANGUAGE_SERVER_SPEC.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../release/LOCAL_BUILD_TEST_RELEASE_RUNBOOK.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "sh29_examples/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../examples/CANONICAL_CORE_EXAMPLES.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../programs/README.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "../tests/sh18_windows_modules/openc.project.json"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "DEVELOPER_REFERENCE_PLAN.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "DEVELOPER_GUIDE.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "WORKBENCH.md#offline-reference-sh-29"
+    },
+    {
+      "source": "docs/WORKBENCH.md",
+      "target": "REFERENCE.md"
+    },
+    {
+      "source": "docs/WORKBENCH.md",
+      "target": "CAPABILITIES.md"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../scripts/generate_api_reference.py"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/openc.project.json"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../compiler/selfhost/source/parser_declarations.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../compiler/selfhost/source/resolution_names.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.path/source/path.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.process/source/process.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.console/source/console.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.network/source/network.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.process/source/process.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.file.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.foundation.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.graphics.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.memory.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.process.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.thread.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.window.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.registry/source/registry.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.shell/source/shell.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.window/source/window.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L25"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L29"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L33"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L37"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L41"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L58"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L73"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L81"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L85"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L93"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L97"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L8"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L12"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L16"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L17"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L18"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L19"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L20"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L21"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L22"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L23"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L24"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L25"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L26"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.io/source/io.p#L28"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p#L1"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p#L12"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p#L23"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p#L27"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p#L37"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.memory/source/memory.p#L47"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.path/source/path.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.path/source/path.p#L7"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.path/source/path.p#L11"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.path/source/path.p#L17"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.process/source/process.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.process/source/process.p#L8"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.process/source/process.p#L12"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.process/source/process.p#L16"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.process/source/process.p#L20"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.process/source/process.p#L24"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.process/source/process.p#L28"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p#L15"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p#L19"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p#L23"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p#L27"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p#L31"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p#L35"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p#L39"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.text/source/text.p#L43"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L1"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L6"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L10"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L15"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L35"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L42"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L48"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L49"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L50"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L52"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L57"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L65"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L73"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L77"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L81"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L93"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L108"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L113"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L119"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.com/source/com.p#L126"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.console/source/console.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.console/source/console.p#L21"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.console/source/console.p#L22"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L5"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L10"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L15"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L47"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L51"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L55"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L59"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L74"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L81"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L88"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L95"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L104"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L113"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L122"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L126"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L130"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L138"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.file/source/file.p#L142"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L9"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L30"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L39"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L50"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L61"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L65"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L69"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.foundation/source/foundation.p#L73"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p#L11"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p#L17"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p#L36"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p#L44"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p#L52"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p#L60"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.graphics/source/graphics.p#L66"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p#L3"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p#L8"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p#L27"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p#L35"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p#L39"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p#L47"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p#L58"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.memory/source/memory.p#L62"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.network/source/network.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.network/source/network.p#L3"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.network/source/network.p#L14"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.network/source/network.p#L22"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.network/source/network.p#L35"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.process/source/process.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.process/source/process.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.process/source/process.p#L52"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.process/source/process.p#L68"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.process/source/process.p#L86"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.process/source/process.p#L103"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.process/source/process.p#L111"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.file.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.file.p#L8636"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.file.p#L8637"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.file.p#L8638"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.file.p#L8639"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.foundation.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.foundation.p#L38272"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.foundation.p#L38273"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.foundation.p#L38274"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.foundation.p#L38275"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.graphics.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.graphics.p#L8936"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.graphics.p#L8937"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.graphics.p#L8938"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.graphics.p#L8939"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.memory.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.memory.p#L1450"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.memory.p#L1451"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.memory.p#L1452"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.memory.p#L1453"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.process.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.process.p#L1159"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.process.p#L1160"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.process.p#L1161"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.process.p#L1162"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.thread.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.thread.p#L3142"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.thread.p#L3143"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.thread.p#L3144"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.thread.p#L3145"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.window.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.window.p#L9900"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.window.p#L9901"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.window.p#L9902"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.raw/generated/windows.raw.window.p#L9903"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.registry/source/registry.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.registry/source/registry.p#L3"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.registry/source/registry.p#L21"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.registry/source/registry.p#L33"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.registry/source/registry.p#L50"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p#L3"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p#L29"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p#L38"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p#L50"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p#L64"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p#L68"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.resources/source/resources.p#L83"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.shell/source/shell.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.shell/source/shell.p#L12"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.shell/source/shell.p#L21"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p#L3"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p#L19"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p#L31"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p#L35"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p#L50"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p#L51"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.thread/source/thread.p#L53"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.window/source/window.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.window/source/window.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.window/source/window.p#L20"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.window/source/window.p#L28"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.window/source/window.p#L32"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.window/source/window.p#L44"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L3"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L8"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L38"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L44"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L51"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L59"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L67"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L71"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L81"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L83"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L89"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L104"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L118"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/windows.winrt/source/winrt.p#L130"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../release/PUBLICATION_STATUS.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../WORKBENCH.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../tools/specs/CLI_NORMALIZATION.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../tools/specs/BUILD_RECORD_SPEC.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../tools/specs/PROJECT_AND_BUILD_CONTEXT_SPEC.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../standard_library/openc.project.json"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../tools/specs/FORMATTER_SPEC.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../schemas/TEST_MANIFEST.schema.json"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../tools/specs/TEST_TOOL_SPEC.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../standard/core/OpenC_Core_Current.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../CAPABILITIES.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../WORKBENCH.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../SH29_QUALIFICATION.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../WORKBENCH.md#windows-files-and-explorer-local-preview"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../WORKBENCH.md#both-interfaces"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../tools/specs/LANGUAGE_SERVER_SPEC.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../editors/vscode/README.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../standard/native/OpenC_Native_Current.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../standard_library/WINDOWS_MODULES.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../release/LOCAL_BUILD_TEST_RELEASE_RUNBOOK.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../SH28_QUALIFICATION.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../../tools/specs/TOOLCHAIN_CONTRACT.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../DEVELOPER_REFERENCE_PLAN.md"
+    },
+    {
+      "source": "docs/sh29_examples/hello/README.md",
+      "target": "../unicode/README.md"
+    },
+    {
+      "source": "docs/sh29_examples/script/README.md",
+      "target": "../arguments/README.md"
+    },
+    {
+      "source": "release/PUBLICATION_STATUS.md",
+      "target": "../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard/core/OpenC_Core_Current.md",
+      "target": "../../release/PUBLICATION_STATUS.md"
+    },
+    {
+      "source": "standard/native/OpenC_Native_Current.md",
+      "target": "../../release/SH15_WINDOWS_X64_ABI_MACHINE_CODE_EVIDENCE.md"
+    },
+    {
+      "source": "standard/native/OpenC_Native_Current.md",
+      "target": "../../release/SH19_COMPILER_CAPABLE_NATIVE_BACKEND_EVIDENCE.md"
+    },
+    {
+      "source": "standard/native/OpenC_Native_Current.md",
+      "target": "../../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../docs/REFERENCE.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.io/README.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.io/source/io.p"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.file/README.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.file/source/file.p"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.memory/README.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.memory/source/memory.p"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.path/README.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.path/source/path.p"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.process/README.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.process/source/process.p"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.text/README.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "system.text/source/text.p"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "openc.project.json"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "WINDOWS_MODULES.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../docs/SH28_QUALIFICATION.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../docs/reference/HOSTED_CONTRACT_COVERAGE.json"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/core/OpenC_Core_Current.md#12-optional-values-status-and-recoverable-failure"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/core/OpenC_Core_Current.md#13-ownership-borrowing-and-lifetimes"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/core/OpenC_Core_Current.md#20-scope-actions-cleanup-and-termination"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md#3-systemio"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md#4-systemmemory"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md#5-systemfile"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md#6-systempath"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md#7-systemprocess"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md#8-systemtext"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../docs/WORKBENCH.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../compiler/selfhost/source/backend_native_runtime_part2b.p"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../compiler/selfhost/source/sh28_eval_hosted.p"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/core/OpenC_Core_Current.md#7-expressions-and-conversions"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/core/OpenC_Core_Current.md#14-typed-storage-raw-pointers-and-memory"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/core/OpenC_Core_Current.md#15-unsafe-code-and-safe-wrapper-obligations"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/core/OpenC_Core_Current.md#21-target-model-and-portability"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/core/OpenC_Core_Current.md#19-exact-numeric-execution"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/native/OpenC_Native_Current.md#4-ownership-and-lifetime"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../standard/native/OpenC_Native_Current.md#5-text-and-strings"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "WINDOWS_MODULES.md"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "../docs/reference/API_CATALOG.md"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "openc.project.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "../tests/sh18_windows_modules/openc.project.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "../tests/sh23_com_winrt/openc.project.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "../compiler/selfhost/sh28_generate_content.py"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "../compiler/selfhost/source/sh28_content_index.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "../compiler/selfhost/source/sh28_eval_windows.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "../compiler/selfhost/source/sh28_eval_ffi.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "../standard/native/OpenC_Native_Current.md"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-console"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-network"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-registry"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-shell"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.foundation/source/foundation.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.file/source/file.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.memory/source/memory.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.process/source/process.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.thread/source/thread.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.console/source/console.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-console"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-console"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.window/source/window.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.graphics/source/graphics.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.resources/source/resources.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.network/source/network.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-network"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-network"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-network"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-network"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.registry/source/registry.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-registry"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-registry"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-registry"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-registry"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.shell/source/shell.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-shell"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-shell"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.com/generated/manifest.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.com/source/com.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.winrt/generated/manifest.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.winrt/source/winrt.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.raw/generated/manifest.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.raw/generated/windows.raw.foundation.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.raw/generated/windows.raw.file.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.raw/generated/windows.raw.memory.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.raw/generated/windows.raw.process.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.raw/generated/windows.raw.thread.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.raw/generated/windows.raw.window.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "windows.raw/generated/windows.raw.graphics.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#module-windows-raw-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_API_REFERENCE.md",
+      "target": "#target-modes-registration"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "openc.project.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../docs/reference/WINDOWS_CONTRACT_COVERAGE.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../docs/reference/API_CATALOG.md"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "#module-resolution-and-embedded-content"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.foundation/source/foundation.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.file/source/file.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.memory/source/memory.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.process/source/process.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.thread/source/thread.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-console"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.console/source/console.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.window/source/window.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.graphics/source/graphics.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-resources"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.resources/source/resources.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-network"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.network/source/network.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-registry"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.registry/source/registry.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-shell"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.shell/source/shell.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-com"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.com/source/com.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "#com-and-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.winrt/source/winrt.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "#com-and-winrt"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.com/generated/manifest.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.winrt/generated/manifest.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../tests/sh23_com_winrt/openc.project.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../tests/sh23_com_winrt/source/main.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../tests/sh18_windows_modules/openc.project.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../compiler/selfhost/sh28_generate_content.py"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../compiler/selfhost/source/sh28_content_index.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../compiler/selfhost/source/sh28_driver.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../compiler/selfhost/source/sh28_eval_modules.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../compiler/selfhost/source/sh28_windows_backend.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../compiler/selfhost/source/sh28_windows_compat_backend.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../compiler/selfhost/source/backend_native_runtime_part2b.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.raw/generated/manifest.json"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#interpreting-raw-metadata-queries"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-raw-foundation"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.raw/generated/windows.raw.foundation.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-raw-file"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.raw/generated/windows.raw.file.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-raw-memory"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.raw/generated/windows.raw.memory.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-raw-process"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.raw/generated/windows.raw.process.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-raw-thread"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.raw/generated/windows.raw.thread.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-raw-window"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.raw/generated/windows.raw.window.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "WINDOWS_API_REFERENCE.md#module-windows-raw-graphics"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "windows.raw/generated/windows.raw.graphics.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../tests/sh18_windows_modules/source/main.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../scripts/verify_sh18_windows_modules.py"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../compiler/selfhost/source/cli_com_winrt_audit.p"
+    },
+    {
+      "source": "standard_library/WINDOWS_MODULES.md",
+      "target": "../docs/SH28_QUALIFICATION.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../README.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../docs/REFERENCE.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../README.md#recipes"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "source/file.p"
+    },
+    {
+      "source": "standard_library/system.file/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../README.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../docs/REFERENCE.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../README.md#recipes"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "source/io.p"
+    },
+    {
+      "source": "standard_library/system.io/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../README.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../docs/REFERENCE.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../README.md#recipes"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "source/memory.p"
+    },
+    {
+      "source": "standard_library/system.memory/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "source/path.p"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "../README.md"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "../../docs/REFERENCE.md"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "../../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "../README.md#recipes"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "source/path.p"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "source/path.p"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "source/path.p"
+    },
+    {
+      "source": "standard_library/system.path/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "source/process.p"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../README.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../docs/REFERENCE.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../README.md#recipes"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "source/process.p"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "source/process.p"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "source/process.p"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "source/process.p"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "source/process.p"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "source/process.p"
+    },
+    {
+      "source": "standard_library/system.process/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../README.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../docs/REFERENCE.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../README.md#recipes"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "source/text.p"
+    },
+    {
+      "source": "standard_library/system.text/README.md",
+      "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    }
+  ],
+  "remote_urls": "retained; not network-checked",
+  "schema": "openc.sh29.links.v1"
+}

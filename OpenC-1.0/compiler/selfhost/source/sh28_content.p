@@ -147,7 +147,7 @@ unsafe status sh28_content_read(text logical_path, out text contents) {
     if !sh28_content_valid_path(logical_path) { return status{ code = 2 }; }
     usize id = sh28_content_find(logical_path);
     if id >= sh28_content_count() { return status{ code = 1 }; }
-    if sh28_content_count() > 128 || sh28_content_total_decoded_bytes() > 1048576 {
+    if sh28_content_count() > 128 || sh28_content_total_decoded_bytes() > 2097152 {
         return status{ code = 3 };
     }
     usize expected = sh28_content_decoded_bytes(id);

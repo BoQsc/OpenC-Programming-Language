@@ -1,0 +1,175 @@
+system.path API contracts
+=========================
+Source: standard_library/system.path/README.md
+
+system.path
+
+Provides lexical path operations without reading the filesystem.
+
+OpenC source (source/path.p) · Library index [[library]] · Full reference [[reference]] · Capabilities [[capabilities]] · Hosted contract [[hosted]]
+
+Public functions (3)
+
+Signatures below are the current source export declarations. Import with
+import system.path; and call through path.….
+
+| Signature | Behavior |
+| --- | --- |
+| export status join(text left, text right, out memory.Bytes bytes) | Join path components into a new owned UTF-8 byte buffer. |
+| export bool is_absolute(text value) | Test lexical rooted/absolute syntax for the target. |
+| export text normalize(text value) | Normalize Windows path components lexically; return text. |
+
+Contracts and boundaries
+
+join returns a new owned memory.Bytes buffer, not text. Check its status
+and release the buffer with memory.bytes_destroy. An absolute right operand
+replaces the left; otherwise the provider joins the components with the target
+separator. Joining does not prove that the result exists. Use normalize when
+explicit dot-component normalization is needed; join is not a filesystem
+canonicalization operation.
+
+is_absolute is target-lexical. The current Windows provider accepts leading
+/ or \ as rooted paths, including UNC spellings, and a drive prefix followed
+by a separator. C:relative is not absolute. A rooted path without a drive still
+depends on Windows drive context when used for actual I/O.
+
+normalize is an additional current source export beyond the Hosted 1.0
+minimum. It accepts both separators and emits /, removes . components,
+resolves .. against ordinary preceding components, retains leading relative
+parents, and prevents rooted paths from ascending above their root. UNC
+server/share components are protected. It preserves component UTF-8 spelling;
+it does not resolve links, case, drive context, or file existence.
+
+The result is immutable text; the temporary Bytes buffer is cleaned up inside
+normalize. It returns empty text on a returned allocation/UTF-8 decoding
+failure; a checked allocator failure can still terminate through the provider.
+Empty input normally normalizes to ..
+
+| Input | Result |
+| --- | --- |
+| alpha/../beta | beta |
+| ../../alpha | ../../alpha |
+| alpha\./beta\..\世界 | alpha/世界 |
+| C:/alpha/../beta | C:/beta |
+| C:alpha/../beta | C:beta |
+| //server/share/../alpha | //server/share/alpha |
+
+This page describes the checked-in API and its contracts; it is not an
+execution-verification claim for every call or provider.
+
+<!-- SH29-HOSTED-CONTRACTS -->
+
+Direct API lookup
+
+Examples below are illustrative fragments, not independent execution
+qualification. Place one fragment inside i32 main() with imports for every
+module it uses, then return 0. Names such as input, output, bytes, a
+and b denote live values acquired as described by the fragment. Pointer
+operations require an unsafe block or function. Complete resource/error
+recipes are in the library index [[library]].
+
+[anchor:system.path.join]
+
+system.path.join
+
+
+export status join(text left, text right, out memory.Bytes bytes);
+
+
+Parameters
+
+left: base path. right: appended component, or an absolute/rooted right operand replacing the base. bytes: uninitialized output for independent UTF-8 path bytes.
+
+Results and failures
+
+Success publishes one Bytes owner. Provider allocation/representation failure may fail. No existence/access check or full dot/symlink/case canonicalization is performed. Empty components are valid.
+
+Ownership and encoding
+
+Borrows input texts, creates an owned byte buffer. Destroy it after optional decode_utf8. Public length excludes any implementation terminator. This is the exported status/out API, not a compiler shortcut returning text.
+
+Target and execution modes
+
+Current target: Windows x64 Hosted. These operations are lexical and do not read the filesystem. The evaluator executes public module bodies and bridges their runtime leaves. A lexical path operation is not an existence, permission, symlink, or security check.
+
+Example
+
+
+memory.Bytes bytes;
+status joined = path.join("data", "input.txt", out bytes);
+if !joined.ok { return 1; }
+scope memory.bytes_destroy(bytes);
+text name;
+status decoded = text.decode_utf8(bytes, out name);
+if !decoded.ok { return 2; }
+io.println(name);
+
+
+Module source (source/path.p) · Hosted contract [[hosted]]
+
+[anchor:system.path.is-absolute]
+
+system.path.is-absolute
+
+
+export bool is_absolute(text value);
+
+
+Parameters
+
+value: UTF-8 path spelling, tested without filesystem lookup.
+
+Results and failures
+
+Returns bool, no status. Current Windows provider recognizes leading slash/backslash and drive-letter/colon/separator roots. Empty text and C:relative are false. Rooted-without-drive is not the same as a fully qualified drive path.
+
+Ownership and encoding
+
+Borrows text only, with no result owner or encoding conversion. Does not authorize a path, prevent traversal, resolve links or prove existence.
+
+Target and execution modes
+
+Current target: Windows x64 Hosted. These operations are lexical and do not read the filesystem. The evaluator executes public module bodies and bridges their runtime leaves. A lexical path operation is not an existence, permission, symlink, or security check.
+
+Example
+
+
+io.print(path.is_absolute("C:/data")); io.println(""); // true
+io.print(path.is_absolute("C:data")); io.println("");  // false
+
+
+Module source (source/path.p) · Hosted contract [[hosted]]
+
+[anchor:system.path.normalize]
+
+system.path.normalize
+
+
+export text normalize(text value);
+
+
+Parameters
+
+value: UTF-8 path spelling using either slash or backslash separators.
+
+Results and failures
+
+Returns normalized immutable text; empty input normally becomes a dot. Removes dot components, resolves parents against ordinary components, retains leading relative parents, protects rooted/UNC server-share prefixes, and emits /. Empty text signals a returned allocation/decode failure; checked allocation failure may still stop execution.
+
+Ownership and encoding
+
+Copies component UTF-8 through temporary Bytes then checked decode; temporary buffer is cleaned up internally. No filesystem, link, case or drive-context resolution. A normalized path is not a security guarantee.
+
+Target and execution modes
+
+Current target: Windows x64 Hosted. These operations are lexical and do not read the filesystem. The evaluator executes public module bodies and bridges their runtime leaves. A lexical path operation is not an existence, permission, symlink, or security check.
+
+Example
+
+
+io.println(path.normalize("C:/work/../data/./report.txt"));
+// C:/data/report.txt
+io.println(path.normalize("../../data")); // ../../data
+
+
+Module source (source/path.p) · Hosted contract [[hosted]]

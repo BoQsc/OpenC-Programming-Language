@@ -1,0 +1,109 @@
+9. Functions and overload resolution
+====================================
+Source: standard/core/OpenC_Core_Current.md#9-functions-and-overload-resolution
+
+9. Functions and overload resolution
+
+[anchor:OPENC-FUNCTION-DIRECT-001]
+### OPENC-FUNCTION-DIRECT-001 — Functions use return-type-first declarations
+
+OpenC ordinary functions do not use mandatory fn, func, or arrow-return syntax.
+
+[anchor:OPENC-FUNCTION-PARAM-001]
+### OPENC-FUNCTION-PARAM-001 — Parameters are explicit and type-first
+
+Every parameter has an explicit type and name. Inferred public signatures are not supported.
+
+[anchor:OPENC-OVERLOAD-AMBIGUOUS-001]
+### OPENC-OVERLOAD-AMBIGUOUS-001 — Ambiguous overloads are rejected
+
+An implementation shall not choose an overload by undocumented ranking or source order.
+
+Default arguments and named call arguments are not supported in OpenC Core Candidate 2.
+
+[anchor:OPENC-OVERLOAD-EXACT-001]
+### OPENC-OVERLOAD-EXACT-001 — Overload selection prefers one exact type-and-mode match
+
+After filtering by name and argument count, an exact candidate matches every parameter mode and resolved argument type without conversion, except the identity-preserving formation of a borrow from the supplied lvalue. If exactly one exact candidate remains, it is selected.
+
+[anchor:OPENC-OVERLOAD-NORANK-001]
+### OPENC-OVERLOAD-NORANK-001 — Lossless-conversion candidates have no hidden distance ranking
+
+If no exact candidate exists, the implementation considers candidates reachable only through the enumerated implicit value-preserving conversions, mutable-to-const borrow conversion, and fixed-array-to-slice borrowing. If exactly one candidate is viable, it is selected. Two or more viable candidates are ambiguous; there is no numeric conversion-distance ranking.
+
+[anchor:OPENC-OVERLOAD-RETURN-001]
+### OPENC-OVERLOAD-RETURN-001 — Return type alone does not form an overload
+
+Two functions in the same overload set shall not differ only by result type. Call-site destination context is not used to select between return-only alternatives.
+
+[anchor:OPENC-OVERLOAD-MODE-001]
+### OPENC-OVERLOAD-MODE-001 — Parameter modes are exact parts of overload identity
+
+Value, ref, out, and own parameters are distinct overload identities. Resolution shall not reinterpret an ordinary argument as an ownership transfer, output slot, or different borrow mode. An out argument matches only an out parameter and an ownership-consuming argument only an own parameter.
+
+[anchor:OPENC-FUNCTION-PATH-001]
+### OPENC-FUNCTION-PATH-001 — Every reachable completed path satisfies the result contract
+
+A non-void function returns a compatible result on every reachable path that completes normally. A void function may reach the closing brace as an implicit return;. Out and ownership parameter obligations are checked at each return under their dedicated contracts.
+
+[anchor:OPENC-OUT-OWN-001]
+### OPENC-OUT-OWN-001 — Owning raw-pointer output uses exactly out own ptr T
+
+A successful out own ptr T call creates one unique allocation owner in the caller. A failed call creates no caller owner. Resource outputs use out ResourceType because resource ownership is carried by the resource type itself; out own ResourceType remains invalid redundancy.
+
+[anchor:OPENC-OUT-CALL-001]
+### OPENC-OUT-CALL-001 — Output mutation and its proof carrier are visible
+
+The caller writes out name. A call with one or more out arguments shall either initialize or assign a named local status binding, or appear as the direct return expression of an exact out-forwarding function. An anonymous temporary such as make(out value).ok, a nested out call, or an out call used as an expression statement is invalid.
+
+[anchor:OPENC-OUT-RESULTBIND-001]
+### OPENC-OUT-RESULTBIND-001 — Out-call proof requires a stable local result binding
+
+Except for exact direct forwarding, the result of a call containing out arguments shall be stored in a named local status binding before any proof test. This restriction keeps proof identity stable, makes diagnostics local, and prevents proof from being hidden in nested expressions.
+
+[anchor:OPENC-OWN-CALL-001]
+### OPENC-OWN-CALL-001 — Consuming calls use domain-specific names
+
+The language contract is declared by own, while caller readability is provided by a precise operation name such as buffer_move or buffer_destroy. A generic bare move(value) operation is not part of OpenC Core Candidate 2.
+
+[anchor:OPENC-FUNCTION-UNSAFE-001]
+### OPENC-FUNCTION-UNSAFE-001 — Calling an unsafe function requires unsafe context
+
+A caller shall enter an unsafe boundary before calling an unsafe function.
+
+[anchor:OPENC-FUNCTION-OUTSUCCESS-001]
+### OPENC-FUNCTION-OUTSUCCESS-001 — Every successful return commits every output
+
+On every return path proven successful, every out parameter shall hold one initialized value and every owning output shall hold exactly one live ownership obligation. Missing, destroyed, or moved-away output state makes the successful return invalid.
+
+[anchor:OPENC-FUNCTION-OUTFAIL-001]
+### OPENC-FUNCTION-OUTFAIL-001 — Failure returns expose no output value or ownership obligation
+
+On every return path proven failed, no output becomes caller-visible. A provisional plain output is discarded. A provisional resource or owning raw-pointer output shall not remain committed at failure; any local owner used to prepare it shall still be discharged or transferred exactly once.
+
+Failure shall not leak a local owner, publish a partial resource, or expose an owning output whose success proof is false.
+
+[anchor:OPENC-FUNCTION-OUTRETURN-001]
+### OPENC-FUNCTION-OUTRETURN-001 — Every out-function return has a provable status relation
+
+A return in a function with out parameters shall be one of: a definitely successful status on a path satisfying the success rule; a definitely failed status on a path satisfying the failure rule; or a proof-bearing status whose associated targets correspond exactly to the current function's out parameters. An arbitrary runtime status with no proven relation to output state is invalid.
+
+[anchor:OPENC-OUT-FORWARD-001]
+### OPENC-OUT-FORWARD-001 — Exact out forwarding preserves the function contract
+
+A function may directly return another out call, or return its proof-bearing local status, only when the forwarded output targets correspond one-for-one to all of the current function's out parameters with matching types and modes. The caller of the outer function receives a new local proof lineage governed by the outer function contract.
+
+[anchor:OPENC-FUNCTION-ARGORDER-001]
+### OPENC-FUNCTION-ARGORDER-001 — Function calls use deterministic argument order
+
+Function argument evaluation and parameter-mode transitions follow OPENC-FUNCTION-ARGORDER-001 and the OPENC-EVAL-* sequencing rules. Callee bodies never begin while an earlier argument remains partially evaluated.
+
+[anchor:OPENC-OVERLOAD-CONVERSIONS-001]
+### OPENC-OVERLOAD-CONVERSIONS-001 — The viable implicit conversion set is finite
+
+Overload viability may use only conversions already permitted implicitly by Core: exact integer widening within one signedness chain, f32 to f64, mutable-to-const borrow/pointer view, and fixed-array-to-compatible-slice borrowing. No user-defined conversion, lossy conversion, signedness change, or return-context conversion participates.
+
+[anchor:OPENC-FUNCTION-RECURSION-001]
+### OPENC-FUNCTION-RECURSION-001 — Functions may call themselves through ordinary name resolution
+
+Direct and mutual recursion are permitted when module and function declarations resolve without an import or constant-initialization cycle. Runtime stack limits are declared implementation limits.

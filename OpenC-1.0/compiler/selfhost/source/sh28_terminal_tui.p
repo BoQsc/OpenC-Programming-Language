@@ -29,6 +29,7 @@ unsafe void sh28_tui_color(ref Sh28Bytes output, usize attr) {
     if (style & 1) != 0 { sh28_put(output, ";1"); } if (style & 2) != 0 { sh28_put(output, ";4"); } sh28_put(output, "m");
 }
 unsafe void sh28_tui_render(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Tui t) {
+    if w.reference_mode { sh29_tui_render(h, w, t); return; }
     Sh28Bytes output = Sh28Bytes{data=t.screen.data,length=t.screen.length,capacity=t.screen.capacity,ok=t.screen.ok}; sh28_clear(output);
     sh28_put(output, "\u{1b}[?25l\u{1b}[H\u{1b}[0m\u{1b}[2J\u{1b}[7m");
     sh28_tui_clip(output, " OpenC | F1 Help F2 Focus F3 Find F4 Diag F5 Run F6 Eval F7 Build F8 Stop ", t.columns - 1); sh28_put(output, "\u{1b}[0m");
@@ -97,21 +98,37 @@ unsafe void sh28_tui_accept(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Tui t) 
     if t.prompt == 6 {
         Sh28Bytes command = sh28_bytes(32790); sh28_put(command, ":newproject "); sh28_put(command, value); sh28_workbench_command(h, w, sh28_view(command)); sh28_free(command);
     }
+    if t.prompt == 7 { sh29_terminal(w, value, true); }
+    if t.prompt == 8 { sh29_terminal(w, value, false); }
     t.prompt = 0;
 }
 unsafe void sh28_tui_key(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Tui t, usize key, usize cp, bool control, bool shift) {
     w.revision = w.revision + 1;
-    if key == 27 { t.prompt = 0; return; }
+    if key == 27 { if t.prompt == 0 { w.reference_mode = false; } t.prompt = 0; return; }
     if t.prompt != 0 {
         if key == 13 { sh28_tui_accept(h, w, t); }
         else if key == 8 { t.line.length = sh28_prev(sh28_view(t.line), t.line.length); }
         else if cp >= 32 { sh28_utf8(t.line, cp); } return;
     }
-    if key == 112 { sh28_workbench_help(w); return; }
+    if w.reference_mode {
+        if control && key == 70 { sh28_tui_prompt(t, 7); return; }
+        if control && key == 79 { sh28_tui_prompt(t, 8); return; }
+        if control && key == 80 { sh28_tui_prompt(t, 5); return; }
+        if key == 112 { sh29_terminal(w, "", false); return; }
+        if key == 38 || key == 33 { usize lines = 1; if key == 33 { lines = t.rows - 4; } if w.reference_line > lines { w.reference_line = w.reference_line - lines; } else { w.reference_line = 0; } return; }
+        if key == 40 || key == 34 { usize lines = 1; if key == 34 { lines = t.rows - 4; } usize last = sh29_line_count(sh28_view(w.reference_body)); usize maximum = 0; if last > t.rows - 4 { maximum = last - (t.rows - 4); } if w.reference_line + lines < maximum { w.reference_line = w.reference_line + lines; } else { w.reference_line = maximum; } return; }
+        if key == 37 { if w.reference_column >= 8 { w.reference_column = w.reference_column - 8; } else { w.reference_column = 0; } return; }
+        if key == 39 { if w.reference_column < 262144 { w.reference_column = w.reference_column + 8; } return; }
+        if key == 36 { w.reference_line = 0; w.reference_column = 0; return; }
+        if key == 35 { usize last = sh29_line_count(sh28_view(w.reference_body)); w.reference_line = 0; if last > t.rows - 4 { w.reference_line = last - (t.rows - 4); } return; }
+        if key == 13 { text line = sh29_line(sh28_view(w.reference_body), w.reference_line); text id = sh29_link_on_line(line); if text.byte_length(id) > 0 { sh29_terminal(w, id, false); } return; }
+        if !control || key != 81 { return; }
+    }
+    if key == 112 { sh29_terminal(w, "", false); return; }
     if key == 113 { w.focus = (w.focus + 1) % 2; return; }
     if key == 114 { sh28_tui_prompt(t, 3); return; }
     if key == 115 { sh28_diagnostic_next(h,w); return; }
-    if key == 116 || key == 118 { if w.document.path.length == 0 { sh28_tui_prompt(t, 2); } else { sh28_workbench_build(h, w, key == 116); } return; }
+    if key == 116 || key == 118 { sh28_workbench_build(h, w, key == 116); return; }
     if key == 117 { sh28_workbench_evaluate(h, w, sh28_view(w.document.body)); return; }
     if key == 119 { sh28_workbench_cancel(h, w); return; }
     if w.focus == 1 && shift && (key == 33 || key == 34) { sh28_terminal_page(w.terminal, key == 33); return; }

@@ -1,0 +1,341 @@
+10. Structs, enums, and resources
+=================================
+Source: standard/core/OpenC_Core_Current.md#10-structs-enums-and-resources
+
+10. Structs, enums, and resources
+
+[anchor:OPENC-STRUCT-DECL-001]
+### OPENC-STRUCT-DECL-001 — Structs use a direct brace form
+
+Fields are type-first declarations and each field ends with a semicolon.
+
+[anchor:OPENC-STRUCT-TRAILING-001]
+### OPENC-STRUCT-TRAILING-001 — Struct declarations have no trailing semicolon
+
+A semicolon after the closing struct brace is invalid OpenC Core Candidate 2 syntax.
+
+[anchor:OPENC-RESOURCE-DECL-001]
+### OPENC-RESOURCE-DECL-001 — Resources use a direct brace declaration
+
+A resource declaration is written resource Name { ... }. Like a struct declaration, it has no trailing semicolon. Resource fields are type-first and each field ends with a semicolon.
+
+[anchor:OPENC-RESOURCE-TRAILING-001]
+### OPENC-RESOURCE-TRAILING-001 — Resource declarations have no trailing semicolon
+
+A semicolon after the closing brace of a resource declaration is invalid Core Candidate 2 syntax.
+
+[anchor:OPENC-STRUCT-FIELD-001]
+### OPENC-STRUCT-FIELD-001 — Field access uses dot syntax
+
+
+player.health
+
+
+Unknown fields are diagnosed.
+
+
+[anchor:OPENC-STRUCT-CONSTFIELD-001]
+### OPENC-STRUCT-CONSTFIELD-001 — Const fields are non-assignable through every containing path
+
+A field declared with a const-qualified field type is initialized during aggregate construction and cannot later be assigned through a mutable containing binding, mutable reference, slice, pointer, or field path. Constness applies to the field value itself, not only to one access path.
+
+[anchor:OPENC-FIELD-TYPE-001]
+### OPENC-FIELD-TYPE-001 — Stored fields use bounded non-borrowed forms
+
+A stored field may use a scalar plain value, fixed array, optional plain value, or raw pointer. A field shall not have ref, slice, storage, or void form. An ordinary struct additionally rejects resource fields and own ptr fields. A resource may contain resource fields and may declare an owning raw-pointer field as own ptr T name;.
+
+[anchor:OPENC-STRUCT-DEFAULT-001]
+### OPENC-STRUCT-DEFAULT-001 — Plain struct field defaults are compile-time expressions
+
+A plain struct field may declare a default only from the Core constant-expression subset. The expression cannot read another field, call a function, allocate, borrow, mutate state, or fail at runtime. It is evaluated separately for every construction that omits the field.
+
+[anchor:OPENC-STRUCT-INIT-001]
+### OPENC-STRUCT-INIT-001 — Struct initialization is named
+
+Positional aggregate initialization such as Player{80, 40} or {80, 40} is not OpenC Core Candidate 2 syntax.
+
+[anchor:OPENC-STRUCT-INIT-FIELD-001]
+### OPENC-STRUCT-INIT-FIELD-001 — Initializer fields are unique and known
+
+Unknown or duplicate field names are invalid.
+
+[anchor:OPENC-STRUCT-INIT-MISSING-001]
+### OPENC-STRUCT-INIT-MISSING-001 — Required fields are initialized
+
+A field may be omitted only when it has a declared default.
+
+[anchor:OPENC-STRUCT-EMPTY-001]
+### OPENC-STRUCT-EMPTY-001 — Empty initialization requires complete defaults
+
+Player{} is valid only when every field has a default.
+
+Named initializer order does not affect field selection.
+
+[anchor:OPENC-STRUCT-COPY-001]
+### OPENC-STRUCT-COPY-001 — Plain structs copy recursively by value
+
+A struct is copyable only when every field is copyable and non-resource. Copying creates an independent value for each field under that field type's copy semantics. Padding and representation bytes are not copied as semantic state.
+
+[anchor:OPENC-STRUCT-EQUALITY-001]
+### OPENC-STRUCT-EQUALITY-001 — Plain struct equality is recursive field equality
+
+A struct supports == and != only when every field supports equality. Fields compare in declaration order with short-circuit behavior. Padding, layout, and inactive representation bytes do not participate.
+
+[anchor:OPENC-ENUM-DISTINCT-001]
+### OPENC-ENUM-DISTINCT-001 — Enums are distinct types
+
+An enum value does not implicitly convert to or from an integer.
+
+[anchor:OPENC-ENUM-UNDERLYING-001]
+### OPENC-ENUM-UNDERLYING-001 — Enums have a deterministic unsigned underlying type
+
+An enum without an explicit underlying type uses u32. A representation-sensitive enum may name u8, u16, u32, or u64 before its name. The underlying representation affects size and external encoding but does not enable implicit integer conversion.
+
+[anchor:OPENC-ENUM-DUPLICATE-001]
+### OPENC-ENUM-DUPLICATE-001 — Enum names and values are unique and range-checked
+
+Duplicate member names and duplicate resulting numeric values are invalid. A missing value is zero for the first member and one greater than the previous member thereafter. Every value shall fit the declared or default underlying type.
+
+[anchor:OPENC-RESOURCE-NOCOPY-001]
+### OPENC-RESOURCE-NOCOPY-001 — Resource owners are never copied by ordinary value syntax
+
+A resource lvalue shall not initialize or assign another resource binding by ordinary value copy:
+
+
+Buffer second = first; // invalid
+
+
+A resource owner is created only by an ownership-producing expression with a stable owner destination, including a resource initializer, a resource-returning call, a proven successful out ResourceType call, or an explicit whole-resource transfer through an own ResourceType boundary. Plain struct copy rules never apply to resources.
+
+An ordinary by-value parameter whose resolved type is a resource is invalid because it would imply an unmarked resource copy. A resource parameter uses exactly one explicit boundary form according to intent:
+
+
+ref Buffer buffer;
+ref const Buffer buffer;
+own Buffer buffer;
+out Buffer buffer;
+
+
+[anchor:OPENC-RESOURCE-MOVE-001]
+### OPENC-RESOURCE-MOVE-001 — Whole-resource transfer crosses one explicit ownership boundary
+
+A complete resource moves only through an explicit ownership boundary: passing it to an own ResourceType parameter, returning it as a resource result, committing it into an ownership-bearing resource field, or publishing it through a successful resource output.
+
+Caller readability is provided by a domain-specific operation name:
+
+
+Buffer next = buffer_move(current);
+
+
+The own parameter contract performs the transfer; the name explains the domain operation. A generic move(current) operation is not part of Core Candidate 2. After transfer, the source binding is moved and unusable until explicitly reinitialized.
+
+[anchor:OPENC-RESOURCE-COPY-001]
+### OPENC-RESOURCE-COPY-001 — Explicit duplication uses a domain function
+
+If duplication is meaningful, the module may export a function such as:
+
+
+Buffer buffer_copy(ref const Buffer source);
+
+
+[anchor:OPENC-RESOURCE-DESTROY-001]
+### OPENC-RESOURCE-DESTROY-001 — Resource release is a domain-specific consuming operation
+
+A resource is released by transferring it to a domain-specific consuming function:
+
+
+void buffer_destroy(own Buffer buffer);
+
+
+Calling buffer_destroy(owner) moves the caller binding into the callee. The generic destroy(reference) expression applies only to a non-resource object constructed in storage T; it never substitutes for a resource contract.
+
+A consuming resource function shall satisfy the complete consumer-return contract: it either transfers the whole resource onward, or discharges every compiler-visible nested ownership slot exactly once before completing its own domain-specific outer discharge.
+
+[anchor:OPENC-RESOURCE-OBLIGATION-001]
+### OPENC-RESOURCE-OBLIGATION-001 — Every resource lifetime carries one exactly-once outer obligation
+
+When a resource initializer commits, a resource-returning call returns, or a proven resource output succeeds, exactly one outer resource obligation begins in the receiving owner binding.
+
+That obligation shall be discharged exactly once by whole-resource transfer, return, successful output publication, commitment into another resource, or a consuming operation. It shall not be copied, silently overwritten, abandoned on a structured exit, or discharged twice.
+
+A resource value may also contain compiler-visible nested obligation slots for resource fields and own ptr fields. Whole-resource transfer moves the outer obligation and every live nested slot together.
+
+[anchor:OPENC-RESOURCE-NOCONSTOWNER-001]
+### OPENC-RESOURCE-NOCONSTOWNER-001 — Resource owner bindings are not declared const
+
+A resource owner must remain movable to a domain transfer or destroy operation. const ResourceType owner is therefore invalid. Read-only access uses ref const ResourceType while ownership remains with a non-const binding.
+
+[anchor:OPENC-STRUCT-INIT-ORDER-001]
+### OPENC-STRUCT-INIT-ORDER-001 — Explicit fields evaluate in source order; defaults follow declaration order
+
+Named explicit field expressions evaluate left-to-right in the written initializer order. After all explicit expressions succeed, omitted field defaults evaluate in field declaration order. Because defaults cannot depend on object fields, initializer spelling does not create hidden field-order dependencies.
+
+[anchor:OPENC-STRUCT-NORESOURCE-001]
+### OPENC-STRUCT-NORESOURCE-001 — Ordinary structs cannot hide ownership obligations
+
+A field in an ordinary struct shall not resolve to a resource type and shall not use own ptr T. A type containing resource or unique raw-pointer obligations is declared resource, keeping plain-struct copying and destruction unambiguous.
+
+[anchor:OPENC-RESOURCE-FIELD-001]
+### OPENC-RESOURCE-FIELD-001 — A resource has one outer obligation and explicit nested obligation slots
+
+A resource declaration may contain plain fields, non-owning raw-pointer fields, resource fields, and uniquely owning raw-pointer fields.
+
+Each resource-typed field and each own ptr field is one compiler-visible nested obligation slot. Plain fields and non-owning ptr fields carry no independent ownership slot. Resource-typed fields carry ownership by their type; the redundant spelling own ResourceType is not used for fields.
+
+Whole-resource transfer moves the outer obligation and all live slots as one unit. Field-by-field transfer is available only inside the consuming context of an own ResourceType parameter.
+
+[anchor:OPENC-RESOURCE-FIELD-OWNPTR-001]
+### OPENC-RESOURCE-FIELD-OWNPTR-001 — Unique raw-pointer fields use exactly own ptr T
+
+A unique raw-pointer field in a resource declaration uses exactly:
+
+
+own ptr T name;
+own ptr const T name;
+
+
+The word own is required because ordinary ptr T is non-owning. An own ptr field is invalid in an ordinary struct, optional, array, or typed-storage object.
+
+[anchor:OPENC-RESOURCE-FIELD-DEFAULT-001]
+### OPENC-RESOURCE-FIELD-DEFAULT-001 — Ownership-bearing resource fields are explicit construction inputs
+
+A resource-typed field and an own ptr field shall not declare a field default. Every such field is supplied explicitly by the resource construction transaction.
+
+Plain fields and non-owning pointer fields may retain ordinary declaration defaults. Their default expressions are evaluated only when a resource initializer omits those fields, after explicit field expressions and in declaration order.
+
+[anchor:OPENC-RESOURCE-INIT-001]
+### OPENC-RESOURCE-INIT-001 — A named resource initializer creates one ownership-producing value
+
+A resource value uses named aggregate syntax, with every ownership transfer marked by own:
+
+
+Buffer buffer = Buffer{
+    length = size,
+    own data = allocation
+};
+
+
+The resolved type determines that the initializer is a resource construction transaction rather than a plain struct copy. A resource lifetime does not begin until the transaction commits.
+
+[anchor:OPENC-RESOURCE-INIT-REQUIRED-001]
+### OPENC-RESOURCE-INIT-REQUIRED-001 — Every ownership-bearing field is supplied exactly once
+
+Every resource field and every own ptr field shall have exactly one initializer and shall not be omitted. Unknown fields, duplicate fields, and missing ownership-bearing fields are invalid. Plain fields may be omitted only when they have a valid declared default.
+
+[anchor:OPENC-RESOURCE-INIT-OWNER-001]
+### OPENC-RESOURCE-INIT-OWNER-001 — Ownership clauses are explicit and require stable live owner sources
+
+An ownership-bearing field shall use own field = source; an ordinary field = expression clause does not transfer ownership. Conversely, an own field = source clause is invalid for a plain or non-owning field. The source shall identify one stable live owner of the matching kind:
+
+- a named local resource owner;
+- a named local owning raw-pointer binding; or
+- an ownership-bearing field path rooted in the current function's own ResourceType parameter.
+
+An ownership-producing call, resource initializer, conditional output, arbitrary expression, temporary, cleanup-reserved owner, borrowed owner, non-owning pointer, or already moved owner is not a direct ownership-field source. Such work is bound to a stable owner in a preceding statement.
+
+[anchor:OPENC-RESOURCE-INIT-RESERVE-001]
+### OPENC-RESOURCE-INIT-RESERVE-001 — Construction reserves ownership sources before commit
+
+When evaluation reaches an ownership-bearing field, the compiler reserves that source obligation for the current initializer without moving it yet. One obligation shall not be reserved twice, consumed, destroyed, reassigned, cleanup-bound, or committed into another owner while the reservation is active.
+
+Ordinary non-consuming reads that are otherwise valid may observe a reserved source during the same initializer. Reservation does not start the destination resource lifetime.
+
+[anchor:OPENC-RESOURCE-INIT-COMMIT-001]
+### OPENC-RESOURCE-INIT-COMMIT-001 — Resource construction commits all ownership slots atomically
+
+After every explicit initializer and applicable plain-field default has completed successfully, resource construction performs one non-failing commit:
+
+1. every reserved ownership source moves exactly once;
+2. every plain provisional field value is installed;
+3. every nested obligation slot becomes live in the new resource; and
+4. the outer resource lifetime and obligation begin in the destination.
+
+There is no observable state in which only some ownership fields have moved into the destination.
+
+[anchor:OPENC-RESOURCE-INIT-ROLLBACK-001]
+### OPENC-RESOURCE-INIT-ROLLBACK-001 — Pre-commit checked failure preserves every source owner
+
+If an initializer expression causes a language-generated checked failure before commit, all construction reservations are released, provisional plain values are discarded, the destination resource never begins lifetime, and every ownership source remains in its pre-initializer state.
+
+Side effects of expressions that completed before the failure remain governed by ordinary evaluation rules; only ownership publication is transactional.
+
+[anchor:OPENC-RESOURCE-INIT-PLACEMENT-001]
+### OPENC-RESOURCE-INIT-PLACEMENT-001 — Ownership-producing expressions require a stable owner destination
+
+A resource initializer, resource-returning call, or uniquely owning raw-pointer result shall appear only as:
+
+- the initializer of a named owner binding;
+- assignment to a definitely uninitialized or moved owner binding;
+- a matching function return expression;
+- assignment to a matching provisional owning output; or
+- a stable preceding binding later consumed by another ownership operation.
+
+It shall not be discarded, nested as an ordinary call argument, stored in a plain aggregate or optional, used as a condition, or hidden in another expression. Core Candidate 2 therefore has no unnamed owner temporaries requiring implicit destruction.
+
+[anchor:OPENC-RESOURCE-REINIT-001]
+### OPENC-RESOURCE-REINIT-001 — Only an owner-empty binding may receive a new resource
+
+A resource-producing value may initialize a resource binding whose state is definitely uninitialized or moved. Assigning a new resource to a live, cleanup-reserved, conditionally live, maybe-live, or ambiguous owner binding is invalid because the existing obligation would be overwritten or its state guessed.
+
+[anchor:OPENC-RESOURCE-FIELD-VIEW-001]
+### OPENC-RESOURCE-FIELD-VIEW-001 — Ordinary field access never extracts ownership
+
+Outside a consuming resource context, a resource-typed field may be borrowed but not copied or moved. Reading an own ptr field yields only a non-owning ptr T view with the enclosing resource's lifetime; it does not duplicate or extract the unique pointer obligation.
+
+Plain and non-owning fields follow their ordinary mutability rules.
+
+[anchor:OPENC-RESOURCE-FIELD-ASSIGN-001]
+### OPENC-RESOURCE-FIELD-ASSIGN-001 — Ownership-bearing fields are not replaced by assignment
+
+A resource field or own ptr field shall not be replaced by ordinary field assignment. Replacement requires a domain operation that consumes the complete enclosing resource or a consuming context that discharges the old slot and commits a new complete resource.
+
+[anchor:OPENC-RESOURCE-FIELD-CONSUME-001]
+### OPENC-RESOURCE-FIELD-CONSUME-001 — Field-level ownership transfer requires a consuming parameter
+
+An ownership-bearing field may cross an own boundary only when its root binding is the current function's own ResourceType parameter. Consuming a nested resource field or own ptr field transfers that slot and marks it discharged in the source parameter.
+
+A normal local resource owner, a borrowed resource, and a cleanup-reserved resource do not grant field-disassembly authority.
+
+[anchor:OPENC-RESOURCE-DISMANTLE-001]
+### OPENC-RESOURCE-DISMANTLE-001 — Consuming one field makes the resource incomplete
+
+After any nested ownership slot is transferred from an own ResourceType parameter, that parameter enters the dismantling state. An incomplete resource shall not be borrowed as a whole, returned as a whole, passed as a whole to another own ResourceType parameter, or used by an operation requiring a complete resource.
+
+Plain fields may still be read as required to discharge remaining slots, and remaining ownership slots may be transferred exactly once.
+
+[anchor:OPENC-RESOURCE-FIELD-ONCE-001]
+### OPENC-RESOURCE-FIELD-ONCE-001 — Every compiler-visible nested slot is discharged exactly once
+
+Within a consuming resource function, each resource field and own ptr field shall have one terminal outcome: transferred onward or discharged by a matching consuming operation. Reusing an already transferred slot, transferring one slot twice, or returning while any slot remains live is invalid.
+
+[anchor:OPENC-RESOURCE-CONSUMER-RETURN-001]
+### OPENC-RESOURCE-CONSUMER-RETURN-001 — A consuming resource parameter has two valid terminal forms
+
+On every normal or recoverable return from a function with an own ResourceType parameter, that parameter shall be in exactly one of these states:
+
+- whole transferred — the complete resource was returned, committed, or passed onward as one owner; or
+- domain discharged — every compiler-visible nested ownership slot was transferred or discharged, and completion of the consuming function discharges the outer resource obligation.
+
+A complete resource with live nested slots, a partially dismantled resource with remaining slots, or an unresolved cleanup reservation is invalid at return.
+
+[anchor:OPENC-RESOURCE-OPAQUE-DISCHARGE-001]
+### OPENC-RESOURCE-OPAQUE-DISCHARGE-001 — A slot-free resource relies on its consuming domain contract
+
+A resource with no compiler-visible nested ownership slot may complete an own ResourceType function without a field transfer. The function's consuming contract is then the explicit domain boundary that discharges the resource's outer obligation, including any opaque external effect not represented as a Core field.
+
+This rule does not excuse live resource fields or own ptr fields; those remain compiler-enforced slots.
+
+[anchor:OPENC-STRUCT-DEFAULT-NODEP-001]
+### OPENC-STRUCT-DEFAULT-NODEP-001 — A field default cannot depend on another field
+
+A field default is evaluated without a partially constructed object and therefore cannot name this, another field, or the destination binding. Shared dependencies are expressed as module constants.
+
+[anchor:OPENC-STRUCT-INIT-COMMIT-001]
+### OPENC-STRUCT-INIT-COMMIT-001 — Plain aggregate construction publishes one complete value
+
+A plain struct initializer evaluates all explicit and default fields before the destination value becomes initialized. A checked failure before completion leaves the destination uninitialized and publishes no partial object.
+
+[anchor:OPENC-ENUM-IMPLICIT-001]
+### OPENC-ENUM-IMPLICIT-001 — Implicit enum values advance by one
+
+The first omitted enum value is zero. Each later omitted value is the previous member's value plus one using mathematical arithmetic. Overflow of the underlying type is a declaration diagnostic.

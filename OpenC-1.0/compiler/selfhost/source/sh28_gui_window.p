@@ -24,11 +24,12 @@ unsafe usize sh28_gui_window_proc(usize window, usize message, usize wparam, usi
         ptr Sh28Workbench workbench = reinterpret(ptr Sh28Workbench, sh28_pointer(memory.load_usize(context + 8)));
         ptr Sh28Gui gui = reinterpret(ptr Sh28Gui, sh28_pointer(memory.load_usize(context + 16)));
         if message == 16 {
+            if (*gui).reference { (*workbench).quit = true; sh28_platform_library_close(library); return 0; }
             sh28_gui_sync_editor(*host, *workbench, *gui);
             if sh28_gui_discard(*host, *workbench, *gui) { (*workbench).quit = true; }
             sh28_platform_library_close(library); return 0;
         }
-        if message == 273 && (wparam >> 16) == 0 && (wparam & 65535) >= 100 && (wparam & 65535) < 110 {
+        if message == 273 && (wparam >> 16) == 0 && (wparam & 65535) >= 100 && (wparam & 65535) < 117 {
             sh28_gui_action(*host, *workbench, *gui, (wparam & 65535) - 100); sh28_platform_library_close(library); return 0;
         }
         if message == 736 && lparam != 0 {

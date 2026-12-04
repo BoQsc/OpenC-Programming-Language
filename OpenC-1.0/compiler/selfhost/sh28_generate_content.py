@@ -13,12 +13,13 @@ from collections import defaultdict, deque
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SELFHOST = Path(__file__).resolve().parent
 MAX_RESOURCE = 262144
-MAX_DECODED = 1048576
-MAX_PACKED = 262144
+MAX_DECODED = 2097152
+MAX_PACKED = 524288
 MAX_RESOURCES = 128
 HOSTED = ("file", "io", "memory", "path", "process", "text")
 WINDOWS = ("foundation", "window")
@@ -35,15 +36,39 @@ FILE_INPUTS = tuple(
 HELP = """OpenC offline compiler and workbench help
 
 Start a workbench
-  openc                              terminal workbench when attached to a terminal
+  openc                              graphical workbench on desktop launch
   openc tui                          explicit terminal workbench
   openc gui                          native graphical workbench
+  openc --open FILE.p                 open a file in a new graphical editor
+  openc FILE.p                        open a .p file without executing it
   openc repl                         persistent plain prompt
 
+Starting without arguments from an existing terminal opens the terminal
+workbench. A desktop launch opens the graphical editor without a console.
 No-argument redirected input/output prints plain CLI help. Use repl for a
 line-oriented session through pipes. Both workbenches provide source editing,
 file browsing, diagnostics, build/run, evaluation and a program terminal.
 The interactive program terminal uses Windows ConPTY (Windows 10 1809+ or 11).
+
+Windows integration
+  Show in Explorer selects the current file in its containing folder.
+  For untitled code, this first saves a unique recovery .p file, without a dialog.
+  Copy Path copies the full disk location. The visible location opens Explorer.
+  Graphical shortcuts: Ctrl+Shift+E shows Explorer; Ctrl+Shift+C copies the path.
+  Opening another .p file creates a separate editor and preserves existing work.
+  Opening source never runs it automatically; click Run when ready.
+  openc associate                    register OpenC for .p files for this user
+  openc associate --default          register and open Windows Default Apps
+  The graphical editor provides registration and default-app controls too.
+  Enable .p opening registers directly and verifies the active handler without
+  opening Settings. Default Apps is a separate, explicit action.
+  The button reads Windows' state and changes to Disable .p opening when active.
+  Disable restores the recorded previous ordinary default, or releases only
+  OpenC's default if none was recorded, plus its own automatic candidate entries.
+  Registration adds Open with OpenC without replacing an existing chosen app.
+  Explicit Enable sets the ordinary per-user .p default directly; a protected
+  Windows UserChoice can still take precedence and is reported accurately.
+  Keep openc.exe at the registered location; register again after moving it.
 
 Evaluate or execute
   openc eval "1 + 2"
@@ -102,7 +127,7 @@ Workbench keys (terminal and graphical hosts)
   F2                     switch editor/program-terminal focus
   F3 or Ctrl+F           search source
   F4                     navigate the next diagnostic location
-  F5                     save, build and run the current source
+  F5                     save automatically and run the current source
   F6                     evaluate the editor contents in the session
   F7                     save and build the current source
   F8                     cancel the active build/program/evaluation
@@ -112,6 +137,15 @@ Workbench keys (terminal and graphical hosts)
   Ctrl+P / Ctrl+R        command entry / REPL entry
   Ctrl+Q                 close the workbench
   Shift+PageUp/PageDown  scroll program-terminal history
+
+Run accepts statements such as io.println("Hello") without an import, main
+function or final semicolon. Each Run starts fresh. Complete programs with
+main and selected projects keep native build/run behavior. Untitled source
+gets a unique .p recovery file in LOCALAPPDATA/OpenC/Scratch (or the system
+temporary folder if LOCALAPPDATA is unavailable); Run never asks for a name.
+Recovery files remain after close. Save As (Ctrl+Shift+S in the graphical
+host) keeps a named copy. Quick scripts are limited to 64 KiB; complete native
+programs retain the editor's 1 MiB source limit.
 
 The terminal host prompts for open/save/search/REPL/command input; Escape
 cancels a prompt. The graphical host has native source/terminal controls,
@@ -217,6 +251,13 @@ def resources(root: Path = ROOT) -> dict[str, tuple[bytes, str]]:
         result[f"@openc/templates/{kind}/openc.project.json"] = (
             project_template(kind).encode(), f"generator:project:{kind}")
     result["@openc/templates/script/task.p"] = (SCRIPT_TASK.encode(), "generator:script-task")
+    # Both repository and single-binary presentations derive from the same
+    # authored reference sources. No companion files or private build outputs.
+    sys.path.insert(0, str(root / "scripts"))
+    from generate_sh29_reference import embedded_resources
+    for logical, value in embedded_resources(root).items():
+        if logical in result: raise ValueError("duplicate SH-29 resource: " + logical)
+        result[logical] = value
     return dict(sorted(result.items()))
 
 
@@ -311,10 +352,10 @@ def generate(root: Path = ROOT) -> dict[str, bytes]:
                         "sha256": sha(raw), "packed_sha256": sha(packed)})
         blobs.append(packed)
     if len(entries) > MAX_RESOURCES or sum(e["decoded_bytes"] for e in entries) > MAX_DECODED:
-        raise ValueError("bundle decoded limit")
+        raise ValueError(f"bundle decoded limit: resources={len(entries)}/{MAX_RESOURCES}, decoded={sum(e['decoded_bytes'] for e in entries)}/{MAX_DECODED}, packed={sum(map(len, blobs))}/{MAX_PACKED}")
     total_packed = sum(map(len, blobs))
     if total_packed > MAX_PACKED:
-        raise ValueError("bundle packed limit")
+        raise ValueError(f"bundle packed limit: {total_packed}/{MAX_PACKED}")
     identity = sha(json.dumps(entries, sort_keys=True, separators=(",", ":")).encode())
     manifest = {"schema": "openc.sh28.content.v1", "codec": "lzss-128-v1",
                 "bundle_sha256": identity, "normalization": "UTF-8 without BOM; LF",

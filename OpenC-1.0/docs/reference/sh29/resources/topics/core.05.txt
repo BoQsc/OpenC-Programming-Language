@@ -1,0 +1,205 @@
+5. Type system
+==============
+Source: standard/core/OpenC_Core_Current.md#5-type-system
+
+5. Type system
+
+[anchor:OPENC-TYPE-WIDTH-001]
+### OPENC-TYPE-WIDTH-001 — Fixed-width integer names have fixed widths
+
+i8, i16, i32, i64, u8, u16, u32, and u64 have exactly the width stated in their names.
+
+[anchor:OPENC-TYPE-MACHINE-001]
+### OPENC-TYPE-MACHINE-001 — Machine-sized integers use the declared target pointer width
+
+isize and usize have the same bit width as a target data pointer: 32 or 64 bits in the Core Candidate 2 target schema. Their signed/unsigned ranges follow the exact integer model. The active target record supplies the width; the build host is irrelevant during cross-compilation.
+
+[anchor:OPENC-TYPE-HISTORICAL-001]
+### OPENC-TYPE-HISTORICAL-001 — Historical C integer names are not primitive OpenC types
+
+char, short, int, long, and long long are not OpenC Core Candidate 2 primitive type names.
+
+[anchor:OPENC-TYPE-VOIDOBJECT-001]
+### OPENC-TYPE-VOIDOBJECT-001 — void is only a function result
+
+void appears only as a function result. It is not an object type and is absent from type_atom; variables, fields, array elements, slice elements, optionals, storage objects, parameters, pointers, casts, and ownership modes cannot target void.
+
+[anchor:OPENC-TYPE-BOOL-001]
+### OPENC-TYPE-BOOL-001 — Boolean meaning is explicit
+
+Only bool expressions are accepted as ordinary control-flow conditions.
+
+[anchor:OPENC-TYPE-BYTE-001]
+### OPENC-TYPE-BYTE-001 — Bytes are raw data, not text
+
+A byte, byte[N], or byte[] shall not implicitly convert to text.
+
+[anchor:OPENC-TYPE-FLOAT-001]
+### OPENC-TYPE-FLOAT-001 — Integer and floating-point types do not mix implicitly
+
+There is no implicit conversion between integer and floating-point values.
+
+[anchor:OPENC-TYPE-FLOAT-FIXED-001]
+### OPENC-TYPE-FLOAT-FIXED-001 — Floating types have fixed value formats
+
+A target that lacks direct binary32 or binary64 support shall provide conforming software behavior or report the type unsupported for that implementation component; it shall not silently substitute a different format.
+
+[anchor:OPENC-TYPE-TEXT-001]
+### OPENC-TYPE-TEXT-001 — Text is an immutable sequence of Unicode scalar values
+
+A text value is an immutable finite sequence of Unicode scalar values. Surrogate code points are not scalar values. Core does not prescribe one in-memory encoding, pointer representation, or null terminator.
+
+[anchor:OPENC-TYPE-CONST-001]
+### OPENC-TYPE-CONST-001 — Const values are not assignable
+
+A const binding cannot be reassigned and its mutable fields or elements cannot be modified through that binding.
+
+[anchor:OPENC-REF-TYPE-001]
+### OPENC-REF-TYPE-001 — ref T is a safe non-owning borrow
+
+A safe reference is non-null, does not support pointer arithmetic, does not own the referred object, and shall not outlive it.
+
+[anchor:OPENC-REF-READ-001]
+### OPENC-REF-READ-001 — ref const T is read-only
+
+Mutation through ref const T is invalid.
+
+[anchor:OPENC-REF-SYMBOL-001]
+### OPENC-REF-SYMBOL-001 — Symbols do not spell reference declarations
+
+T& name and const T& name are not OpenC declarations.
+
+[anchor:OPENC-REF-INIT-001]
+### OPENC-REF-INIT-001 — A local safe reference is initialized at declaration
+
+Because a safe reference is non-null and its identity is stable, a local ref T or ref const T binding shall have an initializer. Function parameters and returned reference values are initialized by their call/return contract.
+
+[anchor:OPENC-REF-NOREBIND-001]
+### OPENC-REF-NOREBIND-001 — A safe reference binding is not rebound
+
+After initialization, the reference continues to denote the same object for its lifetime. OpenC Core Candidate 2 has no ordinary reference-rebinding assignment.
+
+[anchor:OPENC-REF-ASSIGN-001]
+### OPENC-REF-ASSIGN-001 — Assignment through a mutable reference assigns the referred plain value
+
+For mutable ref T, reference = value; assigns a compatible plain value to the referred object; it does not change which object the reference denotes. Field and element assignment follow the same mutation permission. Assignment through ref const T is invalid.
+
+[anchor:OPENC-REF-RESOURCEASSIGN-001]
+### OPENC-REF-RESOURCEASSIGN-001 — A borrow does not replace a resource owner
+
+Whole-value assignment through ref ResourceType is invalid. Resource replacement requires an explicit domain operation with ownership contracts so the existing and incoming obligations are discharged exactly once.
+
+[anchor:OPENC-PTR-TYPE-001]
+### OPENC-PTR-TYPE-001 — ptr T is a raw pointer type
+
+A raw pointer is a low-level address value. It may be null, carries no general safe bounds guarantee, and is not owning unless a creating operation establishes an ownership obligation.
+
+[anchor:OPENC-PTR-SYMBOL-001]
+### OPENC-PTR-SYMBOL-001 — Symbols do not spell pointer declarations
+
+T* name is not an OpenC declaration.
+
+[anchor:OPENC-REF-CONSTVIEW-001]
+### OPENC-REF-CONSTVIEW-001 — Mutable safe references convert to read-only safe references
+
+A ref T may be passed or used to initialize a ref const T where read-only access is required. The conversion preserves identity and lifetime while removing mutation permission. The reverse conversion is not implicit and is invalid in safe code.
+
+[anchor:OPENC-PTR-CONSTVIEW-001]
+### OPENC-PTR-CONSTVIEW-001 — Mutable raw pointers convert to read-only raw pointers
+
+A ptr T may convert to ptr const T without changing address or provenance. A ptr const T shall not implicitly convert to ptr T; removing pointed-to constness requires a declared unsafe operation whose contract proves the underlying object is mutable.
+
+[anchor:OPENC-OPTIONAL-EXPLICIT-001]
+### OPENC-OPTIONAL-EXPLICIT-001 — Absence uses the word-shaped optional T type
+
+The canonical absence type is optional T. An immutable optional value is written const optional T. A non-optional value or safe reference cannot silently contain absence.
+
+[anchor:OPENC-OPTIONAL-CHECK-001]
+### OPENC-OPTIONAL-CHECK-001 — Optional value access is checked
+
+Access to .value requires a statically proven .present condition or produces a defined checked failure.
+
+[anchor:OPENC-OPTIONAL-NOSHORTHAND-001]
+### OPENC-OPTIONAL-NOSHORTHAND-001 — T? is not Core syntax
+
+The symbolic nullable spelling T? is rejected.
+
+[anchor:OPENC-OPTIONAL-NOBORROW-001]
+### OPENC-OPTIONAL-NOBORROW-001 — Optional targets are copyable plain value types
+
+optional T may contain a scalar, enum, text, plain struct, or fixed array whose resolved type is copyable and non-resource. It shall not contain ref, ptr, a slice, storage, another optional, or a resource type in Core Candidate 2.
+
+[anchor:OPENC-ARRAY-TYPE-001]
+### OPENC-ARRAY-TYPE-001 — Fixed array length is part of the type
+
+i32[4] and i32[8] are distinct types.
+
+[anchor:OPENC-SLICE-TYPE-001]
+### OPENC-SLICE-TYPE-001 — A slice is a bounded non-owning view
+
+A slice carries element type, start, and length. It does not own the viewed storage.
+
+[anchor:OPENC-SLICE-CONSTVIEW-001]
+### OPENC-SLICE-CONSTVIEW-001 — Mutable slices convert to read-only slices
+
+A T[] may convert to const T[] with the same start, length, provenance, and lifetime. A const T[] shall not implicitly convert to T[].
+
+[anchor:OPENC-STORAGE-TYPE-001]
+### OPENC-STORAGE-TYPE-001 — Typed storage targets one complete plain object type
+
+storage T or storage T[N] reserves correctly aligned storage for one complete plain non-resource object or fixed array. It does not begin a lifetime and cannot target ref, ptr, optional, a slice, void, text with opaque representation, or a resource type.
+
+[anchor:OPENC-CONVERT-IMPLICIT-001]
+### OPENC-CONVERT-IMPLICIT-001 — Implicit conversion preserves every source value
+
+An implicit conversion is allowed only when every possible value of the source type is represented exactly and with the same meaning by the destination type.
+
+Allowed examples include:
+
+
+i8 -> i16 -> i32 -> i64
+u8 -> u16 -> u32 -> u64
+f32 -> f64
+
+
+Signed-to-unsigned, unsigned-to-signed, narrowing, integer-to-float, float-to-integer, text-to-bytes, pointer-to-integer, and unrelated pointer conversions are explicit.
+
+[anchor:OPENC-CONVERT-LOSSY-001]
+### OPENC-CONVERT-LOSSY-001 — Lossy conversion is never implicit
+
+A conversion that can change value, range, precision, signedness, representation, or interpretation shall be explicit.
+
+[anchor:OPENC-CONVERT-CAST-001]
+### OPENC-CONVERT-CAST-001 — cast is checked
+
+cast(T, value) shall not silently truncate or wrap.
+
+[anchor:OPENC-CONVERT-REINTERPRET-001]
+### OPENC-CONVERT-REINTERPRET-001 — Reinterpretation is unsafe
+
+Bit or pointer reinterpretation requires an unsafe boundary and does not create an object lifetime by itself.
+
+[anchor:OPENC-TYPE-RESOURCEARRAY-001]
+### OPENC-TYPE-RESOURCEARRAY-001 — Fixed arrays do not own resource elements
+
+A fixed array element type shall be copyable and non-resource. Resource collections use an owning resource type supplied by a module.
+
+[anchor:OPENC-TYPE-RESOURCEOPTIONAL-001]
+### OPENC-TYPE-RESOURCEOPTIONAL-001 — Optional resource containment is reserved
+
+optional T shall not directly contain a resource type in OpenC Core Candidate 2. A resource module may define a domain-specific optional owner resource with explicit movement and destruction.
+
+[anchor:OPENC-TYPE-PREFIXORDER-001]
+### OPENC-TYPE-PREFIXORDER-001 — Type constructors and modes have one canonical order
+
+Canonical forms are const T, const T[N], const T[], ref T, ref const T, ptr T, ptr const T, optional T, const optional T, and storage T. Function-boundary modes are written own ResourceType, own ptr T, out T, and out own ptr T. Reordered forms such as const ref T, const ptr T, optional const T, own out ptr T, and ptr own T are invalid rather than silently normalized.
+
+[anchor:OPENC-TYPE-CONSTRUCTORS-001]
+### OPENC-TYPE-CONSTRUCTORS-001 — Core type constructors are a closed word-shaped set
+
+Core Candidate 2 defines exactly four type constructors: ref, ptr, optional, and storage. const is a qualifier. own and out are declaration modes, not general types. Symbolic declarations such as T&, T*, and T? remain invalid.
+
+[anchor:OPENC-TYPE-SUFFIX-001]
+### OPENC-TYPE-SUFFIX-001 — Core value types use at most one array or slice suffix
+
+A Core value type has no suffix, one fixed-array suffix, or one slice suffix. Nested fixed arrays, arrays of slices, and repeated suffix chains are deferred from Core Candidate 2 and require explicit container types or future grammar.

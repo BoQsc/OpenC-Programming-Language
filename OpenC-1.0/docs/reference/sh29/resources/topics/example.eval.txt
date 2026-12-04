@@ -1,0 +1,30 @@
+Evaluate one expression without an executable
+=============================================
+Source: docs/sh29_examples/eval/README.md
+
+One expression
+
+
+openc eval '6 * 7'
+
+
+Expected stdout is 42 plus LF, exit 0. expression.p stores the same canonical
+expression for documentation extraction and automated checks. eval accepts
+an expression argument, not a filename: the runner reads this file and passes
+its contents as one argument. To execute a statement file, use script instead.
+To distribute an executable, use a native project.
+
+
+Canonical entry: expression.p
+Mode: eval
+
+Expected results (source-authored, not an execution claim):
+[
+  {
+    "id": "arithmetic",
+    "args": [],
+    "expected_stdout": "42\n",
+    "expected_stderr": "",
+    "expected_exit": 0
+  }
+]

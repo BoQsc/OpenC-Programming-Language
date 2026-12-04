@@ -40,6 +40,33 @@ bool is_hex_digit(u8 value) {return (value>=48 && value<=57) || (value>=65 && va
 unsafe status sh28_content_read(text name,out text source) {text result="i32 embedded=1;\n";if name!="@openc/test.p" {return status{code=1};}source=result;return status{code=0};}
 // This isolated host harness deliberately has no embedded-template provider.
 unsafe i32 sh28_template_create(text destination,text kind) { return 1; }
+// It also has no compiler parser. Run-mode classification is exercised by
+// verify_sh28_easy_run.py against the actual shipping compiler, not this host.
+unsafe bool sh28_source_has_entry(text source) { return true; }
+// This isolated host fixture never changes Windows associations or opens
+// Explorer. verify_sh28_windows_integration.py exercises the real helpers
+// through the complete shipping binary, including registry cleanup.
+unsafe bool sh28_shell_reveal(text path) { return false; }
+unsafe bool sh28_shell_register(text executable) { return false; }
+unsafe bool sh28_shell_enable(text executable) { return false; }
+unsafe bool sh28_shell_is_default(text executable) { return false; }
+unsafe bool sh28_shell_is_enabled() { return false; }
+unsafe bool sh28_shell_disable(text executable) { return false; }
+unsafe bool sh28_shell_defaults() { return false; }
+// The component host also excludes the SH-29 reference provider. Reference
+// navigation, export, F1 and copied-alone behavior are qualified against the
+// complete compiler by verify_sh29_reference.py / verify_sh29_gui.py.
+unsafe void sh29_terminal(ref Sh28Workbench w,text query,bool search) { }
+unsafe bool sh29_launch(ref Sh28Host h,text verb,text argument) { return false; }
+unsafe bool sh29_open_example(ref Sh28Host h,text id,bool print_location) { return false; }
+unsafe void sh29_gui_action(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g,usize action) { }
+unsafe bool sh29_gui_key(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g,usize target,usize message,usize key) { return false; }
+unsafe void sh29_tui_render(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Tui t) { }
+unsafe usize sh29_line_count(text value) { return 0; }
+unsafe text sh29_line(text value,usize number) { return ""; }
+unsafe text sh29_field(text value,usize number) { return ""; }
+unsafe usize sh29_topic(text name) { return 4096; }
+unsafe text sh29_link_on_line(text line) { return ""; }
 unsafe i32 sh28_test_repl_codepage(text executable) {
     Sh28Host h=sh28_host();usize input_cp=sh28_os(h,55,0,0,0,0,0,0);usize output_cp=sh28_os(h,56,0,0,0,0,0,0);
     // This wrapper runs in its own verifier-created ConPTY. Use legacy code

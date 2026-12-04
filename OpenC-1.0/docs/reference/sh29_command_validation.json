@@ -1,0 +1,914 @@
+{
+  "bindings": [
+    {
+      "actions": [],
+      "function": "sh28_gui_key",
+      "key_codes": [
+        3,
+        8,
+        9,
+        13,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        46,
+        67,
+        69,
+        70,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        86,
+        89,
+        90,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "source": "compiler/selfhost/source/sh28_gui.p",
+      "tokens_sha256": "1f51a9f48d95dfd26c57768b3945565767ef56a821669122600f47f681e8d8fd"
+    },
+    {
+      "actions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "function": "sh28_gui_action",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh28_gui.p",
+      "tokens_sha256": "22dc322955db2f16651f48b2f258fae4ef64254e5447ffc35e98257f8e6a6606"
+    },
+    {
+      "actions": [],
+      "function": "sh28_tui_key",
+      "key_codes": [
+        8,
+        9,
+        13,
+        27,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        46,
+        65,
+        70,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        89,
+        90,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "source": "compiler/selfhost/source/sh28_terminal_tui.p",
+      "tokens_sha256": "2fda2d1c1ea147622c2cceb5515b00f3487d7c378427d46ef64ef3460ebd7b74"
+    },
+    {
+      "actions": [],
+      "function": "sh28_workbench_command",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh28_workbench.p",
+      "tokens_sha256": "44f692159d668928519813b616e032d3c36356911eb0f03cc7b2c3abdd9370bb"
+    }
+  ],
+  "dispatch_names": [
+    "--bootstrap-build",
+    "--bootstrap-emit-c",
+    "--bootstrap-emit-d",
+    "--emit-c",
+    "--emit-d",
+    "--help",
+    "--lsp-audit-batch",
+    "--native-audit",
+    "--native-build",
+    "--native-build-trusted",
+    "--native-check",
+    "--open",
+    "--parse",
+    "--process-guard-memory-probe",
+    "--process-guard-output-probe",
+    "--process-guard-timeout-probe",
+    "--process-guard-working-set-probe",
+    "--project",
+    "--semantic-decl",
+    "--semantic-flow-safety",
+    "--semantic-ir",
+    "--semantic-ir-native",
+    "--semantic-resolve",
+    "--sh28-run-snippet",
+    "--sh28-session-worker",
+    "--version",
+    "--windows-build",
+    "--windows-pe32-runtime",
+    "--windows-winmd-project",
+    "--windows-x64-substrate",
+    "-h",
+    "artifact",
+    "associate",
+    "audit",
+    "benchmark",
+    "build",
+    "check",
+    "com-winrt-audit",
+    "contract-audit",
+    "docs",
+    "editor-audit",
+    "editor-package",
+    "eval",
+    "explain",
+    "finalization-audit",
+    "fmt",
+    "gui",
+    "hash",
+    "help",
+    "info",
+    "interface-fingerprint",
+    "lsp",
+    "lsp-audit",
+    "module-coff-link",
+    "new",
+    "pe-audit",
+    "pe-coff-audit",
+    "process-guard",
+    "release",
+    "repl",
+    "run",
+    "script",
+    "target",
+    "test",
+    "tui",
+    "validate",
+    "version",
+    "workflow"
+  ],
+  "dispatch_sites": [
+    {
+      "line": 112,
+      "name": "--bootstrap-build",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 119,
+      "name": "--windows-build",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 131,
+      "name": "validate",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 146,
+      "name": "build",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 161,
+      "name": "--emit-d",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 164,
+      "name": "--bootstrap-emit-d",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 169,
+      "name": "--emit-c",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 172,
+      "name": "--bootstrap-emit-c",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 191,
+      "name": "--parse",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 193,
+      "name": "--project",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 195,
+      "name": "--semantic-decl",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 197,
+      "name": "--semantic-resolve",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 199,
+      "name": "--semantic-flow-safety",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 201,
+      "name": "--semantic-ir",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 203,
+      "name": "--semantic-ir-native",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 292,
+      "name": "docs",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 293,
+      "name": "--sh28-session-worker",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 294,
+      "name": "eval",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 295,
+      "name": "script",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 296,
+      "name": "--sh28-run-snippet",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 297,
+      "name": "repl",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 298,
+      "name": "new",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 299,
+      "name": "associate",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 300,
+      "name": "--open",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 310,
+      "name": "tui",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 311,
+      "name": "gui",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 312,
+      "name": "build",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 312,
+      "name": "run",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 314,
+      "name": "run",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 316,
+      "name": "--native-build-trusted",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 327,
+      "name": "--native-build",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 338,
+      "name": "--native-build-trusted",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 347,
+      "name": "--native-build",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 354,
+      "name": "--native-audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 361,
+      "name": "--native-check",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 368,
+      "name": "interface-fingerprint",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 388,
+      "name": "--windows-winmd-project",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 394,
+      "name": "--windows-pe32-runtime",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 404,
+      "name": "--process-guard-output-probe",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 407,
+      "name": "--process-guard-memory-probe",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 410,
+      "name": "--process-guard-working-set-probe",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 413,
+      "name": "--process-guard-timeout-probe",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 416,
+      "name": "help",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 417,
+      "name": "--help",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 418,
+      "name": "-h",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 422,
+      "name": "version",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 423,
+      "name": "--version",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 427,
+      "name": "target",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 432,
+      "name": "explain",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 435,
+      "name": "hash",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 439,
+      "name": "--lsp-audit-batch",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 442,
+      "name": "process-guard",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 453,
+      "name": "--windows-x64-substrate",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 456,
+      "name": "fmt",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 459,
+      "name": "info",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 462,
+      "name": "test",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 465,
+      "name": "audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 468,
+      "name": "pe-audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 471,
+      "name": "lsp-audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 474,
+      "name": "editor-audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 477,
+      "name": "editor-package",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 480,
+      "name": "finalization-audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 483,
+      "name": "benchmark",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 486,
+      "name": "release",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 489,
+      "name": "artifact",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 492,
+      "name": "module-coff-link",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 495,
+      "name": "pe-coff-audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 498,
+      "name": "com-winrt-audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 501,
+      "name": "contract-audit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 504,
+      "name": "workflow",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 508,
+      "name": "lsp",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 513,
+      "name": "check",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 534,
+      "name": "run",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 550,
+      "name": "build",
+      "source": "compiler/selfhost/source/main_driver.p"
+    }
+  ],
+  "observed_usage": [
+    "openc --native-audit PROJECT REPORT.json",
+    "openc --open FILE.p",
+    "openc --windows-pe32-runtime SOURCE.p OUTPUT.exe (console|windows) REPORT.json",
+    "openc --windows-winmd-project Windows.Win32.winmd OUTPUT_DIR MANIFEST.json",
+    "openc --windows-x64-substrate REPORT.json",
+    "openc [build --project=PROJECT --output=OUTPUT-EXE | validate --manifest=MANIFEST --output=REPORT | --emit-d | --bootstrap-emit-d | --emit-c | --bootstrap-emit-c] INPUT OUTPUT",
+    "openc [tui]                          terminal workbench",
+    "openc artifact",
+    "openc artifact --project=PROJECT --kind=(exe|cached-exe|coff-object|module-coff-set|dll|static-library|import-library) --output=FILE-OR-PREFIX [--module=MODULE (module-coff-set only, no linked-exe)] [--linked-exe=FILE (module-coff-set only)] [--cache-prefix=PREFIX (cached-exe or console module-coff-set with linked-exe)] [--source-partitions=(2|4|8|16|32) (cached-exe or linked module-coff-set)] [--subsystem=(console|windows)] [--manifest=FILE] [--resource=FILE] [--dll-name=NAME] [--report=REPORT.json] [--timings=TIMINGS.json] [--profile-type-queries] [--stable-coff-symbols] [--source-chunks=(1|2|4|auto)]",
+    "openc artifact --project=PROJECT --kind=KIND --output=FILE [--subsystem=console|windows] [--manifest=FILE] [--resource=FILE] [--dll-name=NAME] [--report=REPORT.json]",
+    "openc artifact --project=PROJECT --kind=module-coff-set --output=PREFIX",
+    "openc associate [--default]",
+    "openc audit --root=ROOT --output=REPORT.json",
+    "openc benchmark --project=PROJECT --output=REPORT.json [--runs=1..20]",
+    "openc build --project=PROJECT --output=OUTPUT-EXE [--timings=TIMINGS.json] [--no-cache]",
+    "openc build --project=PROJECT --output=OUTPUT.exe [--timings=TIMINGS.json] [--no-cache]",
+    "openc build FILE.p [--output=PROGRAM.exe] [--timings=FILE.json]",
+    "openc build FILE.p [--output=PROGRAM.exe] | run FILE.p [-- ARGS...]",
+    "openc check --project=PROJECT [--output=CHECK-RECORD.json]",
+    "openc com-winrt-audit",
+    "openc com-winrt-audit --root=ROOT --artifacts=DIR --output=REPORT.json",
+    "openc contract-audit --root=ROOT --output=REPORT.json",
+    "openc docs [TOPIC|--list|--search TEXT|--gui [TOPIC]|--examples|--open-example ID|--export-example ID DEST]",
+    "openc editor-audit",
+    "openc editor-audit --root=ROOT --output=REPORT.json",
+    "openc editor-package",
+    "openc editor-package --root=ROOT [--compiler=OPENC.exe] --output=EXTENSION.vsix",
+    "openc eval EXPRESSION",
+    "openc eval EXPRESSION                 evaluate once",
+    "openc explain RULE-ID",
+    "openc finalization-audit",
+    "openc finalization-audit --root=ROOT --vsix-a=A.vsix --vsix-b=B.vsix --clean-profile=EVIDENCE.json --output=REPORT.json",
+    "openc fmt (--check|--write) (--project=PROJECT|SOURCE.p) [--output=FORMAT-RECORD.json]",
+    "openc gui                            native graphical workbench",
+    "openc hash FILE",
+    "openc help",
+    "openc info --project=PROJECT [--context|--sources|--modules|--limits|--dependencies|--target|--types] [--json] [--output=CONTEXT.json]",
+    "openc interface-fingerprint --project=PROJECT --output=REPORT.json",
+    "openc lsp --stdio",
+    "openc lsp-audit --output=REPORT.json",
+    "openc module-coff-link --entry=$openc$HASH --output=FILE --object=FILE --sha256=HASH [--object=FILE --sha256=HASH ...]",
+    "openc module-coff-link --entry=$openc$HASH --output=FILE --object=FILE --sha256=HASH [...]",
+    "openc new DESTINATION [--template=console|window|script]",
+    "openc new DIRECTORY [--template=console|window|script]",
+    "openc pe-audit --input=FILE --output=REPORT.json",
+    "openc pe-coff-audit",
+    "openc pe-coff-audit --root=ROOT --artifacts=DIR --output=REPORT.json",
+    "openc process-guard --output=REPORT.json",
+    "openc release",
+    "openc release --root=ROOT --output=DIR",
+    "openc repl                           persistent plain prompt",
+    "openc run --project=PROJECT [-- PROGRAM-ARGUMENTS...]",
+    "openc run FILE.p [-- ARGS...]",
+    "openc script FILE [-- ARGS...]",
+    "openc script FILE.p [-- ARGS...]       execute a script",
+    "openc target",
+    "openc test (--manifest=TESTS.json|--project=PROJECT) [--list] [--filter=TEXT] [--jobs=N] [--target=TARGET] [--report=RESULT.json] [--no-run]",
+    "openc test (--manifest=TESTS.json|--project=PROJECT) [--list] [--filter=TEXT] [--jobs=N] [--target=windows-x86_64-hosted] [--report=RESULT.json] [--no-run]",
+    "openc validate --manifest=MANIFEST --output=REPORT.json",
+    "openc version",
+    "openc workflow --root=ROOT --output=REPORT.json [--mode=daily|full]"
+  ],
+  "option_inventory": [
+    "--artifacts=",
+    "--bootstrap-build",
+    "--bootstrap-emit-c",
+    "--bootstrap-emit-d",
+    "--cache-prefix=",
+    "--check",
+    "--clean-profile=",
+    "--compiler=",
+    "--context",
+    "--default",
+    "--dependencies",
+    "--dll-name=",
+    "--emit-c",
+    "--emit-d",
+    "--entry=",
+    "--examples",
+    "--export-example",
+    "--filter=",
+    "--gui",
+    "--help",
+    "--input=",
+    "--jobs=",
+    "--json",
+    "--kind=",
+    "--limits",
+    "--linked-exe=",
+    "--list",
+    "--lsp-audit-batch",
+    "--manifest=",
+    "--mode=",
+    "--module=",
+    "--modules",
+    "--native-audit",
+    "--native-build",
+    "--native-build-trusted",
+    "--native-check",
+    "--no-cache",
+    "--no-run",
+    "--object=",
+    "--open",
+    "--open-example",
+    "--output=",
+    "--parse",
+    "--process-guard-memory-probe",
+    "--process-guard-output-probe",
+    "--process-guard-timeout-probe",
+    "--process-guard-working-set-probe",
+    "--profile-type-queries",
+    "--project",
+    "--project=",
+    "--report=",
+    "--resource=",
+    "--root=",
+    "--runs=",
+    "--search",
+    "--semantic-decl",
+    "--semantic-flow-safety",
+    "--semantic-ir",
+    "--semantic-ir-native",
+    "--semantic-resolve",
+    "--sh28-run-snippet",
+    "--sh28-session-worker",
+    "--sha256=",
+    "--source-chunks=",
+    "--source-partitions=",
+    "--source=",
+    "--sources",
+    "--stable-coff-symbols",
+    "--stdio",
+    "--subsystem=",
+    "--target",
+    "--target=",
+    "--template=",
+    "--timings=",
+    "--types",
+    "--version",
+    "--vsix-a=",
+    "--vsix-b=",
+    "--windows-build",
+    "--windows-pe32-runtime",
+    "--windows-winmd-project",
+    "--windows-x64-substrate",
+    "--write",
+    "-h"
+  ],
+  "parser_sources": [
+    {
+      "path": "compiler/selfhost/source/backend_coff_link.p",
+      "tokens_sha256": "b6cf63d615e32ba863e32d2c31459c3d098952a36c013343805424fbb90d9afb"
+    },
+    {
+      "path": "compiler/selfhost/source/cli.p",
+      "tokens_sha256": "9852d6b1ecfaed2295ba108b57f6ad6c5a671b71d73139f88765066171617c4e"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_artifact.p",
+      "tokens_sha256": "e34e09595a8e66fcdaee66b981c736c3a859669615674822205707924df94110"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_audit.p",
+      "tokens_sha256": "01c2e14597ec0bfea704176297ff088c93cb3d5bb703e4ec6fdd1ebd114cee01"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_benchmark.p",
+      "tokens_sha256": "28fc046a79c440273fac669f8c103a5369f795d34df64b23b852146895dbe619"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_com_winrt_audit.p",
+      "tokens_sha256": "6b6d6ed516a687fd8f36223135702e4bb9c357ec90a7bd2e58dfa2d53a87375f"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_contract_audit.p",
+      "tokens_sha256": "6f0ac7840adc1ce7e0d981b0e30459c7041dda08dc8b757e73eceea48217d9fc"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_editor_audit.p",
+      "tokens_sha256": "ceed487ca94c76cffe017a7b442949d30db0c6d80eb106a82f606000df36a235"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_finalization.p",
+      "tokens_sha256": "9ae8793567637b66a27453030fba6ae908217073cf3ff6589c35ac3e01c353d1"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_format.p",
+      "tokens_sha256": "447985c9dfd96c52bfd0dd995d81a56ee7b086e5735f8dad2cb531b2a0641688"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp.p",
+      "tokens_sha256": "0cc46b5186f67ea72ef5498d589685bdf7e2c25038c18f6f09823e079e99b557"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_audit.p",
+      "tokens_sha256": "ab7882bd675f395224f0bf622cf31044f6e1fee327af2a2fe019950733e4fcac"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_audit_command.p",
+      "tokens_sha256": "5e464c28d32ee6389108e20b330e49331d034b2920fa75ed20cc9e483cd22e13"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_dispatch.p",
+      "tokens_sha256": "5df3354abdbc9afcb03a939b437f0b3e3be2c4beebf357d80c16f59c418ea623"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_document.p",
+      "tokens_sha256": "cd36b4ff931b69808adb75778e7ab208e257996d353efb93d08656e367e64ce1"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_json.p",
+      "tokens_sha256": "7810df0dc6a1317262233bbf3fbdd421f9bac053e423b82fa135cc444358eee6"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_protocol.p",
+      "tokens_sha256": "b80d7dd467b54175f3b7c410fc78ed196172e60447b52e5f0a26810a5b3a524c"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_semantic.p",
+      "tokens_sha256": "f989c26a9d1510ba0b8ebfb8dc80feae0b7229b0cf2508009739bfb827e6b44b"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_semantic_completion.p",
+      "tokens_sha256": "837a3f3507cbb6f9988308229e34f7860bbfe11e8d00f3dd7ae55851ca13f6e4"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_semantic_lookup.p",
+      "tokens_sha256": "c091e8788494fe74936b938c6c460bd78fb24bdc0dbfac0dfc4ff4af09f0cfb8"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_semantic_rename.p",
+      "tokens_sha256": "78d93f2d16d6d79d301c20d57c58e2038ce15af2d489aaec378a29c1dfdf16cc"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_lsp_semantic_response.p",
+      "tokens_sha256": "5adfadbbd8929ff2d9f0bbf4b7f6432aa604c351770133ef7b95d243a7864d75"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_pe_audit.p",
+      "tokens_sha256": "7ef631e3b666a9dec96dc22c62f7d4cb4133fb2eabfcc2d2fd6289ad9cce935a"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_pe_audit_directories.p",
+      "tokens_sha256": "4f717e3e8334496594f2a2538323fc660f9f903281a6c24f5780f36c4bedb9ce"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_pe_audit_image.p",
+      "tokens_sha256": "3c032d1f16a907e0c7466ff83c81f94e39b4e5bc6b4e16f60cfe78d556e52057"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_pe_audit_report.p",
+      "tokens_sha256": "9ead6b325969a04a1bda7faef34381f027ef22de8c57dcae9fa05b11704843ad"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_pe_coff_audit.p",
+      "tokens_sha256": "1f257c42fcb3a3662ce0a1904ef168f341d1c37e1827a707edd82fa0141c93dd"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_pe_coff_audit_part2.p",
+      "tokens_sha256": "8e15403ff1819fc6b315b02a9cf296ddf707c115e1f7db27eb10789912a94665"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_pe_coff_audit_part3.p",
+      "tokens_sha256": "5f336dfaf9ccebde8765603966a894630225e792c758a8fdd1b6b0a202e36f22"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_project_workflow.p",
+      "tokens_sha256": "ae8e692a2fd73e9b1d5c5796d778d030b16fcb9d625df70f4ab72213c42ce735"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_project_workflow_info.p",
+      "tokens_sha256": "1665e99b6ca4b5a239c01af2a182ef73040446ab671bbe7848ac6dd0d10d8dc1"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_project_workflow_info_command.p",
+      "tokens_sha256": "d98d781fc29dea9a7d5606b89f783047372932816c7bf34bfd40da67a4bf56ac"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_project_workflow_report.p",
+      "tokens_sha256": "4eac054d1079fcda4bf4c56d723c4f8784b85c315c2566716d57d7935f9283d7"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_project_workflow_test.p",
+      "tokens_sha256": "07059cb8af60832cab125da72c664a643e8f9fa1ece2655d74dde620e4fdd105"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_release.p",
+      "tokens_sha256": "9a37feb2c8988fa4a44a2d44728ff98e41df898d794eef426a16e6c1c6fcdf22"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_release_archive.p",
+      "tokens_sha256": "650de2b22638f363348134b1ba6393e038940d0e8b985297a07e4b8a299c5bab"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_release_report.p",
+      "tokens_sha256": "7ab195a52c2fe698fe7cc85ee573b9c46443f3032f00e4464db66d9c4f0a100d"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_release_verify.p",
+      "tokens_sha256": "749cd76c66ab22ec4f182b9442d2a0f51d81ee10cf18f6344b89f147652e9c72"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_release_zip.p",
+      "tokens_sha256": "bf63ee7d1c043abeea7925320a6dd970052a691d37fade9f06aae79a9558e6f4"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_release_zip_compare.p",
+      "tokens_sha256": "bf7474bb6923fa7624da954b58938ab6d91e8e71048968f53872f066c22e0efe"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_release_zip_verify.p",
+      "tokens_sha256": "91ce93f3e26c287c8b79f8abd6e900906dac4fa59932bf833e55e5aebfcb9743"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_release_zip_write.p",
+      "tokens_sha256": "ec3aa9911598b59e6caf318f794d087fc63c34e94eb31bd825a3019ba8446ad7"
+    },
+    {
+      "path": "compiler/selfhost/source/cli_workflow.p",
+      "tokens_sha256": "d2305c672fc31fe295477a1bbc5cdae2b6d9032713b710dca7eace7a398b87d6"
+    },
+    {
+      "path": "compiler/selfhost/source/main_driver.p",
+      "tokens_sha256": "344fcf40505304b2e6f1c9a377d6bd3316952601c9d6c6f467d5d1581d05541a"
+    },
+    {
+      "path": "compiler/selfhost/source/sh28_driver.p",
+      "tokens_sha256": "8e5f186da94192c2362c84a10d18325cab0d23c15386f365f337d5c66c01af7e"
+    },
+    {
+      "path": "compiler/selfhost/source/sh28_eval.p",
+      "tokens_sha256": "ac10327e0bb6ad9eef30be52ae5b1db0c98d00bf37c62111c6a84e4cd88e7c3e"
+    },
+    {
+      "path": "compiler/selfhost/source/sh28_script.p",
+      "tokens_sha256": "08bfb0465396de1569025ef799e3f1ac9ca2619d88d512cbb7464df177b84c21"
+    },
+    {
+      "path": "compiler/selfhost/source/sh28_session.p",
+      "tokens_sha256": "2fc29e38ece12436aa1a8376b98bb59abdc0641a7e2133c03a5b9197550042e6"
+    },
+    {
+      "path": "compiler/selfhost/source/sh28_templates.p",
+      "tokens_sha256": "c4590ccf5e6db4e6366d3bf1552a3366be1e9700c68776e9d425d9928c34b6e6"
+    },
+    {
+      "path": "compiler/selfhost/source/sh29_docs.p",
+      "tokens_sha256": "985d1950af75c24dca92e099645fdcc2e24ae551c38575181fc4cc82f5cd341a"
+    },
+    {
+      "path": "compiler/selfhost/source/sh29_docs_gui.p",
+      "tokens_sha256": "196b99dd00278a12ad736d27c7ce2e6f3a6ef3f6f02744bb8b48eaea80cf33b9"
+    }
+  ],
+  "schema": "openc.sh29.command_validation.v1"
+}

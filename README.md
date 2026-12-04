@@ -2,6 +2,14 @@
 
 OpenC is a safe-by-default systems programming language with a self-hosted compiler, standard library, and executable conformance suite.
 
-The canonical OpenC 1.0 development tree is in [`OpenC-1.0/`](OpenC-1.0/). Start with its [README](OpenC-1.0/README.md).
+Start with the [developer reference](OpenC-1.0/docs/REFERENCE.md) and
+[capability map](OpenC-1.0/docs/CAPABILITIES.md). They expose the language,
+libraries, tools, supported target, and execution-mode boundaries before the
+learning material.
+
+The canonical development tree is [`OpenC-1.0/`](OpenC-1.0/). The compiler and
+tooling release is [1.1.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.1.0);
+the Core language level remains 1.0. Local workbench previews are identified
+separately from that published binary.
 
 Source code uses the `.p` extension. See the [license policy](OpenC-1.0/LICENSE_POLICY.md) for the 0BSD software, CC0 documentation, and separately licensed third-party material.

@@ -1,0 +1,139 @@
+12. Optional values, status, and recoverable failure
+====================================================
+Source: standard/core/OpenC_Core_Current.md#12-optional-values-status-and-recoverable-failure
+
+12. Optional values, status, and recoverable failure
+
+[anchor:OPENC-OPTIONAL-NONE-001]
+### OPENC-OPTIONAL-NONE-001 — none belongs to optional types
+
+none converts only to optional T.
+
+[anchor:OPENC-OPTIONAL-PRESENT-001]
+### OPENC-OPTIONAL-PRESENT-001 — Optional presence is observed through read-only .present
+
+For optional T value, value.present is a read-only bool. A direct test of that property refines local flow state. The property cannot be assigned or forged independently of the optional value.
+
+[anchor:OPENC-OPTIONAL-VALUE-001]
+### OPENC-OPTIONAL-VALUE-001 — Optional .value requires proven presence
+
+Accessing .value requires the current flow state to prove that the same optional binding is present. Without proof, a statically known access is rejected and an unavoidable runtime access produces a checked failure. .value has type T and follows the optional binding's constness.
+
+[anchor:OPENC-STATUS-MUSTHANDLE-001]
+### OPENC-STATUS-MUSTHANDLE-001 — A fallible result shall not die unobserved
+
+A call that returns status creates one handling obligation. A status-returning call shall not be discarded as an expression statement. Assignment to a status binding retains rather than discharges the obligation. The obligation is discharged by reading ok or code, by using one of those fields in control flow, or by returning the status from the current function. Reading only message is not sufficient. Before the last binding carrying an unhandled result lineage is overwritten or leaves scope, the lineage shall be handled.
+
+[anchor:OPENC-STATUS-OVERWRITE-001]
+### OPENC-STATUS-OVERWRITE-001 — Pending status lineage cannot be silently erased
+
+Overwriting or leaving scope with the last live binding of an unhandled status result is invalid. If that lineage also controls conditional out targets, losing the final carrier is invalid even after the status has merely been observed, unless every associated output state has been resolved or the status is validly forwarded.
+
+[anchor:OPENC-STATUS-CODE-001]
+### OPENC-STATUS-CODE-001 — Status code zero is success
+
+Code 0 denotes success. Every nonzero i32 code denotes recoverable failure in a domain defined by the producing module. Code identity, rather than message text, is the stable programmatic failure identity.
+
+[anchor:OPENC-STATUS-INVARIANT-001]
+### OPENC-STATUS-INVARIANT-001 — Inconsistent status states are unrepresentable
+
+The ok property is derived from code; it is not stored and cannot be supplied by a status initializer. Therefore a status value cannot represent ok == true with a nonzero code or ok == false with code zero.
+
+[anchor:OPENC-STATUS-INITIALIZER-001]
+### OPENC-STATUS-INITIALIZER-001 — Status initialization has one nonredundant form
+
+A status initializer contains exactly one code field and at most one message field:
+
+
+status{ code = 0 }
+status{ code = error_not_found, message = "not found" }
+
+
+code shall have type i32. message shall have type text and defaults to empty text. The fields may appear in either named order. Duplicate fields, a missing code, an ok field, or any unknown field are invalid.
+
+[anchor:OPENC-STATUS-MESSAGE-001]
+### OPENC-STATUS-MESSAGE-001 — Status message is descriptive, not proof-bearing
+
+The message field is immutable descriptive text and defaults to empty text when omitted from a status initializer. Reading message neither proves success or failure nor, by itself, satisfies the obligation to handle a fallible result. Programs use ok or code for control flow.
+
+[anchor:OPENC-OUT-OWNFLOW-001]
+### OPENC-OUT-OWNFLOW-001 — Owning outputs create conditional owner obligations
+
+A resource output or out own ptr T output follows the ordinary proof lineage from Batch 3. Before proof, the target is unusable and carries no caller-visible owner. Proven success creates exactly one live owner obligation in the caller. Proven failure restores the target to definitely uninitialized and creates no obligation.
+
+[anchor:OPENC-OUT-STATUSONLY-001]
+### OPENC-OUT-STATUSONLY-001 — Functions with out parameters return status
+
+In Core Candidate 2, a function declaration containing one or more out parameters shall have result type status. This keeps output initialization proof tied to one immutable success/failure value.
+
+[anchor:OPENC-ERROR-NOHIDDEN-001]
+### OPENC-ERROR-NOHIDDEN-001 — Recoverable control flow is visible
+
+Ordinary recoverable failure shall not unwind through undeclared exception behavior.
+
+[anchor:OPENC-ERROR-FATAL-001]
+### OPENC-ERROR-FATAL-001 — Fatal language failure uses the checked-failure model
+
+Core does not define a second arbitrary fatal-error mechanism. Bounds, overflow, invalid optional extraction, division by zero, and similar dynamic safety violations produce the checked-failure outcome defined by OPENC-TERM-CHECKFAIL-001.
+
+[anchor:OPENC-STATUS-READONLY-001]
+### OPENC-STATUS-READONLY-001 — status fields are immutable and ok is derived
+
+status is a built-in plain value with a signed i32 code, a text message, and a read-only derived bool ok property. ok is exactly code == 0. Existing fields are not assignable. A status binding may be copied or reassigned only under the handling and proof-lineage rules in this chapter.
+
+[anchor:OPENC-STATUS-PROOF-001]
+### OPENC-STATUS-PROOF-001 — An out call creates one local proof lineage
+
+A call with out arguments creates a compiler-only proof lineage connecting the returned status result to exactly those output targets. The lineage has no runtime address or user-visible value. It exists only in the caller's local flow analysis and does not cross an ordinary function call.
+
+[anchor:OPENC-STATUS-COPY-001]
+### OPENC-STATUS-COPY-001 — Status copy shares handling and proof lineage
+
+Copying a status value copies its visible fields and preserves the compiler-only result lineage. The copies are not independent fallible operations. Observing or returning any copy handles that result lineage, while output proof remains available through every unambiguous live copy.
+
+[anchor:OPENC-OUT-NOPARTIAL-001]
+### OPENC-OUT-NOPARTIAL-001 — Output publication is all-success or none
+
+A normal status return publishes all outputs simultaneously when ok is true and publishes none when ok is false. The caller cannot observe provisional output state while the call executes. An implementation may write directly into exclusive caller storage, but its observable behavior shall match this transactional publication rule.
+
+[anchor:OPENC-OUT-COMMIT-001]
+### OPENC-OUT-COMMIT-001 — Multiple outputs commit as one result
+
+For a call with multiple outputs, successful return publishes every output together. Failure publishes none. There is no caller-observable state in which only some outputs from one call have committed.
+
+[anchor:OPENC-OUT-OWNCOMMIT-001]
+### OPENC-OUT-OWNCOMMIT-001 — Successful owning output publication creates one caller owner
+
+For out ResourceType and out own ptr T, successful return publishes the complete resource or unique pointer obligation as part of the call's all-success commit. The callee's provisional output obligation ends at the same commit where the caller's conditional target becomes the one live owner.
+
+[anchor:OPENC-OUT-OWNTAIL-001]
+### OPENC-OUT-OWNTAIL-001 — Owning output assignment is a final non-failing commit step
+
+After a callee assigns a resource or owning raw pointer to an output slot, the only remaining operations on that path are other non-failing output commits from already stable owners and preparation/return of a definitely successful status.
+
+A branch, failure return, checked-failing operation, nested call, cleanup registration, second assignment, or other observable work after an owning output assignment is invalid. This tail rule prevents a provisional owner from requiring hidden rollback through a write-only out slot.
+
+[anchor:OPENC-OUT-OWNFAIL-001]
+### OPENC-OUT-OWNFAIL-001 — Failure and checked failure occur before owning output commit
+
+A path that returns failed status or may leave through language-generated checked failure shall do so before assigning any owning output. Local resources used to prepare a possible output remain ordinary local obligations and are discharged by explicit transfer or cleanup on those paths.
+
+[anchor:OPENC-OPTIONAL-COPY-001]
+### OPENC-OPTIONAL-COPY-001 — Optional copy and equality follow the contained plain type
+
+optional T is copyable when T is copyable and equality-comparable when T is equality-comparable. Two absent values are equal; an absent and present value are unequal; two present values compare their contained values.
+
+[anchor:OPENC-OPTIONAL-PRESENT-READONLY-001]
+### OPENC-OPTIONAL-PRESENT-READONLY-001 — Whole-optional assignment changes presence and invalidates proof
+
+The .present property is read-only. Assigning none makes the optional absent. Assigning a compatible T or another optional replaces the whole optional. Any whole-value mutation invalidates earlier presence proof for that binding and its aliases.
+
+[anchor:OPENC-OPTIONAL-ASSIGN-001]
+### OPENC-OPTIONAL-ASSIGN-001 — A plain value may initialize or replace a matching optional
+
+A value of type T may initialize or assign optional T, producing a present optional containing a copy of that value. No unrelated implicit conversion is introduced; the ordinary exact conversion rules apply before containment.
+
+[anchor:OPENC-OPTIONAL-NESTED-001]
+### OPENC-OPTIONAL-NESTED-001 — Nested optional types are outside Core Candidate 2
+
+optional optional T is not a Core Candidate 2 type. A domain requiring multiple absence states uses a distinct enum or struct so the states have explicit names.

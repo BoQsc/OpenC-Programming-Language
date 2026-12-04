@@ -1,30 +1,54 @@
 # OpenC compiler in OpenC
 
-This directory contains the canonical self-hosting implementation in `.p`
-source. A previous OpenC compiler builds `source/main.p` into the next native
-Windows compiler, which implements the complete frontend, semantic pipeline,
-deterministic IR, C11 emission, public CLI, and language service in OpenC.
-The retained D and Python implementations are historical bootstrap/reference
-material only: they are not compiler authority, are not invoked by normal
-native builds, and are excluded from the standalone compiler distribution.
+This directory contains the canonical compiler in [source/](source/) `.p` files,
+registered by [openc.project.json](openc.project.json). A previous OpenC compiler
+builds the next native Windows x86-64 Hosted compiler. The frontend, semantic
+pipeline, IR, public CLI, language service and workbench are implemented here.
+The normal backend emits x64 machine code and deterministic PE32+ images directly.
 
-This is now a standalone executable self-hosted compiler on Windows x86-64
-Hosted. Its normal SH-19 path lowers OpenC directly to x64 machine code, writes
-deterministic PE32+ executables, and reaches byte-exact Stage-2/Stage-3 closure
-without C, TinyCC, D, Python, an assembler, an external linker, or a Microsoft
-CRT. SH-6 established the relocatable distribution baseline. SH-7 adds
-OpenC-authored native
-conformance and removes the retained D seed from the required package gate.
-SH-8 makes the native compiler the default Windows compiler-under-test and
-adds exact-cache and performance-budget gates. SH-9 adds the OpenC-authored
-public developer CLI and human/machine diagnostic surface. SH-10 adds
-OpenC-authored native formatting, project-context inspection, and deterministic
-project testing. SH-11 adds OpenC-authored stdio JSON-RPC lifecycle,
-synchronized compiler diagnostics, and document formatting. The
-gate contract is in
-`SELF_HOSTING.md`; the machine-readable gate state is
-`SELF_HOSTING_STATE.json`. Post-SH-6 native self-rebuild measurements and
-reproduction instructions are in `PERFORMANCE.md`.
+The released 1.1.0 native-build path does not require C, TinyCC, D, Python, an
+external assembler/linker or a Microsoft CRT. Retained C11/D emission and older
+bootstrap programs are historical/optional reproduction mechanisms, not the
+normal backend. This directory also contains **current external Python
+qualification tools**; those must not be confused with a Python compiler backend
+or a child dependency of normal `openc build`.
+
+## Current entry points
+
+- [Developer reference](../../docs/REFERENCE.md): language, library and tool contracts.
+- [Capabilities](../../docs/CAPABILITIES.md): released Windows scope, repository
+  interfaces, preview behavior and unsupported targets.
+- [Workbench guide](../../docs/WORKBENCH.md): GUI/TUI, evaluation and script use.
+- [SH28 qualification runbook](../../docs/SH28_QUALIFICATION.md): exact candidate
+  identity, source freeze, bootstrap chain, full matrix and independent CI jobs.
+- [Publication status](../../release/PUBLICATION_STATUS.md): published assets and
+  release authority; a successful local component build is not a new release.
+
+For an ordinary development self-build, invoke a previous qualified native
+OpenC executable from the `OpenC-1.0` directory after creating the output directory:
+
+```text
+openc build --project=compiler/selfhost/openc.project.json --output=build-output/openc-dev.exe
+```
+
+This is the public project-build path. It does not replace the strict chain,
+frozen inputs or full qualification required by the runbook. Use that runbook's
+commands unchanged when preparing a release candidate. SH-27's completed 1.0.1
+baseline is recorded in [SH27_1_0_1_QUALIFICATION.md](SH27_1_0_1_QUALIFICATION.md);
+SH28 qualification is tracked per revision by the final-source workflow.
+
+## Historical bootstrap and milestone reproduction
+
+The instructions and measurements below describe the original SH2-SH27
+checkpoints. They are retained for audit/reproduction, not current setup advice,
+current performance claims or evidence that a new preview passed. Match the
+source snapshot, seed and toolchain to the checkpoint before reproducing them.
+The older [self-hosting contract](SELF_HOSTING.md),
+[state record](SELF_HOSTING_STATE.json) and [performance notes](PERFORMANCE.md)
+retain their historical context; current final-matrix procedure is linked above.
+In particular, `bootstrap.py`, DMD closure proofs and generated-C/TinyCC stages
+below are not prerequisites for using or normally rebuilding the released native
+compiler.
 
 Run from the repository root after building stage 0:
 
@@ -186,12 +210,12 @@ resilience and SH-25 Windows 1.0 finalization are complete. The finalization
 gate adds deterministic native VSIX packaging, clean-profile editor evidence,
 memory guards, and an honest five-track external-review intake. SH-26 completes
 owner authorization, the `v1.0.0` tag, final GitHub publication, and 15/15
-remote-asset verification. SH-27 is active for post-release integrity and
-production MSVC/Clang/D performance expansion. Its first checked-in corpus is
+remote-asset verification. The following SH-27 starting-point record predates its completed 1.0.1
+qualification; it is retained as historical reproduction context. Its first checked-in corpus is
 reproduced with `benchmark_sh27_production.py`; local OpenC/DMD correctness and
 RAM checks pass, and clean Windows run 34773764974 adds MSVC 19.44, Clang
-20.1.8, and DMD64 2.112.0. The large-source result remains an explicitly open
-performance deficit. See `../../release/SH27_PRODUCTION_CORPUS_EVIDENCE.md`.
+20.1.8, and DMD64 2.112.0. The large-source result was an explicitly open
+performance deficit at that checkpoint, not a current release verdict. See `../../release/SH27_PRODUCTION_CORPUS_EVIDENCE.md`.
 
 The same-host SH-14 clean-build comparator is:
 

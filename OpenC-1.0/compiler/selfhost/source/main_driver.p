@@ -289,11 +289,24 @@ unsafe i32 main() {
     usize arguments = process.argument_count();
     text primary_argument = "";
     if arguments != 0 { primary_argument = process.argument(0); }
+    if primary_argument == "docs" { return sh29_docs_command(); }
     if primary_argument == "--sh28-session-worker" { return sh28_session_worker_command(); }
     if primary_argument == "eval" { return sh28_eval_command(); }
     if primary_argument == "script" { return sh28_script_command(); }
+    if primary_argument == "--sh28-run-snippet" { return sh28_script_command(); }
     if primary_argument == "repl" { return sh28_repl_command(); }
     if primary_argument == "new" { return sh28_new_command(); }
+    if primary_argument == "associate" { return sh28_associate_command(arguments); }
+    if primary_argument == "--open" {
+        if arguments != 2 || text.byte_length(process.argument(1)) == 0 {
+            io.error("usage: openc --open FILE.p\n");
+            return 64;
+        }
+        return sh28_graphical_open_command();
+    }
+    if arguments == 1 && sh28_graphical_source_file(primary_argument) {
+        return sh28_graphical_open_command();
+    }
     if (arguments == 1 || arguments == 2) && primary_argument == "tui" { return sh28_tui_command(); }
     if (arguments == 1 || arguments == 2) && primary_argument == "gui" { return sh28_gui_command(); }
     if arguments >= 2 && (primary_argument == "build" || primary_argument == "run") &&
@@ -385,9 +398,7 @@ unsafe i32 main() {
         );
     }
     if arguments == 0 {
-        if sh28_platform_is_terminal() { return sh28_tui_command(); }
-        cli_print_help();
-        return 0;
+        return sh28_default_command();
     }
     if arguments == 1 {
         if primary_argument == "--process-guard-output-probe" {
@@ -405,7 +416,7 @@ unsafe i32 main() {
         if primary_argument == "help" ||
             primary_argument == "--help" ||
             primary_argument == "-h" {
-            cli_print_help();
+            sh28_cli_print_help();
             return 0;
         }
         if primary_argument == "version" ||
@@ -551,4 +562,56 @@ unsafe i32 main() {
         return cli_three_argument_command();
     }
     return cli_observe_source_command(arguments);
+}
+
+// Only implicit startup chooses a host. Explicit gui/tui/repl commands keep
+// their existing behavior, including scripts with redirected streams.
+unsafe i32 sh28_default_command() {
+    usize host = sh28_platform_default_host();
+    if host == 2 {
+        sh28_platform_detach_owned_console();
+        return sh28_gui_command();
+    }
+    if host == 1 { return sh28_tui_command(); }
+    sh28_cli_print_help();
+    return 0;
+}
+
+bool sh28_graphical_source_file(text path) {
+    usize length = text.byte_length(path);
+    if length < 2 { return false; }
+    text extension = project_slice(path, length - 2, 2);
+    return extension == ".p" || extension == ".P";
+}
+
+unsafe i32 sh28_graphical_open_command() {
+    // File-open actions always edit, never evaluate or execute the source.
+    // A caller's shared console and redirected handles are left attached.
+    sh28_platform_detach_owned_console();
+    return sh28_gui_command();
+}
+
+unsafe i32 sh28_associate_command(usize arguments) {
+    bool defaults = arguments == 2 && process.argument(1) == "--default";
+    if arguments != 1 && !defaults {
+        io.error("usage: openc associate [--default]\n");
+        return 1;
+    }
+    if !sh28_shell_register(cli_self_executable()) {
+        io.error("OpenC could not register .p file support for this Windows user.\n");
+        return 1;
+    }
+    io.println("OpenC .p file support registered for this Windows user.");
+    if defaults {
+        if !sh28_shell_defaults() {
+            io.error("Registration succeeded, but Windows Default Apps could not be opened.\n");
+            return 1;
+        }
+        io.println("Windows Default Apps opened; choose OpenC for .p files.");
+    }
+    return 0;
+}
+
+void sh28_cli_print_help() {
+    sh29_print_reference_help();
 }

@@ -1,0 +1,53 @@
+OpenC Core 1.0 — language reference
+===================================
+Source: standard/core/OpenC_Core_Current.md#openc-core-10--language-reference
+
+OpenC Core 1.0 — language reference
+
+- Historical release-candidate baseline: 1.0.0-rc.9
+- Authority state: owner-ratified Core baseline; current compiler/workbench
+  publication is recorded in publication status [[publication]]
+- Source lineage: OpenC Core Candidate 2, Correction 001, and Implementation Readiness Revision 1
+- Active normative rules: 466
+- Normative grammar entries: 174
+
+> Historical naming note: the body retains the lineage term “Core Candidate 2” where it identifies the audited baseline. Within this canonical tree, this file is the current Core development authority; no separately packaged candidate overrides it.
+
+Purpose
+
+OpenC Core Candidate 2 is the first integrated candidate after the research-draft and patch-stack phases. It closes the planned Core coherence work for compile-time conditions, declarations, recoverable failure, resources, cleanup, pointer provenance, numeric execution, modules, text/collections, optionals/aggregates, functions/constants/targets, grammar authority, diagnostics, security taxonomy, and rule disposition.
+
+"Complete candidate" means that every currently planned Core 1.0 language family has authored syntax and semantics in one authority set. It does not mean independent review, complete implementation, executed conformance, release readiness, Hosted readiness, Native ABI freeze, or final 1.0 ratification.
+
+Core boundary
+
+Included:
+
+- UTF-8 source, lexical grammar, logical modules, and structured when selection;
+- primitive and constructed Core types;
+- declarations, constants, expressions, deterministic evaluation, and exact numeric semantics;
+- statements, functions, structs, enums, arrays, slices, immutable text, optional values, status, and out;
+- resources, ownership, borrowing, typed storage, raw pointers, unsafe operations, cleanup, and flow analysis;
+- target context, portability obligations, structured diagnostics, and conformance identities.
+
+Excluded from Core Candidate 2:
+
+- Hosted process, file, allocator, console, path, and encoding providers;
+- Native ABI/FFI and linker syntax;
+- script/live conveniences and project/package commands;
+- strict/critical assurance policy;
+- threads, atomics, shared values, channels, time, cancellation, groups, and completion streams;
+- source-file extension policy and release governance.
+
+Authority
+
+Within this canonical development tree:
+
+1. standard/core/grammar/OpenC_Core_Grammar.ebnf defines source structure.
+2. This rulebook defines semantic validity and behavior.
+3. standard/core/metadata/OpenC_Core_Rule_Index.json defines machine-readable rule identity.
+4. standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json defines diagnostic phase/category defaults.
+5. standard/core/metadata/OpenC_Core_Term_Index.json defines canonical terminology.
+6. Security, rationale, implementation, proposal, and historical documents are explanatory unless a normative rule explicitly incorporates them.
+
+A disagreement between the grammar and this rulebook is a specification defect; implementations do not guess.

@@ -1,0 +1,45 @@
+1. Conformance, terms, and safety outcomes
+==========================================
+Source: standard/core/OpenC_Core_Current.md#1-conformance-terms-and-safety-outcomes
+
+1. Conformance, terms, and safety outcomes
+
+[anchor:OPENC-SAFETY-NOUB-001]
+### OPENC-SAFETY-NOUB-001 — OpenC has no arbitrary undefined-behavior category
+
+Statically invalid source is rejected with a structured diagnostic. Valid safe source may encounter only the dynamic outcomes enumerated by OPENC-SAFETY-OUTCOME-001, including defined checked failure. A violated unsafe precondition is bounded by the declared target-fault contract. None of these cases authorizes an optimizer to invent unrelated behavior.
+
+[anchor:OPENC-SAFETY-UNSAFE-001]
+### OPENC-SAFETY-UNSAFE-001 — Unsafe selects explicit precondition responsibility
+
+An unsafe boundary permits operations whose validity depends on caller-provided low-level facts. It does not disable typing, sequencing, ownership, lifetime, diagnostic, or target rules. Statically known violations remain diagnosable inside unsafe code.
+
+[anchor:OPENC-TERM-CHECKFAIL-001]
+### OPENC-TERM-CHECKFAIL-001 — Checked failure is structured non-recoverable failure
+
+A checked failure is a defined non-recoverable outcome of the current execution operation. It records a rule identity and source context, runs required structured cleanup, and terminates the current program or another declared execution boundary. It is distinct from a recoverable status result and from a target fault.
+
+[anchor:OPENC-SAFETY-OUTCOME-001]
+### OPENC-SAFETY-OUTCOME-001 — Every Core operation has one finite outcome category
+
+Every source construct or runtime operation results in exactly one of:
+
+1. defined successful behavior;
+2. required source diagnostic and rejection;
+3. recoverable status failure;
+4. structured checked failure;
+5. declared implementation-limit rejection;
+6. declared target-dependent successful behavior; or
+7. violation of an explicit unsafe precondition with a bounded target fault.
+
+Core defines no residual arbitrary undefined-behavior category.
+
+[anchor:OPENC-SAFETY-OPTIMIZE-001]
+### OPENC-SAFETY-OPTIMIZE-001 — Optimization preserves all defined and recorded effects
+
+An implementation may optimize only when every observable result, sequencing edge, cleanup action, diagnostic obligation, ownership transition, and target-dependent contract remains equivalent. It may not assume that a checked failure or unsafe precondition violation is impossible merely because the source is intended to be correct.
+
+[anchor:OPENC-SAFETY-IMPLIMIT-001]
+### OPENC-SAFETY-IMPLIMIT-001 — Implementation limits fail visibly
+
+A conforming implementation may impose declared finite limits. Exceeding a limit shall produce a structured diagnostic identifying the limit and shall not silently change valid-program meaning or fall through to arbitrary behavior.

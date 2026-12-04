@@ -1,0 +1,154 @@
+18. Flow-sensitive state analysis
+=================================
+Source: standard/core/OpenC_Core_Current.md#18-flow-sensitive-state-analysis
+
+18. Flow-sensitive state analysis
+
+[anchor:OPENC-FLOW-STATE-001]
+### OPENC-FLOW-STATE-001 — Each reachable path has a binding state
+
+A read, borrow, move, assignment, destruction, or output operation is valid only when the binding state on every reachable path permits that operation.
+
+[anchor:OPENC-FLOW-REACHABLE-001]
+### OPENC-FLOW-REACHABLE-001 — Unreachable paths do not create false initialization obligations
+
+Definite-state analysis considers only reachable paths. Code after an unconditional return, break, continue, fatal checked failure, or exhaustive terminating switch case does not participate in the current path merge.
+
+[anchor:OPENC-FLOW-IF-001]
+### OPENC-FLOW-IF-001 — An if merge keeps only facts true on every continuing branch
+
+After an if/else, a binding is definitely initialized only when every branch that reaches the merge initializes it.
+
+
+i32 value;
+
+if ready {
+    value = 1;
+} else {
+    value = 2;
+}
+
+use(value);
+
+
+is valid.
+
+[anchor:OPENC-FLOW-IF-NOELSE-001]
+### OPENC-FLOW-IF-NOELSE-001 — An if without else preserves the pre-branch state
+
+Initialization performed only inside an if body does not make a previously uninitialized binding definitely initialized after the statement unless the false path cannot continue.
+
+[anchor:OPENC-FLOW-SWITCH-001]
+### OPENC-FLOW-SWITCH-001 — Exhaustive switches merge all continuing cases
+
+An exhaustive enum switch may establish definite state when every case that continues initializes or otherwise establishes the same required fact.
+
+[anchor:OPENC-FLOW-WHILE-001]
+### OPENC-FLOW-WHILE-001 — A while body may execute zero times
+
+Initialization performed only in a while body does not establish initialization after the loop unless the compiler proves entry and all exits preserve the fact.
+
+[anchor:OPENC-FLOW-FOR-001]
+### OPENC-FLOW-FOR-001 — A for body may execute zero times
+
+The same rule applies to for. Loop initializer declarations are initialized according to their own declarations but remain loop-local.
+
+[anchor:OPENC-FLOW-CONTINUE-001]
+### OPENC-FLOW-CONTINUE-001 — continue participates in the next-iteration merge
+
+Every path that reaches the next iteration, including continue, shall satisfy the loop's required initialization, ownership, and borrow state.
+
+[anchor:OPENC-FLOW-BREAK-001]
+### OPENC-FLOW-BREAK-001 — Loop-exit state merges all reachable breaks and condition exits
+
+A state fact holds after a loop only when it holds for every reachable way the loop may terminate.
+
+[anchor:OPENC-FLOW-OUT-TOKEN-001]
+### OPENC-FLOW-OUT-TOKEN-001 — Out targets are conditional until the status lineage is refined
+
+After status result = make(out value);, value is in a conditional state: initialized exactly on the success side of result and uninitialized exactly on its failure side. Until a recognized proof resolves that state, value cannot be read, assigned, borrowed, moved, destroyed, passed, or registered for cleanup.
+
+[anchor:OPENC-FLOW-OUT-PREDICATE-001]
+### OPENC-FLOW-OUT-PREDICATE-001 — Only explicit status predicates refine output proof
+
+The mandatory proof atoms are result.ok, !result.ok, result.code == 0, 0 == result.code, result.code != 0, and 0 != result.code. Equality of code to a compile-time known nonzero value proves failure only on the equal branch. Parentheses, !, &&, and || compose these atoms using ordinary short-circuit path semantics. A copied bool, helper function result, message test, status equality, or unrelated arithmetic expression carries no output proof.
+
+[anchor:OPENC-OUT-PENDINGUSE-001]
+### OPENC-OUT-PENDINGUSE-001 — Conditional outputs are unusable before proof
+
+A conditional out target shall not be read, assigned, borrowed, moved, destroyed, passed to another call, or registered in a scope action before its lineage is resolved. This uniform rule prevents successful resource output from being overwritten or leaked while the call result remains unknown.
+
+[anchor:OPENC-FLOW-OUT-SUCCESS-001]
+### OPENC-FLOW-OUT-SUCCESS-001 — Proven success initializes associated outputs
+
+On a path that proves a single proof-bearing status lineage successful, every target associated with that lineage becomes definitely initialized. Owning targets also acquire their ownership obligations on that path.
+
+[anchor:OPENC-FLOW-OUT-FAILURE-001]
+### OPENC-FLOW-OUT-FAILURE-001 — Proven failure restores associated targets to uninitialized state
+
+On a path that proves a single proof-bearing status lineage failed, every target associated with that lineage becomes definitely uninitialized and may be assigned normally or reused as an out target. No owning obligation exists on that path.
+
+[anchor:OPENC-FLOW-OUT-MERGE-001]
+### OPENC-FLOW-OUT-MERGE-001 — Merges retain only common output facts
+
+At a control-flow merge, an output is definitely initialized only when every continuing predecessor proves it initialized, definitely uninitialized only when every predecessor proves it uninitialized, and still conditional only when every predecessor carries the same unresolved lineage. Success on one predecessor and failure on another produces a maybe-initialized plain state that cannot be read until ordinary code initializes it on all continuing paths. Distinct unresolved lineages produce an ambiguous state that cannot prove any output.
+
+[anchor:OPENC-FLOW-OUT-LOOP-001]
+### OPENC-FLOW-OUT-LOOP-001 — Unresolved output proof does not cross a loop back-edge
+
+A loop-local out result may be proved and used within one iteration. An unresolved or ambiguous output lineage shall not cross a continue or loop back-edge. After a loop, output state is merged from the zero-iteration path, the condition exit, and every reachable break; loop-only initialization does not prove later availability.
+
+[anchor:OPENC-OUT-PROOF-LOST-001]
+### OPENC-OUT-PROOF-LOST-001 — Losing proof never guesses output state
+
+If the last carrier of a lineage is lost while a target remains conditional or ambiguous, the program is invalid. The implementation shall identify the producing call, the lost status binding, and the affected outputs. It shall not guess success, silently discard a possible owner, or default-initialize the target.
+
+[anchor:OPENC-FLOW-OUT-COPY-001]
+### OPENC-FLOW-OUT-COPY-001 — Direct status copies preserve one proof lineage
+
+A direct copy of an immutable proof-bearing status carries the same lineage; it does not create a second call result. Any copy may be used for recognized proof. Overwriting one copy does not lose proof while another live binding still carries the lineage.
+
+[anchor:OPENC-FLOW-OPTIONAL-001]
+### OPENC-FLOW-OPTIONAL-001 — Presence checks refine optional access
+
+Inside a branch that proves value.present, value.value may be accessed without a runtime presence check.
+
+[anchor:OPENC-FLOW-OPTIONAL-ELSE-001]
+### OPENC-FLOW-OPTIONAL-ELSE-001 — A terminating absence branch proves later presence
+
+After:
+
+
+if !value.present {
+    return 1;
+}
+
+use(value.value);
+
+
+execution that continues has proven presence.
+
+[anchor:OPENC-FLOW-OPTIONAL-INVALIDATE-001]
+### OPENC-FLOW-OPTIONAL-INVALIDATE-001 — Mutation invalidates optional presence proof
+
+Assigning to an optional value, passing it by mutable borrow, moving it, or calling an operation that may change its presence invalidates an earlier presence proof.
+
+[anchor:OPENC-FLOW-MOVED-001]
+### OPENC-FLOW-MOVED-001 — Resource and owning-pointer move state is path-sensitive
+
+Flow analysis tracks resource and owning-pointer states independently on every path: uninitialized, conditional, live, cleanup-reserved, moved, maybe-live, and ambiguous. A merge preserves a definite live or moved fact only when every continuing predecessor agrees. Live plus moved becomes maybe-live; unrelated conditional lineages become ambiguous. Neither state permits use, reassignment over a possible live owner, or scope exit without further proof.
+
+[anchor:OPENC-FLOW-BORROW-001]
+### OPENC-FLOW-BORROW-001 — Borrow activity is tracked to last provable use
+
+A local borrow may end at its final use. Mutation, movement, destruction, or conflicting borrowing may follow only after the compiler proves the earlier borrow inactive.
+
+[anchor:OPENC-FLOW-DESTROYED-001]
+### OPENC-FLOW-DESTROYED-001 — Destruction state is path-sensitive
+
+A destroyed or freed value is unavailable. If destruction occurs on only some continuing branches, later use is invalid unless all branches reinitialize an appropriate value.
+
+[anchor:OPENC-FLOW-DIAG-001]
+### OPENC-FLOW-DIAG-001 — State diagnostics show the path-defining locations
+
+A state diagnostic should identify the invalid use and relevant declaration, initialization, move, output call, presence mutation, borrow, destruction, or branch location that established the conflicting state.

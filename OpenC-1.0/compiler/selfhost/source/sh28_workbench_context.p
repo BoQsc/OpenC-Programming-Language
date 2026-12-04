@@ -170,16 +170,17 @@ unsafe void sh28_workbench_worker_flags(ref Sh28Workbench w, ref Sh28Bytes comma
 }
 unsafe bool sh28_workbench_context(ref Sh28Host h, ref Sh28Workbench w) {
     if sh28_prefix(sh28_view(w.document.path),"@openc/") {return false;}
+    bool automatic=sh28_workbench_is_scratch(w);
     if w.document.path.length>0 {
         Sh28Bytes absolute=sh28_absolute_path(h,sh28_view(w.document.path));
-        if absolute.ok {sh28_set(w.document.path,sh28_view(absolute));}sh28_free(absolute);
+        if absolute.ok {sh28_set(w.document.path,sh28_view(absolute));if automatic {sh28_set(w.automatic_path,sh28_view(absolute));}}sh28_free(absolute);
     }
     Sh28Bytes candidate=sh28_bytes(32768);Sh28Bytes selected=sh28_bytes(32768);
     if w.document.path.length>0 {
         sh28_parent_directory(candidate,sh28_view(w.document.path));sh28_put(candidate,"openc.project.json");
         if candidate.ok && sh28_disk_file(h,sh28_view(candidate)) {sh28_set(selected,sh28_view(candidate));}
     }
-    if selected.length==0 && w.project.length>0 {
+    if selected.length==0 && w.project.length>0 && !sh28_workbench_is_scratch(w) {
         sh28_clear(candidate);sh28_put(candidate,sh28_view(w.project));sh28_put(candidate,"\\openc.project.json");
         Sh28Bytes full=sh28_absolute_path(h,sh28_view(candidate));
         if full.ok && sh28_disk_file(h,sh28_view(full)) {sh28_set(selected,sh28_view(full));}sh28_free(full);

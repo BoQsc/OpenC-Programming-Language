@@ -1,6 +1,7 @@
 # OpenC Native Interface 1.0 — authored current baseline
 
-Status: **AUTHOR-FINAL FOR SOURCE HANDOFF; INDEPENDENT ABI REVIEW AND EXECUTION PENDING**
+Status: **SOURCE CONTRACT; WINDOWS X64 INTERNAL ABI EXECUTION RECORDED;
+INDEPENDENT ABI REVIEW NOT CLAIMED**
 
 The Native component provides an explicit boundary between OpenC and external binary interfaces. It does not provide C source compatibility and does not change Core's safe-by-default model.
 
@@ -94,4 +95,10 @@ Source code cannot silently add arbitrary linker flags.
 
 ## 8. Evidence boundary
 
-The parser and backends contain authored Native support. Native conformance requires real target ABI tests on every claimed target and independent ABI review. None is claimed executed by this source package.
+Native conformance requires real target ABI tests on every claimed target and
+independent ABI review. Windows x64 Hosted implementation and internal execution
+audits are recorded in the [ABI evidence](../../release/SH15_WINDOWS_X64_ABI_MACHINE_CODE_EVIDENCE.md)
+and [native backend evidence](../../release/SH19_COMPILER_CAPABLE_NATIVE_BACKEND_EVIDENCE.md).
+Those records do not establish independent ABI review, general callbacks, or
+qualification of other Native-provider targets. See the
+[capability map](../../docs/CAPABILITIES.md) for the current supported scope.

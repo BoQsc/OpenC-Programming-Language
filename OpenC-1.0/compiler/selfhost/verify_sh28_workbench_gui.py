@@ -378,25 +378,36 @@ def main():
         set_text(command,":open "+str(source));user.PostMessageW(command,256,13,0)
         wait(lambda:text(editor)==changed,"open after new")
         time.sleep(.05) # allow the native control's selection restoration to finish
+        from verify_sh28_windows_integration import ClipboardBackup, Desktop
+        clipboard_backup=ClipboardBackup(Desktop())
         clip="clipboard Ω 世界"
-        encoded=(clip+"\0").encode("utf-16-le")
-        allocation=kernel.GlobalAlloc(2,len(encoded)); locked=kernel.GlobalLock(allocation)
-        C.memmove(locked,encoded,len(encoded));kernel.GlobalUnlock(allocation)
-        assert user.OpenClipboard(window)
-        user.EmptyClipboard();assert user.SetClipboardData(13,allocation);user.CloseClipboard()
-        # Queue both in the UI event stream. Cross-thread SendMessage can
-        # reenter EDIT during the host's document/selection restoration.
-        user.PostMessageW(editor,177,0,0);user.PostMessageW(editor,770,0,0) # EM_SETSEL; WM_PASTE
-        try:wait(lambda:text(editor).startswith(clip),"native clipboard paste")
-        except AssertionError:
-            print("Clipboard editor:",repr(text(editor)),"Selection:",user.SendMessageW(editor,176,0,0),"Status:",repr(text(user.GetDlgItem(window,204))))
-            raise
-        user.SendMessageW(window,273,102,0)
-        try: wait(lambda:source.read_text(encoding="utf-8").startswith(clip),"clipboard through shared model")
-        except AssertionError:
-            print("Clipboard save:",repr(source.read_text(encoding="utf-8")),"Editor:",repr(text(editor)),"Status:",repr(text(user.GetDlgItem(window,204))))
-            raise
-        observations["checks"]["clipboard"]={"format":"CF_UNICODETEXT","text":clip,"native_paste_and_utf8_save_matched":True}
+        try:
+            assert clipboard_backup.supported, clipboard_backup.unsupported_reason
+            encoded=(clip+"\0").encode("utf-16-le")
+            allocation=kernel.GlobalAlloc(2,len(encoded)); locked=kernel.GlobalLock(allocation)
+            C.memmove(locked,encoded,len(encoded));kernel.GlobalUnlock(allocation)
+            assert user.OpenClipboard(window)
+            try:
+                clipboard_backup.mutated=True
+                assert user.EmptyClipboard();assert user.SetClipboardData(13,allocation)
+            finally:user.CloseClipboard()
+            # Queue both in the UI event stream. Cross-thread SendMessage can
+            # reenter EDIT during the host's document/selection restoration.
+            user.PostMessageW(editor,177,0,0);user.PostMessageW(editor,770,0,0) # EM_SETSEL; WM_PASTE
+            try:wait(lambda:text(editor).startswith(clip),"native clipboard paste")
+            except AssertionError:
+                print("Clipboard editor:",repr(text(editor)),"Selection:",user.SendMessageW(editor,176,0,0),"Status:",repr(text(user.GetDlgItem(window,204))))
+                raise
+            user.SendMessageW(window,273,102,0)
+            try: wait(lambda:source.read_text(encoding="utf-8").startswith(clip),"clipboard through shared model")
+            except AssertionError:
+                print("Clipboard save:",repr(source.read_text(encoding="utf-8")),"Editor:",repr(text(editor)),"Status:",repr(text(user.GetDlgItem(window,204))))
+                raise
+            observations["checks"]["clipboard"]={"format":"CF_UNICODETEXT","text":clip,"native_paste_and_utf8_save_matched":True}
+        finally:
+            restored_clipboard=clipboard_backup.restore()
+            observations["clipboard_cleanup"]=restored_clipboard
+            assert restored_clipboard["status"]=="PASS", restored_clipboard
         for name,data in (("malformed.p",b"\xc0\xaf"),("oversized.p",b"x"*(1048576+1))):
             rejected=dest/name;rejected.write_bytes(data)
             set_text(command,":open "+str(rejected));user.PostMessageW(command,256,13,0)
@@ -523,11 +534,11 @@ i32 main() {
                 try:
                     with metrics.cancellation(target,sample):
                         assert user.PostMessageW(editor,256,119,0) # F8
-                        wait(lambda:metrics.kernel.WaitForSingleObject(target["handle"],0)==0 and text(user.GetDlgItem(window,204))=="Process exited: 130","owned native program cancellation "+str(sample))
+                        wait(lambda:metrics.kernel.WaitForSingleObject(target["handle"],0)==0 and text(user.GetDlgItem(window,204))=="Stopped","owned native program cancellation "+str(sample))
                 finally:metrics.kernel.CloseHandle(target["handle"])
             set_text(editor,"i32 main() {\r\n    return true;\r\n}\r\n");user.SendMessageW(editor,185,1,0)
             user.PostMessageW(editor,256,118,0) # F7
-            wait(lambda:text(user.GetDlgItem(window,204))=="Process exited: 1","real build diagnostic")
+            wait(lambda:text(user.GetDlgItem(window,204)).startswith("Build failed"),"real build diagnostic")
             user.PostMessageW(editor,256,115,0)
             try:wait(lambda:"diagnostic selected" in text(user.GetDlgItem(window,204)) or "Navigated diagnostic" in text(user.GetDlgItem(window,204)),"diagnostic source navigation")
             except AssertionError:
@@ -591,7 +602,7 @@ i32 main() {
                 (project_b/"math.p").write_text(dependency_text,encoding="utf-8")
                 entry_before=text(editor)
                 user.PostMessageW(editor,256,118,0)
-                wait(lambda:text(user.GetDlgItem(window,204))=="Process exited: 1","dependency build diagnostic")
+                wait(lambda:text(user.GetDlgItem(window,204)).startswith("Build failed"),"dependency build diagnostic")
                 user.PostMessageW(editor,256,115,0)
                 wait(lambda:text(editor)==dependency_text and "diagnostic selected" in text(user.GetDlgItem(window,204)),"numeric project diagnostic opens actual dependency")
                 selection=user.SendMessageW(editor,176,0,0)

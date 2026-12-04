@@ -1,0 +1,115 @@
+Developer reference
+===================
+Source: docs/REFERENCE.md
+
+OpenC developer reference
+
+Use this page to find the full language rules, public declarations, platform
+capabilities, and development commands. Experienced developers can start here
+without following a tutorial. Read the capability map [[capabilities]] for
+the difference between specified behavior, the supported Windows target,
+execution modes, and local preview features.
+
+Compiler/tooling release: 1.1.0 [[publication]]. Core language
+level: 1.0. The links below describe the current source tree; use the matching
+tag when reproducing a published binary. A source declaration or specification
+entry alone does not establish support in every target or evaluator mode.
+
+Language
+
+The complete Core rulebook [[core.about]] is the
+semantic reference. Its retained candidate terminology records the baseline's
+lineage; publication status belongs to the release records. The
+grammar (../standard/core/grammar/OpenC_Core_Grammar.ebnf) defines source
+structure. Editorial documentation does not change either authority.
+
+| Topic | Full reference |
+| --- | --- |
+| Terminology and safety outcomes | Terms [[core.terms]]; conformance [[core.01]] |
+| Source encoding and build context | Translation [[core.02]]; lexical grammar [[core.03]] |
+| Imports, exports, logical modules | Modules and visibility [[core.04]] |
+| Primitive and constructed types | Type system [[core.05]] |
+| Variables, constants, initialization | Declarations and scope [[core.06]] |
+| Operators, casts, conversion | Expressions [[core.07]]; precedence [[core.appendix-a-operator-precedence]] |
+| Branching, loops, switch | Control flow [[core.08]] |
+| Functions and overloads | Functions [[core.09]] |
+| Structs, enums, resources | Aggregates and resources [[core.10]] |
+| Arrays, slices, bytes, Unicode text | Collections and text [[core.11]] |
+| Absence, errors, conditional output | Optional, status, out [[core.12]] |
+| Ownership, movement, references | Ownership and lifetimes [[core.13]] |
+| Storage, pointers, alignment | Memory [[core.14]] |
+| Unsafe code and safe wrappers | Unsafe obligations [[core.15]] |
+| Diagnostics and rule IDs | Diagnostics [[core.16]] |
+| Evaluation order | Sequencing [[core.17]] |
+| Flow-sensitive validity | Flow state [[core.18]] |
+| Integer and numeric behavior | Exact execution [[core.19]] |
+| Deferred cleanup and termination | Scope actions [[core.20]] |
+| Target-dependent behavior | Portability [[core.21]] |
+
+Lookup by diagnostic: openc explain OPENC-TYPE-BOOL-001. The
+rule index (../standard/core/metadata/OpenC_Core_Rule_Index.json) and
+diagnostic catalog (../standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json)
+provide machine-readable identities.
+
+Libraries and external interfaces
+
+The public declaration catalog [[api-catalog]] is generated from
+the actual standard-library module sources. It preserves overloads, parameter
+modes, result types, unsafe markers, and public type declarations. Its inventory
+is distinct from execution qualification. Read module contracts for behavior.
+
+| Area | Reference |
+| --- | --- |
+| Minimum Hosted environment | Hosted contract [[hosted]] |
+| Console output and primitive formatting | system.io [[api.system.io]] |
+| Files, UTF-8 reads/writes, binary I/O | system.file [[api.system.file]] |
+| Owned byte storage and memory operations | system.memory [[api.system.memory]] |
+| Paths and normalization | system.path [[api.system.path]] |
+| Arguments, locations, child processes | system.process [[api.system.process]] |
+| Unicode scalar and UTF-8 byte operations | system.text [[api.system.text]] |
+| Typed Windows modules, COM, WinRT, raw projection | Windows modules and boundaries [[windows-modules]] |
+| Complete Windows declaration/field contracts | Windows API reference [[api.windows]] |
+| External symbols, ABI values, layout, strings, linking | Native interface contract [[native]] |
+
+The six Hosted modules and two Windows modules are embedded in the current
+single-binary content bundle. The full repository library contains additional
+Windows modules. Consult the capability map [[capabilities]] before assuming
+a repository module is bundled, automatically registered, or evaluator-ready.
+Compiler-private intrinsics and unexported runtime-provider declarations are
+not added to the public API solely because the compiler uses them internally.
+
+Development tools
+
+| Task | Reference |
+| --- | --- |
+| Practical command forms, flags and results | Tool reference [[tooling]] |
+| Compile, run, create projects, scripts, eval, REPL | Workbench and commands [[workbench]] |
+| Command semantics and diagnostics | Tooling contract [[tooling-spec]]; compiler driver (../tools/specs/COMPILER_DRIVER_SPEC.md) |
+| Multi-source projects, modules and build context | Project specification (../tools/specs/PROJECT_AND_BUILD_CONTEXT_SPEC.md) |
+| Formatting | Formatter specification (../tools/specs/FORMATTER_SPEC.md) |
+| Tests and conformance | Test tool (../tools/specs/TEST_TOOL_SPEC.md); conformance (../conformance/README.md) |
+| Editor integration and language server | Language server (../tools/specs/LANGUAGE_SERVER_SPEC.md) |
+| Rebuild and release the compiler | Maintainer runbook (../release/LOCAL_BUILD_TEST_RELEASE_RUNBOOK.md) |
+
+Specifications can contain broader target syntax than the supported release
+implements. In particular, a Linux target spelling in a tooling example does
+not establish a qualified Linux compiler or runtime.
+
+Examples and learning
+
+After locating the relevant feature, use complete runnable examples and recipes (sh29_examples/README.md),
+canonical language examples (../examples/CANONICAL_CORE_EXAMPLES.md),
+maintained programs (../programs/README.md), and
+Windows module probes (../tests/sh18_windows_modules/openc.project.json).
+Some canonical snippets demonstrate a rule rather than a complete executable;
+check their context before pasting them into an editor.
+
+The documentation work order (DEVELOPER_REFERENCE_PLAN.md) puts capability
+coverage and reference completeness before recipes and progressive lessons.
+The developer guide [[developer-guide]] follows the canonical samples to build
+a useful two-module file-report program. In the SH-29 development binary,
+Reference (F1) opens a separate read-only reader with search, topic links
+and navigation history. openc docs exposes the same content from the CLI;
+the terminal workbench provides a scrollable reference view. See the
+offline workflow [[workbench]]. These source-tree
+features are not retroactive claims about the published 1.1.0 executable.

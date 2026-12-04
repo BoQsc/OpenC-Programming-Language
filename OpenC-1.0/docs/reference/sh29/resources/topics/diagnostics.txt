@@ -1,0 +1,1869 @@
+Diagnostic reference
+====================
+Source: standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json
+
+Diagnostic identities and default classifications. Human wording is not stable.
+
+OPENC-SAFETY-NOUB-001 — OpenC has no arbitrary undefined-behavior category
+  phase: runtime; severity: error; category: safety.noub.001
+  full rule: core.01
+
+OPENC-SAFETY-UNSAFE-001 — Unsafe selects explicit precondition responsibility
+  phase: runtime; severity: error; category: safety.unsafe.001
+  full rule: core.01
+
+OPENC-TERM-CHECKFAIL-001 — Checked failure is structured non-recoverable failure
+  phase: runtime; severity: error; category: term.checkfail.001
+  full rule: core.01
+
+OPENC-SAFETY-OUTCOME-001 — Every Core operation has one finite outcome category
+  phase: runtime; severity: error; category: safety.outcome.001
+  full rule: core.01
+
+OPENC-SAFETY-OPTIMIZE-001 — Optimization preserves all defined and recorded effects
+  phase: runtime; severity: error; category: safety.optimize.001
+  full rule: core.01
+
+OPENC-SAFETY-IMPLIMIT-001 — Implementation limits fail visibly
+  phase: runtime; severity: error; category: safety.implimit.001
+  full rule: core.01
+
+OPENC-SOURCE-UTF8-001 — UTF-8 is the canonical source encoding
+  phase: source; severity: error; category: source.utf8.001
+  full rule: core.02
+
+OPENC-SOURCE-INVALID-001 — Invalid source encoding is diagnosed
+  phase: source; severity: error; category: source.invalid.001
+  full rule: core.02
+
+OPENC-SOURCE-BOM-001 — One initial UTF-8 byte-order mark is ignored
+  phase: source; severity: error; category: source.bom.001
+  full rule: core.02
+
+OPENC-LEX-COMMENT-001 — Comments do not affect token meaning
+  phase: lexical; severity: error; category: lex.comment.001
+  full rule: core.02
+
+OPENC-TRANSLATE-NOPREPROCESSOR-001 — Parsing does not require textual preprocessing
+  phase: source; severity: error; category: translate.nopreprocessor.001
+  full rule: core.02
+
+OPENC-TRANSLATE-NOINCLUDE-001 — Textual includes are not part of OpenC
+  phase: source; severity: error; category: translate.noinclude.001
+  full rule: core.02
+
+OPENC-WHEN-CONTEXT-001 — Conditional compilation reads only declared build context
+  phase: source; severity: error; category: when.context.001
+  full rule: core.02
+
+OPENC-WHEN-EXPR-001 — Conditional compilation uses a finite boolean/comparison grammar
+  phase: source; severity: error; category: when.expr.001
+  full rule: core.02
+
+OPENC-WHEN-STRUCTURED-001 — Conditional compilation selects complete parsed bodies
+  phase: source; severity: error; category: when.structured.001
+  full rule: core.02
+
+OPENC-LEX-IDENT-001 — Identifier spelling and token selection are stable
+  phase: lexical; severity: error; category: lex.ident.001
+  full rule: core.03
+
+OPENC-LEX-TYPEWORD-001 — Reserved and predeclared words cannot be rebound
+  phase: lexical; severity: error; category: lex.typeword.001
+  full rule: core.03
+
+OPENC-LEX-TYPEQUALIFIER-001 — Predeclared type words may be explicit module segments
+  phase: lexical; severity: error; category: lex.typequalifier.001
+  full rule: core.03
+
+OPENC-LEX-MAXIMAL-001 — Tokenization uses deterministic maximal munch
+  phase: lexical; severity: error; category: lex.maximal.001
+  full rule: core.03
+
+OPENC-LEX-WORDCLASS-001 — Word spellings have one closed classification
+  phase: lexical; severity: error; category: lex.wordclass.001
+  full rule: core.03
+
+OPENC-LITERAL-INTEGER-001 — Integer literals are exact mathematical integers
+  phase: lexical; severity: error; category: literal.integer.001
+  full rule: core.03
+
+OPENC-LITERAL-RANGE-001 — Destination range is checked
+  phase: lexical; severity: error; category: literal.range.001
+  full rule: core.03
+
+OPENC-LITERAL-TEXT-001 — Text literals create exact scalar sequences
+  phase: lexical; severity: error; category: literal.text.001
+  full rule: core.03
+
+OPENC-LITERAL-SEPARATOR-001 — Numeric separators occur only between digits
+  phase: lexical; severity: error; category: literal.separator.001
+  full rule: core.03
+
+OPENC-LITERAL-FLOATDEFAULT-001 — An unconstrained floating literal has type `f64`
+  phase: lexical; severity: error; category: literal.floatdefault.001
+  full rule: core.03
+
+OPENC-LITERAL-NOSUFFIX-001 — Numeric literals have no type suffixes
+  phase: lexical; severity: error; category: literal.nosuffix.001
+  full rule: core.03
+
+OPENC-LITERAL-UNICODE-001 — Unicode escapes denote valid scalar values
+  phase: lexical; severity: error; category: literal.unicode.001
+  full rule: core.03
+
+OPENC-MODULE-IDENTITY-001 — Logical module identity comes from declared project context
+  phase: name; severity: error; category: module.identity.001
+  full rule: core.04
+
+OPENC-MODULE-IMPORT-001 — Imports name one declared logical module
+  phase: name; severity: error; category: module.import.001
+  full rule: core.04
+
+OPENC-MODULE-SHORT-001 — Short qualifiers are canonical when unambiguous
+  phase: name; severity: error; category: module.short.001
+  full rule: core.04
+
+OPENC-MODULE-AMBIGUOUS-001 — Ambiguous short qualifiers are rejected
+  phase: name; severity: error; category: module.ambiguous.001
+  full rule: core.04
+
+OPENC-MODULE-PRIVATE-001 — Declarations are private by default
+  phase: name; severity: error; category: module.private.001
+  full rule: core.04
+
+OPENC-MODULE-EXPORT-001 — Public API is explicit
+  phase: name; severity: error; category: module.export.001
+  full rule: core.04
+
+OPENC-MODULE-CYCLE-001 — The Core 1.0 candidate rejects module import cycles
+  phase: name; severity: error; category: module.cycle.001
+  full rule: core.04
+
+OPENC-MODULE-MULTISOURCE-001 — Source units assigned to one module form one declaration set
+  phase: name; severity: error; category: module.multisource.001
+  full rule: core.04
+
+OPENC-MODULE-DUPLICATE-001 — Duplicate declarations are checked across the complete module
+  phase: name; severity: error; category: module.duplicate.001
+  full rule: core.04
+
+OPENC-MODULE-IMPORTLOCAL-001 — Imports remain local to their source unit
+  phase: name; severity: error; category: module.importlocal.001
+  full rule: core.04
+
+OPENC-MODULE-FULLIMPORT-001 — Full qualification still requires an import
+  phase: name; severity: error; category: module.fullimport.001
+  full rule: core.04
+
+OPENC-MODULE-IMPORTIDEMPOTENT-001 — Duplicate identical imports have no added effect
+  phase: name; severity: error; category: module.importidempotent.001
+  full rule: core.04
+
+OPENC-MODULE-ORDER-001 — Top-level declaration meaning is source-order independent
+  phase: name; severity: error; category: module.order.001
+  full rule: core.04
+
+OPENC-MODULE-NOREEXPORT-001 — Imports do not re-export names
+  phase: name; severity: error; category: module.noreexport.001
+  full rule: core.04
+
+OPENC-MODULE-MAPPING-001 — Filesystem mapping is outside source-language semantics
+  phase: name; severity: error; category: module.mapping.001
+  full rule: core.04
+
+OPENC-MODULE-CONSTCYCLE-001 — Module constant cycles are rejected
+  phase: name; severity: error; category: module.constcycle.001
+  full rule: core.04
+
+OPENC-MODULE-API-001 — Exported signatures expose only accessible complete types
+  phase: name; severity: error; category: module.api.001
+  full rule: core.04
+
+OPENC-TYPE-WIDTH-001 — Fixed-width integer names have fixed widths
+  phase: type; severity: error; category: type.width.001
+  full rule: core.05
+
+OPENC-TYPE-MACHINE-001 — Machine-sized integers use the declared target pointer width
+  phase: type; severity: error; category: type.machine.001
+  full rule: core.05
+
+OPENC-TYPE-HISTORICAL-001 — Historical C integer names are not primitive OpenC types
+  phase: type; severity: error; category: type.historical.001
+  full rule: core.05
+
+OPENC-TYPE-VOIDOBJECT-001 — `void` is only a function result
+  phase: type; severity: error; category: type.voidobject.001
+  full rule: core.05
+
+OPENC-TYPE-BOOL-001 — Boolean meaning is explicit
+  phase: type; severity: error; category: type.bool.001
+  full rule: core.05
+
+OPENC-TYPE-BYTE-001 — Bytes are raw data, not text
+  phase: type; severity: error; category: type.byte.001
+  full rule: core.05
+
+OPENC-TYPE-FLOAT-001 — Integer and floating-point types do not mix implicitly
+  phase: type; severity: error; category: type.float.001
+  full rule: core.05
+
+OPENC-TYPE-FLOAT-FIXED-001 — Floating types have fixed value formats
+  phase: type; severity: error; category: type.float.fixed.001
+  full rule: core.05
+
+OPENC-TYPE-TEXT-001 — Text is an immutable sequence of Unicode scalar values
+  phase: type; severity: error; category: type.text.001
+  full rule: core.05
+
+OPENC-TYPE-CONST-001 — Const values are not assignable
+  phase: type; severity: error; category: type.const.001
+  full rule: core.05
+
+OPENC-REF-TYPE-001 — `ref T` is a safe non-owning borrow
+  phase: borrow; severity: error; category: ref.type.001
+  full rule: core.05
+
+OPENC-REF-READ-001 — `ref const T` is read-only
+  phase: borrow; severity: error; category: ref.read.001
+  full rule: core.05
+
+OPENC-REF-SYMBOL-001 — Symbols do not spell reference declarations
+  phase: borrow; severity: error; category: ref.symbol.001
+  full rule: core.05
+
+OPENC-REF-INIT-001 — A local safe reference is initialized at declaration
+  phase: borrow; severity: error; category: ref.init.001
+  full rule: core.05
+
+OPENC-REF-NOREBIND-001 — A safe reference binding is not rebound
+  phase: borrow; severity: error; category: ref.norebind.001
+  full rule: core.05
+
+OPENC-REF-ASSIGN-001 — Assignment through a mutable reference assigns the referred plain value
+  phase: borrow; severity: error; category: ref.assign.001
+  full rule: core.05
+
+OPENC-REF-RESOURCEASSIGN-001 — A borrow does not replace a resource owner
+  phase: borrow; severity: error; category: ref.resourceassign.001
+  full rule: core.05
+
+OPENC-PTR-TYPE-001 — `ptr T` is a raw pointer type
+  phase: unsafe; severity: error; category: ptr.type.001
+  full rule: core.05
+
+OPENC-PTR-SYMBOL-001 — Symbols do not spell pointer declarations
+  phase: unsafe; severity: error; category: ptr.symbol.001
+  full rule: core.05
+
+OPENC-REF-CONSTVIEW-001 — Mutable safe references convert to read-only safe references
+  phase: borrow; severity: error; category: ref.constview.001
+  full rule: core.05
+
+OPENC-PTR-CONSTVIEW-001 — Mutable raw pointers convert to read-only raw pointers
+  phase: unsafe; severity: error; category: ptr.constview.001
+  full rule: core.05
+
+OPENC-OPTIONAL-EXPLICIT-001 — Absence uses the word-shaped `optional T` type
+  phase: flow; severity: error; category: optional.explicit.001
+  full rule: core.05
+
+OPENC-OPTIONAL-CHECK-001 — Optional value access is checked
+  phase: flow; severity: error; category: optional.check.001
+  full rule: core.05
+
+OPENC-OPTIONAL-NOSHORTHAND-001 — `T?` is not Core syntax
+  phase: flow; severity: error; category: optional.noshorthand.001
+  full rule: core.05
+
+OPENC-OPTIONAL-NOBORROW-001 — Optional targets are copyable plain value types
+  phase: flow; severity: error; category: optional.noborrow.001
+  full rule: core.05
+
+OPENC-ARRAY-TYPE-001 — Fixed array length is part of the type
+  phase: type; severity: error; category: array.type.001
+  full rule: core.05
+
+OPENC-SLICE-TYPE-001 — A slice is a bounded non-owning view
+  phase: borrow; severity: error; category: slice.type.001
+  full rule: core.05
+
+OPENC-SLICE-CONSTVIEW-001 — Mutable slices convert to read-only slices
+  phase: borrow; severity: error; category: slice.constview.001
+  full rule: core.05
+
+OPENC-STORAGE-TYPE-001 — Typed storage targets one complete plain object type
+  phase: type; severity: error; category: storage.type.001
+  full rule: core.05
+
+OPENC-CONVERT-IMPLICIT-001 — Implicit conversion preserves every source value
+  phase: type; severity: error; category: convert.implicit.001
+  full rule: core.05
+
+OPENC-CONVERT-LOSSY-001 — Lossy conversion is never implicit
+  phase: type; severity: error; category: convert.lossy.001
+  full rule: core.05
+
+OPENC-CONVERT-CAST-001 — `cast` is checked
+  phase: type; severity: error; category: convert.cast.001
+  full rule: core.05
+
+OPENC-CONVERT-REINTERPRET-001 — Reinterpretation is unsafe
+  phase: type; severity: error; category: convert.reinterpret.001
+  full rule: core.05
+
+OPENC-TYPE-RESOURCEARRAY-001 — Fixed arrays do not own resource elements
+  phase: type; severity: error; category: type.resourcearray.001
+  full rule: core.05
+
+OPENC-TYPE-RESOURCEOPTIONAL-001 — Optional resource containment is reserved
+  phase: type; severity: error; category: type.resourceoptional.001
+  full rule: core.05
+
+OPENC-TYPE-PREFIXORDER-001 — Type constructors and modes have one canonical order
+  phase: type; severity: error; category: type.prefixorder.001
+  full rule: core.05
+
+OPENC-TYPE-CONSTRUCTORS-001 — Core type constructors are a closed word-shaped set
+  phase: type; severity: error; category: type.constructors.001
+  full rule: core.05
+
+OPENC-TYPE-SUFFIX-001 — Core value types use at most one array or slice suffix
+  phase: type; severity: error; category: type.suffix.001
+  full rule: core.05
+
+OPENC-DECL-TYPEFIRST-001 — Ordinary declarations are type-first
+  phase: declaration; severity: error; category: decl.typefirst.001
+  full rule: core.06
+
+OPENC-DECL-ASSIGN-001 — Declaration and reassignment are distinct
+  phase: declaration; severity: error; category: decl.assign.001
+  full rule: core.06
+
+OPENC-INIT-BEFOREUSE-001 — A value is initialized before read
+  phase: flow; severity: error; category: init.beforeuse.001
+  full rule: core.06
+
+OPENC-INIT-PATH-001 — Definite initialization is path-sensitive
+  phase: flow; severity: error; category: init.path.001
+  full rule: core.06
+
+OPENC-INIT-NOZERO-001 — Storage is not silently zeroed into a value
+  phase: flow; severity: error; category: init.nozero.001
+  full rule: core.06
+
+OPENC-CONST-INIT-001 — Constants are initialized at declaration
+  phase: constant; severity: error; category: const.init.001
+  full rule: core.06
+
+OPENC-CONST-ASSIGN-001 — Constants are not reassigned
+  phase: constant; severity: error; category: const.assign.001
+  full rule: core.06
+
+OPENC-SCOPE-LOCAL-001 — Block-local names do not escape by name
+  phase: declaration; severity: error; category: scope.local.001
+  full rule: core.06
+
+OPENC-SCOPE-DUPLICATE-001 — Duplicate declarations are rejected
+  phase: declaration; severity: error; category: scope.duplicate.001
+  full rule: core.06
+
+OPENC-SCOPE-SHADOW-001 — Core Candidate 2 rejects local shadowing
+  phase: declaration; severity: error; category: scope.shadow.001
+  full rule: core.06
+
+OPENC-GLOBAL-CONST-001 — Module constants are compile-time values in an acyclic dependency graph
+  phase: declaration; severity: error; category: global.const.001
+  full rule: core.06
+
+OPENC-GLOBAL-MUTABLE-001 — Core contains no ordinary mutable module object
+  phase: declaration; severity: error; category: global.mutable.001
+  full rule: core.06
+
+OPENC-PARAM-OUTTYPE-001 — `out` parameters name initializable caller values
+  phase: declaration; severity: error; category: param.outtype.001
+  full rule: core.06
+
+OPENC-PARAM-OWNTYPE-001 — `own` parameters consume only resources or owning raw pointers
+  phase: declaration; severity: error; category: param.owntype.001
+  full rule: core.06
+
+OPENC-PARAM-OUT-001 — `out` is a provisional initialization slot
+  phase: declaration; severity: error; category: param.out.001
+  full rule: core.06
+
+OPENC-PARAM-OWN-001 — `own` transfers responsibility to the callee
+  phase: declaration; severity: error; category: param.own.001
+  full rule: core.06
+
+OPENC-PARAM-REF-001 — `ref` does not transfer ownership
+  phase: declaration; severity: error; category: param.ref.001
+  full rule: core.06
+
+OPENC-OWN-MODE-001 — `own` is a boundary ownership mode, not a local type
+  phase: ownership; severity: error; category: own.mode.001
+  full rule: core.06
+
+OPENC-OUT-MODE-001 — `out` is a parameter and call-site mode
+  phase: flow; severity: error; category: out.mode.001
+  full rule: core.06
+
+OPENC-NAME-UNKNOWN-001 — Unknown names are diagnosed
+  phase: name; severity: error; category: name.unknown.001
+  full rule: core.06
+
+OPENC-INIT-LOOP-001 — Loop-only assignment does not prove later initialization
+  phase: flow; severity: error; category: init.loop.001
+  full rule: core.06
+
+OPENC-OUT-TARGET-001 — An out target is one simple local binding without a live value
+  phase: flow; severity: error; category: out.target.001
+  full rule: core.06
+
+OPENC-OUT-ALIAS-001 — Out targets are exclusive for the complete call
+  phase: flow; severity: error; category: out.alias.001
+  full rule: core.06
+
+OPENC-OUT-NOREAD-001 — A callee cannot use an out slot before initialization
+  phase: flow; severity: error; category: out.noread.001
+  full rule: core.06
+
+OPENC-OUT-REASSIGN-001 — An out slot is initialized at most once on one path
+  phase: flow; severity: error; category: out.reassign.001
+  full rule: core.06
+
+OPENC-CONST-EXPR-001 — Module constants use a closed side-effect-free expression subset
+  phase: constant; severity: error; category: const.expr.001
+  full rule: core.06
+
+OPENC-CONST-CHECKFAIL-001 — A constant expression cannot defer a checked failure to runtime
+  phase: constant; severity: error; category: const.checkfail.001
+  full rule: core.06
+
+OPENC-EXPR-ORDER-001 — Operand evaluation is left-to-right
+  phase: type; severity: error; category: expr.order.001
+  full rule: core.07
+
+OPENC-CALL-COUNT-001 — Argument count matches
+  phase: type; severity: error; category: call.count.001
+  full rule: core.07
+
+OPENC-CALL-TYPE-001 — Argument types match parameter modes
+  phase: type; severity: error; category: call.type.001
+  full rule: core.07
+
+OPENC-MEMBER-UNKNOWN-001 — Unknown members are rejected
+  phase: type; severity: error; category: member.unknown.001
+  full rule: core.07
+
+OPENC-INDEX-SAFE-001 — Safe indexing checks bounds
+  phase: type; severity: error; category: index.safe.001
+  full rule: core.07
+
+OPENC-SLICE-RANGE-CHECK-001 — Slice ranges are checked
+  phase: borrow; severity: error; category: slice.range.check.001
+  full rule: core.07
+
+OPENC-ARITH-TYPE-001 — Numeric operands have matching types
+  phase: runtime; severity: error; category: arith.type.001
+  full rule: core.07
+
+OPENC-ARITH-MINUS-001 — Unary minus is range-checked
+  phase: runtime; severity: error; category: arith.minus.001
+  full rule: core.07
+
+OPENC-EQUALITY-RESOURCE-001 — Resource equality is not implicit
+  phase: type; severity: error; category: equality.resource.001
+  full rule: core.07
+
+OPENC-BOOL-SHORT-001 — Boolean operators short-circuit
+  phase: type; severity: error; category: bool.short.001
+  full rule: core.07
+
+OPENC-ASSIGN-TARGET-001 — Assignment targets are mutable locations
+  phase: type; severity: error; category: assign.target.001
+  full rule: core.07
+
+OPENC-ASSIGN-CONVERT-001 — Assignment does not perform lossy conversion
+  phase: type; severity: error; category: assign.convert.001
+  full rule: core.07
+
+OPENC-PTR-ADDRESS-001 — Raw address acquisition is unsafe and location-bounded
+  phase: unsafe; severity: error; category: ptr.address.001
+  full rule: core.07
+
+OPENC-PTR-ADDRESSABLE-001 — Addressable locations have one stable lifetime and representable pointed-to type
+  phase: unsafe; severity: error; category: ptr.addressable.001
+  full rule: core.07
+
+OPENC-PTR-DEREF-001 — Raw dereference is unsafe
+  phase: unsafe; severity: error; category: ptr.deref.001
+  full rule: core.07
+
+OPENC-PTR-ARITH-001 — Raw pointer arithmetic is unsafe
+  phase: unsafe; severity: error; category: ptr.arith.001
+  full rule: core.07
+
+OPENC-PTR-NULL-001 — Null dereference is invalid
+  phase: unsafe; severity: error; category: ptr.null.001
+  full rule: core.07
+
+OPENC-CAST-EXACT-001 — Checked cast means value-preserving cast
+  phase: type; severity: error; category: cast.exact.001
+  full rule: core.07
+
+OPENC-PTR-COMPARE-001 — Pointer equality is universal; ordering and subtraction require common provenance
+  phase: unsafe; severity: error; category: ptr.compare.001
+  full rule: core.07
+
+OPENC-BLOCK-BRACES-001 — Control-flow bodies use braces
+  phase: syntax; severity: error; category: block.braces.001
+  full rule: core.08
+
+OPENC-STMT-SEMICOLON-001 — Statement boundaries are explicit
+  phase: syntax; severity: error; category: stmt.semicolon.001
+  full rule: core.08
+
+OPENC-COND-BOOL-001 — Ordinary conditions are `bool`
+  phase: flow; severity: error; category: cond.bool.001
+  full rule: core.08
+
+OPENC-FOR-SCOPE-001 — For-loop declarations are loop-local
+  phase: flow; severity: error; category: for.scope.001
+  full rule: core.08
+
+OPENC-SWITCH-NOFALL-001 — Switch cases execute one body without fallthrough
+  phase: flow; severity: error; category: switch.nofall.001
+  full rule: core.08
+
+OPENC-SWITCH-ENUM-001 — Enum and boolean switches are exhaustiveness-checkable
+  phase: flow; severity: error; category: switch.enum.001
+  full rule: core.08
+
+OPENC-SWITCH-DOMAIN-001 — Switch subjects use one finite scalar domain
+  phase: flow; severity: error; category: switch.domain.001
+  full rule: core.08
+
+OPENC-SWITCH-CASE-001 — Switch cases are unique representable constants of the subject type
+  phase: flow; severity: error; category: switch.case.001
+  full rule: core.08
+
+OPENC-SWITCH-DUPLICATE-001 — Duplicate switch case values are rejected
+  phase: flow; severity: error; category: switch.duplicate.001
+  full rule: core.08
+
+OPENC-SWITCH-EXECUTE-001 — Switch selects one equal case, default, or no body
+  phase: flow; severity: error; category: switch.execute.001
+  full rule: core.08
+
+OPENC-LOOP-CONTEXT-001 — Break and continue target the nearest eligible construct
+  phase: flow; severity: error; category: loop.context.001
+  full rule: core.08
+
+OPENC-IF-EXECUTE-001 — If evaluates one boolean condition and one selected branch
+  phase: flow; severity: error; category: if.execute.001
+  full rule: core.08
+
+OPENC-WHILE-EXECUTE-001 — While checks before every iteration
+  phase: flow; severity: error; category: while.execute.001
+  full rule: core.08
+
+OPENC-FOR-EXECUTE-001 — For has fixed initializer, condition, iteration, and body order
+  phase: flow; severity: error; category: for.execute.001
+  full rule: core.08
+
+OPENC-RETURN-TYPE-001 — Return matches the function result type
+  phase: flow; severity: error; category: return.type.001
+  full rule: core.08
+
+OPENC-RETURN-LIFETIME-001 — Returned borrows remain valid
+  phase: flow; severity: error; category: return.lifetime.001
+  full rule: core.08
+
+OPENC-STMT-UNREACHABLE-001 — Unreachable ordinary code produces a warning diagnostic
+  phase: flow; severity: warning; category: stmt.unreachable.001
+  full rule: core.08
+
+OPENC-FUNCTION-DIRECT-001 — Functions use return-type-first declarations
+  phase: type; severity: error; category: function.direct.001
+  full rule: core.09
+
+OPENC-FUNCTION-PARAM-001 — Parameters are explicit and type-first
+  phase: type; severity: error; category: function.param.001
+  full rule: core.09
+
+OPENC-OVERLOAD-AMBIGUOUS-001 — Ambiguous overloads are rejected
+  phase: type; severity: error; category: overload.ambiguous.001
+  full rule: core.09
+
+OPENC-OVERLOAD-EXACT-001 — Overload selection prefers one exact type-and-mode match
+  phase: type; severity: error; category: overload.exact.001
+  full rule: core.09
+
+OPENC-OVERLOAD-NORANK-001 — Lossless-conversion candidates have no hidden distance ranking
+  phase: type; severity: error; category: overload.norank.001
+  full rule: core.09
+
+OPENC-OVERLOAD-RETURN-001 — Return type alone does not form an overload
+  phase: type; severity: error; category: overload.return.001
+  full rule: core.09
+
+OPENC-OVERLOAD-MODE-001 — Parameter modes are exact parts of overload identity
+  phase: type; severity: error; category: overload.mode.001
+  full rule: core.09
+
+OPENC-FUNCTION-PATH-001 — Every reachable completed path satisfies the result contract
+  phase: type; severity: error; category: function.path.001
+  full rule: core.09
+
+OPENC-OUT-OWN-001 — Owning raw-pointer output uses exactly `out own ptr T`
+  phase: flow; severity: error; category: out.own.001
+  full rule: core.09
+
+OPENC-OUT-CALL-001 — Output mutation and its proof carrier are visible
+  phase: flow; severity: error; category: out.call.001
+  full rule: core.09
+
+OPENC-OUT-RESULTBIND-001 — Out-call proof requires a stable local result binding
+  phase: flow; severity: error; category: out.resultbind.001
+  full rule: core.09
+
+OPENC-OWN-CALL-001 — Consuming calls use domain-specific names
+  phase: ownership; severity: error; category: own.call.001
+  full rule: core.09
+
+OPENC-FUNCTION-UNSAFE-001 — Calling an unsafe function requires unsafe context
+  phase: type; severity: error; category: function.unsafe.001
+  full rule: core.09
+
+OPENC-FUNCTION-OUTSUCCESS-001 — Every successful return commits every output
+  phase: type; severity: error; category: function.outsuccess.001
+  full rule: core.09
+
+OPENC-FUNCTION-OUTFAIL-001 — Failure returns expose no output value or ownership obligation
+  phase: type; severity: error; category: function.outfail.001
+  full rule: core.09
+
+OPENC-FUNCTION-OUTRETURN-001 — Every out-function return has a provable status relation
+  phase: type; severity: error; category: function.outreturn.001
+  full rule: core.09
+
+OPENC-OUT-FORWARD-001 — Exact out forwarding preserves the function contract
+  phase: flow; severity: error; category: out.forward.001
+  full rule: core.09
+
+OPENC-FUNCTION-ARGORDER-001 — Function calls use deterministic argument order
+  phase: type; severity: error; category: function.argorder.001
+  full rule: core.09
+
+OPENC-OVERLOAD-CONVERSIONS-001 — The viable implicit conversion set is finite
+  phase: type; severity: error; category: overload.conversions.001
+  full rule: core.09
+
+OPENC-FUNCTION-RECURSION-001 — Functions may call themselves through ordinary name resolution
+  phase: type; severity: error; category: function.recursion.001
+  full rule: core.09
+
+OPENC-STRUCT-DECL-001 — Structs use a direct brace form
+  phase: ownership; severity: error; category: struct.decl.001
+  full rule: core.10
+
+OPENC-STRUCT-TRAILING-001 — Struct declarations have no trailing semicolon
+  phase: ownership; severity: error; category: struct.trailing.001
+  full rule: core.10
+
+OPENC-RESOURCE-DECL-001 — Resources use a direct brace declaration
+  phase: ownership; severity: error; category: resource.decl.001
+  full rule: core.10
+
+OPENC-RESOURCE-TRAILING-001 — Resource declarations have no trailing semicolon
+  phase: ownership; severity: error; category: resource.trailing.001
+  full rule: core.10
+
+OPENC-STRUCT-FIELD-001 — Field access uses dot syntax
+  phase: ownership; severity: error; category: struct.field.001
+  full rule: core.10
+
+OPENC-STRUCT-CONSTFIELD-001 — Const fields are non-assignable through every containing path
+  phase: type; severity: error; category: struct.constfield.001
+  full rule: core.10
+
+OPENC-FIELD-TYPE-001 — Stored fields use bounded non-borrowed forms
+  phase: ownership; severity: error; category: field.type.001
+  full rule: core.10
+
+OPENC-STRUCT-DEFAULT-001 — Plain struct field defaults are compile-time expressions
+  phase: ownership; severity: error; category: struct.default.001
+  full rule: core.10
+
+OPENC-STRUCT-INIT-001 — Struct initialization is named
+  phase: ownership; severity: error; category: struct.init.001
+  full rule: core.10
+
+OPENC-STRUCT-INIT-FIELD-001 — Initializer fields are unique and known
+  phase: ownership; severity: error; category: struct.init.field.001
+  full rule: core.10
+
+OPENC-STRUCT-INIT-MISSING-001 — Required fields are initialized
+  phase: ownership; severity: error; category: struct.init.missing.001
+  full rule: core.10
+
+OPENC-STRUCT-EMPTY-001 — Empty initialization requires complete defaults
+  phase: ownership; severity: error; category: struct.empty.001
+  full rule: core.10
+
+OPENC-STRUCT-COPY-001 — Plain structs copy recursively by value
+  phase: ownership; severity: error; category: struct.copy.001
+  full rule: core.10
+
+OPENC-STRUCT-EQUALITY-001 — Plain struct equality is recursive field equality
+  phase: ownership; severity: error; category: struct.equality.001
+  full rule: core.10
+
+OPENC-ENUM-DISTINCT-001 — Enums are distinct types
+  phase: ownership; severity: error; category: enum.distinct.001
+  full rule: core.10
+
+OPENC-ENUM-UNDERLYING-001 — Enums have a deterministic unsigned underlying type
+  phase: ownership; severity: error; category: enum.underlying.001
+  full rule: core.10
+
+OPENC-ENUM-DUPLICATE-001 — Enum names and values are unique and range-checked
+  phase: ownership; severity: error; category: enum.duplicate.001
+  full rule: core.10
+
+OPENC-RESOURCE-NOCOPY-001 — Resource owners are never copied by ordinary value syntax
+  phase: ownership; severity: error; category: resource.nocopy.001
+  full rule: core.10
+
+OPENC-RESOURCE-MOVE-001 — Whole-resource transfer crosses one explicit ownership boundary
+  phase: ownership; severity: error; category: resource.move.001
+  full rule: core.10
+
+OPENC-RESOURCE-COPY-001 — Explicit duplication uses a domain function
+  phase: ownership; severity: error; category: resource.copy.001
+  full rule: core.10
+
+OPENC-RESOURCE-DESTROY-001 — Resource release is a domain-specific consuming operation
+  phase: ownership; severity: error; category: resource.destroy.001
+  full rule: core.10
+
+OPENC-RESOURCE-OBLIGATION-001 — Every resource lifetime carries one exactly-once outer obligation
+  phase: ownership; severity: error; category: resource.obligation.001
+  full rule: core.10
+
+OPENC-RESOURCE-NOCONSTOWNER-001 — Resource owner bindings are not declared `const`
+  phase: ownership; severity: error; category: resource.noconstowner.001
+  full rule: core.10
+
+OPENC-STRUCT-INIT-ORDER-001 — Explicit fields evaluate in source order; defaults follow declaration order
+  phase: ownership; severity: error; category: struct.init.order.001
+  full rule: core.10
+
+OPENC-STRUCT-NORESOURCE-001 — Ordinary structs cannot hide ownership obligations
+  phase: ownership; severity: error; category: struct.noresource.001
+  full rule: core.10
+
+OPENC-RESOURCE-FIELD-001 — A resource has one outer obligation and explicit nested obligation slots
+  phase: ownership; severity: error; category: resource.field.001
+  full rule: core.10
+
+OPENC-RESOURCE-FIELD-OWNPTR-001 — Unique raw-pointer fields use exactly `own ptr T`
+  phase: ownership; severity: error; category: resource.field.ownptr.001
+  full rule: core.10
+
+OPENC-RESOURCE-FIELD-DEFAULT-001 — Ownership-bearing resource fields are explicit construction inputs
+  phase: ownership; severity: error; category: resource.field.default.001
+  full rule: core.10
+
+OPENC-RESOURCE-INIT-001 — A named resource initializer creates one ownership-producing value
+  phase: ownership; severity: error; category: resource.init.001
+  full rule: core.10
+
+OPENC-RESOURCE-INIT-REQUIRED-001 — Every ownership-bearing field is supplied exactly once
+  phase: ownership; severity: error; category: resource.init.required.001
+  full rule: core.10
+
+OPENC-RESOURCE-INIT-OWNER-001 — Ownership clauses are explicit and require stable live owner sources
+  phase: ownership; severity: error; category: resource.init.owner.001
+  full rule: core.10
+
+OPENC-RESOURCE-INIT-RESERVE-001 — Construction reserves ownership sources before commit
+  phase: ownership; severity: error; category: resource.init.reserve.001
+  full rule: core.10
+
+OPENC-RESOURCE-INIT-COMMIT-001 — Resource construction commits all ownership slots atomically
+  phase: ownership; severity: error; category: resource.init.commit.001
+  full rule: core.10
+
+OPENC-RESOURCE-INIT-ROLLBACK-001 — Pre-commit checked failure preserves every source owner
+  phase: ownership; severity: error; category: resource.init.rollback.001
+  full rule: core.10
+
+OPENC-RESOURCE-INIT-PLACEMENT-001 — Ownership-producing expressions require a stable owner destination
+  phase: ownership; severity: error; category: resource.init.placement.001
+  full rule: core.10
+
+OPENC-RESOURCE-REINIT-001 — Only an owner-empty binding may receive a new resource
+  phase: ownership; severity: error; category: resource.reinit.001
+  full rule: core.10
+
+OPENC-RESOURCE-FIELD-VIEW-001 — Ordinary field access never extracts ownership
+  phase: ownership; severity: error; category: resource.field.view.001
+  full rule: core.10
+
+OPENC-RESOURCE-FIELD-ASSIGN-001 — Ownership-bearing fields are not replaced by assignment
+  phase: ownership; severity: error; category: resource.field.assign.001
+  full rule: core.10
+
+OPENC-RESOURCE-FIELD-CONSUME-001 — Field-level ownership transfer requires a consuming parameter
+  phase: ownership; severity: error; category: resource.field.consume.001
+  full rule: core.10
+
+OPENC-RESOURCE-DISMANTLE-001 — Consuming one field makes the resource incomplete
+  phase: ownership; severity: error; category: resource.dismantle.001
+  full rule: core.10
+
+OPENC-RESOURCE-FIELD-ONCE-001 — Every compiler-visible nested slot is discharged exactly once
+  phase: ownership; severity: error; category: resource.field.once.001
+  full rule: core.10
+
+OPENC-RESOURCE-CONSUMER-RETURN-001 — A consuming resource parameter has two valid terminal forms
+  phase: ownership; severity: error; category: resource.consumer.return.001
+  full rule: core.10
+
+OPENC-RESOURCE-OPAQUE-DISCHARGE-001 — A slot-free resource relies on its consuming domain contract
+  phase: ownership; severity: error; category: resource.opaque.discharge.001
+  full rule: core.10
+
+OPENC-STRUCT-DEFAULT-NODEP-001 — A field default cannot depend on another field
+  phase: ownership; severity: error; category: struct.default.nodep.001
+  full rule: core.10
+
+OPENC-STRUCT-INIT-COMMIT-001 — Plain aggregate construction publishes one complete value
+  phase: ownership; severity: error; category: struct.init.commit.001
+  full rule: core.10
+
+OPENC-ENUM-IMPLICIT-001 — Implicit enum values advance by one
+  phase: ownership; severity: error; category: enum.implicit.001
+  full rule: core.10
+
+OPENC-ARRAY-DECL-001 — Array length is attached to the type
+  phase: borrow; severity: error; category: array.decl.001
+  full rule: core.11
+
+OPENC-ARRAY-INIT-001 — Fixed array initialization supplies exactly its positive length
+  phase: borrow; severity: error; category: array.init.001
+  full rule: core.11
+
+OPENC-ARRAY-INDEX-001 — Fixed array indexing is checked
+  phase: borrow; severity: error; category: array.index.001
+  full rule: core.11
+
+OPENC-ARRAY-LENGTH-001 — Arrays expose `.length`
+  phase: borrow; severity: error; category: array.length.001
+  full rule: core.11
+
+OPENC-ARRAY-COPY-001 — Copyability follows the element type
+  phase: borrow; severity: error; category: array.copy.001
+  full rule: core.11
+
+OPENC-SLICE-BOUNDED-001 — A slice carries start, length, provenance, lifetime, and mutability
+  phase: borrow; severity: error; category: slice.bounded.001
+  full rule: core.11
+
+OPENC-SLICE-LENGTH-001 — Slices expose `.length`
+  phase: borrow; severity: error; category: slice.length.001
+  full rule: core.11
+
+OPENC-SLICE-FROMARRAY-001 — Array-to-slice conversion creates a checked borrow
+  phase: borrow; severity: error; category: slice.fromarray.001
+  full rule: core.11
+
+OPENC-SLICE-MUTATE-001 — Only a mutable slice may assign elements
+  phase: borrow; severity: error; category: slice.mutate.001
+  full rule: core.11
+
+OPENC-SLICE-RANGE-001 — Slice ranges are inclusive-exclusive and borrow the selected extent
+  phase: borrow; severity: error; category: slice.range.001
+  full rule: core.11
+
+OPENC-SLICE-ALIAS-001 — Slice aliases obey the ordinary borrow exclusivity model
+  phase: borrow; severity: error; category: slice.alias.001
+  full rule: core.11
+
+OPENC-ARRAY-NODECAY-001 — Arrays and slices do not become raw pointers implicitly
+  phase: borrow; severity: error; category: array.nodecay.001
+  full rule: core.11
+
+OPENC-BYTE-ARITH-001 — Byte arithmetic is explicit
+  phase: borrow; severity: error; category: byte.arith.001
+  full rule: core.11
+
+OPENC-TEXT-LENGTH-001 — Text `.length` counts Unicode scalar values
+  phase: borrow; severity: error; category: text.length.001
+  full rule: core.11
+
+OPENC-TEXT-NOINDEX-001 — Core text has no direct numeric indexing or slicing
+  phase: borrow; severity: error; category: text.noindex.001
+  full rule: core.11
+
+OPENC-TEXT-CONVERT-001 — Text and bytes cross only through explicit encoding operations
+  phase: borrow; severity: error; category: text.convert.001
+  full rule: core.11
+
+OPENC-SLICE-RANGE-EMPTY-001 — Empty ranges are valid
+  phase: borrow; severity: error; category: slice.range.empty.001
+  full rule: core.11
+
+OPENC-SLICE-RANGE-DEFAULT-001 — Omitted slice endpoints have fixed meanings
+  phase: borrow; severity: error; category: slice.range.default.001
+  full rule: core.11
+
+OPENC-SLICE-DISJOINT-001 — Proven disjoint mutable slices may coexist
+  phase: borrow; severity: error; category: slice.disjoint.001
+  full rule: core.11
+
+OPENC-TEXT-EQUALITY-001 — Text equality compares exact scalar sequences
+  phase: borrow; severity: error; category: text.equality.001
+  full rule: core.11
+
+OPENC-TEXT-COPY-001 — Text is an ordinary immutable value
+  phase: borrow; severity: error; category: text.copy.001
+  full rule: core.11
+
+OPENC-BYTE-DISTINCT-001 — Byte is a distinct eight-bit raw-data type
+  phase: borrow; severity: error; category: byte.distinct.001
+  full rule: core.11
+
+OPENC-SLICE-COPY-001 — Copying a slice creates another borrow view
+  phase: borrow; severity: error; category: slice.copy.001
+  full rule: core.11
+
+OPENC-SLICE-ESCAPE-001 — A slice cannot outlive its owner
+  phase: borrow; severity: error; category: slice.escape.001
+  full rule: core.11
+
+OPENC-OPTIONAL-NONE-001 — `none` belongs to optional types
+  phase: flow; severity: error; category: optional.none.001
+  full rule: core.12
+
+OPENC-OPTIONAL-PRESENT-001 — Optional presence is observed through read-only `.present`
+  phase: flow; severity: error; category: optional.present.001
+  full rule: core.12
+
+OPENC-OPTIONAL-VALUE-001 — Optional `.value` requires proven presence
+  phase: flow; severity: error; category: optional.value.001
+  full rule: core.12
+
+OPENC-STATUS-MUSTHANDLE-001 — A fallible result shall not die unobserved
+  phase: flow; severity: error; category: status.musthandle.001
+  full rule: core.12
+
+OPENC-STATUS-OVERWRITE-001 — Pending status lineage cannot be silently erased
+  phase: flow; severity: error; category: status.overwrite.001
+  full rule: core.12
+
+OPENC-STATUS-CODE-001 — Status code zero is success
+  phase: flow; severity: error; category: status.code.001
+  full rule: core.12
+
+OPENC-STATUS-INVARIANT-001 — Inconsistent status states are unrepresentable
+  phase: flow; severity: error; category: status.invariant.001
+  full rule: core.12
+
+OPENC-STATUS-INITIALIZER-001 — Status initialization has one nonredundant form
+  phase: flow; severity: error; category: status.initializer.001
+  full rule: core.12
+
+OPENC-STATUS-MESSAGE-001 — Status message is descriptive, not proof-bearing
+  phase: flow; severity: error; category: status.message.001
+  full rule: core.12
+
+OPENC-OUT-OWNFLOW-001 — Owning outputs create conditional owner obligations
+  phase: flow; severity: error; category: out.ownflow.001
+  full rule: core.12
+
+OPENC-OUT-STATUSONLY-001 — Functions with `out` parameters return `status`
+  phase: flow; severity: error; category: out.statusonly.001
+  full rule: core.12
+
+OPENC-ERROR-NOHIDDEN-001 — Recoverable control flow is visible
+  phase: flow; severity: error; category: error.nohidden.001
+  full rule: core.12
+
+OPENC-ERROR-FATAL-001 — Fatal language failure uses the checked-failure model
+  phase: flow; severity: error; category: error.fatal.001
+  full rule: core.12
+
+OPENC-STATUS-READONLY-001 — `status` fields are immutable and `ok` is derived
+  phase: flow; severity: error; category: status.readonly.001
+  full rule: core.12
+
+OPENC-STATUS-PROOF-001 — An out call creates one local proof lineage
+  phase: flow; severity: error; category: status.proof.001
+  full rule: core.12
+
+OPENC-STATUS-COPY-001 — Status copy shares handling and proof lineage
+  phase: flow; severity: error; category: status.copy.001
+  full rule: core.12
+
+OPENC-OUT-NOPARTIAL-001 — Output publication is all-success or none
+  phase: flow; severity: error; category: out.nopartial.001
+  full rule: core.12
+
+OPENC-OUT-COMMIT-001 — Multiple outputs commit as one result
+  phase: flow; severity: error; category: out.commit.001
+  full rule: core.12
+
+OPENC-OUT-OWNCOMMIT-001 — Successful owning output publication creates one caller owner
+  phase: flow; severity: error; category: out.owncommit.001
+  full rule: core.12
+
+OPENC-OUT-OWNTAIL-001 — Owning output assignment is a final non-failing commit step
+  phase: flow; severity: error; category: out.owntail.001
+  full rule: core.12
+
+OPENC-OUT-OWNFAIL-001 — Failure and checked failure occur before owning output commit
+  phase: flow; severity: error; category: out.ownfail.001
+  full rule: core.12
+
+OPENC-OPTIONAL-COPY-001 — Optional copy and equality follow the contained plain type
+  phase: flow; severity: error; category: optional.copy.001
+  full rule: core.12
+
+OPENC-OPTIONAL-PRESENT-READONLY-001 — Whole-optional assignment changes presence and invalidates proof
+  phase: flow; severity: error; category: optional.present.readonly.001
+  full rule: core.12
+
+OPENC-OPTIONAL-ASSIGN-001 — A plain value may initialize or replace a matching optional
+  phase: flow; severity: error; category: optional.assign.001
+  full rule: core.12
+
+OPENC-OPTIONAL-NESTED-001 — Nested optional types are outside Core Candidate 2
+  phase: flow; severity: error; category: optional.nested.001
+  full rule: core.12
+
+OPENC-LIFETIME-ACTIVE-001 — Safe access requires an active object lifetime
+  phase: ownership; severity: error; category: lifetime.active.001
+  full rule: core.13
+
+OPENC-COPY-PLAIN-001 — Plain copy creates an independent value
+  phase: ownership; severity: error; category: copy.plain.001
+  full rule: core.13
+
+OPENC-OWN-USEAFTER-001 — Moved or discharged owners are unusable until reinitialized
+  phase: ownership; severity: error; category: own.useafter.001
+  full rule: core.13
+
+OPENC-BORROW-MANYREAD-001 — Multiple read borrows may coexist
+  phase: borrow; severity: error; category: borrow.manyread.001
+  full rule: core.13
+
+OPENC-BORROW-ONEWRITE-001 — A write borrow is exclusive
+  phase: borrow; severity: error; category: borrow.onewrite.001
+  full rule: core.13
+
+OPENC-BORROW-LASTUSE-001 — Local borrows end at last use when provable
+  phase: borrow; severity: error; category: borrow.lastuse.001
+  full rule: core.13
+
+OPENC-BORROW-NOMOVE-001 — Borrowed owners are not moved or destroyed
+  phase: borrow; severity: error; category: borrow.nomove.001
+  full rule: core.13
+
+OPENC-LIFETIME-RETURNLOCAL-001 — References to local storage do not escape
+  phase: ownership; severity: error; category: lifetime.returnlocal.001
+  full rule: core.13
+
+OPENC-LIFETIME-SLICE-001 — Slices do not outlive viewed storage
+  phase: ownership; severity: error; category: lifetime.slice.001
+  full rule: core.13
+
+OPENC-OWN-SCOPE-001 — Cleanup-reserved owners remain usable but cannot change ownership state
+  phase: ownership; severity: error; category: own.scope.001
+  full rule: core.13
+
+OPENC-OWN-RETURN-001 — Returning an ownership-producing value transfers its obligation
+  phase: ownership; severity: error; category: own.return.001
+  full rule: core.13
+
+OPENC-OWN-PRODUCE-001 — Ownership begins only at a defined production event
+  phase: ownership; severity: error; category: own.produce.001
+  full rule: core.13
+
+OPENC-OWN-CONSUME-ARG-001 — An `own` argument moves after argument evaluation and before callee entry
+  phase: ownership; severity: error; category: own.consume.arg.001
+  full rule: core.13
+
+OPENC-OWN-CHECKEDGE-001 — Every structured checked-failure edge preserves exactly-once discharge
+  phase: ownership; severity: error; category: own.checkedge.001
+  full rule: core.13
+
+OPENC-OWN-EXIT-001 — Every structured exit has a terminal owner state
+  phase: ownership; severity: error; category: own.exit.001
+  full rule: core.13
+
+OPENC-OWN-PRODUCER-PLACEMENT-001 — Core has no unnamed ownership-producing temporaries
+  phase: ownership; severity: error; category: own.producer.placement.001
+  full rule: core.13
+
+OPENC-PTR-OWNCOPY-001 — A unique raw-pointer obligation never copies
+  phase: unsafe; severity: error; category: ptr.owncopy.001
+  full rule: core.13
+
+OPENC-PTR-OWNCONTAIN-001 — Unique raw-pointer obligations appear only in explicit owner positions
+  phase: unsafe; severity: error; category: ptr.owncontain.001
+  full rule: core.13
+
+OPENC-OWN-SCOPE-RESERVE-001 — A consuming scope action reserves one live owner obligation
+  phase: ownership; severity: error; category: own.scope.reserve.001
+  full rule: core.13
+
+OPENC-OWN-SCOPE-BORROW-001 — Temporary borrows may coexist with a pending consuming cleanup
+  phase: ownership; severity: error; category: own.scope.borrow.001
+  full rule: core.13
+
+OPENC-STORAGE-NOVALUE-001 — Storage cannot be read as a value
+  phase: unsafe; severity: error; category: storage.novalue.001
+  full rule: core.14
+
+OPENC-STORAGE-NORESOURCE-001 — Typed storage does not contain resource types
+  phase: unsafe; severity: error; category: storage.noresource.001
+  full rule: core.14
+
+OPENC-CONSTRUCT-001 — Construct transactionally begins one object lifetime
+  phase: unsafe; severity: error; category: construct.001
+  full rule: core.14
+
+OPENC-CONSTRUCT-VALUE-001 — Construct accepts every legal storage target through an exact typed value
+  phase: ownership; severity: error; category: construct.value.001
+  full rule: core.14
+
+OPENC-CONSTRUCT-PLACEMENT-001 — A constructed lifetime begins only through one stable reference binding
+  phase: ownership; severity: error; category: construct.placement.001
+  full rule: core.14
+
+OPENC-CONSTRUCT-DOUBLE-001 — Live storage is not constructed twice
+  phase: unsafe; severity: error; category: construct.double.001
+  full rule: core.14
+
+OPENC-DESTROY-001 — Destroy ends one constructed non-resource lifetime
+  phase: unsafe; severity: error; category: destroy.001
+  full rule: core.14
+
+OPENC-DESTROY-BORROW-001 — Active conflicting borrows prevent destruction
+  phase: unsafe; severity: error; category: destroy.borrow.001
+  full rule: core.14
+
+OPENC-DESTROY-USEAFTER-001 — Access after destruction is invalid
+  phase: unsafe; severity: error; category: destroy.useafter.001
+  full rule: core.14
+
+OPENC-STORAGE-LIVEEXIT-001 — Constructed storage is destroyed before its storage lifetime ends
+  phase: unsafe; severity: error; category: storage.liveexit.001
+  full rule: core.14
+
+OPENC-STORAGE-RECONSTRUCT-001 — Storage may be reconstructed only after destruction
+  phase: unsafe; severity: error; category: storage.reconstruct.001
+  full rule: core.14
+
+OPENC-STORAGE-REFINVALID-001 — Destruction invalidates references to the former object
+  phase: unsafe; severity: error; category: storage.refinvalid.001
+  full rule: core.14
+
+OPENC-PTR-NOLENGTH-001 — Raw pointers carry no general `.length`
+  phase: unsafe; severity: error; category: ptr.nolength.001
+  full rule: core.14
+
+OPENC-PTR-ALIGN-001 — Typed pointer access requires target alignment
+  phase: unsafe; severity: error; category: ptr.align.001
+  full rule: core.14
+
+OPENC-PTR-LIFETIME-001 — Typed dereference requires one active compatible object lifetime
+  phase: unsafe; severity: error; category: ptr.lifetime.001
+  full rule: core.14
+
+OPENC-PTR-BYTE-001 — Byte pointers distinguish representation reads from writes
+  phase: unsafe; severity: error; category: ptr.byte.001
+  full rule: core.14
+
+OPENC-PTR-BYTEWRITE-001 — Byte writes do not leave an invalid live typed representation
+  phase: unsafe; severity: error; category: ptr.bytewrite.001
+  full rule: core.14
+
+OPENC-PTR-DERIVED-NONOWNING-001 — Derived raw pointers do not duplicate allocation ownership
+  phase: unsafe; severity: error; category: ptr.derived.nonowning.001
+  full rule: core.14
+
+OPENC-PTR-ONEPAST-001 — One-past pointers may be formed but not accessed
+  phase: unsafe; severity: error; category: ptr.onepast.001
+  full rule: core.14
+
+OPENC-PTR-CROSSALLOC-001 — Pointer arithmetic cannot leave its provenance extent
+  phase: unsafe; severity: error; category: ptr.crossalloc.001
+  full rule: core.14
+
+OPENC-PTR-CONST-001 — Pointer constness controls pointed-to mutation
+  phase: unsafe; severity: error; category: ptr.const.001
+  full rule: core.14
+
+OPENC-PTR-BINDING-MUTABLE-001 — Pointer constness applies to the pointed-to object, not the binding
+  phase: unsafe; severity: error; category: ptr.binding.mutable.001
+  full rule: core.14
+
+OPENC-PTR-PROVENANCE-001 — Raw pointers retain origin and extent metadata abstractly
+  phase: unsafe; severity: error; category: ptr.provenance.001
+  full rule: core.14
+
+OPENC-PTR-BASE-001 — Only the owning base pointer can release an allocation
+  phase: unsafe; severity: error; category: ptr.base.001
+  full rule: core.14
+
+OPENC-PTR-DEREF-RANGE-001 — Dereference requires a complete in-range object representation
+  phase: unsafe; severity: error; category: ptr.deref.range.001
+  full rule: core.14
+
+OPENC-PTR-INVALIDATE-001 — Lifetime end invalidates typed use of dependent pointers
+  phase: unsafe; severity: error; category: ptr.invalidate.001
+  full rule: core.14
+
+OPENC-PTR-SUBTRACT-001 — Pointer subtraction returns an element distance
+  phase: unsafe; severity: error; category: ptr.subtract.001
+  full rule: core.14
+
+OPENC-STORAGE-EMPTY-001 — Typed storage has an explicit empty/live state
+  phase: unsafe; severity: error; category: storage.empty.001
+  full rule: core.14
+
+OPENC-STORAGE-COMMIT-001 — Construction publishes no partial object
+  phase: unsafe; severity: error; category: storage.commit.001
+  full rule: core.14
+
+OPENC-UNSAFE-BOUNDARY-001 — Unsafe operations are lexically visible
+  phase: unsafe; severity: error; category: unsafe.boundary.001
+  full rule: core.15
+
+OPENC-UNSAFE-LOCAL-001 — Unsafe regions are no larger than necessary
+  phase: unsafe; severity: error; category: unsafe.local.001
+  full rule: core.15
+
+OPENC-UNSAFE-CALL-001 — Unsafe calls require unsafe context
+  phase: unsafe; severity: error; category: unsafe.call.001
+  full rule: core.15
+
+OPENC-UNSAFE-CONTRACT-001 — Unsafe preconditions are documented and testable
+  phase: unsafe; severity: error; category: unsafe.contract.001
+  full rule: core.15
+
+OPENC-CAST-UNCHECKED-INT-001 — `cast_unchecked` is a deterministic integer conversion
+  phase: unsafe; severity: error; category: cast.unchecked.int.001
+  full rule: core.15
+
+OPENC-CAST-UNCHECKED-LIMIT-001 — Unchecked casts do not cover floating, pointer, enum, or aggregate conversion
+  phase: unsafe; severity: error; category: cast.unchecked.limit.001
+  full rule: core.15
+
+OPENC-REINTERPRET-VALUE-001 — Value reinterpretation is limited to equal-size bit-complete scalars
+  phase: unsafe; severity: error; category: reinterpret.value.001
+  full rule: core.15
+
+OPENC-REINTERPRET-SIZE-001 — Value reinterpretation requires equal size
+  phase: unsafe; severity: error; category: reinterpret.size.001
+  full rule: core.15
+
+OPENC-REINTERPRET-PTR-001 — Raw-pointer reinterpretation preserves address and provenance
+  phase: unsafe; severity: error; category: reinterpret.ptr.001
+  full rule: core.15
+
+OPENC-REINTERPRET-NOLIFETIME-001 — Reinterpretation does not create an object lifetime
+  phase: unsafe; severity: error; category: reinterpret.nolifetime.001
+  full rule: core.15
+
+OPENC-UNSAFE-WRAPPER-001 — Safe wrappers enforce all caller-independent safety conditions
+  phase: unsafe; severity: error; category: unsafe.wrapper.001
+  full rule: core.15
+
+OPENC-UNSAFE-FAULT-001 — Unsafe faults are target-bounded, not arbitrary compiler behavior
+  phase: unsafe; severity: error; category: unsafe.fault.001
+  full rule: core.15
+
+OPENC-UNSAFE-NOASSUME-001 — Assertions and assumptions are distinct
+  phase: unsafe; severity: error; category: unsafe.noassume.001
+  full rule: core.15
+
+OPENC-UNSAFE-PROVENANCE-001 — Unsafe pointer use obeys target provenance rules
+  phase: unsafe; severity: error; category: unsafe.provenance.001
+  full rule: core.15
+
+OPENC-UNSAFE-HISTORY-001 — Defined effects before an unsafe fault remain defined
+  phase: unsafe; severity: error; category: unsafe.history.001
+  full rule: core.15
+
+OPENC-UNSAFE-PRECONDITION-001 — Every unsafe operation has a finite caller obligation
+  phase: unsafe; severity: error; category: unsafe.precondition.001
+  full rule: core.15
+
+OPENC-SAFE-GUARANTEE-001 — Safe Core preserves memory, lifetime, type, and bounds safety
+  phase: unsafe; severity: error; category: safe.guarantee.001
+  full rule: core.15
+
+OPENC-SAFE-WRAPPER-001 — A safe wrapper owns every caller-independent proof obligation
+  phase: unsafe; severity: error; category: safe.wrapper.001
+  full rule: core.15
+
+OPENC-EXTENSION-SAFETY-001 — Extensions cannot silently weaken Core safety
+  phase: unsafe; severity: error; category: extension.safety.001
+  full rule: core.15
+
+OPENC-DIAG-STRUCTURE-001 — Every diagnostic has stable structured identity
+  phase: declaration; severity: error; category: diag.structure.001
+  full rule: core.16
+
+OPENC-DIAG-QUALITY-001 — A diagnostic explains the violated contract and relevant state
+  phase: declaration; severity: error; category: diag.quality.001
+  full rule: core.16
+
+OPENC-DIAG-MACHINE-001 — Machine-readable diagnostics are a required interface
+  phase: declaration; severity: error; category: diag.machine.001
+  full rule: core.16
+
+OPENC-DIAG-TRACE-001 — Diagnostics preserve original and transformed source traceability
+  phase: declaration; severity: error; category: diag.trace.001
+  full rule: core.16
+
+OPENC-DIAG-SPAN-001 — Machine-readable source spans use portable coordinates
+  phase: source; severity: error; category: diag.span.001
+  full rule: core.16
+
+OPENC-DIAG-PHASE-001 — Core diagnostics use one stable phase taxonomy
+  phase: declaration; severity: error; category: diag.phase.001
+  full rule: core.16
+
+OPENC-DIAG-SEVERITY-001 — Core distinguishes errors, warnings, notes, and help
+  phase: declaration; severity: error; category: diag.severity.001
+  full rule: core.16
+
+OPENC-DIAG-PRIMARY-001 — One primary rule identifies each rejection
+  phase: declaration; severity: error; category: diag.primary.001
+  full rule: core.16
+
+OPENC-GRAMMAR-AUTHORITY-001 — Normative EBNF is the only source-structure authority
+  phase: syntax; severity: error; category: grammar.authority.001
+  full rule: core.16
+
+OPENC-GRAMMAR-COVERAGE-001 — Every grammar production has conformance coverage
+  phase: syntax; severity: error; category: grammar.coverage.001
+  full rule: core.16
+
+OPENC-EVAL-FULL-001 — Full expressions complete before the next full expression
+  phase: runtime; severity: error; category: eval.full.001
+  full rule: core.17
+
+OPENC-EVAL-NOUNSPEC-001 — OpenC has no unspecified operand order
+  phase: runtime; severity: error; category: eval.nounspec.001
+  full rule: core.17
+
+OPENC-EVAL-CALL-001 — Call arguments evaluate left-to-right
+  phase: runtime; severity: error; category: eval.call.001
+  full rule: core.17
+
+OPENC-EVAL-CALLEE-001 — The called declaration is fixed before argument evaluation
+  phase: runtime; severity: error; category: eval.callee.001
+  full rule: core.17
+
+OPENC-EVAL-ARGMODE-001 — Parameter-mode transitions occur at the call boundary
+  phase: runtime; severity: error; category: eval.argmode.001
+  full rule: core.17
+
+OPENC-EVAL-BINARY-001 — Binary operands evaluate left-to-right
+  phase: runtime; severity: error; category: eval.binary.001
+  full rule: core.17
+
+OPENC-EVAL-SHORT-001 — Short-circuit operators skip the right operand when required
+  phase: runtime; severity: error; category: eval.short.001
+  full rule: core.17
+
+OPENC-EVAL-UNARY-001 — A unary operand evaluates before the unary operation
+  phase: runtime; severity: error; category: eval.unary.001
+  full rule: core.17
+
+OPENC-EVAL-ASSIGN-001 — Assignment evaluates the destination once
+  phase: runtime; severity: error; category: eval.assign.001
+  full rule: core.17
+
+OPENC-EVAL-COMPOUND-001 — Compound assignment evaluates its destination once
+  phase: runtime; severity: error; category: eval.compound.001
+  full rule: core.17
+
+OPENC-EVAL-ARRAYINIT-001 — Array initializer expressions evaluate left-to-right
+  phase: runtime; severity: error; category: eval.arrayinit.001
+  full rule: core.17
+
+OPENC-EVAL-STRUCTINIT-001 — Named struct initializer expressions evaluate in source order
+  phase: runtime; severity: error; category: eval.structinit.001
+  full rule: core.17
+
+OPENC-EVAL-DEFAULT-001 — A field default is evaluated for each construction that uses it
+  phase: runtime; severity: error; category: eval.default.001
+  full rule: core.17
+
+OPENC-EVAL-CONSTRUCT-001 — `construct` begins lifetime only after complete initialization
+  phase: runtime; severity: error; category: eval.construct.001
+  full rule: core.17
+
+OPENC-EVAL-RETURN-001 — Return values are prepared before scope actions run
+  phase: runtime; severity: error; category: eval.return.001
+  full rule: core.17
+
+OPENC-EVAL-BREAK-001 — Loop exit state is prepared before exited-scope cleanup
+  phase: runtime; severity: error; category: eval.break.001
+  full rule: core.17
+
+OPENC-EVAL-SCOPE-REGISTER-001 — A `scope` statement registers; it does not call immediately
+  phase: runtime; severity: error; category: eval.scope.register.001
+  full rule: core.17
+
+OPENC-EVAL-SCOPE-NESTED-001 — Scope arguments cannot hide deferred nested calls
+  phase: runtime; severity: error; category: eval.scope.nested.001
+  full rule: core.17
+
+OPENC-EVAL-OBSERVABLE-001 — Optimization preserves defined observable order
+  phase: runtime; severity: error; category: eval.observable.001
+  full rule: core.17
+
+OPENC-FLOW-STATE-001 — Each reachable path has a binding state
+  phase: flow; severity: error; category: flow.state.001
+  full rule: core.18
+
+OPENC-FLOW-REACHABLE-001 — Unreachable paths do not create false initialization obligations
+  phase: flow; severity: error; category: flow.reachable.001
+  full rule: core.18
+
+OPENC-FLOW-IF-001 — An `if` merge keeps only facts true on every continuing branch
+  phase: flow; severity: error; category: flow.if.001
+  full rule: core.18
+
+OPENC-FLOW-IF-NOELSE-001 — An `if` without `else` preserves the pre-branch state
+  phase: flow; severity: error; category: flow.if.noelse.001
+  full rule: core.18
+
+OPENC-FLOW-SWITCH-001 — Exhaustive switches merge all continuing cases
+  phase: flow; severity: error; category: flow.switch.001
+  full rule: core.18
+
+OPENC-FLOW-WHILE-001 — A `while` body may execute zero times
+  phase: flow; severity: error; category: flow.while.001
+  full rule: core.18
+
+OPENC-FLOW-FOR-001 — A `for` body may execute zero times
+  phase: flow; severity: error; category: flow.for.001
+  full rule: core.18
+
+OPENC-FLOW-CONTINUE-001 — `continue` participates in the next-iteration merge
+  phase: flow; severity: error; category: flow.continue.001
+  full rule: core.18
+
+OPENC-FLOW-BREAK-001 — Loop-exit state merges all reachable breaks and condition exits
+  phase: flow; severity: error; category: flow.break.001
+  full rule: core.18
+
+OPENC-FLOW-OUT-TOKEN-001 — Out targets are conditional until the status lineage is refined
+  phase: flow; severity: error; category: flow.out.token.001
+  full rule: core.18
+
+OPENC-FLOW-OUT-PREDICATE-001 — Only explicit status predicates refine output proof
+  phase: flow; severity: error; category: flow.out.predicate.001
+  full rule: core.18
+
+OPENC-OUT-PENDINGUSE-001 — Conditional outputs are unusable before proof
+  phase: flow; severity: error; category: out.pendinguse.001
+  full rule: core.18
+
+OPENC-FLOW-OUT-SUCCESS-001 — Proven success initializes associated outputs
+  phase: flow; severity: error; category: flow.out.success.001
+  full rule: core.18
+
+OPENC-FLOW-OUT-FAILURE-001 — Proven failure restores associated targets to uninitialized state
+  phase: flow; severity: error; category: flow.out.failure.001
+  full rule: core.18
+
+OPENC-FLOW-OUT-MERGE-001 — Merges retain only common output facts
+  phase: flow; severity: error; category: flow.out.merge.001
+  full rule: core.18
+
+OPENC-FLOW-OUT-LOOP-001 — Unresolved output proof does not cross a loop back-edge
+  phase: flow; severity: error; category: flow.out.loop.001
+  full rule: core.18
+
+OPENC-OUT-PROOF-LOST-001 — Losing proof never guesses output state
+  phase: flow; severity: error; category: out.proof.lost.001
+  full rule: core.18
+
+OPENC-FLOW-OUT-COPY-001 — Direct status copies preserve one proof lineage
+  phase: flow; severity: error; category: flow.out.copy.001
+  full rule: core.18
+
+OPENC-FLOW-OPTIONAL-001 — Presence checks refine optional access
+  phase: flow; severity: error; category: flow.optional.001
+  full rule: core.18
+
+OPENC-FLOW-OPTIONAL-ELSE-001 — A terminating absence branch proves later presence
+  phase: flow; severity: error; category: flow.optional.else.001
+  full rule: core.18
+
+OPENC-FLOW-OPTIONAL-INVALIDATE-001 — Mutation invalidates optional presence proof
+  phase: flow; severity: error; category: flow.optional.invalidate.001
+  full rule: core.18
+
+OPENC-FLOW-MOVED-001 — Resource and owning-pointer move state is path-sensitive
+  phase: flow; severity: error; category: flow.moved.001
+  full rule: core.18
+
+OPENC-FLOW-BORROW-001 — Borrow activity is tracked to last provable use
+  phase: flow; severity: error; category: flow.borrow.001
+  full rule: core.18
+
+OPENC-FLOW-DESTROYED-001 — Destruction state is path-sensitive
+  phase: flow; severity: error; category: flow.destroyed.001
+  full rule: core.18
+
+OPENC-FLOW-DIAG-001 — State diagnostics show the path-defining locations
+  phase: flow; severity: error; category: flow.diag.001
+  full rule: core.18
+
+OPENC-NUM-TWOS-001 — Signed fixed-width integers are two's complement
+  phase: runtime; severity: error; category: num.twos.001
+  full rule: core.19
+
+OPENC-NUM-UNSIGNED-001 — Unsigned fixed-width integers have range zero through 2^N minus one
+  phase: runtime; severity: error; category: num.unsigned.001
+  full rule: core.19
+
+OPENC-NUM-BYTE8-001 — A byte contains exactly eight bits
+  phase: runtime; severity: error; category: num.byte8.001
+  full rule: core.19
+
+OPENC-NUM-MACHINE-001 — Machine integers use the target pointer width
+  phase: runtime; severity: error; category: num.machine.001
+  full rule: core.19
+
+OPENC-NUM-LITERAL-CONTEXT-001 — Integer literals are context-typed when possible
+  phase: runtime; severity: error; category: num.literal.context.001
+  full rule: core.19
+
+OPENC-NUM-LITERAL-DEFAULT-001 — Unconstrained integer literals have one default across all bases
+  phase: runtime; severity: error; category: num.literal.default.001
+  full rule: core.19
+
+OPENC-NUM-LITERAL-NEGATIVE-001 — A negative literal is unary minus applied to a positive literal
+  phase: runtime; severity: error; category: num.literal.negative.001
+  full rule: core.19
+
+OPENC-NUM-ADD-001 — Ordinary integer add, subtract, multiply, and unary minus are checked
+  phase: runtime; severity: error; category: num.add.001
+  full rule: core.19
+
+OPENC-NUM-DIV-001 — Signed integer division truncates toward zero
+  phase: runtime; severity: error; category: num.div.001
+  full rule: core.19
+
+OPENC-NUM-REM-001 — Integer remainder follows the dividend sign
+  phase: runtime; severity: error; category: num.rem.001
+  full rule: core.19
+
+OPENC-NUM-DIV-MIN-001 — Minimum divided by negative one is checked overflow
+  phase: runtime; severity: error; category: num.div.min.001
+  full rule: core.19
+
+OPENC-NUM-DIVZERO-001 — Integer division and remainder by zero are checked failures
+  phase: runtime; severity: error; category: num.divzero.001
+  full rule: core.19
+
+OPENC-NUM-BITWISE-001 — Ordinary bitwise operations use unsigned integers or byte
+  phase: runtime; severity: error; category: num.bitwise.001
+  full rule: core.19
+
+OPENC-NUM-SHIFT-001 — Shift counts are checked before shifting
+  phase: runtime; severity: error; category: num.shift.001
+  full rule: core.19
+
+OPENC-NUM-SHIFTRIGHT-001 — Right shift of unsigned values is logical
+  phase: runtime; severity: error; category: num.shiftright.001
+  full rule: core.19
+
+OPENC-NUM-SHIFTLEFT-001 — Ordinary left shift is checked
+  phase: runtime; severity: error; category: num.shiftleft.001
+  full rule: core.19
+
+OPENC-NUM-WRAP-001 — Wrapping intrinsics compute modulo 2^N
+  phase: runtime; severity: error; category: num.wrap.001
+  full rule: core.19
+
+OPENC-NUM-SATURATE-001 — Saturating intrinsics clamp to the destination range
+  phase: runtime; severity: error; category: num.saturate.001
+  full rule: core.19
+
+OPENC-NUM-INTRINSIC-001 — Core arithmetic variants are a closed intrinsic set
+  phase: type; severity: error; category: num.intrinsic.001
+  full rule: core.19
+
+OPENC-NUM-CAST-INT-001 — Integer-to-integer `cast` succeeds only when the value is representable
+  phase: runtime; severity: error; category: num.cast.int.001
+  full rule: core.19
+
+OPENC-NUM-CAST-FLOATINT-001 — Float-to-integer `cast` requires a finite integral value in range
+  phase: runtime; severity: error; category: num.cast.floatint.001
+  full rule: core.19
+
+OPENC-NUM-CAST-INTFLOAT-001 — Integer-to-float `cast` requires exact representation
+  phase: runtime; severity: error; category: num.cast.intfloat.001
+  full rule: core.19
+
+OPENC-NUM-CAST-FLOAT-001 — Floating narrowing `cast` requires exact representation
+  phase: runtime; severity: error; category: num.cast.float.001
+  full rule: core.19
+
+OPENC-NUM-UNCHECKEDCAST-001 — Unchecked integer conversion uses low-bit modulo semantics
+  phase: runtime; severity: error; category: num.uncheckedcast.001
+  full rule: core.19
+
+OPENC-NUM-FLOAT-FORMAT-001 — Floating formats are fixed
+  phase: runtime; severity: error; category: num.float.format.001
+  full rule: core.19
+
+OPENC-NUM-FLOAT-ROUND-001 — Ordinary floating arithmetic uses round-to-nearest, ties-to-even
+  phase: runtime; severity: error; category: num.float.round.001
+  full rule: core.19
+
+OPENC-NUM-FLOAT-NONFINITE-001 — Infinity and NaN are defined values
+  phase: runtime; severity: error; category: num.float.nonfinite.001
+  full rule: core.19
+
+OPENC-NUM-FLOAT-DIVZERO-001 — Floating division by zero follows IEEE behavior
+  phase: runtime; severity: error; category: num.float.divzero.001
+  full rule: core.19
+
+OPENC-NUM-FLOAT-ORDER-001 — Floating comparisons are ordered except for NaN
+  phase: runtime; severity: error; category: num.float.order.001
+  full rule: core.19
+
+OPENC-NUM-CONST-001 — Compile-time numeric evaluation matches runtime semantics
+  phase: runtime; severity: error; category: num.const.001
+  full rule: core.19
+
+OPENC-NUM-AUTHORITY-001 — The numeric execution chapter is authoritative
+  phase: runtime; severity: error; category: num.authority.001
+  full rule: core.19
+
+OPENC-NUM-COMPOUND-001 — Compound assignment uses one checked arithmetic operation
+  phase: runtime; severity: error; category: num.compound.001
+  full rule: core.19
+
+OPENC-NUM-FLOAT-CONST-001 — Compile-time floating evaluation matches runtime format and rounding
+  phase: runtime; severity: error; category: num.float.const.001
+  full rule: core.19
+
+OPENC-CLEANUP-REGISTER-001 — `scope` registers one statically no-fail cleanup call
+  phase: ownership; severity: error; category: cleanup.register.001
+  full rule: core.20
+
+OPENC-CLEANUP-CALLEE-001 — Cleanup declaration and parameter modes are fixed at registration
+  phase: ownership; severity: error; category: cleanup.callee.001
+  full rule: core.20
+
+OPENC-CLEANUP-VALUE-001 — By-value cleanup arguments are captured at registration
+  phase: ownership; severity: error; category: cleanup.value.001
+  full rule: core.20
+
+OPENC-CLEANUP-REF-001 — Borrowed cleanup arguments keep one borrow until execution
+  phase: ownership; severity: error; category: cleanup.ref.001
+  full rule: core.20
+
+OPENC-CLEANUP-OWN-001 — Consuming cleanup reserves exactly one owner obligation
+  phase: ownership; severity: error; category: cleanup.own.001
+  full rule: core.20
+
+OPENC-CLEANUP-OUT-001 — Scope actions cannot contain `out` arguments
+  phase: ownership; severity: error; category: cleanup.out.001
+  full rule: core.20
+
+OPENC-CLEANUP-ARG-001 — Cleanup arguments are literals or stable name paths
+  phase: ownership; severity: error; category: cleanup.arg.001
+  full rule: core.20
+
+OPENC-CLEANUP-DESTROY-001 — `scope destroy(reference)` reserves the object lifetime endpoint
+  phase: ownership; severity: error; category: cleanup.destroy.001
+  full rule: core.20
+
+OPENC-CLEANUP-DESTROY-RESERVE-001 — A destruction-bound object is not ended or reconstructed early
+  phase: ownership; severity: error; category: cleanup.destroy.reserve.001
+  full rule: core.20
+
+OPENC-CLEANUP-DESTROY-STORAGE-001 — Scope destruction discharges typed-storage lifetime obligation
+  phase: ownership; severity: error; category: cleanup.destroy.storage.001
+  full rule: core.20
+
+OPENC-CLEANUP-LIFO-001 — Cleanup runs in reverse registration order
+  phase: ownership; severity: error; category: cleanup.lifo.001
+  full rule: core.20
+
+OPENC-CLEANUP-NESTED-001 — Inner scopes clean before outer scopes
+  phase: ownership; severity: error; category: cleanup.nested.001
+  full rule: core.20
+
+OPENC-CLEANUP-ONCE-001 — A registered scope action executes at most once
+  phase: ownership; severity: error; category: cleanup.once.001
+  full rule: core.20
+
+OPENC-CLEANUP-STRUCTURED-001 — Every defined structured exit runs all registered cleanups
+  phase: ownership; severity: error; category: cleanup.structured.001
+  full rule: core.20
+
+OPENC-CLEANUP-RETURN-001 — Return state is prepared before complete no-fail cleanup
+  phase: ownership; severity: error; category: cleanup.return.001
+  full rule: core.20
+
+OPENC-CLEANUP-CHECKFAIL-001 — A pending checked failure runs complete no-fail cleanup before termination
+  phase: ownership; severity: error; category: cleanup.checkfail.001
+  full rule: core.20
+
+OPENC-CLEANUP-UNSAFEFAULT-001 — Target faults do not promise structured cleanup
+  phase: ownership; severity: error; category: cleanup.unsafefault.001
+  full rule: core.20
+
+OPENC-CLEANUP-NOFALLIBLE-001 — Fallible finalization is explicit before no-fail cleanup registration
+  phase: ownership; severity: error; category: cleanup.nofallible.001
+  full rule: core.20
+
+OPENC-CLEANUP-FAILURE-001 — A cleanup action with a possible checked failure is ineligible
+  phase: ownership; severity: error; category: cleanup.failure.001
+  full rule: core.20
+
+OPENC-CLEANUP-NOCANCEL-001 — Core has no implicit scope-action cancellation
+  phase: ownership; severity: error; category: cleanup.nocancel.001
+  full rule: core.20
+
+OPENC-CLEANUP-VOID-001 — A cleanup target returns void and exports a no-fail contract
+  phase: ownership; severity: error; category: cleanup.void.001
+  full rule: core.20
+
+OPENC-CLEANUP-SAFEWRAPPER-001 — Proven safe release wrappers remain cleanup-eligible
+  phase: flow; severity: error; category: cleanup.safewrapper.001
+  full rule: core.20
+
+OPENC-CLEANUP-ALL-001 — Every registered cleanup completes on every structured exit
+  phase: ownership; severity: error; category: cleanup.all.001
+  full rule: core.20
+
+OPENC-CLEANUP-PRIMARY-001 — The initiating return or checked failure remains the sole terminal outcome
+  phase: ownership; severity: error; category: cleanup.primary.001
+  full rule: core.20
+
+OPENC-CLEANUP-FINISH-001 — Resource APIs separate fallible protocol completion from no-fail obligation release
+  phase: ownership; severity: error; category: cleanup.finish.001
+  full rule: core.20
+
+OPENC-CLEANUP-STATE-001 — Cleanup reservation is part of flow state
+  phase: ownership; severity: error; category: cleanup.state.001
+  full rule: core.20
+
+OPENC-TARGET-CONTEXT-001 — One declared target record supplies every Core target fact
+  phase: target; severity: error; category: target.context.001
+  full rule: core.21
+
+OPENC-TARGET-BYTE-001 — Addressable bytes are eight bits
+  phase: target; severity: error; category: target.byte.001
+  full rule: core.21
+
+OPENC-TARGET-ENDIAN-001 — Endianness is declared but does not change value semantics
+  phase: target; severity: error; category: target.endian.001
+  full rule: core.21
+
+OPENC-TARGET-ALIGN-001 — Every complete object type has a reported alignment
+  phase: target; severity: error; category: target.align.001
+  full rule: core.21
+
+OPENC-TARGET-ARRAYLAYOUT-001 — Arrays are contiguous without inter-element padding
+  phase: target; severity: error; category: target.arraylayout.001
+  full rule: core.21
+
+OPENC-TARGET-STRUCTLAYOUT-001 — Ordinary struct layout is not a portable wire format
+  phase: target; severity: error; category: target.structlayout.001
+  full rule: core.21
+
+OPENC-TARGET-PADDING-001 — Padding is not part of value semantics
+  phase: target; severity: error; category: target.padding.001
+  full rule: core.21
+
+OPENC-TARGET-SIZEOF-001 — size_of reports one positive complete object size
+  phase: target; severity: error; category: target.sizeof.001
+  full rule: core.21
+
+OPENC-TARGET-ALIGNOF-001 — align_of reports one positive complete object alignment
+  phase: target; severity: error; category: target.alignof.001
+  full rule: core.21
+
+OPENC-TARGET-QUERYDOMAIN-001 — Type-query operands form one closed complete-object domain
+  phase: target; severity: error; category: target.querydomain.001
+  full rule: core.21
+
+OPENC-TARGET-STORAGESIZE-001 — Typed storage has the target size and alignment of its target
+  phase: target; severity: error; category: target.storagesize.001
+  full rule: core.21
+
+OPENC-TARGET-ARRAYSIZE-001 — Fixed-array size is element size multiplied by length
+  phase: target; severity: error; category: target.arraysize.001
+  full rule: core.21
+
+OPENC-TARGET-QUERY-001 — Type queries do not evaluate runtime expressions
+  phase: target; severity: error; category: target.query.001
+  full rule: core.21
+
+OPENC-TARGET-PTRPROV-001 — Every usable raw pointer carries declared provenance
+  phase: target; severity: error; category: target.ptrprov.001
+  full rule: core.21
+
+OPENC-TARGET-PTROFFSET-001 — Pointer offsets are bounded by provenance and element size
+  phase: target; severity: error; category: target.ptroffset.001
+  full rule: core.21
+
+OPENC-TARGET-PTRCROSS-001 — Pointer derivation never changes provenance by arithmetic
+  phase: target; severity: error; category: target.ptrcross.001
+  full rule: core.21
+
+OPENC-TARGET-PTRCOMPARE-001 — Ordered pointer comparison uses one common provenance
+  phase: target; severity: error; category: target.ptrcompare.001
+  full rule: core.21
+
+OPENC-TARGET-PTRINT-001 — Pointer/integer conversion is unsafe and target-contract bound
+  phase: target; severity: error; category: target.ptrint.001
+  full rule: core.21
+
+OPENC-TARGET-FAULTMODEL-001 — Unsafe precondition violations produce bounded target faults
+  phase: target; severity: error; category: target.faultmodel.001
+  full rule: core.21
+
+OPENC-TARGET-NOARBITRARY-001 — Unsafe invalidity does not authorize unrelated compiler invention
+  phase: target; severity: error; category: target.noarbitrary.001
+  full rule: core.21
+
+OPENC-TARGET-SANITIZE-001 — Sanitizing targets may trap earlier
+  phase: target; severity: error; category: target.sanitize.001
+  full rule: core.21
+
+OPENC-PORTABILITY-PLAIN-001 — Plain OpenC excludes undeclared ABI assumptions
+  phase: target; severity: error; category: portability.plain.001
+  full rule: core.21
+
+OPENC-TARGET-SCHEMA-001 — Core target records have a minimum portable schema
+  phase: target; severity: error; category: target.schema.001
+  full rule: core.21
+
+OPENC-TARGET-CROSS-001 — Cross-compilation uses target context exclusively
+  phase: target; severity: error; category: target.cross.001
+  full rule: core.21
+
+OPENC-EXPR-PRECEDENCE-001 — Precedence and associativity are fixed by this table
+  phase: syntax; severity: error; category: expr.precedence.001
+  full rule: core.appendix-a-operator-precedence

@@ -62,6 +62,8 @@ def main() -> int:
         report["size"] = inspect(candidate)
         if report["size"]["status"] != "PASS":
             raise RuntimeError("candidate failed complete-file PE size gate")
+        check("first-use-launch", "verify_sh28_launch.py", "--compiler", candidate,
+              "--source-project", HERE / "openc.project.json", "--output", output / "first-use-launch")
         check("model", "verify_sh28_workbench.py", "--compiler", candidate, "--output", output / "model")
         check("hosts", "verify_sh28_workbench_hosts.py", "--compiler", candidate,
               "--require-async", "--output", output / "hosts")

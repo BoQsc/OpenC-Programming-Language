@@ -1,6 +1,27 @@
 # OpenC publication status
 
-Current release: **1.0.1 OWNER AUTHORIZED, TAGGED, PUBLISHED; SH-27 COMPLETE**.
+Current release: **1.1.0 PUBLISHED; SH-28 SINGLE-BINARY WORKBENCH**.
+
+Checked against GitHub release metadata on 2026-12-04. The published release
+is [v1.1.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.1.0),
+published at `2026-12-03T18:51:03Z`, with one asset:
+
+- Release commit: `21b0df6b49202f632e17fdd40959ab8766a9e0e3`
+- Asset: [`openc.exe`](https://github.com/BoQsc/OpenC-Programming-Language/releases/download/v1.1.0/openc.exe)
+- Bytes: `8,506,880`
+- SHA-256: `9e45c42a66b7c533c503ab117b42cba273811a98a7a1894e184574446d711b6d`
+- [Qualification workflow](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47171005020)
+- [Release metadata API](https://api.github.com/repos/BoQsc/OpenC-Programming-Language/releases/tags/v1.1.0)
+
+This status identifies the immutable published binary. Later local workbench
+previews and documentation edits do not change that asset or inherit its
+qualification. See [the capability map](../docs/CAPABILITIES.md) for mode,
+platform, library-bundling and preview distinctions. Core remains at language
+level 1.0. Independent external review is not claimed.
+
+## Immutable 1.0.1 publication history
+
+Status: **OWNER AUTHORIZED, TAGGED, PUBLISHED; SH-27 COMPLETE**.
 
 The owner authorized candidate artifact `13174846904` from run `41512757985`
 at `2026-11-02T20:41:04Z`. Publication occurred at `2026-11-02T20:46:07Z`.

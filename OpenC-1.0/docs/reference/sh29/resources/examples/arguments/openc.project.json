@@ -1,0 +1,37 @@
+{
+  "name": "sh29-arguments",
+  "version": "1.0.0",
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "modules": {
+    "example.main": [
+      "main.p"
+    ],
+    "system.file": [
+      "@openc/standard_library/system.file/source/file.p"
+    ],
+    "system.io": [
+      "@openc/standard_library/system.io/source/io.p"
+    ],
+    "system.memory": [
+      "@openc/standard_library/system.memory/source/memory.p"
+    ],
+    "system.path": [
+      "@openc/standard_library/system.path/source/path.p"
+    ],
+    "system.process": [
+      "@openc/standard_library/system.process/source/process.p"
+    ],
+    "system.text": [
+      "@openc/standard_library/system.text/source/text.p"
+    ],
+    "windows.foundation": [
+      "@openc/standard_library/windows.foundation/source/foundation.p"
+    ],
+    "windows.window": [
+      "@openc/standard_library/windows.window/source/window.p"
+    ]
+  },
+  "output_directory": "build"
+}

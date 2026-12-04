@@ -1,0 +1,342 @@
+{
+  "algorithm": "case-insensitive canonical title/full-page search plus nonempty alias-ID search; aliases excluded from empty listing; one canonical page per virtual_path",
+  "pages": [
+    {
+      "id": "capabilities",
+      "sha256": "731f39299de36343b143ec50ace27a0c723fb4b39b3fd6ca8c45a9bab0b63c27",
+      "title": "Capabilities and availability",
+      "virtual_path": "@openc/docs/topics/capabilities.txt"
+    },
+    {
+      "id": "reference",
+      "sha256": "00adad35cc9cea488396761fb7ed4e6248e52eb5993c8afd54e310be3fc53967",
+      "title": "Developer reference",
+      "virtual_path": "@openc/docs/topics/reference.txt"
+    },
+    {
+      "id": "core.01",
+      "sha256": "46544aa49212b16fcc2082804918c7f5ba4ebbfda0412b052d2a3e8ea9f44a6d",
+      "title": "1. Conformance, terms, and safety outcomes",
+      "virtual_path": "@openc/docs/topics/core.01.txt"
+    },
+    {
+      "id": "core.02",
+      "sha256": "b11c6d833fed18989fd4e7427cc2e009dc9a070e8861f09ad77d7d40841c4c8a",
+      "title": "2. Source, translation, and build context",
+      "virtual_path": "@openc/docs/topics/core.02.txt"
+    },
+    {
+      "id": "core.03",
+      "sha256": "913cd52ce83fe626b9545655398fba31302aef66da9be41408dd47a8476640cd",
+      "title": "3. Lexical grammar",
+      "virtual_path": "@openc/docs/topics/core.03.txt"
+    },
+    {
+      "id": "core.04",
+      "sha256": "dc80f6f489ae8b63279cd2fa29fa1f501b0de1f8b40c790707dc53ae1484abc3",
+      "title": "4. Modules, imports, and visibility",
+      "virtual_path": "@openc/docs/topics/core.04.txt"
+    },
+    {
+      "id": "core.05",
+      "sha256": "6c0beb54d7b906943285707ee87186c9ce77a869d2bdda8519d8ba34f35cf095",
+      "title": "5. Type system",
+      "virtual_path": "@openc/docs/topics/core.05.txt"
+    },
+    {
+      "id": "core.06",
+      "sha256": "d5fd3059345ca33e559e5a6677e5981b43755d4f9e3da54440df01998a48b0d9",
+      "title": "6. Declarations, constants, initialization, and scope",
+      "virtual_path": "@openc/docs/topics/core.06.txt"
+    },
+    {
+      "id": "core.07",
+      "sha256": "a4c0899b44fe90a0bfa5b01ce363f3d210b1816c74fe8b4722873c7220ae0ee2",
+      "title": "7. Expressions and conversions",
+      "virtual_path": "@openc/docs/topics/core.07.txt"
+    },
+    {
+      "id": "core.08",
+      "sha256": "e7aef2f96ef8df42415ff1a1194db5f13e6fb7ebc9fbb781d9baab803fa58f93",
+      "title": "8. Statements and control flow",
+      "virtual_path": "@openc/docs/topics/core.08.txt"
+    },
+    {
+      "id": "core.09",
+      "sha256": "ca774ba73d34b342aee56c25ddcb8cb568f148e4e27c6272150942be0ed464fb",
+      "title": "9. Functions and overload resolution",
+      "virtual_path": "@openc/docs/topics/core.09.txt"
+    },
+    {
+      "id": "core.10",
+      "sha256": "d543507597a77d242671ef09d03f877085be0accf68d9b6e187d00c395865047",
+      "title": "10. Structs, enums, and resources",
+      "virtual_path": "@openc/docs/topics/core.10.txt"
+    },
+    {
+      "id": "core.11",
+      "sha256": "c51dd4d813235d604b0e5e66874460f4df5c4f2abb643a9d94842c08bc4e3313",
+      "title": "11. Arrays, slices, bytes, and text",
+      "virtual_path": "@openc/docs/topics/core.11.txt"
+    },
+    {
+      "id": "core.12",
+      "sha256": "d75d35d471d1b552fafd992c187b307d73ef31f007bb1f5817ffa5b88e488c15",
+      "title": "12. Optional values, status, and recoverable failure",
+      "virtual_path": "@openc/docs/topics/core.12.txt"
+    },
+    {
+      "id": "core.13",
+      "sha256": "b2e7f06cd34fc911dfefa1e8781f9def60d90f70184b51202e44373b8919a155",
+      "title": "13. Ownership, borrowing, and lifetimes",
+      "virtual_path": "@openc/docs/topics/core.13.txt"
+    },
+    {
+      "id": "core.14",
+      "sha256": "419a1ce0e4d3a885189e449e04401b23caf58c3b8d1cbfd6bdb64e65c145f25b",
+      "title": "14. Typed storage, raw pointers, and memory",
+      "virtual_path": "@openc/docs/topics/core.14.txt"
+    },
+    {
+      "id": "core.15",
+      "sha256": "36d921112e803dea80a9e097d40b017d43b1e8b48175a50fbe4a5ec82f43f5ae",
+      "title": "15. Unsafe code and safe-wrapper obligations",
+      "virtual_path": "@openc/docs/topics/core.15.txt"
+    },
+    {
+      "id": "core.16",
+      "sha256": "5375fd2fbcf4457c1ac9c0662d61dc82784ad618e3e06d2dca016a666629f7d9",
+      "title": "16. Diagnostics, rule identity, and validation",
+      "virtual_path": "@openc/docs/topics/core.16.txt"
+    },
+    {
+      "id": "core.17",
+      "sha256": "3cf41990562bca7ac975140171c92f3c14a6ffcf06a93e6d9bf50b20ce3b1a51",
+      "title": "17. Deterministic evaluation and sequencing",
+      "virtual_path": "@openc/docs/topics/core.17.txt"
+    },
+    {
+      "id": "core.18",
+      "sha256": "493244eae00c973908b27478ff8ec10dc5331f5ba54175fd9a3a03976458f9f2",
+      "title": "18. Flow-sensitive state analysis",
+      "virtual_path": "@openc/docs/topics/core.18.txt"
+    },
+    {
+      "id": "core.19",
+      "sha256": "1a63535a5a4309aa5d2ae4c65dc839a3b1fb8d5107fec298b8c77fbcdc321a23",
+      "title": "19. Exact numeric execution",
+      "virtual_path": "@openc/docs/topics/core.19.txt"
+    },
+    {
+      "id": "core.20",
+      "sha256": "d6682410029563c6c63af1a2cf7022203f3e1d395913c51f9e66868993254ede",
+      "title": "20. Scope actions, cleanup, and termination",
+      "virtual_path": "@openc/docs/topics/core.20.txt"
+    },
+    {
+      "id": "core.21",
+      "sha256": "8f9022926e95481a04e9eb99ebb28618f83c64a0233ae65020c6eb1710b79d39",
+      "title": "21. Target model and portability",
+      "virtual_path": "@openc/docs/topics/core.21.txt"
+    },
+    {
+      "id": "core.about",
+      "sha256": "1d8a4b214a2b0d801221616c0063d2920b25ef862f98327840e5fb5735556953",
+      "title": "OpenC Core 1.0 — language reference",
+      "virtual_path": "@openc/docs/topics/core.about.txt"
+    },
+    {
+      "id": "core.appendix-a-operator-precedence",
+      "sha256": "b17422f8380474085f4926cf70c53fe6fb0196e1410a74a11f81719698817304",
+      "title": "Appendix A. Operator precedence",
+      "virtual_path": "@openc/docs/topics/core.appendix-a-operator-precedence.txt"
+    },
+    {
+      "id": "core.appendix-b-candidate-completeness-and-review-boundary",
+      "sha256": "3e42cbdbe98d1cbb1bd1f65515363bfa54c36795966d5fa136017974c7112d05",
+      "title": "Appendix B. Candidate completeness and review boundary",
+      "virtual_path": "@openc/docs/topics/core.appendix-b-candidate-completeness-and-review-boundary.txt"
+    },
+    {
+      "id": "core.normative-grammar",
+      "sha256": "1ca84c0269be6b996edf42c9765079e11b2646e76b4df7322c4cdef46af46f95",
+      "title": "Normative grammar",
+      "virtual_path": "@openc/docs/topics/core.normative-grammar.txt"
+    },
+    {
+      "id": "core.terms",
+      "sha256": "ef9039ab34e8d74e8d2f913b09ec90e6987f3d2f5b339493860db846a7703652",
+      "title": "Terms",
+      "virtual_path": "@openc/docs/topics/core.terms.txt"
+    },
+    {
+      "id": "grammar",
+      "sha256": "3696152da316aa570bc91b666758a6dc25ce4001f28b9418005d2a0c28b2dcf0",
+      "title": "Core grammar",
+      "virtual_path": "@openc/docs/topics/grammar.txt"
+    },
+    {
+      "id": "security",
+      "sha256": "978847ecc711c76b04bf183a766226d32449d42b2209e13eb354c1545be41537",
+      "title": "Core security model",
+      "virtual_path": "@openc/docs/topics/security.txt"
+    },
+    {
+      "id": "api-catalog",
+      "sha256": "15ba1536344f99b7cb989fdeaba1c4c07b6ab8830f235246c34cb82efeb8cbe1",
+      "title": "Public declaration inventory",
+      "virtual_path": "@openc/docs/topics/api-catalog.txt"
+    },
+    {
+      "id": "api.system.file",
+      "sha256": "9fb6b6d259c807c5d0920273166b5621788e1bf9ebb400146f8e5a0cfa80e6ad",
+      "title": "system.file API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.file.txt"
+    },
+    {
+      "id": "api.system.io",
+      "sha256": "0fd30840645bf7882de28441dd82845c44b7958f837f520e1d2348c43678589a",
+      "title": "system.io API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.io.txt"
+    },
+    {
+      "id": "api.system.memory",
+      "sha256": "0e3cfa477b875af9408417a3217c8d7778716b2654307089b6cbd1c632b32f4a",
+      "title": "system.memory API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.memory.txt"
+    },
+    {
+      "id": "api.system.path",
+      "sha256": "15f1a6030519750b50618c08e20a464fa0d299f1644e415d539653b4bb514791",
+      "title": "system.path API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.path.txt"
+    },
+    {
+      "id": "api.system.process",
+      "sha256": "fff6a77e33b66a7527cae5414a2a823e002c33cad7413df2f0945c513f61fde3",
+      "title": "system.process API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.process.txt"
+    },
+    {
+      "id": "api.system.text",
+      "sha256": "943bdb2d5c52025e9ae69e6b7ee3ba29583d6b58e4492f673e11dfb5036e0cb5",
+      "title": "system.text API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.text.txt"
+    },
+    {
+      "id": "api.windows",
+      "sha256": "98cd2792a550f583a83ca7fcd772b58d25e7bb6ba2589bcdcc55a4dab74ca929",
+      "title": "Windows, COM, WinRT and raw API contracts",
+      "virtual_path": "@openc/docs/topics/api.windows.txt"
+    },
+    {
+      "id": "hosted",
+      "sha256": "c4f64f48abb8362f09e5d2459ded870bdab173fb680908d20e1ce22873f78bdb",
+      "title": "Hosted specification",
+      "virtual_path": "@openc/docs/topics/hosted.txt"
+    },
+    {
+      "id": "library",
+      "sha256": "3531c0fbad72545b730e67a9e1c468622c489b54445f702992300ec7d588016e",
+      "title": "Library contracts and boundaries",
+      "virtual_path": "@openc/docs/topics/library.txt"
+    },
+    {
+      "id": "native",
+      "sha256": "0b54fe03560febfe63dde97bc9245535ad025a717ab5871197be7f03d8653887",
+      "title": "Native specification",
+      "virtual_path": "@openc/docs/topics/native.txt"
+    },
+    {
+      "id": "windows-modules",
+      "sha256": "8260fad6c753985abb987a3cd1f7212098866d67798cb4ca0fa0aad42884e5f5",
+      "title": "Windows module boundaries",
+      "virtual_path": "@openc/docs/topics/windows-modules.txt"
+    },
+    {
+      "id": "diagnostics",
+      "sha256": "50a4bcc7f91cc99bdd72670b3be2e75896317b372cf94fc5595df2b5d954c85f",
+      "title": "Diagnostic reference",
+      "virtual_path": "@openc/docs/topics/diagnostics.txt"
+    },
+    {
+      "id": "tooling",
+      "sha256": "b9727cd50d8b1383374c823bd50ef19180a9bb7913e383cdbebf0e3ad3940253",
+      "title": "Compiler and workbench command reference",
+      "virtual_path": "@openc/docs/topics/tooling.txt"
+    },
+    {
+      "id": "tooling-spec",
+      "sha256": "6a8709a70c2687d0a455849ad04a58dc93646903f82837714e7a14993d6fbbf4",
+      "title": "Tooling specification",
+      "virtual_path": "@openc/docs/topics/tooling-spec.txt"
+    },
+    {
+      "id": "workbench",
+      "sha256": "06cb0ab5f074997fa0aec39b52d1ddce696f91b4db030adf1d0abb1a4bebfd05",
+      "title": "Workbench reference",
+      "virtual_path": "@openc/docs/topics/workbench.txt"
+    },
+    {
+      "id": "example.arguments",
+      "sha256": "daa0fc97f2655f8538092be92578ea6b5384727ea48fd266a9013b63eb4f40bf",
+      "title": "Arguments and a useful usage failure",
+      "virtual_path": "@openc/docs/topics/example.arguments.txt"
+    },
+    {
+      "id": "example.cleanup",
+      "sha256": "c2b8104d65c606e326f296400b26452d3d39bfc20926a11a37d466a82ab0763b",
+      "title": "Scope cleanup on success and early return",
+      "virtual_path": "@openc/docs/topics/example.cleanup.txt"
+    },
+    {
+      "id": "example.eval",
+      "sha256": "4700e5b86a2027a7458a1f493b6031bffe203e7f568ad020c55a2bff6edef26c",
+      "title": "Evaluate one expression without an executable",
+      "virtual_path": "@openc/docs/topics/example.eval.txt"
+    },
+    {
+      "id": "example.hello",
+      "sha256": "406e37c6920fd2495d55da810eae7815900952dcb138d88aa3e3995e28973882",
+      "title": "Hello: a complete native program",
+      "virtual_path": "@openc/docs/topics/example.hello.txt"
+    },
+    {
+      "id": "example.report",
+      "sha256": "f030b41694b5e180a481455ceadd9b06f81ad0aeca6875984c5f0e2d3d0b078c",
+      "title": "Build a two-module UTF-8 report tool",
+      "virtual_path": "@openc/docs/topics/example.report.txt"
+    },
+    {
+      "id": "example.script",
+      "sha256": "19c8fb1cdfb8e743d5b2f3d3ea78c2bf3ea0eb2019daaf049392e5ea9cfa3c72",
+      "title": "A script with a function and program arguments",
+      "virtual_path": "@openc/docs/topics/example.script.txt"
+    },
+    {
+      "id": "example.unicode",
+      "sha256": "cdaf46cb2ee0ed705bf8613b1a1cca6cccb99996cf2fec37245492f79ab0e2ed",
+      "title": "Unicode scalars, UTF-8 bytes and failed out",
+      "virtual_path": "@openc/docs/topics/example.unicode.txt"
+    },
+    {
+      "id": "example.window",
+      "sha256": "2da488e68a6b1f3ccdde9d46d31a2a6e3556c8ddd30b50e1b67a4c9a17adac32",
+      "title": "A bounded Windows UI lifetime in script mode",
+      "virtual_path": "@openc/docs/topics/example.window.txt"
+    },
+    {
+      "id": "developer-guide",
+      "sha256": "45169897f77c70b97b58117a718533dcc0b6104fd221a74f2ad389d4c0431a7b",
+      "title": "Developer guide",
+      "virtual_path": "@openc/docs/topics/developer-guide.txt"
+    },
+    {
+      "id": "publication",
+      "sha256": "44fc46161f415ec662917922013549b16182d13d3c0a49805a5573fe96a7fcb7",
+      "title": "Publication and preview status",
+      "virtual_path": "@openc/docs/topics/publication.txt"
+    }
+  ],
+  "schema": "openc.sh29.search.v1"
+}

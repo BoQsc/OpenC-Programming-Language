@@ -71,7 +71,7 @@ def main():
             "initial_files":initial_files,"network_isolation_asserted":False,"checks":[]}
     report["target"]="windows-x86_64"
     report["verifier_sha256"]={name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                               for name in (Path(__file__).name,"verify_sh28_workbench_gui.py","verify_sh28_workbench_tui.py","verify_sh28_workbench_metrics.py","verify_sh28_workbench_qualification.py")}
+                               for name in (Path(__file__).name,"verify_sh28_workbench_gui.py","verify_sh28_workbench_tui.py","verify_sh28_workbench_metrics.py","verify_sh28_workbench_qualification.py","verify_sh28_gui_ux.py","verify_sh28_easy_run.py","verify_sh28_windows_integration.py","verify_sh28_clipboard_formats.py")}
     report["plain_repl_codepage_checked"]=False
     if args.probe_executable:
         report["external_probe_sha256"]=hashlib.sha256(args.probe_executable.read_bytes()).hexdigest()
@@ -79,6 +79,7 @@ def main():
     report["offline_required"]=args.offline
     try:
         with (offline_copied_executable(executable,offline_evidence) if args.offline else nullcontext(None)) as isolation:
+            report["first_use"] = []
             for interface in ("gui","tui"):
                 test=Path(__file__).with_name(f"verify_sh28_workbench_{interface}.py")
                 command=[sys.executable,str(test),"--executable",str(executable),"--integration","--source-argument","--projects","--output",str(dest/f"{interface}-evidence")]
@@ -105,6 +106,17 @@ def main():
             # Keep all compiler/program executions inside exact-copy isolation
             # when --offline is requested. The wrapper joins the shared VT model.
             report["product_qualification"]=summarize(report,dest,generated_programs(executable,dest))
+            # Shell actions may activate Explorer or the existing Settings
+            # window asynchronously. Run them after physical mouse gates so
+            # their activation cannot steal the foreground from that test.
+            for name in ("gui_ux", "easy_run", "windows_integration"):
+                test = Path(__file__).with_name(f"verify_sh28_{name}.py")
+                command = [sys.executable,str(test),"--executable",str(executable),"--output",str(dest / ("first-use-" + name))]
+                result = subprocess.run(command,cwd=dest,capture_output=True,text=True,encoding="utf-8",errors="strict",timeout=60)
+                (dest / (name + ".stdout")).write_text(result.stdout,encoding="utf-8")
+                (dest / (name + ".stderr")).write_text(result.stderr,encoding="utf-8")
+                report["first_use"].append({"name":name,"exit_code":result.returncode,"command":command})
+                if result.returncode:raise RuntimeError(result.stderr or f"first-use {name} failed")
         if args.offline:
             require_offline_pass(isolation,executable,digest)
             report["network_isolation_asserted"]=True

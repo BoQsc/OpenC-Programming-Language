@@ -188,7 +188,7 @@ def main():
             assert "tui_counter" in script and ":export" not in script and script.rstrip().endswith(";")
             send(b"\x01");send("i32 main() {\r    return true;\r}\r")
             begin=len(output);send(b"\x1b[18~") # F7 build
-            wait(lambda:b"Process exited: 1" in output[begin:],"native TUI build diagnostic")
+            wait(lambda:b"Build failed" in output[begin:],"native TUI build diagnostic")
             decoy=dest/"wrong-file-世界.p";decoy.write_text("i32 decoy=73;\n",encoding="utf-8")
             begin=len(output);submit(":open "+str(decoy),completion=False)
             wait(lambda:b"i32 decoy=73" in output[-20000:],"unrelated diagnostic decoy")
@@ -220,7 +220,7 @@ def main():
                     begin=len(output)
                     with metrics.cancellation(target,sample):
                         send(b"\x1b[19~") # F8
-                        wait(lambda:metrics.kernel.WaitForSingleObject(target["handle"],0)==0 and b"Process exited: 130" in output[begin:],"owned native program cancellation "+str(sample))
+                        wait(lambda:metrics.kernel.WaitForSingleObject(target["handle"],0)==0 and b"Stopped" in output[begin:],"owned native program cancellation "+str(sample))
                 finally:metrics.kernel.CloseHandle(target["handle"])
             if args.projects:
                 base=dest/("multi-"+str(time.time_ns()));project_a=base/"a";project_b=base/"b"
@@ -241,7 +241,7 @@ def main():
                 wait(lambda:b"Cell failed" in output[begin:] or b"Session worker exited" in output[begin:],"old project binding was not reused")
                 (project_b/"math.p").write_text("export i32 answer() {return true;}\n",encoding="utf-8")
                 begin=len(output);send(b"\x1b[18~")
-                wait(lambda:b"Process exited: 1" in output[begin:],"project dependency diagnostic")
+                wait(lambda:b"Build failed" in output[begin:],"project dependency diagnostic")
                 begin=len(output);send(b"\x1bOS")
                 wait(lambda:b"Compiler diagnostic selected" in output[begin:] and b"export i32 answer()" in output[begin:],"numeric dependency diagnostic opens actual source")
                 manifest_path=project_b/"openc.project.json"

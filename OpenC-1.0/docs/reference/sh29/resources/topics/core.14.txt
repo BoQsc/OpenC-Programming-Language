@@ -1,0 +1,155 @@
+14. Typed storage, raw pointers, and memory
+===========================================
+Source: standard/core/OpenC_Core_Current.md#14-typed-storage-raw-pointers-and-memory
+
+14. Typed storage, raw pointers, and memory
+
+[anchor:OPENC-STORAGE-NOVALUE-001]
+### OPENC-STORAGE-NOVALUE-001 — Storage cannot be read as a value
+
+Field access, copying, comparison, or borrowing as T is invalid before construction.
+
+[anchor:OPENC-STORAGE-NORESOURCE-001]
+### OPENC-STORAGE-NORESOURCE-001 — Typed storage does not contain resource types
+
+storage T requires a complete non-resource object type. Resource values are created, moved, and destroyed through their defining module's domain operations; generic placement construction and destroy(reference) do not substitute for those contracts.
+
+[anchor:OPENC-CONSTRUCT-001]
+### OPENC-CONSTRUCT-001 — Construct transactionally begins one object lifetime
+
+construct(storage_binding, value_expression) requires empty storage T. The value expression is evaluated and checked to produce exactly T before the object lifetime begins. After complete preparation succeeds, one non-failing commit writes the value, begins one new lifetime generation, and yields ref T. If preparation checked-fails, the storage remains empty and no reference is produced.
+
+
+[anchor:OPENC-CONSTRUCT-VALUE-001]
+### OPENC-CONSTRUCT-VALUE-001 — Construct accepts every legal storage target through an exact typed value
+
+The second operand of construct is an ordinary expression whose static type is exactly the storage T target after only lossless implicit conversion. This covers primitive, enum, struct, text, status, optional, and fixed-array storage targets permitted by the storage grammar. Resource targets remain excluded.
+
+[anchor:OPENC-CONSTRUCT-PLACEMENT-001]
+### OPENC-CONSTRUCT-PLACEMENT-001 — A constructed lifetime begins only through one stable reference binding
+
+A successful construct expression is valid only as the initializer of one new mutable local ref T binding in the same statement. It shall not be discarded, nested in another expression, returned from local storage, assigned to an existing reference, or used as an argument. This rule ensures that every live constructed object has an immediately usable reference through which destroy or scope destroy can end its lifetime.
+
+[anchor:OPENC-CONSTRUCT-DOUBLE-001]
+### OPENC-CONSTRUCT-DOUBLE-001 — Live storage is not constructed twice
+
+Constructing into storage that already contains a live object is invalid.
+
+[anchor:OPENC-DESTROY-001]
+### OPENC-DESTROY-001 — Destroy ends one constructed non-resource lifetime
+
+destroy(reference) ends the active non-resource object lifetime created by construct, after verifying that no conflicting borrow or slice remains. Destruction is non-fallible in Core. The storage becomes empty and may later be reconstructed.
+
+[anchor:OPENC-DESTROY-BORROW-001]
+### OPENC-DESTROY-BORROW-001 — Active conflicting borrows prevent destruction
+
+An object shall not be destroyed while other safe references or slices remain active.
+
+[anchor:OPENC-DESTROY-USEAFTER-001]
+### OPENC-DESTROY-USEAFTER-001 — Access after destruction is invalid
+
+The underlying storage may be constructed again after all references to the previous object are dead.
+
+[anchor:OPENC-STORAGE-LIVEEXIT-001]
+### OPENC-STORAGE-LIVEEXIT-001 — Constructed storage is destroyed before its storage lifetime ends
+
+If storage T contains a live T, that object shall be destroyed before the storage binding leaves scope, is reused, or otherwise ceases to exist. Merely leaving the storage scope does not silently abandon a live constructed object.
+
+[anchor:OPENC-STORAGE-RECONSTRUCT-001]
+### OPENC-STORAGE-RECONSTRUCT-001 — Storage may be reconstructed only after destruction
+
+After destroy(reference) completes and every reference to the former object is dead, the same storage T may be used by a later construct to begin a new T lifetime.
+
+[anchor:OPENC-STORAGE-REFINVALID-001]
+### OPENC-STORAGE-REFINVALID-001 — Destruction invalidates references to the former object
+
+Every ref T, ref const T, slice, or raw pointer access that depended on the destroyed object lifetime becomes unusable for typed access. Reconstructing the storage creates a new object lifetime and does not revive references to the earlier object.
+
+[anchor:OPENC-PTR-NOLENGTH-001]
+### OPENC-PTR-NOLENGTH-001 — Raw pointers carry no general .length
+
+A raw pointer is not a slice and shall not be indexed as safe bounded data.
+
+OpenC Core Candidate 2 does not define p[index] for raw pointers. Canonical raw access is *(p + index) inside unsafe code.
+
+[anchor:OPENC-PTR-ALIGN-001]
+### OPENC-PTR-ALIGN-001 — Typed pointer access requires target alignment
+
+Dereferencing ptr T requires an address divisible by align_of(T) and a target context that supports the type. Misaligned access violates an unsafe precondition and produces a declared target fault; it does not grant arbitrary optimizer behavior.
+
+[anchor:OPENC-PTR-LIFETIME-001]
+### OPENC-PTR-LIFETIME-001 — Typed dereference requires one active compatible object lifetime
+
+Dereferencing ptr T requires a live initialized object of compatible type at the addressed bytes. ptr byte may inspect initialized representation bytes under the byte-access rules. Reinterpretation alone does not create compatibility or begin a lifetime.
+
+[anchor:OPENC-PTR-BYTE-001]
+### OPENC-PTR-BYTE-001 — Byte pointers distinguish representation reads from writes
+
+Inside unsafe code, ptr const byte may read initialized non-padding representation bytes of one live object, subject to provenance and bounds. Padding and uninitialized bytes are not values. A ptr byte may write byte objects, byte-array elements, or declared raw provider storage. It shall not mutate the representation of another live typed object under OPENC-PTR-BYTEWRITE-001.
+
+
+[anchor:OPENC-PTR-BYTEWRITE-001]
+### OPENC-PTR-BYTEWRITE-001 — Byte writes do not leave an invalid live typed representation
+
+Writing representation bytes of a live non-byte object through ptr byte is invalid, even in unsafe code, because it could create invalid boolean, enum, pointer, resource, reference, optional, or padding state observable by safe typed access. A low-level operation that must rewrite representation first ends or invalidates the typed lifetime under a separately named unsafe contract, performs raw-byte mutation, and begins a new valid lifetime before safe typed access resumes.
+
+[anchor:OPENC-PTR-DERIVED-NONOWNING-001]
+### OPENC-PTR-DERIVED-NONOWNING-001 — Derived raw pointers do not duplicate allocation ownership
+
+Pointer arithmetic, address-taking within an allocation, const-view conversion, and other non-consuming derivations produce non-owning pointer values. The original owning allocation pointer retains the unique free obligation until it is consumed or explicitly transferred by a domain operation.
+
+[anchor:OPENC-PTR-ONEPAST-001]
+### OPENC-PTR-ONEPAST-001 — One-past pointers may be formed but not accessed
+
+Pointer arithmetic may form the address exactly one element past the permitted extent of one array or allocation. A one-past value may participate in equality, same-provenance ordering, and subtraction, but shall not be dereferenced, used as an object address, or deallocated.
+
+[anchor:OPENC-PTR-CROSSALLOC-001]
+### OPENC-PTR-CROSSALLOC-001 — Pointer arithmetic cannot leave its provenance extent
+
+A derived pointer remains associated with the provenance of its origin. Arithmetic may produce positions from the first byte/element through the one-past position of that provenance. Producing or accessing a position outside that closed range violates an unsafe precondition and follows the target-fault model.
+
+[anchor:OPENC-PTR-CONST-001]
+### OPENC-PTR-CONST-001 — Pointer constness controls pointed-to mutation
+
+ptr const T may read a live initialized T in unsafe code but shall not write it. Converting ptr const T to ptr T requires an unsafe declared operation that proves the underlying object is mutable.
+
+
+[anchor:OPENC-PTR-BINDING-MUTABLE-001]
+### OPENC-PTR-BINDING-MUTABLE-001 — Pointer constness applies to the pointed-to object, not the binding
+
+ptr const T forbids mutation of the pointed-to T through that pointer. The local pointer binding remains reassignable unless ordinary declaration rules otherwise prevent assignment. Core 1.0 has no separate immutable-pointer-binding spelling such as const ptr T.
+
+[anchor:OPENC-PTR-PROVENANCE-001]
+### OPENC-PTR-PROVENANCE-001 — Raw pointers retain origin and extent metadata abstractly
+
+The abstract semantics of a raw pointer include nullness, target type/constness, provenance identity, byte offset, and lifetime validity. An implementation may represent this metadata implicitly, but its behavior shall match the abstract model.
+
+[anchor:OPENC-PTR-BASE-001]
+### OPENC-PTR-BASE-001 — Only the owning base pointer can release an allocation
+
+An allocation provider designates one owning base pointer. Derived pointers, const views, one-past values, reinterpreted views, and interior addresses are non-owning and cannot release that allocation. Release consumes the live owning base exactly once.
+
+[anchor:OPENC-PTR-DEREF-RANGE-001]
+### OPENC-PTR-DEREF-RANGE-001 — Dereference requires a complete in-range object representation
+
+Dereferencing ptr T requires the byte range [offset, offset + size_of(T)) to lie completely inside the active provenance extent. A one-past or partially overlapping address is not dereferenceable.
+
+[anchor:OPENC-PTR-INVALIDATE-001]
+### OPENC-PTR-INVALIDATE-001 — Lifetime end invalidates typed use of dependent pointers
+
+Destroying an object or releasing an allocation invalidates typed and byte access through every raw pointer derived from that lifetime. Reusing the same numeric address for a later lifetime creates new provenance and does not revive old pointers.
+
+[anchor:OPENC-PTR-SUBTRACT-001]
+### OPENC-PTR-SUBTRACT-001 — Pointer subtraction returns an element distance
+
+Subtracting two compatible ptr T values with common provenance yields an isize element distance. Their byte-offset difference shall be exactly divisible by size_of(T) and representable by isize; otherwise the operation violates an unsafe precondition.
+
+[anchor:OPENC-STORAGE-EMPTY-001]
+### OPENC-STORAGE-EMPTY-001 — Typed storage has an explicit empty/live state
+
+Each storage T binding is either empty or contains one active T lifetime. Declaration creates empty storage. Successful construct changes empty to live. destroy changes live to empty. Copying or comparing storage is invalid.
+
+[anchor:OPENC-STORAGE-COMMIT-001]
+### OPENC-STORAGE-COMMIT-001 — Construction publishes no partial object
+
+A construction transaction evaluates initializer expressions and validates ownership/borrow conditions before lifetime start. The object becomes observable only after all fields/elements commit. A checked failure before commit leaves the storage empty.

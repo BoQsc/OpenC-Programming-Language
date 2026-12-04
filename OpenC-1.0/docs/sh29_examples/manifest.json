@@ -1,0 +1,474 @@
+{
+  "schema": "openc.sh29.examples.v1",
+  "encoding": "UTF-8",
+  "newline": "LF",
+  "path_rules": "directory relative to manifest; source/project/resource_files relative to directory; fixture/expected file paths relative to a fresh per-case working directory",
+  "execution": {
+    "native": [
+      "build",
+      "--project={project}",
+      "--output={executable}"
+    ],
+    "script": [
+      "script",
+      "{source}",
+      "--",
+      "{args...}"
+    ],
+    "eval": [
+      "eval",
+      "{UTF-8 contents of source, stripped final LF}"
+    ],
+    "windows_process_policy": "CREATE_NO_WINDOW for compiler/console processes; UI case creates a hidden owned HWND and destroys it normally; do not terminate and count as success"
+  },
+  "examples": [
+    {
+      "id": "hello",
+      "title": "Hello: a complete native program",
+      "source": "main.p",
+      "mode": "native",
+      "cases": [
+        {
+          "id": "unicode-greeting",
+          "args": [],
+          "expected_stdout": "Hello, 世界🙂!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "directory": "hello",
+      "entry_relative_path": "main.p",
+      "project": "openc.project.json",
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 5,
+      "args": [],
+      "expected_stdout": "Hello, 世界🙂!\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "main.p",
+        "openc.project.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "arguments",
+      "title": "Arguments and a useful usage failure",
+      "source": "main.p",
+      "mode": "native",
+      "cases": [
+        {
+          "id": "name",
+          "args": [
+            "Ada 世界🙂"
+          ],
+          "expected_stdout": "Hello, Ada 世界🙂!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "missing-name",
+          "args": [],
+          "expected_stdout": "usage: greet NAME\n",
+          "expected_stderr": "",
+          "expected_exit": 2
+        },
+        {
+          "id": "extra-name",
+          "args": [
+            "Ada",
+            "Grace"
+          ],
+          "expected_stdout": "usage: greet NAME\n",
+          "expected_stderr": "",
+          "expected_exit": 2
+        }
+      ],
+      "directory": "arguments",
+      "entry_relative_path": "main.p",
+      "project": "openc.project.json",
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 5,
+      "args": [
+        "Ada 世界🙂"
+      ],
+      "expected_stdout": "Hello, Ada 世界🙂!\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "main.p",
+        "openc.project.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "unicode",
+      "title": "Unicode scalars, UTF-8 bytes and failed out",
+      "source": "main.p",
+      "mode": "native",
+      "cases": [
+        {
+          "id": "length-and-bounds",
+          "args": [],
+          "expected_stdout": "世界🙂\nscalars=3 bytes=10\ncombining scalars=2 bytes=3\nout-of-range handled\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "directory": "unicode",
+      "entry_relative_path": "main.p",
+      "project": "openc.project.json",
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 5,
+      "args": [],
+      "expected_stdout": "世界🙂\nscalars=3 bytes=10\ncombining scalars=2 bytes=3\nout-of-range handled\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "main.p",
+        "openc.project.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "report",
+      "title": "Build a two-module UTF-8 report tool",
+      "source": "main.p",
+      "mode": "native",
+      "cases": [
+        {
+          "id": "unicode-report",
+          "args": [
+            "input 世界.txt",
+            "report 世界.txt"
+          ],
+          "expected_stdout": "Report written\nlines=3\nscalars=9\nbytes=16\n",
+          "expected_stderr": "",
+          "expected_exit": 0,
+          "fixture_files": [
+            {
+              "path": "input 世界.txt",
+              "source": "input.txt"
+            }
+          ],
+          "expected_files": [
+            {
+              "path": "report 世界.txt",
+              "text": "OpenC UTF-8 report\nTea\n世界\n🙂\n"
+            }
+          ]
+        },
+        {
+          "id": "unterminated-line",
+          "args": [
+            "short.txt",
+            "short-report.txt"
+          ],
+          "expected_stdout": "Report written\nlines=1\nscalars=2\nbytes=6\n",
+          "expected_stderr": "",
+          "expected_exit": 0,
+          "fixture_files": [
+            {
+              "path": "short.txt",
+              "text": "世界"
+            }
+          ],
+          "expected_files": [
+            {
+              "path": "short-report.txt",
+              "text": "OpenC UTF-8 report\n世界"
+            }
+          ]
+        },
+        {
+          "id": "empty-input",
+          "args": [
+            "empty.txt",
+            "empty-report.txt"
+          ],
+          "expected_stdout": "Report written\nlines=0\nscalars=0\nbytes=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0,
+          "fixture_files": [
+            {
+              "path": "empty.txt",
+              "text": ""
+            }
+          ],
+          "expected_files": [
+            {
+              "path": "empty-report.txt",
+              "text": "OpenC UTF-8 report\n"
+            }
+          ]
+        },
+        {
+          "id": "missing-input",
+          "args": [
+            "missing.txt",
+            "must-not-exist.txt"
+          ],
+          "expected_stdout": "could not read UTF-8 input\n",
+          "expected_stderr": "",
+          "expected_exit": 3,
+          "absent_files": [
+            "must-not-exist.txt"
+          ]
+        },
+        {
+          "id": "missing-output-directory",
+          "args": [
+            "input.txt",
+            "missing-directory/report.txt"
+          ],
+          "expected_stdout": "could not write report\n",
+          "expected_stderr": "",
+          "expected_exit": 5,
+          "fixture_files": [
+            {
+              "path": "input.txt",
+              "source": "input.txt"
+            }
+          ],
+          "absent_files": [
+            "missing-directory/report.txt"
+          ]
+        },
+        {
+          "id": "same-path",
+          "args": [
+            "input.txt",
+            "input.txt"
+          ],
+          "expected_stdout": "input and output must be different paths\n",
+          "expected_stderr": "",
+          "expected_exit": 6,
+          "fixture_files": [
+            {
+              "path": "input.txt",
+              "source": "input.txt"
+            }
+          ],
+          "expected_files": [
+            {
+              "path": "input.txt",
+              "text": "Tea\n世界\n🙂\n"
+            }
+          ]
+        },
+        {
+          "id": "usage",
+          "args": [],
+          "expected_stdout": "usage: report INPUT.txt OUTPUT.txt\n",
+          "expected_stderr": "",
+          "expected_exit": 2
+        }
+      ],
+      "directory": "report",
+      "entry_relative_path": "main.p",
+      "project": "openc.project.json",
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 5,
+      "args": [
+        "input 世界.txt",
+        "report 世界.txt"
+      ],
+      "expected_stdout": "Report written\nlines=3\nscalars=9\nbytes=16\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "input.txt",
+        "main.p",
+        "openc.project.json",
+        "summary.p",
+        "README.md"
+      ]
+    },
+    {
+      "id": "cleanup",
+      "title": "Scope cleanup on success and early return",
+      "source": "main.p",
+      "mode": "native",
+      "cases": [
+        {
+          "id": "commit",
+          "args": [
+            "result.txt",
+            "commit"
+          ],
+          "expected_stdout": "committed; handle closed\n",
+          "expected_stderr": "",
+          "expected_exit": 0,
+          "expected_files": [
+            {
+              "path": "result.txt",
+              "text": "Committed 世界🙂\n"
+            }
+          ]
+        },
+        {
+          "id": "cancel-and-recover",
+          "args": [
+            "result.txt",
+            "cancel"
+          ],
+          "expected_stdout": "cancelled; handle closed; recovery written\n",
+          "expected_stderr": "",
+          "expected_exit": 0,
+          "expected_files": [
+            {
+              "path": "result.txt",
+              "text": "Recovered after cancellation\n"
+            }
+          ]
+        },
+        {
+          "id": "open-failure",
+          "args": [
+            "missing-directory/result.txt",
+            "commit"
+          ],
+          "expected_stdout": "write failed\n",
+          "expected_stderr": "",
+          "expected_exit": 3,
+          "absent_files": [
+            "missing-directory/result.txt"
+          ]
+        },
+        {
+          "id": "bad-mode",
+          "args": [
+            "must-not-exist.txt",
+            "typo"
+          ],
+          "expected_stdout": "mode must be commit or cancel\n",
+          "expected_stderr": "",
+          "expected_exit": 2,
+          "absent_files": [
+            "must-not-exist.txt"
+          ]
+        }
+      ],
+      "directory": "cleanup",
+      "entry_relative_path": "main.p",
+      "project": "openc.project.json",
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 5,
+      "args": [
+        "result.txt",
+        "commit"
+      ],
+      "expected_stdout": "committed; handle closed\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "main.p",
+        "openc.project.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "script",
+      "title": "A script with a function and program arguments",
+      "source": "task.p",
+      "mode": "script",
+      "cases": [
+        {
+          "id": "with-argument",
+          "args": [
+            "from 世界🙂"
+          ],
+          "expected_stdout": "Script 世界🙂\ntwice(21)=42\narguments=1\nfrom 世界🙂\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "without-argument",
+          "args": [],
+          "expected_stdout": "Script 世界🙂\ntwice(21)=42\narguments=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "directory": "script",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 5,
+      "args": [
+        "from 世界🙂"
+      ],
+      "expected_stdout": "Script 世界🙂\ntwice(21)=42\narguments=1\nfrom 世界🙂\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
+    },
+    {
+      "id": "eval",
+      "title": "Evaluate one expression without an executable",
+      "source": "expression.p",
+      "mode": "eval",
+      "cases": [
+        {
+          "id": "arithmetic",
+          "args": [],
+          "expected_stdout": "42\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "directory": "eval",
+      "entry_relative_path": "expression.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 5,
+      "args": [],
+      "expected_stdout": "42\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "expression.p",
+        "README.md"
+      ]
+    },
+    {
+      "id": "window",
+      "title": "A bounded Windows UI lifetime in script mode",
+      "source": "task.p",
+      "mode": "script",
+      "subsystem": "window",
+      "cases": [
+        {
+          "id": "hidden-window",
+          "args": [],
+          "expected_stdout": "window_result=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "directory": "window",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "run_timeout_seconds": 5,
+      "args": [],
+      "expected_stdout": "window_result=0\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
+    }
+  ]
+}
