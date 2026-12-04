@@ -296,7 +296,7 @@ try {
       if ($request.action -eq 'close' -and $hwnd -eq [long]$request.hwnd -and $inside) { $window.Quit(); continue }
       $selected = @()
       if ($inside) { foreach ($item in @($window.Document.SelectedItems())) { $selected += [string]$item.Path } }
-      $result += @{ hwnd=$hwnd; test_folder=$(if ($inside) {$folder} else {$null}); selected=$selected }
+      $result += @{ hwnd=$hwnd; test_folder=$(if ($inside) {$folder} else {$null}); selected=$selected; busy=[bool]$window.Busy; item_count=$(if ($inside) {$window.Document.Folder.Items().Count} else {$null}) }
     } catch { }
   }
   ConvertTo-Json -InputObject @{status='PASS';windows=$result} -Depth 5 -Compress
@@ -350,6 +350,48 @@ class Explorer:
     def close(self):
         self.call('snapshot')  # Also discover a frame created by the product.
         for hwnd in tuple(self.owned):self.call('close', hwnd=hwnd)
+
+
+def native_reveal_probe(path, explorer):
+    # Failure evidence only: neither native baseline can turn a failed product
+    # check into PASS. All calls target the same private test file.
+    ole, shell = C.OleDLL('ole32'), C.OleDLL('shell32')
+    ole.CoInitializeEx.argtypes = [C.c_void_p, W.DWORD]
+    ole.CoInitializeEx.restype = C.c_long
+    ole.CoTaskMemFree.argtypes = [C.c_void_p]
+    shell.SHParseDisplayName.argtypes = [W.LPCWSTR, C.c_void_p, C.POINTER(C.c_void_p), W.DWORD, C.c_void_p]
+    shell.SHParseDisplayName.restype = C.c_long
+    shell.SHOpenFolderAndSelectItems.argtypes = [C.c_void_p, W.UINT, C.POINTER(C.c_void_p), W.DWORD]
+    shell.SHOpenFolderAndSelectItems.restype = C.c_long
+    shell.ILClone.argtypes = [C.c_void_p]; shell.ILClone.restype = C.c_void_p
+    shell.ILFindLastID.argtypes = [C.c_void_p]; shell.ILFindLastID.restype = C.c_void_p
+    shell.ILRemoveLastID.argtypes = [C.c_void_p]; shell.ILRemoveLastID.restype = W.BOOL
+    initialized = ole.CoInitializeEx(None, 2)
+    item, parent = C.c_void_p(), None
+    evidence = {'com_hresult': initialized, 'attempts': []}
+    try:
+        evidence['parse_hresult'] = shell.SHParseDisplayName(str(path), None, C.byref(item), 0, None)
+        if not item.value:return evidence
+        for mode in ('full-item', 'parent-and-child'):
+            if mode == 'full-item':
+                result = shell.SHOpenFolderAndSelectItems(item, 0, None, 0)
+            else:
+                parent = shell.ILClone(item)
+                assert parent and shell.ILRemoveLastID(parent)
+                child = (C.c_void_p * 1)(shell.ILFindLastID(item))
+                result = shell.SHOpenFolderAndSelectItems(parent, 1, child, 0)
+            selected = None
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                selected = explorer.selected(path)
+                if selected:break
+                time.sleep(.05)
+            evidence['attempts'].append({'mode': mode, 'hresult': result, 'selected': selected})
+        return evidence
+    finally:
+        if parent:ole.CoTaskMemFree(parent)
+        if item.value:ole.CoTaskMemFree(item)
+        if initialized in (0, 1):ole.CoUninitialize()
 
 
 class ShellExecuteInfo(C.Structure):
@@ -569,9 +611,15 @@ def settings_launch(desktop, gui):
         assert len(new) < 2, 'Settings ownership ambiguous; no arbitrary window closure'
         time.sleep(.05)
     assert owned, 'Default Apps launch did not expose a uniquely new Settings window'
-    assert desktop.user.PostMessageW(owned['hwnd'],16,0,0)
-    deadline=time.monotonic()+5
-    while time.monotonic()<deadline and desktop.user.IsWindow(owned['hwnd']) and desktop.user.IsWindowVisible(owned['hwnd']):time.sleep(.02)
+    # ApplicationFrameWindow can appear before Settings finishes activation.
+    # An early WM_CLOSE can be consumed during activation. Retry only against
+    # this exact newly owned frame, checking PID ownership before every send.
+    deadline=time.monotonic()+10
+    while time.monotonic()<deadline and desktop.user.IsWindow(owned['hwnd']) and desktop.user.IsWindowVisible(owned['hwnd']):
+        current=next((row for row in desktop.windows() if row['hwnd']==owned['hwnd']),None)
+        assert current and current['pid']==owned['pid'], 'Settings window ownership changed; refusing closure'
+        assert desktop.user.PostMessageW(owned['hwnd'],16,0,0)
+        time.sleep(.25)
     assert not desktop.user.IsWindow(owned['hwnd']) or not desktop.user.IsWindowVisible(owned['hwnd']), 'owned Settings window did not close'
     return {'status':'PASS','new_window':owned,'closed_only_new_window':True,'chooser_selection_tested':False}
 
@@ -679,6 +727,7 @@ def run(executable, output):
             selected=explorer.selected(path)
             if selected:return {'status':'PASS','canonical_selected_path':str(path.resolve()),'explorer':selected,'button':button}
             time.sleep(.05)
+        report['explorer_native_failure_probe']=native_reveal_probe(path,explorer)
         raise AssertionError('Explorer COM selected items did not contain exactly the canonical requested path')
     def gui_enable(gui):
         # A previous external association change may not have reached the
