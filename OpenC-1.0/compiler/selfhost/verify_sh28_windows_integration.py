@@ -455,6 +455,8 @@ class Desktop:
             ('WaitForSingleObject', [W.HANDLE, W.DWORD], W.DWORD),
             ('TerminateProcess', [W.HANDLE, W.UINT], W.BOOL),
             ('OpenProcess', [W.DWORD, W.BOOL, W.DWORD], W.HANDLE),
+            ('GetSystemTimeAsFileTime', [C.POINTER(W.FILETIME)], None),
+            ('GetProcessTimes', [W.HANDLE,C.POINTER(W.FILETIME),C.POINTER(W.FILETIME),C.POINTER(W.FILETIME),C.POINTER(W.FILETIME)], W.BOOL),
             ('QueryFullProcessImageNameW', [W.HANDLE, W.DWORD, W.LPWSTR, C.POINTER(W.DWORD)], W.BOOL),
             ('GlobalLock', [W.HGLOBAL], C.c_void_p), ('GlobalUnlock', [W.HGLOBAL], W.BOOL)):
             function = getattr(self.kernel, name); function.argtypes, function.restype = arguments, result
@@ -479,10 +481,10 @@ class Desktop:
         else:self.user.EnumChildWindows(parent, visit, 0)
         return rows
 
-    def settings_windows(self):
+    def settings_windows(self, include_hidden=False):
         found = []
         for root in self.windows():
-            if not self.user.IsWindowVisible(root['hwnd']):continue
+            if not include_hidden and not self.user.IsWindowVisible(root['hwnd']):continue
             candidates = [root]
             if root['class'] == 'ApplicationFrameWindow':candidates += self.windows(root['hwnd'])
             for candidate in candidates:
@@ -490,7 +492,7 @@ class Desktop:
                 if not handle:continue
                 try:
                     if Path(self.image(handle)).name.casefold() == 'systemsettings.exe':
-                        found.append(root); break
+                        found.append({**root,'application_pid':candidate['pid'],'application_hwnd':candidate['hwnd']}); break
                 finally:self.kernel.CloseHandle(handle)
         return found
 
@@ -608,7 +610,7 @@ def shell_open(desktop, executable, path, record):
     return Gui(desktop, executable, record, handle=info.process)
 
 
-def close_owned_settings_window(desktop, owned, *, timeout=10, now=time.monotonic, pause=time.sleep):
+def close_owned_settings_window(desktop, owned, *, timeout=10, now=time.monotonic, pause=time.sleep, force_close=None):
     hwnd = owned['hwnd']; attempts = 0
     def closed():
         return not desktop.user.IsWindow(hwnd) or not desktop.user.IsWindowVisible(hwnd)
@@ -628,8 +630,16 @@ def close_owned_settings_window(desktop, owned, *, timeout=10, now=time.monotoni
             raise AssertionError('owned Settings Close post failed')
         attempts += 1
         pause(.25)
-    assert closed(), 'owned Settings window did not close'
-    return {'close_attempts':attempts,'closed_only_new_window':True}
+    forced = {}
+    if not closed() and force_close is not None:
+        if desktop.pid(hwnd)!=owned['pid']:
+            if closed():return {'close_attempts':attempts,'closed_only_new_window':True,'closed_during_owner_query':True}
+            raise RuntimeError('Settings window ownership changed; refusing forced cleanup')
+        forced = force_close()
+        deadline = now() + 5
+        while now() < deadline and not closed():pause(.05)
+    if not closed():raise RuntimeError('owned Settings window did not close')
+    return {'close_attempts':attempts,'closed_only_new_window':True,**forced}
 
 
 def settings_launch(desktop, gui):
@@ -641,6 +651,9 @@ def settings_launch(desktop, gui):
         return {'status':'PASS','existing_window_reused':True,'left_open':True,
                 'shell_success_status':gui.text(gui.controls[204]),'chooser_selection_tested':False}
     before = {row['hwnd'] for row in desktop.windows()}
+    before_processes = set(desktop.settings_process_ids())
+    launched = W.FILETIME(); desktop.kernel.GetSystemTimeAsFileTime(C.byref(launched))
+    launched_at = (launched.dwHighDateTime << 32) | launched.dwLowDateTime
     gui.click(114)
     deadline = time.monotonic() + 10
     owned = None
@@ -650,12 +663,87 @@ def settings_launch(desktop, gui):
         assert len(new) < 2, 'Settings ownership ambiguous; no arbitrary window closure'
         time.sleep(.05)
     assert owned, 'Default Apps launch did not expose a uniquely new Settings window'
-    gui.wait(lambda:gui.text(gui.controls[204])=='Windows Default apps opened. Choose an application for .p files.', 'Default Apps Shell success')
-    cleanup = close_owned_settings_window(desktop, owned)
+    # UWP Settings can ignore frame-close messages on the hosted desktop.
+    # A fallback is permitted only for an exclusively new application process,
+    # never an existing Settings process or the shared ApplicationFrameHost.
+    app_pid = owned['application_pid']; app_handle = None
+    expected_image = Path(os.environ['SystemRoot'])/'ImmersiveControlPanel/SystemSettings.exe'
+    exclusive_host = os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted'
+    def validate_application(handle):
+        if app_pid in before_processes or desktop.kernel.GetProcessId(handle)!=app_pid:
+            raise RuntimeError('refusing cleanup of pre-existing or changed Settings process')
+        if canonical(desktop.image(handle))!=canonical(expected_image):
+            raise RuntimeError('unexpected Settings application image')
+        created=W.FILETIME();exited=W.FILETIME();kernel=W.FILETIME();user=W.FILETIME()
+        if not desktop.kernel.GetProcessTimes(handle,C.byref(created),C.byref(exited),C.byref(kernel),C.byref(user)):
+            raise RuntimeError('Settings creation time unavailable')
+        created_at=(created.dwHighDateTime << 32) | created.dwLowDateTime
+        if created_at < launched_at:raise RuntimeError('Settings process predates the test launch')
+        frames=[row for row in desktop.settings_windows(include_hidden=True)
+                if row['application_pid']==app_pid and row['class']==owned['class']]
+        if len(frames)!=1 or frames[0]['hwnd']!=owned['hwnd'] or frames[0]['application_hwnd']!=owned['application_hwnd']:
+            raise RuntimeError('Settings application frame ownership is ambiguous')
+        return created_at
+    created_at = None
+    if exclusive_host and app_pid not in before_processes:
+        app_handle = desktop.kernel.OpenProcess(0x101001,False,app_pid)
+        if app_handle:
+            try:created_at=validate_application(app_handle)
+            except BaseException:
+                desktop.kernel.CloseHandle(app_handle);raise
+    def force_close():
+        if not app_handle or not exclusive_host:raise RuntimeError('Settings fallback requires an exclusive hosted desktop')
+        # The retained handle names the original application process even if a
+        # numeric PID is later reused. Never open/terminate the frame's PID.
+        state=desktop.kernel.WaitForSingleObject(app_handle,0)
+        terminated=False
+        if state==258:
+            try:
+                validate_application(app_handle)
+                if desktop.kernel.TerminateProcess(app_handle,1):terminated=True
+                elif desktop.kernel.WaitForSingleObject(app_handle,0)!=0:
+                    raise RuntimeError('owned Settings process cleanup failed')
+            except BaseException:
+                # Natural shutdown may win the race with validation/termination.
+                # A signaled retained handle is sufficient here; the caller
+                # still requires the frame to disappear before reporting PASS.
+                if desktop.kernel.WaitForSingleObject(app_handle,0)!=0:raise
+        elif state!=0:raise RuntimeError('Settings process state unavailable')
+        if desktop.kernel.WaitForSingleObject(app_handle,5000)!=0:raise RuntimeError('owned Settings process cleanup timed out')
+        if desktop.user.IsWindow(owned['hwnd']) and desktop.pid(owned['hwnd'])==owned['pid']:
+            desktop.user.PostMessageW(owned['hwnd'],274,61536,0)
+        return {'forced_owned_settings_cleanup':terminated,'settings_process_cleanup_fallback':True,'application_pid':app_pid,
+                'application_image':str(expected_image),'application_pid_absent_before_launch':True,
+                'exclusive_github_hosted_desktop':True,'launch_filetime':launched_at,'application_creation_filetime':created_at,
+                'preexisting_settings_process_ids':sorted(before_processes),'shared_frame_host_terminated':False}
+    try:
+        try:
+            gui.wait(lambda:gui.text(gui.controls[204])=='Windows Default apps opened. Choose an application for .p files.', 'Default Apps Shell success')
+        finally:
+            cleanup = close_owned_settings_window(desktop, owned, force_close=force_close if app_handle else None)
+    finally:
+        if app_handle:desktop.kernel.CloseHandle(app_handle)
     return {'status':'PASS','new_window':owned,**cleanup,'chooser_selection_tested':False}
 
 
 class HelperTests(unittest.TestCase):
+    def test_settings_cleanup_fallback_runs_only_after_bounded_close_attempts(self):
+        clock=[0.0];forced=[]
+        class FakeDesktop:
+            alive=True
+            def __init__(self):self.user=self
+            def IsWindow(self,hwnd):return self.alive
+            def IsWindowVisible(self,hwnd):return self.alive
+            def pid(self,hwnd):return 123
+            def PostMessageW(self,*args):return True
+        desktop=FakeDesktop()
+        def pause(seconds):clock[0]+=seconds
+        def force():forced.append(clock[0]);desktop.alive=False;return {'forced_owned_settings_cleanup':True}
+        result=close_owned_settings_window(desktop,{'hwnd':17,'pid':123},timeout=.5,now=lambda:clock[0],pause=pause,force_close=force)
+        self.assertEqual(forced,[.5])
+        self.assertTrue(result['forced_owned_settings_cleanup'])
+        self.assertEqual(result['close_attempts'],2)
+
     def test_settings_frame_destroyed_during_owner_query_is_closed(self):
         class FakeDesktop:
             alive = True
