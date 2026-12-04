@@ -1098,10 +1098,23 @@ def run(executable, output):
         probe_source='io.println("TOGGLE-OPEN-MUST-NOT-RUN")'
         probe_path.write_bytes(probe_source.encode('utf-8'))
         probe=open_associated(probe_path,probe_source)
-        probe.wait(lambda:probe.text(probe.controls[113])=='Disable .p opening','new process startup reads enabled association')
+        probe.wait(lambda:probe.text(probe.controls[113])=='Disable .p opening','reused process reads enabled association')
+        assert probe is enable_gui,'registered open did not reuse the existing editor'
         assert 'TOGGLE-OPEN-MUST-NOT-RUN' not in probe.text(probe.controls[201]),'shell open executed source'
         report['checks']['enabled_shell_open_and_restart']={**probe.snapshot(),'caption':probe.text(probe.controls[113]),'source_not_executed':True}
         probe.close();guis.remove(probe)
+        assert not probe.record.get('forced_owned_termination'),'association probe did not close normally'
+        # A registered file open is now a tab in the owner. Closing it above
+        # closes that owner too; restart explicitly to retain the independent
+        # startup association check before continuing the toggle tests.
+        record={'route':'Popen GUI restarted after registered tab open'};report['processes'].append(record)
+        process=subprocess.Popen([str(executable),'gui'],cwd=fixture,env=os.environ.copy(),
+            startupinfo=startup,stdout=streams[-2],stderr=streams[-1])
+        enable_gui=Gui(desktop,executable,record,process=process);guis.append(enable_gui);enable_gui.ready()
+        enable_gui.wait(lambda:enable_gui.text(enable_gui.controls[113])=='Disable .p opening',
+            'restarted process startup reads enabled association')
+        report['checks']['enabled_shell_open_and_restart'].update(restarted_pid=enable_gui.pid,
+            restarted_caption=enable_gui.text(enable_gui.controls[113]),normal_close=True)
         report['checks']['disable_restores_legacy_sentinel']=gui_disable(enable_gui,sentinel)
         report['checks']['enable_again_after_disable']=gui_enable(enable_gui)
         external='txtfile'
