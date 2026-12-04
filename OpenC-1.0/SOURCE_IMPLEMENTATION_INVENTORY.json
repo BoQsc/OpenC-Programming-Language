@@ -1002,13 +1002,13 @@
       "sha256": "8c7128e2b59ba23828908f2ff39faa4ca34a0c76e825db0c675b1b685818e47e"
     },
     {
-      "bytes": 16191,
-      "canonical_lf_sha256": "f6b691e2b16fcfed664c79fd839c183ad0047e2c2ac489168b59df2ce19489fc",
+      "bytes": 16493,
+      "canonical_lf_sha256": "781a5683feafece1396ece31a50bed0e81eea1091c1f090b2aa239b70af164b8",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/bootstrap_sh28.py",
       "present": true,
-      "sha256": "f6b691e2b16fcfed664c79fd839c183ad0047e2c2ac489168b59df2ce19489fc"
+      "sha256": "781a5683feafece1396ece31a50bed0e81eea1091c1f090b2aa239b70af164b8"
     },
     {
       "bytes": 8612,
@@ -4296,13 +4296,13 @@
       "sha256": "5a1f24b2427be85d32650035747b05e14e1fee7fdcbb378cf5c42e0e25e39efc"
     },
     {
-      "bytes": 36124,
-      "canonical_lf_sha256": "f25bf75b109e7b533d5b76fbd63b9dd2ea2bbf35b4b03f12ff9a6ee4fd2e837f",
+      "bytes": 36201,
+      "canonical_lf_sha256": "f847148a03bc9e6ba40c633a43b6da835fda95c8d991a0b28f58fb714d64137e",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_gui.p",
       "present": true,
-      "sha256": "f25bf75b109e7b533d5b76fbd63b9dd2ea2bbf35b4b03f12ff9a6ee4fd2e837f"
+      "sha256": "f847148a03bc9e6ba40c633a43b6da835fda95c8d991a0b28f58fb714d64137e"
     },
     {
       "bytes": 4166,
@@ -6504,7 +6504,7 @@
   "missing": [],
   "schema": "openc.source_inventory.v2",
   "totals": {
-    "bytes": 6733139,
+    "bytes": 6733518,
     "empty": 0,
     "files": 722,
     "missing": 0

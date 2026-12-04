@@ -1,7 +1,7 @@
 """Rebuild SH-28 from the tracked seed through a minimal, pinned SH-27 bridge.
 
 All 230 bridge units come from the pinned SH-27 commit. Two pinned units receive
-explicit, count-asserted compaction/owner-arena/auto-worker-policy edits. No
+explicit, count-asserted compaction/owner-arena/worker/cache-bound edits. No
 current IrContext fields, cleanup migration or SH-28 hooks enter the bridge.
 Runtime and
 library manifest directories stay absolute in the checkout (native self-build
@@ -44,6 +44,11 @@ TRANSITION_EDITS = {
         "auto-two-workers-over-256-units",
         "if sources.length >= 4 && total_source_length >= 196608 &&",
         "if sources.length >= 4 && sources.length <= 256 && total_source_length >= 196608 &&"), (
+        "bounded-large-unit-parse-cache",
+        "    if c_backend && timings.emission_mode != 0 {\n"
+        "        parsed_source_cache = memory.alloc(",
+        "    if c_backend && timings.emission_mode != 0 && sources.length <= 256 {\n"
+        "        parsed_source_cache = memory.alloc("), (
         "cache-key-stable-owner", "    scope d_buffer_destroy(project_cache_key);",
         "    ptr byte project_cache_key_cleanup_owner = reinterpret(ptr byte, &project_cache_key);\n"
         "    scope d_buffer_destroy_owner(project_cache_key_cleanup_owner);"), (
