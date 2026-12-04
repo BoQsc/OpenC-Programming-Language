@@ -218,6 +218,23 @@ def run_shell_diagnostics(executable, explorer, desktop, output, guis, streams,
         evidence['report_path'] = str(report_path)
         capture('save_initial_evidence', persist)
 
+        # Repeat on the same loaded process before creating another GUI or
+        # invoking the native baseline. This isolates initial Explorer view
+        # readiness from executable, launch route and token differences.
+        retry = {'qualification_complete': False, 'selected': None}
+        evidence['same_gui_retry'] = retry
+        failed_gui.click(111)
+        retry_started = time.monotonic()
+        retry_deadline = retry_started + 5.0
+        while time.monotonic() < retry_deadline:
+            retry['selected'] = explorer.selected(path)
+            if retry['selected']:
+                break
+            time.sleep(.05)
+        retry['selection_observed'] = bool(retry['selected'])
+        retry['elapsed_seconds'] = time.monotonic() - retry_started
+        gui_snapshot(failed_gui, retry, 'snapshot')
+
         # Reuse the loaded verifier when it is running as __main__. Otherwise
         # import locally: importing this sidecar during verifier startup is safe.
         verifier = sys.modules.get(type(failed_gui).__module__)

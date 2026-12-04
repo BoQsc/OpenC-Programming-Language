@@ -296,7 +296,9 @@ try {
       if ($request.action -eq 'close' -and $hwnd -eq [long]$request.hwnd -and $inside) { $window.Quit(); continue }
       $selected = @()
       if ($inside) { foreach ($item in @($window.Document.SelectedItems())) { $selected += [string]$item.Path } }
-      $result += @{ hwnd=$hwnd; test_folder=$(if ($inside) {$folder} else {$null}); selected=$selected; busy=[bool]$window.Busy; item_count=$(if ($inside) {$window.Document.Folder.Items().Count} else {$null}) }
+      $ready = $null
+      try { $ready = [int]$window.ReadyState } catch { }
+      $result += @{ hwnd=$hwnd; test_folder=$(if ($inside) {$folder} else {$null}); selected=$selected; busy=[bool]$window.Busy; ready_state=$ready; item_count=$(if ($inside) {$window.Document.Folder.Items().Count} else {$null}) }
     } catch { }
   }
   ConvertTo-Json -InputObject @{status='PASS';windows=$result} -Depth 5 -Compress
