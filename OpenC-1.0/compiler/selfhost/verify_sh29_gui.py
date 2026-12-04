@@ -24,6 +24,7 @@ class Windows:
             'EnumWindows':([self.callback,W.LPARAM],W.BOOL),
             'GetWindowThreadProcessId':([W.HWND,C.POINTER(W.DWORD)],W.DWORD),
             'GetClassNameW':([W.HWND,W.LPWSTR,C.c_int],C.c_int),
+            'GetWindowTextW':([W.HWND,W.LPWSTR,C.c_int],C.c_int),
             'GetDlgItem':([W.HWND,C.c_int],W.HWND),
             'IsWindowVisible':([W.HWND],W.BOOL),
             'IsWindow':([W.HWND],W.BOOL),
@@ -117,15 +118,21 @@ class Windows:
             if identity['pid'] in pids and self.owns(window):
                 try:
                     name=C.create_unicode_buffer(128);self.user.GetClassNameW(window,name,128)
-                    found.append({**identity,'class':name.value,'title':self.text(window)})
+                    # Root captions are maintained by Windows. Do not send
+                    # WM_GETTEXT to every owned thread's auxiliary/IME window:
+                    # those can exist without servicing application messages.
+                    # Control contents still use the strict message route.
+                    title=C.create_unicode_buffer(4096)
+                    self.user.GetWindowTextW(window,title,len(title))
+                    found.append({**identity,'class':name.value,'title':title.value})
                 except BaseException as error:
-                    # A discovered owned window may disappear before WM_GETTEXT.
+                    # A discovered owned window may disappear during discovery.
                     # An owned, live window's API failures remain fatal.
                     if self.owns(window):errors.append(error)
             return True
         assert self.user.EnumWindows(visit,0)
         if errors:raise errors[0]
-        self.owner.record['last_discovery']={'job_pids':pids,'windows':found}
+        self.owner.record['last_discovery']={'job_pids':pids,'windows':found,'caption_method':'GetWindowTextW'}
         return found
 
     def wait(self,predicate,description,timeout=5):

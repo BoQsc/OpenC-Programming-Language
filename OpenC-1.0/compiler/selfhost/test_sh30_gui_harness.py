@@ -40,6 +40,28 @@ class CommandQueue:
 
 
 class CommandTests(unittest.TestCase):
+    def test_discovery_reads_captions_without_messaging_auxiliary_threads(self):
+        from verify_sh29_gui import Windows
+        native=Windows.__new__(Windows)
+        native.owner=Mock(record={})
+        native.callback=lambda function:function
+        native.job_pids=lambda:[123]
+        native.identity=lambda hwnd:{'hwnd':hwnd,'pid':123,'thread':42,'is_window':True}
+        native.owns=lambda hwnd:True
+        native.message=Mock(side_effect=AssertionError('auxiliary thread need not pump messages'))
+        native.text=Mock(side_effect=AssertionError('discovery must not query control contents'))
+        class User:
+            def EnumWindows(self,visit,_):
+                visit(17,0);visit(18,0);return True
+            def GetClassNameW(self,hwnd,data,size):
+                data.value='IME' if hwnd==17 else 'OpenC.SH28.Workbench.v1';return len(data.value)
+            def GetWindowTextW(self,hwnd,data,size):
+                data.value='Default IME' if hwnd==17 else 'OpenC - hello.p';return len(data.value)
+        native.user=User()
+        self.assertEqual(native.find(False)[0]['hwnd'],18)
+        native.message.assert_not_called();native.text.assert_not_called()
+        self.assertEqual(native.owner.record['last_discovery']['caption_method'],'GetWindowTextW')
+
     def test_old_sleep_and_status_can_overwrite_a_queued_command(self):
         queue=CommandQueue()
         queue.write(":browse A");queue.enter()
