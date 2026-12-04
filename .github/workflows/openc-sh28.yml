@@ -1,4 +1,5 @@
-name: OpenC SH-28 complete final-source matrix
+name: OpenC complete qualification (SH-28 / SH-29)
+run-name: OpenC ${{ inputs.milestone || 'SH-28' }} complete qualification
 
 on:
   push:
