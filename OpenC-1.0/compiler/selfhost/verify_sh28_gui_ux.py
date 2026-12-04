@@ -12,6 +12,7 @@ import subprocess
 import time
 
 from verify_sh28_workbench_metrics import configure_utf8_output
+from verify_sh28_workbench_gui import gui_startup, post_owned_button
 
 
 def main():
@@ -19,32 +20,41 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--quiet-startup",action="store_true",default=None,help="start minimized without activation (local default; hosted Actions defaults to shown without activation)")
     args=parser.parse_args()
     exe=args.executable.resolve(strict=True);dest=args.output.resolve();dest.mkdir(parents=True)
     report={"status":"FAIL","executable":str(exe),"sha256":hashlib.sha256(exe.read_bytes()).hexdigest(),
-            "input":"owned control messages only; SW_SHOWNOACTIVATE startup",
-            "foreground_activation_calls":False,"cursor_calls":False,"checks":{}}
+            "input":"owned control messages only",
+            "foreground_activation_calls":False,"cursor_calls":False,"checks":{},"actions":[]}
     user=C.WinDLL("user32",use_last_error=True)
     callback=C.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
     user.EnumWindows.argtypes=[callback,W.LPARAM]
     user.GetWindowThreadProcessId.argtypes=[W.HWND,C.POINTER(W.DWORD)]
     user.GetClassNameW.argtypes=[W.HWND,W.LPWSTR,C.c_int]
     user.GetDlgItem.argtypes=[W.HWND,C.c_int];user.GetDlgItem.restype=W.HWND
-    user.SendMessageW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM];user.SendMessageW.restype=W.LPARAM
+    user.SendMessageTimeoutW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM,W.UINT,W.UINT,C.POINTER(C.c_size_t)]
+    user.SendMessageTimeoutW.restype=W.LPARAM
     user.PostMessageW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM]
     user.GetWindowRect.argtypes=[W.HWND,C.POINTER(W.RECT)]
     user.MoveWindow.argtypes=[W.HWND,C.c_int,C.c_int,C.c_int,C.c_int,W.BOOL]
     user.IsWindowVisible.argtypes=[W.HWND]
-    startup=subprocess.STARTUPINFO();startup.dwFlags=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=4
+    user.IsWindowEnabled.argtypes=[W.HWND];user.IsIconic.argtypes=[W.HWND]
+    user.GetAncestor.argtypes=[W.HWND,W.UINT];user.GetAncestor.restype=W.HWND
+    startup=gui_startup(args.quiet_startup)
+    report["startup_show_window"]=startup.wShowWindow
     environment=os.environ.copy();scratch_home=dest/"localappdata-世界";scratch_home.mkdir()
     environment["LOCALAPPDATA"]=str(scratch_home)
     report["private_localappdata"]=str(scratch_home)
-    process=subprocess.Popen([str(exe),"gui"],cwd=dest,startupinfo=startup,env=environment,
+    process=subprocess.Popen([str(exe),"gui"],cwd=dest,startupinfo=startup,env=environment,creationflags=subprocess.CREATE_NO_WINDOW,
         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     window=0;editor=terminal=guide=status=0
+    def message(hwnd,number,first=0,second=0):
+        result=C.c_size_t()
+        assert user.SendMessageTimeoutW(hwnd,number,first,second,2,1000,C.byref(result)),("Owned GUI message timed out",hwnd,number)
+        return result.value
     def text(hwnd):
         data=C.create_unicode_buffer(1048578)
-        user.SendMessageW(hwnd,13,len(data),C.addressof(data))
+        message(hwnd,13,len(data),C.addressof(data))
         return data.value.replace("\r\n","\n")
     def windows():
         found=[]
@@ -64,12 +74,16 @@ def main():
             dialogs=[hwnd for hwnd,name in windows() if name=="#32770" and user.IsWindowVisible(hwnd)]
             assert allow_dialog or not dialogs,("Unexpected modal dialog",what,dialogs)
             time.sleep(.001)
+        report["failure_wait"]={"condition":what,"owner_enabled":bool(user.IsWindowEnabled(window)),
+            "windows":[{"hwnd":hwnd,"class":name,"visible":bool(user.IsWindowVisible(hwnd)),
+                        "minimized":bool(user.IsIconic(hwnd))} for hwnd,name in windows()]}
         raise AssertionError("Timed out: "+what)
     def write(source):
         data=C.create_unicode_buffer(source.replace("\n","\r\n"))
-        user.SendMessageW(editor,12,0,C.addressof(data));user.SendMessageW(editor,185,1,0)
+        message(editor,12,0,C.addressof(data));message(editor,185,1,0)
     def action(control):
-        assert user.PostMessageW(window,273,control,0)
+        record={};report["actions"].append(record)
+        post_owned_button(user,window,control,process.pid,record)
     try:
         def find():
             nonlocal window
@@ -112,14 +126,26 @@ def main():
             for hwnd,name in windows():
                 if name=="#32770" and user.IsWindowVisible(hwnd):dialog=hwnd;return True
             return False
-        action(110);wait(find_save_dialog,"explicit Save As dialog",allow_dialog=True)
+        save_record={"status":"FAIL","deadline_seconds":5,"observations":[]}
+        report["checks"]["save_as"]=save_record
+        def observe_save_dialog():
+            rows=windows()
+            state={"owner_enabled":bool(user.IsWindowEnabled(window)),
+                "windows":[{"hwnd":hwnd,"class":name,"visible":bool(user.IsWindowVisible(hwnd))} for hwnd,name in rows]}
+            if not save_record["observations"] or state!=save_record["observations"][-1]:
+                save_record["observations"].append(state)
+            return find_save_dialog()
+        started=time.monotonic()
+        action(110)
+        try:wait(observe_save_dialog,"explicit Save As dialog",allow_dialog=True)
+        finally:save_record["dialog_elapsed_seconds"]=time.monotonic()-started
         dialog_title=text(dialog)
         assert user.PostMessageW(dialog,273,2,0) # IDCANCEL on this owned dialog
         wait(lambda:not any(hwnd==dialog and user.IsWindowVisible(hwnd) for hwnd,_ in windows()),
              "Save As cancellation",allow_dialog=True)
         assert text(editor)==source and "Scratch (autosaved)" in text(window)
-        report["checks"]["save_as"]={"explicit_dialog_after_autosave":True,"caption":dialog_title,
-            "cancel_preserved_source":True}
+        save_record.update(status="PASS",explicit_dialog_after_autosave=True,caption=dialog_title,
+            cancel_preserved_source=True)
 
         write('i32 main() { while true {} return 0; }\n');action(107)
         wait(lambda:text(guide).startswith("Running -"),"running state")
@@ -150,11 +176,15 @@ def main():
         assert process.returncode==0
         report["status"]="PASS"
     finally:
-        if window and process.poll() is None:
-            report["last_controls"]={"editor":text(editor),"terminal":text(terminal),
-                "status":text(status),"guide":text(guide),"title":text(window)}
-        if process.poll() is None:process.kill();process.wait(timeout=5)
-        (dest/"gui-ux.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+        try:
+            if window and process.poll() is None:
+                try:
+                    report["last_controls"]={"editor":text(editor),"terminal":text(terminal),
+                        "status":text(status),"guide":text(guide),"title":text(window)}
+                except AssertionError as error:report["last_controls_error"]=str(error)
+        finally:
+            if process.poll() is None:process.kill();process.wait(timeout=5)
+            (dest/"gui-ux.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print("PASS GUI UX: welcome, visible Run/Stop/Save As, autosaved script Run, Stop, persistent errors, recovery")
 
 

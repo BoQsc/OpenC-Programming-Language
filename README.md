@@ -2,10 +2,14 @@
 
 OpenC is a safe-by-default systems programming language with a self-hosted compiler, standard library, and executable conformance suite.
 
-Start with the [developer reference](OpenC-1.0/docs/REFERENCE.md) and
-[capability map](OpenC-1.0/docs/CAPABILITIES.md). They expose the language,
-libraries, tools, supported target, and execution-mode boundaries before the
-learning material.
+1. [Full developer reference](OpenC-1.0/docs/REFERENCE.md) — language, libraries,
+   tools, [Foundations](OpenC-1.0/docs/FOUNDATIONS.md) and
+   [Engineering practices](OpenC-1.0/docs/ENGINEERING_PRACTICES.md).
+2. [Practical guide](OpenC-1.0/docs/PRACTICAL_GUIDE.md) — runnable native, script
+   and eval tasks through all eight canonical examples.
+
+Use the [capability map](OpenC-1.0/docs/CAPABILITIES.md) for the supported target,
+bundled interfaces and execution-mode boundaries.
 
 The canonical development tree is [`OpenC-1.0/`](OpenC-1.0/). The compiler and
 tooling release is [1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0), completing SH-29;

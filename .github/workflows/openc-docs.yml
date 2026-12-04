@@ -16,6 +16,8 @@ on:
       - OpenC-1.0/scripts/generate_api_reference.py
       - OpenC-1.0/scripts/check_reference_docs.py
       - OpenC-1.0/scripts/*sh29*.py
+      - OpenC-1.0/scripts/*sh30*.py
+      - OpenC-1.0/docs/sh30/**
       - OpenC-1.0/scripts/refresh_reference.py
       - OpenC-1.0/docs/reference/**
       - OpenC-1.0/docs/sh29_examples/**
@@ -35,6 +37,8 @@ on:
       - OpenC-1.0/scripts/generate_api_reference.py
       - OpenC-1.0/scripts/check_reference_docs.py
       - OpenC-1.0/scripts/*sh29*.py
+      - OpenC-1.0/scripts/*sh30*.py
+      - OpenC-1.0/docs/sh30/**
       - OpenC-1.0/scripts/refresh_reference.py
       - OpenC-1.0/docs/reference/**
       - OpenC-1.0/docs/sh29_examples/**
@@ -69,3 +73,5 @@ jobs:
         run: python OpenC-1.0/scripts/refresh_reference.py --check
       - name: Prove source changes invalidate generated resources
         run: python OpenC-1.0/scripts/test_sh29_reference_generation.py
+      - name: Prove shared guide sources and results cannot drift
+        run: python OpenC-1.0/scripts/test_sh30_reference_generation.py

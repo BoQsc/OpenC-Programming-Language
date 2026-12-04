@@ -74,7 +74,6 @@ limits and ordinary I/O errors; no numeric status-code portability is implied.
 This page describes the checked-in API and its contracts; it is not an
 execution-verification claim for every call or provider.
 
-<!-- SH29-HOSTED-CONTRACTS -->
 
 Direct API lookup
 

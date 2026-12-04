@@ -1,4 +1,4 @@
-openc.native_release_plan.v1	1	2320
+openc.native_release_plan.v1	1	2340
 compiler/selfhost/SH25_WINDOWS_1_0_FINALIZATION_PLAN.md
 compiler/selfhost/SH25_COMPLETION_EVIDENCE.md
 compiler/selfhost/SH26_COMPLETION_EVIDENCE.md
@@ -2319,3 +2319,23 @@ compiler/selfhost/source/sh28_content_data_98.p
 compiler/selfhost/source/sh28_content_data_99.p
 compiler/selfhost/probe_sh29_shell.py
 compiler/selfhost/source/sh28_shell_view.p
+compiler/selfhost/test_sh30_gui_harness.py
+compiler/selfhost/verify_sh30_examples.py
+compiler/selfhost/verify_sh30_final.py
+compiler/selfhost/verify_sh30_navigation.py
+docs/ENGINEERING_PRACTICES.md
+docs/FOUNDATIONS.md
+docs/PRACTICAL_GUIDE.md
+docs/SH30_QUALIFICATION.md
+docs/reference/sh29/resources/topics/engineering-practices.txt
+docs/reference/sh29/resources/topics/foundations.txt
+docs/reference/sh29/resources/topics/practical-guide.txt
+docs/reference/sh30_guides.json
+docs/sh30/authoring/ENGINEERING_PRACTICES.md.in
+docs/sh30/authoring/FOUNDATIONS.md.in
+docs/sh30/authoring/PRACTICAL_GUIDE.md.in
+scripts/generate_sh30_guides.py
+scripts/test_sh30_reference_generation.py
+compiler/selfhost/source/sh28_content_data_101.p
+compiler/selfhost/source/sh28_content_data_102.p
+compiler/selfhost/source/sh28_content_data_103.p

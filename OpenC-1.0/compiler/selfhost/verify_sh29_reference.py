@@ -79,7 +79,10 @@ class OwnedProcess:
                 inherited.append(_winapi.DuplicateHandle(current,msvcrt.get_osfhandle(stream.fileno()),current,0,True,_winapi.DUPLICATE_SAME_ACCESS))
             startup=subprocess.STARTUPINFO()
             startup.dwFlags=subprocess.STARTF_USESTDHANDLES|subprocess.STARTF_USESHOWWINDOW
-            startup.wShowWindow=4 # SW_SHOWNOACTIVATE; no activation/cursor API.
+            # Keep development checks off the user's desktop. Hosted runners
+            # have no interactive user; layout/dialog qualification runs there.
+            startup.wShowWindow=4 if os.environ.get('GITHUB_ACTIONS')=='true' else 7
+            # SW_SHOWNOACTIVATE / SW_SHOWMINNOACTIVE; no activation/cursor API.
             startup.hStdInput,startup.hStdOutput,startup.hStdError=inherited
             startup.lpAttributeList={'handle_list':inherited}
             self.handle,thread,self.pid,_=_winapi.CreateProcess(None,subprocess.list2cmdline(self.command),

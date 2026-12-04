@@ -53,7 +53,6 @@ extra limit/measurement parameters are not public run overloads.
 This page describes the checked-in API and its contracts; it is not an
 execution-verification claim for every call or provider.
 
-<!-- SH29-HOSTED-CONTRACTS -->
 
 Direct API lookup
 

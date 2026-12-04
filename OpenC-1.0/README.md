@@ -9,17 +9,20 @@ and workbench releases have their own versions.
 
 Start by looking up what you need:
 
-1. [Capabilities and availability](docs/CAPABILITIES.md) — what is supported,
+1. [Full developer reference](docs/REFERENCE.md) — Core rules and grammar,
+   library contracts, diagnostics, tools and project formats, plus
+   [Foundations](docs/FOUNDATIONS.md) and
+   [Engineering practices](docs/ENGINEERING_PRACTICES.md).
+2. [Practical guide](docs/PRACTICAL_GUIDE.md) — friendly runnable tasks through
+   all eight canonical examples: native programs, a two-module file report,
+   cleanup, scripts, eval and a bounded Windows UI example.
+3. [Capabilities and availability](docs/CAPABILITIES.md) — what is supported,
    which libraries are bundled, mode/platform limits, and preview differences.
-2. [Developer reference](docs/REFERENCE.md) — full Core rules and grammar,
-   library declarations/contracts, diagnostics, tools and project formats.
-3. [Public API declaration catalog](docs/reference/API_CATALOG.md) — generated
+4. [Public API declaration catalog](docs/reference/API_CATALOG.md) — generated
    from the actual library module sources, preserving overloads and types.
-4. [Runnable examples and recipes](docs/sh29_examples/README.md) — canonical
+5. [Runnable examples and recipes](docs/sh29_examples/README.md) — canonical
    programs with expected results and failure cases; also see
    [maintained programs](programs/README.md).
-5. [Build a useful program](docs/DEVELOPER_GUIDE.md) — a guided two-module
-   file-report tool, followed by scripts and a Windows UI example.
 
 An experienced developer can use the reference directly without entering a
 beginner course. The [SH-29 documentation plan](docs/DEVELOPER_REFERENCE_PLAN.md)

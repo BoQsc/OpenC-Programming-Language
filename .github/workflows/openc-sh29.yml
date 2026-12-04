@@ -14,12 +14,21 @@ on:
       - .github/workflows/openc-sh29.yml
   workflow_dispatch:
     inputs:
+      milestone:
+        description: Complete qualification matrix
+        type: choice
+        options: [SH-29, SH-30]
+        default: SH-29
       shell_diagnostic:
         description: Developer Shell diagnostics only; does not qualify SH-29
         type: boolean
         default: false
   workflow_call:
     inputs:
+      milestone:
+        type: string
+        required: false
+        default: SH-29
       shell_diagnostic:
         type: boolean
         required: false
@@ -33,7 +42,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  learning:
+    name: SH-30 complete qualification
+    if: inputs.milestone == 'SH-30'
+    uses: ./.github/workflows/openc-sh30.yml
   qualification:
+    if: inputs.milestone != 'SH-30'
     name: ${{ inputs.shell_diagnostic && 'Shell diagnostics only' || 'qualification' }}
     runs-on: windows-2025
     timeout-minutes: 90

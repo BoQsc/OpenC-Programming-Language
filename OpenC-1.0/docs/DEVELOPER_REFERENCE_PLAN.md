@@ -8,6 +8,13 @@ The [qualification record](../VERIFICATION_STATUS.md) identifies the exact binar
 and retained 1.1.0 labels. Later documentation edits do not inherit qualification.
 The work order and maintenance requirements below remain applicable.
 
+SH-30 extends these requirements with [two reading paths](SH30_QUALIFICATION.md):
+[Full Reference](REFERENCE.md) first and [Practical Guide](PRACTICAL_GUIDE.md)
+beside it. The generated guides share canonical sources/results with the
+Foundations and Engineering Practices reference. The priorities below describe
+the SH-29 work order; SH-30's navigation order is Full Reference, then Practical
+Guide, with capability boundaries available from both.
+
 ## Priority and entry points
 
 The first audience includes proficient developers deciding what OpenC can do

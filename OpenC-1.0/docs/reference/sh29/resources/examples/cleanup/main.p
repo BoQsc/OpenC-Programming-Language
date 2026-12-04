@@ -3,7 +3,7 @@ import system.io;
 import system.process;
 
 status write_checked(text path, bool cancel) {
-    file.File output;
+    File output;
     status opened = file.open_write(path, true, out output);
     if !opened.ok { return opened; }
     // Registered only after open succeeded. Runs on either return below.

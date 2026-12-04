@@ -13,6 +13,26 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def content_project(root: Path, check: bool) -> list[str]:
+    """Keep generated resource units in the same canonical project as the build.
+
+    The bundle manifest is the authority; unrelated source ordering is retained.
+    """
+    bundle=json.loads((root/'compiler/selfhost/sh28_content_manifest.json').read_text(encoding='utf-8'))
+    expected=[f"source/sh28_content_data_{row['id']:02d}.p" for row in bundle['resources']]
+    project_path=root/'compiler/selfhost/openc.project.json'
+    project=json.loads(project_path.read_text(encoding='utf-8'))
+    members=project['modules']['openc.selfhost.main']
+    observed=[p for p in members if p.startswith('source/sh28_content_data_')]
+    if observed==expected:return []
+    if check:return ['compiler/selfhost/openc.project.json: generated content membership/order']
+    first=next((i for i,p in enumerate(members) if p.startswith('source/sh28_content_data_')),len(members))
+    retained=[p for p in members if not p.startswith('source/sh28_content_data_')]
+    project['modules']['openc.selfhost.main']=retained[:first]+expected+retained[first:]
+    project_path.write_text(json.dumps(project,indent=2)+'\n',encoding='utf-8',newline='\n')
+    return []
+
+
 def required_paths(root: Path) -> dict[str, set[str]]:
     groups: dict[str, set[str]] = {"compiler_selfhost": set(), "tools_python": set(),
                                    "demos": set(), "required_non_source": set()}
@@ -21,10 +41,12 @@ def required_paths(root: Path) -> dict[str, set[str]]:
         ("tools_python", "compiler/selfhost/*sh29*.py"),
         ("tools_python", "scripts/*sh29*.py"),
         ("tools_python", "scripts/*reference*.py"),
+        ("tools_python", "scripts/*sh30*.py"),
+        ("tools_python", "compiler/selfhost/*sh30*.py"),
     )
     for group, pattern in patterns:
         groups[group].update(p.relative_to(root).as_posix() for p in root.glob(pattern) if p.is_file())
-    for folder in ("docs/reference", "docs/sh29_examples"):
+    for folder in ("docs/reference", "docs/sh29_examples", "docs/sh30"):
         for path in (root / folder).rglob("*"):
             if path.is_file() and "__pycache__" not in path.parts:
                 group = "demos" if path.suffix == ".p" else "required_non_source"
@@ -41,6 +63,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
+    project_stale=content_project(root,args.check)
     groups = required_paths(root)
     contract_path = root / "SOURCE_COMPLETENESS_CONTRACT.json"
     contract = json.loads(contract_path.read_text(encoding="utf-8"))
@@ -56,8 +79,9 @@ def main() -> int:
             missing.update(members - registered_source)
     empty = sorted(p for p in required if not (root / p).is_file() or not (root / p).stat().st_size)
     if args.check:
-        report = {"status": "FAIL" if missing or empty else "PASS", "required_paths": len(required),
+        report = {"status": "FAIL" if missing or empty or project_stale else "PASS", "required_paths": len(required),
                   "missing_registration": sorted(missing), "missing_or_empty": empty,
+                  "stale_project_registration":project_stale,
                   "runtime_qualification": False}
         print(json.dumps(report, indent=2))
         return int(bool(missing or empty))

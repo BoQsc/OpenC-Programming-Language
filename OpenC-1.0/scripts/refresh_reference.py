@@ -11,6 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = (
+    "scripts/generate_sh30_guides.py",
     "scripts/generate_api_reference.py",
     "scripts/generate_sh29_reference.py",
     "compiler/selfhost/sh28_generate_content.py",
@@ -27,6 +28,21 @@ def main():
         result = subprocess.run(command, cwd=ROOT, check=False)
         if result.returncode:
             print("Reference pipeline stopped: " + relative, file=sys.stderr)
+            return result.returncode
+    # A new packed resource adds a compiler source unit. Register that unit,
+    # then refresh reference identities that include the canonical project.
+    # The second registration records final generated-source hashes. Check
+    # mode stays read-only and rejects missing membership rather than fixing it.
+    registration = "compiler/selfhost/register_sh29_sources.py"
+    followup = (registration,) if args.check else (
+        registration, "scripts/generate_sh29_reference.py",
+        "compiler/selfhost/sh28_generate_content.py", registration)
+    for relative in followup:
+        command = [sys.executable, "-B", str(ROOT / relative)]
+        if args.check: command.append("--check")
+        result = subprocess.run(command, cwd=ROOT, check=False)
+        if result.returncode:
+            print("Reference registration stopped: " + relative, file=sys.stderr)
             return result.returncode
     print("Reference pipeline: " + ("CHECK PASS" if args.check else "REFRESHED"))
     return 0

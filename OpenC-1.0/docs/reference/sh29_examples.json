@@ -339,10 +339,10 @@
           "virtual_path": "@openc/docs/examples/report/input.txt"
         },
         {
-          "decoded_bytes": 1592,
+          "decoded_bytes": 1587,
           "origin": "docs/sh29_examples/report/main.p",
           "relative_path": "main.p",
-          "sha256": "6cb7bbcfab24db032d786aaccafd30d3239236f9abf172e513711c2729b95121",
+          "sha256": "2f6fb597efaa5623edb2e7be68d64db97592f4f4caf9498f5a157565e0d5ece8",
           "virtual_path": "@openc/docs/examples/report/main.p"
         },
         {
@@ -458,10 +458,10 @@
       "expected_stdout": "committed; handle closed\n",
       "files": [
         {
-          "decoded_bytes": 1448,
+          "decoded_bytes": 1443,
           "origin": "docs/sh29_examples/cleanup/main.p",
           "relative_path": "main.p",
-          "sha256": "d34447a169e2b0c19ccee1fae1af402b98661d5ffbcdf01e5ecf02bcb3c2dfc1",
+          "sha256": "6e170b8d101c7ca72d9c2ebdcaf14be50037785d4be816d1362f130e6b593655",
           "virtual_path": "@openc/docs/examples/cleanup/main.p"
         },
         {

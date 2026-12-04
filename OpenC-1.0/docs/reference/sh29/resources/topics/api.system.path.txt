@@ -57,7 +57,6 @@ Empty input normally normalizes to ..
 This page describes the checked-in API and its contracts; it is not an
 execution-verification claim for every call or provider.
 
-<!-- SH29-HOSTED-CONTRACTS -->
 
 Direct API lookup
 

@@ -1,0 +1,964 @@
+Practical guide
+===============
+Source: docs/PRACTICAL_GUIDE.md
+
+OpenC practical guide
+
+Start with the full developer reference [[reference]] when you need a rule,
+library operation or tool option. This guide takes the other route: run a
+complete task, inspect its source, then change it with a known result to compare.
+Keep Foundations [[foundations]] and Engineering practices [[engineering-practices]]
+beside you for explanations of types, modules, ownership and failure policy.
+
+The examples target Windows x86-64 Hosted. Native programs, scripts and eval
+are distinct execution paths. The capability map [[capabilities]] separates
+bundled interfaces, repository interfaces and mode/platform limits. These pages
+do not establish a new release qualification; use the
+qualification record (../VERIFICATION_STATUS.md) for the exact released binary.
+
+1. Open and run your first example
+
+In the graphical workbench:
+
+1. Open Reference (F1). The reference reader preserves your editor buffer.
+2. Enter example.hello in the search field and choose Search / Go.
+3. On that exact example topic, choose Open example. OpenC copies the
+   complete example into a fresh scratch directory and opens its entry file
+   in a separate editor. Opening it does not execute it.
+4. Choose Run (F5) in the new editor. This hello source has main and its
+   project, so it follows the native build-and-run path. Read program output
+   and any compiler diagnostics in the output area.
+
+Use the exact topic ID above: a general search for hello can return several
+pages. Open example needs an example topic. Other tasks below use
+example.arguments, example.unicode, example.report, example.cleanup,
+example.script, example.eval and example.window. Eval is an expression
+resource; use the eval command described below rather than assuming every
+opened .p file is a native program. See the
+workbench workflow [[workbench]] for navigation and
+scratch persistence.
+
+For a terminal workflow, export a complete editable copy to a new directory:
+
+
+openc docs --export-example hello C:\Projects\hello-lesson
+Set-Location C:\Projects\hello-lesson
+openc build --project=openc.project.json --output=hello.exe
+if ($LASTEXITCODE -eq 0) { ./hello.exe }
+$LASTEXITCODE
+
+
+The destination must not already exist. Create its parent directory first if
+needed. These commands assume openc is on PATH; otherwise invoke its full
+path with PowerShell's call operator, such as & 'C:\tools\openc.exe'.
+Run the executable only after a successful build so an older executable cannot
+masquerade as the result of a failed edit. Inspect $LASTEXITCODE immediately
+after the command you are checking.
+
+Here is the whole hello source (sh29_examples/hello/main.p), paired with the
+manifest's exact expected results:
+
+Canonical source: hello/main.p (sh29_examples/hello/main.p)
+
+
+import system.io;
+
+i32 main() {
+    io.println("Hello, 世界🙂!");
+    return 0;
+}
+
+
+Expected cases from the shared example manifest (execution is verified separately).
+
+hello/unicode-greeting
+
+Arguments: []. Exit: 0.
+
+Standard output:
+
+Hello, 世界🙂!
+
+
+Standard error: empty.
+
+i32 main() is the native entry point; its return value is the program exit
+code. import system.io; declares the module dependency, and io.println
+writes text followed by a newline. Source and redirected text output are UTF-8;
+terminal fonts can still affect how characters look.
+
+2. Choose the execution path for the task
+
+| Task | Command shape | Source and result |
+| --- | --- | --- |
+| Build an independent executable | openc build --project=PROJECT --output=APP.exe | Native functions including i32 main(); Windows x64 executable |
+| Run a native project while editing | openc run --project=PROJECT -- ARGS | Builds, launches after success, waits and returns the program exit code |
+| Run a short automation task | openc script task.p -- ARGS | Top-level statements and declarations in a bounded evaluator |
+| Calculate an expression | openc eval EXPRESSION | Expression text as one command argument; prints the value |
+| Explore over several cells | openc repl | Persistent evaluator session; earlier external effects remain |
+
+Use a project for multiple user modules. The single-file native shortcut
+registers bundled modules but does not discover arbitrary neighbouring user
+sources. The examples' native project files map @openc/ library paths to
+embedded resources; they do not require a separate standard-library directory
+beside a copied compiler. This does not make all repository modules available
+or every declaration executable in every mode.
+
+The evaluator has finite source, value, output and instruction limits. A script
+is not an unrestricted native application. General callbacks and first-class
+function values are outside Native 1.0; Linux, ARM and freestanding targets are
+not established by these Windows examples. Consult the
+tool reference [[tooling]] before adding command options.
+
+For the remaining CLI lessons, use a disposable copy of
+the complete examples (sh29_examples/README.md) and begin in its
+docs/sh29_examples directory. Each command below identifies its subdirectory.
+An exported individual example instead starts directly in that subdirectory.
+
+3. Accept an argument and explain mistakes
+
+From the examples directory:
+
+
+Push-Location arguments
+openc run --project=openc.project.json -- 'Ada 世界🙂'
+$LASTEXITCODE
+openc run --project=openc.project.json
+$LASTEXITCODE
+Pop-Location
+
+
+Canonical source: arguments/main.p (sh29_examples/arguments/main.p)
+
+
+import system.io;
+import system.process;
+
+i32 main() {
+    if process.argument_count() != 1 {
+        io.println("usage: greet NAME");
+        return 2;
+    }
+    io.print("Hello, ");
+    io.print(process.argument(0));
+    io.println("!");
+    return 0;
+}
+
+
+Expected cases from the shared example manifest (execution is verified separately).
+
+arguments/name
+
+Arguments: ["Ada 世界🙂"]. Exit: 0.
+
+Standard output:
+
+Hello, Ada 世界🙂!
+
+
+Standard error: empty.
+
+arguments/missing-name
+
+Arguments: []. Exit: 2.
+
+Standard output:
+
+usage: greet NAME
+
+
+Standard error: empty.
+
+arguments/extra-name
+
+Arguments: ["Ada", "Grace"]. Exit: 2.
+
+Standard output:
+
+usage: greet NAME
+
+
+Standard error: empty.
+
+process.argument_count() excludes the executable name; index zero is the
+first user argument. Check the count before accessing an argument. Quotes keep
+a name containing spaces in one argument. With openc run, put program
+arguments after --. With a built executable, pass them directly: the compiler's
+separator is not part of the executable's argument syntax.
+
+The missing-name and extra-name cases are intentional usage failures. An
+expected nonzero program exit is different from a compiler failure. This
+example reports usage on stdout; the case block records that choice precisely
+rather than assuming every error message goes to stderr.
+
+4. Count text without confusing scalars and bytes
+
+
+Push-Location unicode
+openc run --project=openc.project.json
+$LASTEXITCODE
+Pop-Location
+
+
+Canonical source: unicode/main.p (sh29_examples/unicode/main.p)
+
+
+import system.io;
+import system.text;
+
+i32 main() {
+    text greeting = "世界🙂";
+    io.println(greeting);
+    io.print("scalars=");
+    io.print(text.length(greeting));
+    io.print(" bytes=");
+    io.print(text.byte_length(greeting));
+    io.println("");
+
+    // This spelling contains e followed by a combining acute accent.
+    text accented = "é";
+    io.print("combining scalars=");
+    io.print(text.length(accented));
+    io.print(" bytes=");
+    io.print(text.byte_length(accented));
+    io.println("");
+
+    u32 scalar;
+    status beyond_end = text.scalar_at(greeting, 3, out scalar);
+    if beyond_end.ok { return 1; }
+    // scalar is not read: the failing out operation did not produce it.
+    io.println("out-of-range handled");
+    return 0;
+}
+
+
+Expected cases from the shared example manifest (execution is verified separately).
+
+unicode/length-and-bounds
+
+Arguments: []. Exit: 0.
+
+Standard output:
+
+世界🙂
+scalars=3 bytes=10
+combining scalars=2 bytes=3
+out-of-range handled
+
+
+Standard error: empty.
+
+text.length counts Unicode scalars and text.byte_length counts UTF-8 bytes.
+A combining accent can make two scalars appear as one glyph. Neither count is
+a general grapheme count, terminal column count or normalization operation.
+The source comment identifies the combining spelling used here.
+
+The last lookup deliberately crosses the scalar boundary. text.scalar_at
+returns status and conditionally initializes its out target. The failure
+branch never reads the unavailable scalar. Follow that pattern for your own
+recoverable operations: declaring an output variable does not initialize it.
+
+5. Build a report from two modules
+
+The report project (sh29_examples/report/openc.project.json) registers
+main.p as example.main and summary.p as lesson.summary. Keep both files
+and the bundled-module registrations when copying the project.
+
+
+Push-Location report
+openc build --project=openc.project.json --output=report.exe
+if ($LASTEXITCODE -eq 0) { ./report.exe input.txt report.txt }
+$LASTEXITCODE
+Get-Content -Encoding utf8 report.txt
+Pop-Location
+
+
+Use a new disposable output path. Get-Content displays lines; use the case
+block's exact file contents when checking newline bytes.
+
+Canonical source: report/main.p (sh29_examples/report/main.p)
+
+
+import system.file;
+import system.io;
+import system.process;
+import lesson.summary;
+
+status write_report(text path, text content) {
+    File output;
+    status opened = file.open_write(path, true, out output);
+    if !opened.ok { return opened; }
+    scope file.close(output);
+    status header = file.write_all(output, "OpenC UTF-8 report\n");
+    if !header.ok { return header; }
+    status body = file.write_all(output, content);
+    if !body.ok { return body; }
+    return file.flush(output);
+}
+
+i32 main() {
+    if process.argument_count() != 2 {
+        io.println("usage: report INPUT.txt OUTPUT.txt");
+        return 2;
+    }
+    text input_path = process.argument(0);
+    text output_path = process.argument(1);
+    if input_path == output_path {
+        io.println("input and output must be different paths");
+        return 6;
+    }
+    text content;
+    status read = file.read_text(input_path, out content);
+    if !read.ok {
+        io.println("could not read UTF-8 input");
+        return 3;
+    }
+    summary.Counts counts;
+    status analyzed = summary.analyze(content, out counts);
+    if !analyzed.ok {
+        io.println("could not analyze input");
+        return 4;
+    }
+    status written = write_report(output_path, content);
+    if !written.ok {
+        io.println("could not write report");
+        return 5;
+    }
+    io.println("Report written");
+    io.print("lines="); io.print(counts.lines); io.println("");
+    io.print("scalars="); io.print(counts.scalars); io.println("");
+    io.print("bytes="); io.print(counts.bytes); io.println("");
+    return 0;
+}
+
+
+Canonical source: report/summary.p (sh29_examples/report/summary.p)
+
+
+import system.text;
+
+export struct Counts {
+    usize lines;
+    usize scalars;
+    usize bytes;
+}
+
+export status analyze(text content, out Counts result) {
+    usize scalars = text.length(content);
+    usize lines = 0;
+    usize index = 0;
+    u32 last = 0;
+    while index < scalars {
+        u32 current;
+        status found = text.scalar_at(content, index, out current);
+        if !found.ok { return found; }
+        if current == 10 { lines = lines + 1; }
+        last = current;
+        index = index + 1;
+    }
+    // A final line need not have a terminating LF. CRLF has one LF too.
+    if scalars > 0 && last != 10 { lines = lines + 1; }
+    result = Counts{lines = lines, scalars = scalars, bytes = text.byte_length(content)};
+    return status{code = 0};
+}
+
+
+Expected cases from the shared example manifest (execution is verified separately).
+
+report/unicode-report
+
+Arguments: ["input 世界.txt", "report 世界.txt"]. Exit: 0.
+
+Input fixtures:
+
+[
+  {
+    "path": "input 世界.txt",
+    "source": "input.txt"
+  }
+]
+
+
+Standard output:
+
+Report written
+lines=3
+scalars=9
+bytes=16
+
+
+Standard error: empty.
+
+Expected output files:
+
+[
+  {
+    "path": "report 世界.txt",
+    "text": "OpenC UTF-8 report\nTea\n世界\n🙂\n"
+  }
+]
+
+
+report/unterminated-line
+
+Arguments: ["short.txt", "short-report.txt"]. Exit: 0.
+
+Input fixtures:
+
+[
+  {
+    "path": "short.txt",
+    "text": "世界"
+  }
+]
+
+
+Standard output:
+
+Report written
+lines=1
+scalars=2
+bytes=6
+
+
+Standard error: empty.
+
+Expected output files:
+
+[
+  {
+    "path": "short-report.txt",
+    "text": "OpenC UTF-8 report\n世界"
+  }
+]
+
+
+report/empty-input
+
+Arguments: ["empty.txt", "empty-report.txt"]. Exit: 0.
+
+Input fixtures:
+
+[
+  {
+    "path": "empty.txt",
+    "text": ""
+  }
+]
+
+
+Standard output:
+
+Report written
+lines=0
+scalars=0
+bytes=0
+
+
+Standard error: empty.
+
+Expected output files:
+
+[
+  {
+    "path": "empty-report.txt",
+    "text": "OpenC UTF-8 report\n"
+  }
+]
+
+
+report/missing-input
+
+Arguments: ["missing.txt", "must-not-exist.txt"]. Exit: 3.
+
+Standard output:
+
+could not read UTF-8 input
+
+
+Standard error: empty.
+
+Files that must stay absent: ["must-not-exist.txt"].
+
+report/missing-output-directory
+
+Arguments: ["input.txt", "missing-directory/report.txt"]. Exit: 5.
+
+Input fixtures:
+
+[
+  {
+    "path": "input.txt",
+    "source": "input.txt"
+  }
+]
+
+
+Standard output:
+
+could not write report
+
+
+Standard error: empty.
+
+Files that must stay absent: ["missing-directory/report.txt"].
+
+report/same-path
+
+Arguments: ["input.txt", "input.txt"]. Exit: 6.
+
+Input fixtures:
+
+[
+  {
+    "path": "input.txt",
+    "source": "input.txt"
+  }
+]
+
+
+Standard output:
+
+input and output must be different paths
+
+
+Standard error: empty.
+
+Expected output files:
+
+[
+  {
+    "path": "input.txt",
+    "text": "Tea\n世界\n🙂\n"
+  }
+]
+
+
+report/usage
+
+Arguments: []. Exit: 2.
+
+Standard output:
+
+usage: report INPUT.txt OUTPUT.txt
+
+
+Standard error: empty.
+
+The analysis module exports Counts and analyze. Project mapping gives the
+module its identity; its short qualifier is summary. analyze walks scalars,
+counts LF separators, and counts a nonempty unterminated final line. CRLF has
+one LF but contributes both characters to scalar and byte totals. A lone CR
+does not become an extra separator under this algorithm. Empty input stays
+empty for line counting. Keeping the calculation apart from file I/O makes
+that policy visible and testable.
+
+The driver checks arguments, reads UTF-8, analyzes it, and only then opens the
+output. Its File local is a resource even though its type name is short.
+Calls use the module qualifier file; see
+modules and types [[foundations]].
+The writer checks open, registers close after success, checks each write, and
+returns the flush status. Success is reported only after those steps succeed.
+
+Try the failure paths from the report directory after a successful build:
+
+
+./report.exe missing.txt unused.txt
+$LASTEXITCODE
+./report.exe input.txt missing-directory/report.txt
+$LASTEXITCODE
+./report.exe input.txt input.txt
+$LASTEXITCODE
+
+
+Ensure missing.txt, unused.txt and missing-directory are absent first,
+using a fresh disposable working directory for repeatable results. The case
+block gives the expected exits and required file absence. The same-path guard
+compares argument text only; aliases, hard links and differently spelled paths
+can still refer to the same file. Choose distinct files yourself.
+
+Opening with truncation can destroy previous contents before a later write or
+flush fails. Failure can leave an empty or partial output. The example creates
+no directories, backup or atomic replacement. Treat an output from a failed
+run as incomplete; do not feed it into a later successful-looking workflow.
+See output policy [[engineering-practices]]
+before adapting this task to valuable data.
+
+6. Release a resource on an early return
+
+
+Push-Location cleanup
+openc run --project=openc.project.json -- result.txt commit
+$LASTEXITCODE
+openc run --project=openc.project.json -- result.txt cancel
+$LASTEXITCODE
+Pop-Location
+
+
+Canonical source: cleanup/main.p (sh29_examples/cleanup/main.p)
+
+
+import system.file;
+import system.io;
+import system.process;
+
+status write_checked(text path, bool cancel) {
+    File output;
+    status opened = file.open_write(path, true, out output);
+    if !opened.ok { return opened; }
+    // Registered only after open succeeded. Runs on either return below.
+    scope file.close(output);
+    if cancel { return status{code = 7}; }
+    status written = file.write_all(output, "Committed 世界🙂\n");
+    if !written.ok { return written; }
+    return file.flush(output);
+}
+
+i32 main() {
+    if process.argument_count() != 2 {
+        io.println("usage: cleanup PATH commit|cancel");
+        return 2;
+    }
+    text path = process.argument(0);
+    text mode = process.argument(1);
+    if mode != "commit" && mode != "cancel" {
+        io.println("mode must be commit or cancel");
+        return 2;
+    }
+    status attempt = write_checked(path, mode == "cancel");
+    if mode == "cancel" {
+        if attempt.code != 7 { io.println("cancel failed"); return 3; }
+        // Reopening the same file after the early return exercises closure.
+        status recovered = file.write_text(path, "Recovered after cancellation\n");
+        if !recovered.ok { io.println("reopen failed"); return 4; }
+        io.println("cancelled; handle closed; recovery written");
+        return 0;
+    }
+    if !attempt.ok { io.println("write failed"); return 3; }
+    io.println("committed; handle closed");
+    return 0;
+}
+
+
+Expected cases from the shared example manifest (execution is verified separately).
+
+cleanup/commit
+
+Arguments: ["result.txt", "commit"]. Exit: 0.
+
+Standard output:
+
+committed; handle closed
+
+
+Standard error: empty.
+
+Expected output files:
+
+[
+  {
+    "path": "result.txt",
+    "text": "Committed 世界🙂\n"
+  }
+]
+
+
+cleanup/cancel-and-recover
+
+Arguments: ["result.txt", "cancel"]. Exit: 0.
+
+Standard output:
+
+cancelled; handle closed; recovery written
+
+
+Standard error: empty.
+
+Expected output files:
+
+[
+  {
+    "path": "result.txt",
+    "text": "Recovered after cancellation\n"
+  }
+]
+
+
+cleanup/open-failure
+
+Arguments: ["missing-directory/result.txt", "commit"]. Exit: 3.
+
+Standard output:
+
+write failed
+
+
+Standard error: empty.
+
+Files that must stay absent: ["missing-directory/result.txt"].
+
+cleanup/bad-mode
+
+Arguments: ["must-not-exist.txt", "typo"]. Exit: 2.
+
+Standard output:
+
+mode must be commit or cancel
+
+
+Standard error: empty.
+
+Files that must stay absent: ["must-not-exist.txt"].
+
+scope file.close(output) registers a later consuming release after open
+succeeds. It runs on both returns from write_checked. A failed open creates
+no usable owner to close. Once cleanup owns that obligation, do not add a
+second manual close or move the owner elsewhere.
+
+The cancellation branch returns before writing, then the caller reopens the
+path and writes a recovery result. That exercises closure across an early
+return. The mode named commit is this lesson's branch name, not a transaction
+API: opening may already have truncated the file. Cleanup releases ownership;
+it does not undo filesystem effects. Flush is fallible completion and must
+remain an explicit checked operation before no-fail close.
+
+7. Automate a short task with a script
+
+From the examples directory:
+
+
+openc script script/task.p -- 'from 世界🙂'
+$LASTEXITCODE
+openc script script/task.p
+$LASTEXITCODE
+
+
+Canonical source: script/task.p (sh29_examples/script/task.p)
+
+
+import system.io;
+import system.process;
+
+i32 twice(i32 value) {
+    return value * 2;
+}
+
+io.println("Script 世界🙂");
+io.print("twice(21)=");
+io.print(twice(21));
+io.println("");
+io.print("arguments=");
+io.print(process.argument_count());
+io.println("");
+if process.argument_count() > 0 {
+    io.println(process.argument(0));
+}
+
+
+Expected cases from the shared example manifest (execution is verified separately).
+
+script/with-argument
+
+Arguments: ["from 世界🙂"]. Exit: 0.
+
+Standard output:
+
+Script 世界🙂
+twice(21)=42
+arguments=1
+from 世界🙂
+
+
+Standard error: empty.
+
+script/without-argument
+
+Arguments: []. Exit: 0.
+
+Standard output:
+
+Script 世界🙂
+twice(21)=42
+arguments=0
+
+
+Standard error: empty.
+
+The top-level statements execute in order and call the declared twice
+function. The script guards argument access just like the native example.
+Each CLI invocation starts fresh and produces no standalone executable.
+To make a native application, place executable statements inside main,
+retain needed declarations/imports, and choose program exit codes explicitly.
+
+The graphical scratch editor has a final-expression convenience and a source
+size bound; it does not redefine native source grammar. The CLI script above
+uses the complete canonical file, including its imports and semicolons.
+
+8. Evaluate one expression
+
+The expression resource (sh29_examples/eval/expression.p) is stored as UTF-8
+for packaging and testing. Eval consumes its contents as an argument, not the
+path to that file:
+
+
+$expression = [System.IO.File]::ReadAllText((Join-Path (Get-Location) 'eval/expression.p'), [System.Text.Encoding]::UTF8).TrimEnd([char]10)
+openc eval $expression
+$LASTEXITCODE
+
+
+Canonical source: eval/expression.p (sh29_examples/eval/expression.p)
+
+
+6 * 7
+
+
+Expected cases from the shared example manifest (execution is verified separately).
+
+eval/arithmetic
+
+Arguments: []. Exit: 0.
+
+Standard output:
+
+42
+
+
+Standard error: empty.
+
+This expression has no main and no script-level sequence of statements.
+For interactive exploration, openc repl retains successful earlier cells.
+A compile error preserves the prior session; a runtime fault invalidates it
+and requires :reset. Files already written and other external effects remain.
+
+9. Inspect a bounded Windows UI lifetime
+
+
+openc script window/task.p
+$LASTEXITCODE
+
+
+Canonical source: window/task.p (sh29_examples/window/task.p)
+
+
+import system.io;
+import system.memory;
+import system.process;
+import windows.foundation;
+
+// Windows x64 scalar FFI in script mode. HWND/HMENU/HINSTANCE are pointer-sized;
+// BOOL is a 32-bit integer. UTF-16 storage stays alive during every Win32 call.
+external(c, "CreateWindowExW") unsafe usize create_window(
+    u32 extended, ptr const byte class_name, ptr const byte title, u32 style,
+    i32 x, i32 y, i32 width, i32 height,
+    usize parent, usize menu, usize instance, ptr byte parameter);
+external(c, "DestroyWindow") unsafe i32 destroy_window(usize window);
+external(c, "IsWindow") unsafe i32 is_window(usize window);
+external(c, "SetWindowTextW") unsafe i32 set_title(usize window, ptr const byte title);
+external(c, "GetWindowTextLengthW") unsafe i32 title_length(usize window);
+external(c, "ShowWindow") unsafe i32 show_window(usize window, i32 command);
+external(c, "PeekMessageW") unsafe i32 peek_message(ptr byte message, usize window, u32 first, u32 last, u32 remove);
+external(c, "TranslateMessage") unsafe i32 translate_message(ptr const byte message);
+external(c, "DispatchMessageW") unsafe isize dispatch_message(ptr const byte message);
+external(c, "GetTickCount64") u64 ticks();
+external(c, "Sleep") void sleep(u32 milliseconds);
+
+void close_window(usize handle) {
+    unsafe { if is_window(handle) != 0 { destroy_window(handle); } }
+}
+
+i32 demonstrate_window(bool visible) {
+    foundation.Utf16 class_name;
+    status encoded_class = foundation.encode_utf16("STATIC", out class_name);
+    if !encoded_class.ok { return 1; }
+    scope foundation.utf16_destroy(class_name);
+    foundation.Utf16 title;
+    status encoded_title = foundation.encode_utf16("OpenC 世界🙂", out title);
+    if !encoded_title.ok { return 2; }
+    scope foundation.utf16_destroy(title);
+    foundation.Utf16 updated;
+    status encoded_updated = foundation.encode_utf16("Ready 世界🙂", out updated);
+    if !encoded_updated.ok { return 3; }
+    scope foundation.utf16_destroy(updated);
+    // 64 aligned bytes cover the Windows x64 MSG record (48 bytes).
+    memory.Bytes message;
+    status allocated = memory.allocate(64, out message);
+    if !allocated.ok { return 4; }
+    scope memory.bytes_destroy(message);
+    memory.clear(message);
+    unsafe {
+        // WS_OVERLAPPEDWINDOW without WS_VISIBLE: the default test is hidden.
+        usize handle = create_window(0, class_name.data, title.data, 13565952,
+            120, 120, 360, 120, 0, 0, 0, null);
+        if handle == 0 { return 5; }
+        scope close_window(handle);
+        if is_window(handle) == 0 { return 6; }
+        if set_title(handle, updated.data) == 0 { return 7; }
+        if title_length(handle) != 10 { return 8; }
+        if visible {
+            show_window(handle, 4); // SW_SHOWNOACTIVATE; no focus/cursor changes.
+            u64 deadline = ticks() + 1200;
+            while ticks() < deadline && is_window(handle) != 0 {
+                while peek_message(message.data, 0, 0, 0, 1) != 0 {
+                    translate_message(message.data);
+                    dispatch_message(message.data);
+                }
+                sleep(5);
+            }
+        }
+        if is_window(handle) != 0 {
+            if destroy_window(handle) == 0 { return 9; }
+        }
+        if is_window(handle) != 0 { return 10; }
+    }
+    return 0;
+}
+
+bool visible = false;
+if process.argument_count() == 1 { visible = process.argument(0) == "--show"; }
+i32 result = demonstrate_window(visible);
+io.print("window_result=");
+io.print(result);
+io.println("");
+
+
+Expected cases from the shared example manifest (execution is verified separately).
+
+window/hidden-window
+
+Arguments: []. Exit: 0.
+
+Standard output:
+
+window_result=0
+
+
+Standard error: empty.
+
+The default creates a real hidden HWND of the system STATIC class, updates
+its Unicode title, checks the UTF-16 title length, destroys it, and verifies
+that the handle is invalid. No click is needed. The script prints an internal
+step result: check that text as well as the process exit. A script can exit
+normally while printing a failed internal result.
+
+For a deliberate visual demonstration, openc script window/task.p -- --show
+shows the small window without activation and pumps messages for at most
+1.2 seconds before closing. The manifest case uses only the hidden default;
+the optional display is not extra qualification evidence.
+
+This exact example uses the Windows x64 script evaluator's scalar/pointer FFI
+bridge. It does not establish arbitrary external linking in native mode.
+The system class supplies the window procedure; no user callback is introduced.
+Owned UTF-16 strings remain alive across the Win32 calls, and an owned aligned
+byte buffer holds the x64 message record. Scope actions bound those lifetimes.
+Changing a signature, record layout, pointer range or target requires a fresh
+ABI review; unsafe leaves those obligations with the author.
+
+Continue from a working result
+
+For a small extension, change the report's line policy and add a fixture that
+distinguishes the old and new behavior. Keep the I/O policy explicit. Consult
+Foundations [[foundations]] for source concepts and
+Engineering practices [[engineering-practices]] for failure-path review,
+security boundaries and validation. Use the full reference [[reference]]
+for exact rules, complete library contracts and tool syntax.

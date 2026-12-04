@@ -1,0 +1,78 @@
+name: OpenC SH-30 guide and full reference qualification
+
+on:
+  push:
+    branches: [master, 'codex/**']
+    paths:
+      - OpenC-1.0/**
+      - .github/bootstrap/**
+      - .github/workflows/openc-sh30.yml
+  pull_request:
+    paths:
+      - OpenC-1.0/**
+      - .github/bootstrap/**
+      - .github/workflows/openc-sh30.yml
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openc-sh30-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualification:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      PROOF: OpenC-1.0/build-output/sh30/hosted
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.13.5'
+      - name: Reject stale authored and generated resources
+        shell: pwsh
+        run: |
+          python OpenC-1.0/scripts/refresh_reference.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Generated resources are stale' }
+          python OpenC-1.0/compiler/selfhost/register_sh29_sources.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Source package registration is incomplete' }
+          python OpenC-1.0/compiler/selfhost/verify_sh28_source_inventory.py --require-plan
+          if ($LASTEXITCODE -ne 0) { throw 'Source inventory is stale' }
+          python OpenC-1.0/compiler/selfhost/verify_sh28_windows_integration.py --self-test
+          if ($LASTEXITCODE -ne 0) { throw 'Windows integration harness regressions failed' }
+      - name: Freeze exact source inputs
+        run: python OpenC-1.0/compiler/selfhost/verify_sh30_final.py --freeze-source --output ${{ env.PROOF }}/freeze
+      - name: Bootstrap through pinned history and require native fixed point
+        run: python OpenC-1.0/compiler/selfhost/bootstrap_sh28.py --generations 3 --output ${{ env.PROOF }}/bootstrap
+      - name: Qualify both reading paths and all regressions on one binary under 12 MiB
+        shell: pwsh
+        run: |
+          $compiler = (Resolve-Path -LiteralPath "$env:PROOF/bootstrap/candidate/stage3/openc.exe").Path
+          python OpenC-1.0/compiler/selfhost/verify_sh30_final.py `
+            --compiler $compiler `
+            --bootstrap-report "$env:PROOF/bootstrap/bootstrap-result.json" `
+            --source-freeze "$env:PROOF/freeze/source-freeze.json" `
+            --output "$env:PROOF/matrix"
+          if ($LASTEXITCODE -ne 0) { throw 'SH-30 final qualification failed' }
+      - name: Retain final candidate and complete evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: OpenC-SH30-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.PROOF }}/matrix/**
+            ${{ env.PROOF }}/freeze/**
+            ${{ env.PROOF }}/bootstrap/**/bootstrap-result.json
+            ${{ env.PROOF }}/bootstrap/candidate/stage3/openc.exe
+          if-no-files-found: warn
+          retention-days: 30

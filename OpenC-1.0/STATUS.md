@@ -13,6 +13,14 @@ Start with the [reference](docs/REFERENCE.md) and [capabilities](docs/CAPABILITI
 The qualified binary deliberately retains `--version` text `OpenC 1.1.0` and
 the old embedded 1.1.0 publication snapshot; use the release SHA-256 for identity.
 
+## Current source: SH-30
+
+The current source implements [SH-30](docs/SH30_QUALIFICATION.md): Full Reference
+first, Practical Guide, Foundations and Engineering Practices, sharing generated
+source/result inclusions and same-candidate example execution checks. Its
+per-revision fourteen-gate qualification is distinct from the published SH-29
+binary and earlier release evidence. No SH-30 release is claimed here.
+
 ## Completed 1.0.1 qualification record
 
 OpenC 1.0.1 is owner-authorized and published. **SH-27 is complete.**

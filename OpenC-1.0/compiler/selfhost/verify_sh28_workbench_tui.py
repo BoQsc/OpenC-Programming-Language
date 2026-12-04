@@ -11,6 +11,7 @@ import subprocess
 import threading
 import time
 from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
+from verify_sh28_workbench_gui import read_gui_export as read_closed_export
 
 def saved_source_frame(data):
     """Recognize a fresh successful save, not the notice repeated in its prompt."""
@@ -183,8 +184,8 @@ def main():
             submit("i32 tui_counter=40;");submit("tui_counter+2")
             exported=dest/("session-"+str(time.time_ns())+".p")
             submit(":export "+str(exported))
-            wait(exported.exists,"normalized session export")
-            script=exported.read_text(encoding="utf-8")
+            export_record={};metrics.report.setdefault("session_exports",[]).append(export_record)
+            script=read_closed_export(exported,wait,export_record)
             assert "tui_counter" in script and ":export" not in script and script.rstrip().endswith(";")
             send(b"\x01");send("i32 main() {\r    return true;\r}\r")
             begin=len(output);send(b"\x1b[18~") # F7 build
@@ -255,6 +256,9 @@ def main():
         print("PASS terminal TUI: combining/CJK edit, undo/redo/search/save, resize, clean close")
         if args.integration:print("PASS terminal integration: persistent worker, normalized export, project creation, native build/run/cancel")
         if args.projects:print("PASS project TUI: selected-root/adjacent manifests, multi-module build/import, explicit context reset")
+    except BaseException as error:
+        metrics.report["primary_error"]={"type":type(error).__name__,"message":str(error)}
+        raise
     finally:
         def diagnostics():
             with lock:(dest/"terminal-output.bin").write_bytes(output)

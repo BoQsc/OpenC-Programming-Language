@@ -1,5 +1,11 @@
 # OpenC developer reference
 
+**Full reference:** language, libraries and tools are indexed below, with
+[Foundations](FOUNDATIONS.md) for concepts and
+[Engineering practices](ENGINEERING_PRACTICES.md) for failure, lifetime and
+security review. **Practical guide:** [run complete tasks](PRACTICAL_GUIDE.md)
+when you want a progressive path through native programs, scripts and eval.
+
 Use this page to find the full language rules, public declarations, platform
 capabilities, and development commands. Experienced developers can start here
 without following a tutorial. Read the [capability map](CAPABILITIES.md) for
@@ -12,6 +18,23 @@ tag when reproducing a published binary. A source declaration or specification
 entry alone does not establish support in every target or evaluator mode.
 The [qualification record](../VERIFICATION_STATUS.md) binds the release to its
 exact source and binary; later documentation edits do not inherit qualification.
+
+## Foundations and engineering reference
+
+| Need | Reference |
+| --- | --- |
+| Understand source units, modules versus types, imports and project mapping | [Foundations](FOUNDATIONS.md#modules-and-types-answer-different-questions) |
+| Understand plain values, resources, views, initialization and status/out proof | [Foundations](FOUNDATIONS.md) |
+| Design statuses, output publication, ownership and cleanup | [Engineering practices](ENGINEERING_PRACTICES.md) |
+| Review flush, partial output and replacement policy | [Incomplete output](ENGINEERING_PRACTICES.md#decide-what-incomplete-output-means) |
+| Review bounds, Unicode, unsafe/FFI, security and failure-path testing | [Engineering practices](ENGINEERING_PRACTICES.md) |
+
+These are explanatory references grounded in the Core and library sources,
+not additional normative language rules. In particular, keep the distinction
+between Core's import requirements and the compiler's current acceptance of
+bare `File` without an import in a registered project; the
+[Foundations note](FOUNDATIONS.md#modules-and-types-answer-different-questions)
+records that implementation boundary without promising import enforcement.
 
 ## Language
 
@@ -104,8 +127,12 @@ check their context before pasting them into an editor.
 
 The [documentation work order](DEVELOPER_REFERENCE_PLAN.md) puts capability
 coverage and reference completeness before recipes and progressive lessons.
-The [developer guide](DEVELOPER_GUIDE.md) follows the canonical samples to build
-a useful two-module file-report program. In the published 1.2.0 binary,
+The [practical guide](PRACTICAL_GUIDE.md) follows all eight canonical examples,
+including a two-module file-report program, cleanup, scripts, eval and a bounded
+Windows UI lifetime. Its complete source and case blocks share the canonical
+example files and manifest; expected results are not a new execution record.
+[DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) is a compatibility entry point to that
+guide. In the published 1.2.0 binary,
 **Reference (F1)** opens a separate read-only reader with search, topic links
 and navigation history. `openc docs` exposes the same content from the CLI;
 the terminal workbench provides a scrollable reference view. See the

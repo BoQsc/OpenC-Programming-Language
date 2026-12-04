@@ -114,71 +114,327 @@
     },
     {
       "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "FOUNDATIONS.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
+      "target": "PRACTICAL_GUIDE.md"
+    },
+    {
+      "source": "docs/DEVELOPER_GUIDE.md",
       "target": "CAPABILITIES.md"
     },
     {
       "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "reference/API_CATALOG.md"
+      "target": "../VERIFICATION_STATUS.md"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/hello/README.md"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "REFERENCE.md"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/manifest.json"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "FOUNDATIONS.md"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/arguments/README.md"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "PRACTICAL_GUIDE.md"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/unicode/README.md"
-    },
-    {
-      "source": "docs/DEVELOPER_GUIDE.md",
+      "source": "docs/ENGINEERING_PRACTICES.md",
       "target": "../standard/core/OpenC_Core_Current.md#12-optional-values-status-and-recoverable-failure"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard/core/OpenC_Core_Current.md#18-flow-sensitive-state-analysis"
+    },
+    {
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "FOUNDATIONS.md#modules-and-types-answer-different-questions"
+    },
+    {
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "sh29_examples/cleanup/main.p"
+    },
+    {
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard/core/OpenC_Core_Current.md#20-scope-actions-cleanup-and-termination"
+    },
+    {
+      "source": "docs/ENGINEERING_PRACTICES.md",
       "target": "sh29_examples/report/main.p"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
+      "source": "docs/ENGINEERING_PRACTICES.md",
       "target": "sh29_examples/report/summary.p"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/report/openc.project.json"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard_library/system.file/README.md"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/cleanup/README.md"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard/core/OpenC_Core_Current.md#19-exact-numeric-execution"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/script/task.p"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard/core/OpenC_Core_Current.md#14-typed-storage-raw-pointers-and-memory"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/eval/expression.p"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "sh29_examples/window/task.p"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "WORKBENCH.md"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard/native/OpenC_Native_Current.md"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "sh29_examples/window/README.md"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard_library/WINDOWS_MODULES.md"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard/core/OpenC_Core_Current.md#15-unsafe-code-and-safe-wrapper-obligations"
+    },
+    {
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard_library/system.process/README.md"
+    },
+    {
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "../standard/core/security/OpenC_Core_Security_Model.md"
+    },
+    {
+      "source": "docs/ENGINEERING_PRACTICES.md",
       "target": "sh29_examples/manifest.json"
     },
     {
-      "source": "docs/DEVELOPER_GUIDE.md",
-      "target": "BEGINNER_GUIDE_STATUS.md"
+      "source": "docs/ENGINEERING_PRACTICES.md",
+      "target": "REFERENCE.md#development-tools"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "REFERENCE.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "PRACTICAL_GUIDE.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/core/grammar/OpenC_Core_Grammar.ebnf"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/core/OpenC_Core_Current.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "REFERENCE.md#libraries-and-external-interfaces"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../tools/specs/PROJECT_AND_BUILD_CONTEXT_SPEC.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "reference/TOOL_REFERENCE.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "CAPABILITIES.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../VERIFICATION_STATUS.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "sh29_examples/hello/main.p"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "sh29_examples/hello/openc.project.json"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "PRACTICAL_GUIDE.md#2-choose-the-execution-path-for-the-task"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/core/OpenC_Core_Current.md#4-modules-imports-and-visibility"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "sh29_examples/report/openc.project.json"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "sh29_examples/report/summary.p"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "REFERENCE.md#language"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "sh29_examples/unicode/main.p"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/core/OpenC_Core_Current.md#12-optional-values-status-and-recoverable-failure"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/core/OpenC_Core_Current.md#18-flow-sensitive-state-analysis"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/core/OpenC_Core_Current.md#19-exact-numeric-execution"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/core/OpenC_Core_Current.md#20-scope-actions-cleanup-and-termination"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "../standard/native/OpenC_Native_Current.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "REFERENCE.md"
+    },
+    {
+      "source": "docs/FOUNDATIONS.md",
+      "target": "PRACTICAL_GUIDE.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "REFERENCE.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "FOUNDATIONS.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "CAPABILITIES.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "../VERIFICATION_STATUS.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "WORKBENCH.md#offline-reference-sh-29"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/hello/main.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/hello/main.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "reference/TOOL_REFERENCE.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/README.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/arguments/main.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/unicode/main.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/report/openc.project.json"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/report/main.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/report/summary.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "FOUNDATIONS.md#modules-and-types-answer-different-questions"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "ENGINEERING_PRACTICES.md#decide-what-incomplete-output-means"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/cleanup/main.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/script/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/eval/expression.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/eval/expression.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/window/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "FOUNDATIONS.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "REFERENCE.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "FOUNDATIONS.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "PRACTICAL_GUIDE.md"
     },
     {
       "source": "docs/REFERENCE.md",
@@ -187,6 +443,30 @@
     {
       "source": "docs/REFERENCE.md",
       "target": "../VERIFICATION_STATUS.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "FOUNDATIONS.md#modules-and-types-answer-different-questions"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "FOUNDATIONS.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "ENGINEERING_PRACTICES.md#decide-what-incomplete-output-means"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "FOUNDATIONS.md#modules-and-types-answer-different-questions"
     },
     {
       "source": "docs/REFERENCE.md",
@@ -403,6 +683,10 @@
     {
       "source": "docs/REFERENCE.md",
       "target": "DEVELOPER_REFERENCE_PLAN.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "PRACTICAL_GUIDE.md"
     },
     {
       "source": "docs/REFERENCE.md",

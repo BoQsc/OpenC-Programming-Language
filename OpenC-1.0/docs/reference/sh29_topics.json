@@ -3411,7 +3411,7 @@
     },
     {
       "anchor": "system.file",
-      "byte_length": 22414,
+      "byte_length": 22383,
       "byte_offset": 0,
       "id": "system.file",
       "topic_id": "api.system.file"
@@ -3419,167 +3419,167 @@
     {
       "anchor": "system.file.File",
       "byte_length": 1339,
-      "byte_offset": 18639,
+      "byte_offset": 18608,
       "id": "system.file.File",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.File.handle",
       "byte_length": 1279,
-      "byte_offset": 19978,
+      "byte_offset": 19947,
       "id": "system.file.File.handle",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.File.open",
       "byte_length": 1157,
-      "byte_offset": 21257,
+      "byte_offset": 21226,
       "id": "system.file.File.open",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.close",
       "byte_length": 1121,
-      "byte_offset": 17518,
+      "byte_offset": 17487,
       "id": "system.file.close",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.flush",
       "byte_length": 1034,
-      "byte_offset": 16484,
+      "byte_offset": 16453,
       "id": "system.file.flush",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-read",
       "byte_length": 1228,
-      "byte_offset": 4389,
+      "byte_offset": 4358,
       "id": "system.file.open-read",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-write",
       "byte_length": 1408,
-      "byte_offset": 5617,
+      "byte_offset": 5586,
       "id": "system.file.open-write",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-read",
       "byte_length": 1228,
-      "byte_offset": 4389,
+      "byte_offset": 4358,
       "id": "system.file.open_read",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-write",
       "byte_length": 1408,
-      "byte_offset": 5617,
+      "byte_offset": 5586,
       "id": "system.file.open_write",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-all",
       "byte_length": 1462,
-      "byte_offset": 7025,
+      "byte_offset": 6994,
       "id": "system.file.read-all",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-bytes",
       "byte_length": 1139,
-      "byte_offset": 13679,
+      "byte_offset": 13648,
       "id": "system.file.read-bytes",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-bytes-raw",
       "byte_length": 1666,
-      "byte_offset": 14818,
+      "byte_offset": 14787,
       "id": "system.file.read-bytes-raw",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-text",
       "byte_length": 1318,
-      "byte_offset": 9755,
+      "byte_offset": 9724,
       "id": "system.file.read-text",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-all",
       "byte_length": 1462,
-      "byte_offset": 7025,
+      "byte_offset": 6994,
       "id": "system.file.read_all",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-bytes",
       "byte_length": 1139,
-      "byte_offset": 13679,
+      "byte_offset": 13648,
       "id": "system.file.read_bytes",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-bytes-raw",
       "byte_length": 1666,
-      "byte_offset": 14818,
+      "byte_offset": 14787,
       "id": "system.file.read_bytes_raw",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-text",
       "byte_length": 1318,
-      "byte_offset": 9755,
+      "byte_offset": 9724,
       "id": "system.file.read_text",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-all",
       "byte_length": 1268,
-      "byte_offset": 8487,
+      "byte_offset": 8456,
       "id": "system.file.write-all",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-bytes",
       "byte_length": 1473,
-      "byte_offset": 12206,
+      "byte_offset": 12175,
       "id": "system.file.write-bytes",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-text",
       "byte_length": 1133,
-      "byte_offset": 11073,
+      "byte_offset": 11042,
       "id": "system.file.write-text",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-all",
       "byte_length": 1268,
-      "byte_offset": 8487,
+      "byte_offset": 8456,
       "id": "system.file.write_all",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-bytes",
       "byte_length": 1473,
-      "byte_offset": 12206,
+      "byte_offset": 12175,
       "id": "system.file.write_bytes",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-text",
       "byte_length": 1133,
-      "byte_offset": 11073,
+      "byte_offset": 11042,
       "id": "system.file.write_text",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.io",
-      "byte_length": 16705,
+      "byte_length": 16674,
       "byte_offset": 0,
       "id": "system.io",
       "topic_id": "api.system.io"
@@ -3587,13 +3587,13 @@
     {
       "anchor": "system.io.error",
       "byte_length": 917,
-      "byte_offset": 15788,
+      "byte_offset": 15757,
       "id": "system.io.error",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "",
-      "byte_length": 16705,
+      "byte_length": 16674,
       "byte_offset": 0,
       "id": "system.io.print",
       "topic_id": "api.system.io"
@@ -3601,97 +3601,97 @@
     {
       "anchor": "system.io.print-bool",
       "byte_length": 953,
-      "byte_offset": 13894,
+      "byte_offset": 13863,
       "id": "system.io.print-bool",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-i16",
       "byte_length": 1009,
-      "byte_offset": 4700,
+      "byte_offset": 4669,
       "id": "system.io.print-i16",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-i32",
       "byte_length": 1009,
-      "byte_offset": 5709,
+      "byte_offset": 5678,
       "id": "system.io.print-i32",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-i64",
       "byte_length": 1009,
-      "byte_offset": 6718,
+      "byte_offset": 6687,
       "id": "system.io.print-i64",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-i8",
       "byte_length": 1004,
-      "byte_offset": 3696,
+      "byte_offset": 3665,
       "id": "system.io.print-i8",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-isize",
       "byte_length": 1068,
-      "byte_offset": 11758,
+      "byte_offset": 11727,
       "id": "system.io.print-isize",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-text",
       "byte_length": 935,
-      "byte_offset": 2761,
+      "byte_offset": 2730,
       "id": "system.io.print-text",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-u16",
       "byte_length": 1009,
-      "byte_offset": 8731,
+      "byte_offset": 8700,
       "id": "system.io.print-u16",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-u32",
       "byte_length": 1009,
-      "byte_offset": 9740,
+      "byte_offset": 9709,
       "id": "system.io.print-u32",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-u64",
       "byte_length": 1009,
-      "byte_offset": 10749,
+      "byte_offset": 10718,
       "id": "system.io.print-u64",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-u8",
       "byte_length": 1004,
-      "byte_offset": 7727,
+      "byte_offset": 7696,
       "id": "system.io.print-u8",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.print-usize",
       "byte_length": 1068,
-      "byte_offset": 12826,
+      "byte_offset": 12795,
       "id": "system.io.print-usize",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.io.println",
       "byte_length": 941,
-      "byte_offset": 14847,
+      "byte_offset": 14816,
       "id": "system.io.println",
       "topic_id": "api.system.io"
     },
     {
       "anchor": "system.memory",
-      "byte_length": 12480,
+      "byte_length": 12449,
       "byte_offset": 0,
       "id": "system.memory",
       "topic_id": "api.system.memory"
@@ -3699,69 +3699,69 @@
     {
       "anchor": "system.memory.Bytes",
       "byte_length": 1397,
-      "byte_offset": 8754,
+      "byte_offset": 8723,
       "id": "system.memory.Bytes",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.memory.Bytes.data",
       "byte_length": 1190,
-      "byte_offset": 10151,
+      "byte_offset": 10120,
       "id": "system.memory.Bytes.data",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.memory.Bytes.length",
       "byte_length": 1139,
-      "byte_offset": 11341,
+      "byte_offset": 11310,
       "id": "system.memory.Bytes.length",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.memory.allocate",
       "byte_length": 1320,
-      "byte_offset": 2734,
+      "byte_offset": 2703,
       "id": "system.memory.allocate",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.memory.bytes-destroy",
       "byte_length": 1174,
-      "byte_offset": 4054,
+      "byte_offset": 4023,
       "id": "system.memory.bytes-destroy",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.memory.bytes-destroy",
       "byte_length": 1174,
-      "byte_offset": 4054,
+      "byte_offset": 4023,
       "id": "system.memory.bytes_destroy",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.memory.clear",
       "byte_length": 1047,
-      "byte_offset": 7707,
+      "byte_offset": 7676,
       "id": "system.memory.clear",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.memory.copy",
       "byte_length": 1280,
-      "byte_offset": 5228,
+      "byte_offset": 5197,
       "id": "system.memory.copy",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.memory.move",
       "byte_length": 1199,
-      "byte_offset": 6508,
+      "byte_offset": 6477,
       "id": "system.memory.move",
       "topic_id": "api.system.memory"
     },
     {
       "anchor": "system.path",
-      "byte_length": 6833,
+      "byte_length": 6802,
       "byte_offset": 0,
       "id": "system.path",
       "topic_id": "api.system.path"
@@ -3769,34 +3769,34 @@
     {
       "anchor": "system.path.is-absolute",
       "byte_length": 1088,
-      "byte_offset": 4466,
+      "byte_offset": 4435,
       "id": "system.path.is-absolute",
       "topic_id": "api.system.path"
     },
     {
       "anchor": "system.path.is-absolute",
       "byte_length": 1088,
-      "byte_offset": 4466,
+      "byte_offset": 4435,
       "id": "system.path.is_absolute",
       "topic_id": "api.system.path"
     },
     {
       "anchor": "system.path.join",
       "byte_length": 1372,
-      "byte_offset": 3094,
+      "byte_offset": 3063,
       "id": "system.path.join",
       "topic_id": "api.system.path"
     },
     {
       "anchor": "system.path.normalize",
       "byte_length": 1279,
-      "byte_offset": 5554,
+      "byte_offset": 5523,
       "id": "system.path.normalize",
       "topic_id": "api.system.path"
     },
     {
       "anchor": "system.process",
-      "byte_length": 10019,
+      "byte_length": 9988,
       "byte_offset": 0,
       "id": "system.process",
       "topic_id": "api.system.process"
@@ -3804,76 +3804,76 @@
     {
       "anchor": "system.process.argument",
       "byte_length": 1099,
-      "byte_offset": 4242,
+      "byte_offset": 4211,
       "id": "system.process.argument",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.argument-count",
       "byte_length": 969,
-      "byte_offset": 3273,
+      "byte_offset": 3242,
       "id": "system.process.argument-count",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.argument-count",
       "byte_length": 969,
-      "byte_offset": 3273,
+      "byte_offset": 3242,
       "id": "system.process.argument_count",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.current-directory",
       "byte_length": 992,
-      "byte_offset": 5341,
+      "byte_offset": 5310,
       "id": "system.process.current-directory",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.current-directory",
       "byte_length": 992,
-      "byte_offset": 5341,
+      "byte_offset": 5310,
       "id": "system.process.current_directory",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.executable-directory",
       "byte_length": 1012,
-      "byte_offset": 6333,
+      "byte_offset": 6302,
       "id": "system.process.executable-directory",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.executable-path",
       "byte_length": 983,
-      "byte_offset": 7345,
+      "byte_offset": 7314,
       "id": "system.process.executable-path",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.executable-directory",
       "byte_length": 1012,
-      "byte_offset": 6333,
+      "byte_offset": 6302,
       "id": "system.process.executable_directory",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.executable-path",
       "byte_length": 983,
-      "byte_offset": 7345,
+      "byte_offset": 7314,
       "id": "system.process.executable_path",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.run",
       "byte_length": 1691,
-      "byte_offset": 8328,
+      "byte_offset": 8297,
       "id": "system.process.run",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.text",
-      "byte_length": 12015,
+      "byte_length": 11984,
       "byte_offset": 0,
       "id": "system.text",
       "topic_id": "api.system.text"
@@ -3881,91 +3881,91 @@
     {
       "anchor": "system.text.byte-at",
       "byte_length": 1085,
-      "byte_offset": 9006,
+      "byte_offset": 8975,
       "id": "system.text.byte-at",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.byte-length",
       "byte_length": 941,
-      "byte_offset": 8065,
+      "byte_offset": 8034,
       "id": "system.text.byte-length",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.byte-at",
       "byte_length": 1085,
-      "byte_offset": 9006,
+      "byte_offset": 8975,
       "id": "system.text.byte_at",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.byte-length",
       "byte_length": 941,
-      "byte_offset": 8065,
+      "byte_offset": 8034,
       "id": "system.text.byte_length",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.compare",
       "byte_length": 1004,
-      "byte_offset": 11011,
+      "byte_offset": 10980,
       "id": "system.text.compare",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.decode-utf8",
       "byte_length": 1333,
-      "byte_offset": 3419,
+      "byte_offset": 3388,
       "id": "system.text.decode-utf8",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.decode-utf8",
       "byte_length": 1333,
-      "byte_offset": 3419,
+      "byte_offset": 3388,
       "id": "system.text.decode_utf8",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.encode-utf8",
       "byte_length": 1155,
-      "byte_offset": 4752,
+      "byte_offset": 4721,
       "id": "system.text.encode-utf8",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.encode-utf8",
       "byte_length": 1155,
-      "byte_offset": 4752,
+      "byte_offset": 4721,
       "id": "system.text.encode_utf8",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.equal",
       "byte_length": 920,
-      "byte_offset": 10091,
+      "byte_offset": 10060,
       "id": "system.text.equal",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.length",
       "byte_length": 959,
-      "byte_offset": 5907,
+      "byte_offset": 5876,
       "id": "system.text.length",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.scalar-at",
       "byte_length": 1199,
-      "byte_offset": 6866,
+      "byte_offset": 6835,
       "id": "system.text.scalar-at",
       "topic_id": "api.system.text"
     },
     {
       "anchor": "system.text.scalar-at",
       "byte_length": 1199,
-      "byte_offset": 6866,
+      "byte_offset": 6835,
       "id": "system.text.scalar_at",
       "topic_id": "api.system.text"
     },
@@ -6074,7 +6074,7 @@
       "virtual_path": "@openc/docs/topics/api-catalog.txt"
     },
     {
-      "decoded_bytes": 22414,
+      "decoded_bytes": 22383,
       "id": "api.system.file",
       "kind": "topic",
       "origins": [
@@ -6084,12 +6084,12 @@
           "sha256": "1234a52decde3138a1bf4e3ef5c6b6c734299f9746a5e921696e48222437f7f5"
         }
       ],
-      "sha256": "9fb6b6d259c807c5d0920273166b5621788e1bf9ebb400146f8e5a0cfa80e6ad",
+      "sha256": "ec237454ab982df354951b6a9d83a3d292f7ca08e9a4691771136f2e9de34a88",
       "title": "system.file API contracts",
       "virtual_path": "@openc/docs/topics/api.system.file.txt"
     },
     {
-      "decoded_bytes": 16705,
+      "decoded_bytes": 16674,
       "id": "api.system.io",
       "kind": "topic",
       "origins": [
@@ -6099,12 +6099,12 @@
           "sha256": "352a617bafdea31c66d5bb4321d09e0c0c4460cb1f3d92716edc162b2ae55ec8"
         }
       ],
-      "sha256": "0fd30840645bf7882de28441dd82845c44b7958f837f520e1d2348c43678589a",
+      "sha256": "25fca5f296e87b1e52b2595039b72037df9e9501c623577991d17f797197eaf4",
       "title": "system.io API contracts",
       "virtual_path": "@openc/docs/topics/api.system.io.txt"
     },
     {
-      "decoded_bytes": 12480,
+      "decoded_bytes": 12449,
       "id": "api.system.memory",
       "kind": "topic",
       "origins": [
@@ -6114,12 +6114,12 @@
           "sha256": "9cb9c5ce725bb9ce016c269d48e22e59845ec6ba576eda41bc1647d40797eb9b"
         }
       ],
-      "sha256": "0e3cfa477b875af9408417a3217c8d7778716b2654307089b6cbd1c632b32f4a",
+      "sha256": "b315cdc1a3a20d9f652cc7c514ad67f866b1211d0bd494742d74f718bde15152",
       "title": "system.memory API contracts",
       "virtual_path": "@openc/docs/topics/api.system.memory.txt"
     },
     {
-      "decoded_bytes": 6833,
+      "decoded_bytes": 6802,
       "id": "api.system.path",
       "kind": "topic",
       "origins": [
@@ -6129,12 +6129,12 @@
           "sha256": "77e5fdaefb257965ce371c9de68152e82b133ca0ee49e34cd71bf52f61cd5387"
         }
       ],
-      "sha256": "15f1a6030519750b50618c08e20a464fa0d299f1644e415d539653b4bb514791",
+      "sha256": "e98dc913df78a9f0154f70f51ea509fa363e53de0ae01f4cf50c5ee59b1d0369",
       "title": "system.path API contracts",
       "virtual_path": "@openc/docs/topics/api.system.path.txt"
     },
     {
-      "decoded_bytes": 10019,
+      "decoded_bytes": 9988,
       "id": "api.system.process",
       "kind": "topic",
       "origins": [
@@ -6144,12 +6144,12 @@
           "sha256": "e3ec14c43bdf20f83cafe8742bd6ea85e429748c8c31d2df49a841ea3b316657"
         }
       ],
-      "sha256": "fff6a77e33b66a7527cae5414a2a823e002c33cad7413df2f0945c513f61fde3",
+      "sha256": "d644c3f5f67a9dff20fb3392994d8fc6b1b23e735cb3cbb7285b398e67e0c296",
       "title": "system.process API contracts",
       "virtual_path": "@openc/docs/topics/api.system.process.txt"
     },
     {
-      "decoded_bytes": 12015,
+      "decoded_bytes": 11984,
       "id": "api.system.text",
       "kind": "topic",
       "origins": [
@@ -6159,7 +6159,7 @@
           "sha256": "999642a77a40c5a0ebe64f86b33ea8631d04d7ff1e84842827e7c23e9f9fcc8e"
         }
       ],
-      "sha256": "943bdb2d5c52025e9ae69e6b7ee3ba29583d6b58e4492f673e11dfb5036e0cb5",
+      "sha256": "2fe640b3574e938cb9461169a8f00bf193eea168b2a1756f52ca75981a380b27",
       "title": "system.text API contracts",
       "virtual_path": "@openc/docs/topics/api.system.text.txt"
     },
@@ -6584,17 +6584,17 @@
       "virtual_path": "@openc/docs/topics/core.terms.txt"
     },
     {
-      "decoded_bytes": 12556,
+      "decoded_bytes": 863,
       "id": "developer-guide",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/DEVELOPER_GUIDE.md",
-          "sha256": "548e30ef78899f3874580a38e90f968c1800a33700dadd448010087ea89f67c5"
+          "sha256": "827efa2bb26306d4ad79e5f4cc29218e4184bf5b3ba1802e3aad293aa7015373"
         }
       ],
-      "sha256": "45169897f77c70b97b58117a718533dcc0b6104fd221a74f2ad389d4c0431a7b",
+      "sha256": "788d74ef34b15c967cb353d6236868fa1080a14d39b755b1f870369005074ae7",
       "title": "Developer guide",
       "virtual_path": "@openc/docs/topics/developer-guide.txt"
     },
@@ -6612,6 +6612,21 @@
       "sha256": "50a4bcc7f91cc99bdd72670b3be2e75896317b372cf94fc5595df2b5d954c85f",
       "title": "Diagnostic reference",
       "virtual_path": "@openc/docs/topics/diagnostics.txt"
+    },
+    {
+      "decoded_bytes": 19855,
+      "id": "engineering-practices",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/ENGINEERING_PRACTICES.md",
+          "sha256": "05d6a9a547338a481bb33e6709fac52475837e9f128d7f924de5090fa496f795"
+        }
+      ],
+      "sha256": "32c59ba15de42d5d010852ef19278338a34ba1ee38d975eda6af8a419443a8b0",
+      "title": "Engineering practices",
+      "virtual_path": "@openc/docs/topics/engineering-practices.txt"
     },
     {
       "decoded_bytes": 1428,
@@ -6734,6 +6749,21 @@
       "virtual_path": "@openc/docs/topics/example.window.txt"
     },
     {
+      "decoded_bytes": 12985,
+      "id": "foundations",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/FOUNDATIONS.md",
+          "sha256": "ce132ac0ffb105bf1a0d1542a0b8ea643509d932de3a7de4118614a9d05896a5"
+        }
+      ],
+      "sha256": "fbfe56efba79453cd6d47f156727d5a1a4d33686395d70ee2dc54532bd85caf1",
+      "title": "Language foundations",
+      "virtual_path": "@openc/docs/topics/foundations.txt"
+    },
+    {
       "decoded_bytes": 14895,
       "id": "grammar",
       "kind": "topic",
@@ -6764,7 +6794,7 @@
       "virtual_path": "@openc/docs/topics/hosted.txt"
     },
     {
-      "decoded_bytes": 9938,
+      "decoded_bytes": 9909,
       "id": "library",
       "kind": "topic",
       "origins": [
@@ -6774,7 +6804,7 @@
           "sha256": "4a65d289bea5acbec8a9393b87d90a40973c7e71429102b6d963c4c0ef328fd9"
         }
       ],
-      "sha256": "3531c0fbad72545b730e67a9e1c468622c489b54445f702992300ec7d588016e",
+      "sha256": "0ecd3a542cad868c56da4a2fe81a54650ed89cc11d3af9f826e4a1c5736c69d9",
       "title": "Library contracts and boundaries",
       "virtual_path": "@openc/docs/topics/library.txt"
     },
@@ -6794,6 +6824,21 @@
       "virtual_path": "@openc/docs/topics/native.txt"
     },
     {
+      "decoded_bytes": 27222,
+      "id": "practical-guide",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/PRACTICAL_GUIDE.md",
+          "sha256": "0b49c3799b615ee38181fc3d1a45c0c7701279876538a9564933d5353d5adf04"
+        }
+      ],
+      "sha256": "3b28906daf626e463a380e2a7b18a7abd2fd6efc1f418c745727f32cda6cb7b3",
+      "title": "Practical guide",
+      "virtual_path": "@openc/docs/topics/practical-guide.txt"
+    },
+    {
       "decoded_bytes": 6492,
       "id": "publication",
       "kind": "topic",
@@ -6809,18 +6854,18 @@
       "virtual_path": "@openc/docs/topics/publication.txt"
     },
     {
-      "decoded_bytes": 6802,
+      "decoded_bytes": 8439,
       "id": "reference",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/REFERENCE.md",
-          "sha256": "c83314acd79ac0cc15c93c905cd67d1b097b251bacc6c29ef9505fba21388962"
+          "sha256": "64add84ff4ab10077ba65cadd4804142e5c59a38ef23c21eec1dbb39628a300b"
         }
       ],
-      "sha256": "d7a1a913682eaa7edb57951fec8e568dbc57533cfa000b9824f66b99c88578d0",
-      "title": "Developer reference",
+      "sha256": "6bde4ae1cf347b0b97ca26398d87724be57e43a87ca37f2641042e587f768790",
+      "title": "Full reference",
       "virtual_path": "@openc/docs/topics/reference.txt"
     },
     {
