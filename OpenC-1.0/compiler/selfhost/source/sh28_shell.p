@@ -85,7 +85,11 @@ unsafe bool sh28_shell_reveal(text full_path) {
     scope sh28_platform_library_close(shell);
     usize parse = sh28_shell_symbol(shell,"SHParseDisplayName");
     usize select = sh28_shell_symbol(shell,"SHOpenFolderAndSelectItems");
-    if parse == 0 || select == 0 { return false; }
+    usize clone = sh28_shell_symbol(shell,"ILClone");
+    usize remove = sh28_shell_symbol(shell,"ILRemoveLastID");
+    usize last = sh28_shell_symbol(shell,"ILFindLastID");
+    usize free_parent = sh28_shell_symbol(shell,"ILFree");
+    if parse == 0 || select == 0 || clone == 0 || remove == 0 || last == 0 || free_parent == 0 { return false; }
     ptr byte wide = sh28_platform_utf16(full_path);
     if wide == null { return false; }
     scope memory.free(wide);
@@ -94,8 +98,12 @@ unsafe bool sh28_shell_reveal(text full_path) {
         sh28_platform_word(reinterpret(ptr byte,&item)),0,0,0,0,0,0,0,0) & 4294967295;
     scope sh28_shell_free_com(free_item,item);
     if result >= 2147483648 || item == 0 { return false; }
-    // With cidl zero the full item PIDL selects that file in its parent folder.
-    return (sh28_shell_call(select,4,item,0,0,0,0,0,0,0,0,0,0) & 4294967295) == 0;
+    usize parent = sh28_shell_call(clone,1,item,0,0,0,0,0,0,0,0,0,0);
+    scope sh28_shell_free_com(free_parent,parent);
+    if parent == 0 || sh28_shell_call(remove,1,parent,0,0,0,0,0,0,0,0,0,0) == 0 { return false; }
+    usize child = sh28_shell_call(last,1,item,0,0,0,0,0,0,0,0,0,0);
+    if child == 0 { return false; }
+    return (sh28_shell_call(select,4,parent,1,sh28_platform_word(reinterpret(ptr byte,&child)),0,0,0,0,0,0,0,0) & 4294967295) == 0;
 }
 
 unsafe bool sh28_shell_defaults() {

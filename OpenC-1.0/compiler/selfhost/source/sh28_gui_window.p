@@ -30,6 +30,20 @@ unsafe usize sh28_gui_window_proc(usize window, usize message, usize wparam, usi
             sh28_platform_library_close(library); return 0;
         }
         if message == 273 && (wparam >> 16) == 0 && (wparam & 65535) >= 100 && (wparam & 65535) < 117 {
+            usize action = (wparam & 65535) - 100;
+            if !(*gui).reference && (action == 11 || action == 15) {
+                // Leave the button notification callback before entering the
+                // Shell's COM/message-pumping path. The owned GUI loop handles
+                // this private posted command after the notification returns.
+                usize post;
+                status found_post = sh28_platform_symbol(library, "PostMessageW", out post);
+                if found_post.ok {
+                    memory.store_usize(args, window); memory.store_usize(args + 8, 32796);
+                    memory.store_usize(args + 16, action); memory.store_usize(args + 24, 0);
+                    sh28_platform_call(post, args, 4);
+                }
+                sh28_platform_library_close(library); return 0;
+            }
             sh28_gui_action(*host, *workbench, *gui, (wparam & 65535) - 100); sh28_platform_library_close(library); return 0;
         }
         if message == 736 && lparam != 0 {

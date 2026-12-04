@@ -373,8 +373,16 @@ unsafe void sh28_gui_shell_end(usize gui_ole) {
     if gui_ole == 0 { return; }
     sh28_shell_com_end(gui_ole, true); sh28_platform_library_close(gui_ole);
 }
+unsafe usize sh28_gui_shell_library() {
+    usize library;
+    status opened = sh28_platform_library_open("shell32.dll", out library);
+    if !opened.ok { return 0; }
+    return library;
+}
 unsafe i32 sh28_gui_open_command(text initial_path) {
     Sh28Host h = sh28_host(); sh28_os(h, 47, ~cast(usize, 3), 0, 0, 0, 0, 0); // per-monitor V2
+    usize gui_shell = sh28_gui_shell_library();
+    scope sh28_platform_library_close(gui_shell);
     usize gui_ole = sh28_gui_shell_begin();
     scope sh28_gui_shell_end(gui_ole);
     Sh28Workbench w = sh28_workbench();
@@ -440,6 +448,10 @@ unsafe i32 sh28_gui_open_command(text initial_path) {
         while messages < 128 && sh28_os(h, 31, sh28_address(g.message), 0, 0, 0, 1, 0) != 0 {
             usize target = memory.load_usize(g.message); usize message = sh28_read32(g.message, 8); usize key = memory.load_usize(g.message + 16);
             bool consumed = false;
+            if message == 32796 && target == g.window {
+                if key == 11 || key == 15 { sh28_gui_action(h, w, g, key); }
+                consumed = true;
+            }
             if message == 522 && target == g.terminal { sh28_terminal_page(w.terminal, (key >> 16 & 32768) == 0); consumed = true; }
             if message == 256 || message == 258 { consumed = sh28_gui_key(h, w, g, target, message, key); }
             if message == 16 || (message == 274 && (key & 65520) == 61536) {

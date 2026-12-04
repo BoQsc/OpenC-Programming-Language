@@ -727,6 +727,7 @@ def run(executable, output):
             selected=explorer.selected(path)
             if selected:return {'status':'PASS','canonical_selected_path':str(path.resolve()),'explorer':selected,'button':button}
             time.sleep(.05)
+        report['failed_reveal']={'requested_path':str(path),'gui':gui.snapshot()}
         report['explorer_native_failure_probe']=native_reveal_probe(path,explorer)
         raise AssertionError('Explorer COM selected items did not contain exactly the canonical requested path')
     def gui_enable(gui):
