@@ -9,6 +9,12 @@ on:
       - .github/bootstrap/**
       - .github/workflows/openc-sh28.yml
   workflow_dispatch:
+    inputs:
+      milestone:
+        description: Qualification matrix to run
+        type: choice
+        options: [SH-28, SH-29]
+        default: SH-28
 
 permissions:
   contents: read
@@ -18,7 +24,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  reference:
+    name: SH-29 complete reference qualification
+    if: github.event_name == 'workflow_dispatch' && inputs.milestone == 'SH-29'
+    uses: ./.github/workflows/openc-sh29.yml
   proof:
+    if: inputs.milestone != 'SH-29'
     name: Independent complete matrix ${{ matrix.replica }}
     runs-on: windows-2025
     timeout-minutes: 240
