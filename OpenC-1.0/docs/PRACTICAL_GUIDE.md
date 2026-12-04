@@ -828,10 +828,17 @@ For interactive exploration, `openc repl` retains successful earlier cells.
 A compile error preserves the prior session; a runtime fault invalidates it
 and requires `:reset`. Files already written and other external effects remain.
 
-## 9. Inspect a bounded Windows UI lifetime
+## 9. Open a Windows GUI until you close it
+
+In Reference, search for `example.window`, choose **Open example**, then
+**Run (F5)** in the new editor. A small separate window titled **Ready 世界🙂**
+opens and stays open until you choose **Close (X)**. There is no automatic
+close timer. The editor reports success and `window_result=0` after normal
+closure. **Stop (F8)** cancels the running example and closes its window.
 
 ```powershell
 openc script window/task.p
+# Close the window before the command below can execute.
 $LASTEXITCODE
 ```
 
@@ -854,11 +861,9 @@ external(c, "IsWindow") unsafe i32 is_window(usize window);
 external(c, "SetWindowTextW") unsafe i32 set_title(usize window, ptr const byte title);
 external(c, "GetWindowTextLengthW") unsafe i32 title_length(usize window);
 external(c, "ShowWindow") unsafe i32 show_window(usize window, i32 command);
-external(c, "PeekMessageW") unsafe i32 peek_message(ptr byte message, usize window, u32 first, u32 last, u32 remove);
+external(c, "GetMessageW") unsafe i32 get_message(ptr byte message, usize window, u32 first, u32 last);
 external(c, "TranslateMessage") unsafe i32 translate_message(ptr const byte message);
 external(c, "DispatchMessageW") unsafe isize dispatch_message(ptr const byte message);
-external(c, "GetTickCount64") u64 ticks();
-external(c, "Sleep") void sleep(u32 milliseconds);
 
 void close_window(usize handle) {
     unsafe { if is_window(handle) != 0 { destroy_window(handle); } }
@@ -884,7 +889,7 @@ i32 demonstrate_window(bool visible) {
     scope memory.bytes_destroy(message);
     memory.clear(message);
     unsafe {
-        // WS_OVERLAPPEDWINDOW without WS_VISIBLE: the default test is hidden.
+        // Create without WS_VISIBLE; show only for the interactive mode below.
         usize handle = create_window(0, class_name.data, title.data, 13565952,
             120, 120, 360, 120, 0, 0, 0, null);
         if handle == 0 { return 5; }
@@ -894,13 +899,14 @@ i32 demonstrate_window(bool visible) {
         if title_length(handle) != 10 { return 8; }
         if visible {
             show_window(handle, 4); // SW_SHOWNOACTIVATE; no focus/cursor changes.
-            u64 deadline = ticks() + 1200;
-            while ticks() < deadline && is_window(handle) != 0 {
-                while peek_message(message.data, 0, 0, 0, 1) != 0 {
-                    translate_message(message.data);
-                    dispatch_message(message.data);
-                }
-                sleep(5);
+            // Keep servicing the window until its Close button destroys it.
+            while is_window(handle) != 0 {
+                // Wait for input instead of spending evaluator steps polling.
+                i32 received = get_message(message.data, 0, 0, 0);
+                if received < 0 { return 11; }
+                if received == 0 { break; } // WM_QUIT
+                translate_message(message.data);
+                dispatch_message(message.data);
             }
         }
         if is_window(handle) != 0 {
@@ -911,8 +917,9 @@ i32 demonstrate_window(bool visible) {
     return 0;
 }
 
-bool visible = false;
-if process.argument_count() == 1 { visible = process.argument(0) == "--show"; }
+// Run/F5 opens a visible window. Only an explicit --hidden suppresses it.
+bool visible = true;
+if process.argument_count() == 1 && process.argument(0) == "--hidden" { visible = false; }
 i32 result = demonstrate_window(visible);
 io.print("window_result=");
 io.print(result);
@@ -923,7 +930,7 @@ Expected cases from the shared example manifest (execution is verified separatel
 
 **window/hidden-window**
 
-Arguments: `[]`. Exit: `0`.
+Arguments: `["--hidden"]`. Exit: `0`.
 
 Standard output:
 ```text
@@ -932,16 +939,19 @@ window_result=0
 
 Standard error: empty.
 
-The default creates a real hidden HWND of the system `STATIC` class, updates
-its Unicode title, checks the UTF-16 title length, destroys it, and verifies
-that the handle is invalid. No click is needed. The script prints an internal
+The default creates a real HWND of the system `STATIC` class, updates
+its Unicode title, checks the UTF-16 title length, and displays it without
+foreground activation or cursor movement. It pumps messages until you close
+the window, then verifies that its handle is invalid. The script prints an internal
 step result: check that text as well as the process exit. A script can exit
 normally while printing a failed internal result.
 
-For a deliberate visual demonstration, `openc script window/task.p -- --show`
-shows the small window without activation and pumps messages for at most
-1.2 seconds before closing. The manifest case uses only the hidden default;
-the optional display is not extra qualification evidence.
+For unattended tests, use `openc script window/task.p -- --hidden` explicitly.
+That mode checks and destroys a hidden window without waiting for a click;
+the shared manifest case uses this flag. `--show` remains an alias for the
+visible default. Hosted GUI checks exercise the interactive Run/F5 path and
+normal closure separately; visible tests should run on the disposable hosted
+desktop to avoid disturbing the current computer user.
 
 This exact example uses the Windows x64 script evaluator's scalar/pointer FFI
 bridge. It does not establish arbitrary external linking in native mode.

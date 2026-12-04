@@ -9,7 +9,7 @@
     },
     {
       "id": "practical-guide",
-      "sha256": "3b28906daf626e463a380e2a7b18a7abd2fd6efc1f418c745727f32cda6cb7b3",
+      "sha256": "9b6221839a0ed45c8ac39f8841c7ae47894209c35a6ead7bb89642a2bc46be11",
       "title": "Practical guide",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
@@ -27,7 +27,7 @@
     },
     {
       "id": "engineering-practices",
-      "sha256": "32c59ba15de42d5d010852ef19278338a34ba1ee38d975eda6af8a419443a8b0",
+      "sha256": "72af69b1ea2e837c00fb458fcbaa8f10062ebbc6d78d37369154bd6c585221b9",
       "title": "Engineering practices",
       "virtual_path": "@openc/docs/topics/engineering-practices.txt"
     },
@@ -339,8 +339,8 @@
     },
     {
       "id": "example.window",
-      "sha256": "2da488e68a6b1f3ccdde9d46d31a2a6e3556c8ddd30b50e1b67a4c9a17adac32",
-      "title": "A bounded Windows UI lifetime in script mode",
+      "sha256": "615865f00ef9560791832764343a0367866760b1896dad50271de65da4ed428f",
+      "title": "Open a Windows GUI until you close it",
       "virtual_path": "@openc/docs/topics/example.window.txt"
     },
     {

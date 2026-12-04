@@ -9,7 +9,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "hello",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -24,7 +24,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "arguments",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -35,7 +35,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "unicode",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -58,7 +58,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "report",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -75,7 +75,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "cleanup",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -88,7 +88,7 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "script",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -99,18 +99,18 @@
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "eval",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
         "hidden-window"
       ],
       "case_sha256": {
-        "hidden-window": "916bc1dc6ea376207a3cefec9e996ebf70f4c95f3db976cdcb30172e3a8695ab"
+        "hidden-window": "3e02a1865c4917aa08c7c01e0c7008f31eafc1c31eae0d774878c7cb576d42aa"
       },
       "document": "docs/PRACTICAL_GUIDE.md",
       "example_id": "window",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -121,7 +121,7 @@
       },
       "document": "docs/FOUNDATIONS.md",
       "example_id": "hello",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -132,7 +132,7 @@
       },
       "document": "docs/FOUNDATIONS.md",
       "example_id": "unicode",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -149,7 +149,7 @@
       },
       "document": "docs/ENGINEERING_PRACTICES.md",
       "example_id": "cleanup",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "case_ids": [
@@ -172,7 +172,7 @@
       },
       "document": "docs/ENGINEERING_PRACTICES.md",
       "example_id": "report",
-      "manifest_sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "manifest_sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     }
   ],
   "example_case_count": 20,
@@ -240,7 +240,7 @@
       "example_id": "window",
       "path": "docs/sh29_examples/window/task.p",
       "relative_path": "task.p",
-      "sha256": "aa788366dc0884bb83d3e0fffc69f4165a9e3b3c69c587b71f432dc2940cbfb6"
+      "sha256": "5d4946ac82eb7a72845a15780b43dc43768c1b6c55dd785bb8a60f4e58a5a2e7"
     },
     {
       "document": "docs/FOUNDATIONS.md",
@@ -335,9 +335,9 @@
       "sha256": "4841bdddd800c86b6fe53142d7b2453a7b67b51bab48a420a3aaf386ce47c338"
     },
     {
-      "bytes": 12617,
+      "bytes": 12706,
       "path": "docs/sh29_examples/manifest.json",
-      "sha256": "399649b891a0f4fa5687d7377e16660d0a02c2258644682dacf33b176a9f7e0f"
+      "sha256": "22cea1539ecb6d81f55151ceecfcbbf88ffab79aa5756fd741b77e8ceca90968"
     },
     {
       "bytes": 1687,
@@ -390,19 +390,19 @@
       "sha256": "050d56e8e8f7b4f9bdab2ea3ea0737d88b156d75264bc911694517bb7912d709"
     },
     {
-      "bytes": 1788,
+      "bytes": 2784,
       "path": "docs/sh29_examples/window/README.md",
-      "sha256": "8b6a9918c0b388ba7616bd152e6b8446992c60cb27b77324d18e490504bb30b7"
+      "sha256": "b3e39ae13fcccf7c9470d291453cd6dcb7f705a9a65892deadeadc8bbb1e8d2c"
     },
     {
-      "bytes": 3537,
+      "bytes": 3655,
       "path": "docs/sh29_examples/window/task.p",
-      "sha256": "aa788366dc0884bb83d3e0fffc69f4165a9e3b3c69c587b71f432dc2940cbfb6"
+      "sha256": "5d4946ac82eb7a72845a15780b43dc43768c1b6c55dd785bb8a60f4e58a5a2e7"
     },
     {
-      "bytes": 14269,
+      "bytes": 14456,
       "path": "docs/sh30/authoring/ENGINEERING_PRACTICES.md.in",
-      "sha256": "0cd12ba8da32d3e1c45b6765acd37565dc776bd4058f8754054d6ac89748e407"
+      "sha256": "1dcc5d9b977950a6979cc1fb16b03a5b5e8c331ec76a25c6048c3015fc1f6043"
     },
     {
       "bytes": 11437,
@@ -410,9 +410,9 @@
       "sha256": "f4167d24c8eb23712a9339f5b16359a3fa5948619fd53bfc4b5cca1b916295df"
     },
     {
-      "bytes": 13839,
+      "bytes": 14503,
       "path": "docs/sh30/authoring/PRACTICAL_GUIDE.md.in",
-      "sha256": "309aad71e7f098818cd009e326f3b7ca2890d31f5895982a0231d8dc6e8e20c9"
+      "sha256": "88d994db3a925509611ac791672266eda27d3fcc547cc288f5da5244108f9f5c"
     },
     {
       "bytes": 9755,
@@ -423,9 +423,9 @@
   "normalization": "UTF-8 without BOM; LF",
   "outputs": [
     {
-      "bytes": 20920,
+      "bytes": 21107,
       "path": "docs/ENGINEERING_PRACTICES.md",
-      "sha256": "05d6a9a547338a481bb33e6709fac52475837e9f128d7f924de5090fa496f795"
+      "sha256": "a8a6e6f18737c0e289536ae33eec2825d3e22f8bde7bff55db0a681c4ef7baf7"
     },
     {
       "bytes": 13771,
@@ -433,9 +433,9 @@
       "sha256": "ce132ac0ffb105bf1a0d1542a0b8ea643509d932de3a7de4118614a9d05896a5"
     },
     {
-      "bytes": 28313,
+      "bytes": 29105,
       "path": "docs/PRACTICAL_GUIDE.md",
-      "sha256": "0b49c3799b615ee38181fc3d1a45c0c7701279876538a9564933d5353d5adf04"
+      "sha256": "2b48e8dfd91e3b64a8dcd56828e9e16a75712fabb05d0b16b4781c97bbced21f"
     }
   ],
   "producer": "scripts/generate_sh30_guides.py",

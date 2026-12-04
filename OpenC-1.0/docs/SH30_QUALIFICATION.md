@@ -54,6 +54,14 @@ visible layout, native file dialogs or Explorer should run on the disposable
 hosted Windows desktop rather than disturb the current computer user. Do not
 relax the assertions to count minimized/hidden content as a visual pass.
 
+The `example.window` GUI regression follows Reference → Open example → Run,
+then F5 in the same editor. Each run must expose a separate visible,
+non-minimized window, remain open beyond the old 1.2-second timer, and finish
+successfully after a normal Close message. A further Run/Stop checks window
+cleanup and preservation of the source editor. The shared unattended manifest
+case passes `--hidden` explicitly and still requires exact output and normal
+exit. These interactive and hidden paths use the same embedded example source.
+
 ## Reproduce
 
 From `OpenC-1.0`, choose a fresh evidence directory:

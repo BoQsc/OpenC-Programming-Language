@@ -12,6 +12,7 @@ import subprocess
 import sys
 import threading
 import traceback
+import os
 
 from verify_sh29_reference import OwnedProcess,write_json,exported_files
 
@@ -28,6 +29,9 @@ class Windows:
             'GetDlgItem':([W.HWND,C.c_int],W.HWND),
             'IsWindowVisible':([W.HWND],W.BOOL),
             'IsWindow':([W.HWND],W.BOOL),
+            'IsIconic':([W.HWND],W.BOOL),
+            'IsWindowEnabled':([W.HWND],W.BOOL),
+            'GetAncestor':([W.HWND,W.UINT],W.HWND),
             'GetWindowLongPtrW':([W.HWND,C.c_int],C.c_ssize_t),
             'GetClientRect':([W.HWND,C.POINTER(W.RECT)],W.BOOL),
             'GetWindowRect':([W.HWND,C.POINTER(W.RECT)],W.BOOL),
@@ -173,6 +177,62 @@ class Windows:
         page=result['controls'][200];links=result['controls'][201];topics=result['controls'][203]
         assert topics[2]<=page[0] and page[3]<=links[1],result
         return result
+
+
+def visible_example_window(native):
+    rows=[row for row in native.windows() if row['class'].casefold()=='static'
+          and row['title']=='Ready 世界🙂' and native.user.IsWindowVisible(row['hwnd'])]
+    assert len(rows)<=1,('Ambiguous owned example windows',rows)
+    return next(iter(rows),None)
+
+
+def hold_example_window(native, window, seconds=2):
+    """The old demo self-closed after 1.2s; require a live visible window past it."""
+    start=time.monotonic();observations=0
+    while time.monotonic()-start<seconds:
+        assert native.identity(window['hwnd'])=={key:window[key] for key in ('hwnd','pid','thread','is_window')}, 'Example window owner/lifetime changed'
+        assert native.owns(window['hwnd']) and native.user.IsWindowVisible(window['hwnd']), 'Example window closed itself'
+        assert not native.user.IsIconic(window['hwnd']), 'Interactive example opened minimized'
+        observations+=1;time.sleep(.05)
+    return {'visible_seconds_before_close':time.monotonic()-start,'live_visible_observations':observations,
+            'window':window,'past_old_1_2_second_deadline':True}
+
+
+def verify_window_example(native, target, report):
+    # This gate intentionally observes a visible user workflow. Keep local
+    # development off the user's desktop; full qualification runs on Actions.
+    if os.environ.get('GITHUB_ACTIONS')!='true':
+        raise RuntimeError('Visible window example qualification requires the hosted Windows desktop')
+    from verify_sh28_workbench_gui import post_owned_button
+    result={'status':'FAIL','runs':[],'input':'owned control messages; no activation/cursor API'}
+    report['window_example']=result
+    editor=native.control(target,200);terminal=native.control(target,201);status=native.control(target,204)
+    original=native.text(editor);editor_pid=native.identity(target)['pid']
+    def button(number):
+        record={};post_owned_button(native.user,target,number,editor_pid,record);return record
+    for mode in ('Run button','F5'):
+        record={'start':mode};result['runs'].append(record)
+        assert visible_example_window(native) is None
+        if mode=='Run button':record['action']=button(107)
+        else:native.post(editor,256,116,0) # VK_F5, handled by the real editor route
+        window=native.wait(lambda:visible_example_window(native),'visible default window from '+mode)
+        assert window['pid']!=editor_pid,'Example window replaced its editor'
+        record.update(hold_example_window(native,window))
+        assert native.text(status)!='Run finished successfully','Run finished before the window was closed'
+        native.post(window['hwnd'],16) # WM_CLOSE, normal title-bar Close route
+        native.wait(lambda:not native.user.IsWindow(window['hwnd']),'example normal Close')
+        native.wait(lambda:native.text(status)=='Run finished successfully' and
+                    'window_result=0' in native.text(terminal).splitlines(),'example successful normal completion')
+        assert native.text(editor)==original,'Running example changed its source'
+        assert visible_example_window(native) is None
+        record.update(status='PASS',normal_close=True,output=native.text(terminal))
+    stop={'start':'Run button','action':button(107)};result['stop']=stop
+    window=native.wait(lambda:visible_example_window(native),'visible window before Stop')
+    stop['window']=window;stop['action_stop']=button(109)
+    native.wait(lambda:native.text(status)=='Stopped' and not native.user.IsWindow(window['hwnd']),'Stop closes example window')
+    assert visible_example_window(native) is None and native.text(editor)==original
+    stop.update(status='PASS',window_closed=True,editor_preserved=True)
+    result['status']='PASS'
 
 
 def verify_reader(executable,cwd,environment,output,index,resources,examples):
@@ -323,6 +383,7 @@ def verify_reader(executable,cwd,environment,output,index,resources,examples):
                 assert native.text(editor)==sentinel and native.text(workbench)==before_title,'Opening example overwrote original dirty editor'
                 report['checks'].append({'name':'open-example-buffer-preserved','example':example['id'],
                     'directory':str(folder),'files':sorted(expected_files),'no_auto_execution_output':True})
+                if example['id']=='window':verify_window_example(native,target,report)
                 closing=lifecycle('before-editor-close',example['id'],target)
                 assert closing['example_editor']['pid'] not in (reader_identity['pid'],owner.pid),closing
                 assert closing['reader_exit_code']==259 and closing['reader']['is_window'],('Reader exited while opening example',closing)

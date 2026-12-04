@@ -507,10 +507,11 @@ operation; interpret its documented failure sentinel and error domain.
 
 The [window lesson](sh29_examples/window/task.p) is specifically Windows x64
 script-evaluator FFI. It owns UTF-16 strings and message storage around the
-calls, uses a system window class, and bounds its optional message pump. That
+calls, uses a system window class, and pumps messages until the user closes it. That
 does not establish native linker support for arbitrary Win32 symbols or general
 callbacks. The hidden manifest case checks exact printed results as well as
-exit. Its optional visible demonstration is a separate interaction.
+exit with an explicit `--hidden` argument. Run/F5 uses the visible default;
+its hosted GUI check closes the window normally and also verifies Stop cleanup.
 
 Use the [Native contract](../standard/native/OpenC_Native_Current.md),
 [Windows module contracts](../standard_library/WINDOWS_MODULES.md), and
@@ -575,10 +576,11 @@ Use [project tests and conformance](REFERENCE.md#development-tools) according
 to the change; repeat target/mode validation when crossing a new boundary.
 
 For unattended development and test runs, keep console processes hidden and
-start development windows minimized where supported. Prefer the hidden UI
-case, avoid activation/focus/cursor changes, and use normal bounded shutdown.
-The optional visible window demo should be a deliberate interaction, not an
-automatic background test.
+start development windows minimized where supported. Pass `--hidden` explicitly
+for the unattended UI case, avoid activation/focus/cursor changes, and use normal
+bounded shutdown. Manually running the window lesson opens a visible window
+until the user closes it. Run automated checks of that visible interaction on
+the disposable hosted desktop.
 
 ## Review before claiming readiness
 

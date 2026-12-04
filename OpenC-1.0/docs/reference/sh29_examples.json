@@ -602,10 +602,14 @@
       "virtual_entry": "@openc/docs/examples/eval/expression.p"
     },
     {
-      "args": [],
+      "args": [
+        "--hidden"
+      ],
       "cases": [
         {
-          "args": [],
+          "args": [
+            "--hidden"
+          ],
           "expected_exit": 0,
           "expected_stderr": "",
           "expected_stdout": "window_result=0\n",
@@ -621,17 +625,17 @@
       "expected_stdout": "window_result=0\n",
       "files": [
         {
-          "decoded_bytes": 3537,
+          "decoded_bytes": 3655,
           "origin": "docs/sh29_examples/window/task.p",
           "relative_path": "task.p",
-          "sha256": "aa788366dc0884bb83d3e0fffc69f4165a9e3b3c69c587b71f432dc2940cbfb6",
+          "sha256": "5d4946ac82eb7a72845a15780b43dc43768c1b6c55dd785bb8a60f4e58a5a2e7",
           "virtual_path": "@openc/docs/examples/window/task.p"
         },
         {
-          "decoded_bytes": 1788,
+          "decoded_bytes": 2784,
           "origin": "docs/sh29_examples/window/README.md",
           "relative_path": "README.md",
-          "sha256": "8b6a9918c0b388ba7616bd152e6b8446992c60cb27b77324d18e490504bb30b7",
+          "sha256": "b3e39ae13fcccf7c9470d291453cd6dcb7f705a9a65892deadeadc8bbb1e8d2c",
           "virtual_path": "@openc/docs/examples/window/README.md"
         }
       ],
@@ -646,7 +650,7 @@
       "source": "task.p",
       "subsystem": "window",
       "target": "windows-x86_64",
-      "title": "A bounded Windows UI lifetime in script mode",
+      "title": "Open a Windows GUI until you close it",
       "virtual_entry": "@openc/docs/examples/window/task.p"
     }
   ],

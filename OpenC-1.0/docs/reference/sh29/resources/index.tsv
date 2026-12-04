@@ -54,7 +54,7 @@ example.hello	Hello: a complete native program	@openc/docs/topics/example.hello.
 example.report	Build a two-module UTF-8 report tool	@openc/docs/topics/example.report.txt	example
 example.script	A script with a function and program arguments	@openc/docs/topics/example.script.txt	example
 example.unicode	Unicode scalars, UTF-8 bytes and failed out	@openc/docs/topics/example.unicode.txt	example
-example.window	A bounded Windows UI lifetime in script mode	@openc/docs/topics/example.window.txt	example
+example.window	Open a Windows GUI until you close it	@openc/docs/topics/example.window.txt	example
 developer-guide	Developer guide	@openc/docs/topics/developer-guide.txt	topic
 publication	Publication and preview status	@openc/docs/topics/publication.txt	topic
 OPENC-ARITH-MINUS-001	OPENC-ARITH-MINUS-001	@openc/docs/topics/core.07.txt	alias	1582	147

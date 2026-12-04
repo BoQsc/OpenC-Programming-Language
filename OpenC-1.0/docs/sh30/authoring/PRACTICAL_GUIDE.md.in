@@ -278,10 +278,17 @@ For interactive exploration, `openc repl` retains successful earlier cells.
 A compile error preserves the prior session; a runtime fault invalidates it
 and requires `:reset`. Files already written and other external effects remain.
 
-## 9. Inspect a bounded Windows UI lifetime
+## 9. Open a Windows GUI until you close it
+
+In Reference, search for `example.window`, choose **Open example**, then
+**Run (F5)** in the new editor. A small separate window titled **Ready 世界🙂**
+opens and stays open until you choose **Close (X)**. There is no automatic
+close timer. The editor reports success and `window_result=0` after normal
+closure. **Stop (F8)** cancels the running example and closes its window.
 
 ```powershell
 openc script window/task.p
+# Close the window before the command below can execute.
 $LASTEXITCODE
 ```
 
@@ -289,16 +296,19 @@ $LASTEXITCODE
 
 {{cases:window}}
 
-The default creates a real hidden HWND of the system `STATIC` class, updates
-its Unicode title, checks the UTF-16 title length, destroys it, and verifies
-that the handle is invalid. No click is needed. The script prints an internal
+The default creates a real HWND of the system `STATIC` class, updates
+its Unicode title, checks the UTF-16 title length, and displays it without
+foreground activation or cursor movement. It pumps messages until you close
+the window, then verifies that its handle is invalid. The script prints an internal
 step result: check that text as well as the process exit. A script can exit
 normally while printing a failed internal result.
 
-For a deliberate visual demonstration, `openc script window/task.p -- --show`
-shows the small window without activation and pumps messages for at most
-1.2 seconds before closing. The manifest case uses only the hidden default;
-the optional display is not extra qualification evidence.
+For unattended tests, use `openc script window/task.p -- --hidden` explicitly.
+That mode checks and destroys a hidden window without waiting for a click;
+the shared manifest case uses this flag. `--show` remains an alias for the
+visible default. Hosted GUI checks exercise the interactive Run/F5 path and
+normal closure separately; visible tests should run on the disposable hosted
+desktop to avoid disturbing the current computer user.
 
 This exact example uses the Windows x64 script evaluator's scalar/pointer FFI
 bridge. It does not establish arbitrary external linking in native mode.

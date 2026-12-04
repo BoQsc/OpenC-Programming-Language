@@ -19,7 +19,7 @@
       "eval",
       "{UTF-8 contents of source, stripped final LF}"
     ],
-    "windows_process_policy": "CREATE_NO_WINDOW for compiler/console processes; UI case creates a hidden owned HWND and destroys it normally; do not terminate and count as success"
+    "windows_process_policy": "CREATE_NO_WINDOW for compiler/console processes; UI case passes --hidden explicitly and destroys its owned HWND normally; hosted GUI checks run the visible default and close it normally; do not terminate and count as success"
   },
   "examples": [
     {
@@ -443,14 +443,14 @@
     },
     {
       "id": "window",
-      "title": "A bounded Windows UI lifetime in script mode",
+      "title": "Open a Windows GUI until you close it",
       "source": "task.p",
       "mode": "script",
       "subsystem": "window",
       "cases": [
         {
           "id": "hidden-window",
-          "args": [],
+          "args": ["--hidden"],
           "expected_stdout": "window_result=0\n",
           "expected_stderr": "",
           "expected_exit": 0
@@ -461,7 +461,7 @@
       "project": null,
       "target": "windows-x86_64",
       "run_timeout_seconds": 5,
-      "args": [],
+      "args": ["--hidden"],
       "expected_stdout": "window_result=0\n",
       "expected_stderr": "",
       "expected_exit": 0,
