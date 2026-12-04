@@ -21,11 +21,13 @@ unsafe text sh29_line(text value, usize number) {
 }
 // Advance through sequential rows without rescanning the preceding bytes.
 unsafe text sh29_next_line(text value, ref usize at) {
-    usize size = text.byte_length(value); if at >= size { return ""; }
-    usize start = at;
-    while at < size && byte_at_or_zero(value, at) != 10 { at = at + 1; }
-    text line = project_slice(value, start, at - start);
-    if at < size { at = at + 1; }
+    usize size = text.byte_length(value); usize cursor = at;
+    if cursor >= size { return ""; }
+    usize start = cursor;
+    while cursor < size && byte_at_or_zero(value, cursor) != 10 { cursor = cursor + 1; }
+    text line = project_slice(value, start, cursor - start);
+    if cursor < size { cursor = cursor + 1; }
+    at = cursor;
     return line;
 }
 unsafe text sh29_field(text value, usize number) {

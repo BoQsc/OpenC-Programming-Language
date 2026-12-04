@@ -4548,13 +4548,13 @@
       "sha256": "94c55065a69eb8375326a1c6b4fc240d7cf9fc68825b69df05cfbfd07a06a7bd"
     },
     {
-      "bytes": 16209,
-      "canonical_lf_sha256": "92f5484f71344deabcab914c509a5d93e49d68aff8a01fc9a815066d1382edb3",
+      "bytes": 16289,
+      "canonical_lf_sha256": "10795ffa480d4d52042b1add26574372d5fe3576eb253f30eaa62b84925aa0b7",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh29_docs.p",
       "present": true,
-      "sha256": "92f5484f71344deabcab914c509a5d93e49d68aff8a01fc9a815066d1382edb3"
+      "sha256": "10795ffa480d4d52042b1add26574372d5fe3576eb253f30eaa62b84925aa0b7"
     },
     {
       "bytes": 15549,
@@ -6522,7 +6522,7 @@
   "missing": [],
   "schema": "openc.source_inventory.v2",
   "totals": {
-    "bytes": 6770444,
+    "bytes": 6770524,
     "empty": 0,
     "files": 724,
     "missing": 0

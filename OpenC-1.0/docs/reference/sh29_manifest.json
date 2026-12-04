@@ -281,9 +281,9 @@
       "sha256": "73f9db3deadeb3e32e9ae17726f054d9a05f5b21f8660c50d5bea6e881946cf7"
     },
     {
-      "bytes": 16209,
+      "bytes": 16289,
       "path": "compiler/selfhost/source/sh29_docs.p",
-      "sha256": "92f5484f71344deabcab914c509a5d93e49d68aff8a01fc9a815066d1382edb3"
+      "sha256": "10795ffa480d4d52042b1add26574372d5fe3576eb253f30eaa62b84925aa0b7"
     },
     {
       "bytes": 15549,
@@ -333,7 +333,7 @@
     {
       "bytes": 33030,
       "path": "docs/reference/sh29_commands.json",
-      "sha256": "ed661f6caebbae8effa7232b28d363d7c7ed33d286619bc940abb1a324da4e12"
+      "sha256": "cfe6024d2872424964dfd7bb9126fc11c2b4ca9110433489fce03527bc136c41"
     },
     {
       "bytes": 741,
@@ -1218,7 +1218,7 @@
     {
       "bytes": 27059,
       "path": "docs/reference/sh29_command_validation.json",
-      "sha256": "69abc93f409b6592836cc1b87ebb418fb070eda441685e7ed3f598937aea3882"
+      "sha256": "c0b530dd82d96b836d6f89da4b299c80adf04d72c5781e582e38fc4106f5968d"
     },
     {
       "bytes": 206653,

@@ -1115,7 +1115,7 @@
     },
     {
       "path": "compiler/selfhost/source/sh29_docs.p",
-      "tokens_sha256": "9525e9c903e7a99107e0bd218c185b682d44f9029fa41a87eae6122955c1ca89"
+      "tokens_sha256": "969b6732f2d0542fa345895604813e3f95d16d64b665042334770fab7bdb275d"
     },
     {
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
