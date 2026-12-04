@@ -1,6 +1,6 @@
 """Rebuild SH-28 from the tracked seed through a minimal, pinned SH-27 bridge.
 
-All 230 bridge units come from the pinned SH-27 commit. Two pinned units receive
+All 230 bridge units come from the pinned SH-27 commit. Three pinned units receive
 explicit, count-asserted compaction/owner-arena/worker/cache-bound edits. No
 current IrContext fields, cleanup migration or SH-28 hooks enter the bridge.
 Runtime and
@@ -25,6 +25,7 @@ LEGACY_SEED = "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
 PINNED_PATCH_INPUTS = {
     "source/backend_emit.p": "dd1141957fe08b3fadb1ec0aad1ab882a69e481a030ac359590038fc1d9f803f",
     "source/backend_buffer.p": "a778c65c8a6dd842a89dc29628364cfce107593995aae64714f50a6d9479fc2d",
+    "source/backend_native_image.p": "43ec8a9f80fb217b196414e3b1198851855ca931207aa5a8f135867473e3945b",
 }
 MIB = 1024 * 1024
 
@@ -32,6 +33,15 @@ MIB = 1024 * 1024
 # backend sources. Future current-context fields and helper migrations cannot
 # silently leak into the old bridge. Every replacement has one expected match.
 TRANSITION_EDITS = {
+    "source/backend_native_image.p": [(
+        "release-consumed-executable-objects-before-image",
+        '    Pe32Section text_section = native_section(".text", code.bytes.length, layout.text_rva, 1024, pe32_section_code());',
+        "    if options.kind == native_artifact_executable() {\n"
+        "        d_buffer_destroy(objects);\n"
+        "        objects.data = null;\n"
+        "    }\n"
+        '    Pe32Section text_section = native_section(".text", code.bytes.length, layout.text_rva, 1024, pe32_section_code());'),
+    ],
     "source/backend_buffer.p": [(
         "stable-dbuffer-owner", "unsafe void d_put_byte(ref DBuffer buffer, u8 value) {",
         "// Observe the latest allocation through a stable owner address.\n"
