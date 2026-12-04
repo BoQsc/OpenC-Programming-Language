@@ -642,6 +642,23 @@ def close_owned_settings_window(desktop, owned, *, timeout=10, now=time.monotoni
     return {'close_attempts':attempts,'closed_only_new_window':True,**forced}
 
 
+def validate_new_settings_frames(desktop, owned, before):
+    # UWP can expose a CoreWindow plus hidden auxiliary windows, or reparent
+    # the CoreWindow into a new ApplicationFrameWindow during activation.
+    # Uniqueness of the original application, not a count of hidden frames,
+    # establishes ownership. Every root must still have been created by us.
+    frames = [row for row in desktop.settings_windows(include_hidden=True)
+              if row['application_pid'] == owned['application_pid']]
+    valid = bool(frames) and any(row['application_hwnd'] == owned['application_hwnd'] for row in frames)
+    for row in frames:
+        valid = (valid and row['hwnd'] not in before
+                 and desktop.pid(row['hwnd']) == row['pid']
+                 and desktop.pid(row['application_hwnd']) == owned['application_pid'])
+    if not valid:
+        raise RuntimeError('Settings application frame ownership is ambiguous: ' + json.dumps(frames))
+    return frames
+
+
 def settings_launch(desktop, gui):
     existing = desktop.settings_windows()
     if existing:
@@ -679,10 +696,7 @@ def settings_launch(desktop, gui):
             raise RuntimeError('Settings creation time unavailable')
         created_at=(created.dwHighDateTime << 32) | created.dwLowDateTime
         if created_at < launched_at:raise RuntimeError('Settings process predates the test launch')
-        frames=[row for row in desktop.settings_windows(include_hidden=True)
-                if row['application_pid']==app_pid and row['class']==owned['class']]
-        if len(frames)!=1 or frames[0]['hwnd']!=owned['hwnd'] or frames[0]['application_hwnd']!=owned['application_hwnd']:
-            raise RuntimeError('Settings application frame ownership is ambiguous')
+        validate_new_settings_frames(desktop, owned, before)
         return created_at
     created_at = None
     if exclusive_host and app_pid not in before_processes:
@@ -721,12 +735,64 @@ def settings_launch(desktop, gui):
             gui.wait(lambda:gui.text(gui.controls[204])=='Windows Default apps opened. Choose an application for .p files.', 'Default Apps Shell success')
         finally:
             cleanup = close_owned_settings_window(desktop, owned, force_close=force_close if app_handle else None)
+            # Closing the original CoreWindow is insufficient if activation
+            # reparented it into a still-visible application frame. Close only
+            # additional roots belonging to the same proven-new application.
+            remaining = [row for row in desktop.settings_windows() if row['application_pid'] == app_pid]
+            closed_frames = []
+            for frame in remaining:
+                validate_new_settings_frames(desktop, owned, before)
+                closed_frames.append({**frame, **close_owned_settings_window(
+                    desktop, frame, timeout=5, force_close=force_close if app_handle else None)})
+            assert not [row for row in desktop.settings_windows() if row['application_pid'] == app_pid], 'owned Settings application still has a visible frame'
+            cleanup['additional_owned_frames_closed'] = closed_frames
+            cleanup['no_owned_visible_frames_remain'] = True
     finally:
         if app_handle:desktop.kernel.CloseHandle(app_handle)
     return {'status':'PASS','new_window':owned,**cleanup,'chooser_selection_tested':False}
 
 
 class HelperTests(unittest.TestCase):
+    def test_settings_hidden_auxiliary_frames_are_owned(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        frames=[owned,{'hwnd':18,'pid':123,'application_pid':123,'application_hwnd':18}]
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return frames
+            def pid(self,hwnd):return 123
+        self.assertEqual(validate_new_settings_frames(Desktop(),owned,{1,2}),frames)
+
+    def test_settings_reparented_core_window_keeps_application_identity(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        frames=[{'hwnd':19,'pid':456,'application_pid':123,'application_hwnd':17}]
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return frames
+            def pid(self,hwnd):return {17:123,19:456}[hwnd]
+        self.assertEqual(validate_new_settings_frames(Desktop(),owned,{1,2}),frames)
+
+    def test_settings_preexisting_frame_is_never_claimed(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return [owned]
+            def pid(self,hwnd):return 123
+        with self.assertRaisesRegex(RuntimeError,'ambiguous'):
+            validate_new_settings_frames(Desktop(),owned,{17})
+
+    def test_settings_changed_application_owner_is_never_claimed(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return [owned]
+            def pid(self,hwnd):return 999
+        with self.assertRaisesRegex(RuntimeError,'ambiguous'):
+            validate_new_settings_frames(Desktop(),owned,set())
+
+    def test_settings_missing_original_core_window_is_never_claimed(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return [{'hwnd':18,'pid':123,'application_pid':123,'application_hwnd':18}]
+            def pid(self,hwnd):return 123
+        with self.assertRaisesRegex(RuntimeError,'ambiguous'):
+            validate_new_settings_frames(Desktop(),owned,set())
+
     def test_settings_cleanup_fallback_runs_only_after_bounded_close_attempts(self):
         clock=[0.0];forced=[]
         class FakeDesktop:
