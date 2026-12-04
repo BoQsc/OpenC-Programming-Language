@@ -355,7 +355,7 @@ class Explorer:
 def native_reveal_probe(path, explorer):
     # Failure evidence only: neither native baseline can turn a failed product
     # check into PASS. All calls target the same private test file.
-    ole, shell = C.OleDLL('ole32'), C.OleDLL('shell32')
+    ole, shell = C.WinDLL('ole32'), C.WinDLL('shell32')
     ole.CoInitializeEx.argtypes = [C.c_void_p, W.DWORD]
     ole.CoInitializeEx.restype = C.c_long
     ole.CoTaskMemFree.argtypes = [C.c_void_p]

@@ -5080,12 +5080,12 @@
     },
     {
       "bytes": 59244,
-      "canonical_lf_sha256": "884ba1b3d2d065a18b9631dc1321523882c00616f4f40a1d38a7b004865ce74c",
+      "canonical_lf_sha256": "e6b0e043f9f4983e76af4747317450d5fee76cce5e1e240bae5e4139f241ef1f",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/verify_sh28_windows_integration.py",
       "present": true,
-      "sha256": "884ba1b3d2d065a18b9631dc1321523882c00616f4f40a1d38a7b004865ce74c"
+      "sha256": "e6b0e043f9f4983e76af4747317450d5fee76cce5e1e240bae5e4139f241ef1f"
     },
     {
       "bytes": 13495,
