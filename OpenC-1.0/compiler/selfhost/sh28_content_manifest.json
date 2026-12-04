@@ -1,7 +1,7 @@
 {
   "schema": "openc.sh28.content.v1",
   "codec": "lzss-128-v1",
-  "bundle_sha256": "e9b7a72c474ef46bf6ce1b0920da99dd2133d9c34205becc8629f9d8a2bd4bee",
+  "bundle_sha256": "ccb370a90f0a97a5b35a8c35cf7250d5253591aea27d7f5e1476be5c02507522",
   "normalization": "UTF-8 without BOM; LF",
   "limits": {
     "resources": 128,
@@ -11,9 +11,9 @@
   },
   "totals": {
     "resources": 101,
-    "decoded_bytes": 1168349,
-    "packed_bytes": 380434,
-    "hex_literal_bytes": 760868
+    "decoded_bytes": 1170873,
+    "packed_bytes": 381978,
+    "hex_literal_bytes": 763956
   },
   "resources": [
     {
@@ -335,10 +335,10 @@
       "id": 35,
       "path": "@openc/docs/topics/capabilities.txt",
       "origin": "docs/reference/sh29/resources/topics/capabilities.txt",
-      "decoded_bytes": 8136,
-      "packed_bytes": 5489,
-      "sha256": "731f39299de36343b143ec50ace27a0c723fb4b39b3fd6ca8c45a9bab0b63c27",
-      "packed_sha256": "fde9a6591fb9969ad755246b3484fb6687a48279f6cbd65a072c7d6f8789ed2c"
+      "decoded_bytes": 8434,
+      "packed_bytes": 5638,
+      "sha256": "d35704ab3169e47e6ec58715bf0702255f9799a7efab37dec8652e48edb0467a",
+      "packed_sha256": "84f4e96dd223325fbae8d79cc45deb5d4b229b90db966beb531b2c4926ad05de"
     },
     {
       "id": 36,
@@ -704,19 +704,19 @@
       "id": 76,
       "path": "@openc/docs/topics/publication.txt",
       "origin": "docs/reference/sh29/resources/topics/publication.txt",
-      "decoded_bytes": 4696,
-      "packed_bytes": 3349,
-      "sha256": "44fc46161f415ec662917922013549b16182d13d3c0a49805a5573fe96a7fcb7",
-      "packed_sha256": "1a3daf61d488c77c9d731139a171149e657fb9c2966d770632aa961825fa74f6"
+      "decoded_bytes": 6492,
+      "packed_bytes": 4413,
+      "sha256": "bda4839ef1bb115160b09c64ba56445bcf390fe43cb999894cde8219a7ad76cb",
+      "packed_sha256": "749a4a4474c3c8971b30ff6e6fb0921417b938d6c23bdd6b47f695a3c503a365"
     },
     {
       "id": 77,
       "path": "@openc/docs/topics/reference.txt",
       "origin": "docs/reference/sh29/resources/topics/reference.txt",
-      "decoded_bytes": 6582,
-      "packed_bytes": 4549,
-      "sha256": "00adad35cc9cea488396761fb7ed4e6248e52eb5993c8afd54e310be3fc53967",
-      "packed_sha256": "1f54a36cdb12a53f370d6ee511f571c244fa0160138c8938becccba50be1b0d5"
+      "decoded_bytes": 6802,
+      "packed_bytes": 4703,
+      "sha256": "d7a1a913682eaa7edb57951fec8e568dbc57533cfa000b9824f66b99c88578d0",
+      "packed_sha256": "edafde50805bb6f8aa1d21f86c8fcca716ec97d35bf8a24bd258f7147084b14e"
     },
     {
       "id": 78,
@@ -740,10 +740,10 @@
       "id": 80,
       "path": "@openc/docs/topics/tooling.txt",
       "origin": "docs/reference/sh29/resources/topics/tooling.txt",
-      "decoded_bytes": 43811,
-      "packed_bytes": 23206,
-      "sha256": "b9727cd50d8b1383374c823bd50ef19180a9bb7913e383cdbebf0e3ad3940253",
-      "packed_sha256": "a9a5ee14fedf9ebf80a6b6c9cfe250d333e3b6ee3e434327ee4810100ee76b62"
+      "decoded_bytes": 43784,
+      "packed_bytes": 23197,
+      "sha256": "794c6a4cbb8c68a852b28ce951854f1e0d8516ae84e0602172f84f19e6707d54",
+      "packed_sha256": "7e60248d62d483d17d446c99a65e285dfd183d0d94bfcfd8b8664c6a02c61236"
     },
     {
       "id": 81,
@@ -758,10 +758,10 @@
       "id": 82,
       "path": "@openc/docs/topics/workbench.txt",
       "origin": "docs/reference/sh29/resources/topics/workbench.txt",
-      "decoded_bytes": 10299,
-      "packed_bytes": 6786,
-      "sha256": "06cb0ab5f074997fa0aec39b52d1ddce696f91b4db030adf1d0abb1a4bebfd05",
-      "packed_sha256": "5107308f6b03dd9d06edd99f8b1d80b8f7aae9dd8ac4a68520e1d9cec273a4a4"
+      "decoded_bytes": 10536,
+      "packed_bytes": 6972,
+      "sha256": "fd0c92ddd380bce81baa3171ddadae82ba7e0daf7bb4c6a9800dd1a619aa074f",
+      "packed_sha256": "b8f7050440b7937f41a3e6035b4ea3b7dc17332d2698a11c41e2103c1ac1af35"
     },
     {
       "id": 83,

@@ -1,13 +1,17 @@
 # OpenC canonical mainline status
 
-Current published compiler/workbench: **1.1.0, SH-28 complete**. It is the
-Windows x86-64 Hosted single-binary release; Core remains at language level 1.0.
-The exact identity is in [publication status](release/PUBLICATION_STATUS.md).
+Current published compiler/workbench: **[1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0), SH-29 complete**.
+It is the Windows x86-64 Hosted single-binary release; Core remains at language
+level 1.0. All ten SH-29 release gates passed on qualified source `3b1f3f4`,
+tree-identical to merge/release `6138b56`; see the [exact qualification record](VERIFICATION_STATUS.md)
+and [publication status](release/PUBLICATION_STATUS.md). Later documentation
+edits do not inherit that qualification; this is not an all-master-CI-green claim.
 
-The current documentation work is [SH-29 reference and capability discovery](docs/DEVELOPER_REFERENCE_PLAN.md).
+[SH-29 reference and capability discovery](docs/DEVELOPER_REFERENCE_PLAN.md)
+and usability/Explorer/association improvements shipped in 1.2.0.
 Start with the [reference](docs/REFERENCE.md) and [capabilities](docs/CAPABILITIES.md).
-Local usability/Explorer/association improvements are development previews;
-their scoped checks do not imply a newly published or fully qualified release.
+The qualified binary deliberately retains `--version` text `OpenC 1.1.0` and
+the old embedded 1.1.0 publication snapshot; use the release SHA-256 for identity.
 
 ## Completed 1.0.1 qualification record
 

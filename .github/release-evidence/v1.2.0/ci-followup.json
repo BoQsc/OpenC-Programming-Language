@@ -1,0 +1,44 @@
+{
+  "schema": "openc.sh29.post_publication_ci.v1",
+  "release_qualification": {
+    "status": "PASS",
+    "run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47318807845",
+    "source_commit": "3b1f3f4125d7bddf996e1f7d26a33f335f1faee0",
+    "gates": 10,
+    "candidate_sha256": "fd86e0e84c90b962bb767c3e07211cfe209b8a07525672b01baf19a8452b717f"
+  },
+  "post_merge_requalification": {
+    "run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47320931973",
+    "source_commit": "6138b56a1a7d71c7ed77789f7dd6df48db28165c",
+    "attempt_1": "Same fd86 candidate; first eight gates passed, then first-run GUI probe timed out waiting five seconds for explicit Save As. Windows integration was not run in that attempt.",
+    "attempt_2": "FAIL: pinned bootstrap and first seven gates passed on unchanged source; workbench-regressions then failed the cancellation assertion. First-run and Windows integration were not run in that attempt.",
+    "status": "FAIL",
+    "artifact_attempt_2": {
+      "id": 15834826278,
+      "sha256": "bafc6f32328ca9667d49e50b6fadf1a1d89f208a9e3ff3a15a11252a6252c0e0"
+    }
+  },
+  "other_master_workflows": [
+    {
+      "run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47320931947",
+      "status": "FAIL",
+      "finding": "Historical SH28 harness unit expects exactly four GUI wrapper rows; current wrapper additionally executes first-use-launch. No complete SH28 matrix was produced."
+    },
+    {
+      "run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47320932040",
+      "status": "FAIL",
+      "finding": "Historical representative benchmark edit marker no longer uniquely matches cli.p."
+    },
+    {
+      "run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47320932050",
+      "status": "FAIL",
+      "finding": "Older checked-out-source bootstrap failed; downstream probes then lacked stage3/openc.exe. This workflow does not use the successful pinned SH29 bridge."
+    },
+    {
+      "run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47320931992",
+      "status": "FAIL",
+      "finding": "Older production-corpus bootstrap failed; downstream probes lacked the corpus report."
+    }
+  ],
+  "scope": "These failures are retained separately; the publication record does not claim all master workflows passed or that C/D benchmark ratios were requalified."
+}

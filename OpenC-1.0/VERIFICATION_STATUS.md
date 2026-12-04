@@ -1,10 +1,33 @@
 # OpenC verification status
 
-Current published compiler/workbench: [1.1.0](release/PUBLICATION_STATUS.md).
-SH-28's qualification contract is [documented here](docs/SH28_QUALIFICATION.md);
-the published source/release identity must be distinguished from later local
-previews. SH-27's completed qualification is recorded
-[separately](compiler/selfhost/SH27_1_0_1_QUALIFICATION.md).
+Current published compiler/workbench: [1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0), **SH-29 complete**.
+All ten [SH-29 release gates](docs/SH29_QUALIFICATION.md) passed in
+[qualification run 47318807845](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47318807845) on this exact source and binary:
+
+- Qualified source: `3b1f3f4125d7bddf996e1f7d26a33f335f1faee0`.
+- Tree-identical merge/release commit: `6138b56a1a7d71c7ed77789f7dd6df48db28165c`.
+- Sole executable asset: `openc.exe`, **9,698,816 bytes**.
+- SHA-256: `fd86e0e84c90b962bb767c3e07211cfe209b8a07525672b01baf19a8452b717f`.
+- Published download-back and smoke verification completed.
+
+The qualified executable deliberately retains `--version` text `OpenC 1.1.0`
+and the embedded publication page's old 1.1.0 snapshot. It was published without
+rewriting or rebuilding it; the release hash identifies 1.2.0. Later source or
+documentation edits do not inherit this qualification.
+
+This is not a claim that all master CI is green. Post-merge run
+[47320931973](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47320931973)
+on `6138b56` with the same binary hash passed its first eight gates, then hit a
+five-second first-run GUI Save As dialog timeout. Attempt 2, without source
+changes, passed the first seven gates and then failed the workbench cancellation
+assertion. Both failures remain unresolved; no passing post-merge rerun is
+claimed. The completed ten-gate release run above remains recorded separately.
+See the [CI follow-up record](../.github/release-evidence/v1.2.0/ci-followup.json)
+for these and the older workflow failures.
+
+See [publication status](release/PUBLICATION_STATUS.md) for publication authority.
+SH-28's [contract](docs/SH28_QUALIFICATION.md) and SH-27's completed
+[qualification](compiler/selfhost/SH27_1_0_1_QUALIFICATION.md) remain historical records.
 
 Use the [capability map](docs/CAPABILITIES.md) for current supported targets,
 execution modes and preview limitations. Source presence, API inventory and

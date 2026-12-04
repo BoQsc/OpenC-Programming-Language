@@ -6,7 +6,7 @@ builds the next native Windows x86-64 Hosted compiler. The frontend, semantic
 pipeline, IR, public CLI, language service and workbench are implemented here.
 The normal backend emits x64 machine code and deterministic PE32+ images directly.
 
-The released 1.1.0 native-build path does not require C, TinyCC, D, Python, an
+The released 1.2.0 native-build path does not require C, TinyCC, D, Python, an
 external assembler/linker or a Microsoft CRT. Retained C11/D emission and older
 bootstrap programs are historical/optional reproduction mechanisms, not the
 normal backend. This directory also contains **current external Python
@@ -19,8 +19,12 @@ or a child dependency of normal `openc build`.
 - [Capabilities](../../docs/CAPABILITIES.md): released Windows scope, repository
   interfaces, preview behavior and unsupported targets.
 - [Workbench guide](../../docs/WORKBENCH.md): GUI/TUI, evaluation and script use.
-- [SH28 qualification runbook](../../docs/SH28_QUALIFICATION.md): exact candidate
-  identity, source freeze, bootstrap chain, full matrix and independent CI jobs.
+- [SH29 qualification contract](../../docs/SH29_QUALIFICATION.md): exact candidate
+  identity, source freeze, bootstrap chain, offline/reference and regression gates.
+- [SH-29 completion and qualification](../../VERIFICATION_STATUS.md): all ten
+  release gates passed on source `3b1f3f4` (tree-identical merge `6138b56`) and
+  the exact published 1.2.0 binary. Later documentation edits do not inherit
+  qualification; the binary deliberately retains 1.1.0 version/publication labels.
 - [Publication status](../../release/PUBLICATION_STATUS.md): published assets and
   release authority; a successful local component build is not a new release.
 
@@ -35,7 +39,8 @@ This is the public project-build path. It does not replace the strict chain,
 frozen inputs or full qualification required by the runbook. Use that runbook's
 commands unchanged when preparing a release candidate. SH-27's completed 1.0.1
 baseline is recorded in [SH27_1_0_1_QUALIFICATION.md](SH27_1_0_1_QUALIFICATION.md);
-SH28 qualification is tracked per revision by the final-source workflow.
+SH-29 release qualification is complete at the exact identity linked above;
+a later workflow run or source revision requires its own evidence.
 
 ## Historical bootstrap and milestone reproduction
 

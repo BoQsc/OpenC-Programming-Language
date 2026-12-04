@@ -27,19 +27,22 @@ records that priority, the generation requirements and completion gates.
 
 ## Current release
 
-[OpenC 1.1.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.1.0)
+[OpenC 1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)
 is published for **Windows x86-64 Hosted**. Its single `openc.exe` contains native
 compilation, scripts, evaluation, a persistent REPL, starter projects, a
 terminal workbench, a graphical workbench and the allowlisted offline content.
 Normal compilation does not need D, C, Python, TinyCC, an external assembler,
 an external linker or a separate CRT.
 
-Use [publication status](release/PUBLICATION_STATUS.md) for the exact released
-identity. Existing public assets remain immutable. The
-[workbench guide](docs/WORKBENCH.md) identifies later local preview behavior,
-including desktop-first startup, automatic scratch files and Explorer/file
-association integration. Those refinements are not retroactive claims about
-the public 1.1.0 executable.
+SH-29 is complete. Use [publication status](release/PUBLICATION_STATUS.md) and
+the [qualification record](VERIFICATION_STATUS.md) for the exact released
+identity and ten passing gates on source `3b1f3f4` (tree-identical merge `6138b56`).
+Later edits, including documentation changes, do not inherit that qualification.
+The [workbench guide](docs/WORKBENCH.md) covers the released desktop-first
+startup, automatic scratch files and Explorer/file association integration.
+The qualified binary deliberately retains `--version` text `OpenC 1.1.0` and
+the embedded publication page's old 1.1.0 snapshot; identify 1.2.0 by its release
+SHA-256. Existing public assets remain immutable.
 
 The supported workbench baseline is Windows 10 1809+ or Windows 11. Other
 target/provider sources and concurrency proposals do not establish qualified
@@ -56,11 +59,11 @@ openc repl
 ```
 
 See [commands and interfaces](docs/WORKBENCH.md) for scripting, project builds,
-editor behavior, arguments and limits. In the SH-29 development binary,
+editor behavior, arguments and limits. In the published 1.2.0 binary,
 **Reference (F1)** opens a separate searchable offline reader. Use
 `openc docs --list`, `openc docs TOPIC` or `openc docs --search TEXT` from a
 terminal. See the [offline reference workflow](docs/WORKBENCH.md#offline-reference-sh-29).
-These additions are separate from the published 1.1.0 asset.
+These additions shipped in 1.2.0; the historical 1.1.0 asset remains unchanged.
 
 ## Project development and authority
 

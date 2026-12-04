@@ -8,12 +8,14 @@ Use this page to find the full language rules, public declarations, platform
 capabilities, and development commands. Experienced developers can start here
 without following a tutorial. Read the capability map [[capabilities]] for
 the difference between specified behavior, the supported Windows target,
-execution modes, and local preview features.
+execution modes, and release boundaries.
 
-Compiler/tooling release: 1.1.0 [[publication]]. Core language
+Compiler/tooling release: 1.2.0 (https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0) (SH-29 complete). Core language
 level: 1.0. The links below describe the current source tree; use the matching
 tag when reproducing a published binary. A source declaration or specification
 entry alone does not establish support in every target or evaluator mode.
+The qualification record (../VERIFICATION_STATUS.md) binds the release to its
+exact source and binary; later documentation edits do not inherit qualification.
 
 Language
 
@@ -107,9 +109,9 @@ check their context before pasting them into an editor.
 The documentation work order (DEVELOPER_REFERENCE_PLAN.md) puts capability
 coverage and reference completeness before recipes and progressive lessons.
 The developer guide [[developer-guide]] follows the canonical samples to build
-a useful two-module file-report program. In the SH-29 development binary,
+a useful two-module file-report program. In the published 1.2.0 binary,
 Reference (F1) opens a separate read-only reader with search, topic links
 and navigation history. openc docs exposes the same content from the CLI;
 the terminal workbench provides a scrollable reference view. See the
-offline workflow [[workbench]]. These source-tree
-features are not retroactive claims about the published 1.1.0 executable.
+offline workflow [[workbench]]. These features shipped
+in 1.2.0; the historical 1.1.0 executable remains unchanged.

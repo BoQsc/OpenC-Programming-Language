@@ -1,23 +1,54 @@
 # OpenC publication status
 
-Current release: **1.1.0 PUBLISHED; SH-28 SINGLE-BINARY WORKBENCH**.
+Current release: **1.2.0 PUBLISHED; SH-29 OFFLINE DEVELOPER REFERENCE**.
 
 Checked against GitHub release metadata on 2026-12-04. The published release
-is [v1.1.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.1.0),
-published at `2026-12-03T18:51:03Z`, with one asset:
+is [v1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0),
+published at `2026-12-04T11:02:14Z`, with one asset:
 
-- Release commit: `21b0df6b49202f632e17fdd40959ab8766a9e0e3`
-- Asset: [`openc.exe`](https://github.com/BoQsc/OpenC-Programming-Language/releases/download/v1.1.0/openc.exe)
-- Bytes: `8,506,880`
-- SHA-256: `9e45c42a66b7c533c503ab117b42cba273811a98a7a1894e184574446d711b6d`
-- [Qualification workflow](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47171005020)
-- [Release metadata API](https://api.github.com/repos/BoQsc/OpenC-Programming-Language/releases/tags/v1.1.0)
+- Release commit: `6138b56a1a7d71c7ed77789f7dd6df48db28165c`
+- Asset: [`openc.exe`](https://github.com/BoQsc/OpenC-Programming-Language/releases/download/v1.2.0/openc.exe)
+- Bytes: `9,698,816`
+- SHA-256: `fd86e0e84c90b962bb767c3e07211cfe209b8a07525672b01baf19a8452b717f`
+- [Qualification workflow](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47318807845)
+- [Release metadata API](https://api.github.com/repos/BoQsc/OpenC-Programming-Language/releases/tags/v1.2.0)
 
-This status identifies the immutable published binary. Later local workbench
-previews and documentation edits do not change that asset or inherit its
-qualification. See [the capability map](../docs/CAPABILITIES.md) for mode,
-platform, library-bundling and preview distinctions. Core remains at language
-level 1.0. Independent external review is not claimed.
+All ten SH-29 gates passed on the exact released binary. The merge commit has
+the same file tree as qualified source `3b1f3f4125d7bddf996e1f7d26a33f335f1faee0`.
+The uploaded asset and its anonymous public download were verified byte for
+byte; public-download smoke checks passed. The owner authorization and durable
+publication record are in repository `.github/release-evidence/v1.2.0/`.
+
+The executable is 9.25 MiB, below the 10 MiB aim and 12 MiB hard limit. Its
+built-in `--version` still reports `OpenC 1.1.0`; its embedded publication page
+retains the preceding v1.1.0 snapshot. These labels were retained to publish the
+qualified executable without rewriting or rebuilding it. Use the release tag
+and SHA-256 above to identify v1.2.0.
+
+This status identifies the immutable published binary. Later source and
+documentation edits do not change that asset or inherit its qualification.
+See [the capability map](../docs/CAPABILITIES.md) for mode, platform and
+library-bundling distinctions. Core remains at language level 1.0. Independent
+external review is not claimed.
+
+## Post-merge verification follow-up
+
+The later automatic run [47320931973](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47320931973)
+rebuilt the same released hash. Attempt 1 timed out waiting for the first-run
+Save As dialog; attempt 2 failed the workbench cancellation assertion. These
+failures remain unresolved. The earlier complete passing release qualification
+is retained separately; all-master-CI-green is not claimed. See
+[verification status](../VERIFICATION_STATUS.md) and repository
+`.github/release-evidence/v1.2.0/ci-followup.json`. The public asset is unchanged.
+
+## Immutable 1.1.0 publication history
+
+Version [v1.1.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.1.0)
+published the SH-28 single-binary workbench at `2026-12-03T18:51:03Z`.
+Release commit: `21b0df6b49202f632e17fdd40959ab8766a9e0e3`.
+Its one `openc.exe` asset remains unchanged: `8,506,880` bytes,
+SHA-256 `9e45c42a66b7c533c503ab117b42cba273811a98a7a1894e184574446d711b6d`.
+[Qualification workflow](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47171005020).
 
 ## Immutable 1.0.1 publication history
 

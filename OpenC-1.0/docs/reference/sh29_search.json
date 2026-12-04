@@ -3,13 +3,13 @@
   "pages": [
     {
       "id": "capabilities",
-      "sha256": "731f39299de36343b143ec50ace27a0c723fb4b39b3fd6ca8c45a9bab0b63c27",
+      "sha256": "d35704ab3169e47e6ec58715bf0702255f9799a7efab37dec8652e48edb0467a",
       "title": "Capabilities and availability",
       "virtual_path": "@openc/docs/topics/capabilities.txt"
     },
     {
       "id": "reference",
-      "sha256": "00adad35cc9cea488396761fb7ed4e6248e52eb5993c8afd54e310be3fc53967",
+      "sha256": "d7a1a913682eaa7edb57951fec8e568dbc57533cfa000b9824f66b99c88578d0",
       "title": "Developer reference",
       "virtual_path": "@openc/docs/topics/reference.txt"
     },
@@ -261,7 +261,7 @@
     },
     {
       "id": "tooling",
-      "sha256": "b9727cd50d8b1383374c823bd50ef19180a9bb7913e383cdbebf0e3ad3940253",
+      "sha256": "794c6a4cbb8c68a852b28ce951854f1e0d8516ae84e0602172f84f19e6707d54",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },
@@ -273,7 +273,7 @@
     },
     {
       "id": "workbench",
-      "sha256": "06cb0ab5f074997fa0aec39b52d1ddce696f91b4db030adf1d0abb1a4bebfd05",
+      "sha256": "fd0c92ddd380bce81baa3171ddadae82ba7e0daf7bb4c6a9800dd1a619aa074f",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     },
@@ -333,7 +333,7 @@
     },
     {
       "id": "publication",
-      "sha256": "44fc46161f415ec662917922013549b16182d13d3c0a49805a5573fe96a7fcb7",
+      "sha256": "bda4839ef1bb115160b09c64ba56445bcf390fe43cb999894cde8219a7ad76cb",
       "title": "Publication and preview status",
       "virtual_path": "@openc/docs/topics/publication.txt"
     }

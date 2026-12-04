@@ -6179,17 +6179,17 @@
       "virtual_path": "@openc/docs/topics/api.windows.txt"
     },
     {
-      "decoded_bytes": 8136,
+      "decoded_bytes": 8434,
       "id": "capabilities",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/CAPABILITIES.md",
-          "sha256": "2f7532d5f4cfee4cf41ecf3f77734c3f51325f9564448212893d6182952285de"
+          "sha256": "9f911c335b3134e24a9329524b47eb8cebb8d182207609137bef9581d732ed1e"
         }
       ],
-      "sha256": "731f39299de36343b143ec50ace27a0c723fb4b39b3fd6ca8c45a9bab0b63c27",
+      "sha256": "d35704ab3169e47e6ec58715bf0702255f9799a7efab37dec8652e48edb0467a",
       "title": "Capabilities and availability",
       "virtual_path": "@openc/docs/topics/capabilities.txt"
     },
@@ -6794,32 +6794,32 @@
       "virtual_path": "@openc/docs/topics/native.txt"
     },
     {
-      "decoded_bytes": 4696,
+      "decoded_bytes": 6492,
       "id": "publication",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "release/PUBLICATION_STATUS.md",
-          "sha256": "58b5191153614ed77a588c095777e1fb6fddabb22aa8b459ac74852d753d83b2"
+          "sha256": "b256cc6de473fe10eea1658a9717d132fe51eb1745406612f3a0f5d02fc705dc"
         }
       ],
-      "sha256": "44fc46161f415ec662917922013549b16182d13d3c0a49805a5573fe96a7fcb7",
+      "sha256": "bda4839ef1bb115160b09c64ba56445bcf390fe43cb999894cde8219a7ad76cb",
       "title": "Publication and preview status",
       "virtual_path": "@openc/docs/topics/publication.txt"
     },
     {
-      "decoded_bytes": 6582,
+      "decoded_bytes": 6802,
       "id": "reference",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/REFERENCE.md",
-          "sha256": "c5b0b181b8030428b883ead8787d14c578fa1cd2f5493ce91e815f66e84e0192"
+          "sha256": "c83314acd79ac0cc15c93c905cd67d1b097b251bacc6c29ef9505fba21388962"
         }
       ],
-      "sha256": "00adad35cc9cea488396761fb7ed4e6248e52eb5993c8afd54e310be3fc53967",
+      "sha256": "d7a1a913682eaa7edb57951fec8e568dbc57533cfa000b9824f66b99c88578d0",
       "title": "Developer reference",
       "virtual_path": "@openc/docs/topics/reference.txt"
     },
@@ -6839,17 +6839,17 @@
       "virtual_path": "@openc/docs/topics/security.txt"
     },
     {
-      "decoded_bytes": 43811,
+      "decoded_bytes": 43784,
       "id": "tooling",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/reference/TOOL_REFERENCE.md",
-          "sha256": "b8e088be8388aad41a7af2bb24b952015e2336e3ca30064bebb7f3ec1fcc8263"
+          "sha256": "e7dc47746e7adbcb254d3bc7f976d560fcfc343574550c8da1b73964865193bd"
         }
       ],
-      "sha256": "b9727cd50d8b1383374c823bd50ef19180a9bb7913e383cdbebf0e3ad3940253",
+      "sha256": "794c6a4cbb8c68a852b28ce951854f1e0d8516ae84e0602172f84f19e6707d54",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },
@@ -6884,17 +6884,17 @@
       "virtual_path": "@openc/docs/topics/windows-modules.txt"
     },
     {
-      "decoded_bytes": 10299,
+      "decoded_bytes": 10536,
       "id": "workbench",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/WORKBENCH.md",
-          "sha256": "e184b158f13cd7788c1ee8f83c220eb76120af05750e76e2dc7204576d6efe26"
+          "sha256": "8ede488160e1c9eb0d0d7467a9b537fc36dea652693ca06431276b8ec1968e9a"
         }
       ],
-      "sha256": "06cb0ab5f074997fa0aec39b52d1ddce696f91b4db030adf1d0abb1a4bebfd05",
+      "sha256": "fd0c92ddd380bce81baa3171ddadae82ba7e0daf7bb4c6a9800dd1a619aa074f",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     }

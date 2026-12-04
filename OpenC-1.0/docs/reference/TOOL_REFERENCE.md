@@ -3,8 +3,8 @@
 This is the practical reference for the checked-in Windows x86-64 compiler and
 workbench. Core language authority remains 1.0; compiler/tool versions are
 separate. [Publication status](../../release/PUBLICATION_STATUS.md) identifies
-the released binary. [Workbench documentation](../WORKBENCH.md) labels local
-preview behavior, including Explorer startup and file associations. A command
+the released binary. [Workbench documentation](../WORKBENCH.md) describes the
+released desktop startup and file associations. A command
 documented from current source does not retroactively qualify an older release.
 
 ## Invocation, paths and results
@@ -410,7 +410,7 @@ their own state checks and restoration behavior. Registration refers to the
 executable's path: after moving it, register the new location. None of these
 operations makes double-click execute the source. Show in Explorer selects the
 file in its containing folder; Copy Path supplies the full path. The exact
-preview behavior and shortcuts are in [Windows integration](../WORKBENCH.md#windows-files-and-explorer-local-preview).
+behavior and shortcuts are in [Windows integration](../WORKBENCH.md#windows-files-and-explorer).
 
 The workbench's F1/help, file operations, F2 pane switch, F3 find, F4 diagnostic,
 F5 run, F6 evaluate, F7 build and F8 cancel are interface actions, not additional

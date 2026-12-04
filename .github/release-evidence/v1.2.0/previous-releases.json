@@ -1,0 +1,215 @@
+{
+  "v1.0.0": {
+    "assets": [
+      {
+        "digest": "sha256:3dd7d80aeab7a152e4ba75ad2414e6e4cddef948b7b75b7f1cfc4d4577354c3b",
+        "id": 561596576,
+        "name": "OpenC-1.0.0-conformance-report.json",
+        "size": 64388
+      },
+      {
+        "digest": "sha256:78e79558acfd9d47b8a672ddc601a1c810b3fa3f450f93cd0135bd84739ccc57",
+        "id": 561596574,
+        "name": "OpenC-1.0.0-contract-audit.json",
+        "size": 1556
+      },
+      {
+        "digest": "sha256:be98ba71f1a0b7a5693edf90a8b0b4fff581155906dc62982ada7eb67523dff3",
+        "id": 561596571,
+        "name": "OpenC-1.0.0-finalization-audit.json",
+        "size": 3175
+      },
+      {
+        "digest": "sha256:c8f7723c4ac2adee3dede7489d0484b00c2fd6691df8b8c630d6e0587b90ccb6",
+        "id": 561596575,
+        "name": "OpenC-1.0.0-native-release-result.json",
+        "size": 1304
+      },
+      {
+        "digest": "sha256:d7423ab263d96d8b1ad8d5637e1db829c2c656a40c4e7d35775d1ce9ec082439",
+        "id": 561596591,
+        "name": "OpenC-Core-1.0-diagnostics.json",
+        "size": 107439
+      },
+      {
+        "digest": "sha256:58a475bcb1006565488955064ab99c593dc20468fb3fdf0f07d1121ca3830dfc",
+        "id": 561596595,
+        "name": "OpenC-Core-1.0-grammar.ebnf",
+        "size": 14814
+      },
+      {
+        "digest": "sha256:33d22a35aa6c45de1893a5756cc642b26d002f7b05a3928487d01627d866f6bf",
+        "id": 561596592,
+        "name": "OpenC-Core-1.0-rationale.md",
+        "size": 10797
+      },
+      {
+        "digest": "sha256:cd5a3dea4642e9587fa3a403ad07214915853e2916386698d2b4e344db4a69db",
+        "id": 561596594,
+        "name": "OpenC-Core-1.0-reference-source.zip",
+        "size": 15221580
+      },
+      {
+        "digest": "sha256:0b7cdd6620bb9155651da8ab0e07f2eeae510295f7e7a40eed8f4a4f835a6467",
+        "id": 561596596,
+        "name": "OpenC-Core-1.0-release-record.json",
+        "size": 7286
+      },
+      {
+        "digest": "sha256:80b3b31523121f0d806dc1f49832238cff42bc2da3baba5aec14949713a3455e",
+        "id": 561596602,
+        "name": "OpenC-Core-1.0-rule-index.json",
+        "size": 158006
+      },
+      {
+        "digest": "sha256:210724c7c1023470deed9d8f99cb7ba6493b281093549754d52b581a8e4aff83",
+        "id": 561596605,
+        "name": "OpenC-Core-1.0-security.md",
+        "size": 3699
+      },
+      {
+        "digest": "sha256:ecf4b681e6cc3211922a29582587460d096cd259d6ed18825dce7f9c2e7988ef",
+        "id": 561596572,
+        "name": "OpenC-Core-1.0-SHA256SUMS.txt",
+        "size": 1283
+      },
+      {
+        "digest": "sha256:e74371560878e638c05486d601f271a4800d503bab852dd4eadd3089fe3189c7",
+        "id": 561596604,
+        "name": "OpenC-Core-1.0-standard.md",
+        "size": 175409
+      },
+      {
+        "digest": "sha256:f1f07b1e5c34d8a5fbbf70f89b8f117e6d2d1a20fae5d3c200a018d3e4e11f01",
+        "id": 561596606,
+        "name": "OpenC-Hosted-1.0.0-windows-x86_64-standalone.zip",
+        "size": 25768367
+      },
+      {
+        "digest": "sha256:081ff8dd6de0960b1981620b3151fbaf74bb12ce73f17afc78e32d38777c3828",
+        "id": 561596614,
+        "name": "OpenC-vscode-1.0.0.vsix",
+        "size": 7142886
+      }
+    ],
+    "id": 387970945,
+    "published_at": "2026-09-13T17:08:01Z",
+    "tag": "v1.0.0"
+  },
+  "v1.0.1": {
+    "assets": [
+      {
+        "digest": "sha256:3dd7d80aeab7a152e4ba75ad2414e6e4cddef948b7b75b7f1cfc4d4577354c3b",
+        "id": 703127126,
+        "name": "OpenC-1.0.1-conformance-report.json",
+        "size": 64388
+      },
+      {
+        "digest": "sha256:78e79558acfd9d47b8a672ddc601a1c810b3fa3f450f93cd0135bd84739ccc57",
+        "id": 703127149,
+        "name": "OpenC-1.0.1-contract-audit.json",
+        "size": 1556
+      },
+      {
+        "digest": "sha256:f42a8eb5507af6b7c4b53de110d353bf07d4cdb38efd27534882104d1edc1fb6",
+        "id": 703127170,
+        "name": "OpenC-1.0.1-finalization-audit.json",
+        "size": 3175
+      },
+      {
+        "digest": "sha256:afea08d8fbc91beeb25ab6ad49a06851a5e79e43594d61eaabfff32545ab32bb",
+        "id": 703127186,
+        "name": "OpenC-1.0.1-native-release-result.json",
+        "size": 1325
+      },
+      {
+        "digest": "sha256:823da75903dbfaadf05c5df65c8f224c4cffe93f2f519ebfae606df7952cdf66",
+        "id": 703126954,
+        "name": "OpenC-1.0.1-SH27-evidence.zip",
+        "size": 66452355
+      },
+      {
+        "digest": "sha256:d7423ab263d96d8b1ad8d5637e1db829c2c656a40c4e7d35775d1ce9ec082439",
+        "id": 703127212,
+        "name": "OpenC-Core-1.0-diagnostics.json",
+        "size": 107439
+      },
+      {
+        "digest": "sha256:58a475bcb1006565488955064ab99c593dc20468fb3fdf0f07d1121ca3830dfc",
+        "id": 703127240,
+        "name": "OpenC-Core-1.0-grammar.ebnf",
+        "size": 14814
+      },
+      {
+        "digest": "sha256:33d22a35aa6c45de1893a5756cc642b26d002f7b05a3928487d01627d866f6bf",
+        "id": 703127258,
+        "name": "OpenC-Core-1.0-rationale.md",
+        "size": 10797
+      },
+      {
+        "digest": "sha256:15b0905884fd4e0da0060b814fa20b01e205d865320d1e0b244cd5bd80cc27f4",
+        "id": 703127273,
+        "name": "OpenC-Core-1.0-reference-source.zip",
+        "size": 17461925
+      },
+      {
+        "digest": "sha256:e6e0b1fbdd07941d3999080a09595e15acf9d62b968a6748f41bdd5474c1b4df",
+        "id": 703127346,
+        "name": "OpenC-Core-1.0-release-record.json",
+        "size": 8129
+      },
+      {
+        "digest": "sha256:80b3b31523121f0d806dc1f49832238cff42bc2da3baba5aec14949713a3455e",
+        "id": 703127386,
+        "name": "OpenC-Core-1.0-rule-index.json",
+        "size": 158006
+      },
+      {
+        "digest": "sha256:210724c7c1023470deed9d8f99cb7ba6493b281093549754d52b581a8e4aff83",
+        "id": 703127428,
+        "name": "OpenC-Core-1.0-security.md",
+        "size": 3699
+      },
+      {
+        "digest": "sha256:8079bd4c8185da3bd125eb205a7cebe809936e7687b2676e3e20addba326c976",
+        "id": 703127199,
+        "name": "OpenC-Core-1.0-SHA256SUMS.txt",
+        "size": 1379
+      },
+      {
+        "digest": "sha256:e74371560878e638c05486d601f271a4800d503bab852dd4eadd3089fe3189c7",
+        "id": 703127455,
+        "name": "OpenC-Core-1.0-standard.md",
+        "size": 175409
+      },
+      {
+        "digest": "sha256:7f4a786b5b9b84ab34f912f5df42d9aa246e31afad82f39be0afb2d9f8ab6d3f",
+        "id": 703127484,
+        "name": "OpenC-Hosted-1.0.1-windows-x86_64-standalone.zip",
+        "size": 29151801
+      },
+      {
+        "digest": "sha256:fe156d1f1b3bb98f9901eb4198f234a990481ee3863af0dc09b5ae61652e63a5",
+        "id": 703127567,
+        "name": "OpenC-vscode-1.0.1.vsix",
+        "size": 8213478
+      }
+    ],
+    "id": 431948417,
+    "published_at": "2026-11-02T20:46:07Z",
+    "tag": "v1.0.1"
+  },
+  "v1.1.0": {
+    "assets": [
+      {
+        "digest": "sha256:9e45c42a66b7c533c503ab117b42cba273811a98a7a1894e184574446d711b6d",
+        "id": 828559800,
+        "name": "openc.exe",
+        "size": 8506880
+      }
+    ],
+    "id": 468197987,
+    "published_at": "2026-12-03T18:51:03Z",
+    "tag": "v1.1.0"
+  }
+}

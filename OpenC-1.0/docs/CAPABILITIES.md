@@ -3,15 +3,17 @@
 This is the discovery map for developers evaluating what to build with OpenC.
 Use the [reference](REFERENCE.md) for definitions and signatures. The supported
 release target is Windows x86-64 Hosted; the Core language level is 1.0 and the
-published compiler/workbench release is [1.1.0](../release/PUBLICATION_STATUS.md).
+published compiler/workbench release is [1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)
+(SH-29 complete). See the [exact qualification record](../VERIFICATION_STATUS.md);
+later source or documentation edits do not inherit release qualification.
 
 ## Availability labels
 
-- **Released**: included in the published 1.1.0 workbench's supported scope.
+- **Released**: included in the published 1.2.0 workbench's supported scope.
 - **Repository interface**: authored library surface or projection available
   in the source tree; its presence does not imply it is in the single EXE.
-- **Local preview**: current development behavior, absent from the public 1.1.0
-  asset. A preview is not a new qualified release.
+- **Local preview**: development behavior outside the exact published 1.2.0
+  source/binary. A preview is not a new qualified release.
 - **Outside supported scope**: proposals, other target providers, or facilities
   without the release claim stated here.
 
@@ -27,7 +29,7 @@ published compiler/workbench release is [1.1.0](../release/PUBLICATION_STATUS.md
 | Terminal editor and graphical workbench | Released | Windows 10 1809+ or Windows 11; program terminal uses Windows ConPTY. |
 | Console, script and window starter projects | Released | `openc new`; the window starter is a small native message-box program, not a GUI framework. |
 | Check, format, project test/info, rule explanation, LSP | Released | Read [tool contracts](REFERENCE.md#development-tools) for project arguments and supported behavior. |
-| Full offline reference, API/diagnostic lookup, search and example export/open | SH-29 development binary | `openc docs`; Reference/F1 opens a separate reader; the terminal view preserves the source buffer. [Workflow](WORKBENCH.md#offline-reference-sh-29) |
+| Full offline reference, API/diagnostic lookup, search and example export/open | Released (1.2.0 / SH-29) | `openc docs`; Reference/F1 opens a separate reader; the terminal view preserves the source buffer. [Workflow](WORKBENCH.md#offline-reference-sh-29) |
 | CRT-free backend and self-hosted compiler | Released | Normal compilation uses the OpenC backend; D, C, Python, TinyCC, an external assembler and external linker are not required product dependencies. Optional historical tools remain in the repository. |
 | Windows ABI / external binary interfaces | Windows implementation and audits exist | Separate from claiming every authored Native provider or target is qualified. [ABI evidence](../release/SH15_WINDOWS_X64_ABI_MACHINE_CODE_EVIDENCE.md), [Native contract](../standard/native/OpenC_Native_Current.md) |
 
@@ -59,14 +61,14 @@ The single-source native driver registers six Hosted modules plus
 repository [library project](../standard_library/openc.project.json) registers
 the wider surface. These are different discovery paths.
 
-## Local workbench previews
+## Released workbench improvements (1.2.0)
 
-The following source-tree enhancements were tested after the 1.1.0 publication;
-they do not describe the immutable public 1.1.0 asset:
+The following enhancements shipped in 1.2.0 after the 1.1.0 publication;
+the immutable public 1.1.0 asset remains unchanged:
 
 - desktop double-click startup selects the graphical editor;
 - Run saves untitled code to a random `.p` recovery file without a filename dialog;
-- short editor scripts accept the preview's final-expression convenience;
+- short editor scripts accept the final-expression convenience;
 - visible Run/Stop/Save As and persistent error/output feedback;
 - Show in Explorer, a clickable file location and Copy Path;
 - `.p` opening routes into a graphical editor without executing code;
@@ -74,10 +76,9 @@ they do not describe the immutable public 1.1.0 asset:
   OpenC's ordinary default and owned candidates. Protected Windows choices may
   still take precedence.
 
-See [WORKBENCH](WORKBENCH.md) and the particular preview's evidence manifest.
-The latest local toggle preview passed the Windows workflows and GUI UX/
-headless checks; the broader legacy mouse suite has a separate foreground-focus
-restriction. No new release qualification or publication is implied.
+See [WORKBENCH](WORKBENCH.md) and the [SH-29 qualification record](../VERIFICATION_STATUS.md).
+All ten release gates passed on the exact qualified binary; this does not
+establish that every later master workflow is green.
 
 ## Outside the supported claim
 
@@ -100,4 +101,6 @@ Examples distinguish executable sample cases from illustrative API fragments;
 declaration coverage is not per-API runtime qualification. The
 [documentation plan](DEVELOPER_REFERENCE_PLAN.md) and
 [qualification contract](SH29_QUALIFICATION.md) define freshness and final-build
-checks. The public 1.1.0 asset has its earlier workbench help.
+checks. The public 1.2.0 asset includes this reference. Its `--version` and
+embedded publication page deliberately retain the old 1.1.0 labels/snapshot;
+use the [release identity](../VERIFICATION_STATUS.md) to identify the binary.

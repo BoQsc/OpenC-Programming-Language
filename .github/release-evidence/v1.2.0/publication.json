@@ -1,0 +1,43 @@
+{
+  "anonymous_download_verified": true,
+  "asset": {
+    "bytes": 9698816,
+    "id": 831762014,
+    "name": "openc.exe",
+    "sha256": "fd86e0e84c90b962bb767c3e07211cfe209b8a07525672b01baf19a8452b717f",
+    "url": "https://github.com/BoQsc/OpenC-Programming-Language/releases/download/v1.2.0/openc.exe"
+  },
+  "authorization": "authorization.json",
+  "binary_internal_version": "1.1.0",
+  "core_language_level": "1.0",
+  "hard_limit_bytes": 12582912,
+  "post_merge_ci": {
+    "attempt_1": "first-run Save As dialog timeout",
+    "attempt_2": "workbench cancellation assertion",
+    "details": "ci-followup.json",
+    "resolved": false,
+    "run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47320931973",
+    "status": "FAIL"
+  },
+  "previous_releases_unchanged": [
+    "v1.1.0",
+    "v1.0.1",
+    "v1.0.0"
+  ],
+  "public_download_smoke": "PASS",
+  "published_at": "2026-12-04T11:02:14Z",
+  "qualification_gates": 10,
+  "qualification_run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47318807845",
+  "qualified_source_commit": "3b1f3f4125d7bddf996e1f7d26a33f335f1faee0",
+  "qualified_source_tree": "e4aebb8b6d945977febb91027a8cddbdb306401d",
+  "rebuild_performed": false,
+  "release_commit": "6138b56a1a7d71c7ed77789f7dd6df48db28165c",
+  "release_id": 469041869,
+  "release_url": "https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0",
+  "schema": "openc.sh29.publication.v1",
+  "source_fingerprint": "a8bf1bc6232985dc85cc944b6d5fe9feca1156e85bbd0b7aee91b8a15c1de7ef",
+  "status": "RELEASED",
+  "tag": "v1.2.0",
+  "uploaded_asset_download_verified": true,
+  "within_target_10_mib": true
+}

@@ -1,0 +1,21 @@
+{
+  "assets": [
+    {
+      "bytes": 9698816,
+      "name": "openc.exe",
+      "sha256": "fd86e0e84c90b962bb767c3e07211cfe209b8a07525672b01baf19a8452b717f"
+    }
+  ],
+  "binary_internal_version": "1.1.0",
+  "core_language_level": "1.0",
+  "owner_instruction": "Merge SH-29 into master and publish a release with the verified single binary.",
+  "qualification_run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47318807845",
+  "qualified_source_commit": "3b1f3f4125d7bddf996e1f7d26a33f335f1faee0",
+  "rebuild_performed": false,
+  "recorded_at_utc": "2026-12-04T11:02:08Z",
+  "release_commit": "6138b56a1a7d71c7ed77789f7dd6df48db28165c",
+  "schema": "openc.sh29.release_authorization.v1",
+  "source_fingerprint": "a8bf1bc6232985dc85cc944b6d5fe9feca1156e85bbd0b7aee91b8a15c1de7ef",
+  "status": "AUTHORIZED",
+  "tag": "v1.2.0"
+}

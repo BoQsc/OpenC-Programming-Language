@@ -2,25 +2,26 @@
 
 ## Current state
 
-[OpenC 1.1.0](release/PUBLICATION_STATUS.md) is the published SH-28 single-binary
+[OpenC 1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0) is the published SH-29 single-binary
 Windows x86-64 Hosted workbench. SH-27 production-performance and integrity
 work is complete at the recorded 1.0.1 release. Core remains at language level
 1.0. Compiler/workbench versions and language authority are separate.
 
-Local workbench improvements after 1.1.0 publication include desktop-first
-startup, automatic scratch saving, clearer Run/error handling, Explorer
-integration and association toggles. They remain development previews;
-current source changes do not replace the published executable or inherit its
-qualification automatically. See [WORKBENCH](docs/WORKBENCH.md).
+Workbench improvements shipped in 1.2.0 include desktop-first startup,
+automatic scratch saving, clearer Run/error handling, Explorer integration
+and association toggles. See [WORKBENCH](docs/WORKBENCH.md). Qualification is
+bound to source `3b1f3f4` and tree-identical merge `6138b56`; later source or
+documentation edits do not inherit it. The [exact qualification record](VERIFICATION_STATUS.md)
+also discloses the binary's deliberately retained 1.1.0 labels and CI boundaries.
 
-## Current priority: SH-29 reference and capability discovery
+## Completed SH-29: reference and capability discovery
 
 The primary entry is the [developer reference](docs/REFERENCE.md), followed by
 the [capability map](docs/CAPABILITIES.md) and actual
 [API declaration catalog](docs/reference/API_CATALOG.md). The full work order
 and completion gates are in [the documentation plan](docs/DEVELOPER_REFERENCE_PLAN.md).
 
-Work proceeds in this order:
+The completed work followed this order; maintenance preserves these priorities:
 
 1. Expose all supported possibilities and limitations by target and execution
    mode. Correct outdated current-facing claims in existing pages.
@@ -37,10 +38,11 @@ The implementation now includes explanatory contracts for all public APIs,
 the searchable CLI/GUI/terminal reference, generated topic/API/diagnostic
 navigation, canonical runnable recipes and the progressive file-report guide.
 Generated outputs and their inputs have read-only freshness checks and
-negative drift probes. Final qualification follows the
-[single-candidate contract](docs/SH29_QUALIFICATION.md), including network
-isolation, all example cases and the complete 12 MiB size gate. Implementation
-and component passes alone do not mark the milestone complete or publish it.
+negative drift probes. All ten gates of the
+[single-candidate contract](docs/SH29_QUALIFICATION.md) passed in
+[run 47318807845](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47318807845), including network isolation,
+all example cases and the complete 12 MiB size gate. The qualified executable
+is 9,698,816 bytes; SH-29 is complete and published as 1.2.0.
 
 ## Completed engineering milestones
 
@@ -54,6 +56,7 @@ and component passes alone do not mark the milestone complete or publish it.
 | SH-22 through SH-26 | PE/COFF ecosystem, optional Windows COM/WinRT, editor resilience, finalization and publication. [1.0 publication history](release/PUBLICATION_STATUS.md#immutable-100-publication-history) |
 | SH-27 | Production C/D comparisons, bounded memory, cache/package and representative-project certificates, followed by published 1.0.1. [Final qualification](compiler/selfhost/SH27_1_0_1_QUALIFICATION.md) |
 | SH-28 | Single-binary compile/script/eval/create/run workflow, TUI and graphical workbench, embedded resources and qualification; published 1.1.0. [Qualification contract](docs/SH28_QUALIFICATION.md), [publication](release/PUBLICATION_STATUS.md) |
+| SH-29 | Reference-first discovery, offline CLI/GUI/TUI reader, API/diagnostic lookup, examples and guided project; all ten release gates passed and 1.2.0 published. [Release](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0), [qualification](VERIFICATION_STATUS.md) |
 
 The old benchmark failures and intermediate cache designs retain their exact
 source identities in the [SH-27 execution record](compiler/selfhost/SH27_EXECUTION_PLAN.md),

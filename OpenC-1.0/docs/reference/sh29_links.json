@@ -6,7 +6,7 @@
     },
     {
       "source": "docs/CAPABILITIES.md",
-      "target": "../release/PUBLICATION_STATUS.md"
+      "target": "../VERIFICATION_STATUS.md"
     },
     {
       "source": "docs/CAPABILITIES.md",
@@ -90,6 +90,10 @@
     },
     {
       "source": "docs/CAPABILITIES.md",
+      "target": "../VERIFICATION_STATUS.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
       "target": "DEVELOPER_GUIDE.md"
     },
     {
@@ -99,6 +103,10 @@
     {
       "source": "docs/CAPABILITIES.md",
       "target": "SH29_QUALIFICATION.md"
+    },
+    {
+      "source": "docs/CAPABILITIES.md",
+      "target": "../VERIFICATION_STATUS.md"
     },
     {
       "source": "docs/DEVELOPER_GUIDE.md",
@@ -178,7 +186,7 @@
     },
     {
       "source": "docs/REFERENCE.md",
-      "target": "../release/PUBLICATION_STATUS.md"
+      "target": "../VERIFICATION_STATUS.md"
     },
     {
       "source": "docs/REFERENCE.md",
@@ -411,6 +419,10 @@
     {
       "source": "docs/WORKBENCH.md",
       "target": "CAPABILITIES.md"
+    },
+    {
+      "source": "docs/WORKBENCH.md",
+      "target": "../VERIFICATION_STATUS.md"
     },
     {
       "source": "docs/reference/API_CATALOG.md",
@@ -1470,7 +1482,7 @@
     },
     {
       "source": "docs/reference/TOOL_REFERENCE.md",
-      "target": "../WORKBENCH.md#windows-files-and-explorer-local-preview"
+      "target": "../WORKBENCH.md#windows-files-and-explorer"
     },
     {
       "source": "docs/reference/TOOL_REFERENCE.md",
@@ -1523,6 +1535,10 @@
     {
       "source": "release/PUBLICATION_STATUS.md",
       "target": "../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "release/PUBLICATION_STATUS.md",
+      "target": "../VERIFICATION_STATUS.md"
     },
     {
       "source": "standard/core/OpenC_Core_Current.md",

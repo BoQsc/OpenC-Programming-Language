@@ -11,7 +11,11 @@ Start with the [developer reference](../docs/REFERENCE.md),
 [capability map](../docs/CAPABILITIES.md) and
 [self-hosting entry point](selfhost/README.md). For exact source freeze,
 bootstrap and final-matrix procedures, use the
-[current qualification runbook](../docs/SH28_QUALIFICATION.md).
+[current SH-29 qualification contract](../docs/SH29_QUALIFICATION.md).
+SH-29 is complete in published [1.2.0](../release/PUBLICATION_STATUS.md); the
+[qualification record](../VERIFICATION_STATUS.md) binds all ten passing gates
+to source `3b1f3f4` (tree-identical merge `6138b56`) and the exact binary.
+Later documentation edits do not inherit that qualification.
 
 | Directory | Role |
 | --- | --- |

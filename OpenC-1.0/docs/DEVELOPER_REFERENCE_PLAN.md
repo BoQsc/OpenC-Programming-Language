@@ -1,9 +1,12 @@
 # SH-29 — developer reference and capability discovery
 
-Status: reference-first implementation is integrated. Completion requires the
-single-candidate gates in [SH29_QUALIFICATION](SH29_QUALIFICATION.md), including
-strict offline execution; implementation inventory alone is not a passing
-qualification report. Publication remains separate.
+Status: **SH-29 complete and published in [1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)**.
+All ten single-candidate gates in [SH29_QUALIFICATION](SH29_QUALIFICATION.md),
+including strict offline execution, passed in [run 47318807845](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47318807845)
+on qualified source `3b1f3f4`, tree-identical to merge/release `6138b56`.
+The [qualification record](../VERIFICATION_STATUS.md) identifies the exact binary
+and retained 1.1.0 labels. Later documentation edits do not inherit qualification.
+The work order and maintenance requirements below remain applicable.
 
 ## Priority and entry points
 
@@ -82,8 +85,8 @@ regeneration restores a clean check. Verify repeat generation is identical.
 
 Replace outdated current-facing claims in place. In particular, normal native
 builds no longer depend on D, generated C or TinyCC; SH-27 and the published
-SH-28 release are completed milestones. Keep unpublished workbench refinements
-labelled as previews. Do not silently promote old candidate metadata or alter
+SH-28 and SH-29 releases are completed milestones. Workbench refinements in
+1.2.0 are released; keep later unpublished refinements labelled as previews. Do not silently promote old candidate metadata or alter
 immutable publication evidence. Preserve useful historical records under
 explicit historical context and link current records from their entry points.
 

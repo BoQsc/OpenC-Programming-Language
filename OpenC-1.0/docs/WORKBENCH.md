@@ -4,9 +4,12 @@ For language/API lookup and the complete capability map, start with the
 [developer reference](REFERENCE.md) and [capabilities](CAPABILITIES.md).
 This page covers workbench operation and command workflows.
 
-SH-28 workbench guide. The desktop-first startup and automatic scratch saves
-described below are available in the local Easy Run preview; the published
-v1.1.0 binary still uses the original startup behavior.
+Published [1.2.0 workbench](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0) (SH-29 complete).
+The desktop-first startup, automatic scratch saves and Windows integration
+below are included. See the [exact qualification record](../VERIFICATION_STATUS.md);
+later documentation edits do not inherit qualification. The qualified binary
+still reports `OpenC 1.1.0` via `--version` and embeds the old 1.1.0 publication
+snapshot deliberately; use the release SHA-256 for identity.
 
 The Windows x64 workbench is one `openc.exe`. Copy it to any directory and run
 it offline. Windows 10 version 1809 or later supplies the native window controls,
@@ -15,7 +18,7 @@ rule descriptions are embedded in the executable.
 
 ## Offline reference (SH-29)
 
-In the SH-29 development binary, click **Reference (F1)** or press F1 to open
+In the published 1.2.0 binary, click **Reference (F1)** or press F1 to open
 the full reference in a separate native window. It starts with capabilities
 and precise rules, followed by library/tool contracts, recipes and learning.
 The reader is read-only and opening it preserves your editor text. Type a
@@ -51,10 +54,10 @@ visible content line. Escape returns to the unchanged source document.
 
 The manual is generated from the same maintained reference, structured
 metadata and sample sources as the repository documentation. Freshness checks
-reject stale generated content. This SH-29 feature is separate from the
-immutable published v1.1.0 executable and its original F1 workbench help.
+reject stale generated content. This SH-29 feature shipped in 1.2.0; the
+immutable published v1.1.0 executable retains its original F1 workbench help.
 
-## Start writing immediately (Easy Run preview)
+## Start writing immediately
 
 Double-click `openc.exe`, type the following in the editor, and click **Run**
 (F5):
@@ -75,7 +78,7 @@ semicolon on the final expression. This Run mode accepts up to 64 KiB of source.
 A source file with a top-level `main`, or an opened project, uses the native
 build-and-run path instead. The `script` CLI command keeps its usual syntax.
 
-## Windows files and Explorer (local preview)
+## Windows files and Explorer
 
 **Show in Explorer** opens the containing folder with the current source file
 selected. Clicking the displayed file location does the same. For an untitled
@@ -184,7 +187,7 @@ openc tui hello/main.p
 openc gui hello/main.p
 ```
 
-In the Easy Run preview, double-clicking opens the graphical workbench and
+In 1.2.0, double-clicking opens the graphical workbench and
 closes its newly created console. `openc` with no arguments in an existing
 terminal opens the terminal workbench. With redirected input/output it prints
 ordinary CLI help. Explicit `gui` and `tui` select either interface.

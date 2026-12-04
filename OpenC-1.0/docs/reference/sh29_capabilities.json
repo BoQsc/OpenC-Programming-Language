@@ -769,7 +769,7 @@
         "Capability": "Ahead-of-time native executable compilation"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 22
+      "source_line": 24
     },
     {
       "evidence_links": [
@@ -781,7 +781,7 @@
         "Capability": "Core types, control flow, functions, overloads, aggregates, text, collections"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 23
+      "source_line": 25
     },
     {
       "evidence_links": [
@@ -793,7 +793,7 @@
         "Capability": "Explicit status/out, ownership, borrowing, scope cleanup, unsafe boundaries"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 24
+      "source_line": 26
     },
     {
       "evidence_links": [
@@ -805,7 +805,7 @@
         "Capability": "Multi-source, multi-module projects"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 25
+      "source_line": 27
     },
     {
       "evidence_links": [
@@ -817,7 +817,7 @@
         "Capability": "Scripting, expression evaluation, persistent REPL"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 26
+      "source_line": 28
     },
     {
       "evidence_links": [],
@@ -827,7 +827,7 @@
         "Capability": "Terminal editor and graphical workbench"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 27
+      "source_line": 29
     },
     {
       "evidence_links": [],
@@ -837,7 +837,7 @@
         "Capability": "Console, script and window starter projects"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 28
+      "source_line": 30
     },
     {
       "evidence_links": [
@@ -849,19 +849,19 @@
         "Capability": "Check, format, project test/info, rule explanation, LSP"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 29
+      "source_line": 31
     },
     {
       "evidence_links": [
         "WORKBENCH.md#offline-reference-sh-29"
       ],
       "fields": {
-        "Availability": "SH-29 development binary",
+        "Availability": "Released (1.2.0 / SH-29)",
         "Boundary / reference": "`openc docs`; Reference/F1 opens a separate reader; the terminal view preserves the source buffer. [Workflow](WORKBENCH.md#offline-reference-sh-29)",
         "Capability": "Full offline reference, API/diagnostic lookup, search and example export/open"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 30
+      "source_line": 32
     },
     {
       "evidence_links": [],
@@ -871,7 +871,7 @@
         "Capability": "CRT-free backend and self-hosted compiler"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 31
+      "source_line": 33
     },
     {
       "evidence_links": [
@@ -884,7 +884,7 @@
         "Capability": "Windows ABI / external binary interfaces"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 32
+      "source_line": 34
     },
     {
       "evidence_links": [
@@ -896,7 +896,7 @@
         "Surface": "`system.io`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 38
+      "source_line": 40
     },
     {
       "evidence_links": [
@@ -908,7 +908,7 @@
         "Surface": "`system.file`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 39
+      "source_line": 41
     },
     {
       "evidence_links": [
@@ -920,7 +920,7 @@
         "Surface": "`system.memory`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 40
+      "source_line": 42
     },
     {
       "evidence_links": [
@@ -932,7 +932,7 @@
         "Surface": "`system.path`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 41
+      "source_line": 43
     },
     {
       "evidence_links": [
@@ -944,7 +944,7 @@
         "Surface": "`system.process`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 42
+      "source_line": 44
     },
     {
       "evidence_links": [
@@ -956,7 +956,7 @@
         "Surface": "`system.text`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 43
+      "source_line": 45
     },
     {
       "evidence_links": [],
@@ -966,7 +966,7 @@
         "Surface": "`windows.foundation`, `windows.window`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 44
+      "source_line": 46
     },
     {
       "evidence_links": [
@@ -978,7 +978,7 @@
         "Surface": "Other friendly `windows.*` modules"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 45
+      "source_line": 47
     },
     {
       "evidence_links": [],
@@ -988,7 +988,7 @@
         "Surface": "`windows.com`, `windows.winrt`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 46
+      "source_line": 48
     },
     {
       "evidence_links": [],
@@ -998,7 +998,7 @@
         "Surface": "`windows.raw.*`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 47
+      "source_line": 49
     }
   ],
   "schema": "openc.sh29.capabilities.v1"
