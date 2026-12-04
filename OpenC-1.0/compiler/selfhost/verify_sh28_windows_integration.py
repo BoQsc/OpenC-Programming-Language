@@ -633,7 +633,10 @@ def settings_launch(desktop, gui):
     while time.monotonic()<deadline and desktop.user.IsWindow(owned['hwnd']) and desktop.user.IsWindowVisible(owned['hwnd']):
         current=next((row for row in desktop.windows() if row['hwnd']==owned['hwnd']),None)
         assert current and current['pid']==owned['pid'], 'Settings window ownership changed; refusing closure'
-        assert desktop.user.PostMessageW(owned['hwnd'],16,0,0)
+        # Match the title-bar Close action for modern ApplicationFrameWindow
+        # hosts; directly posting WM_CLOSE can be ignored by their activation
+        # path. Never send this command to a frame whose ownership changed.
+        assert desktop.user.PostMessageW(owned['hwnd'],274,61536,0)
         time.sleep(.25)
     assert not desktop.user.IsWindow(owned['hwnd']) or not desktop.user.IsWindowVisible(owned['hwnd']), 'owned Settings window did not close'
     return {'status':'PASS','new_window':owned,'closed_only_new_window':True,'chooser_selection_tested':False}
@@ -988,7 +991,15 @@ def run(executable, output):
             selected=explorer.selected(saved)
             if selected:break
             time.sleep(.05)
-        assert selected, 'unnamed Reveal did not select the actual saved recovery file'
+        if not selected:
+            report['failed_unnamed_reveal']={'requested_path':str(saved),'gui':unnamed.snapshot()}
+            try:
+                from probe_sh29_shell import run_shell_diagnostics
+                report['shell_launch_diagnostics']=run_shell_diagnostics(executable,explorer,desktop,output,guis,streams,saved,unnamed)
+            except Exception as error:
+                report['shell_launch_diagnostics']={'error':repr(error),'qualification_complete':False}
+            report['explorer_native_failure_probe']=native_reveal_probe(saved,explorer)
+            raise AssertionError('unnamed Reveal did not select the actual saved recovery file')
         assert 'Reveal unnamed' not in unnamed.text(unnamed.controls[201]), 'Reveal executed source'
         report['checks']['unnamed_reveal_autosaves']={'status':'PASS','path':str(saved),'source_utf8_exact':True,'explorer':selected,'no_save_dialog':True,'no_execution':True}
         report['checks']['default_apps_launch']=settings_launch(desktop,unnamed)

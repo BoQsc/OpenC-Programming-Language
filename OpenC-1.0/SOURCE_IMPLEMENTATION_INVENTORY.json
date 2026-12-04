@@ -4413,13 +4413,13 @@
       "sha256": "791711775c51273ac4efdc36d9983c21990e04fa1e72aae8002e1c0674d669b5"
     },
     {
-      "bytes": 31991,
-      "canonical_lf_sha256": "fa0f66040813f36daa68a04c553e9893d8bc3989ba1102a9437a8dbeb5df54a2",
+      "bytes": 32369,
+      "canonical_lf_sha256": "f4de0c4b611d741831ccfeafc889bf5371393f638a246d0f6037b98084f817ee",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_shell.p",
       "present": true,
-      "sha256": "fa0f66040813f36daa68a04c553e9893d8bc3989ba1102a9437a8dbeb5df54a2"
+      "sha256": "f4de0c4b611d741831ccfeafc889bf5371393f638a246d0f6037b98084f817ee"
     },
     {
       "bytes": 5216,
@@ -5079,13 +5079,13 @@
       "sha256": "ee23d45219f8b172f67acc0fe5de4f6c3ccc940de27df069f7960d4e240619b2"
     },
     {
-      "bytes": 60429,
-      "canonical_lf_sha256": "78ba0bc9cabf3503f532cc420ca9ebccaf935093201776104e38c0dafebb5ac7",
+      "bytes": 61249,
+      "canonical_lf_sha256": "a768b1403890eecd8660f0396d0c0f82f881b99a6aca0ce6ec0e8b2007f60a63",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/verify_sh28_windows_integration.py",
       "present": true,
-      "sha256": "78ba0bc9cabf3503f532cc420ca9ebccaf935093201776104e38c0dafebb5ac7"
+      "sha256": "a768b1403890eecd8660f0396d0c0f82f881b99a6aca0ce6ec0e8b2007f60a63"
     },
     {
       "bytes": 13495,
@@ -6513,7 +6513,7 @@
   "missing": [],
   "schema": "openc.source_inventory.v2",
   "totals": {
-    "bytes": 6752468,
+    "bytes": 6753666,
     "empty": 0,
     "files": 723,
     "missing": 0

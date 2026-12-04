@@ -89,7 +89,8 @@ unsafe bool sh28_shell_reveal(text full_path) {
     usize remove = sh28_shell_symbol(shell,"ILRemoveLastID");
     usize last = sh28_shell_symbol(shell,"ILFindLastID");
     usize free_parent = sh28_shell_symbol(shell,"ILFree");
-    if parse == 0 || select == 0 || clone == 0 || remove == 0 || last == 0 || free_parent == 0 { return false; }
+    usize notify = sh28_shell_symbol(shell,"SHChangeNotify");
+    if parse == 0 || select == 0 || clone == 0 || remove == 0 || last == 0 || free_parent == 0 || notify == 0 { return false; }
     ptr byte wide = sh28_platform_utf16(full_path);
     if wide == null { return false; }
     scope memory.free(wide);
@@ -103,6 +104,10 @@ unsafe bool sh28_shell_reveal(text full_path) {
     if parent == 0 || sh28_shell_call(remove,1,parent,0,0,0,0,0,0,0,0,0,0) == 0 { return false; }
     usize child = sh28_shell_call(last,1,item,0,0,0,0,0,0,0,0,0,0);
     if child == 0 { return false; }
+    // Saving a new recovery file can precede Explorer's asynchronous directory
+    // watcher. Deliver this parent-folder update before selecting its child.
+    // SHCNE_UPDATEDIR, SHCNF_IDLIST | SHCNF_FLUSH; neither flag is recursive.
+    sh28_shell_call(notify,4,4096,4096,parent,0,0,0,0,0,0,0,0);
     return (sh28_shell_call(select,4,parent,1,sh28_platform_word(reinterpret(ptr byte,&child)),0,0,0,0,0,0,0,0) & 4294967295) == 0;
 }
 
