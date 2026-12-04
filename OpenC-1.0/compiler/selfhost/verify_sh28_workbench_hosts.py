@@ -248,17 +248,19 @@ def build(compiler: Path, output: Path | None = None) -> Path:
     dest.mkdir(parents=True,exist_ok=False)
     fixture=dest/"main.p"
     fixture.write_text(FIXTURE,encoding="utf-8")
-    # Compile the actual COM support used at GUI startup. Keep the association
+    # Compile the actual COM and absolute-path support used at GUI startup.
+    # Keep the association
     # and Explorer actions stubbed above so this component host cannot mutate
     # the user's Shell state; the full-binary integration gate tests those.
     shell_source=(SOURCE/"sh28_shell.p").read_text(encoding="utf-8")
-    boundary="unsafe bool sh28_shell_absolute("
+    boundary="unsafe bool sh28_shell_file("
     assert shell_source.count(boundary)==1, "Shell support boundary changed"
     shell_support=dest/"shell-com-support.p"
     shell_support.write_text(shell_source.split(boundary,1)[0],encoding="utf-8")
     names=["sh28_workbench_buffer.p","sh28_editor.p","sh28_terminal.p",
            "sh28_workbench_host.p","sh28_workbench_process.p","sh28_workbench.p",
            "sh28_workbench_session.p","sh28_workbench_context.p","sh28_terminal_tui.p","sh28_terminal_control.p","sh28_gui.p",
+           "sh28_gui_instance.p","sh28_gui_tabs.p",
            "sh28_gui_terminal.p","sh28_gui_window.p","sh28_platform.p","project.p","project_part2.p"]
     project={"name":"sh28-hosts", "version":"1.0.0", "edition":"OpenC 1.0",
              "profile":"standard", "target":"windows-x86_64",
