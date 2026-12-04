@@ -844,6 +844,7 @@
       "tools/source/openc/tools/validator.d"
     ],
     "tools_python": [
+      "compiler/selfhost/probe_sh29_shell.py",
       "compiler/selfhost/register_sh29_sources.py",
       "compiler/selfhost/verify_sh29_final.py",
       "compiler/selfhost/verify_sh29_gui.py",

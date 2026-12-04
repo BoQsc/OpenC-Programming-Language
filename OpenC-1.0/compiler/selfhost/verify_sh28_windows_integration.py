@@ -361,6 +361,8 @@ def native_reveal_probe(path, explorer):
     ole.CoTaskMemFree.argtypes = [C.c_void_p]
     shell.SHParseDisplayName.argtypes = [W.LPCWSTR, C.c_void_p, C.POINTER(C.c_void_p), W.DWORD, C.c_void_p]
     shell.SHParseDisplayName.restype = C.c_long
+    shell.SHGetPathFromIDListW.argtypes = [C.c_void_p, W.LPWSTR]
+    shell.SHGetPathFromIDListW.restype = W.BOOL
     shell.SHOpenFolderAndSelectItems.argtypes = [C.c_void_p, W.UINT, C.POINTER(C.c_void_p), W.DWORD]
     shell.SHOpenFolderAndSelectItems.restype = C.c_long
     shell.ILClone.argtypes = [C.c_void_p]; shell.ILClone.restype = C.c_void_p
@@ -372,6 +374,17 @@ def native_reveal_probe(path, explorer):
     try:
         evidence['parse_hresult'] = shell.SHParseDisplayName(str(path), None, C.byref(item), 0, None)
         if not item.value:return evidence
+        roundtrip=C.create_unicode_buffer(32768)
+        evidence['path_roundtrip_ok']=bool(shell.SHGetPathFromIDListW(item,roundtrip))
+        evidence['path_roundtrip']=roundtrip.value
+        length=0
+        while length<65534:
+            count=C.c_ushort.from_address(item.value+length).value
+            if count==0:
+                length+=2;break
+            assert count>=2 and length+count<=65534, 'invalid native probe PIDL'
+            length+=count
+        evidence['pidl_base64']=base64.b64encode(C.string_at(item,length)).decode('ascii')
         for mode in ('full-item', 'parent-and-child'):
             if mode == 'full-item':
                 result = shell.SHOpenFolderAndSelectItems(item, 0, None, 0)
@@ -728,6 +741,11 @@ def run(executable, output):
             if selected:return {'status':'PASS','canonical_selected_path':str(path.resolve()),'explorer':selected,'button':button}
             time.sleep(.05)
         report['failed_reveal']={'requested_path':str(path),'gui':gui.snapshot()}
+        try:
+            from probe_sh29_shell import run_shell_diagnostics
+            report['shell_launch_diagnostics']=run_shell_diagnostics(executable,explorer,desktop,output,guis,streams,path,gui)
+        except Exception as error:
+            report['shell_launch_diagnostics']={'error':repr(error),'qualification_complete':False}
         report['explorer_native_failure_probe']=native_reveal_probe(path,explorer)
         raise AssertionError('Explorer COM selected items did not contain exactly the canonical requested path')
     def gui_enable(gui):

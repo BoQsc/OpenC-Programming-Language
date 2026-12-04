@@ -1,4 +1,4 @@
-openc.native_release_plan.v1	1	2318
+openc.native_release_plan.v1	1	2319
 compiler/selfhost/SH25_WINDOWS_1_0_FINALIZATION_PLAN.md
 compiler/selfhost/SH25_COMPLETION_EVIDENCE.md
 compiler/selfhost/SH26_COMPLETION_EVIDENCE.md
@@ -2317,3 +2317,4 @@ compiler/selfhost/source/sh28_content_data_96.p
 compiler/selfhost/source/sh28_content_data_97.p
 compiler/selfhost/source/sh28_content_data_98.p
 compiler/selfhost/source/sh28_content_data_99.p
+compiler/selfhost/probe_sh29_shell.py

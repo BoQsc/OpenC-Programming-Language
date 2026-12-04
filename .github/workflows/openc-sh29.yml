@@ -13,7 +13,17 @@ on:
       - .github/bootstrap/**
       - .github/workflows/openc-sh29.yml
   workflow_dispatch:
+    inputs:
+      shell_diagnostic:
+        description: Developer Shell diagnostics only; does not qualify SH-29
+        type: boolean
+        default: false
   workflow_call:
+    inputs:
+      shell_diagnostic:
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -24,6 +34,7 @@ concurrency:
 
 jobs:
   qualification:
+    name: ${{ inputs.shell_diagnostic && 'Shell diagnostics only' || 'qualification' }}
     runs-on: windows-2025
     timeout-minutes: 90
     env:
@@ -55,6 +66,7 @@ jobs:
       - name: Bootstrap through pinned history and require native fixed point
         run: python OpenC-1.0/compiler/selfhost/bootstrap_sh28.py --generations 3 --output ${{ env.PROOF }}/bootstrap
       - name: Qualify one final binary under 12 MiB
+        if: ${{ !inputs.shell_diagnostic }}
         shell: pwsh
         run: |
           $compiler = (Resolve-Path -LiteralPath "$env:PROOF/bootstrap/candidate/stage3/openc.exe").Path
@@ -64,11 +76,20 @@ jobs:
             --source-freeze "$env:PROOF/freeze/source-freeze.json" `
             --output "$env:PROOF/matrix"
           if ($LASTEXITCODE -ne 0) { throw 'SH-29 final qualification failed' }
+      - name: Diagnose Windows Shell integration without claiming qualification
+        if: inputs.shell_diagnostic
+        shell: pwsh
+        run: |
+          $compiler = (Resolve-Path -LiteralPath "$env:PROOF/bootstrap/candidate/stage3/openc.exe").Path
+          New-Item -ItemType Directory -Force -Path "$env:PROOF/matrix" | Out-Null
+          '{"qualification_complete":false,"mode":"shell-diagnostics-only"}' | Set-Content -LiteralPath "$env:PROOF/matrix/diagnostic-only.json" -Encoding utf8
+          python OpenC-1.0/compiler/selfhost/verify_sh28_windows_integration.py --executable $compiler --output "$env:PROOF/matrix/windows"
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Shell diagnostics retained failure evidence' }
       - name: Retain candidate and complete evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: OpenC-SH29-${{ github.sha }}-${{ github.run_attempt }}
+          name: ${{ inputs.shell_diagnostic && 'OpenC-SH29-Shell-Diagnostic' || 'OpenC-SH29' }}-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             ${{ env.PROOF }}/matrix/**
             ${{ env.PROOF }}/freeze/**
