@@ -5133,13 +5133,13 @@
       "sha256": "1f02674016eab7550893ef6b1afd61172b40af680ccbd116aad5c204fc26648f"
     },
     {
-      "bytes": 22550,
-      "canonical_lf_sha256": "1dd5803da6bc2a4c3e09c64a42955fa4eab4d181a8b5fb0d99978f450476d191",
+      "bytes": 23122,
+      "canonical_lf_sha256": "5e27e918b8001d55ec6d102d1c2713827fc48d9e03e12acece31ecae988a3a3b",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/verify_sh28_workbench_hosts.py",
       "present": true,
-      "sha256": "1dd5803da6bc2a4c3e09c64a42955fa4eab4d181a8b5fb0d99978f450476d191"
+      "sha256": "5e27e918b8001d55ec6d102d1c2713827fc48d9e03e12acece31ecae988a3a3b"
     },
     {
       "bytes": 12994,
@@ -6504,7 +6504,7 @@
   "missing": [],
   "schema": "openc.source_inventory.v2",
   "totals": {
-    "bytes": 6732567,
+    "bytes": 6733139,
     "empty": 0,
     "files": 722,
     "missing": 0
