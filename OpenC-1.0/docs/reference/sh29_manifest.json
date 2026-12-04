@@ -251,9 +251,9 @@
       "sha256": "5db6551825fafcc5632df8c858b649ed8e5694a5f021df703ce75996c3348ec6"
     },
     {
-      "bytes": 35401,
+      "bytes": 36124,
       "path": "compiler/selfhost/source/sh28_gui.p",
-      "sha256": "c5521a7f2e389728296208c3b283a7f03a0c3c43c67db71c023db277999389ca"
+      "sha256": "f25bf75b109e7b533d5b76fbd63b9dd2ea2bbf35b4b03f12ff9a6ee4fd2e837f"
     },
     {
       "bytes": 16770,

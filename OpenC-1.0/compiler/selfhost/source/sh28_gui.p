@@ -360,6 +360,16 @@ unsafe i32 sh28_gui_command() {
 }
 unsafe i32 sh28_gui_open_command(text initial_path) {
     Sh28Host h = sh28_host(); sh28_os(h, 47, ~cast(usize, 3), 0, 0, 0, 0, 0); // per-monitor V2
+    // Shell actions can complete asynchronously after returning S_OK. Keep
+    // this UI thread's STA alive until the window and message loop are gone;
+    // nested action helpers must not tear down the apartment after each click.
+    usize gui_ole;
+    status gui_ole_opened = sh28_platform_library_open("ole32.dll", out gui_ole);
+    if !gui_ole_opened.ok { sh28_host_free(h); io.error("OpenC could not initialize the graphical Shell environment\n"); return 1; }
+    scope sh28_platform_library_close(gui_ole);
+    usize gui_com = sh28_shell_com_begin(gui_ole);
+    if gui_com != 1 { sh28_host_free(h); io.error("OpenC requires a graphical STA environment\n"); return 1; }
+    scope sh28_shell_com_end(gui_ole, true);
     Sh28Workbench w = sh28_workbench();
     Sh28Gui g = Sh28Gui{window = 0, editor = 0, terminal = 0, command = 0, browser = 0, status_window = 0, command_label = 0, guide = 0,
         buttons = memory.alloc(136), message = memory.alloc(48), edit_text = sh28_bytes(2097154), terminal_text = sh28_bytes(262144),
