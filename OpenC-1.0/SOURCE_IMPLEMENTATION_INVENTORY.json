@@ -5079,13 +5079,13 @@
       "sha256": "ee23d45219f8b172f67acc0fe5de4f6c3ccc940de27df069f7960d4e240619b2"
     },
     {
-      "bytes": 54837,
-      "canonical_lf_sha256": "6378c622ed241c8dc3bbe2962a12fbb3c0eb4428e2d6aba03c0a15534a9b9ada",
+      "bytes": 56398,
+      "canonical_lf_sha256": "eefe402ed275b8e86225ca05f91fd34a8e20d5116a82115cd53b0b6a539a8fa8",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/verify_sh28_windows_integration.py",
       "present": true,
-      "sha256": "6378c622ed241c8dc3bbe2962a12fbb3c0eb4428e2d6aba03c0a15534a9b9ada"
+      "sha256": "eefe402ed275b8e86225ca05f91fd34a8e20d5116a82115cd53b0b6a539a8fa8"
     },
     {
       "bytes": 13495,
@@ -6504,7 +6504,7 @@
   "missing": [],
   "schema": "openc.source_inventory.v2",
   "totals": {
-    "bytes": 6727437,
+    "bytes": 6728998,
     "empty": 0,
     "files": 722,
     "missing": 0

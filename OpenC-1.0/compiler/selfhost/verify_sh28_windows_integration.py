@@ -360,6 +360,21 @@ class ShellExecuteInfo(C.Structure):
                 ('hot_key', W.DWORD), ('icon_or_monitor', W.HANDLE), ('process', W.HANDLE)]
 
 
+def open_clipboard_for_read(user, timeout=2.0, *, now=time.monotonic, pause=time.sleep):
+    # Clipboard viewers (including the hosted desktop bridge) can briefly
+    # acquire the clipboard after CF_UNICODETEXT is published. Retry only the
+    # read lock; never clear data, close another owner's lock, or skip checks.
+    deadline=now()+timeout
+    while True:
+        if user.OpenClipboard(None):return
+        remaining=deadline-now()
+        if remaining<=0:
+            query=getattr(user,'GetOpenClipboardWindow',None)
+            holder=query() if query else None
+            raise AssertionError('clipboard busy after bounded read-lock retry; holder='+str(holder))
+        pause(min(.02,remaining))
+
+
 class Desktop:
     def __init__(self):
         self.user, self.kernel = C.WinDLL('user32', use_last_error=True), C.WinDLL('kernel32', use_last_error=True)
@@ -440,7 +455,7 @@ class Desktop:
         return sorted(found)
 
     def clipboard_text(self):
-        assert self.user.OpenClipboard(None), 'clipboard busy'
+        open_clipboard_for_read(self.user)
         try:
             handle = self.user.GetClipboardData(13)
             assert handle, 'Copy Path did not publish CF_UNICODETEXT'
@@ -562,6 +577,25 @@ def settings_launch(desktop, gui):
 
 
 class HelperTests(unittest.TestCase):
+    def test_clipboard_read_lock_retries_transient_owner(self):
+        clock=[0.0];attempts=[]
+        class Clipboard:
+            def OpenClipboard(self,owner):
+                attempts.append(owner);return len(attempts)>=3
+        def pause(seconds):clock[0]+=seconds
+        open_clipboard_for_read(Clipboard(),now=lambda:clock[0],pause=pause)
+        self.assertEqual(attempts,[None,None,None])
+        self.assertLess(clock[0],2.0)
+
+    def test_clipboard_read_lock_fails_when_owner_stays_busy(self):
+        clock=[0.0]
+        class Clipboard:
+            def OpenClipboard(self,owner):return False
+        def pause(seconds):clock[0]+=seconds
+        with self.assertRaisesRegex(AssertionError,'bounded read-lock retry'):
+            open_clipboard_for_read(Clipboard(),timeout=.05,now=lambda:clock[0],pause=pause)
+        self.assertAlmostEqual(clock[0],.05)
+
     def test_openwith_guard_excludes_only_own_value_without_changing_snapshot(self):
         tree={'values': {'OPENC.Source': {'type':0,'data':None},
                          'Another.Application': {'type':0,'data':None}},

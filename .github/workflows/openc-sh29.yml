@@ -48,6 +48,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Source package registration is incomplete' }
           python OpenC-1.0/compiler/selfhost/verify_sh28_source_inventory.py --require-plan
           if ($LASTEXITCODE -ne 0) { throw 'Source inventory is stale' }
+          python OpenC-1.0/compiler/selfhost/verify_sh28_windows_integration.py --self-test
+          if ($LASTEXITCODE -ne 0) { throw 'Windows integration harness regression tests failed' }
       - name: Freeze exact source inputs
         run: python OpenC-1.0/compiler/selfhost/verify_sh29_final.py --freeze-source --output ${{ env.PROOF }}/freeze
       - name: Bootstrap through pinned history and require native fixed point
