@@ -1,5 +1,16 @@
 # OpenC canonical mainline status
 
+Current published compiler/workbench: **1.1.0, SH-28 complete**. It is the
+Windows x86-64 Hosted single-binary release; Core remains at language level 1.0.
+The exact identity is in [publication status](release/PUBLICATION_STATUS.md).
+
+The current documentation work is [SH-29 reference and capability discovery](docs/DEVELOPER_REFERENCE_PLAN.md).
+Start with the [reference](docs/REFERENCE.md) and [capabilities](docs/CAPABILITIES.md).
+Local usability/Explorer/association improvements are development previews;
+their scoped checks do not imply a newly published or fully qualified release.
+
+## Completed 1.0.1 qualification record
+
 OpenC 1.0.1 is owner-authorized and published. **SH-27 is complete.**
 The released compiler is `7c6f7bba...`.
 Two independent hosted production certificates pass all 20 original C/D

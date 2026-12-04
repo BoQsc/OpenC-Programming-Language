@@ -1,0 +1,156 @@
+6. Declarations, constants, initialization, and scope
+=====================================================
+Source: standard/core/OpenC_Core_Current.md#6-declarations-constants-initialization-and-scope
+
+6. Declarations, constants, initialization, and scope
+
+[anchor:OPENC-DECL-TYPEFIRST-001]
+### OPENC-DECL-TYPEFIRST-001 — Ordinary declarations are type-first
+
+OpenC Core Candidate 2 does not use let, var, auto, or := as ordinary declaration syntax.
+
+[anchor:OPENC-DECL-ASSIGN-001]
+### OPENC-DECL-ASSIGN-001 — Declaration and reassignment are distinct
+
+In ordinary module code, name = value; assigns an existing name. It does not declare a new name.
+
+[anchor:OPENC-INIT-BEFOREUSE-001]
+### OPENC-INIT-BEFOREUSE-001 — A value is initialized before read
+
+Every read shall be dominated by definite initialization on every reachable path.
+
+[anchor:OPENC-INIT-PATH-001]
+### OPENC-INIT-PATH-001 — Definite initialization is path-sensitive
+
+
+i32 value;
+
+if condition {
+    value = 1;
+} else {
+    value = 2;
+}
+
+use(value);
+
+
+is valid. Omitting the else assignment makes the later read invalid unless another rule proves initialization.
+
+[anchor:OPENC-INIT-NOZERO-001]
+### OPENC-INIT-NOZERO-001 — Storage is not silently zeroed into a value
+
+OpenC does not solve uninitialized reads by silently defaulting every declaration to zero or an all-zero object representation.
+
+[anchor:OPENC-CONST-INIT-001]
+### OPENC-CONST-INIT-001 — Constants are initialized at declaration
+
+
+const i32 limit = 100;
+
+
+is valid; const i32 limit; is invalid.
+
+[anchor:OPENC-CONST-ASSIGN-001]
+### OPENC-CONST-ASSIGN-001 — Constants are not reassigned
+
+Assignment through a const binding, reference, slice, or field path is invalid.
+
+[anchor:OPENC-SCOPE-LOCAL-001]
+### OPENC-SCOPE-LOCAL-001 — Block-local names do not escape by name
+
+A local name is not visible outside its declaring block.
+
+[anchor:OPENC-SCOPE-DUPLICATE-001]
+### OPENC-SCOPE-DUPLICATE-001 — Duplicate declarations are rejected
+
+Two declarations with the same name in the same scope are invalid.
+
+[anchor:OPENC-SCOPE-SHADOW-001]
+### OPENC-SCOPE-SHADOW-001 — Core Candidate 2 rejects local shadowing
+
+A local declaration shall not reuse a visible local or parameter name in an enclosing active scope. Module qualification handles external naming; explicit distinct local names keep flow, ownership, and diagnostic state unambiguous.
+
+[anchor:OPENC-GLOBAL-CONST-001]
+### OPENC-GLOBAL-CONST-001 — Module constants are compile-time values in an acyclic dependency graph
+
+A module constant is initialized by the Core constant-expression subset before runtime execution. It may depend on earlier or later module constants through qualified or unqualified names, provided the complete dependency graph is acyclic and every expression is valid for the declared type.
+
+[anchor:OPENC-GLOBAL-MUTABLE-001]
+### OPENC-GLOBAL-MUTABLE-001 — Core contains no ordinary mutable module object
+
+Core Candidate 2 permits compile-time module constants but no ordinary safe mutable module-scope object. Hosted or concurrent specifications may introduce explicitly synchronized or provider-owned global state under separate capability rules.
+
+[anchor:OPENC-PARAM-OUTTYPE-001]
+### OPENC-PARAM-OUTTYPE-001 — out parameters name initializable caller values
+
+An out parameter may initialize a mutable plain scalar or fixed array, an optional value, a non-owning raw pointer, or a resource value. It shall not have const, ref, slice, storage, or void form. Unique raw-pointer ownership uses the exact form out own ptr T; resource types already carry ownership by type and use out ResourceType.
+
+[anchor:OPENC-PARAM-OWNTYPE-001]
+### OPENC-PARAM-OWNTYPE-001 — own parameters consume only resources or owning raw pointers
+
+The parameter forms own ResourceType name and own ptr T name consume one ownership obligation. A qualified name following own shall resolve to a resource type. own shall not prefix a primitive, plain struct, enum, array, slice, optional, safe reference, or storage type.
+
+[anchor:OPENC-PARAM-OUT-001]
+### OPENC-PARAM-OUT-001 — out is a provisional initialization slot
+
+An out T parameter begins each call uninitialized. The callee may initialize it exactly once along a path and may read or borrow it only after that initialization. The caller receives a usable value only if the returned status is successful. out is not an alias to an already-live caller value.
+
+[anchor:OPENC-PARAM-OWN-001]
+### OPENC-PARAM-OWN-001 — own transfers responsibility to the callee
+
+Passing a resource value to an own T parameter consumes the caller's ownership. The source binding becomes moved and cannot be read until reinitialized.
+
+[anchor:OPENC-PARAM-REF-001]
+### OPENC-PARAM-REF-001 — ref does not transfer ownership
+
+Passing through ref or ref const is a borrow and leaves ownership with the caller.
+
+[anchor:OPENC-OWN-MODE-001]
+### OPENC-OWN-MODE-001 — own is a boundary ownership mode, not a local type
+
+own may appear only on a consuming function parameter, an owning raw-pointer function result, an owning raw-pointer output parameter, or an owning raw-pointer field in a resource declaration. Local declarations, casts, type queries, ordinary struct fields, arrays, optionals, and storage declarations do not accept own.
+
+[anchor:OPENC-OUT-MODE-001]
+### OPENC-OUT-MODE-001 — out is a parameter and call-site mode
+
+out appears in a function parameter declaration and at the corresponding call argument. It does not create a storable type and cannot appear in a local declaration, field declaration, result type, cast target, or type query.
+
+[anchor:OPENC-NAME-UNKNOWN-001]
+### OPENC-NAME-UNKNOWN-001 — Unknown names are diagnosed
+
+An unresolved identifier or qualifier is invalid and shall produce candidates or origin information when available.
+
+[anchor:OPENC-INIT-LOOP-001]
+### OPENC-INIT-LOOP-001 — Loop-only assignment does not prove later initialization
+
+A binding initialized only inside a loop remains potentially uninitialized after the loop unless every reachable exit proves otherwise.
+
+[anchor:OPENC-OUT-TARGET-001]
+### OPENC-OUT-TARGET-001 — An out target is one simple local binding without a live value
+
+At the call site, out name shall name a mutable local binding whose state is definitely uninitialized and which carries no live resource or raw-pointer ownership obligation. Fields, indices, dereferences, constants, module bindings, already initialized locals, and unresolved conditional outputs are invalid out targets.
+
+[anchor:OPENC-OUT-ALIAS-001]
+### OPENC-OUT-ALIAS-001 — Out targets are exclusive for the complete call
+
+One storage location shall not appear in more than one out argument of a call and shall not overlap any argument passed by value, ref, ref const, ptr, or own. Because Core 1.0 out targets are simple local names, distinct valid out names are non-overlapping by construction.
+
+[anchor:OPENC-OUT-NOREAD-001]
+### OPENC-OUT-NOREAD-001 — A callee cannot use an out slot before initialization
+
+At function entry an out parameter has no value. Reading, borrowing, moving, destroying, or otherwise using it before assignment is invalid. After one valid initialization on a path, it may be read or borrowed subject to its ordinary type rules.
+
+[anchor:OPENC-OUT-REASSIGN-001]
+### OPENC-OUT-REASSIGN-001 — An out slot is initialized at most once on one path
+
+Assigning an already initialized out parameter a second time on the same path is invalid. Different mutually exclusive branches may each initialize the slot once when their paths do not overlap.
+
+[anchor:OPENC-CONST-EXPR-001]
+### OPENC-CONST-EXPR-001 — Module constants use a closed side-effect-free expression subset
+
+A module-constant initializer may use literals, other module constants, enum members, pure operators with defined constant semantics, size_of, align_of, fixed-array initializers, and plain struct initializers whose components are constant expressions. It cannot call functions, allocate, borrow, access pointers, construct storage, read build context, or depend on runtime state.
+
+[anchor:OPENC-CONST-CHECKFAIL-001]
+### OPENC-CONST-CHECKFAIL-001 — A constant expression cannot defer a checked failure to runtime
+
+If constant evaluation would overflow, divide by zero, use an invalid shift, fail a checked cast, access an absent optional, or otherwise produce a checked failure, the declaration is rejected at compile time.

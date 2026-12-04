@@ -1,4 +1,5 @@
-name: OpenC SH-28 complete final-source matrix
+name: OpenC complete qualification (SH-28 / SH-29)
+run-name: OpenC ${{ inputs.milestone || 'SH-28' }} ${{ inputs.milestone == 'SH-29' && inputs.shell_diagnostic && 'Shell diagnostics only' || 'complete qualification' }}
 
 on:
   push:
@@ -9,6 +10,16 @@ on:
       - .github/bootstrap/**
       - .github/workflows/openc-sh28.yml
   workflow_dispatch:
+    inputs:
+      milestone:
+        description: Qualification matrix to run
+        type: choice
+        options: [SH-28, SH-29]
+        default: SH-28
+      shell_diagnostic:
+        description: Developer Shell diagnostics only; does not qualify SH-29
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,7 +29,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  reference:
+    name: SH-29 complete reference qualification
+    if: github.event_name == 'workflow_dispatch' && inputs.milestone == 'SH-29'
+    uses: ./.github/workflows/openc-sh29.yml
+    with:
+      shell_diagnostic: ${{ inputs.shell_diagnostic || false }}
   proof:
+    if: inputs.milestone != 'SH-29'
     name: Independent complete matrix ${{ matrix.replica }}
     runs-on: windows-2025
     timeout-minutes: 240

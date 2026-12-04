@@ -35,6 +35,11 @@ unsafe void sh28_gui_terminal_render(ref Sh28Host h, ref Sh28Workbench w, ref Sh
     }
     sh28_u32(range, 0, position); sh28_u32(range, 4, position); sh28_os(h, 34, g.terminal, 1079, 0, sh28_address(range), 0, 0);
     sh28_os(h, 34, g.terminal, 11, 1, 0, 0, 0);
+    // The shared terminal already selected its logical viewport. RichEdit
+    // selection/formatting can scroll this serialized grid to the final
+    // caret; display the grid from its origin without changing selection.
+    sh28_u32(range, 0, 0); sh28_u32(range, 4, 0);
+    sh28_os(h, 34, g.terminal, 1246, 0, sh28_address(range), 0, 0); // EM_SETSCROLLPOS (0,0)
     sh28_os(h, 73, g.terminal, 0, 1, 0, 0, 0); // InvalidateRect
 }
 unsafe void sh28_gui_browser_tick(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g) {

@@ -1,15 +1,64 @@
-
 # Release source and operations
 
-A release is generated from one recorded state of the canonical tree. Release archives are never edited as development sources.
+Start with the [developer reference](../docs/REFERENCE.md) and
+[capabilities and availability](../docs/CAPABILITIES.md). They distinguish the
+Core language, public APIs, execution modes and supported target from repository
+interfaces and local previews.
 
-The release process must distinguish:
+## Current publication: OpenC 1.1.0
 
-```text
-source release       complete canonical source snapshot
-binary/tool release  compiled artifacts and runtime packages
-design-history archive  optional non-normative historical collection
-```
+The compiler/workbench release is **1.1.0**; the Core language level remains
+**1.0**. The supported target is **Windows x86-64 Hosted**, with the workbench on
+Windows 10 version 1809+ or Windows 11.
+
+The primary public delivery is one `openc.exe`, not the historical multi-asset
+standalone archive layout:
+
+| Published asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `openc.exe` | 8,506,880 | `9e45c42a66b7c533c503ab117b42cba273811a98a7a1894e184574446d711b6d` |
+
+[PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) records the release URL, source
+commit, workflow and immutable asset identity. Use
+[standalone Windows instructions](STANDALONE_WINDOWS_README.md) for this delivery
+and [the support policy](SUPPORT_POLICY.md) for its boundaries.
+
+The released workbench includes native compilation, bounded script/eval/REPL
+execution, templates, terminal and graphical editing, and allowlisted embedded
+library/help content. Normal product operation does not require the historical
+D, C, Python or TinyCC toolchains, a separate CRT, an assembler or an external
+linker. Generated native programs execute independently of the compiler.
+
+Later desktop-first, scratch-save, Explorer and association integrations are
+local previews. They are not modifications to the published asset and are not
+fully qualified public releases merely because selected tests passed. See the
+capability map and the preview distinctions in [WORKBENCH](../docs/WORKBENCH.md).
+
+## Release authority and source
+
+A release is generated from one recorded state of the canonical tree. Release
+archives are never edited as development sources. Source snapshots, compiled
+tool artifacts and optional design-history collections have distinct roles.
+A passing candidate or `RELEASE_READY` record is not a publication act: owner
+authorization and recorded publication identify a released artifact. Existing
+published payloads, tags, hashes and evidence are retained unchanged; corrected
+artifacts receive their own version and qualification.
+
+Current maintainer entry points are the
+[build/test/release runbook](LOCAL_BUILD_TEST_RELEASE_RUNBOOK.md),
+[release authority](RELEASE_AUTHORITY.md), and
+[qualification documentation](../docs/SH28_QUALIFICATION.md).
+The retained [SH-28 release draft](SH28_RELEASE_DRAFT.md) is a historical
+pre-publication checkpoint, not a pending-publication claim about 1.1.0.
+
+## Historical 1.0 packaging and milestone records
+
+The chronology below is retained for its original evidence and packaging
+lineage. Its release-scope, package-layout and then-current milestone statements
+refer to those historical checkpoints, not the current 1.1.0 delivery. Follow
+the matching tag/archive instructions when reproducing an older release.
+Published 1.0.x identities are recorded in the historical sections of
+[publication status](PUBLICATION_STATUS.md).
 
 OpenC 1.0 uses the Windows x86-64 Hosted scope in `RELEASE_SCOPE_1.0.md`.
 Licensing/governance is ratified and all required candidate gates pass.

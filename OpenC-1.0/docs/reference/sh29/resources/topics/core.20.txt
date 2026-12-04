@@ -1,0 +1,153 @@
+20. Scope actions, cleanup, and termination
+===========================================
+Source: standard/core/OpenC_Core_Current.md#20-scope-actions-cleanup-and-termination
+
+20. Scope actions, cleanup, and termination
+
+[anchor:OPENC-CLEANUP-REGISTER-001]
+### OPENC-CLEANUP-REGISTER-001 — scope registers one statically no-fail cleanup call
+
+A scope statement registers one call in the current lexical scope. The selected declaration is resolved at registration, returns void, contains no out parameter, and is proven transitively no-fail: no reachable path may return recoverable failure, produce a language-generated checked failure, execute an unsafe operation, or create an ownership-producing result.
+
+
+scope buffer_destroy(buffer);
+scope destroy(object);
+
+
+The call is not executed at registration. A fallible finish, flush, commit, or domain-equivalent operation is handled explicitly before scope exit; only its no-fail release/discard operation is registered.
+
+[anchor:OPENC-CLEANUP-CALLEE-001]
+### OPENC-CLEANUP-CALLEE-001 — Cleanup declaration and parameter modes are fixed at registration
+
+Overload resolution, module qualification, and parameter modes for a scope action are fixed when the statement is registered. Later declarations, shadowing, or state changes do not select another cleanup operation.
+
+[anchor:OPENC-CLEANUP-VALUE-001]
+### OPENC-CLEANUP-VALUE-001 — By-value cleanup arguments are captured at registration
+
+A plain by-value argument is evaluated and copied at registration. The later cleanup receives that captured value. The argument expression shall not contain a nested call, assignment, allocation, ownership transfer, or other deferred work; such work is completed in a preceding statement.
+
+[anchor:OPENC-CLEANUP-REF-001]
+### OPENC-CLEANUP-REF-001 — Borrowed cleanup arguments keep one borrow until execution
+
+A ref or ref const cleanup argument creates a borrow at registration that remains active until the cleanup call executes. The referent shall outlive the registration, and conflicting mutation, movement, reconstruction, or destruction is rejected while the cleanup borrow is active.
+
+[anchor:OPENC-CLEANUP-OWN-001]
+### OPENC-CLEANUP-OWN-001 — Consuming cleanup reserves exactly one owner obligation
+
+When the selected cleanup parameter is own ResourceType or own ptr T, registration reserves the named owner for that cleanup. The value remains usable through ordinary borrows, but it cannot be moved, returned, reassigned, manually consumed, committed into another resource, or registered for a second consuming cleanup.
+
+[anchor:OPENC-CLEANUP-OUT-001]
+### OPENC-CLEANUP-OUT-001 — Scope actions cannot contain out arguments
+
+A scope action shall not initialize a value for later ordinary use because it runs only while the scope is leaving.
+
+[anchor:OPENC-CLEANUP-ARG-001]
+### OPENC-CLEANUP-ARG-001 — Cleanup arguments are literals or stable name paths
+
+The grammar permits only literals and qualified name paths as scope arguments. A name path shall resolve at registration to a stable local binding, module constant, or stable non-ownership field path accepted by the selected parameter mode. Arbitrary arithmetic, calls, indexing, ranges, assignment, allocation, ownership transfer, and other computed expressions are invalid in a scope argument; the programmer binds a computed value in a preceding statement.
+
+[anchor:OPENC-CLEANUP-DESTROY-001]
+### OPENC-CLEANUP-DESTROY-001 — scope destroy(reference) reserves the object lifetime endpoint
+
+Registering scope destroy(reference); records destruction of the currently referred object at scope exit. It does not hold an exclusive read or write borrow for the entire remaining scope. Ordinary safe use and temporary borrowing remain allowed while the object stays live.
+
+[anchor:OPENC-CLEANUP-DESTROY-RESERVE-001]
+### OPENC-CLEANUP-DESTROY-RESERVE-001 — A destruction-bound object is not ended or reconstructed early
+
+Before the registered destruction runs, the object shall not be explicitly destroyed, have its storage reconstructed, escape beyond the cleanup scope, or be bound to another destruction action. Every temporary borrow shall end before cleanup execution.
+
+[anchor:OPENC-CLEANUP-DESTROY-STORAGE-001]
+### OPENC-CLEANUP-DESTROY-STORAGE-001 — Scope destruction discharges typed-storage lifetime obligation
+
+When the object was created in storage T, successful execution of the registered destroy action ends the object lifetime before the storage binding leaves scope and permits later reconstruction only after that cleanup has completed.
+
+[anchor:OPENC-CLEANUP-LIFO-001]
+### OPENC-CLEANUP-LIFO-001 — Cleanup runs in reverse registration order
+
+Within one scope, the last registered action executes first.
+
+[anchor:OPENC-CLEANUP-NESTED-001]
+### OPENC-CLEANUP-NESTED-001 — Inner scopes clean before outer scopes
+
+When several lexical scopes are exited, all actions of the innermost exited scope run before actions of its enclosing scope.
+
+[anchor:OPENC-CLEANUP-ONCE-001]
+### OPENC-CLEANUP-ONCE-001 — A registered scope action executes at most once
+
+A scope action is removed after execution. Re-entering a loop body creates new registrations for that iteration's block instances.
+
+[anchor:OPENC-CLEANUP-STRUCTURED-001]
+### OPENC-CLEANUP-STRUCTURED-001 — Every defined structured exit runs all registered cleanups
+
+Normal block completion, return, break, continue, a recoverable status return, and a language-generated checked failure run every cleanup registered in each exited scope. Inner scopes execute before outer scopes, and each scope executes in reverse registration order.
+
+[anchor:OPENC-CLEANUP-RETURN-001]
+### OPENC-CLEANUP-RETURN-001 — Return state is prepared before complete no-fail cleanup
+
+A return expression and any explicit ownership transfer required by it are evaluated and reserved before cleanup begins. Every applicable cleanup then executes in deterministic order. Because registered cleanup is statically no-fail, the prepared return is delivered after all cleanup completes. A binding reserved for cleanup cannot simultaneously supply the return value.
+
+[anchor:OPENC-CLEANUP-CHECKFAIL-001]
+### OPENC-CLEANUP-CHECKFAIL-001 — A pending checked failure runs complete no-fail cleanup before termination
+
+When a language-generated checked failure exits one or more scopes, the failure becomes pending, all registered cleanup actions for those scopes execute completely in LIFO order, and then the original checked failure is reported and terminates the current operation. Cleanup cannot replace, mask, aggregate with, or resume the pending failure because cleanup actions are statically no-fail.
+
+[anchor:OPENC-CLEANUP-UNSAFEFAULT-001]
+### OPENC-CLEANUP-UNSAFEFAULT-001 — Target faults do not promise structured cleanup
+
+An unsafe precondition violation may produce a declared target fault. Core does not guarantee that a target fault executes pending scope actions. The target contract shall state whether any cleanup or diagnostic delivery is possible; no implementation may retroactively erase effects sequenced before the fault.
+
+[anchor:OPENC-CLEANUP-NOFALLIBLE-001]
+### OPENC-CLEANUP-NOFALLIBLE-001 — Fallible finalization is explicit before no-fail cleanup registration
+
+An operation whose meaningful finalization may fail recoverably is called and handled in ordinary control flow. After successful finalization—or when abandoning uncommitted state—the program registers or invokes a separate no-fail ownership release.
+
+
+status finished = file_finish(file);
+if !finished.ok {
+    return finished.code;
+}
+scope file_release(file);
+
+
+The exact Hosted names are domain-defined; Core fixes the separation of fallible finalization from no-fail release.
+
+[anchor:OPENC-CLEANUP-FAILURE-001]
+### OPENC-CLEANUP-FAILURE-001 — A cleanup action with a possible checked failure is ineligible
+
+If a callable body, imported interface contract, or transitive callee can produce a language-generated checked failure, target fault, recoverable result, or implementation-dependent failure, that callable is not eligible for scope. The programmer first performs any fallible finalization in ordinary control flow and then registers a separately proven no-fail release/discard operation.
+
+[anchor:OPENC-CLEANUP-NOCANCEL-001]
+### OPENC-CLEANUP-NOCANCEL-001 — Core has no implicit scope-action cancellation
+
+A consuming scope action remains pending until it runs. Code that intends to transfer or return the resource shall delay registration or use a narrower lexical scope. An implementation shall not silently cancel cleanup because ownership was moved illegally.
+
+[anchor:OPENC-CLEANUP-VOID-001]
+### OPENC-CLEANUP-VOID-001 — A cleanup target returns void and exports a no-fail contract
+
+The selected cleanup declaration returns void and its interface metadata proves transitive no-fail eligibility for every valid input accepted by the public contract. A safe cleanup wrapper may contain internal unsafe operations when it proves every precondition and admits no target fault for valid inputs. A call returning status, a resource, an owning pointer, or another value is invalid as a scope action.
+
+
+[anchor:OPENC-CLEANUP-SAFEWRAPPER-001]
+### OPENC-CLEANUP-SAFEWRAPPER-001 — Proven safe release wrappers remain cleanup-eligible
+
+Internal unsafe implementation does not by itself make a cleanup target ineligible. Eligibility depends on the exported function contract and transitive effect summary: valid callers must be unable to trigger recoverable failure, checked failure, or target fault. If any safety precondition remains the caller's responsibility, the function is unsafe and cannot be registered as a safe Core scope cleanup.
+
+[anchor:OPENC-CLEANUP-ALL-001]
+### OPENC-CLEANUP-ALL-001 — Every registered cleanup completes on every structured exit
+
+Once structured cleanup begins, each registered action in every exited scope executes exactly once in required LIFO order. Since all eligible actions are no-fail, no cleanup action suppresses or prevents a later action. Only an external or unsafe target fault, which is outside the safe structured-exit guarantee, may physically prevent completion.
+
+[anchor:OPENC-CLEANUP-PRIMARY-001]
+### OPENC-CLEANUP-PRIMARY-001 — The initiating return or checked failure remains the sole terminal outcome
+
+Cleanup introduces no competing recoverable or checked-failure outcome. A normal return remains the return outcome; a language checked failure remains the primary failure after cleanup. Core therefore defines no hidden cleanup-failure precedence or failure aggregation mechanism.
+
+[anchor:OPENC-CLEANUP-FINISH-001]
+### OPENC-CLEANUP-FINISH-001 — Resource APIs separate fallible protocol completion from no-fail obligation release
+
+A resource whose flush, finish, commit, or synchronization step can fail exposes that step as an ordinary fallible operation. Its release/discard operation consumes ownership and is guaranteed no-fail for every valid owner state accepted by its contract. Only that no-fail operation is cleanup-eligible.
+
+[anchor:OPENC-CLEANUP-STATE-001]
+### OPENC-CLEANUP-STATE-001 — Cleanup reservation is part of flow state
+
+Flow analysis records whether an owner is live, cleanup-reserved, moved, or conditionally live. A cleanup-reserved owner may leave scope only through the registered consuming action. Merges with incompatible reservation states are rejected unless every continuing path establishes the same reservation.

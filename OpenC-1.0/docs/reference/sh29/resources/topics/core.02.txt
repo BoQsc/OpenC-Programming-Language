@@ -1,0 +1,63 @@
+2. Source, translation, and build context
+=========================================
+Source: standard/core/OpenC_Core_Current.md#2-source-translation-and-build-context
+
+2. Source, translation, and build context
+
+[anchor:OPENC-SOURCE-UTF8-001]
+### OPENC-SOURCE-UTF8-001 — UTF-8 is the canonical source encoding
+
+A source unit is decoded as UTF-8 into Unicode scalar values before tokenization. Surrogate code points are not Unicode scalar values and therefore cannot appear as decoded source characters. At most one UTF-8 byte-order mark may occur at byte offset zero under OPENC-SOURCE-BOM-001.
+
+[anchor:OPENC-SOURCE-INVALID-001]
+### OPENC-SOURCE-INVALID-001 — Invalid source encoding is diagnosed
+
+An ill-formed UTF-8 byte sequence is a source-phase diagnostic. The decoder shall not replace malformed bytes and continue as though the replacement scalar had been authored. A U+FEFF scalar occurring outside an initial byte-order mark, text literal, or comment is tokenized normally and rejected when it cannot begin a valid token.
+
+
+[anchor:OPENC-SOURCE-BOM-001]
+### OPENC-SOURCE-BOM-001 — One initial UTF-8 byte-order mark is ignored
+
+At most one UTF-8 BOM byte sequence may occur at byte offset zero. It is removed before logical line, column, token, and source-span calculation. A BOM elsewhere is not ignored and cannot act as whitespace.
+
+[anchor:OPENC-LEX-COMMENT-001]
+### OPENC-LEX-COMMENT-001 — Comments do not affect token meaning
+
+Line comments begin with // and continue to the next logical line terminator or source end. Block comments begin with /* and end at the next */; they do not nest. An unterminated block comment is a lexical diagnostic. Comments and whitespace separate tokens and carry no hidden project semantics.
+
+[anchor:OPENC-TRANSLATE-NOPREPROCESSOR-001]
+### OPENC-TRANSLATE-NOPREPROCESSOR-001 — Parsing does not require textual preprocessing
+
+Ordinary OpenC source shall be parseable without a separate textual macro language.
+
+[anchor:OPENC-TRANSLATE-NOINCLUDE-001]
+### OPENC-TRANSLATE-NOINCLUDE-001 — Textual includes are not part of OpenC
+
+#include and equivalent source-pasting directives are not OpenC syntax.
+
+[anchor:OPENC-WHEN-CONTEXT-001]
+### OPENC-WHEN-CONTEXT-001 — Conditional compilation reads only declared build context
+
+Every non-literal primary in a when condition shall be a fully qualified build-context name containing at least two identifier segments. The active build context shall declare that name, its scalar kind, its exact value, and its origin before conditional source selection begins.
+
+The permitted build-context scalar kinds are boolean, exact mathematical integer, and text. Source-level constants, locals, parameters, fields, functions, type queries, allocation, mutation, pointer operations, filesystem or network probes, clocks, randomness, environment-variable reads, and tool-installation probes are not build-context primaries in Core 1.0.
+
+Every referenced context name and value is an observable build input and shall be available to reproducibility and diagnostic records.
+
+[anchor:OPENC-WHEN-EXPR-001]
+### OPENC-WHEN-EXPR-001 — Conditional compilation uses a finite boolean/comparison grammar
+
+A when condition shall match the normative when_expression grammar. It may contain boolean, signed integer, and text literals; fully qualified declared build-context names; parentheses; boolean !, &&, and ||; equality == and !=; and integer ordering <, <=, >, and >=.
+
+Boolean operators require boolean operands. Equality requires operands of the same scalar kind. Ordering requires integer operands. Text equality compares the exact Unicode scalar sequence and is case-sensitive. The complete condition shall be resolved and type-checked, including operands that evaluation could short-circuit, and its final type shall be boolean.
+
+Calls, member calls, indexing, ranges, assignment, arithmetic, bitwise operations, casts, construction, destruction, type queries, pointer operations, and general source-name lookup are outside this grammar and invalid in a when condition.
+
+[anchor:OPENC-WHEN-STRUCTURED-001]
+### OPENC-WHEN-STRUCTURED-001 — Conditional compilation selects complete parsed bodies
+
+A declaration-level when body contains complete top-level declarations. A statement-level when body is an ordinary lexical block. Core Candidate 2 defines no else clause for when.
+
+Every when body shall be tokenized and parsed regardless of the condition value. A non-selected body need not undergo name, type, ownership, lifetime, capability, or flow validation against declarations unavailable in the active context. A selected declaration body contributes its declarations to the enclosing module; a selected statement body retains its ordinary block scope. A false body contributes no declarations, flow facts, calls, effects, or cleanup registrations, and no runtime branch is emitted.
+
+A when block shall not splice arbitrary token fragments.

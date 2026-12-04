@@ -177,13 +177,14 @@ unsafe bool sh28_session_compile(ref Sh28Session session, text cell, bool expres
 unsafe i32 sh28_script_command() {
     usize count = process.argument_count();
     if count < 2 { io.error("usage: openc script FILE [-- ARGS...]\n"); return 2; }
+    bool expression = process.argument(0) == "--sh28-run-snippet";
     if count > 2 && process.argument(2) != "--" { io.error("error[SH28-ARGS]: expected -- before script arguments\n"); return 2; }
     text source; status loaded = file.read_text(process.argument(1), out source);
     if !loaded.ok { io.error("error[SH28-SOURCE]: cannot read script\n"); return 1; }
     Sh28Session session = sh28_session_create();
     session.argument_first = count; if count > 2 { session.argument_first = 3; }
     if !sh28_session_configure_file(session, process.argument(1)) { io.error(sh28_session_diagnostic(session)); sh28_session_destroy(session); return 1; }
-    if !sh28_session_compile(session, source, false) || !sh28_session_execute(session) {
+    if !sh28_session_compile(session, source, expression) || !sh28_session_execute(session) {
         io.print(sh28_session_output(session)); io.error(sh28_session_error_output(session)); io.error(sh28_session_diagnostic(session)); io.error("\n"); sh28_session_destroy(session); return 1;
     }
     sh28_session_cleanup(session, 0);
@@ -203,4 +204,49 @@ unsafe bool sh28_script_fragment(ref Sh28Session session, usize section, usize g
     write_record_field(session.cell_fragments, fragment, 3, original);
     write_record_field(session.cell_fragments, fragment, 4, length);
     session.cell_fragment_count = fragment + 1; return true;
+}
+
+// Classification only: no semantic compilation, session or user-code execution.
+// Only the node returned by the top-level declaration production may be an
+// entry; nested declarations, strings, comments and calls cannot supply it.
+unsafe bool sh28_source_has_entry(text source) {
+    usize length = text.byte_length(source);
+    if length > 1048576 { return false; }
+    source = source_without_initial_bom(source);
+    length = text.byte_length(source);
+    PackedBuffer tokens = PackedBuffer{length = 0, capacity = length + 2};
+    PackedBuffer diagnostics = PackedBuffer{length = 0, capacity = length * 4 + 8};
+    ptr byte token_data = memory.alloc(tokens.capacity * record_stride());
+    scope memory.free(token_data);
+    ptr byte diagnostic_data = memory.alloc(diagnostics.capacity * record_stride());
+    scope memory.free(diagnostic_data);
+    if token_data == null || diagnostic_data == null { return false; }
+    lex_source(source, token_data, tokens, diagnostic_data, diagnostics);
+    if diagnostics.length != 0 { return false; }
+    PackedBuffer syntax = PackedBuffer{length = 0, capacity = tokens.length * 6 + 8};
+    ptr byte syntax_data = memory.alloc(syntax.capacity * record_stride());
+    scope memory.free(syntax_data);
+    if syntax_data == null { return false; }
+    ParserContext parser = ParserContext{
+        source = source, token_data = ir_pointer_alias(token_data), token_count = tokens.length,
+        syntax_data = ir_pointer_alias(syntax_data), syntax_length = 0, syntax_capacity = syntax.capacity,
+        diagnostic_data = ir_pointer_alias(diagnostic_data), diagnostic_length = 0,
+        diagnostic_capacity = diagnostics.capacity, cursor = 0, function_depth = 0,
+        loop_depth = 0, unsafe_depth = 0, allow_aggregate_initializer = true
+    };
+    while !parser_at_end(parser) {
+        usize before = parser.cursor;
+        if parser_match(parser, "import") { parse_import(parser, before); }
+        else {
+            NodeResult declaration = parse_top_declaration(parser);
+            if parser.diagnostic_length != 0 { return false; }
+            if declaration.kind == 2 && span_equals_ascii(source,
+                read_record_field(syntax_data, declaration.record, 3),
+                read_record_field(syntax_data, declaration.record, 4), "main") {
+                return true;
+            }
+        }
+        if parser.diagnostic_length != 0 || parser.cursor <= before { return false; }
+    }
+    return false;
 }

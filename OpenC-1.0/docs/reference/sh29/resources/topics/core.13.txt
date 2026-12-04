@@ -1,0 +1,117 @@
+13. Ownership, borrowing, and lifetimes
+=======================================
+Source: standard/core/OpenC_Core_Current.md#13-ownership-borrowing-and-lifetimes
+
+13. Ownership, borrowing, and lifetimes
+
+[anchor:OPENC-LIFETIME-ACTIVE-001]
+### OPENC-LIFETIME-ACTIVE-001 — Safe access requires an active object lifetime
+
+Reading, writing, borrowing, or returning an object before lifetime start or after lifetime end is invalid.
+
+[anchor:OPENC-COPY-PLAIN-001]
+### OPENC-COPY-PLAIN-001 — Plain copy creates an independent value
+
+Changing the copy does not change the original. A type with identity-bearing or ownership-bearing fields is not a plain copyable type.
+
+[anchor:OPENC-OWN-USEAFTER-001]
+### OPENC-OWN-USEAFTER-001 — Moved or discharged owners are unusable until reinitialized
+
+After whole transfer, output publication, field commitment, or a consuming call, the source owner binding is moved. Reading, borrowing, consuming again, registering cleanup, or using it as an ownership source is invalid until a new ownership-producing value initializes that definitely owner-empty binding.
+
+A diagnostic should identify both the invalid use and the operation that moved or discharged the obligation.
+
+[anchor:OPENC-BORROW-MANYREAD-001]
+### OPENC-BORROW-MANYREAD-001 — Multiple read borrows may coexist
+
+Multiple ref const T borrows are permitted while no conflicting write borrow or ownership operation is active.
+
+[anchor:OPENC-BORROW-ONEWRITE-001]
+### OPENC-BORROW-ONEWRITE-001 — A write borrow is exclusive
+
+A ref T borrow shall not coexist with another active borrow that may access the same object or overlapping range.
+
+[anchor:OPENC-BORROW-LASTUSE-001]
+### OPENC-BORROW-LASTUSE-001 — Local borrows end at last use when provable
+
+The compiler may end a borrow before lexical scope end after its final use, enabling later safe mutation or transfer.
+
+[anchor:OPENC-BORROW-NOMOVE-001]
+### OPENC-BORROW-NOMOVE-001 — Borrowed owners are not moved or destroyed
+
+An owner shall not be consumed, destroyed, or released while a safe borrow remains active.
+
+[anchor:OPENC-LIFETIME-RETURNLOCAL-001]
+### OPENC-LIFETIME-RETURNLOCAL-001 — References to local storage do not escape
+
+A function shall not return or store a safe reference or slice that can outlive a local owner.
+
+[anchor:OPENC-LIFETIME-SLICE-001]
+### OPENC-LIFETIME-SLICE-001 — Slices do not outlive viewed storage
+
+The lifetime of a slice is bounded by the lifetime of its owner and any narrower borrow scope.
+
+[anchor:OPENC-OWN-SCOPE-001]
+### OPENC-OWN-SCOPE-001 — Cleanup-reserved owners remain usable but cannot change ownership state
+
+A resource or owning raw pointer reserved by a consuming scope action remains readable and borrowable according to its ordinary API until cleanup executes. It shall not be moved, returned, reassigned, destroyed, committed into another resource, published through an output, reserved by another consuming action, or used as a resource-construction ownership source.
+
+[anchor:OPENC-OWN-RETURN-001]
+### OPENC-OWN-RETURN-001 — Returning an ownership-producing value transfers its obligation
+
+A resource result type carries its own ownership contract and is written directly as ResourceType. A uniquely owning raw-pointer result is written own ptr T.
+
+Preparing a return transfers the selected owner obligation into the result slot before scope cleanup runs. The returned value shall be a complete resource or owning pointer with no active borrow or pending cleanup reservation. own ResourceType result syntax remains invalid redundancy.
+
+[anchor:OPENC-OWN-PRODUCE-001]
+### OPENC-OWN-PRODUCE-001 — Ownership begins only at a defined production event
+
+One new owner obligation begins only when a resource initializer commits, a resource or owning-pointer call result successfully returns into a stable owner destination, or a proven successful owning output is published. A failed call, failed resource initializer, unproven output, or rejected expression creates no owner.
+
+[anchor:OPENC-OWN-CONSUME-ARG-001]
+### OPENC-OWN-CONSUME-ARG-001 — An own argument moves after argument evaluation and before callee entry
+
+Function arguments evaluate left-to-right. After all earlier arguments are fully evaluated and the selected own argument is validated as one live unborrowed unreserved owner, its obligation transfers to the callee before the callee body begins. The caller binding becomes moved even when the callee later returns a recoverable failure.
+
+[anchor:OPENC-OWN-CHECKEDGE-001]
+### OPENC-OWN-CHECKEDGE-001 — Every structured checked-failure edge preserves exactly-once discharge
+
+Flow analysis models an exit edge for every operation that may cause a language-generated checked failure, including such behavior propagated through a called function's interface metadata.
+
+A live local resource or owning raw pointer may reach that edge only when its obligation is already moved/discharged or reserved by a valid consuming scope action. OpenC does not silently destroy an unreserved owner during checked-failure unwinding.
+
+[anchor:OPENC-OWN-EXIT-001]
+### OPENC-OWN-EXIT-001 — Every structured exit has a terminal owner state
+
+At normal block completion, return, break, continue, recoverable function return, and language-generated checked failure, every owner binding leaving scope shall be moved/discharged or protected by one consuming cleanup reservation. A definitely live unreserved owner, maybe-live owner, ambiguous owner, or unresolved conditional owner is invalid.
+
+[anchor:OPENC-OWN-PRODUCER-PLACEMENT-001]
+### OPENC-OWN-PRODUCER-PLACEMENT-001 — Core has no unnamed ownership-producing temporaries
+
+An ownership-producing expression requires a stable owner sink as defined by OPENC-RESOURCE-INIT-PLACEMENT-001. This rule applies uniformly to resource initializers, resource-returning calls, and own ptr results. Binding first makes movement, cleanup, diagnostics, and checked-failure edges explicit.
+
+[anchor:OPENC-PTR-OWNCOPY-001]
+### OPENC-PTR-OWNCOPY-001 — A unique raw-pointer obligation never copies
+
+A raw pointer binding known by flow analysis to own one allocation shall not be duplicated by ordinary assignment, argument passing, aggregate storage, or optional storage. A non-owning ptr T view may copy as an address value, subject to provenance and lifetime rules.
+
+Ownership moves only through own ptr T, out own ptr T, commitment into an own ptr resource field, or an ownership-producing return/destination.
+
+[anchor:OPENC-PTR-OWNCONTAIN-001]
+### OPENC-PTR-OWNCONTAIN-001 — Unique raw-pointer obligations appear only in explicit owner positions
+
+A unique raw-pointer obligation may be held by a flow-tracked local ptr T binding, returned as own ptr T, published through out own ptr T, passed to own ptr T, or committed into an own ptr T field of a resource.
+
+It shall not appear in an ordinary struct, optional, array, module constant, typed storage object, or unnamed temporary.
+
+[anchor:OPENC-OWN-SCOPE-RESERVE-001]
+### OPENC-OWN-SCOPE-RESERVE-001 — A consuming scope action reserves one live owner obligation
+
+Registration of a consuming scope action reserves exactly one live resource or owning raw-pointer obligation for discharge at the current lexical scope's structured exit. A moved, conditional, maybe-live, ambiguous, borrowed-incompatibly, already reserved, or non-owning value is not a valid consuming cleanup argument.
+
+The reservation is not an immediate move. Cleanup execution performs the transfer exactly once.
+
+[anchor:OPENC-OWN-SCOPE-BORROW-001]
+### OPENC-OWN-SCOPE-BORROW-001 — Temporary borrows may coexist with a pending consuming cleanup
+
+Read and write borrows may be created while a consuming scope action is pending because the owner remains live until cleanup execution. Every such borrow shall end before the cleanup call begins. A borrow shall not escape the cleanup scope or be used to justify a later ownership transfer.

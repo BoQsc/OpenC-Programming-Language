@@ -1,0 +1,71 @@
+Terms
+=====
+Source: standard/core/OpenC_Core_Current.md#terms
+
+Terms
+
+
+source unit — one UTF-8 OpenC source sequence assigned to one logical module by declared project context.
+
+logical module — the order-independent declaration set formed by all source units assigned the same module identity.
+
+object — initialized storage with a complete type and active lifetime.
+
+storage — memory capable of containing an object; storage alone is not a value.
+
+value — the abstract typed result represented by an expression or object.
+
+plain value — a copyable non-resource value whose type carries no unique ownership obligation.
+
+owner — the binding responsible for exactly one resource or owning-pointer obligation.
+
+borrow — temporary non-owning access through ref or a slice.
+
+raw pointer — a low-level address value of type ptr T with abstract provenance and offset.
+
+safe code — code outside an unsafe region or unsafe function body.
+
+unsafe operation — an operation whose validity depends on explicit caller-provided low-level preconditions.
+
+recoverable failure — a visible nonzero status.code result handled by ordinary control flow.
+
+checked failure — a defined structured non-recoverable failure that runs required cleanup.
+
+target fault — one bounded target-declared consequence of violating an unsafe precondition.
+
+resource — a non-copyable value with one exactly-once outer ownership obligation and zero or more visible nested ownership slots.
+
+proof lineage — compiler-only local evidence connecting one fallible call result to the conditional initialization of exactly its out targets.
+
+structured exit — normal scope completion, return, break, continue, recoverable return, or language-generated checked failure.
+
+Core constant expression — the finite side-effect-free expression subset used for module constants, switch cases, and plain field defaults.
+
+build-context expression — the smaller context-only expression subset used by when.
+
+
+binding — a source name associated with one declared value, reference, pointer, owner, output slot, function, type, module, or constant according to its declaration kind.
+
+complete type — a type whose size, alignment, value rules, and required fields or members are known in the current translation context.
+
+full expression — an expression whose evaluation is completed before the next enclosing sequencing boundary defined by the grammar.
+
+observable effect — a value result, mutation, ownership transition, cleanup action, diagnostic, checked failure, target fault, or externally visible target action whose order or presence is defined by Core.
+
+no-fail operation — an operation whose valid-input contract admits neither recoverable failure, checked failure, nor target fault; internal unsafe work is permitted only when a safe wrapper proves all preconditions for every valid input.
+
+provenance — abstract identity connecting a raw pointer to one active object, array, typed-storage lifetime, allocation, or declared target region.
+
+lifetime generation — one specific activation of an object lifetime in storage; reconstruction creates a new generation and does not revive pointers or borrows from an earlier generation.
+
+implementation limit — a declared finite capacity of an implementation whose exhaustion produces a structured diagnostic rather than altered language meaning.
+
+source span — a half-open region identified by 1-based logical line and Unicode-scalar column coordinates plus 0-based UTF-8 byte offset and byte length.
+
+stable owner destination — a named owner binding, return slot, ownership-bearing aggregate field at commit, or proven owning output slot that can carry exactly one ownership obligation without an unnamed temporary.
+
+addressable location — a stable live object, eligible field, or element location for which Core defines an address-of result type and lifetime bound.
+
+reserved word — a word spelling that the lexical phase classifies for fixed language syntax and that cannot be introduced as an ordinary identifier.
+
+predeclared type word — a primitive type spelling recognized by type grammar; it cannot be rebound, but may occur as an imported module segment under the explicit module-name rules.

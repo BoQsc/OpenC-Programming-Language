@@ -1,0 +1,28 @@
+{
+  "schema": "openc.sh29.reference_publication_input.v1",
+  "authority": "Verified immutable GitHub publication record; describes the published asset, not the current development candidate.",
+  "repository": "BoQsc/OpenC-Programming-Language",
+  "version": "1.1.0",
+  "core_language_level": "1.0",
+  "tag": "v1.1.0",
+  "published": true,
+  "draft": false,
+  "published_at": "2026-12-03T18:51:03Z",
+  "release_commit": "21b0df6b49202f632e17fdd40959ab8766a9e0e3",
+  "release_url": "https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.1.0",
+  "qualification_run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47171005020",
+  "qualification_source_commit": "157b273edd625afa54942cc29901d785f8f00da5",
+  "asset": {
+    "name": "openc.exe",
+    "bytes": 8506880,
+    "sha256": "9e45c42a66b7c533c503ab117b42cba273811a98a7a1894e184574446d711b6d",
+    "url": "https://github.com/BoQsc/OpenC-Programming-Language/releases/download/v1.1.0/openc.exe"
+  },
+  "verification": {
+    "method": "GitHub connector release/tag and latest-release API reads; qualification run status read",
+    "verified_on": "2026-12-04",
+    "release_api": "https://api.github.com/repos/BoQsc/OpenC-Programming-Language/releases/tags/v1.1.0",
+    "qualification_conclusion": "success"
+  },
+  "current_source_inherits_release_qualification": false
+}

@@ -1,0 +1,56 @@
+Arguments and a useful usage failure
+====================================
+Source: docs/sh29_examples/arguments/README.md
+
+Arguments and a useful usage failure
+
+Build openc.project.json to greet.exe, then run:
+
+
+./greet.exe 'Ada 世界🙂'
+./greet.exe
+
+
+The first prints Hello, Ada 世界🙂! and exits 0. The second prints
+usage: greet NAME and exits 2. Two arguments also produce usage. Observe
+$LASTEXITCODE immediately after each command.
+
+process.argument_count() counts program arguments, excluding the executable
+name. Check the count before process.argument(0). Quoting in PowerShell keeps
+the name as one argument; quotes themselves are not part of that name. With
+openc run --project=openc.project.json -- 'Ada 世界🙂', the separator belongs
+to the compiler command and the remaining argument goes to the program.
+
+
+Canonical entry: main.p
+Mode: native
+
+Expected results (source-authored, not an execution claim):
+[
+  {
+    "id": "name",
+    "args": [
+      "Ada 世界🙂"
+    ],
+    "expected_stdout": "Hello, Ada 世界🙂!\n",
+    "expected_stderr": "",
+    "expected_exit": 0
+  },
+  {
+    "id": "missing-name",
+    "args": [],
+    "expected_stdout": "usage: greet NAME\n",
+    "expected_stderr": "",
+    "expected_exit": 2
+  },
+  {
+    "id": "extra-name",
+    "args": [
+      "Ada",
+      "Grace"
+    ],
+    "expected_stdout": "usage: greet NAME\n",
+    "expected_stderr": "",
+    "expected_exit": 2
+  }
+]

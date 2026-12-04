@@ -1,0 +1,173 @@
+Build a two-module UTF-8 report tool
+====================================
+Source: docs/sh29_examples/report/README.md
+
+A two-module UTF-8 report tool
+
+Build from this directory, then run with a dedicated output path:
+
+
+openc build --project=openc.project.json --output=report.exe
+./report.exe input.txt report.txt
+Get-Content -Encoding utf8 report.txt
+./report.exe missing.txt unused.txt
+$LASTEXITCODE
+
+
+The successful run prints Report written, lines=3, scalars=9, bytes=16
+on separate lines. report.txt contains OpenC UTF-8 report, LF, then the input
+unchanged. The included fixture ends with LF. Files are read and written as
+UTF-8; the program reports a read failure for an unavailable or undecodable
+input. Missing input exits 3 before creating output. Missing output directory
+exits 5; this tool does not create parent directories.
+
+main.p handles arguments and effects. summary.p exports Counts and
+analyze from logical module lesson.summary; callers use summary.analyze.
+The project manifest maps that logical module to the source file. Native
+single-file compilation of main.p cannot replace that mapping.
+
+An empty file has zero lines. An unterminated nonempty last line counts as one
+line. Each LF starts the next line, so CRLF does not count twice; scalar and
+byte totals include both CR and LF. There is no Unicode normalization or
+locale-dependent word splitting.
+
+The program rejects *identically spelled* input/output arguments (exit 6). It
+does not identify aliases, hard links or differently spelled paths to the same
+file. Choose a new output file. Writing replaces that file and is not an
+atomic transactional save; cleanup closes handles but cannot undo a write.
+Usage errors exit 2, analysis failures exit 4. Every case is in the manifest.
+
+
+Canonical entry: main.p
+Mode: native
+
+Expected results (source-authored, not an execution claim):
+[
+  {
+    "id": "unicode-report",
+    "args": [
+      "input 世界.txt",
+      "report 世界.txt"
+    ],
+    "expected_stdout": "Report written\nlines=3\nscalars=9\nbytes=16\n",
+    "expected_stderr": "",
+    "expected_exit": 0,
+    "fixture_files": [
+      {
+        "path": "input 世界.txt",
+        "source": "input.txt"
+      }
+    ],
+    "expected_files": [
+      {
+        "path": "report 世界.txt",
+        "text": "OpenC UTF-8 report\nTea\n世界\n🙂\n"
+      }
+    ]
+  },
+  {
+    "id": "unterminated-line",
+    "args": [
+      "short.txt",
+      "short-report.txt"
+    ],
+    "expected_stdout": "Report written\nlines=1\nscalars=2\nbytes=6\n",
+    "expected_stderr": "",
+    "expected_exit": 0,
+    "fixture_files": [
+      {
+        "path": "short.txt",
+        "text": "世界"
+      }
+    ],
+    "expected_files": [
+      {
+        "path": "short-report.txt",
+        "text": "OpenC UTF-8 report\n世界"
+      }
+    ]
+  },
+  {
+    "id": "empty-input",
+    "args": [
+      "empty.txt",
+      "empty-report.txt"
+    ],
+    "expected_stdout": "Report written\nlines=0\nscalars=0\nbytes=0\n",
+    "expected_stderr": "",
+    "expected_exit": 0,
+    "fixture_files": [
+      {
+        "path": "empty.txt",
+        "text": ""
+      }
+    ],
+    "expected_files": [
+      {
+        "path": "empty-report.txt",
+        "text": "OpenC UTF-8 report\n"
+      }
+    ]
+  },
+  {
+    "id": "missing-input",
+    "args": [
+      "missing.txt",
+      "must-not-exist.txt"
+    ],
+    "expected_stdout": "could not read UTF-8 input\n",
+    "expected_stderr": "",
+    "expected_exit": 3,
+    "absent_files": [
+      "must-not-exist.txt"
+    ]
+  },
+  {
+    "id": "missing-output-directory",
+    "args": [
+      "input.txt",
+      "missing-directory/report.txt"
+    ],
+    "expected_stdout": "could not write report\n",
+    "expected_stderr": "",
+    "expected_exit": 5,
+    "fixture_files": [
+      {
+        "path": "input.txt",
+        "source": "input.txt"
+      }
+    ],
+    "absent_files": [
+      "missing-directory/report.txt"
+    ]
+  },
+  {
+    "id": "same-path",
+    "args": [
+      "input.txt",
+      "input.txt"
+    ],
+    "expected_stdout": "input and output must be different paths\n",
+    "expected_stderr": "",
+    "expected_exit": 6,
+    "fixture_files": [
+      {
+        "path": "input.txt",
+        "source": "input.txt"
+      }
+    ],
+    "expected_files": [
+      {
+        "path": "input.txt",
+        "text": "Tea\n世界\n🙂\n"
+      }
+    ]
+  },
+  {
+    "id": "usage",
+    "args": [],
+    "expected_stdout": "usage: report INPUT.txt OUTPUT.txt\n",
+    "expected_stderr": "",
+    "expected_exit": 2
+  }
+]

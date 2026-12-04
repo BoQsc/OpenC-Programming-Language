@@ -1,0 +1,26 @@
+Appendix A. Operator precedence
+===============================
+Source: standard/core/OpenC_Core_Current.md#appendix-a-operator-precedence
+
+Appendix A. Operator precedence
+
+[anchor:OPENC-EXPR-PRECEDENCE-001]
+### OPENC-EXPR-PRECEDENCE-001 — Precedence and associativity are fixed by this table
+
+Implementations, formatters, validators, and tutorials shall use the following table, which is normative and mechanically checked against the expression EBNF. Parentheses override the table.
+
+| Rank (highest first) | Forms | Associativity / grouping |
+|---:|---|---|
+| 1 | postfix call (), member ., index [], range [..] | left-to-right |
+| 2 | unary !, ~, unary +, unary -, address &, dereference *; cast, cast_unchecked, reinterpret, construct, destroy, size_of, align_of | right-to-left for prefix unary; named forms group by parentheses |
+| 3 | *, /, % | left-to-right |
+| 4 | +, - | left-to-right |
+| 5 | <<, >> | left-to-right |
+| 6 | <, <=, >, >= | left-to-right; semantic rules reject invalid chains/types |
+| 7 | ==, != | left-to-right |
+| 8 | bitwise & | left-to-right |
+| 9 | bitwise ^ | left-to-right |
+| 10 | bitwise | | left-to-right |
+| 11 | logical && | left-to-right with short-circuiting |
+| 12 | logical || | left-to-right with short-circuiting |
+| 13 | assignment =, +=, -=, *=, /=, %=, &=, |=, ^=, <<=, >>= | right-to-left |

@@ -11,6 +11,60 @@ unsafe usize sh28_gui_callback_address() { return 0; }
 unsafe usize sh28_platform_read_byte() { return 256; }
 unsafe bool sh28_platform_is_terminal() { return false; }
 
+// Implicit Windows launch: 0 = redirected/help, 1 = existing console/TUI,
+// 2 = a newly allocated console/GUI. A one-entry query is sufficient: the
+// documented result is the required process count when the buffer is small.
+// Check BOTH standard handles so redirecting either stream stays noninteractive.
+unsafe usize sh28_platform_default_host() {
+    usize kernel;
+    status opened = sh28_platform_library_open("kernel32.dll", out kernel);
+    if !opened.ok { return 0; }
+    scope sh28_platform_library_close(kernel);
+    usize get_handle; usize get_mode; usize get_processes;
+    status found_handle = sh28_platform_symbol(kernel, "GetStdHandle", out get_handle);
+    status found_mode = sh28_platform_symbol(kernel, "GetConsoleMode", out get_mode);
+    status found_processes = sh28_platform_symbol(kernel, "GetConsoleProcessList", out get_processes);
+    if !found_handle.ok || !found_mode.ok || !found_processes.ok {
+        return 0;
+    }
+    ptr byte args = memory.alloc(24);
+    if args == null { return 0; }
+    scope memory.free(args);
+    ptr byte result = memory.alloc(8);
+    if result == null { return 0; }
+    scope memory.free(result);
+    usize stream = 0;
+    while stream < 2 {
+        write_usize(args, 0, 4294967286 - stream);
+        usize handle = sh28_platform_call(get_handle, args, 1);
+        write_usize(args, 0, handle);
+        write_usize(args, 8, sh28_platform_word(result));
+        if sh28_platform_call(get_mode, args, 2) == 0 { return 0; }
+        stream = stream + 1;
+    }
+    write_usize(args, 0, sh28_platform_word(result));
+    write_usize(args, 8, 1);
+    usize clients = sh28_platform_call(get_processes, args, 2);
+    if clients == 1 { return 2; }
+    // Unknown console ownership must never detach an existing terminal.
+    return 1;
+}
+
+unsafe void sh28_platform_detach_owned_console() {
+    // Recheck ownership immediately before detaching. Never close or hide a
+    // window belonging to a terminal host or another attached client.
+    if sh28_platform_default_host() != 2 { return; }
+    usize kernel;
+    status opened = sh28_platform_library_open("kernel32.dll", out kernel);
+    if !opened.ok { return; }
+    scope sh28_platform_library_close(kernel);
+    usize detach;
+    status found = sh28_platform_symbol(kernel, "FreeConsole", out detach);
+    if found.ok {
+        sh28_platform_call(detach, null, 0);
+    }
+}
+
 external(c, "ocw_library_load_system") status win_resources_load_runtime(
     ptr const byte name, out usize module
 );

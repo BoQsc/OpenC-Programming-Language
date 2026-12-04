@@ -1,0 +1,654 @@
+{
+  "examples": [
+    {
+      "args": [],
+      "cases": [
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "Hello, 世界🙂!\n",
+          "id": "unicode-greeting"
+        }
+      ],
+      "directory": "hello",
+      "entry_relative": "main.p",
+      "entry_relative_path": "main.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "Hello, 世界🙂!\n",
+      "files": [
+        {
+          "decoded_bytes": 86,
+          "origin": "docs/sh29_examples/hello/main.p",
+          "relative_path": "main.p",
+          "sha256": "a8df95a454acecea8ec691bf7526b14f7339de047242893b5b2edf0b55211666",
+          "virtual_path": "@openc/docs/examples/hello/main.p"
+        },
+        {
+          "decoded_bytes": 949,
+          "origin": "docs/sh29_examples/hello/openc.project.json",
+          "relative_path": "openc.project.json",
+          "sha256": "4841bdddd800c86b6fe53142d7b2453a7b67b51bab48a420a3aaf386ce47c338",
+          "virtual_path": "@openc/docs/examples/hello/openc.project.json"
+        },
+        {
+          "decoded_bytes": 518,
+          "origin": "docs/sh29_examples/hello/README.md",
+          "relative_path": "README.md",
+          "sha256": "333bea6b1d6a1a4ad07906a6ae9f9ea995dc0d9cebe76ab3bd67cab0f641095e",
+          "virtual_path": "@openc/docs/examples/hello/README.md"
+        }
+      ],
+      "id": "hello",
+      "mode": "native",
+      "project": "openc.project.json",
+      "resource_files": [
+        "main.p",
+        "openc.project.json",
+        "README.md"
+      ],
+      "run_timeout_seconds": 5,
+      "source": "main.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "Hello: a complete native program",
+      "virtual_entry": "@openc/docs/examples/hello/main.p"
+    },
+    {
+      "args": [
+        "Ada 世界🙂"
+      ],
+      "cases": [
+        {
+          "args": [
+            "Ada 世界🙂"
+          ],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "Hello, Ada 世界🙂!\n",
+          "id": "name"
+        },
+        {
+          "args": [],
+          "expected_exit": 2,
+          "expected_stderr": "",
+          "expected_stdout": "usage: greet NAME\n",
+          "id": "missing-name"
+        },
+        {
+          "args": [
+            "Ada",
+            "Grace"
+          ],
+          "expected_exit": 2,
+          "expected_stderr": "",
+          "expected_stdout": "usage: greet NAME\n",
+          "id": "extra-name"
+        }
+      ],
+      "directory": "arguments",
+      "entry_relative": "main.p",
+      "entry_relative_path": "main.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "Hello, Ada 世界🙂!\n",
+      "files": [
+        {
+          "decoded_bytes": 256,
+          "origin": "docs/sh29_examples/arguments/main.p",
+          "relative_path": "main.p",
+          "sha256": "dec3e267b191e6f43b2118df7b044822cce1e9ad62912523340a7c20d01abd64",
+          "virtual_path": "@openc/docs/examples/arguments/main.p"
+        },
+        {
+          "decoded_bytes": 953,
+          "origin": "docs/sh29_examples/arguments/openc.project.json",
+          "relative_path": "openc.project.json",
+          "sha256": "5f4bf93a0e5f2800d41d2de6e02f3d0876b725d63f18a021155e8ae39ff63c3f",
+          "virtual_path": "@openc/docs/examples/arguments/openc.project.json"
+        },
+        {
+          "decoded_bytes": 741,
+          "origin": "docs/sh29_examples/arguments/README.md",
+          "relative_path": "README.md",
+          "sha256": "4f2a7f72c9f6fe055890328ed4ca21dd5322c725748f3a43910faf755c63d79d",
+          "virtual_path": "@openc/docs/examples/arguments/README.md"
+        }
+      ],
+      "id": "arguments",
+      "mode": "native",
+      "project": "openc.project.json",
+      "resource_files": [
+        "main.p",
+        "openc.project.json",
+        "README.md"
+      ],
+      "run_timeout_seconds": 5,
+      "source": "main.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "Arguments and a useful usage failure",
+      "virtual_entry": "@openc/docs/examples/arguments/main.p"
+    },
+    {
+      "args": [],
+      "cases": [
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "世界🙂\nscalars=3 bytes=10\ncombining scalars=2 bytes=3\nout-of-range handled\n",
+          "id": "length-and-bounds"
+        }
+      ],
+      "directory": "unicode",
+      "entry_relative": "main.p",
+      "entry_relative_path": "main.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "世界🙂\nscalars=3 bytes=10\ncombining scalars=2 bytes=3\nout-of-range handled\n",
+      "files": [
+        {
+          "decoded_bytes": 766,
+          "origin": "docs/sh29_examples/unicode/main.p",
+          "relative_path": "main.p",
+          "sha256": "9255ad93e9be46c53f0641b5c21f8127bc543246e7a9934818abda2c473cf24d",
+          "virtual_path": "@openc/docs/examples/unicode/main.p"
+        },
+        {
+          "decoded_bytes": 951,
+          "origin": "docs/sh29_examples/unicode/openc.project.json",
+          "relative_path": "openc.project.json",
+          "sha256": "050d56e8e8f7b4f9bdab2ea3ea0737d88b156d75264bc911694517bb7912d709",
+          "virtual_path": "@openc/docs/examples/unicode/openc.project.json"
+        },
+        {
+          "decoded_bytes": 815,
+          "origin": "docs/sh29_examples/unicode/README.md",
+          "relative_path": "README.md",
+          "sha256": "8ba3c5dce97fc7f279ea31188e6dea78c2fc24fb179786754385a0481f1cab94",
+          "virtual_path": "@openc/docs/examples/unicode/README.md"
+        }
+      ],
+      "id": "unicode",
+      "mode": "native",
+      "project": "openc.project.json",
+      "resource_files": [
+        "main.p",
+        "openc.project.json",
+        "README.md"
+      ],
+      "run_timeout_seconds": 5,
+      "source": "main.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "Unicode scalars, UTF-8 bytes and failed out",
+      "virtual_entry": "@openc/docs/examples/unicode/main.p"
+    },
+    {
+      "args": [
+        "input 世界.txt",
+        "report 世界.txt"
+      ],
+      "cases": [
+        {
+          "args": [
+            "input 世界.txt",
+            "report 世界.txt"
+          ],
+          "expected_exit": 0,
+          "expected_files": [
+            {
+              "path": "report 世界.txt",
+              "text": "OpenC UTF-8 report\nTea\n世界\n🙂\n"
+            }
+          ],
+          "expected_stderr": "",
+          "expected_stdout": "Report written\nlines=3\nscalars=9\nbytes=16\n",
+          "fixture_files": [
+            {
+              "path": "input 世界.txt",
+              "source": "input.txt"
+            }
+          ],
+          "id": "unicode-report"
+        },
+        {
+          "args": [
+            "short.txt",
+            "short-report.txt"
+          ],
+          "expected_exit": 0,
+          "expected_files": [
+            {
+              "path": "short-report.txt",
+              "text": "OpenC UTF-8 report\n世界"
+            }
+          ],
+          "expected_stderr": "",
+          "expected_stdout": "Report written\nlines=1\nscalars=2\nbytes=6\n",
+          "fixture_files": [
+            {
+              "path": "short.txt",
+              "text": "世界"
+            }
+          ],
+          "id": "unterminated-line"
+        },
+        {
+          "args": [
+            "empty.txt",
+            "empty-report.txt"
+          ],
+          "expected_exit": 0,
+          "expected_files": [
+            {
+              "path": "empty-report.txt",
+              "text": "OpenC UTF-8 report\n"
+            }
+          ],
+          "expected_stderr": "",
+          "expected_stdout": "Report written\nlines=0\nscalars=0\nbytes=0\n",
+          "fixture_files": [
+            {
+              "path": "empty.txt",
+              "text": ""
+            }
+          ],
+          "id": "empty-input"
+        },
+        {
+          "absent_files": [
+            "must-not-exist.txt"
+          ],
+          "args": [
+            "missing.txt",
+            "must-not-exist.txt"
+          ],
+          "expected_exit": 3,
+          "expected_stderr": "",
+          "expected_stdout": "could not read UTF-8 input\n",
+          "id": "missing-input"
+        },
+        {
+          "absent_files": [
+            "missing-directory/report.txt"
+          ],
+          "args": [
+            "input.txt",
+            "missing-directory/report.txt"
+          ],
+          "expected_exit": 5,
+          "expected_stderr": "",
+          "expected_stdout": "could not write report\n",
+          "fixture_files": [
+            {
+              "path": "input.txt",
+              "source": "input.txt"
+            }
+          ],
+          "id": "missing-output-directory"
+        },
+        {
+          "args": [
+            "input.txt",
+            "input.txt"
+          ],
+          "expected_exit": 6,
+          "expected_files": [
+            {
+              "path": "input.txt",
+              "text": "Tea\n世界\n🙂\n"
+            }
+          ],
+          "expected_stderr": "",
+          "expected_stdout": "input and output must be different paths\n",
+          "fixture_files": [
+            {
+              "path": "input.txt",
+              "source": "input.txt"
+            }
+          ],
+          "id": "same-path"
+        },
+        {
+          "args": [],
+          "expected_exit": 2,
+          "expected_stderr": "",
+          "expected_stdout": "usage: report INPUT.txt OUTPUT.txt\n",
+          "id": "usage"
+        }
+      ],
+      "directory": "report",
+      "entry_relative": "main.p",
+      "entry_relative_path": "main.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "Report written\nlines=3\nscalars=9\nbytes=16\n",
+      "files": [
+        {
+          "decoded_bytes": 16,
+          "origin": "docs/sh29_examples/report/input.txt",
+          "relative_path": "input.txt",
+          "sha256": "8b36673f16ebb2a5c4518f3fae9645bf8f164aaadbd31fd250de3f593d699302",
+          "virtual_path": "@openc/docs/examples/report/input.txt"
+        },
+        {
+          "decoded_bytes": 1592,
+          "origin": "docs/sh29_examples/report/main.p",
+          "relative_path": "main.p",
+          "sha256": "6cb7bbcfab24db032d786aaccafd30d3239236f9abf172e513711c2729b95121",
+          "virtual_path": "@openc/docs/examples/report/main.p"
+        },
+        {
+          "decoded_bytes": 999,
+          "origin": "docs/sh29_examples/report/openc.project.json",
+          "relative_path": "openc.project.json",
+          "sha256": "4b3c956b5d23cd960548453223cf7602a7109e29cb08fdb5381e132a50e4397d",
+          "virtual_path": "@openc/docs/examples/report/openc.project.json"
+        },
+        {
+          "decoded_bytes": 770,
+          "origin": "docs/sh29_examples/report/summary.p",
+          "relative_path": "summary.p",
+          "sha256": "6187e752b6e57e6115d9d3a353a6b76526b82f8c9451d2e88efdd143885a7619",
+          "virtual_path": "@openc/docs/examples/report/summary.p"
+        },
+        {
+          "decoded_bytes": 1687,
+          "origin": "docs/sh29_examples/report/README.md",
+          "relative_path": "README.md",
+          "sha256": "5d0e8f36d9ec4f3c3c76a6d557f1e6a40b78a34a199cbf972cd37b82c2afc06e",
+          "virtual_path": "@openc/docs/examples/report/README.md"
+        }
+      ],
+      "id": "report",
+      "mode": "native",
+      "project": "openc.project.json",
+      "resource_files": [
+        "input.txt",
+        "main.p",
+        "openc.project.json",
+        "summary.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 5,
+      "source": "main.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "Build a two-module UTF-8 report tool",
+      "virtual_entry": "@openc/docs/examples/report/main.p"
+    },
+    {
+      "args": [
+        "result.txt",
+        "commit"
+      ],
+      "cases": [
+        {
+          "args": [
+            "result.txt",
+            "commit"
+          ],
+          "expected_exit": 0,
+          "expected_files": [
+            {
+              "path": "result.txt",
+              "text": "Committed 世界🙂\n"
+            }
+          ],
+          "expected_stderr": "",
+          "expected_stdout": "committed; handle closed\n",
+          "id": "commit"
+        },
+        {
+          "args": [
+            "result.txt",
+            "cancel"
+          ],
+          "expected_exit": 0,
+          "expected_files": [
+            {
+              "path": "result.txt",
+              "text": "Recovered after cancellation\n"
+            }
+          ],
+          "expected_stderr": "",
+          "expected_stdout": "cancelled; handle closed; recovery written\n",
+          "id": "cancel-and-recover"
+        },
+        {
+          "absent_files": [
+            "missing-directory/result.txt"
+          ],
+          "args": [
+            "missing-directory/result.txt",
+            "commit"
+          ],
+          "expected_exit": 3,
+          "expected_stderr": "",
+          "expected_stdout": "write failed\n",
+          "id": "open-failure"
+        },
+        {
+          "absent_files": [
+            "must-not-exist.txt"
+          ],
+          "args": [
+            "must-not-exist.txt",
+            "typo"
+          ],
+          "expected_exit": 2,
+          "expected_stderr": "",
+          "expected_stdout": "mode must be commit or cancel\n",
+          "id": "bad-mode"
+        }
+      ],
+      "directory": "cleanup",
+      "entry_relative": "main.p",
+      "entry_relative_path": "main.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "committed; handle closed\n",
+      "files": [
+        {
+          "decoded_bytes": 1448,
+          "origin": "docs/sh29_examples/cleanup/main.p",
+          "relative_path": "main.p",
+          "sha256": "d34447a169e2b0c19ccee1fae1af402b98661d5ffbcdf01e5ecf02bcb3c2dfc1",
+          "virtual_path": "@openc/docs/examples/cleanup/main.p"
+        },
+        {
+          "decoded_bytes": 951,
+          "origin": "docs/sh29_examples/cleanup/openc.project.json",
+          "relative_path": "openc.project.json",
+          "sha256": "4cde10878437008e45d66a85b83bb8b66413d69d564c4a52c7ff6a6dfc4934fc",
+          "virtual_path": "@openc/docs/examples/cleanup/openc.project.json"
+        },
+        {
+          "decoded_bytes": 1030,
+          "origin": "docs/sh29_examples/cleanup/README.md",
+          "relative_path": "README.md",
+          "sha256": "880dcfd802c9f9e6ea999c09c8818a7d5553217f4dc376144600fe2001acb6aa",
+          "virtual_path": "@openc/docs/examples/cleanup/README.md"
+        }
+      ],
+      "id": "cleanup",
+      "mode": "native",
+      "project": "openc.project.json",
+      "resource_files": [
+        "main.p",
+        "openc.project.json",
+        "README.md"
+      ],
+      "run_timeout_seconds": 5,
+      "source": "main.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "Scope cleanup on success and early return",
+      "virtual_entry": "@openc/docs/examples/cleanup/main.p"
+    },
+    {
+      "args": [
+        "from 世界🙂"
+      ],
+      "cases": [
+        {
+          "args": [
+            "from 世界🙂"
+          ],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "Script 世界🙂\ntwice(21)=42\narguments=1\nfrom 世界🙂\n",
+          "id": "with-argument"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "Script 世界🙂\ntwice(21)=42\narguments=0\n",
+          "id": "without-argument"
+        }
+      ],
+      "directory": "script",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "Script 世界🙂\ntwice(21)=42\narguments=1\nfrom 世界🙂\n",
+      "files": [
+        {
+          "decoded_bytes": 333,
+          "origin": "docs/sh29_examples/script/task.p",
+          "relative_path": "task.p",
+          "sha256": "5dda094ee28931767e1d9297af779dc1c5bb6c56f91cc7431397e48a625abfa6",
+          "virtual_path": "@openc/docs/examples/script/task.p"
+        },
+        {
+          "decoded_bytes": 701,
+          "origin": "docs/sh29_examples/script/README.md",
+          "relative_path": "README.md",
+          "sha256": "0ce56f659c4eda0ba222e3aeecd8d4ffb5281005c065895660a161523f1e0cfd",
+          "virtual_path": "@openc/docs/examples/script/README.md"
+        }
+      ],
+      "id": "script",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 5,
+      "source": "task.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "A script with a function and program arguments",
+      "virtual_entry": "@openc/docs/examples/script/task.p"
+    },
+    {
+      "args": [],
+      "cases": [
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "42\n",
+          "id": "arithmetic"
+        }
+      ],
+      "directory": "eval",
+      "entry_relative": "expression.p",
+      "entry_relative_path": "expression.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "42\n",
+      "files": [
+        {
+          "decoded_bytes": 6,
+          "origin": "docs/sh29_examples/eval/expression.p",
+          "relative_path": "expression.p",
+          "sha256": "e4eddb200b2fc47b22b3fa5ab29c01b24063e5c21ea09fa78478d2cd5e9811c7",
+          "virtual_path": "@openc/docs/examples/eval/expression.p"
+        },
+        {
+          "decoded_bytes": 425,
+          "origin": "docs/sh29_examples/eval/README.md",
+          "relative_path": "README.md",
+          "sha256": "41b260d2614f75ffee06504e318d3c7892cd9930d2f732e500519a2e27c9f2b7",
+          "virtual_path": "@openc/docs/examples/eval/README.md"
+        }
+      ],
+      "id": "eval",
+      "mode": "eval",
+      "project": null,
+      "resource_files": [
+        "expression.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 5,
+      "source": "expression.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "Evaluate one expression without an executable",
+      "virtual_entry": "@openc/docs/examples/eval/expression.p"
+    },
+    {
+      "args": [],
+      "cases": [
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "window_result=0\n",
+          "id": "hidden-window"
+        }
+      ],
+      "directory": "window",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "window_result=0\n",
+      "files": [
+        {
+          "decoded_bytes": 3537,
+          "origin": "docs/sh29_examples/window/task.p",
+          "relative_path": "task.p",
+          "sha256": "aa788366dc0884bb83d3e0fffc69f4165a9e3b3c69c587b71f432dc2940cbfb6",
+          "virtual_path": "@openc/docs/examples/window/task.p"
+        },
+        {
+          "decoded_bytes": 1788,
+          "origin": "docs/sh29_examples/window/README.md",
+          "relative_path": "README.md",
+          "sha256": "8b6a9918c0b388ba7616bd152e6b8446992c60cb27b77324d18e490504bb30b7",
+          "virtual_path": "@openc/docs/examples/window/README.md"
+        }
+      ],
+      "id": "window",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 5,
+      "source": "task.p",
+      "subsystem": "window",
+      "target": "windows-x86_64",
+      "title": "A bounded Windows UI lifetime in script mode",
+      "virtual_entry": "@openc/docs/examples/window/task.p"
+    }
+  ],
+  "schema": "openc.sh29.examples_index.v1"
+}

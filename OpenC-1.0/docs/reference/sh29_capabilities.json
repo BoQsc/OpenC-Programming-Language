@@ -1,0 +1,1005 @@
+{
+  "authority": "docs/CAPABILITIES.md",
+  "modules": [
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.file",
+      "source_sha256": {
+        "system.file/source/file.p": "572210ebee0610831596934d55fde59b8ecbf02ee3e72d1a6205800f81f38d49"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.io",
+      "source_sha256": {
+        "system.io/source/io.p": "134d96408bac60b39c4ac56ec0690b50f44c5c499fb72b04a5e7e038055ac419"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.memory",
+      "source_sha256": {
+        "system.memory/source/memory.p": "1fc69c00a8a5ba10e42f8aace2539acd5aa34296943f5a661e8b765a44940433"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.path",
+      "source_sha256": {
+        "system.path/source/path.p": "801455cccc6f9f68c658a9c3b0fb83f2e7125e98fc80959f71da66483985335c"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.process",
+      "source_sha256": {
+        "system.process/source/process.p": "69f070a2478cac11f044d35a5bd0ffd08e1ad22cb5252ab959b2d1ca738a0b71"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.text",
+      "source_sha256": {
+        "system.text/source/text.p": "bb16d7baa1d01ca6396c93a8fdca7baf71d124499bba1a527eb7a4d457418ed7"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.com",
+      "source_sha256": {
+        "windows.com/source/com.p": "ceb8afccf5cdbdcb273d6d7b4fed4bf845337925fd6f222badb4b4ab770461c9"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.console",
+      "source_sha256": {
+        "windows.console/source/console.p": "f6d56d299106c6674fffa91f83112f55f0dc0ed0cf6f7fc1a5d9350b4effbfdc"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.file",
+      "source_sha256": {
+        "windows.file/source/file.p": "4470b9a682cd9c0668519f39041b016f6da9a7418c116ba310a1ebe11ecbfc05"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.foundation",
+      "source_sha256": {
+        "windows.foundation/source/foundation.p": "0aee33516b4f2cc12c374e9ed5169fa9595c54620758280492563c698cc1fcdf"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.graphics",
+      "source_sha256": {
+        "windows.graphics/source/graphics.p": "d6f145ec795cd472c1842b1b62718286d514475c6f4eb370cfe978a20efdeb1b"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.memory",
+      "source_sha256": {
+        "windows.memory/source/memory.p": "040e41199f4cdacb960fe1a06b24aa31e73f79ec58a5451a36f1aef4570399e8"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.network",
+      "source_sha256": {
+        "windows.network/source/network.p": "06cce7881d35b32ebc0058180c13ed4f7c8b04125927bd9e9eb7e89daf9f8215"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.process",
+      "source_sha256": {
+        "windows.process/source/process.p": "ef43b6b0d680144041599bb4ebbfd7ba1eb142af401ebb010d382214f12963f1"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.raw.file",
+      "source_sha256": {
+        "windows.raw/generated/windows.raw.file.p": "344c152102fc627ace936a5f752640f97f313821f52bcfa0635cf26ebe6dd534"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.raw.foundation",
+      "source_sha256": {
+        "windows.raw/generated/windows.raw.foundation.p": "bcee0f0dc80d92c5233e1bff1ae31db014803787772b58ea7a8440042fbd361d"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.raw.graphics",
+      "source_sha256": {
+        "windows.raw/generated/windows.raw.graphics.p": "3072613f060c8350eae6332db991a70e92a7c33a0614122a63056545aeab8d95"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.raw.memory",
+      "source_sha256": {
+        "windows.raw/generated/windows.raw.memory.p": "f050981dc31fe891af27cc073aef504f68a04725475acc37e222d40f0c9d96ad"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.raw.process",
+      "source_sha256": {
+        "windows.raw/generated/windows.raw.process.p": "21f5dd21893bb59a504f7179d30f4658e3f73dca11af805e64682a808e400d8b"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.raw.thread",
+      "source_sha256": {
+        "windows.raw/generated/windows.raw.thread.p": "179a46f0353e3da8713218a6507ec5a1d085d2692746b4fdf7e92efc3667dad6"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.raw.window",
+      "source_sha256": {
+        "windows.raw/generated/windows.raw.window.p": "5bc982e6ecb6b248bb8a7c7218726f66f55904b32d208c1a64299622907ef573"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.registry",
+      "source_sha256": {
+        "windows.registry/source/registry.p": "284f5fdec0ec6da7bf9f07f457707a96e63fa4fc1aa3e48d7b2aeeb6bffe73e2"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.resources",
+      "source_sha256": {
+        "windows.resources/source/resources.p": "bc1a876d8005b45eee43ed3e6538befdab15b0c16f9f3a6110ba91eea715704b"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.shell",
+      "source_sha256": {
+        "windows.shell/source/shell.p": "215388349f34c1373290dfeab7afe5216041fa614bf73b357d419f0c34f68363"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.thread",
+      "source_sha256": {
+        "windows.thread/source/thread.p": "5daab839a16f5aaa557ff78e23ada4f491261f5b2038240bf0952e128380c2f3"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.window",
+      "source_sha256": {
+        "windows.window/source/window.p": "d6dcc0586af4d708145521c75b42b03a43465c041909b05d40aa823ed86226d2"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "repository_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "windows.winrt",
+      "source_sha256": {
+        "windows.winrt/source/winrt.p": "93ca7c1b84de96a8813a1714fd45b540e2c8cd6f96197cb4c6d4741a2f130dcf"
+      },
+      "target": "windows-x86_64"
+    }
+  ],
+  "records": [
+    {
+      "evidence_links": [
+        "../release/SH19_COMPILER_CAPABLE_NATIVE_BACKEND_EVIDENCE.md"
+      ],
+      "fields": {
+        "Availability": "Released",
+        "Boundary / reference": "Windows x64 PE32+; generated executables run independently of OpenC. [Native backend](../release/SH19_COMPILER_CAPABLE_NATIVE_BACKEND_EVIDENCE.md)",
+        "Capability": "Ahead-of-time native executable compilation"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 22
+    },
+    {
+      "evidence_links": [
+        "REFERENCE.md#language"
+      ],
+      "fields": {
+        "Availability": "Released native language scope",
+        "Boundary / reference": "Exact semantics are in the [Core reference](REFERENCE.md#language). A language rule does not imply support in every evaluator mode.",
+        "Capability": "Core types, control flow, functions, overloads, aggregates, text, collections"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 23
+    },
+    {
+      "evidence_links": [
+        "../standard/core/OpenC_Core_Current.md"
+      ],
+      "fields": {
+        "Availability": "Released native language scope",
+        "Boundary / reference": "Check initialization and failure paths; unsafe does not transfer responsibility to the compiler. [Core rules](../standard/core/OpenC_Core_Current.md)",
+        "Capability": "Explicit status/out, ownership, borrowing, scope cleanup, unsafe boundaries"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 24
+    },
+    {
+      "evidence_links": [
+        "../tools/specs/PROJECT_AND_BUILD_CONTEXT_SPEC.md"
+      ],
+      "fields": {
+        "Availability": "Released",
+        "Boundary / reference": "Logical module identity comes from project context, not filenames. [Project context](../tools/specs/PROJECT_AND_BUILD_CONTEXT_SPEC.md)",
+        "Capability": "Multi-source, multi-module projects"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 25
+    },
+    {
+      "evidence_links": [
+        "WORKBENCH.md"
+      ],
+      "fields": {
+        "Availability": "Released",
+        "Boundary / reference": "Bounded evaluator; not an unrestricted substitute for native compilation. Mode and failure behavior are in [WORKBENCH](WORKBENCH.md).",
+        "Capability": "Scripting, expression evaluation, persistent REPL"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 26
+    },
+    {
+      "evidence_links": [],
+      "fields": {
+        "Availability": "Released",
+        "Boundary / reference": "Windows 10 1809+ or Windows 11; program terminal uses Windows ConPTY.",
+        "Capability": "Terminal editor and graphical workbench"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 27
+    },
+    {
+      "evidence_links": [],
+      "fields": {
+        "Availability": "Released",
+        "Boundary / reference": "`openc new`; the window starter is a small native message-box program, not a GUI framework.",
+        "Capability": "Console, script and window starter projects"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 28
+    },
+    {
+      "evidence_links": [
+        "REFERENCE.md#development-tools"
+      ],
+      "fields": {
+        "Availability": "Released",
+        "Boundary / reference": "Read [tool contracts](REFERENCE.md#development-tools) for project arguments and supported behavior.",
+        "Capability": "Check, format, project test/info, rule explanation, LSP"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 29
+    },
+    {
+      "evidence_links": [
+        "WORKBENCH.md#offline-reference-sh-29"
+      ],
+      "fields": {
+        "Availability": "SH-29 development binary",
+        "Boundary / reference": "`openc docs`; Reference/F1 opens a separate reader; the terminal view preserves the source buffer. [Workflow](WORKBENCH.md#offline-reference-sh-29)",
+        "Capability": "Full offline reference, API/diagnostic lookup, search and example export/open"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 30
+    },
+    {
+      "evidence_links": [],
+      "fields": {
+        "Availability": "Released",
+        "Boundary / reference": "Normal compilation uses the OpenC backend; D, C, Python, TinyCC, an external assembler and external linker are not required product dependencies. Optional historical tools remain in the repository.",
+        "Capability": "CRT-free backend and self-hosted compiler"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 31
+    },
+    {
+      "evidence_links": [
+        "../release/SH15_WINDOWS_X64_ABI_MACHINE_CODE_EVIDENCE.md",
+        "../standard/native/OpenC_Native_Current.md"
+      ],
+      "fields": {
+        "Availability": "Windows implementation and audits exist",
+        "Boundary / reference": "Separate from claiming every authored Native provider or target is qualified. [ABI evidence](../release/SH15_WINDOWS_X64_ABI_MACHINE_CODE_EVIDENCE.md), [Native contract](../standard/native/OpenC_Native_Current.md)",
+        "Capability": "Windows ABI / external binary interfaces"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 32
+    },
+    {
+      "evidence_links": [
+        "../standard_library/system.io/README.md"
+      ],
+      "fields": {
+        "Available operations": "Print text/primitives, line output, error output",
+        "Packaging / limits": "Embedded Hosted module; [contract](../standard_library/system.io/README.md)",
+        "Surface": "`system.io`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 38
+    },
+    {
+      "evidence_links": [
+        "../standard_library/system.file/README.md"
+      ],
+      "fields": {
+        "Available operations": "Open/read/write/flush/close files; UTF-8 and binary helpers",
+        "Packaging / limits": "Embedded Hosted module; [contract](../standard_library/system.file/README.md)",
+        "Surface": "`system.file`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 39
+    },
+    {
+      "evidence_links": [
+        "../standard_library/system.memory/README.md"
+      ],
+      "fields": {
+        "Available operations": "Owned byte allocation, cleanup, copy/move/clear",
+        "Packaging / limits": "Embedded Hosted module; [contract](../standard_library/system.memory/README.md)",
+        "Surface": "`system.memory`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 40
+    },
+    {
+      "evidence_links": [
+        "../standard_library/system.path/README.md"
+      ],
+      "fields": {
+        "Available operations": "Join, absolute-path test, lexical normalization",
+        "Packaging / limits": "Embedded Hosted module; normalization is lexical, not a filesystem canonicalization/security check. [Contract](../standard_library/system.path/README.md)",
+        "Surface": "`system.path`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 41
+    },
+    {
+      "evidence_links": [
+        "../standard_library/system.process/README.md"
+      ],
+      "fields": {
+        "Available operations": "Arguments, executable/current locations, child execution",
+        "Packaging / limits": "Embedded Hosted module; [contract](../standard_library/system.process/README.md)",
+        "Surface": "`system.process`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 42
+    },
+    {
+      "evidence_links": [
+        "../standard_library/system.text/README.md"
+      ],
+      "fields": {
+        "Available operations": "Unicode scalar and UTF-8 byte access, conversion, comparison",
+        "Packaging / limits": "Embedded Hosted module; [contract](../standard_library/system.text/README.md)",
+        "Surface": "`system.text`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 43
+    },
+    {
+      "evidence_links": [],
+      "fields": {
+        "Available operations": "Encoding/owned text support and basic window/message-box operations",
+        "Packaging / limits": "These two Windows sources are embedded. This is not a complete widget toolkit.",
+        "Surface": "`windows.foundation`, `windows.window`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 44
+    },
+    {
+      "evidence_links": [
+        "../standard_library/WINDOWS_MODULES.md"
+      ],
+      "fields": {
+        "Available operations": "Files, heaps, process/events, console, graphics, registry, shell, Winsock session/hostname",
+        "Packaging / limits": "Repository interfaces; arrange source-module registration for a consuming project. [Exact surface](../standard_library/WINDOWS_MODULES.md)",
+        "Surface": "Other friendly `windows.*` modules"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 45
+    },
+    {
+      "evidence_links": [],
+      "fields": {
+        "Available operations": "Explicit COM/WinRT lifetime and interface adapters",
+        "Packaging / limits": "Repository interfaces and Windows-specific contracts; not general first-class callbacks or a universal object runtime.",
+        "Surface": "`windows.com`, `windows.winrt`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 46
+    },
+    {
+      "evidence_links": [],
+      "fields": {
+        "Available operations": "Generated Windows metadata projection",
+        "Packaging / limits": "Low-level, separate from friendly wrappers; inventory is not a claim that every metadata record is directly callable.",
+        "Surface": "`windows.raw.*`"
+      },
+      "qualification_scope": "authored capability claim; not per-source execution evidence",
+      "source_line": 47
+    }
+  ],
+  "schema": "openc.sh29.capabilities.v1"
+}

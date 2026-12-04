@@ -1,0 +1,6902 @@
+{
+  "aliases": [
+    {
+      "anchor": "OPENC-ARITH-MINUS-001",
+      "byte_length": 147,
+      "byte_offset": 1582,
+      "id": "OPENC-ARITH-MINUS-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-ARITH-TYPE-001",
+      "byte_length": 212,
+      "byte_offset": 1370,
+      "id": "OPENC-ARITH-TYPE-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-ARRAY-COPY-001",
+      "byte_length": 164,
+      "byte_offset": 1030,
+      "id": "OPENC-ARRAY-COPY-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-ARRAY-DECL-001",
+      "byte_length": 164,
+      "byte_offset": 186,
+      "id": "OPENC-ARRAY-DECL-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-ARRAY-INDEX-001",
+      "byte_length": 217,
+      "byte_offset": 680,
+      "id": "OPENC-ARRAY-INDEX-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-ARRAY-INIT-001",
+      "byte_length": 330,
+      "byte_offset": 350,
+      "id": "OPENC-ARRAY-INIT-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-ARRAY-LENGTH-001",
+      "byte_length": 133,
+      "byte_offset": 897,
+      "id": "OPENC-ARRAY-LENGTH-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-ARRAY-NODECAY-001",
+      "byte_length": 228,
+      "byte_offset": 3120,
+      "id": "OPENC-ARRAY-NODECAY-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-ARRAY-TYPE-001",
+      "byte_length": 138,
+      "byte_offset": 6614,
+      "id": "OPENC-ARRAY-TYPE-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-ASSIGN-CONVERT-001",
+      "byte_length": 218,
+      "byte_offset": 2350,
+      "id": "OPENC-ASSIGN-CONVERT-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-ASSIGN-TARGET-001",
+      "byte_length": 196,
+      "byte_offset": 2154,
+      "id": "OPENC-ASSIGN-TARGET-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-BLOCK-BRACES-001",
+      "byte_length": 218,
+      "byte_offset": 169,
+      "id": "OPENC-BLOCK-BRACES-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-BOOL-SHORT-001",
+      "byte_length": 240,
+      "byte_offset": 1914,
+      "id": "OPENC-BOOL-SHORT-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-BORROW-LASTUSE-001",
+      "byte_length": 231,
+      "byte_offset": 1636,
+      "id": "OPENC-BORROW-LASTUSE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-BORROW-MANYREAD-001",
+      "byte_length": 216,
+      "byte_offset": 1207,
+      "id": "OPENC-BORROW-MANYREAD-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-BORROW-NOMOVE-001",
+      "byte_length": 201,
+      "byte_offset": 1867,
+      "id": "OPENC-BORROW-NOMOVE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-BORROW-ONEWRITE-001",
+      "byte_length": 213,
+      "byte_offset": 1423,
+      "id": "OPENC-BORROW-ONEWRITE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-BYTE-ARITH-001",
+      "byte_length": 197,
+      "byte_offset": 3348,
+      "id": "OPENC-BYTE-ARITH-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-BYTE-DISTINCT-001",
+      "byte_length": 306,
+      "byte_offset": 6029,
+      "id": "OPENC-BYTE-DISTINCT-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-CALL-COUNT-001",
+      "byte_length": 138,
+      "byte_offset": 450,
+      "id": "OPENC-CALL-COUNT-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-CALL-TYPE-001",
+      "byte_length": 214,
+      "byte_offset": 588,
+      "id": "OPENC-CALL-TYPE-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-CAST-EXACT-001",
+      "byte_length": 308,
+      "byte_offset": 4332,
+      "id": "OPENC-CAST-EXACT-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-CAST-UNCHECKED-INT-001",
+      "byte_length": 492,
+      "byte_offset": 1244,
+      "id": "OPENC-CAST-UNCHECKED-INT-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-CAST-UNCHECKED-LIMIT-001",
+      "byte_length": 443,
+      "byte_offset": 1736,
+      "id": "OPENC-CAST-UNCHECKED-LIMIT-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-ALL-001",
+      "byte_length": 472,
+      "byte_offset": 9703,
+      "id": "OPENC-CLEANUP-ALL-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-ARG-001",
+      "byte_length": 575,
+      "byte_offset": 2799,
+      "id": "OPENC-CLEANUP-ARG-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-CALLEE-001",
+      "byte_length": 350,
+      "byte_offset": 971,
+      "id": "OPENC-CLEANUP-CALLEE-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-CHECKFAIL-001",
+      "byte_length": 541,
+      "byte_offset": 6119,
+      "id": "OPENC-CLEANUP-CHECKFAIL-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-DESTROY-001",
+      "byte_length": 409,
+      "byte_offset": 3374,
+      "id": "OPENC-CLEANUP-DESTROY-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-DESTROY-RESERVE-001",
+      "byte_length": 403,
+      "byte_offset": 3783,
+      "id": "OPENC-CLEANUP-DESTROY-RESERVE-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-DESTROY-STORAGE-001",
+      "byte_length": 383,
+      "byte_offset": 4186,
+      "id": "OPENC-CLEANUP-DESTROY-STORAGE-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-FAILURE-001",
+      "byte_length": 521,
+      "byte_offset": 7729,
+      "id": "OPENC-CLEANUP-FAILURE-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-FINISH-001",
+      "byte_length": 457,
+      "byte_offset": 10601,
+      "id": "OPENC-CLEANUP-FINISH-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-LIFO-001",
+      "byte_length": 169,
+      "byte_offset": 4569,
+      "id": "OPENC-CLEANUP-LIFO-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-NESTED-001",
+      "byte_length": 233,
+      "byte_offset": 4738,
+      "id": "OPENC-CLEANUP-NESTED-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-NOCANCEL-001",
+      "byte_length": 378,
+      "byte_offset": 8250,
+      "id": "OPENC-CLEANUP-NOCANCEL-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-NOFALLIBLE-001",
+      "byte_length": 630,
+      "byte_offset": 7099,
+      "id": "OPENC-CLEANUP-NOFALLIBLE-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-ONCE-001",
+      "byte_length": 244,
+      "byte_offset": 4971,
+      "id": "OPENC-CLEANUP-ONCE-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-OUT-001",
+      "byte_length": 222,
+      "byte_offset": 2577,
+      "id": "OPENC-CLEANUP-OUT-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-OWN-001",
+      "byte_length": 440,
+      "byte_offset": 2137,
+      "id": "OPENC-CLEANUP-OWN-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-PRIMARY-001",
+      "byte_length": 426,
+      "byte_offset": 10175,
+      "id": "OPENC-CLEANUP-PRIMARY-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-REF-001",
+      "byte_length": 404,
+      "byte_offset": 1733,
+      "id": "OPENC-CLEANUP-REF-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-REGISTER-001",
+      "byte_length": 752,
+      "byte_offset": 219,
+      "id": "OPENC-CLEANUP-REGISTER-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-RETURN-001",
+      "byte_length": 500,
+      "byte_offset": 5619,
+      "id": "OPENC-CLEANUP-RETURN-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-SAFEWRAPPER-001",
+      "byte_length": 538,
+      "byte_offset": 9165,
+      "id": "OPENC-CLEANUP-SAFEWRAPPER-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-STATE-001",
+      "byte_length": 411,
+      "byte_offset": 11058,
+      "id": "OPENC-CLEANUP-STATE-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-STRUCTURED-001",
+      "byte_length": 404,
+      "byte_offset": 5215,
+      "id": "OPENC-CLEANUP-STRUCTURED-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-UNSAFEFAULT-001",
+      "byte_length": 439,
+      "byte_offset": 6660,
+      "id": "OPENC-CLEANUP-UNSAFEFAULT-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-VALUE-001",
+      "byte_length": 412,
+      "byte_offset": 1321,
+      "id": "OPENC-CLEANUP-VALUE-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-CLEANUP-VOID-001",
+      "byte_length": 537,
+      "byte_offset": 8628,
+      "id": "OPENC-CLEANUP-VOID-001",
+      "topic_id": "core.20"
+    },
+    {
+      "anchor": "OPENC-COND-BOOL-001",
+      "byte_length": 248,
+      "byte_offset": 544,
+      "id": "OPENC-COND-BOOL-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-CONST-ASSIGN-001",
+      "byte_length": 174,
+      "byte_offset": 1540,
+      "id": "OPENC-CONST-ASSIGN-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-CONST-CHECKFAIL-001",
+      "byte_length": 344,
+      "byte_offset": 8061,
+      "id": "OPENC-CONST-CHECKFAIL-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-CONST-EXPR-001",
+      "byte_length": 506,
+      "byte_offset": 7555,
+      "id": "OPENC-CONST-EXPR-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-CONST-INIT-001",
+      "byte_length": 167,
+      "byte_offset": 1373,
+      "id": "OPENC-CONST-INIT-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-CONSTRUCT-001",
+      "byte_length": 504,
+      "byte_offset": 782,
+      "id": "OPENC-CONSTRUCT-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-CONSTRUCT-DOUBLE-001",
+      "byte_length": 185,
+      "byte_offset": 2316,
+      "id": "OPENC-CONSTRUCT-DOUBLE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-CONSTRUCT-PLACEMENT-001",
+      "byte_length": 575,
+      "byte_offset": 1741,
+      "id": "OPENC-CONSTRUCT-PLACEMENT-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-CONSTRUCT-VALUE-001",
+      "byte_length": 455,
+      "byte_offset": 1286,
+      "id": "OPENC-CONSTRUCT-VALUE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-CONVERT-CAST-001",
+      "byte_length": 133,
+      "byte_offset": 8318,
+      "id": "OPENC-CONVERT-CAST-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-CONVERT-IMPLICIT-001",
+      "byte_length": 540,
+      "byte_offset": 7557,
+      "id": "OPENC-CONVERT-IMPLICIT-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-CONVERT-LOSSY-001",
+      "byte_length": 221,
+      "byte_offset": 8097,
+      "id": "OPENC-CONVERT-LOSSY-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-CONVERT-REINTERPRET-001",
+      "byte_length": 216,
+      "byte_offset": 8451,
+      "id": "OPENC-CONVERT-REINTERPRET-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-COPY-PLAIN-001",
+      "byte_length": 236,
+      "byte_offset": 429,
+      "id": "OPENC-COPY-PLAIN-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-DECL-ASSIGN-001",
+      "byte_length": 202,
+      "byte_offset": 454,
+      "id": "OPENC-DECL-ASSIGN-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-DECL-TYPEFIRST-001",
+      "byte_length": 196,
+      "byte_offset": 258,
+      "id": "OPENC-DECL-TYPEFIRST-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-DESTROY-001",
+      "byte_length": 348,
+      "byte_offset": 2501,
+      "id": "OPENC-DESTROY-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-DESTROY-BORROW-001",
+      "byte_length": 202,
+      "byte_offset": 2849,
+      "id": "OPENC-DESTROY-BORROW-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-DESTROY-USEAFTER-001",
+      "byte_length": 211,
+      "byte_offset": 3051,
+      "id": "OPENC-DESTROY-USEAFTER-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-DIAG-MACHINE-001",
+      "byte_length": 325,
+      "byte_offset": 1012,
+      "id": "OPENC-DIAG-MACHINE-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-DIAG-PHASE-001",
+      "byte_length": 309,
+      "byte_offset": 2211,
+      "id": "OPENC-DIAG-PHASE-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-DIAG-PRIMARY-001",
+      "byte_length": 388,
+      "byte_offset": 2905,
+      "id": "OPENC-DIAG-PRIMARY-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-DIAG-QUALITY-001",
+      "byte_length": 406,
+      "byte_offset": 606,
+      "id": "OPENC-DIAG-QUALITY-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-DIAG-SEVERITY-001",
+      "byte_length": 385,
+      "byte_offset": 2520,
+      "id": "OPENC-DIAG-SEVERITY-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-DIAG-SPAN-001",
+      "byte_length": 489,
+      "byte_offset": 1722,
+      "id": "OPENC-DIAG-SPAN-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-DIAG-STRUCTURE-001",
+      "byte_length": 375,
+      "byte_offset": 231,
+      "id": "OPENC-DIAG-STRUCTURE-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-DIAG-TRACE-001",
+      "byte_length": 385,
+      "byte_offset": 1337,
+      "id": "OPENC-DIAG-TRACE-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-ENUM-DISTINCT-001",
+      "byte_length": 157,
+      "byte_offset": 3889,
+      "id": "OPENC-ENUM-DISTINCT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-ENUM-DUPLICATE-001",
+      "byte_length": 356,
+      "byte_offset": 4416,
+      "id": "OPENC-ENUM-DUPLICATE-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-ENUM-IMPLICIT-001",
+      "byte_length": 297,
+      "byte_offset": 20355,
+      "id": "OPENC-ENUM-IMPLICIT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-ENUM-UNDERLYING-001",
+      "byte_length": 370,
+      "byte_offset": 4046,
+      "id": "OPENC-ENUM-UNDERLYING-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-EQUALITY-RESOURCE-001",
+      "byte_length": 185,
+      "byte_offset": 1729,
+      "id": "OPENC-EQUALITY-RESOURCE-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-ERROR-FATAL-001",
+      "byte_length": 356,
+      "byte_offset": 4654,
+      "id": "OPENC-ERROR-FATAL-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-ERROR-NOHIDDEN-001",
+      "byte_length": 190,
+      "byte_offset": 4464,
+      "id": "OPENC-ERROR-NOHIDDEN-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-EVAL-ARGMODE-001",
+      "byte_length": 425,
+      "byte_offset": 1368,
+      "id": "OPENC-EVAL-ARGMODE-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-ARRAYINIT-001",
+      "byte_length": 315,
+      "byte_offset": 3247,
+      "id": "OPENC-EVAL-ARRAYINIT-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-ASSIGN-001",
+      "byte_length": 335,
+      "byte_offset": 2490,
+      "id": "OPENC-EVAL-ASSIGN-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-BINARY-001",
+      "byte_length": 246,
+      "byte_offset": 1793,
+      "id": "OPENC-EVAL-BINARY-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-BREAK-001",
+      "byte_length": 281,
+      "byte_offset": 5024,
+      "id": "OPENC-EVAL-BREAK-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-CALL-001",
+      "byte_length": 195,
+      "byte_offset": 802,
+      "id": "OPENC-EVAL-CALL-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-CALLEE-001",
+      "byte_length": 371,
+      "byte_offset": 997,
+      "id": "OPENC-EVAL-CALLEE-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-COMPOUND-001",
+      "byte_length": 422,
+      "byte_offset": 2825,
+      "id": "OPENC-EVAL-COMPOUND-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-CONSTRUCT-001",
+      "byte_length": 370,
+      "byte_offset": 4215,
+      "id": "OPENC-EVAL-CONSTRUCT-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-DEFAULT-001",
+      "byte_length": 257,
+      "byte_offset": 3958,
+      "id": "OPENC-EVAL-DEFAULT-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-FULL-001",
+      "byte_length": 309,
+      "byte_offset": 221,
+      "id": "OPENC-EVAL-FULL-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-NOUNSPEC-001",
+      "byte_length": 272,
+      "byte_offset": 530,
+      "id": "OPENC-EVAL-NOUNSPEC-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-OBSERVABLE-001",
+      "byte_length": 334,
+      "byte_offset": 6102,
+      "id": "OPENC-EVAL-OBSERVABLE-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-RETURN-001",
+      "byte_length": 439,
+      "byte_offset": 4585,
+      "id": "OPENC-EVAL-RETURN-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-SCOPE-NESTED-001",
+      "byte_length": 394,
+      "byte_offset": 5708,
+      "id": "OPENC-EVAL-SCOPE-NESTED-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-SCOPE-REGISTER-001",
+      "byte_length": 403,
+      "byte_offset": 5305,
+      "id": "OPENC-EVAL-SCOPE-REGISTER-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-SHORT-001",
+      "byte_length": 247,
+      "byte_offset": 2039,
+      "id": "OPENC-EVAL-SHORT-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-STRUCTINIT-001",
+      "byte_length": 396,
+      "byte_offset": 3562,
+      "id": "OPENC-EVAL-STRUCTINIT-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EVAL-UNARY-001",
+      "byte_length": 204,
+      "byte_offset": 2286,
+      "id": "OPENC-EVAL-UNARY-001",
+      "topic_id": "core.17"
+    },
+    {
+      "anchor": "OPENC-EXPR-ORDER-001",
+      "byte_length": 281,
+      "byte_offset": 169,
+      "id": "OPENC-EXPR-ORDER-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-EXPR-PRECEDENCE-001",
+      "byte_length": 1169,
+      "byte_offset": 173,
+      "id": "OPENC-EXPR-PRECEDENCE-001",
+      "topic_id": "core.appendix-a-operator-precedence"
+    },
+    {
+      "anchor": "OPENC-EXTENSION-SAFETY-001",
+      "byte_length": 398,
+      "byte_offset": 6681,
+      "id": "OPENC-EXTENSION-SAFETY-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-FIELD-TYPE-001",
+      "byte_length": 439,
+      "byte_offset": 1629,
+      "id": "OPENC-FIELD-TYPE-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-FLOW-BORROW-001",
+      "byte_length": 281,
+      "byte_offset": 8006,
+      "id": "OPENC-FLOW-BORROW-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-BREAK-001",
+      "byte_length": 224,
+      "byte_offset": 2408,
+      "id": "OPENC-FLOW-BREAK-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-CONTINUE-001",
+      "byte_length": 260,
+      "byte_offset": 2148,
+      "id": "OPENC-FLOW-CONTINUE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-DESTROYED-001",
+      "byte_length": 280,
+      "byte_offset": 8287,
+      "id": "OPENC-FLOW-DESTROYED-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-DIAG-001",
+      "byte_length": 320,
+      "byte_offset": 8567,
+      "id": "OPENC-FLOW-DIAG-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-FOR-001",
+      "byte_length": 226,
+      "byte_offset": 1922,
+      "id": "OPENC-FLOW-FOR-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-IF-001",
+      "byte_length": 323,
+      "byte_offset": 786,
+      "id": "OPENC-FLOW-IF-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-IF-NOELSE-001",
+      "byte_length": 298,
+      "byte_offset": 1109,
+      "id": "OPENC-FLOW-IF-NOELSE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-MOVED-001",
+      "byte_length": 574,
+      "byte_offset": 7432,
+      "id": "OPENC-FLOW-MOVED-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OPTIONAL-001",
+      "byte_length": 211,
+      "byte_offset": 6682,
+      "id": "OPENC-FLOW-OPTIONAL-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OPTIONAL-ELSE-001",
+      "byte_length": 240,
+      "byte_offset": 6893,
+      "id": "OPENC-FLOW-OPTIONAL-ELSE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OPTIONAL-INVALIDATE-001",
+      "byte_length": 299,
+      "byte_offset": 7133,
+      "id": "OPENC-FLOW-OPTIONAL-INVALIDATE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OUT-COPY-001",
+      "byte_length": 371,
+      "byte_offset": 6311,
+      "id": "OPENC-FLOW-OUT-COPY-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OUT-FAILURE-001",
+      "byte_length": 381,
+      "byte_offset": 4398,
+      "id": "OPENC-FLOW-OUT-FAILURE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OUT-LOOP-001",
+      "byte_length": 454,
+      "byte_offset": 5432,
+      "id": "OPENC-FLOW-OUT-LOOP-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OUT-MERGE-001",
+      "byte_length": 653,
+      "byte_offset": 4779,
+      "id": "OPENC-FLOW-OUT-MERGE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OUT-PREDICATE-001",
+      "byte_length": 576,
+      "byte_offset": 3076,
+      "id": "OPENC-FLOW-OUT-PREDICATE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OUT-SUCCESS-001",
+      "byte_length": 335,
+      "byte_offset": 4063,
+      "id": "OPENC-FLOW-OUT-SUCCESS-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-OUT-TOKEN-001",
+      "byte_length": 444,
+      "byte_offset": 2632,
+      "id": "OPENC-FLOW-OUT-TOKEN-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-REACHABLE-001",
+      "byte_length": 352,
+      "byte_offset": 434,
+      "id": "OPENC-FLOW-REACHABLE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-STATE-001",
+      "byte_length": 253,
+      "byte_offset": 181,
+      "id": "OPENC-FLOW-STATE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-SWITCH-001",
+      "byte_length": 257,
+      "byte_offset": 1407,
+      "id": "OPENC-FLOW-SWITCH-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FLOW-WHILE-001",
+      "byte_length": 258,
+      "byte_offset": 1664,
+      "id": "OPENC-FLOW-WHILE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-FOR-EXECUTE-001",
+      "byte_length": 499,
+      "byte_offset": 4126,
+      "id": "OPENC-FOR-EXECUTE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-FOR-SCOPE-001",
+      "byte_length": 162,
+      "byte_offset": 792,
+      "id": "OPENC-FOR-SCOPE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-ARGORDER-001",
+      "byte_length": 338,
+      "byte_offset": 6521,
+      "id": "OPENC-FUNCTION-ARGORDER-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-DIRECT-001",
+      "byte_length": 196,
+      "byte_offset": 193,
+      "id": "OPENC-FUNCTION-DIRECT-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-OUTFAIL-001",
+      "byte_length": 552,
+      "byte_offset": 4990,
+      "id": "OPENC-FUNCTION-OUTFAIL-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-OUTRETURN-001",
+      "byte_length": 522,
+      "byte_offset": 5542,
+      "id": "OPENC-FUNCTION-OUTRETURN-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-OUTSUCCESS-001",
+      "byte_length": 375,
+      "byte_offset": 4615,
+      "id": "OPENC-FUNCTION-OUTSUCCESS-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-PARAM-001",
+      "byte_length": 201,
+      "byte_offset": 389,
+      "id": "OPENC-FUNCTION-PARAM-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-PATH-001",
+      "byte_length": 393,
+      "byte_offset": 2468,
+      "id": "OPENC-FUNCTION-PATH-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-RECURSION-001",
+      "byte_length": 336,
+      "byte_offset": 7324,
+      "id": "OPENC-FUNCTION-RECURSION-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-FUNCTION-UNSAFE-001",
+      "byte_length": 197,
+      "byte_offset": 4418,
+      "id": "OPENC-FUNCTION-UNSAFE-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-GLOBAL-CONST-001",
+      "byte_length": 429,
+      "byte_offset": 2386,
+      "id": "OPENC-GLOBAL-CONST-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-GLOBAL-MUTABLE-001",
+      "byte_length": 360,
+      "byte_offset": 2815,
+      "id": "OPENC-GLOBAL-MUTABLE-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-GRAMMAR-AUTHORITY-001",
+      "byte_length": 387,
+      "byte_offset": 3293,
+      "id": "OPENC-GRAMMAR-AUTHORITY-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-GRAMMAR-COVERAGE-001",
+      "byte_length": 374,
+      "byte_offset": 3680,
+      "id": "OPENC-GRAMMAR-COVERAGE-001",
+      "topic_id": "core.16"
+    },
+    {
+      "anchor": "OPENC-IF-EXECUTE-001",
+      "byte_length": 307,
+      "byte_offset": 3465,
+      "id": "OPENC-IF-EXECUTE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-INDEX-SAFE-001",
+      "byte_length": 158,
+      "byte_offset": 989,
+      "id": "OPENC-INDEX-SAFE-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-INIT-BEFOREUSE-001",
+      "byte_length": 186,
+      "byte_offset": 656,
+      "id": "OPENC-INIT-BEFOREUSE-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-INIT-LOOP-001",
+      "byte_length": 252,
+      "byte_offset": 5804,
+      "id": "OPENC-INIT-LOOP-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-INIT-NOZERO-001",
+      "byte_length": 235,
+      "byte_offset": 1138,
+      "id": "OPENC-INIT-NOZERO-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-INIT-PATH-001",
+      "byte_length": 296,
+      "byte_offset": 842,
+      "id": "OPENC-INIT-PATH-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-LEX-COMMENT-001",
+      "byte_length": 397,
+      "byte_offset": 1350,
+      "id": "OPENC-LEX-COMMENT-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-LEX-IDENT-001",
+      "byte_length": 509,
+      "byte_offset": 121,
+      "id": "OPENC-LEX-IDENT-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LEX-MAXIMAL-001",
+      "byte_length": 515,
+      "byte_offset": 1472,
+      "id": "OPENC-LEX-MAXIMAL-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LEX-TYPEQUALIFIER-001",
+      "byte_length": 448,
+      "byte_offset": 1024,
+      "id": "OPENC-LEX-TYPEQUALIFIER-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LEX-TYPEWORD-001",
+      "byte_length": 394,
+      "byte_offset": 630,
+      "id": "OPENC-LEX-TYPEWORD-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LEX-WORDCLASS-001",
+      "byte_length": 708,
+      "byte_offset": 1987,
+      "id": "OPENC-LEX-WORDCLASS-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LIFETIME-ACTIVE-001",
+      "byte_length": 226,
+      "byte_offset": 203,
+      "id": "OPENC-LIFETIME-ACTIVE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-LIFETIME-RETURNLOCAL-001",
+      "byte_length": 218,
+      "byte_offset": 2068,
+      "id": "OPENC-LIFETIME-RETURNLOCAL-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-LIFETIME-SLICE-001",
+      "byte_length": 201,
+      "byte_offset": 2286,
+      "id": "OPENC-LIFETIME-SLICE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-LITERAL-FLOATDEFAULT-001",
+      "byte_length": 350,
+      "byte_offset": 4033,
+      "id": "OPENC-LITERAL-FLOATDEFAULT-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LITERAL-INTEGER-001",
+      "byte_length": 236,
+      "byte_offset": 2695,
+      "id": "OPENC-LITERAL-INTEGER-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LITERAL-NOSUFFIX-001",
+      "byte_length": 299,
+      "byte_offset": 4383,
+      "id": "OPENC-LITERAL-NOSUFFIX-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LITERAL-RANGE-001",
+      "byte_length": 237,
+      "byte_offset": 2931,
+      "id": "OPENC-LITERAL-RANGE-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LITERAL-SEPARATOR-001",
+      "byte_length": 382,
+      "byte_offset": 3651,
+      "id": "OPENC-LITERAL-SEPARATOR-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LITERAL-TEXT-001",
+      "byte_length": 483,
+      "byte_offset": 3168,
+      "id": "OPENC-LITERAL-TEXT-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LITERAL-UNICODE-001",
+      "byte_length": 296,
+      "byte_offset": 4682,
+      "id": "OPENC-LITERAL-UNICODE-001",
+      "topic_id": "core.03"
+    },
+    {
+      "anchor": "OPENC-LOOP-CONTEXT-001",
+      "byte_length": 353,
+      "byte_offset": 3112,
+      "id": "OPENC-LOOP-CONTEXT-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-MEMBER-UNKNOWN-001",
+      "byte_length": 187,
+      "byte_offset": 802,
+      "id": "OPENC-MEMBER-UNKNOWN-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-MODULE-AMBIGUOUS-001",
+      "byte_length": 328,
+      "byte_offset": 1109,
+      "id": "OPENC-MODULE-AMBIGUOUS-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-API-001",
+      "byte_length": 323,
+      "byte_offset": 5129,
+      "id": "OPENC-MODULE-API-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-CONSTCYCLE-001",
+      "byte_length": 315,
+      "byte_offset": 4814,
+      "id": "OPENC-MODULE-CONSTCYCLE-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-CYCLE-001",
+      "byte_length": 318,
+      "byte_offset": 1802,
+      "id": "OPENC-MODULE-CYCLE-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-DUPLICATE-001",
+      "byte_length": 354,
+      "byte_offset": 2533,
+      "id": "OPENC-MODULE-DUPLICATE-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-EXPORT-001",
+      "byte_length": 186,
+      "byte_offset": 1616,
+      "id": "OPENC-MODULE-EXPORT-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-FULLIMPORT-001",
+      "byte_length": 283,
+      "byte_offset": 3224,
+      "id": "OPENC-MODULE-FULLIMPORT-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-IDENTITY-001",
+      "byte_length": 391,
+      "byte_offset": 187,
+      "id": "OPENC-MODULE-IDENTITY-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-IMPORT-001",
+      "byte_length": 331,
+      "byte_offset": 578,
+      "id": "OPENC-MODULE-IMPORT-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-IMPORTIDEMPOTENT-001",
+      "byte_length": 265,
+      "byte_offset": 3507,
+      "id": "OPENC-MODULE-IMPORTIDEMPOTENT-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-IMPORTLOCAL-001",
+      "byte_length": 337,
+      "byte_offset": 2887,
+      "id": "OPENC-MODULE-IMPORTLOCAL-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-MAPPING-001",
+      "byte_length": 327,
+      "byte_offset": 4487,
+      "id": "OPENC-MODULE-MAPPING-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-MULTISOURCE-001",
+      "byte_length": 413,
+      "byte_offset": 2120,
+      "id": "OPENC-MODULE-MULTISOURCE-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-NOREEXPORT-001",
+      "byte_length": 310,
+      "byte_offset": 4177,
+      "id": "OPENC-MODULE-NOREEXPORT-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-ORDER-001",
+      "byte_length": 405,
+      "byte_offset": 3772,
+      "id": "OPENC-MODULE-ORDER-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-PRIVATE-001",
+      "byte_length": 179,
+      "byte_offset": 1437,
+      "id": "OPENC-MODULE-PRIVATE-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-MODULE-SHORT-001",
+      "byte_length": 200,
+      "byte_offset": 909,
+      "id": "OPENC-MODULE-SHORT-001",
+      "topic_id": "core.04"
+    },
+    {
+      "anchor": "OPENC-NAME-UNKNOWN-001",
+      "byte_length": 209,
+      "byte_offset": 5595,
+      "id": "OPENC-NAME-UNKNOWN-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-NUM-ADD-001",
+      "byte_length": 377,
+      "byte_offset": 2132,
+      "id": "OPENC-NUM-ADD-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-AUTHORITY-001",
+      "byte_length": 295,
+      "byte_offset": 8834,
+      "id": "OPENC-NUM-AUTHORITY-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-BITWISE-001",
+      "byte_length": 234,
+      "byte_offset": 3485,
+      "id": "OPENC-NUM-BITWISE-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-BYTE8-001",
+      "byte_length": 206,
+      "byte_offset": 603,
+      "id": "OPENC-NUM-BYTE8-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-CAST-FLOAT-001",
+      "byte_length": 280,
+      "byte_offset": 6669,
+      "id": "OPENC-NUM-CAST-FLOAT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-CAST-FLOATINT-001",
+      "byte_length": 283,
+      "byte_offset": 6143,
+      "id": "OPENC-NUM-CAST-FLOATINT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-CAST-INT-001",
+      "byte_length": 241,
+      "byte_offset": 5902,
+      "id": "OPENC-NUM-CAST-INT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-CAST-INTFLOAT-001",
+      "byte_length": 243,
+      "byte_offset": 6426,
+      "id": "OPENC-NUM-CAST-INTFLOAT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-COMPOUND-001",
+      "byte_length": 338,
+      "byte_offset": 9129,
+      "id": "OPENC-NUM-COMPOUND-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-CONST-001",
+      "byte_length": 255,
+      "byte_offset": 8579,
+      "id": "OPENC-NUM-CONST-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-DIV-001",
+      "byte_length": 201,
+      "byte_offset": 2509,
+      "id": "OPENC-NUM-DIV-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-DIV-MIN-001",
+      "byte_length": 253,
+      "byte_offset": 2892,
+      "id": "OPENC-NUM-DIV-MIN-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-DIVZERO-001",
+      "byte_length": 340,
+      "byte_offset": 3145,
+      "id": "OPENC-NUM-DIVZERO-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-FLOAT-CONST-001",
+      "byte_length": 408,
+      "byte_offset": 9467,
+      "id": "OPENC-NUM-FLOAT-CONST-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-FLOAT-DIVZERO-001",
+      "byte_length": 322,
+      "byte_offset": 8083,
+      "id": "OPENC-NUM-FLOAT-DIVZERO-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-FLOAT-FORMAT-001",
+      "byte_length": 186,
+      "byte_offset": 7329,
+      "id": "OPENC-NUM-FLOAT-FORMAT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-FLOAT-NONFINITE-001",
+      "byte_length": 279,
+      "byte_offset": 7804,
+      "id": "OPENC-NUM-FLOAT-NONFINITE-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-FLOAT-ORDER-001",
+      "byte_length": 174,
+      "byte_offset": 8405,
+      "id": "OPENC-NUM-FLOAT-ORDER-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-FLOAT-ROUND-001",
+      "byte_length": 289,
+      "byte_offset": 7515,
+      "id": "OPENC-NUM-FLOAT-ROUND-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-INTRINSIC-001",
+      "byte_length": 468,
+      "byte_offset": 5434,
+      "id": "OPENC-NUM-INTRINSIC-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-LITERAL-CONTEXT-001",
+      "byte_length": 233,
+      "byte_offset": 1102,
+      "id": "OPENC-NUM-LITERAL-CONTEXT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-LITERAL-DEFAULT-001",
+      "byte_length": 467,
+      "byte_offset": 1335,
+      "id": "OPENC-NUM-LITERAL-DEFAULT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-LITERAL-NEGATIVE-001",
+      "byte_length": 330,
+      "byte_offset": 1802,
+      "id": "OPENC-NUM-LITERAL-NEGATIVE-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-MACHINE-001",
+      "byte_length": 293,
+      "byte_offset": 809,
+      "id": "OPENC-NUM-MACHINE-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-REM-001",
+      "byte_length": 182,
+      "byte_offset": 2710,
+      "id": "OPENC-NUM-REM-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-SATURATE-001",
+      "byte_length": 453,
+      "byte_offset": 4981,
+      "id": "OPENC-NUM-SATURATE-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-SHIFT-001",
+      "byte_length": 297,
+      "byte_offset": 3719,
+      "id": "OPENC-NUM-SHIFT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-SHIFTLEFT-001",
+      "byte_length": 369,
+      "byte_offset": 4167,
+      "id": "OPENC-NUM-SHIFTLEFT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-SHIFTRIGHT-001",
+      "byte_length": 151,
+      "byte_offset": 4016,
+      "id": "OPENC-NUM-SHIFTRIGHT-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-TWOS-001",
+      "byte_length": 239,
+      "byte_offset": 157,
+      "id": "OPENC-NUM-TWOS-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-UNCHECKEDCAST-001",
+      "byte_length": 380,
+      "byte_offset": 6949,
+      "id": "OPENC-NUM-UNCHECKEDCAST-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-UNSIGNED-001",
+      "byte_length": 207,
+      "byte_offset": 396,
+      "id": "OPENC-NUM-UNSIGNED-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-NUM-WRAP-001",
+      "byte_length": 445,
+      "byte_offset": 4536,
+      "id": "OPENC-NUM-WRAP-001",
+      "topic_id": "core.19"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-ASSIGN-001",
+      "byte_length": 358,
+      "byte_offset": 9180,
+      "id": "OPENC-OPTIONAL-ASSIGN-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-CHECK-001",
+      "byte_length": 206,
+      "byte_offset": 5904,
+      "id": "OPENC-OPTIONAL-CHECK-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-COPY-001",
+      "byte_length": 344,
+      "byte_offset": 8434,
+      "id": "OPENC-OPTIONAL-COPY-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-EXPLICIT-001",
+      "byte_length": 291,
+      "byte_offset": 5613,
+      "id": "OPENC-OPTIONAL-EXPLICIT-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-NESTED-001",
+      "byte_length": 282,
+      "byte_offset": 9538,
+      "id": "OPENC-OPTIONAL-NESTED-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-NOBORROW-001",
+      "byte_length": 354,
+      "byte_offset": 6260,
+      "id": "OPENC-OPTIONAL-NOBORROW-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-NONE-001",
+      "byte_length": 132,
+      "byte_offset": 255,
+      "id": "OPENC-OPTIONAL-NONE-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-NOSHORTHAND-001",
+      "byte_length": 150,
+      "byte_offset": 6110,
+      "id": "OPENC-OPTIONAL-NOSHORTHAND-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-PRESENT-001",
+      "byte_length": 323,
+      "byte_offset": 387,
+      "id": "OPENC-OPTIONAL-PRESENT-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-PRESENT-READONLY-001",
+      "byte_length": 402,
+      "byte_offset": 8778,
+      "id": "OPENC-OPTIONAL-PRESENT-READONLY-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OPTIONAL-VALUE-001",
+      "byte_length": 390,
+      "byte_offset": 710,
+      "id": "OPENC-OPTIONAL-VALUE-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OUT-ALIAS-001",
+      "byte_length": 381,
+      "byte_offset": 6501,
+      "id": "OPENC-OUT-ALIAS-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-OUT-CALL-001",
+      "byte_length": 445,
+      "byte_offset": 3245,
+      "id": "OPENC-OUT-CALL-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OUT-COMMIT-001",
+      "byte_length": 301,
+      "byte_offset": 6648,
+      "id": "OPENC-OUT-COMMIT-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OUT-FORWARD-001",
+      "byte_length": 457,
+      "byte_offset": 6064,
+      "id": "OPENC-OUT-FORWARD-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OUT-MODE-001",
+      "byte_length": 320,
+      "byte_offset": 5275,
+      "id": "OPENC-OUT-MODE-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-OUT-NOPARTIAL-001",
+      "byte_length": 443,
+      "byte_offset": 6205,
+      "id": "OPENC-OUT-NOPARTIAL-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OUT-NOREAD-001",
+      "byte_length": 361,
+      "byte_offset": 6882,
+      "id": "OPENC-OUT-NOREAD-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-OUT-OWN-001",
+      "byte_length": 384,
+      "byte_offset": 2861,
+      "id": "OPENC-OUT-OWN-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OUT-OWNCOMMIT-001",
+      "byte_length": 423,
+      "byte_offset": 6949,
+      "id": "OPENC-OUT-OWNCOMMIT-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OUT-OWNFAIL-001",
+      "byte_length": 414,
+      "byte_offset": 8020,
+      "id": "OPENC-OUT-OWNFAIL-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OUT-OWNFLOW-001",
+      "byte_length": 442,
+      "byte_offset": 3712,
+      "id": "OPENC-OUT-OWNFLOW-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OUT-OWNTAIL-001",
+      "byte_length": 648,
+      "byte_offset": 7372,
+      "id": "OPENC-OUT-OWNTAIL-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OUT-PENDINGUSE-001",
+      "byte_length": 411,
+      "byte_offset": 3652,
+      "id": "OPENC-OUT-PENDINGUSE-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-OUT-PROOF-LOST-001",
+      "byte_length": 425,
+      "byte_offset": 5886,
+      "id": "OPENC-OUT-PROOF-LOST-001",
+      "topic_id": "core.18"
+    },
+    {
+      "anchor": "OPENC-OUT-REASSIGN-001",
+      "byte_length": 312,
+      "byte_offset": 7243,
+      "id": "OPENC-OUT-REASSIGN-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-OUT-RESULTBIND-001",
+      "byte_length": 407,
+      "byte_offset": 3690,
+      "id": "OPENC-OUT-RESULTBIND-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OUT-STATUSONLY-001",
+      "byte_length": 310,
+      "byte_offset": 4154,
+      "id": "OPENC-OUT-STATUSONLY-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-OUT-TARGET-001",
+      "byte_length": 445,
+      "byte_offset": 6056,
+      "id": "OPENC-OUT-TARGET-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-OVERLOAD-AMBIGUOUS-001",
+      "byte_length": 287,
+      "byte_offset": 590,
+      "id": "OPENC-OVERLOAD-AMBIGUOUS-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OVERLOAD-CONVERSIONS-001",
+      "byte_length": 465,
+      "byte_offset": 6859,
+      "id": "OPENC-OVERLOAD-CONVERSIONS-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OVERLOAD-EXACT-001",
+      "byte_length": 400,
+      "byte_offset": 877,
+      "id": "OPENC-OVERLOAD-EXACT-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OVERLOAD-MODE-001",
+      "byte_length": 414,
+      "byte_offset": 2054,
+      "id": "OPENC-OVERLOAD-MODE-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OVERLOAD-NORANK-001",
+      "byte_length": 499,
+      "byte_offset": 1277,
+      "id": "OPENC-OVERLOAD-NORANK-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OVERLOAD-RETURN-001",
+      "byte_length": 278,
+      "byte_offset": 1776,
+      "id": "OPENC-OVERLOAD-RETURN-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OWN-CALL-001",
+      "byte_length": 321,
+      "byte_offset": 4097,
+      "id": "OPENC-OWN-CALL-001",
+      "topic_id": "core.09"
+    },
+    {
+      "anchor": "OPENC-OWN-CHECKEDGE-001",
+      "byte_length": 579,
+      "byte_offset": 4469,
+      "id": "OPENC-OWN-CHECKEDGE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-CONSUME-ARG-001",
+      "byte_length": 479,
+      "byte_offset": 3990,
+      "id": "OPENC-OWN-CONSUME-ARG-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-EXIT-001",
+      "byte_length": 454,
+      "byte_offset": 5048,
+      "id": "OPENC-OWN-EXIT-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-MODE-001",
+      "byte_length": 428,
+      "byte_offset": 4847,
+      "id": "OPENC-OWN-MODE-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-OWN-PRODUCE-001",
+      "byte_length": 437,
+      "byte_offset": 3553,
+      "id": "OPENC-OWN-PRODUCE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-PRODUCER-PLACEMENT-001",
+      "byte_length": 438,
+      "byte_offset": 5502,
+      "id": "OPENC-OWN-PRODUCER-PLACEMENT-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-RETURN-001",
+      "byte_length": 570,
+      "byte_offset": 2983,
+      "id": "OPENC-OWN-RETURN-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-SCOPE-001",
+      "byte_length": 496,
+      "byte_offset": 2487,
+      "id": "OPENC-OWN-SCOPE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-SCOPE-BORROW-001",
+      "byte_length": 425,
+      "byte_offset": 7488,
+      "id": "OPENC-OWN-SCOPE-BORROW-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-SCOPE-RESERVE-001",
+      "byte_length": 552,
+      "byte_offset": 6936,
+      "id": "OPENC-OWN-SCOPE-RESERVE-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-OWN-USEAFTER-001",
+      "byte_length": 542,
+      "byte_offset": 665,
+      "id": "OPENC-OWN-USEAFTER-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-PARAM-OUT-001",
+      "byte_length": 395,
+      "byte_offset": 4023,
+      "id": "OPENC-PARAM-OUT-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-PARAM-OUTTYPE-001",
+      "byte_length": 449,
+      "byte_offset": 3175,
+      "id": "OPENC-PARAM-OUTTYPE-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-PARAM-OWN-001",
+      "byte_length": 255,
+      "byte_offset": 4418,
+      "id": "OPENC-PARAM-OWN-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-PARAM-OWNTYPE-001",
+      "byte_length": 399,
+      "byte_offset": 3624,
+      "id": "OPENC-PARAM-OWNTYPE-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-PARAM-REF-001",
+      "byte_length": 174,
+      "byte_offset": 4673,
+      "id": "OPENC-PARAM-REF-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-PORTABILITY-PLAIN-001",
+      "byte_length": 289,
+      "byte_offset": 7994,
+      "id": "OPENC-PORTABILITY-PLAIN-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-PTR-ADDRESS-001",
+      "byte_length": 622,
+      "byte_offset": 2568,
+      "id": "OPENC-PTR-ADDRESS-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-PTR-ADDRESSABLE-001",
+      "byte_length": 543,
+      "byte_offset": 3190,
+      "id": "OPENC-PTR-ADDRESSABLE-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-PTR-ALIGN-001",
+      "byte_length": 352,
+      "byte_offset": 4611,
+      "id": "OPENC-PTR-ALIGN-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-ARITH-001",
+      "byte_length": 185,
+      "byte_offset": 3877,
+      "id": "OPENC-PTR-ARITH-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-PTR-BASE-001",
+      "byte_length": 366,
+      "byte_offset": 8798,
+      "id": "OPENC-PTR-BASE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-BINDING-MUTABLE-001",
+      "byte_length": 410,
+      "byte_offset": 8016,
+      "id": "OPENC-PTR-BINDING-MUTABLE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-BYTE-001",
+      "byte_length": 497,
+      "byte_offset": 5348,
+      "id": "OPENC-PTR-BYTE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-BYTEWRITE-001",
+      "byte_length": 607,
+      "byte_offset": 5845,
+      "id": "OPENC-PTR-BYTEWRITE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-COMPARE-001",
+      "byte_length": 454,
+      "byte_offset": 4640,
+      "id": "OPENC-PTR-COMPARE-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-PTR-CONST-001",
+      "byte_length": 304,
+      "byte_offset": 7712,
+      "id": "OPENC-PTR-CONST-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-CONSTVIEW-001",
+      "byte_length": 373,
+      "byte_offset": 5240,
+      "id": "OPENC-PTR-CONSTVIEW-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-PTR-CROSSALLOC-001",
+      "byte_length": 434,
+      "byte_offset": 7278,
+      "id": "OPENC-PTR-CROSSALLOC-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-DEREF-001",
+      "byte_length": 144,
+      "byte_offset": 3733,
+      "id": "OPENC-PTR-DEREF-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-PTR-DEREF-RANGE-001",
+      "byte_length": 331,
+      "byte_offset": 9164,
+      "id": "OPENC-PTR-DEREF-RANGE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-DERIVED-NONOWNING-001",
+      "byte_length": 437,
+      "byte_offset": 6452,
+      "id": "OPENC-PTR-DERIVED-NONOWNING-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-INVALIDATE-001",
+      "byte_length": 373,
+      "byte_offset": 9495,
+      "id": "OPENC-PTR-INVALIDATE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-LIFETIME-001",
+      "byte_length": 385,
+      "byte_offset": 4963,
+      "id": "OPENC-PTR-LIFETIME-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-NOLENGTH-001",
+      "byte_length": 303,
+      "byte_offset": 4308,
+      "id": "OPENC-PTR-NOLENGTH-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-NULL-001",
+      "byte_length": 270,
+      "byte_offset": 4062,
+      "id": "OPENC-PTR-NULL-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-PTR-ONEPAST-001",
+      "byte_length": 389,
+      "byte_offset": 6889,
+      "id": "OPENC-PTR-ONEPAST-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-OWNCONTAIN-001",
+      "byte_length": 474,
+      "byte_offset": 6462,
+      "id": "OPENC-PTR-OWNCONTAIN-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-PTR-OWNCOPY-001",
+      "byte_length": 522,
+      "byte_offset": 5940,
+      "id": "OPENC-PTR-OWNCOPY-001",
+      "topic_id": "core.13"
+    },
+    {
+      "anchor": "OPENC-PTR-PROVENANCE-001",
+      "byte_length": 372,
+      "byte_offset": 8426,
+      "id": "OPENC-PTR-PROVENANCE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-SUBTRACT-001",
+      "byte_length": 365,
+      "byte_offset": 9868,
+      "id": "OPENC-PTR-SUBTRACT-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-PTR-SYMBOL-001",
+      "byte_length": 140,
+      "byte_offset": 4727,
+      "id": "OPENC-PTR-SYMBOL-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-PTR-TYPE-001",
+      "byte_length": 270,
+      "byte_offset": 4457,
+      "id": "OPENC-PTR-TYPE-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REF-ASSIGN-001",
+      "byte_length": 392,
+      "byte_offset": 3731,
+      "id": "OPENC-REF-ASSIGN-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REF-CONSTVIEW-001",
+      "byte_length": 373,
+      "byte_offset": 4867,
+      "id": "OPENC-REF-CONSTVIEW-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REF-INIT-001",
+      "byte_length": 336,
+      "byte_offset": 3129,
+      "id": "OPENC-REF-INIT-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REF-NOREBIND-001",
+      "byte_length": 266,
+      "byte_offset": 3465,
+      "id": "OPENC-REF-NOREBIND-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REF-READ-001",
+      "byte_length": 123,
+      "byte_offset": 2847,
+      "id": "OPENC-REF-READ-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REF-RESOURCEASSIGN-001",
+      "byte_length": 334,
+      "byte_offset": 4123,
+      "id": "OPENC-REF-RESOURCEASSIGN-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REF-SYMBOL-001",
+      "byte_length": 159,
+      "byte_offset": 2970,
+      "id": "OPENC-REF-SYMBOL-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REF-TYPE-001",
+      "byte_length": 218,
+      "byte_offset": 2629,
+      "id": "OPENC-REF-TYPE-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-REINTERPRET-NOLIFETIME-001",
+      "byte_length": 310,
+      "byte_offset": 3405,
+      "id": "OPENC-REINTERPRET-NOLIFETIME-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-REINTERPRET-PTR-001",
+      "byte_length": 475,
+      "byte_offset": 2930,
+      "id": "OPENC-REINTERPRET-PTR-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-REINTERPRET-SIZE-001",
+      "byte_length": 234,
+      "byte_offset": 2696,
+      "id": "OPENC-REINTERPRET-SIZE-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-REINTERPRET-VALUE-001",
+      "byte_length": 517,
+      "byte_offset": 2179,
+      "id": "OPENC-REINTERPRET-VALUE-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-CONSUMER-RETURN-001",
+      "byte_length": 742,
+      "byte_offset": 18354,
+      "id": "OPENC-RESOURCE-CONSUMER-RETURN-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-COPY-001",
+      "byte_length": 231,
+      "byte_offset": 6413,
+      "id": "OPENC-RESOURCE-COPY-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-DECL-001",
+      "byte_length": 291,
+      "byte_offset": 550,
+      "id": "OPENC-RESOURCE-DECL-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-DESTROY-001",
+      "byte_length": 744,
+      "byte_offset": 6644,
+      "id": "OPENC-RESOURCE-DESTROY-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-DISMANTLE-001",
+      "byte_length": 582,
+      "byte_offset": 17335,
+      "id": "OPENC-RESOURCE-DISMANTLE-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-FIELD-001",
+      "byte_length": 759,
+      "byte_offset": 9375,
+      "id": "OPENC-RESOURCE-FIELD-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-FIELD-ASSIGN-001",
+      "byte_length": 400,
+      "byte_offset": 16407,
+      "id": "OPENC-RESOURCE-FIELD-ASSIGN-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-FIELD-CONSUME-001",
+      "byte_length": 528,
+      "byte_offset": 16807,
+      "id": "OPENC-RESOURCE-FIELD-CONSUME-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-FIELD-DEFAULT-001",
+      "byte_length": 551,
+      "byte_offset": 10530,
+      "id": "OPENC-RESOURCE-FIELD-DEFAULT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-FIELD-ONCE-001",
+      "byte_length": 437,
+      "byte_offset": 17917,
+      "id": "OPENC-RESOURCE-FIELD-ONCE-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-FIELD-OWNPTR-001",
+      "byte_length": 396,
+      "byte_offset": 10134,
+      "id": "OPENC-RESOURCE-FIELD-OWNPTR-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-FIELD-VIEW-001",
+      "byte_length": 462,
+      "byte_offset": 15945,
+      "id": "OPENC-RESOURCE-FIELD-VIEW-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-INIT-001",
+      "byte_length": 489,
+      "byte_offset": 11081,
+      "id": "OPENC-RESOURCE-INIT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-INIT-COMMIT-001",
+      "byte_length": 643,
+      "byte_offset": 13485,
+      "id": "OPENC-RESOURCE-INIT-COMMIT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-INIT-OWNER-001",
+      "byte_length": 893,
+      "byte_offset": 11974,
+      "id": "OPENC-RESOURCE-INIT-OWNER-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-INIT-PLACEMENT-001",
+      "byte_length": 801,
+      "byte_offset": 14708,
+      "id": "OPENC-RESOURCE-INIT-PLACEMENT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-INIT-REQUIRED-001",
+      "byte_length": 404,
+      "byte_offset": 11570,
+      "id": "OPENC-RESOURCE-INIT-REQUIRED-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-INIT-RESERVE-001",
+      "byte_length": 618,
+      "byte_offset": 12867,
+      "id": "OPENC-RESOURCE-INIT-RESERVE-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-INIT-ROLLBACK-001",
+      "byte_length": 580,
+      "byte_offset": 14128,
+      "id": "OPENC-RESOURCE-INIT-ROLLBACK-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-MOVE-001",
+      "byte_length": 748,
+      "byte_offset": 5665,
+      "id": "OPENC-RESOURCE-MOVE-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-NOCONSTOWNER-001",
+      "byte_length": 352,
+      "byte_offset": 8200,
+      "id": "OPENC-RESOURCE-NOCONSTOWNER-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-NOCOPY-001",
+      "byte_length": 893,
+      "byte_offset": 4772,
+      "id": "OPENC-RESOURCE-NOCOPY-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-OBLIGATION-001",
+      "byte_length": 812,
+      "byte_offset": 7388,
+      "id": "OPENC-RESOURCE-OBLIGATION-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-OPAQUE-DISCHARGE-001",
+      "byte_length": 573,
+      "byte_offset": 19096,
+      "id": "OPENC-RESOURCE-OPAQUE-DISCHARGE-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-REINIT-001",
+      "byte_length": 436,
+      "byte_offset": 15509,
+      "id": "OPENC-RESOURCE-REINIT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RESOURCE-TRAILING-001",
+      "byte_length": 222,
+      "byte_offset": 841,
+      "id": "OPENC-RESOURCE-TRAILING-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-RETURN-LIFETIME-001",
+      "byte_length": 180,
+      "byte_offset": 4844,
+      "id": "OPENC-RETURN-LIFETIME-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-RETURN-TYPE-001",
+      "byte_length": 219,
+      "byte_offset": 4625,
+      "id": "OPENC-RETURN-TYPE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-SAFE-GUARANTEE-001",
+      "byte_length": 548,
+      "byte_offset": 5695,
+      "id": "OPENC-SAFE-GUARANTEE-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-SAFE-WRAPPER-001",
+      "byte_length": 438,
+      "byte_offset": 6243,
+      "id": "OPENC-SAFE-WRAPPER-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-SAFETY-IMPLIMIT-001",
+      "byte_length": 337,
+      "byte_offset": 2535,
+      "id": "OPENC-SAFETY-IMPLIMIT-001",
+      "topic_id": "core.01"
+    },
+    {
+      "anchor": "OPENC-SAFETY-NOUB-001",
+      "byte_length": 470,
+      "byte_offset": 215,
+      "id": "OPENC-SAFETY-NOUB-001",
+      "topic_id": "core.01"
+    },
+    {
+      "anchor": "OPENC-SAFETY-OPTIMIZE-001",
+      "byte_length": 462,
+      "byte_offset": 2073,
+      "id": "OPENC-SAFETY-OPTIMIZE-001",
+      "topic_id": "core.01"
+    },
+    {
+      "anchor": "OPENC-SAFETY-OUTCOME-001",
+      "byte_length": 572,
+      "byte_offset": 1501,
+      "id": "OPENC-SAFETY-OUTCOME-001",
+      "topic_id": "core.01"
+    },
+    {
+      "anchor": "OPENC-SAFETY-UNSAFE-001",
+      "byte_length": 373,
+      "byte_offset": 685,
+      "id": "OPENC-SAFETY-UNSAFE-001",
+      "topic_id": "core.01"
+    },
+    {
+      "anchor": "OPENC-SCOPE-DUPLICATE-001",
+      "byte_length": 174,
+      "byte_offset": 1874,
+      "id": "OPENC-SCOPE-DUPLICATE-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-SCOPE-LOCAL-001",
+      "byte_length": 160,
+      "byte_offset": 1714,
+      "id": "OPENC-SCOPE-LOCAL-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-SCOPE-SHADOW-001",
+      "byte_length": 338,
+      "byte_offset": 2048,
+      "id": "OPENC-SCOPE-SHADOW-001",
+      "topic_id": "core.06"
+    },
+    {
+      "anchor": "OPENC-SLICE-ALIAS-001",
+      "byte_length": 383,
+      "byte_offset": 2737,
+      "id": "OPENC-SLICE-ALIAS-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-BOUNDED-001",
+      "byte_length": 412,
+      "byte_offset": 1194,
+      "id": "OPENC-SLICE-BOUNDED-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-CONSTVIEW-001",
+      "byte_length": 249,
+      "byte_offset": 6935,
+      "id": "OPENC-SLICE-CONSTVIEW-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-SLICE-COPY-001",
+      "byte_length": 349,
+      "byte_offset": 6335,
+      "id": "OPENC-SLICE-COPY-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-DISJOINT-001",
+      "byte_length": 252,
+      "byte_offset": 5163,
+      "id": "OPENC-SLICE-DISJOINT-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-ESCAPE-001",
+      "byte_length": 300,
+      "byte_offset": 6684,
+      "id": "OPENC-SLICE-ESCAPE-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-FROMARRAY-001",
+      "byte_length": 333,
+      "byte_offset": 1739,
+      "id": "OPENC-SLICE-FROMARRAY-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-LENGTH-001",
+      "byte_length": 133,
+      "byte_offset": 1606,
+      "id": "OPENC-SLICE-LENGTH-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-MUTATE-001",
+      "byte_length": 313,
+      "byte_offset": 2072,
+      "id": "OPENC-SLICE-MUTATE-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-RANGE-001",
+      "byte_length": 352,
+      "byte_offset": 2385,
+      "id": "OPENC-SLICE-RANGE-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-RANGE-CHECK-001",
+      "byte_length": 223,
+      "byte_offset": 1147,
+      "id": "OPENC-SLICE-RANGE-CHECK-001",
+      "topic_id": "core.07"
+    },
+    {
+      "anchor": "OPENC-SLICE-RANGE-DEFAULT-001",
+      "byte_length": 324,
+      "byte_offset": 4839,
+      "id": "OPENC-SLICE-RANGE-DEFAULT-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-RANGE-EMPTY-001",
+      "byte_length": 274,
+      "byte_offset": 4565,
+      "id": "OPENC-SLICE-RANGE-EMPTY-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-SLICE-TYPE-001",
+      "byte_length": 183,
+      "byte_offset": 6752,
+      "id": "OPENC-SLICE-TYPE-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-SOURCE-BOM-001",
+      "byte_length": 313,
+      "byte_offset": 1037,
+      "id": "OPENC-SOURCE-BOM-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-SOURCE-INVALID-001",
+      "byte_length": 440,
+      "byte_offset": 597,
+      "id": "OPENC-SOURCE-INVALID-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-SOURCE-UTF8-001",
+      "byte_length": 386,
+      "byte_offset": 211,
+      "id": "OPENC-SOURCE-UTF8-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-STATUS-CODE-001",
+      "byte_length": 297,
+      "byte_offset": 2196,
+      "id": "OPENC-STATUS-CODE-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STATUS-COPY-001",
+      "byte_length": 393,
+      "byte_offset": 5812,
+      "id": "OPENC-STATUS-COPY-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STATUS-INITIALIZER-001",
+      "byte_length": 497,
+      "byte_offset": 2820,
+      "id": "OPENC-STATUS-INITIALIZER-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STATUS-INVARIANT-001",
+      "byte_length": 327,
+      "byte_offset": 2493,
+      "id": "OPENC-STATUS-INVARIANT-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STATUS-MESSAGE-001",
+      "byte_length": 395,
+      "byte_offset": 3317,
+      "id": "OPENC-STATUS-MESSAGE-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STATUS-MUSTHANDLE-001",
+      "byte_length": 646,
+      "byte_offset": 1100,
+      "id": "OPENC-STATUS-MUSTHANDLE-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STATUS-OVERWRITE-001",
+      "byte_length": 450,
+      "byte_offset": 1746,
+      "id": "OPENC-STATUS-OVERWRITE-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STATUS-PROOF-001",
+      "byte_length": 399,
+      "byte_offset": 5413,
+      "id": "OPENC-STATUS-PROOF-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STATUS-READONLY-001",
+      "byte_length": 403,
+      "byte_offset": 5010,
+      "id": "OPENC-STATUS-READONLY-001",
+      "topic_id": "core.12"
+    },
+    {
+      "anchor": "OPENC-STMT-SEMICOLON-001",
+      "byte_length": 157,
+      "byte_offset": 387,
+      "id": "OPENC-STMT-SEMICOLON-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-STMT-UNREACHABLE-001",
+      "byte_length": 399,
+      "byte_offset": 5024,
+      "id": "OPENC-STMT-UNREACHABLE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-STORAGE-COMMIT-001",
+      "byte_length": 362,
+      "byte_offset": 10572,
+      "id": "OPENC-STORAGE-COMMIT-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-STORAGE-EMPTY-001",
+      "byte_length": 339,
+      "byte_offset": 10233,
+      "id": "OPENC-STORAGE-EMPTY-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-STORAGE-LIVEEXIT-001",
+      "byte_length": 370,
+      "byte_offset": 3262,
+      "id": "OPENC-STORAGE-LIVEEXIT-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-STORAGE-NORESOURCE-001",
+      "byte_length": 373,
+      "byte_offset": 409,
+      "id": "OPENC-STORAGE-NORESOURCE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-STORAGE-NOVALUE-001",
+      "byte_length": 190,
+      "byte_offset": 219,
+      "id": "OPENC-STORAGE-NOVALUE-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-STORAGE-RECONSTRUCT-001",
+      "byte_length": 295,
+      "byte_offset": 3632,
+      "id": "OPENC-STORAGE-RECONSTRUCT-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-STORAGE-REFINVALID-001",
+      "byte_length": 381,
+      "byte_offset": 3927,
+      "id": "OPENC-STORAGE-REFINVALID-001",
+      "topic_id": "core.14"
+    },
+    {
+      "anchor": "OPENC-STORAGE-TYPE-001",
+      "byte_length": 373,
+      "byte_offset": 7184,
+      "id": "OPENC-STORAGE-TYPE-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-STRUCT-CONSTFIELD-001",
+      "byte_length": 424,
+      "byte_offset": 1205,
+      "id": "OPENC-STRUCT-CONSTFIELD-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-COPY-001",
+      "byte_length": 335,
+      "byte_offset": 3228,
+      "id": "OPENC-STRUCT-COPY-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-DECL-001",
+      "byte_length": 168,
+      "byte_offset": 179,
+      "id": "OPENC-STRUCT-DECL-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-DEFAULT-001",
+      "byte_length": 399,
+      "byte_offset": 2068,
+      "id": "OPENC-STRUCT-DEFAULT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-DEFAULT-NODEP-001",
+      "byte_length": 326,
+      "byte_offset": 19669,
+      "id": "OPENC-STRUCT-DEFAULT-NODEP-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-EMPTY-001",
+      "byte_length": 226,
+      "byte_offset": 3002,
+      "id": "OPENC-STRUCT-EMPTY-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-EQUALITY-001",
+      "byte_length": 326,
+      "byte_offset": 3563,
+      "id": "OPENC-STRUCT-EQUALITY-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-FIELD-001",
+      "byte_length": 142,
+      "byte_offset": 1063,
+      "id": "OPENC-STRUCT-FIELD-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-INIT-001",
+      "byte_length": 203,
+      "byte_offset": 2467,
+      "id": "OPENC-STRUCT-INIT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-INIT-COMMIT-001",
+      "byte_length": 360,
+      "byte_offset": 19995,
+      "id": "OPENC-STRUCT-INIT-COMMIT-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-INIT-FIELD-001",
+      "byte_length": 161,
+      "byte_offset": 2670,
+      "id": "OPENC-STRUCT-INIT-FIELD-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-INIT-MISSING-001",
+      "byte_length": 171,
+      "byte_offset": 2831,
+      "id": "OPENC-STRUCT-INIT-MISSING-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-INIT-ORDER-001",
+      "byte_length": 460,
+      "byte_offset": 8552,
+      "id": "OPENC-STRUCT-INIT-ORDER-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-NORESOURCE-001",
+      "byte_length": 363,
+      "byte_offset": 9012,
+      "id": "OPENC-STRUCT-NORESOURCE-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-STRUCT-TRAILING-001",
+      "byte_length": 203,
+      "byte_offset": 347,
+      "id": "OPENC-STRUCT-TRAILING-001",
+      "topic_id": "core.10"
+    },
+    {
+      "anchor": "OPENC-SWITCH-CASE-001",
+      "byte_length": 364,
+      "byte_offset": 2130,
+      "id": "OPENC-SWITCH-CASE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-SWITCH-DOMAIN-001",
+      "byte_length": 320,
+      "byte_offset": 1810,
+      "id": "OPENC-SWITCH-DOMAIN-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-SWITCH-DUPLICATE-001",
+      "byte_length": 273,
+      "byte_offset": 2494,
+      "id": "OPENC-SWITCH-DUPLICATE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-SWITCH-ENUM-001",
+      "byte_length": 466,
+      "byte_offset": 1344,
+      "id": "OPENC-SWITCH-ENUM-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-SWITCH-EXECUTE-001",
+      "byte_length": 345,
+      "byte_offset": 2767,
+      "id": "OPENC-SWITCH-EXECUTE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-SWITCH-NOFALL-001",
+      "byte_length": 390,
+      "byte_offset": 954,
+      "id": "OPENC-SWITCH-NOFALL-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "OPENC-TARGET-ALIGN-001",
+      "byte_length": 248,
+      "byte_offset": 1200,
+      "id": "OPENC-TARGET-ALIGN-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-ALIGNOF-001",
+      "byte_length": 425,
+      "byte_offset": 2888,
+      "id": "OPENC-TARGET-ALIGNOF-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-ARRAYLAYOUT-001",
+      "byte_length": 301,
+      "byte_offset": 1448,
+      "id": "OPENC-TARGET-ARRAYLAYOUT-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-ARRAYSIZE-001",
+      "byte_length": 296,
+      "byte_offset": 4097,
+      "id": "OPENC-TARGET-ARRAYSIZE-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-BYTE-001",
+      "byte_length": 186,
+      "byte_offset": 623,
+      "id": "OPENC-TARGET-BYTE-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-CONTEXT-001",
+      "byte_length": 446,
+      "byte_offset": 177,
+      "id": "OPENC-TARGET-CONTEXT-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-CROSS-001",
+      "byte_length": 353,
+      "byte_offset": 8701,
+      "id": "OPENC-TARGET-CROSS-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-ENDIAN-001",
+      "byte_length": 391,
+      "byte_offset": 809,
+      "id": "OPENC-TARGET-ENDIAN-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-FAULTMODEL-001",
+      "byte_length": 476,
+      "byte_offset": 6844,
+      "id": "OPENC-TARGET-FAULTMODEL-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-NOARBITRARY-001",
+      "byte_length": 404,
+      "byte_offset": 7320,
+      "id": "OPENC-TARGET-NOARBITRARY-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-PADDING-001",
+      "byte_length": 330,
+      "byte_offset": 2074,
+      "id": "OPENC-TARGET-PADDING-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-PTRCOMPARE-001",
+      "byte_length": 328,
+      "byte_offset": 5986,
+      "id": "OPENC-TARGET-PTRCOMPARE-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-PTRCROSS-001",
+      "byte_length": 367,
+      "byte_offset": 5619,
+      "id": "OPENC-TARGET-PTRCROSS-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-PTRINT-001",
+      "byte_length": 530,
+      "byte_offset": 6314,
+      "id": "OPENC-TARGET-PTRINT-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-PTROFFSET-001",
+      "byte_length": 347,
+      "byte_offset": 5272,
+      "id": "OPENC-TARGET-PTROFFSET-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-PTRPROV-001",
+      "byte_length": 508,
+      "byte_offset": 4764,
+      "id": "OPENC-TARGET-PTRPROV-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-QUERY-001",
+      "byte_length": 371,
+      "byte_offset": 4393,
+      "id": "OPENC-TARGET-QUERY-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-QUERYDOMAIN-001",
+      "byte_length": 447,
+      "byte_offset": 3313,
+      "id": "OPENC-TARGET-QUERYDOMAIN-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-SANITIZE-001",
+      "byte_length": 270,
+      "byte_offset": 7724,
+      "id": "OPENC-TARGET-SANITIZE-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-SCHEMA-001",
+      "byte_length": 418,
+      "byte_offset": 8283,
+      "id": "OPENC-TARGET-SCHEMA-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-SIZEOF-001",
+      "byte_length": 484,
+      "byte_offset": 2404,
+      "id": "OPENC-TARGET-SIZEOF-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-STORAGESIZE-001",
+      "byte_length": 337,
+      "byte_offset": 3760,
+      "id": "OPENC-TARGET-STORAGESIZE-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TARGET-STRUCTLAYOUT-001",
+      "byte_length": 325,
+      "byte_offset": 1749,
+      "id": "OPENC-TARGET-STRUCTLAYOUT-001",
+      "topic_id": "core.21"
+    },
+    {
+      "anchor": "OPENC-TERM-CHECKFAIL-001",
+      "byte_length": 443,
+      "byte_offset": 1058,
+      "id": "OPENC-TERM-CHECKFAIL-001",
+      "topic_id": "core.01"
+    },
+    {
+      "anchor": "OPENC-TEXT-CONVERT-001",
+      "byte_length": 307,
+      "byte_offset": 4258,
+      "id": "OPENC-TEXT-CONVERT-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-TEXT-COPY-001",
+      "byte_length": 289,
+      "byte_offset": 5740,
+      "id": "OPENC-TEXT-COPY-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-TEXT-EQUALITY-001",
+      "byte_length": 325,
+      "byte_offset": 5415,
+      "id": "OPENC-TEXT-EQUALITY-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-TEXT-LENGTH-001",
+      "byte_length": 329,
+      "byte_offset": 3545,
+      "id": "OPENC-TEXT-LENGTH-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-TEXT-NOINDEX-001",
+      "byte_length": 384,
+      "byte_offset": 3874,
+      "id": "OPENC-TEXT-NOINDEX-001",
+      "topic_id": "core.11"
+    },
+    {
+      "anchor": "OPENC-TRANSLATE-NOINCLUDE-001",
+      "byte_length": 190,
+      "byte_offset": 1967,
+      "id": "OPENC-TRANSLATE-NOINCLUDE-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-TRANSLATE-NOPREPROCESSOR-001",
+      "byte_length": 220,
+      "byte_offset": 1747,
+      "id": "OPENC-TRANSLATE-NOPREPROCESSOR-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-TYPE-BOOL-001",
+      "byte_length": 159,
+      "byte_offset": 1267,
+      "id": "OPENC-TYPE-BOOL-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-BYTE-001",
+      "byte_length": 153,
+      "byte_offset": 1426,
+      "id": "OPENC-TYPE-BYTE-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-CONST-001",
+      "byte_length": 206,
+      "byte_offset": 2423,
+      "id": "OPENC-TYPE-CONST-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-CONSTRUCTORS-001",
+      "byte_length": 354,
+      "byte_offset": 9733,
+      "id": "OPENC-TYPE-CONSTRUCTORS-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-FLOAT-001",
+      "byte_length": 191,
+      "byte_offset": 1579,
+      "id": "OPENC-TYPE-FLOAT-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-FLOAT-FIXED-001",
+      "byte_length": 331,
+      "byte_offset": 1770,
+      "id": "OPENC-TYPE-FLOAT-FIXED-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-HISTORICAL-001",
+      "byte_length": 219,
+      "byte_offset": 703,
+      "id": "OPENC-TYPE-HISTORICAL-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-MACHINE-001",
+      "byte_length": 406,
+      "byte_offset": 297,
+      "id": "OPENC-TYPE-MACHINE-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-PREFIXORDER-001",
+      "byte_length": 496,
+      "byte_offset": 9237,
+      "id": "OPENC-TYPE-PREFIXORDER-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-RESOURCEARRAY-001",
+      "byte_length": 253,
+      "byte_offset": 8667,
+      "id": "OPENC-TYPE-RESOURCEARRAY-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-RESOURCEOPTIONAL-001",
+      "byte_length": 317,
+      "byte_offset": 8920,
+      "id": "OPENC-TYPE-RESOURCEOPTIONAL-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-SUFFIX-001",
+      "byte_length": 352,
+      "byte_offset": 10087,
+      "id": "OPENC-TYPE-SUFFIX-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-TEXT-001",
+      "byte_length": 322,
+      "byte_offset": 2101,
+      "id": "OPENC-TYPE-TEXT-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-VOIDOBJECT-001",
+      "byte_length": 345,
+      "byte_offset": 922,
+      "id": "OPENC-TYPE-VOIDOBJECT-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-TYPE-WIDTH-001",
+      "byte_length": 192,
+      "byte_offset": 105,
+      "id": "OPENC-TYPE-WIDTH-001",
+      "topic_id": "core.05"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-BOUNDARY-001",
+      "byte_length": 288,
+      "byte_offset": 225,
+      "id": "OPENC-UNSAFE-BOUNDARY-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-CALL-001",
+      "byte_length": 186,
+      "byte_offset": 770,
+      "id": "OPENC-UNSAFE-CALL-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-CONTRACT-001",
+      "byte_length": 288,
+      "byte_offset": 956,
+      "id": "OPENC-UNSAFE-CONTRACT-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-FAULT-001",
+      "byte_length": 259,
+      "byte_offset": 4090,
+      "id": "OPENC-UNSAFE-FAULT-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-HISTORY-001",
+      "byte_length": 401,
+      "byte_offset": 4880,
+      "id": "OPENC-UNSAFE-HISTORY-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-LOCAL-001",
+      "byte_length": 257,
+      "byte_offset": 513,
+      "id": "OPENC-UNSAFE-LOCAL-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-NOASSUME-001",
+      "byte_length": 259,
+      "byte_offset": 4349,
+      "id": "OPENC-UNSAFE-NOASSUME-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-PRECONDITION-001",
+      "byte_length": 414,
+      "byte_offset": 5281,
+      "id": "OPENC-UNSAFE-PRECONDITION-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-PROVENANCE-001",
+      "byte_length": 272,
+      "byte_offset": 4608,
+      "id": "OPENC-UNSAFE-PROVENANCE-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-UNSAFE-WRAPPER-001",
+      "byte_length": 375,
+      "byte_offset": 3715,
+      "id": "OPENC-UNSAFE-WRAPPER-001",
+      "topic_id": "core.15"
+    },
+    {
+      "anchor": "OPENC-WHEN-CONTEXT-001",
+      "byte_length": 903,
+      "byte_offset": 2157,
+      "id": "OPENC-WHEN-CONTEXT-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-WHEN-EXPR-001",
+      "byte_length": 998,
+      "byte_offset": 3060,
+      "id": "OPENC-WHEN-EXPR-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-WHEN-STRUCTURED-001",
+      "byte_length": 874,
+      "byte_offset": 4058,
+      "id": "OPENC-WHEN-STRUCTURED-001",
+      "topic_id": "core.02"
+    },
+    {
+      "anchor": "OPENC-WHILE-EXECUTE-001",
+      "byte_length": 354,
+      "byte_offset": 3772,
+      "id": "OPENC-WHILE-EXECUTE-001",
+      "topic_id": "core.08"
+    },
+    {
+      "anchor": "api.windows.com",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.com",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.console",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.console",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.file",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.file",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.foundation",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.foundation",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.graphics",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.graphics",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.memory",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.memory",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.network",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.network",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.process",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.process",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.raw.file",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.raw.file",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.raw.foundation",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.raw.foundation",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.raw.graphics",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.raw.graphics",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.raw.memory",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.raw.memory",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.raw.process",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.raw.process",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.raw.thread",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.raw.thread",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.raw.window",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.raw.window",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.registry",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.registry",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.resources",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.resources",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.shell",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.shell",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.thread",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.thread",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.window",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.window",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "api.windows.winrt",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "api.windows.winrt",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "system.file",
+      "byte_length": 22414,
+      "byte_offset": 0,
+      "id": "system.file",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.File",
+      "byte_length": 1339,
+      "byte_offset": 18639,
+      "id": "system.file.File",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.File.handle",
+      "byte_length": 1279,
+      "byte_offset": 19978,
+      "id": "system.file.File.handle",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.File.open",
+      "byte_length": 1157,
+      "byte_offset": 21257,
+      "id": "system.file.File.open",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.close",
+      "byte_length": 1121,
+      "byte_offset": 17518,
+      "id": "system.file.close",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.flush",
+      "byte_length": 1034,
+      "byte_offset": 16484,
+      "id": "system.file.flush",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.open-read",
+      "byte_length": 1228,
+      "byte_offset": 4389,
+      "id": "system.file.open-read",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.open-write",
+      "byte_length": 1408,
+      "byte_offset": 5617,
+      "id": "system.file.open-write",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.open-read",
+      "byte_length": 1228,
+      "byte_offset": 4389,
+      "id": "system.file.open_read",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.open-write",
+      "byte_length": 1408,
+      "byte_offset": 5617,
+      "id": "system.file.open_write",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.read-all",
+      "byte_length": 1462,
+      "byte_offset": 7025,
+      "id": "system.file.read-all",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.read-bytes",
+      "byte_length": 1139,
+      "byte_offset": 13679,
+      "id": "system.file.read-bytes",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.read-bytes-raw",
+      "byte_length": 1666,
+      "byte_offset": 14818,
+      "id": "system.file.read-bytes-raw",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.read-text",
+      "byte_length": 1318,
+      "byte_offset": 9755,
+      "id": "system.file.read-text",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.read-all",
+      "byte_length": 1462,
+      "byte_offset": 7025,
+      "id": "system.file.read_all",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.read-bytes",
+      "byte_length": 1139,
+      "byte_offset": 13679,
+      "id": "system.file.read_bytes",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.read-bytes-raw",
+      "byte_length": 1666,
+      "byte_offset": 14818,
+      "id": "system.file.read_bytes_raw",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.read-text",
+      "byte_length": 1318,
+      "byte_offset": 9755,
+      "id": "system.file.read_text",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.write-all",
+      "byte_length": 1268,
+      "byte_offset": 8487,
+      "id": "system.file.write-all",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.write-bytes",
+      "byte_length": 1473,
+      "byte_offset": 12206,
+      "id": "system.file.write-bytes",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.write-text",
+      "byte_length": 1133,
+      "byte_offset": 11073,
+      "id": "system.file.write-text",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.write-all",
+      "byte_length": 1268,
+      "byte_offset": 8487,
+      "id": "system.file.write_all",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.write-bytes",
+      "byte_length": 1473,
+      "byte_offset": 12206,
+      "id": "system.file.write_bytes",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.write-text",
+      "byte_length": 1133,
+      "byte_offset": 11073,
+      "id": "system.file.write_text",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.io",
+      "byte_length": 16705,
+      "byte_offset": 0,
+      "id": "system.io",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.error",
+      "byte_length": 917,
+      "byte_offset": 15788,
+      "id": "system.io.error",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "",
+      "byte_length": 16705,
+      "byte_offset": 0,
+      "id": "system.io.print",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-bool",
+      "byte_length": 953,
+      "byte_offset": 13894,
+      "id": "system.io.print-bool",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-i16",
+      "byte_length": 1009,
+      "byte_offset": 4700,
+      "id": "system.io.print-i16",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-i32",
+      "byte_length": 1009,
+      "byte_offset": 5709,
+      "id": "system.io.print-i32",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-i64",
+      "byte_length": 1009,
+      "byte_offset": 6718,
+      "id": "system.io.print-i64",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-i8",
+      "byte_length": 1004,
+      "byte_offset": 3696,
+      "id": "system.io.print-i8",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-isize",
+      "byte_length": 1068,
+      "byte_offset": 11758,
+      "id": "system.io.print-isize",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-text",
+      "byte_length": 935,
+      "byte_offset": 2761,
+      "id": "system.io.print-text",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-u16",
+      "byte_length": 1009,
+      "byte_offset": 8731,
+      "id": "system.io.print-u16",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-u32",
+      "byte_length": 1009,
+      "byte_offset": 9740,
+      "id": "system.io.print-u32",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-u64",
+      "byte_length": 1009,
+      "byte_offset": 10749,
+      "id": "system.io.print-u64",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-u8",
+      "byte_length": 1004,
+      "byte_offset": 7727,
+      "id": "system.io.print-u8",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.print-usize",
+      "byte_length": 1068,
+      "byte_offset": 12826,
+      "id": "system.io.print-usize",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.io.println",
+      "byte_length": 941,
+      "byte_offset": 14847,
+      "id": "system.io.println",
+      "topic_id": "api.system.io"
+    },
+    {
+      "anchor": "system.memory",
+      "byte_length": 12480,
+      "byte_offset": 0,
+      "id": "system.memory",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.Bytes",
+      "byte_length": 1397,
+      "byte_offset": 8754,
+      "id": "system.memory.Bytes",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.Bytes.data",
+      "byte_length": 1190,
+      "byte_offset": 10151,
+      "id": "system.memory.Bytes.data",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.Bytes.length",
+      "byte_length": 1139,
+      "byte_offset": 11341,
+      "id": "system.memory.Bytes.length",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.allocate",
+      "byte_length": 1320,
+      "byte_offset": 2734,
+      "id": "system.memory.allocate",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.bytes-destroy",
+      "byte_length": 1174,
+      "byte_offset": 4054,
+      "id": "system.memory.bytes-destroy",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.bytes-destroy",
+      "byte_length": 1174,
+      "byte_offset": 4054,
+      "id": "system.memory.bytes_destroy",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.clear",
+      "byte_length": 1047,
+      "byte_offset": 7707,
+      "id": "system.memory.clear",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.copy",
+      "byte_length": 1280,
+      "byte_offset": 5228,
+      "id": "system.memory.copy",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.memory.move",
+      "byte_length": 1199,
+      "byte_offset": 6508,
+      "id": "system.memory.move",
+      "topic_id": "api.system.memory"
+    },
+    {
+      "anchor": "system.path",
+      "byte_length": 6833,
+      "byte_offset": 0,
+      "id": "system.path",
+      "topic_id": "api.system.path"
+    },
+    {
+      "anchor": "system.path.is-absolute",
+      "byte_length": 1088,
+      "byte_offset": 4466,
+      "id": "system.path.is-absolute",
+      "topic_id": "api.system.path"
+    },
+    {
+      "anchor": "system.path.is-absolute",
+      "byte_length": 1088,
+      "byte_offset": 4466,
+      "id": "system.path.is_absolute",
+      "topic_id": "api.system.path"
+    },
+    {
+      "anchor": "system.path.join",
+      "byte_length": 1372,
+      "byte_offset": 3094,
+      "id": "system.path.join",
+      "topic_id": "api.system.path"
+    },
+    {
+      "anchor": "system.path.normalize",
+      "byte_length": 1279,
+      "byte_offset": 5554,
+      "id": "system.path.normalize",
+      "topic_id": "api.system.path"
+    },
+    {
+      "anchor": "system.process",
+      "byte_length": 10019,
+      "byte_offset": 0,
+      "id": "system.process",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.argument",
+      "byte_length": 1099,
+      "byte_offset": 4242,
+      "id": "system.process.argument",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.argument-count",
+      "byte_length": 969,
+      "byte_offset": 3273,
+      "id": "system.process.argument-count",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.argument-count",
+      "byte_length": 969,
+      "byte_offset": 3273,
+      "id": "system.process.argument_count",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.current-directory",
+      "byte_length": 992,
+      "byte_offset": 5341,
+      "id": "system.process.current-directory",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.current-directory",
+      "byte_length": 992,
+      "byte_offset": 5341,
+      "id": "system.process.current_directory",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.executable-directory",
+      "byte_length": 1012,
+      "byte_offset": 6333,
+      "id": "system.process.executable-directory",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.executable-path",
+      "byte_length": 983,
+      "byte_offset": 7345,
+      "id": "system.process.executable-path",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.executable-directory",
+      "byte_length": 1012,
+      "byte_offset": 6333,
+      "id": "system.process.executable_directory",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.executable-path",
+      "byte_length": 983,
+      "byte_offset": 7345,
+      "id": "system.process.executable_path",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.process.run",
+      "byte_length": 1691,
+      "byte_offset": 8328,
+      "id": "system.process.run",
+      "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.text",
+      "byte_length": 12015,
+      "byte_offset": 0,
+      "id": "system.text",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.byte-at",
+      "byte_length": 1085,
+      "byte_offset": 9006,
+      "id": "system.text.byte-at",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.byte-length",
+      "byte_length": 941,
+      "byte_offset": 8065,
+      "id": "system.text.byte-length",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.byte-at",
+      "byte_length": 1085,
+      "byte_offset": 9006,
+      "id": "system.text.byte_at",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.byte-length",
+      "byte_length": 941,
+      "byte_offset": 8065,
+      "id": "system.text.byte_length",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.compare",
+      "byte_length": 1004,
+      "byte_offset": 11011,
+      "id": "system.text.compare",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.decode-utf8",
+      "byte_length": 1333,
+      "byte_offset": 3419,
+      "id": "system.text.decode-utf8",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.decode-utf8",
+      "byte_length": 1333,
+      "byte_offset": 3419,
+      "id": "system.text.decode_utf8",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.encode-utf8",
+      "byte_length": 1155,
+      "byte_offset": 4752,
+      "id": "system.text.encode-utf8",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.encode-utf8",
+      "byte_length": 1155,
+      "byte_offset": 4752,
+      "id": "system.text.encode_utf8",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.equal",
+      "byte_length": 920,
+      "byte_offset": 10091,
+      "id": "system.text.equal",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.length",
+      "byte_length": 959,
+      "byte_offset": 5907,
+      "id": "system.text.length",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.scalar-at",
+      "byte_length": 1199,
+      "byte_offset": 6866,
+      "id": "system.text.scalar-at",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.text.scalar-at",
+      "byte_length": 1199,
+      "byte_offset": 6866,
+      "id": "system.text.scalar_at",
+      "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "windows.com",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.com",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Apartment",
+      "byte_length": 541,
+      "byte_offset": 95342,
+      "id": "windows.com.Apartment",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Apartment.initialized",
+      "byte_length": 250,
+      "byte_offset": 96074,
+      "id": "windows.com.Apartment.initialized",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Apartment.module",
+      "byte_length": 191,
+      "byte_offset": 95883,
+      "id": "windows.com.Apartment.module",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Guid",
+      "byte_length": 473,
+      "byte_offset": 93912,
+      "id": "windows.com.Guid",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Guid.high",
+      "byte_length": 158,
+      "byte_offset": 94573,
+      "id": "windows.com.Guid.high",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Guid.low",
+      "byte_length": 188,
+      "byte_offset": 94385,
+      "id": "windows.com.Guid.low",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.HResult",
+      "byte_length": 405,
+      "byte_offset": 94731,
+      "id": "windows.com.HResult",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.HResult.value",
+      "byte_length": 206,
+      "byte_offset": 95136,
+      "id": "windows.com.HResult.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Unknown",
+      "byte_length": 581,
+      "byte_offset": 96324,
+      "id": "windows.com.Unknown",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Unknown.owned",
+      "byte_length": 186,
+      "byte_offset": 97134,
+      "id": "windows.com.Unknown.owned",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.Unknown.value",
+      "byte_length": 229,
+      "byte_offset": 96905,
+      "id": "windows.com.Unknown.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.apartment-destroy",
+      "byte_length": 1011,
+      "byte_offset": 104653,
+      "id": "windows.com.apartment-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.apartment-destroy",
+      "byte_length": 1011,
+      "byte_offset": 104653,
+      "id": "windows.com.apartment_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.as-status",
+      "byte_length": 874,
+      "byte_offset": 101592,
+      "id": "windows.com.as-status",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.as-status",
+      "byte_length": 874,
+      "byte_offset": 101592,
+      "id": "windows.com.as_status",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.clone",
+      "byte_length": 980,
+      "byte_offset": 111010,
+      "id": "windows.com.clone",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.failed",
+      "byte_length": 767,
+      "byte_offset": 100825,
+      "id": "windows.com.failed",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.guid",
+      "byte_length": 1053,
+      "byte_offset": 97320,
+      "id": "windows.com.guid",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.hresult",
+      "byte_length": 802,
+      "byte_offset": 99188,
+      "id": "windows.com.hresult",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.iid-unknown",
+      "byte_length": 815,
+      "byte_offset": 98373,
+      "id": "windows.com.iid-unknown",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.iid-unknown",
+      "byte_length": 815,
+      "byte_offset": 98373,
+      "id": "windows.com.iid_unknown",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.initialize-apartment-threaded",
+      "byte_length": 1027,
+      "byte_offset": 103626,
+      "id": "windows.com.initialize-apartment-threaded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.initialize-multithreaded",
+      "byte_length": 1160,
+      "byte_offset": 102466,
+      "id": "windows.com.initialize-multithreaded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.initialize-apartment-threaded",
+      "byte_length": 1027,
+      "byte_offset": 103626,
+      "id": "windows.com.initialize_apartment_threaded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.initialize-multithreaded",
+      "byte_length": 1160,
+      "byte_offset": 102466,
+      "id": "windows.com.initialize_multithreaded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.memory-stream",
+      "byte_length": 1188,
+      "byte_offset": 106544,
+      "id": "windows.com.memory-stream",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.memory-stream",
+      "byte_length": 1188,
+      "byte_offset": 106544,
+      "id": "windows.com.memory_stream",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.query-interface",
+      "byte_length": 1282,
+      "byte_offset": 107732,
+      "id": "windows.com.query-interface",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.query-interface",
+      "byte_length": 1282,
+      "byte_offset": 107732,
+      "id": "windows.com.query_interface",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.reference-count",
+      "byte_length": 983,
+      "byte_offset": 110027,
+      "id": "windows.com.reference-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.reference-count",
+      "byte_length": 983,
+      "byte_offset": 110027,
+      "id": "windows.com.reference_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.retain",
+      "byte_length": 1013,
+      "byte_offset": 109014,
+      "id": "windows.com.retain",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.succeeded",
+      "byte_length": 835,
+      "byte_offset": 99990,
+      "id": "windows.com.succeeded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.unknown-destroy",
+      "byte_length": 980,
+      "byte_offset": 111990,
+      "id": "windows.com.unknown-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.unknown-destroy",
+      "byte_length": 980,
+      "byte_offset": 111990,
+      "id": "windows.com.unknown_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.com.valid",
+      "byte_length": 880,
+      "byte_offset": 105664,
+      "id": "windows.com.valid",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.console",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.console",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.console.write",
+      "byte_length": 1101,
+      "byte_offset": 57423,
+      "id": "windows.console.write",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.console.write-error",
+      "byte_length": 920,
+      "byte_offset": 58524,
+      "id": "windows.console.write-error",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.console.write-error",
+      "byte_length": 920,
+      "byte_offset": 58524,
+      "id": "windows.console.write_error",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.file",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.Bytes",
+      "byte_length": 442,
+      "byte_offset": 17062,
+      "id": "windows.file.Bytes",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.Bytes.data",
+      "byte_length": 182,
+      "byte_offset": 17504,
+      "id": "windows.file.Bytes.data",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.Bytes.length",
+      "byte_length": 161,
+      "byte_offset": 17686,
+      "id": "windows.file.Bytes.length",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.File",
+      "byte_length": 452,
+      "byte_offset": 16277,
+      "id": "windows.file.File",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.File.open",
+      "byte_length": 167,
+      "byte_offset": 16895,
+      "id": "windows.file.File.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.File.value",
+      "byte_length": 166,
+      "byte_offset": 16729,
+      "id": "windows.file.File.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.OpenOptions",
+      "byte_length": 520,
+      "byte_offset": 17847,
+      "id": "windows.file.OpenOptions",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.OpenOptions.create",
+      "byte_length": 208,
+      "byte_offset": 18541,
+      "id": "windows.file.OpenOptions.create",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.OpenOptions.exclusive",
+      "byte_length": 223,
+      "byte_offset": 18978,
+      "id": "windows.file.OpenOptions.exclusive",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.OpenOptions.truncate",
+      "byte_length": 229,
+      "byte_offset": 18749,
+      "id": "windows.file.OpenOptions.truncate",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.OpenOptions.write",
+      "byte_length": 174,
+      "byte_offset": 18367,
+      "id": "windows.file.OpenOptions.write",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.bytes-destroy",
+      "byte_length": 892,
+      "byte_offset": 33238,
+      "id": "windows.file.bytes-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.bytes-destroy",
+      "byte_length": 892,
+      "byte_offset": 33238,
+      "id": "windows.file.bytes_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.close",
+      "byte_length": 870,
+      "byte_offset": 32368,
+      "id": "windows.file.close",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.create-new",
+      "byte_length": 946,
+      "byte_offset": 23955,
+      "id": "windows.file.create-new",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.create-options",
+      "byte_length": 844,
+      "byte_offset": 20019,
+      "id": "windows.file.create-options",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.create-new",
+      "byte_length": 946,
+      "byte_offset": 23955,
+      "id": "windows.file.create_new",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.create-options",
+      "byte_length": 844,
+      "byte_offset": 20019,
+      "id": "windows.file.create_options",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.flush",
+      "byte_length": 846,
+      "byte_offset": 30579,
+      "id": "windows.file.flush",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.open",
+      "byte_length": 1305,
+      "byte_offset": 21706,
+      "id": "windows.file.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.open-read",
+      "byte_length": 944,
+      "byte_offset": 23011,
+      "id": "windows.file.open-read",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.open-read",
+      "byte_length": 944,
+      "byte_offset": 23011,
+      "id": "windows.file.open_read",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.read-bytes",
+      "byte_length": 1291,
+      "byte_offset": 25892,
+      "id": "windows.file.read-bytes",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.read-options",
+      "byte_length": 818,
+      "byte_offset": 19201,
+      "id": "windows.file.read-options",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.read-text",
+      "byte_length": 1212,
+      "byte_offset": 27183,
+      "id": "windows.file.read-text",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.read-bytes",
+      "byte_length": 1291,
+      "byte_offset": 25892,
+      "id": "windows.file.read_bytes",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.read-options",
+      "byte_length": 818,
+      "byte_offset": 19201,
+      "id": "windows.file.read_options",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.read-text",
+      "byte_length": 1212,
+      "byte_offset": 27183,
+      "id": "windows.file.read_text",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.remove",
+      "byte_length": 943,
+      "byte_offset": 31425,
+      "id": "windows.file.remove",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.replace",
+      "byte_length": 991,
+      "byte_offset": 24901,
+      "id": "windows.file.replace",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.replace-options",
+      "byte_length": 843,
+      "byte_offset": 20863,
+      "id": "windows.file.replace-options",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.replace-options",
+      "byte_length": 843,
+      "byte_offset": 20863,
+      "id": "windows.file.replace_options",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.write-bytes",
+      "byte_length": 1166,
+      "byte_offset": 28395,
+      "id": "windows.file.write-bytes",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.write-text",
+      "byte_length": 1018,
+      "byte_offset": 29561,
+      "id": "windows.file.write-text",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.write-bytes",
+      "byte_length": 1166,
+      "byte_offset": 28395,
+      "id": "windows.file.write_bytes",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.file.write-text",
+      "byte_length": 1018,
+      "byte_offset": 29561,
+      "id": "windows.file.write_text",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.foundation",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.OwnedText",
+      "byte_length": 543,
+      "byte_offset": 7847,
+      "id": "windows.foundation.OwnedText",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.OwnedText.data",
+      "byte_length": 210,
+      "byte_offset": 8390,
+      "id": "windows.foundation.OwnedText.data",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.OwnedText.length",
+      "byte_length": 186,
+      "byte_offset": 8600,
+      "id": "windows.foundation.OwnedText.length",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.Utf16",
+      "byte_length": 540,
+      "byte_offset": 6873,
+      "id": "windows.foundation.Utf16",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.Utf16.data",
+      "byte_length": 221,
+      "byte_offset": 7413,
+      "id": "windows.foundation.Utf16.data",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.Utf16.units",
+      "byte_length": 213,
+      "byte_offset": 7634,
+      "id": "windows.foundation.Utf16.units",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.decode-utf16",
+      "byte_length": 1094,
+      "byte_offset": 9921,
+      "id": "windows.foundation.decode-utf16",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.decode-utf16",
+      "byte_length": 1094,
+      "byte_offset": 9921,
+      "id": "windows.foundation.decode_utf16",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.encode-utf16",
+      "byte_length": 1135,
+      "byte_offset": 8786,
+      "id": "windows.foundation.encode-utf16",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.encode-utf16",
+      "byte_length": 1135,
+      "byte_offset": 8786,
+      "id": "windows.foundation.encode_utf16",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.format-error",
+      "byte_length": 1102,
+      "byte_offset": 11015,
+      "id": "windows.foundation.format-error",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.format-error",
+      "byte_length": 1102,
+      "byte_offset": 11015,
+      "id": "windows.foundation.format_error",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.last-error",
+      "byte_length": 887,
+      "byte_offset": 12117,
+      "id": "windows.foundation.last-error",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.last-error",
+      "byte_length": 887,
+      "byte_offset": 12117,
+      "id": "windows.foundation.last_error",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.text-destroy",
+      "byte_length": 846,
+      "byte_offset": 14901,
+      "id": "windows.foundation.text-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.text-destroy",
+      "byte_length": 846,
+      "byte_offset": 14901,
+      "id": "windows.foundation.text_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.utf16-destroy",
+      "byte_length": 847,
+      "byte_offset": 14054,
+      "id": "windows.foundation.utf16-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.utf16-destroy",
+      "byte_length": 847,
+      "byte_offset": 14054,
+      "id": "windows.foundation.utf16_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.foundation.view",
+      "byte_length": 1050,
+      "byte_offset": 13004,
+      "id": "windows.foundation.view",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.graphics",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.Brush",
+      "byte_length": 411,
+      "byte_offset": 67220,
+      "id": "windows.graphics.Brush",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.Brush.open",
+      "byte_length": 164,
+      "byte_offset": 67803,
+      "id": "windows.graphics.Brush.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.Brush.value",
+      "byte_length": 172,
+      "byte_offset": 67631,
+      "id": "windows.graphics.Brush.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.DeviceContext",
+      "byte_length": 512,
+      "byte_offset": 66146,
+      "id": "windows.graphics.DeviceContext",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.DeviceContext.open",
+      "byte_length": 153,
+      "byte_offset": 67067,
+      "id": "windows.graphics.DeviceContext.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.DeviceContext.value",
+      "byte_length": 239,
+      "byte_offset": 66658,
+      "id": "windows.graphics.DeviceContext.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.DeviceContext.window_value",
+      "byte_length": 170,
+      "byte_offset": 66897,
+      "id": "windows.graphics.DeviceContext.window_value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.Rectangle",
+      "byte_length": 466,
+      "byte_offset": 65119,
+      "id": "windows.graphics.Rectangle",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.Rectangle.bottom",
+      "byte_length": 135,
+      "byte_offset": 66011,
+      "id": "windows.graphics.Rectangle.bottom",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.Rectangle.left",
+      "byte_length": 153,
+      "byte_offset": 65585,
+      "id": "windows.graphics.Rectangle.left",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.Rectangle.right",
+      "byte_length": 130,
+      "byte_offset": 65881,
+      "id": "windows.graphics.Rectangle.right",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.Rectangle.top",
+      "byte_length": 143,
+      "byte_offset": 65738,
+      "id": "windows.graphics.Rectangle.top",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.acquire",
+      "byte_length": 959,
+      "byte_offset": 67967,
+      "id": "windows.graphics.acquire",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.brush-destroy",
+      "byte_length": 838,
+      "byte_offset": 72062,
+      "id": "windows.graphics.brush-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.brush-destroy",
+      "byte_length": 838,
+      "byte_offset": 72062,
+      "id": "windows.graphics.brush_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.context-destroy",
+      "byte_length": 906,
+      "byte_offset": 71156,
+      "id": "windows.graphics.context-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.context-destroy",
+      "byte_length": 906,
+      "byte_offset": 71156,
+      "id": "windows.graphics.context_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.fill",
+      "byte_length": 1234,
+      "byte_offset": 69922,
+      "id": "windows.graphics.fill",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.solid-brush",
+      "byte_length": 996,
+      "byte_offset": 68926,
+      "id": "windows.graphics.solid-brush",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.graphics.solid-brush",
+      "byte_length": 996,
+      "byte_offset": 68926,
+      "id": "windows.graphics.solid_brush",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.memory",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.Block",
+      "byte_length": 469,
+      "byte_offset": 35451,
+      "id": "windows.memory.Block",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.Block.data",
+      "byte_length": 185,
+      "byte_offset": 36076,
+      "id": "windows.memory.Block.data",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.Block.heap",
+      "byte_length": 156,
+      "byte_offset": 35920,
+      "id": "windows.memory.Block.heap",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.Block.length",
+      "byte_length": 198,
+      "byte_offset": 36261,
+      "id": "windows.memory.Block.length",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.Heap",
+      "byte_length": 468,
+      "byte_offset": 34642,
+      "id": "windows.memory.Heap",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.Heap.owned",
+      "byte_length": 191,
+      "byte_offset": 35260,
+      "id": "windows.memory.Heap.owned",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.Heap.value",
+      "byte_length": 150,
+      "byte_offset": 35110,
+      "id": "windows.memory.Heap.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.allocate",
+      "byte_length": 1108,
+      "byte_offset": 38157,
+      "id": "windows.memory.allocate",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.block-destroy",
+      "byte_length": 897,
+      "byte_offset": 40504,
+      "id": "windows.memory.block-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.block-destroy",
+      "byte_length": 897,
+      "byte_offset": 40504,
+      "id": "windows.memory.block_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.create",
+      "byte_length": 818,
+      "byte_offset": 36459,
+      "id": "windows.memory.create",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.heap-destroy",
+      "byte_length": 948,
+      "byte_offset": 41401,
+      "id": "windows.memory.heap-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.heap-destroy",
+      "byte_length": 948,
+      "byte_offset": 41401,
+      "id": "windows.memory.heap_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.process-heap",
+      "byte_length": 880,
+      "byte_offset": 37277,
+      "id": "windows.memory.process-heap",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.process-heap",
+      "byte_length": 880,
+      "byte_offset": 37277,
+      "id": "windows.memory.process_heap",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.memory.resize",
+      "byte_length": 1239,
+      "byte_offset": 39265,
+      "id": "windows.memory.resize",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.network",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.network",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.network.Session",
+      "byte_length": 443,
+      "byte_offset": 81910,
+      "id": "windows.network.Session",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.network.Session.active",
+      "byte_length": 170,
+      "byte_offset": 82512,
+      "id": "windows.network.Session.active",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.network.Session.module",
+      "byte_length": 159,
+      "byte_offset": 82353,
+      "id": "windows.network.Session.module",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.network.close",
+      "byte_length": 907,
+      "byte_offset": 84847,
+      "id": "windows.network.close",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.network.host-name",
+      "byte_length": 1210,
+      "byte_offset": 83637,
+      "id": "windows.network.host-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.network.host-name",
+      "byte_length": 1210,
+      "byte_offset": 83637,
+      "id": "windows.network.host_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.network.start",
+      "byte_length": 955,
+      "byte_offset": 82682,
+      "id": "windows.network.start",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.process",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.Process",
+      "byte_length": 490,
+      "byte_offset": 42923,
+      "id": "windows.process.Process",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.Process.id",
+      "byte_length": 168,
+      "byte_offset": 43830,
+      "id": "windows.process.Process.id",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.Process.open",
+      "byte_length": 141,
+      "byte_offset": 43998,
+      "id": "windows.process.Process.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.Process.process_handle",
+      "byte_length": 210,
+      "byte_offset": 43413,
+      "id": "windows.process.Process.process_handle",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.Process.thread_handle",
+      "byte_length": 207,
+      "byte_offset": 43623,
+      "id": "windows.process.Process.thread_handle",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.close",
+      "byte_length": 956,
+      "byte_offset": 48910,
+      "id": "windows.process.close",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.exit-code",
+      "byte_length": 979,
+      "byte_offset": 47931,
+      "id": "windows.process.exit-code",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.exit-code",
+      "byte_length": 979,
+      "byte_offset": 47931,
+      "id": "windows.process.exit_code",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.start",
+      "byte_length": 1351,
+      "byte_offset": 44139,
+      "id": "windows.process.start",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.start-in",
+      "byte_length": 1187,
+      "byte_offset": 45490,
+      "id": "windows.process.start-in",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.start-in",
+      "byte_length": 1187,
+      "byte_offset": 45490,
+      "id": "windows.process.start_in",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.process.wait",
+      "byte_length": 1254,
+      "byte_offset": 46677,
+      "id": "windows.process.wait",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.raw.file",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file.raw-function-count",
+      "byte_length": 1120,
+      "byte_offset": 138393,
+      "id": "windows.raw.file.raw-function-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file.raw-module-name",
+      "byte_length": 1149,
+      "byte_offset": 135068,
+      "id": "windows.raw.file.raw-module-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file.raw-record-count",
+      "byte_length": 1088,
+      "byte_offset": 136217,
+      "id": "windows.raw.file.raw-record-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file.raw-type-count",
+      "byte_length": 1088,
+      "byte_offset": 137305,
+      "id": "windows.raw.file.raw-type-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file.raw-function-count",
+      "byte_length": 1120,
+      "byte_offset": 138393,
+      "id": "windows.raw.file.raw_function_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file.raw-module-name",
+      "byte_length": 1149,
+      "byte_offset": 135068,
+      "id": "windows.raw.file.raw_module_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file.raw-record-count",
+      "byte_length": 1088,
+      "byte_offset": 136217,
+      "id": "windows.raw.file.raw_record_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.file.raw-type-count",
+      "byte_length": 1088,
+      "byte_offset": 137305,
+      "id": "windows.raw.file.raw_type_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.raw.foundation",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation.raw-function-count",
+      "byte_length": 1136,
+      "byte_offset": 133374,
+      "id": "windows.raw.foundation.raw-function-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation.raw-module-name",
+      "byte_length": 1173,
+      "byte_offset": 129989,
+      "id": "windows.raw.foundation.raw-module-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation.raw-record-count",
+      "byte_length": 1107,
+      "byte_offset": 131162,
+      "id": "windows.raw.foundation.raw-record-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation.raw-type-count",
+      "byte_length": 1105,
+      "byte_offset": 132269,
+      "id": "windows.raw.foundation.raw-type-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation.raw-function-count",
+      "byte_length": 1136,
+      "byte_offset": 133374,
+      "id": "windows.raw.foundation.raw_function_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation.raw-module-name",
+      "byte_length": 1173,
+      "byte_offset": 129989,
+      "id": "windows.raw.foundation.raw_module_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation.raw-record-count",
+      "byte_length": 1107,
+      "byte_offset": 131162,
+      "id": "windows.raw.foundation.raw_record_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.foundation.raw-type-count",
+      "byte_length": 1105,
+      "byte_offset": 132269,
+      "id": "windows.raw.foundation.raw_type_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.raw.graphics",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics.raw-function-count",
+      "byte_length": 1131,
+      "byte_offset": 163625,
+      "id": "windows.raw.graphics.raw-function-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics.raw-module-name",
+      "byte_length": 1165,
+      "byte_offset": 160260,
+      "id": "windows.raw.graphics.raw-module-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics.raw-record-count",
+      "byte_length": 1100,
+      "byte_offset": 161425,
+      "id": "windows.raw.graphics.raw-record-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics.raw-type-count",
+      "byte_length": 1100,
+      "byte_offset": 162525,
+      "id": "windows.raw.graphics.raw-type-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics.raw-function-count",
+      "byte_length": 1131,
+      "byte_offset": 163625,
+      "id": "windows.raw.graphics.raw_function_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics.raw-module-name",
+      "byte_length": 1165,
+      "byte_offset": 160260,
+      "id": "windows.raw.graphics.raw_module_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics.raw-record-count",
+      "byte_length": 1100,
+      "byte_offset": 161425,
+      "id": "windows.raw.graphics.raw_record_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.graphics.raw-type-count",
+      "byte_length": 1100,
+      "byte_offset": 162525,
+      "id": "windows.raw.graphics.raw_type_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.raw.memory",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory.raw-function-count",
+      "byte_length": 1126,
+      "byte_offset": 143425,
+      "id": "windows.raw.memory.raw-function-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory.raw-module-name",
+      "byte_length": 1157,
+      "byte_offset": 140081,
+      "id": "windows.raw.memory.raw-module-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory.raw-record-count",
+      "byte_length": 1094,
+      "byte_offset": 141238,
+      "id": "windows.raw.memory.raw-record-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory.raw-type-count",
+      "byte_length": 1093,
+      "byte_offset": 142332,
+      "id": "windows.raw.memory.raw-type-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory.raw-function-count",
+      "byte_length": 1126,
+      "byte_offset": 143425,
+      "id": "windows.raw.memory.raw_function_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory.raw-module-name",
+      "byte_length": 1157,
+      "byte_offset": 140081,
+      "id": "windows.raw.memory.raw_module_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory.raw-record-count",
+      "byte_length": 1094,
+      "byte_offset": 141238,
+      "id": "windows.raw.memory.raw_record_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.memory.raw-type-count",
+      "byte_length": 1093,
+      "byte_offset": 142332,
+      "id": "windows.raw.memory.raw_type_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.raw.process",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process.raw-function-count",
+      "byte_length": 1127,
+      "byte_offset": 148478,
+      "id": "windows.raw.process.raw-function-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process.raw-module-name",
+      "byte_length": 1161,
+      "byte_offset": 145124,
+      "id": "windows.raw.process.raw-module-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process.raw-record-count",
+      "byte_length": 1097,
+      "byte_offset": 146285,
+      "id": "windows.raw.process.raw-record-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process.raw-type-count",
+      "byte_length": 1096,
+      "byte_offset": 147382,
+      "id": "windows.raw.process.raw-type-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process.raw-function-count",
+      "byte_length": 1127,
+      "byte_offset": 148478,
+      "id": "windows.raw.process.raw_function_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process.raw-module-name",
+      "byte_length": 1161,
+      "byte_offset": 145124,
+      "id": "windows.raw.process.raw_module_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process.raw-record-count",
+      "byte_length": 1097,
+      "byte_offset": 146285,
+      "id": "windows.raw.process.raw_record_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.process.raw-type-count",
+      "byte_length": 1096,
+      "byte_offset": 147382,
+      "id": "windows.raw.process.raw_type_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.raw.thread",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread.raw-function-count",
+      "byte_length": 1126,
+      "byte_offset": 153517,
+      "id": "windows.raw.thread.raw-function-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread.raw-module-name",
+      "byte_length": 1157,
+      "byte_offset": 150173,
+      "id": "windows.raw.thread.raw-module-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread.raw-record-count",
+      "byte_length": 1094,
+      "byte_offset": 151330,
+      "id": "windows.raw.thread.raw-record-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread.raw-type-count",
+      "byte_length": 1093,
+      "byte_offset": 152424,
+      "id": "windows.raw.thread.raw-type-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread.raw-function-count",
+      "byte_length": 1126,
+      "byte_offset": 153517,
+      "id": "windows.raw.thread.raw_function_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread.raw-module-name",
+      "byte_length": 1157,
+      "byte_offset": 150173,
+      "id": "windows.raw.thread.raw_module_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread.raw-record-count",
+      "byte_length": 1094,
+      "byte_offset": 151330,
+      "id": "windows.raw.thread.raw_record_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.thread.raw-type-count",
+      "byte_length": 1093,
+      "byte_offset": 152424,
+      "id": "windows.raw.thread.raw_type_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.raw.window",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window.raw-function-count",
+      "byte_length": 1126,
+      "byte_offset": 158556,
+      "id": "windows.raw.window.raw-function-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window.raw-module-name",
+      "byte_length": 1157,
+      "byte_offset": 155211,
+      "id": "windows.raw.window.raw-module-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window.raw-record-count",
+      "byte_length": 1094,
+      "byte_offset": 156368,
+      "id": "windows.raw.window.raw-record-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window.raw-type-count",
+      "byte_length": 1094,
+      "byte_offset": 157462,
+      "id": "windows.raw.window.raw-type-count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window.raw-function-count",
+      "byte_length": 1126,
+      "byte_offset": 158556,
+      "id": "windows.raw.window.raw_function_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window.raw-module-name",
+      "byte_length": 1157,
+      "byte_offset": 155211,
+      "id": "windows.raw.window.raw_module_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window.raw-record-count",
+      "byte_length": 1094,
+      "byte_offset": 156368,
+      "id": "windows.raw.window.raw_record_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.raw.window.raw-type-count",
+      "byte_length": 1094,
+      "byte_offset": 157462,
+      "id": "windows.raw.window.raw_type_count",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.registry",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry.Key",
+      "byte_length": 462,
+      "byte_offset": 86306,
+      "id": "windows.registry.Key",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry.Key.open",
+      "byte_length": 159,
+      "byte_offset": 86899,
+      "id": "windows.registry.Key.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry.Key.value",
+      "byte_length": 131,
+      "byte_offset": 86768,
+      "id": "windows.registry.Key.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry.close",
+      "byte_length": 817,
+      "byte_offset": 89610,
+      "id": "windows.registry.close",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry.open-current-user",
+      "byte_length": 1222,
+      "byte_offset": 87058,
+      "id": "windows.registry.open-current-user",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry.open-current-user",
+      "byte_length": 1222,
+      "byte_offset": 87058,
+      "id": "windows.registry.open_current_user",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry.read-text",
+      "byte_length": 1330,
+      "byte_offset": 88280,
+      "id": "windows.registry.read-text",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.registry.read-text",
+      "byte_length": 1330,
+      "byte_offset": 88280,
+      "id": "windows.registry.read_text",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.resources",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.Library",
+      "byte_length": 506,
+      "byte_offset": 73437,
+      "id": "windows.resources.Library",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.Library.open",
+      "byte_length": 185,
+      "byte_offset": 74100,
+      "id": "windows.resources.Library.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.Library.value",
+      "byte_length": 157,
+      "byte_offset": 73943,
+      "id": "windows.resources.Library.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.call-i32-two",
+      "byte_length": 1216,
+      "byte_offset": 80184,
+      "id": "windows.resources.call-i32-two",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.call-i32-two",
+      "byte_length": 1216,
+      "byte_offset": 80184,
+      "id": "windows.resources.call_i32_two",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.close",
+      "byte_length": 935,
+      "byte_offset": 77853,
+      "id": "windows.resources.close",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.executable-path",
+      "byte_length": 1132,
+      "byte_offset": 74285,
+      "id": "windows.resources.executable-path",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.executable-path",
+      "byte_length": 1132,
+      "byte_offset": 74285,
+      "id": "windows.resources.executable_path",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.load-absolute",
+      "byte_length": 1267,
+      "byte_offset": 76586,
+      "id": "windows.resources.load-absolute",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.load-system",
+      "byte_length": 1169,
+      "byte_offset": 75417,
+      "id": "windows.resources.load-system",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.load-absolute",
+      "byte_length": 1267,
+      "byte_offset": 76586,
+      "id": "windows.resources.load_absolute",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.load-system",
+      "byte_length": 1169,
+      "byte_offset": 75417,
+      "id": "windows.resources.load_system",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.symbol-ascii-z",
+      "byte_length": 1396,
+      "byte_offset": 78788,
+      "id": "windows.resources.symbol-ascii-z",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.resources.symbol-ascii-z",
+      "byte_length": 1396,
+      "byte_offset": 78788,
+      "id": "windows.resources.symbol_ascii_z",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.shell",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.shell",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.shell.local-app-data",
+      "byte_length": 1120,
+      "byte_offset": 90995,
+      "id": "windows.shell.local-app-data",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.shell.local-app-data",
+      "byte_length": 1120,
+      "byte_offset": 90995,
+      "id": "windows.shell.local_app_data",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.shell.open",
+      "byte_length": 1201,
+      "byte_offset": 92115,
+      "id": "windows.shell.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.thread",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.Event",
+      "byte_length": 414,
+      "byte_offset": 50540,
+      "id": "windows.thread.Event",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.Event.open",
+      "byte_length": 131,
+      "byte_offset": 51105,
+      "id": "windows.thread.Event.open",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.Event.value",
+      "byte_length": 151,
+      "byte_offset": 50954,
+      "id": "windows.thread.Event.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.close",
+      "byte_length": 822,
+      "byte_offset": 56081,
+      "id": "windows.thread.close",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.create-event",
+      "byte_length": 1112,
+      "byte_offset": 51236,
+      "id": "windows.thread.create-event",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.create-event",
+      "byte_length": 1112,
+      "byte_offset": 51236,
+      "id": "windows.thread.create_event",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.current-id",
+      "byte_length": 799,
+      "byte_offset": 54379,
+      "id": "windows.thread.current-id",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.current-id",
+      "byte_length": 799,
+      "byte_offset": 54379,
+      "id": "windows.thread.current_id",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.set",
+      "byte_length": 872,
+      "byte_offset": 52348,
+      "id": "windows.thread.set",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.sleep",
+      "byte_length": 903,
+      "byte_offset": 55178,
+      "id": "windows.thread.sleep",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.thread.wait",
+      "byte_length": 1159,
+      "byte_offset": 53220,
+      "id": "windows.thread.wait",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.window",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.window",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.window.Window",
+      "byte_length": 392,
+      "byte_offset": 59964,
+      "id": "windows.window.Window",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.window.Window.value",
+      "byte_length": 182,
+      "byte_offset": 60356,
+      "id": "windows.window.Window.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.window.desktop",
+      "byte_length": 791,
+      "byte_offset": 60538,
+      "id": "windows.window.desktop",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.window.message-box",
+      "byte_length": 1284,
+      "byte_offset": 63265,
+      "id": "windows.window.message-box",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.window.message-box",
+      "byte_length": 1284,
+      "byte_offset": 63265,
+      "id": "windows.window.message_box",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.window.title",
+      "byte_length": 1070,
+      "byte_offset": 62195,
+      "id": "windows.window.title",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.window.valid",
+      "byte_length": 866,
+      "byte_offset": 61329,
+      "id": "windows.window.valid",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt",
+      "byte_length": 164756,
+      "byte_offset": 0,
+      "id": "windows.winrt",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.HString",
+      "byte_length": 537,
+      "byte_offset": 114478,
+      "id": "windows.winrt.HString",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.HString.owned",
+      "byte_length": 193,
+      "byte_offset": 115204,
+      "id": "windows.winrt.HString.owned",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.HString.value",
+      "byte_length": 189,
+      "byte_offset": 115015,
+      "id": "windows.winrt.HString.value",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.Runtime",
+      "byte_length": 504,
+      "byte_offset": 113624,
+      "id": "windows.winrt.Runtime",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.Runtime.initialized",
+      "byte_length": 198,
+      "byte_offset": 114280,
+      "id": "windows.winrt.Runtime.initialized",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.Runtime.module",
+      "byte_length": 152,
+      "byte_offset": 114128,
+      "id": "windows.winrt.Runtime.module",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.activate-instance",
+      "byte_length": 1236,
+      "byte_offset": 124664,
+      "id": "windows.winrt.activate-instance",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.activate-instance",
+      "byte_length": 1236,
+      "byte_offset": 124664,
+      "id": "windows.winrt.activate_instance",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.activation-factory",
+      "byte_length": 1463,
+      "byte_offset": 123201,
+      "id": "windows.winrt.activation-factory",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.activation-factory",
+      "byte_length": 1463,
+      "byte_offset": 123201,
+      "id": "windows.winrt.activation_factory",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.iid-activation-factory",
+      "byte_length": 803,
+      "byte_offset": 115397,
+      "id": "windows.winrt.iid-activation-factory",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.iid-inspectable",
+      "byte_length": 792,
+      "byte_offset": 116200,
+      "id": "windows.winrt.iid-inspectable",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.iid-activation-factory",
+      "byte_length": 803,
+      "byte_offset": 115397,
+      "id": "windows.winrt.iid_activation_factory",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.iid-inspectable",
+      "byte_length": 792,
+      "byte_offset": 116200,
+      "id": "windows.winrt.iid_inspectable",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.initialize-apartment-threaded",
+      "byte_length": 973,
+      "byte_offset": 118029,
+      "id": "windows.winrt.initialize-apartment-threaded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.initialize-multithreaded",
+      "byte_length": 1037,
+      "byte_offset": 116992,
+      "id": "windows.winrt.initialize-multithreaded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.initialize-apartment-threaded",
+      "byte_length": 973,
+      "byte_offset": 118029,
+      "id": "windows.winrt.initialize_apartment_threaded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.initialize-multithreaded",
+      "byte_length": 1037,
+      "byte_offset": 116992,
+      "id": "windows.winrt.initialize_multithreaded",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.runtime-class-name",
+      "byte_length": 1205,
+      "byte_offset": 125900,
+      "id": "windows.winrt.runtime-class-name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.runtime-destroy",
+      "byte_length": 987,
+      "byte_offset": 119002,
+      "id": "windows.winrt.runtime-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.runtime-class-name",
+      "byte_length": 1205,
+      "byte_offset": 125900,
+      "id": "windows.winrt.runtime_class_name",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.runtime-destroy",
+      "byte_length": 987,
+      "byte_offset": 119002,
+      "id": "windows.winrt.runtime_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.string-create",
+      "byte_length": 1296,
+      "byte_offset": 119989,
+      "id": "windows.winrt.string-create",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.string-destroy",
+      "byte_length": 952,
+      "byte_offset": 122249,
+      "id": "windows.winrt.string-destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.string-create",
+      "byte_length": 1296,
+      "byte_offset": 119989,
+      "id": "windows.winrt.string_create",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.string-destroy",
+      "byte_length": 952,
+      "byte_offset": 122249,
+      "id": "windows.winrt.string_destroy",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.trust-level",
+      "byte_length": 2296,
+      "byte_offset": 127105,
+      "id": "windows.winrt.trust-level",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.trust-level",
+      "byte_length": 2296,
+      "byte_offset": 127105,
+      "id": "windows.winrt.trust_level",
+      "topic_id": "api.windows"
+    },
+    {
+      "anchor": "windows.winrt.valid",
+      "byte_length": 964,
+      "byte_offset": 121285,
+      "id": "windows.winrt.valid",
+      "topic_id": "api.windows"
+    }
+  ],
+  "schema": "openc.sh29.topics.v1",
+  "topics": [
+    {
+      "decoded_bytes": 42856,
+      "id": "api-catalog",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/reference/API_CATALOG.md",
+          "sha256": "fcdaca9e662a8f68399f80479c521ec1c89be8096ad20ab04aaefc6a8a0f71ad"
+        }
+      ],
+      "sha256": "15ba1536344f99b7cb989fdeaba1c4c07b6ab8830f235246c34cb82efeb8cbe1",
+      "title": "Public declaration inventory",
+      "virtual_path": "@openc/docs/topics/api-catalog.txt"
+    },
+    {
+      "decoded_bytes": 22414,
+      "id": "api.system.file",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.file/README.md",
+          "sha256": "1234a52decde3138a1bf4e3ef5c6b6c734299f9746a5e921696e48222437f7f5"
+        }
+      ],
+      "sha256": "9fb6b6d259c807c5d0920273166b5621788e1bf9ebb400146f8e5a0cfa80e6ad",
+      "title": "system.file API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.file.txt"
+    },
+    {
+      "decoded_bytes": 16705,
+      "id": "api.system.io",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.io/README.md",
+          "sha256": "352a617bafdea31c66d5bb4321d09e0c0c4460cb1f3d92716edc162b2ae55ec8"
+        }
+      ],
+      "sha256": "0fd30840645bf7882de28441dd82845c44b7958f837f520e1d2348c43678589a",
+      "title": "system.io API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.io.txt"
+    },
+    {
+      "decoded_bytes": 12480,
+      "id": "api.system.memory",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.memory/README.md",
+          "sha256": "9cb9c5ce725bb9ce016c269d48e22e59845ec6ba576eda41bc1647d40797eb9b"
+        }
+      ],
+      "sha256": "0e3cfa477b875af9408417a3217c8d7778716b2654307089b6cbd1c632b32f4a",
+      "title": "system.memory API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.memory.txt"
+    },
+    {
+      "decoded_bytes": 6833,
+      "id": "api.system.path",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.path/README.md",
+          "sha256": "77e5fdaefb257965ce371c9de68152e82b133ca0ee49e34cd71bf52f61cd5387"
+        }
+      ],
+      "sha256": "15f1a6030519750b50618c08e20a464fa0d299f1644e415d539653b4bb514791",
+      "title": "system.path API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.path.txt"
+    },
+    {
+      "decoded_bytes": 10019,
+      "id": "api.system.process",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.process/README.md",
+          "sha256": "e3ec14c43bdf20f83cafe8742bd6ea85e429748c8c31d2df49a841ea3b316657"
+        }
+      ],
+      "sha256": "fff6a77e33b66a7527cae5414a2a823e002c33cad7413df2f0945c513f61fde3",
+      "title": "system.process API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.process.txt"
+    },
+    {
+      "decoded_bytes": 12015,
+      "id": "api.system.text",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.text/README.md",
+          "sha256": "999642a77a40c5a0ebe64f86b33ea8631d04d7ff1e84842827e7c23e9f9fcc8e"
+        }
+      ],
+      "sha256": "943bdb2d5c52025e9ae69e6b7ee3ba29583d6b58e4492f673e11dfb5036e0cb5",
+      "title": "system.text API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.text.txt"
+    },
+    {
+      "decoded_bytes": 164756,
+      "id": "api.windows",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/WINDOWS_API_REFERENCE.md",
+          "sha256": "6fc61a2ff7b3ec13f2cd32af9828750ffb71ae1c16b318c33b2735121920ddf9"
+        }
+      ],
+      "sha256": "98cd2792a550f583a83ca7fcd772b58d25e7bb6ba2589bcdcc55a4dab74ca929",
+      "title": "Windows, COM, WinRT and raw API contracts",
+      "virtual_path": "@openc/docs/topics/api.windows.txt"
+    },
+    {
+      "decoded_bytes": 8136,
+      "id": "capabilities",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/CAPABILITIES.md",
+          "sha256": "2f7532d5f4cfee4cf41ecf3f77734c3f51325f9564448212893d6182952285de"
+        }
+      ],
+      "sha256": "731f39299de36343b143ec50ace27a0c723fb4b39b3fd6ca8c45a9bab0b63c27",
+      "title": "Capabilities and availability",
+      "virtual_path": "@openc/docs/topics/capabilities.txt"
+    },
+    {
+      "decoded_bytes": 2872,
+      "id": "core.01",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "1-conformance-terms-and-safety-outcomes",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "46544aa49212b16fcc2082804918c7f5ba4ebbfda0412b052d2a3e8ea9f44a6d",
+      "title": "1. Conformance, terms, and safety outcomes",
+      "virtual_path": "@openc/docs/topics/core.01.txt"
+    },
+    {
+      "decoded_bytes": 4932,
+      "id": "core.02",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "2-source-translation-and-build-context",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "b11c6d833fed18989fd4e7427cc2e009dc9a070e8861f09ad77d7d40841c4c8a",
+      "title": "2. Source, translation, and build context",
+      "virtual_path": "@openc/docs/topics/core.02.txt"
+    },
+    {
+      "decoded_bytes": 4978,
+      "id": "core.03",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "3-lexical-grammar",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "913cd52ce83fe626b9545655398fba31302aef66da9be41408dd47a8476640cd",
+      "title": "3. Lexical grammar",
+      "virtual_path": "@openc/docs/topics/core.03.txt"
+    },
+    {
+      "decoded_bytes": 5452,
+      "id": "core.04",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "4-modules-imports-and-visibility",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "dc80f6f489ae8b63279cd2fa29fa1f501b0de1f8b40c790707dc53ae1484abc3",
+      "title": "4. Modules, imports, and visibility",
+      "virtual_path": "@openc/docs/topics/core.04.txt"
+    },
+    {
+      "decoded_bytes": 10439,
+      "id": "core.05",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "5-type-system",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "6c0beb54d7b906943285707ee87186c9ce77a869d2bdda8519d8ba34f35cf095",
+      "title": "5. Type system",
+      "virtual_path": "@openc/docs/topics/core.05.txt"
+    },
+    {
+      "decoded_bytes": 8405,
+      "id": "core.06",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "6-declarations-constants-initialization-and-scope",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "d5fd3059345ca33e559e5a6677e5981b43755d4f9e3da54440df01998a48b0d9",
+      "title": "6. Declarations, constants, initialization, and scope",
+      "virtual_path": "@openc/docs/topics/core.06.txt"
+    },
+    {
+      "decoded_bytes": 5094,
+      "id": "core.07",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "7-expressions-and-conversions",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "a4c0899b44fe90a0bfa5b01ce363f3d210b1816c74fe8b4722873c7220ae0ee2",
+      "title": "7. Expressions and conversions",
+      "virtual_path": "@openc/docs/topics/core.07.txt"
+    },
+    {
+      "decoded_bytes": 5423,
+      "id": "core.08",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "8-statements-and-control-flow",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "e7aef2f96ef8df42415ff1a1194db5f13e6fb7ebc9fbb781d9baab803fa58f93",
+      "title": "8. Statements and control flow",
+      "virtual_path": "@openc/docs/topics/core.08.txt"
+    },
+    {
+      "decoded_bytes": 7660,
+      "id": "core.09",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "9-functions-and-overload-resolution",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "ca774ba73d34b342aee56c25ddcb8cb568f148e4e27c6272150942be0ed464fb",
+      "title": "9. Functions and overload resolution",
+      "virtual_path": "@openc/docs/topics/core.09.txt"
+    },
+    {
+      "decoded_bytes": 20652,
+      "id": "core.10",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "10-structs-enums-and-resources",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "d543507597a77d242671ef09d03f877085be0accf68d9b6e187d00c395865047",
+      "title": "10. Structs, enums, and resources",
+      "virtual_path": "@openc/docs/topics/core.10.txt"
+    },
+    {
+      "decoded_bytes": 6984,
+      "id": "core.11",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "11-arrays-slices-bytes-and-text",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "c51dd4d813235d604b0e5e66874460f4df5c4f2abb643a9d94842c08bc4e3313",
+      "title": "11. Arrays, slices, bytes, and text",
+      "virtual_path": "@openc/docs/topics/core.11.txt"
+    },
+    {
+      "decoded_bytes": 9820,
+      "id": "core.12",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "12-optional-values-status-and-recoverable-failure",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "d75d35d471d1b552fafd992c187b307d73ef31f007bb1f5817ffa5b88e488c15",
+      "title": "12. Optional values, status, and recoverable failure",
+      "virtual_path": "@openc/docs/topics/core.12.txt"
+    },
+    {
+      "decoded_bytes": 7913,
+      "id": "core.13",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "13-ownership-borrowing-and-lifetimes",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "b2e7f06cd34fc911dfefa1e8781f9def60d90f70184b51202e44373b8919a155",
+      "title": "13. Ownership, borrowing, and lifetimes",
+      "virtual_path": "@openc/docs/topics/core.13.txt"
+    },
+    {
+      "decoded_bytes": 10934,
+      "id": "core.14",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "14-typed-storage-raw-pointers-and-memory",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "419a1ce0e4d3a885189e449e04401b23caf58c3b8d1cbfd6bdb64e65c145f25b",
+      "title": "14. Typed storage, raw pointers, and memory",
+      "virtual_path": "@openc/docs/topics/core.14.txt"
+    },
+    {
+      "decoded_bytes": 7079,
+      "id": "core.15",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "15-unsafe-code-and-safe-wrapper-obligations",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "36d921112e803dea80a9e097d40b017d43b1e8b48175a50fbe4a5ec82f43f5ae",
+      "title": "15. Unsafe code and safe-wrapper obligations",
+      "virtual_path": "@openc/docs/topics/core.15.txt"
+    },
+    {
+      "decoded_bytes": 4054,
+      "id": "core.16",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "16-diagnostics-rule-identity-and-validation",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "5375fd2fbcf4457c1ac9c0662d61dc82784ad618e3e06d2dca016a666629f7d9",
+      "title": "16. Diagnostics, rule identity, and validation",
+      "virtual_path": "@openc/docs/topics/core.16.txt"
+    },
+    {
+      "decoded_bytes": 6436,
+      "id": "core.17",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "17-deterministic-evaluation-and-sequencing",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "3cf41990562bca7ac975140171c92f3c14a6ffcf06a93e6d9bf50b20ce3b1a51",
+      "title": "17. Deterministic evaluation and sequencing",
+      "virtual_path": "@openc/docs/topics/core.17.txt"
+    },
+    {
+      "decoded_bytes": 8887,
+      "id": "core.18",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "18-flow-sensitive-state-analysis",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "493244eae00c973908b27478ff8ec10dc5331f5ba54175fd9a3a03976458f9f2",
+      "title": "18. Flow-sensitive state analysis",
+      "virtual_path": "@openc/docs/topics/core.18.txt"
+    },
+    {
+      "decoded_bytes": 9875,
+      "id": "core.19",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "19-exact-numeric-execution",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "1a63535a5a4309aa5d2ae4c65dc839a3b1fb8d5107fec298b8c77fbcdc321a23",
+      "title": "19. Exact numeric execution",
+      "virtual_path": "@openc/docs/topics/core.19.txt"
+    },
+    {
+      "decoded_bytes": 11469,
+      "id": "core.20",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "20-scope-actions-cleanup-and-termination",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "d6682410029563c6c63af1a2cf7022203f3e1d395913c51f9e66868993254ede",
+      "title": "20. Scope actions, cleanup, and termination",
+      "virtual_path": "@openc/docs/topics/core.20.txt"
+    },
+    {
+      "decoded_bytes": 9054,
+      "id": "core.21",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "21-target-model-and-portability",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "8f9022926e95481a04e9eb99ebb28618f83c64a0233ae65020c6eb1710b79d39",
+      "title": "21. Target model and portability",
+      "virtual_path": "@openc/docs/topics/core.21.txt"
+    },
+    {
+      "decoded_bytes": 3204,
+      "id": "core.about",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "openc-core-10--language-reference",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "1d8a4b214a2b0d801221616c0063d2920b25ef862f98327840e5fb5735556953",
+      "title": "OpenC Core 1.0 — language reference",
+      "virtual_path": "@openc/docs/topics/core.about.txt"
+    },
+    {
+      "decoded_bytes": 1342,
+      "id": "core.appendix-a-operator-precedence",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "appendix-a-operator-precedence",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "b17422f8380474085f4926cf70c53fe6fb0196e1410a74a11f81719698817304",
+      "title": "Appendix A. Operator precedence",
+      "virtual_path": "@openc/docs/topics/core.appendix-a-operator-precedence.txt"
+    },
+    {
+      "decoded_bytes": 966,
+      "id": "core.appendix-b-candidate-completeness-and-review-boundary",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "appendix-b-candidate-completeness-and-review-boundary",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "3e42cbdbe98d1cbb1bd1f65515363bfa54c36795966d5fa136017974c7112d05",
+      "title": "Appendix B. Candidate completeness and review boundary",
+      "virtual_path": "@openc/docs/topics/core.appendix-b-candidate-completeness-and-review-boundary.txt"
+    },
+    {
+      "decoded_bytes": 14933,
+      "id": "core.normative-grammar",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "normative-grammar",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "1ca84c0269be6b996edf42c9765079e11b2646e76b4df7322c4cdef46af46f95",
+      "title": "Normative grammar",
+      "virtual_path": "@openc/docs/topics/core.normative-grammar.txt"
+    },
+    {
+      "decoded_bytes": 4253,
+      "id": "core.terms",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "terms",
+          "path": "standard/core/OpenC_Core_Current.md",
+          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+        }
+      ],
+      "sha256": "ef9039ab34e8d74e8d2f913b09ec90e6987f3d2f5b339493860db846a7703652",
+      "title": "Terms",
+      "virtual_path": "@openc/docs/topics/core.terms.txt"
+    },
+    {
+      "decoded_bytes": 12556,
+      "id": "developer-guide",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/DEVELOPER_GUIDE.md",
+          "sha256": "548e30ef78899f3874580a38e90f968c1800a33700dadd448010087ea89f67c5"
+        }
+      ],
+      "sha256": "45169897f77c70b97b58117a718533dcc0b6104fd221a74f2ad389d4c0431a7b",
+      "title": "Developer guide",
+      "virtual_path": "@openc/docs/topics/developer-guide.txt"
+    },
+    {
+      "decoded_bytes": 76415,
+      "id": "diagnostics",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json",
+          "sha256": "d7423ab263d96d8b1ad8d5637e1db829c2c656a40c4e7d35775d1ce9ec082439"
+        }
+      ],
+      "sha256": "50a4bcc7f91cc99bdd72670b3be2e75896317b372cf94fc5595df2b5d954c85f",
+      "title": "Diagnostic reference",
+      "virtual_path": "@openc/docs/topics/diagnostics.txt"
+    },
+    {
+      "decoded_bytes": 1428,
+      "id": "example.arguments",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/arguments/README.md",
+          "sha256": "4f2a7f72c9f6fe055890328ed4ca21dd5322c725748f3a43910faf755c63d79d"
+        }
+      ],
+      "sha256": "daa0fc97f2655f8538092be92578ea6b5384727ea48fd266a9013b63eb4f40bf",
+      "title": "Arguments and a useful usage failure",
+      "virtual_path": "@openc/docs/topics/example.arguments.txt"
+    },
+    {
+      "decoded_bytes": 2408,
+      "id": "example.cleanup",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/cleanup/README.md",
+          "sha256": "880dcfd802c9f9e6ea999c09c8818a7d5553217f4dc376144600fe2001acb6aa"
+        }
+      ],
+      "sha256": "c2b8104d65c606e326f296400b26452d3d39bfc20926a11a37d466a82ab0763b",
+      "title": "Scope cleanup on success and early return",
+      "virtual_path": "@openc/docs/topics/example.cleanup.txt"
+    },
+    {
+      "decoded_bytes": 771,
+      "id": "example.eval",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/eval/README.md",
+          "sha256": "41b260d2614f75ffee06504e318d3c7892cd9930d2f732e500519a2e27c9f2b7"
+        }
+      ],
+      "sha256": "4700e5b86a2027a7458a1f493b6031bffe203e7f568ad020c55a2bff6edef26c",
+      "title": "Evaluate one expression without an executable",
+      "virtual_path": "@openc/docs/topics/example.eval.txt"
+    },
+    {
+      "decoded_bytes": 853,
+      "id": "example.hello",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/hello/README.md",
+          "sha256": "333bea6b1d6a1a4ad07906a6ae9f9ea995dc0d9cebe76ab3bd67cab0f641095e"
+        }
+      ],
+      "sha256": "406e37c6920fd2495d55da810eae7815900952dcb138d88aa3e3995e28973882",
+      "title": "Hello: a complete native program",
+      "virtual_path": "@openc/docs/topics/example.hello.txt"
+    },
+    {
+      "decoded_bytes": 4491,
+      "id": "example.report",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/report/README.md",
+          "sha256": "5d0e8f36d9ec4f3c3c76a6d557f1e6a40b78a34a199cbf972cd37b82c2afc06e"
+        }
+      ],
+      "sha256": "f030b41694b5e180a481455ceadd9b06f81ad0aeca6875984c5f0e2d3d0b078c",
+      "title": "Build a two-module UTF-8 report tool",
+      "virtual_path": "@openc/docs/topics/example.report.txt"
+    },
+    {
+      "decoded_bytes": 1304,
+      "id": "example.script",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/script/README.md",
+          "sha256": "0ce56f659c4eda0ba222e3aeecd8d4ffb5281005c065895660a161523f1e0cfd"
+        }
+      ],
+      "sha256": "19c8fb1cdfb8e743d5b2f3d3ea78c2bf3ea0eb2019daaf049392e5ea9cfa3c72",
+      "title": "A script with a function and program arguments",
+      "virtual_path": "@openc/docs/topics/example.script.txt"
+    },
+    {
+      "decoded_bytes": 1238,
+      "id": "example.unicode",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/unicode/README.md",
+          "sha256": "8ba3c5dce97fc7f279ea31188e6dea78c2fc24fb179786754385a0481f1cab94"
+        }
+      ],
+      "sha256": "cdaf46cb2ee0ed705bf8613b1a1cca6cccb99996cf2fec37245492f79ab0e2ed",
+      "title": "Unicode scalars, UTF-8 bytes and failed out",
+      "virtual_path": "@openc/docs/topics/example.unicode.txt"
+    },
+    {
+      "decoded_bytes": 2134,
+      "id": "example.window",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/window/README.md",
+          "sha256": "8b6a9918c0b388ba7616bd152e6b8446992c60cb27b77324d18e490504bb30b7"
+        }
+      ],
+      "sha256": "2da488e68a6b1f3ccdde9d46d31a2a6e3556c8ddd30b50e1b67a4c9a17adac32",
+      "title": "A bounded Windows UI lifetime in script mode",
+      "virtual_path": "@openc/docs/topics/example.window.txt"
+    },
+    {
+      "decoded_bytes": 14895,
+      "id": "grammar",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard/core/grammar/OpenC_Core_Grammar.ebnf",
+          "sha256": "58a475bcb1006565488955064ab99c593dc20468fb3fdf0f07d1121ca3830dfc"
+        }
+      ],
+      "sha256": "3696152da316aa570bc91b666758a6dc25ce4001f28b9418005d2a0c28b2dcf0",
+      "title": "Core grammar",
+      "virtual_path": "@openc/docs/topics/grammar.txt"
+    },
+    {
+      "decoded_bytes": 6873,
+      "id": "hosted",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard/hosted/OpenC_Hosted_Current.md",
+          "sha256": "f61769399e0ae993cafbe034a97624229d3ec0ca2b8413ac8af22e05d4f6046d"
+        }
+      ],
+      "sha256": "c4f64f48abb8362f09e5d2459ded870bdab173fb680908d20e1ce22873f78bdb",
+      "title": "Hosted specification",
+      "virtual_path": "@openc/docs/topics/hosted.txt"
+    },
+    {
+      "decoded_bytes": 9938,
+      "id": "library",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/README.md",
+          "sha256": "4a65d289bea5acbec8a9393b87d90a40973c7e71429102b6d963c4c0ef328fd9"
+        }
+      ],
+      "sha256": "3531c0fbad72545b730e67a9e1c468622c489b54445f702992300ec7d588016e",
+      "title": "Library contracts and boundaries",
+      "virtual_path": "@openc/docs/topics/library.txt"
+    },
+    {
+      "decoded_bytes": 4035,
+      "id": "native",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard/native/OpenC_Native_Current.md",
+          "sha256": "d716f49dac4c1cc4644800f435331e9a962c38e9067076f6247b30c0e5e7bbfb"
+        }
+      ],
+      "sha256": "0b54fe03560febfe63dde97bc9245535ad025a717ab5871197be7f03d8653887",
+      "title": "Native specification",
+      "virtual_path": "@openc/docs/topics/native.txt"
+    },
+    {
+      "decoded_bytes": 4696,
+      "id": "publication",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "release/PUBLICATION_STATUS.md",
+          "sha256": "58b5191153614ed77a588c095777e1fb6fddabb22aa8b459ac74852d753d83b2"
+        }
+      ],
+      "sha256": "44fc46161f415ec662917922013549b16182d13d3c0a49805a5573fe96a7fcb7",
+      "title": "Publication and preview status",
+      "virtual_path": "@openc/docs/topics/publication.txt"
+    },
+    {
+      "decoded_bytes": 6582,
+      "id": "reference",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/REFERENCE.md",
+          "sha256": "c5b0b181b8030428b883ead8787d14c578fa1cd2f5493ce91e815f66e84e0192"
+        }
+      ],
+      "sha256": "00adad35cc9cea488396761fb7ed4e6248e52eb5993c8afd54e310be3fc53967",
+      "title": "Developer reference",
+      "virtual_path": "@openc/docs/topics/reference.txt"
+    },
+    {
+      "decoded_bytes": 3764,
+      "id": "security",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard/core/security/OpenC_Core_Security_Model.md",
+          "sha256": "210724c7c1023470deed9d8f99cb7ba6493b281093549754d52b581a8e4aff83"
+        }
+      ],
+      "sha256": "978847ecc711c76b04bf183a766226d32449d42b2209e13eb354c1545be41537",
+      "title": "Core security model",
+      "virtual_path": "@openc/docs/topics/security.txt"
+    },
+    {
+      "decoded_bytes": 43811,
+      "id": "tooling",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/reference/TOOL_REFERENCE.md",
+          "sha256": "b8e088be8388aad41a7af2bb24b952015e2336e3ca30064bebb7f3ec1fcc8263"
+        }
+      ],
+      "sha256": "b9727cd50d8b1383374c823bd50ef19180a9bb7913e383cdbebf0e3ad3940253",
+      "title": "Compiler and workbench command reference",
+      "virtual_path": "@openc/docs/topics/tooling.txt"
+    },
+    {
+      "decoded_bytes": 3979,
+      "id": "tooling-spec",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard/tooling/OpenC_Tooling_Current.md",
+          "sha256": "047957ea4b9d6afc71c68c37be846571b67aca6ef012adfbf8673906cba269bd"
+        }
+      ],
+      "sha256": "6a8709a70c2687d0a455849ad04a58dc93646903f82837714e7a14993d6fbbf4",
+      "title": "Tooling specification",
+      "virtual_path": "@openc/docs/topics/tooling-spec.txt"
+    },
+    {
+      "decoded_bytes": 14680,
+      "id": "windows-modules",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/WINDOWS_MODULES.md",
+          "sha256": "44160c652ac83365da759eeb207db6c4f9ae6bdd1c5cdda1535bf1c90e0ccb3d"
+        }
+      ],
+      "sha256": "8260fad6c753985abb987a3cd1f7212098866d67798cb4ca0fa0aad42884e5f5",
+      "title": "Windows module boundaries",
+      "virtual_path": "@openc/docs/topics/windows-modules.txt"
+    },
+    {
+      "decoded_bytes": 10299,
+      "id": "workbench",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/WORKBENCH.md",
+          "sha256": "e184b158f13cd7788c1ee8f83c220eb76120af05750e76e2dc7204576d6efe26"
+        }
+      ],
+      "sha256": "06cb0ab5f074997fa0aec39b52d1ddce696f91b4db030adf1d0abb1a4bebfd05",
+      "title": "Workbench reference",
+      "virtual_path": "@openc/docs/topics/workbench.txt"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+17. Deterministic evaluation and sequencing
+===========================================
+Source: standard/core/OpenC_Core_Current.md#17-deterministic-evaluation-and-sequencing
+
+17. Deterministic evaluation and sequencing
+
+[anchor:OPENC-EVAL-FULL-001]
+### OPENC-EVAL-FULL-001 — Full expressions complete before the next full expression
+
+All value computations, checked failures, assignments, ownership transitions, and observable calls caused by one full expression complete before evaluation of the next full expression begins.
+
+[anchor:OPENC-EVAL-NOUNSPEC-001]
+### OPENC-EVAL-NOUNSPEC-001 — OpenC has no unspecified operand order
+
+An implementation shall not select an arbitrary operand or argument evaluation order. Where this standard does not state a special rule, evaluation is left-to-right.
+
+[anchor:OPENC-EVAL-CALL-001]
+### OPENC-EVAL-CALL-001 — Call arguments evaluate left-to-right
+
+Call arguments are evaluated completely from left to right before function-body execution begins.
+
+[anchor:OPENC-EVAL-CALLEE-001]
+### OPENC-EVAL-CALLEE-001 — The called declaration is fixed before argument evaluation
+
+For every user or built-in overload set, name lookup and overload selection complete before argument evaluation begins. The selected declaration does not change in response to argument side effects, later source declarations, or declaration origin.
+
+[anchor:OPENC-EVAL-ARGMODE-001]
+### OPENC-EVAL-ARGMODE-001 — Parameter-mode transitions occur at the call boundary
+
+Borrow activation, output-slot reservation, and ownership consumption occur after all ordinary argument expressions have evaluated successfully and immediately before the call begins.
+
+If argument evaluation fails, no own value is consumed and no out target becomes conditionally initialized by that call.
+
+[anchor:OPENC-EVAL-BINARY-001]
+### OPENC-EVAL-BINARY-001 — Binary operands evaluate left-to-right
+
+For a binary expression left op right, left is evaluated completely before right, except that && and || additionally apply short-circuit rules.
+
+[anchor:OPENC-EVAL-SHORT-001]
+### OPENC-EVAL-SHORT-001 — Short-circuit operators skip the right operand when required
+
+For left && right, right is evaluated only when left is true. For left || right, right is evaluated only when left is false.
+
+[anchor:OPENC-EVAL-UNARY-001]
+### OPENC-EVAL-UNARY-001 — A unary operand evaluates before the unary operation
+
+The operand of a unary operation is evaluated completely before the operation is applied.
+
+[anchor:OPENC-EVAL-ASSIGN-001]
+### OPENC-EVAL-ASSIGN-001 — Assignment evaluates the destination once
+
+The destination location of an assignment is evaluated exactly once before the right-hand expression. The right-hand expression is then evaluated completely, converted under OpenC conversion rules, and written to the destination.
+
+[anchor:OPENC-EVAL-COMPOUND-001]
+### OPENC-EVAL-COMPOUND-001 — Compound assignment evaluates its destination once
+
+target += value and other compound assignments evaluate target once, read its existing value, evaluate value, perform the corresponding checked operation, and write the result.
+
+A compound assignment is not permission to duplicate an indexing call, pointer calculation, or other destination side effect.
+
+[anchor:OPENC-EVAL-ARRAYINIT-001]
+### OPENC-EVAL-ARRAYINIT-001 — Array initializer expressions evaluate left-to-right
+
+Array initializer expressions evaluate from the first written element to the last. An array value becomes fully initialized only when every required element initializer completes successfully.
+
+[anchor:OPENC-EVAL-STRUCTINIT-001]
+### OPENC-EVAL-STRUCTINIT-001 — Named struct initializer expressions evaluate in source order
+
+Explicit named field expressions evaluate in the order written. Omitted field defaults then evaluate in field declaration order.
+
+All initializer values are prepared before the new struct object's lifetime begins. If evaluation fails, no completed object exists.
+
+[anchor:OPENC-EVAL-DEFAULT-001]
+### OPENC-EVAL-DEFAULT-001 — A field default is evaluated for each construction that uses it
+
+A field default is evaluated independently each time an initializer omits that field, subject to the declared evaluation order.
+
+[anchor:OPENC-EVAL-CONSTRUCT-001]
+### OPENC-EVAL-CONSTRUCT-001 — construct begins lifetime only after complete initialization
+
+construct(storage, initializer) first verifies the storage state, evaluates the initializer, and then begins the object lifetime. If the initializer fails, the storage remains uninitialized and may be used for a later construction attempt.
+
+[anchor:OPENC-EVAL-RETURN-001]
+### OPENC-EVAL-RETURN-001 — Return values are prepared before scope actions run
+
+A return expression is evaluated and its value or ownership transfer is prepared before scope-exit actions execute. Scope actions then execute in required order, after which the prepared value is transferred to the caller.
+
+A return shall not prepare a borrow to an object that is destroyed by the same return's scope exit.
+
+[anchor:OPENC-EVAL-BREAK-001]
+### OPENC-EVAL-BREAK-001 — Loop exit state is prepared before exited-scope cleanup
+
+For break and continue, control-flow destination is determined before cleanup actions for exited scopes run. The transfer occurs only after those actions complete.
+
+[anchor:OPENC-EVAL-SCOPE-REGISTER-001]
+### OPENC-EVAL-SCOPE-REGISTER-001 — A scope statement registers; it does not call immediately
+
+At a scope statement, the called declaration is resolved and arguments are captured according to OPENC-CLEANUP-CALLEE-001, OPENC-CLEANUP-VALUE-001, OPENC-CLEANUP-REF-001, and OPENC-CLEANUP-OWN-001. The cleanup call itself executes only when the lexical scope exits.
+
+[anchor:OPENC-EVAL-SCOPE-NESTED-001]
+### OPENC-EVAL-SCOPE-NESTED-001 — Scope arguments cannot hide deferred nested calls
+
+A scope action argument shall not contain a nested fallible call, ownership-producing call, or other operation whose timing would be ambiguous. Such work shall be performed in an ordinary preceding statement and its resulting stable binding passed to the scope action.
+
+[anchor:OPENC-EVAL-OBSERVABLE-001]
+### OPENC-EVAL-OBSERVABLE-001 — Optimization preserves defined observable order
+
+An optimizer may reorder internal work only when the change cannot alter defined calls, explicit device or target effects, checked-failure location, ownership state, cleanup order, or other observable Core behavior.

@@ -1,0 +1,70 @@
+3. Lexical grammar
+==================
+Source: standard/core/OpenC_Core_Current.md#3-lexical-grammar
+
+3. Lexical grammar
+
+[anchor:OPENC-LEX-IDENT-001]
+### OPENC-LEX-IDENT-001 — Identifier spelling and token selection are stable
+
+Identifier comparison is case-sensitive and uses exact decoded scalar spelling. Lexical analysis uses deterministic maximal munch: at one source position the implementation chooses the longest token admitted by the lexical grammar; comment openers are recognized before the / operator; equal-length alternatives are resolved by the explicit token-class rules and never by implementation preference.
+
+[anchor:OPENC-LEX-TYPEWORD-001]
+### OPENC-LEX-TYPEWORD-001 — Reserved and predeclared words cannot be rebound
+
+A source declaration shall not introduce a local, parameter, field, function, type, enum item, module constant, or module-local qualifier whose unqualified spelling is a reserved word or predeclared type word. The complete word classification is fixed by OPENC-LEX-WORDCLASS-001.
+
+[anchor:OPENC-LEX-TYPEQUALIFIER-001]
+### OPENC-LEX-TYPEQUALIFIER-001 — Predeclared type words may be explicit module segments
+
+A declared module name may contain a predeclared type word as one segment. In a qualified name followed by ., parser context treats that segment as module qualification. An unqualified predeclared type word remains a type spelling and is never an ordinary value binding. Other reserved words are not module segments.
+
+
+[anchor:OPENC-LEX-MAXIMAL-001]
+### OPENC-LEX-MAXIMAL-001 — Tokenization uses deterministic maximal munch
+
+At each source offset the lexer consumes the longest valid token. Multi-character operators and comment delimiters are considered before their single-character prefixes. A numeric literal is consumed only while its separators and digits remain valid; an invalid continuation produces a lexical diagnostic rather than silent token splitting when the continuation would otherwise look like a literal suffix.
+
+[anchor:OPENC-LEX-WORDCLASS-001]
+### OPENC-LEX-WORDCLASS-001 — Word spellings have one closed classification
+
+The reserved words are: import, export, const, struct, resource, enum, unsafe, void, own, out, when, ref, ptr, optional, storage, if, else, while, for, switch, case, default, break, continue, return, scope, cast, cast_unchecked, reinterpret, construct, destroy, size_of, align_of, true, false, null, and none.
+
+The predeclared type words are: i8, i16, i32, i64, u8, u16, u32, u64, isize, usize, bool, byte, f32, f64, text, and status. A lexer may emit specialized token kinds for these words, but the parser-visible classification and module-segment exception shall match the normative grammar.
+
+[anchor:OPENC-LITERAL-INTEGER-001]
+### OPENC-LITERAL-INTEGER-001 — Integer literals are exact mathematical integers
+
+An integer literal has no hidden overflow before it is checked against its expression context and destination type.
+
+[anchor:OPENC-LITERAL-RANGE-001]
+### OPENC-LITERAL-RANGE-001 — Destination range is checked
+
+A literal shall not initialize or convert to an integer type that cannot represent its value.
+
+Leading-zero octal notation is not supported.
+
+[anchor:OPENC-LITERAL-TEXT-001]
+### OPENC-LITERAL-TEXT-001 — Text literals create exact scalar sequences
+
+A text literal denotes the Unicode scalar sequence produced by its source characters and escapes. A raw quote, backslash, CR, or LF cannot occur as an unescaped text character. Invalid or unterminated escapes and invalid scalar escapes are lexical errors. Core performs no implicit normalization; canonically equivalent but distinct scalar sequences remain distinct values.
+
+[anchor:OPENC-LITERAL-SEPARATOR-001]
+### OPENC-LITERAL-SEPARATOR-001 — Numeric separators occur only between digits
+
+An underscore in a numeric literal occurs only between two valid digits of that literal's base. Leading, trailing, doubled, prefix-adjacent, decimal-point-adjacent, or exponent-marker-adjacent underscores are not numeric tokens and produce a lexical diagnostic.
+
+[anchor:OPENC-LITERAL-FLOATDEFAULT-001]
+### OPENC-LITERAL-FLOATDEFAULT-001 — An unconstrained floating literal has type f64
+
+When no expected floating type is supplied, a floating literal has type f64. Context may select f32 only when the literal rounds to the exact f32 value required by OPENC-NUM-FLOAT-FORMAT-001 and OPENC-NUM-FLOAT-ROUND-001.
+
+[anchor:OPENC-LITERAL-NOSUFFIX-001]
+### OPENC-LITERAL-NOSUFFIX-001 — Numeric literals have no type suffixes
+
+Spellings such as 10u32, 1.0f, or implementation-specific suffixes are not plain OpenC Core Candidate 2. The destination declaration or an explicit conversion supplies the intended type.
+
+[anchor:OPENC-LITERAL-UNICODE-001]
+### OPENC-LITERAL-UNICODE-001 — Unicode escapes denote valid scalar values
+
+A \\u{HEX} escape shall contain one through six hexadecimal digits and denote a Unicode scalar value from U+0000 through U+10FFFF excluding the surrogate range U+D800 through U+DFFF.

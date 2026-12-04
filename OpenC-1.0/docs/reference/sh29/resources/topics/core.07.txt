@@ -1,0 +1,101 @@
+7. Expressions and conversions
+==============================
+Source: standard/core/OpenC_Core_Current.md#7-expressions-and-conversions
+
+7. Expressions and conversions
+
+[anchor:OPENC-EXPR-ORDER-001]
+### OPENC-EXPR-ORDER-001 — Operand evaluation is left-to-right
+
+Function arguments and binary operands are evaluated from left to right. Each operand completes before the next begins, subject only to the explicit short-circuit rules for && and ||.
+
+[anchor:OPENC-CALL-COUNT-001]
+### OPENC-CALL-COUNT-001 — Argument count matches
+
+A call shall supply the required number of arguments.
+
+[anchor:OPENC-CALL-TYPE-001]
+### OPENC-CALL-TYPE-001 — Argument types match parameter modes
+
+Arguments shall satisfy value, borrow, output, and ownership-transfer requirements without implicit lossy conversion.
+
+[anchor:OPENC-MEMBER-UNKNOWN-001]
+### OPENC-MEMBER-UNKNOWN-001 — Unknown members are rejected
+
+A member access shall name a member defined by the type or a standard built-in property.
+
+[anchor:OPENC-INDEX-SAFE-001]
+### OPENC-INDEX-SAFE-001 — Safe indexing checks bounds
+
+Array and slice indexing is statically proven or checked at runtime.
+
+[anchor:OPENC-SLICE-RANGE-CHECK-001]
+### OPENC-SLICE-RANGE-CHECK-001 — Slice ranges are checked
+
+For values[start..end], the valid condition is start <= end && end <= values.length. Failure is a defined checked failure.
+
+[anchor:OPENC-ARITH-TYPE-001]
+### OPENC-ARITH-TYPE-001 — Numeric operands have matching types
+
+There are no C-style integer promotions. Mixed-width or mixed-signedness arithmetic requires explicit conversion.
+
+[anchor:OPENC-ARITH-MINUS-001]
+### OPENC-ARITH-MINUS-001 — Unary minus is range-checked
+
+Negating the minimum signed value is checked overflow.
+
+[anchor:OPENC-EQUALITY-RESOURCE-001]
+### OPENC-EQUALITY-RESOURCE-001 — Resource equality is not implicit
+
+Resource types define domain-specific comparison functions when meaningful.
+
+[anchor:OPENC-BOOL-SHORT-001]
+### OPENC-BOOL-SHORT-001 — Boolean operators short-circuit
+
+The right operand of && is evaluated only when the left operand is true. The right operand of || is evaluated only when the left operand is false.
+
+[anchor:OPENC-ASSIGN-TARGET-001]
+### OPENC-ASSIGN-TARGET-001 — Assignment targets are mutable locations
+
+A constant, read-only borrow, read-only slice, literal, or temporary is not assignable.
+
+[anchor:OPENC-ASSIGN-CONVERT-001]
+### OPENC-ASSIGN-CONVERT-001 — Assignment does not perform lossy conversion
+
+The assigned value shall match the destination or convert implicitly without possible information loss.
+
+[anchor:OPENC-PTR-ADDRESS-001]
+### OPENC-PTR-ADDRESS-001 — Raw address acquisition is unsafe and location-bounded
+
+&location requires unsafe context and one addressable stable live location. The result is ptr T for a mutable location or ptr const T for a const location. Valid locations are eligible local objects, referred objects, non-ownership fields, and fixed-array or slice elements. Whole arrays, slice values, empty storage, temporaries, literals, call results, aggregate temporaries, and ownership-bearing resource fields are not addressable by Core. Array elements are addressed explicitly as &array[index].
+
+
+[anchor:OPENC-PTR-ADDRESSABLE-001]
+### OPENC-PTR-ADDRESSABLE-001 — Addressable locations have one stable lifetime and representable pointed-to type
+
+An addressable location shall have an active lifetime, stable storage for the pointer's required use, and a pointed-to type expressible by ptr T. Address acquisition creates pointer provenance for that exact object or element lifetime generation. Moving, destroying, or reconstructing the object invalidates later typed access through the pointer according to the ordinary provenance rules.
+
+[anchor:OPENC-PTR-DEREF-001]
+### OPENC-PTR-DEREF-001 — Raw dereference is unsafe
+
+Reading or writing through *p requires an unsafe boundary.
+
+[anchor:OPENC-PTR-ARITH-001]
+### OPENC-PTR-ARITH-001 — Raw pointer arithmetic is unsafe
+
+Raw pointer arithmetic has target-documented address semantics and no safe bounds guarantee.
+
+[anchor:OPENC-PTR-NULL-001]
+### OPENC-PTR-NULL-001 — Null dereference is invalid
+
+Dereferencing null has no safe OpenC result. An implementation may trap, report, or expose a documented target fault, but shall not treat the case as unrestricted optimizer permission.
+
+[anchor:OPENC-CAST-EXACT-001]
+### OPENC-CAST-EXACT-001 — Checked cast means value-preserving cast
+
+cast(T, value) succeeds only when the applicable OPENC-NUM-CAST-* rule defines the value as exactly representable by T. Rounding, truncation, wrapping, and saturation require their own explicit operations.
+
+[anchor:OPENC-PTR-COMPARE-001]
+### OPENC-PTR-COMPARE-001 — Pointer equality is universal; ordering and subtraction require common provenance
+
+Pointer equality and inequality are defined for all raw pointers: two null values are equal; two non-null values are equal only when they identify the same provenance and offset. Ordered comparison and pointer subtraction require common provenance and positions within the permitted range, including one-past.

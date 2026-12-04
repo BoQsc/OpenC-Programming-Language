@@ -1,83 +1,104 @@
-# OpenC standalone Windows distribution
+# OpenC standalone Windows delivery
 
-This package is the OpenC 1.0 Windows x86-64 Hosted standalone distribution.
-Its `openc.exe` compiler is built from the canonical OpenC `.p` compiler
-source and emits x64 machine code and PE32+ executables through the first-party
-OpenC backend.
+Use the [developer reference](../docs/REFERENCE.md) for full language/API/tool
+contracts and [capabilities and availability](../docs/CAPABILITIES.md) for the
+supported platform, bundled modules, evaluator limits and preview distinctions.
 
-Build an OpenC project from any working directory:
+## Published 1.1.0: one executable
+
+The current compiler/workbench release is **OpenC 1.1.0**, targeting
+**Windows x86-64 Hosted**. OpenC Core remains at language level **1.0**. The
+complete workbench requires Windows 10 version 1809+ or Windows 11.
+
+The primary public asset is a single `openc.exe`:
+
+- Size: **8,506,880 bytes**.
+- SHA-256: `9e45c42a66b7c533c503ab117b42cba273811a98a7a1894e184574446d711b6d`.
+- Release/download/qualification identity: [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md).
+
+Copy that executable to a suitable directory and run it without extracting a
+runtime/source package beside it. The allowlisted libraries, templates and help
+are embedded. The executable contains its first-party Windows runtime and x64/
+PE32+ backend; normal compilation does not invoke DMD, DUB, TinyCC, a C compiler,
+Python, an assembler or an external linker, or require a separate CRT.
+
+The embedded library surface is smaller than the full repository library
+project. Use the capability map for the exact distinction; the presence of a
+`windows.*` source file does not mean every module is bundled in this asset.
+
+## Commands and workbench
+
+Invoke the graphical or terminal workbench explicitly:
 
 ```powershell
-C:\path\to\OpenC\openc.exe build `
-  --project=C:\path\to\project\openc.project.json `
-  --output=C:\path\to\project\program.exe
+.\openc.exe gui
+.\openc.exe tui
+.\openc.exe repl
 ```
 
-The compiler owns its CRT-free Windows runtime and backend. It does not invoke
-TinyCC, a C compiler, DMD, DUB, Python, an assembler, or an external linker.
+In the published 1.1.0 binary, no-argument startup selects the terminal workbench
+when attached to a terminal and prints CLI help when redirected. Desktop-first
+GUI startup in later previews is a separate behavior.
 
-Check or run a project directly:
+Compile or run a source file, evaluate an expression, or execute a script:
 
-```text
-openc.exe check --project=C:\path\to\project\openc.project.json --output=check-record.json
-openc.exe run --project=C:\path\to\project\openc.project.json -- arguments
+```powershell
+.\openc.exe build C:\project\main.p --output=C:\project\program.exe
+.\openc.exe run C:\project\main.p -- "an argument with spaces"
+.\openc.exe eval "1 + 2"
+.\openc.exe script C:\project\task.p -- first second
 ```
 
-`check` prints concise human diagnostics and optionally preserves stable
-machine streams in `openc.check.v1`. `version`, `target`, and
-`explain RULE-ID` provide compiler, target, and canonical rule information.
+`script`, `eval` and persistent REPL execution are released, bounded evaluator
+modes; they are not unrestricted equivalents of native compilation. Generated
+native executables run without OpenC. For complete mode semantics, limits and
+session commands, see [WORKBENCH](../docs/WORKBENCH.md).
 
-Format, inspect, or test a project directly:
+Existing project workflows remain available:
 
-```text
-openc.exe fmt --check --project=C:\path\to\project\openc.project.json
-openc.exe fmt --write C:\path\to\project\source\main.p
-openc.exe info --project=C:\path\to\project\openc.project.json --json
-openc.exe test --manifest=C:\path\to\project\openc.tests.json --report=test-result.json
+```powershell
+.\openc.exe build --project=C:\project\openc.project.json --output=C:\project\program.exe
+.\openc.exe check --project=C:\project\openc.project.json --output=check-record.json
+.\openc.exe run --project=C:\project\openc.project.json -- arguments
+.\openc.exe fmt --check --project=C:\project\openc.project.json
+.\openc.exe info --project=C:\project\openc.project.json --json
+.\openc.exe test --manifest=C:\project\openc.tests.json --report=test-result.json
+.\openc.exe lsp --stdio
 ```
 
-These commands emit stable `openc.format.v1`, `openc.tool_context.v1`, and
-`openc.test_result.v1` records. Test discovery and execution are name-sorted;
-language, runtime-assertion, and infrastructure failures remain distinct.
+`version`, `target` and `explain RULE-ID` expose compiler, target and rule
+information. F1/workbench help is not a completed searchable offline full
+reference manual; the reference links above remain the documentation front door.
 
-Start the native language server for an editor client with:
+## Local integration previews
 
-```text
-openc.exe lsp --stdio
-```
+Later source-tree work includes automatic scratch saves, direct GUI startup,
+Explorer/location actions and per-user `.p` association toggling. Those changes
+are not part of the immutable public 1.1.0 asset and do not inherit its full
+qualification. Preview evidence and known limits belong to the particular
+preview, as identified by its binary/source hashes. See the workbench guide and
+[capability map](../docs/CAPABILITIES.md) before relying on preview behavior.
 
-SH-12 supports JSON-RPC lifecycle/capability negotiation, bounded
-multi-document open/change/close synchronization, stable OpenC rule-ID
-diagnostics, SH-10 document formatting, native document symbols and typed
-hover, project definition/reference navigation, deterministic completion,
-and validated safe rename over `Content-Length` framed UTF-8 messages.
-Baseline transcripts use `openc.lsp_transcript.v1`; project-semantic
-transcripts use `openc.semantic_lsp_transcript.v1`.
+## Historical multi-asset standalone packages
 
-The optional bootstrap seed at `bootstrap/openc-stage0.exe` is a previous
-OpenC-native compiler binary retained for bootstrap continuity. It is not
-invoked by `openc.exe build` or by the required conformance gate. Legacy D and
-Python implementation source is not shipped in this standalone distribution.
+The 1.0.x and earlier release-candidate standalone archives used a different
+layout. Instructions referring to `bootstrap/openc-stage0.exe`, adjacent source
+or conformance directories, `STANDALONE-MANIFEST.sha256`,
+`STANDALONE-RELEASE.json`, source ZIPs and editor VSIX assets describe those
+historical packages. They are not files a current single-EXE user must install.
 
-Run the OpenC-authored conformance gate with:
+To reproduce a historical package's self-hosting or conformance checks, use its
+matching tag, archive and bundled instructions. In particular,
+`openc.exe validate --manifest=conformance/fixtures/MANIFEST.json` requires the
+referenced fixture tree; it is not a copied-alone 1.1.0 installation step.
+The [SH-6 record](SH6_STANDALONE_EVIDENCE.md),
+[RC9 record](RC9_STANDALONE_EVIDENCE.md) and historical sections of
+[publication status](PUBLICATION_STATUS.md) preserve those artifacts' roles,
+results and identities. Existing published assets are not rewritten.
 
-```text
-openc.exe validate --manifest=conformance/fixtures/MANIFEST.json --output=conformance-report.json
-```
-
-For the supported Windows Hosted mode, `openc.exe` provides the six
-`system.file`, `system.io`, `system.memory`, `system.path`, `system.process`,
-and `system.text` modules. These modules lower to the OpenC-owned Windows
-runtime embedded by the native backend. The authored `.p` Native-provider
-library sources are included for future Native work; that separately scoped
-provider is not a Windows Hosted release gate.
-
-Package integrity is recorded in `STANDALONE-MANIFEST.sha256`; component roles,
-input paths, and compiler/backend hashes are in `STANDALONE-RELEASE.json`.
-The applicable project licenses are `LICENSE`, `LICENSES/0BSD.txt`, and
-`LICENSES/CC0-1.0.txt`. Legacy C/TinyCC and D/Python audit/bootstrap sources
-are intentionally outside this standalone distribution.
-
-The supported release target is Windows x86-64 Hosted. Linux, freestanding,
-and the separately scoped Native provider are optional future work and do not
-gate this package.
+[Support terms](SUPPORT_POLICY.md) and the project
+[license policy](../LICENSE_POLICY.md) apply. The software license is
+[0BSD](../LICENSE); specifications and documentation use
+[CC0-1.0](../LICENSES/CC0-1.0.txt), with separate notices for retained third-party
+material. Linux, freestanding and other target/provider source records do not
+extend the supported Windows Hosted release claim.

@@ -1,0 +1,126 @@
+21. Target model and portability
+================================
+Source: standard/core/OpenC_Core_Current.md#21-target-model-and-portability
+
+21. Target model and portability
+
+[anchor:OPENC-TARGET-CONTEXT-001]
+### OPENC-TARGET-CONTEXT-001 — One declared target record supplies every Core target fact
+
+Before semantic analysis, the implementation provides an inspectable target record containing target identity, pointer width, endianness, object-size limits, required alignments, and unsafe fault outcomes. Every target-dependent rule names a field from this record; undeclared host facts cannot influence conformance.
+
+[anchor:OPENC-TARGET-BYTE-001]
+### OPENC-TARGET-BYTE-001 — Addressable bytes are eight bits
+
+The smallest addressable storage unit used by OpenC object representations is eight bits.
+
+[anchor:OPENC-TARGET-ENDIAN-001]
+### OPENC-TARGET-ENDIAN-001 — Endianness is declared but does not change value semantics
+
+The target record declares little- or big-endian byte order for object representations and Native boundaries. Integer, floating, array, struct, and text value semantics are independent of endianness unless a byte-level operation explicitly observes representation.
+
+[anchor:OPENC-TARGET-ALIGN-001]
+### OPENC-TARGET-ALIGN-001 — Every complete object type has a reported alignment
+
+An implementation shall provide size and alignment information to tooling for complete object types relevant to the active target.
+
+[anchor:OPENC-TARGET-ARRAYLAYOUT-001]
+### OPENC-TARGET-ARRAYLAYOUT-001 — Arrays are contiguous without inter-element padding
+
+For T[N], elements occupy N consecutive T slots with the alignment of T. The address difference between adjacent elements is the target-reported size of T in target bytes.
+
+[anchor:OPENC-TARGET-STRUCTLAYOUT-001]
+### OPENC-TARGET-STRUCTLAYOUT-001 — Ordinary struct layout is not a portable wire format
+
+Field order is semantically fixed, but physical offsets and padding are target-defined and reported through the active target record. Exact external or wire layout is outside Core Candidate 2.
+
+[anchor:OPENC-TARGET-PADDING-001]
+### OPENC-TARGET-PADDING-001 — Padding is not part of value semantics
+
+Padding bytes do not participate in equality, copying meaning, hashing, serialization, or initialization state. Reading padding as initialized data requires an unsafe target operation and remains subject to target policy.
+
+[anchor:OPENC-TARGET-SIZEOF-001]
+### OPENC-TARGET-SIZEOF-001 — size_of reports one positive complete object size
+
+size_of(T) is a compile-time usize value for a complete Core object-representation type. Valid operands are primitive object types, enum, struct, resource, fixed array, slice, optional plain value, ref T, ptr T, and storage T. void and incomplete types are invalid. Every complete object type occupies at least one target byte, including an empty struct or resource.
+
+[anchor:OPENC-TARGET-ALIGNOF-001]
+### OPENC-TARGET-ALIGNOF-001 — align_of reports one positive complete object alignment
+
+align_of(T) is a compile-time nonzero usize value for the same complete object-representation domain accepted by size_of(T). The alignment is expressed in target bytes and is a power of two unless the target record explicitly declares another finite alignment model supported by the implementation.
+
+
+[anchor:OPENC-TARGET-QUERYDOMAIN-001]
+### OPENC-TARGET-QUERYDOMAIN-001 — Type-query operands form one closed complete-object domain
+
+Type queries reject void, incomplete declarations, parameter modes such as own and out, and any syntax that is not a type. A supported implementation shall report size and alignment for every valid Core type in the closed domain; it cannot accept the type in source while leaving the query meaning unspecified.
+
+[anchor:OPENC-TARGET-STORAGESIZE-001]
+### OPENC-TARGET-STORAGESIZE-001 — Typed storage has the target size and alignment of its target
+
+For valid storage T, size_of(storage T) == size_of(T) and align_of(storage T) == align_of(T). Compiler-only lifetime state is not part of the runtime object representation exposed by these queries.
+
+[anchor:OPENC-TARGET-ARRAYSIZE-001]
+### OPENC-TARGET-ARRAYSIZE-001 — Fixed-array size is element size multiplied by length
+
+For T[N], size_of(T[N]) == size_of(T) * N. A type whose required size exceeds the target's maximum object size is unsupported and diagnosed before translation succeeds.
+
+[anchor:OPENC-TARGET-QUERY-001]
+### OPENC-TARGET-QUERY-001 — Type queries do not evaluate runtime expressions
+
+size_of and align_of accept a type, not an expression. They introduce no hidden runtime evaluation or object access. Target-dependent results are included in portability and build-context reporting when they affect observable layout or external interfaces.
+
+[anchor:OPENC-TARGET-PTRPROV-001]
+### OPENC-TARGET-PTRPROV-001 — Every usable raw pointer carries declared provenance
+
+A non-null raw pointer used for typed or byte access carries provenance identifying one active object, fixed array, typed-storage object lifetime, or allocation. Address-of establishes object provenance; allocator/provider contracts establish allocation provenance; derivation preserves provenance. Integer-derived or foreign pointers require an explicit target contract before access.
+
+[anchor:OPENC-TARGET-PTROFFSET-001]
+### OPENC-TARGET-PTROFFSET-001 — Pointer offsets are bounded by provenance and element size
+
+For ptr T, adding or subtracting an integer changes the offset by size_of(T) bytes. The resulting position shall remain within the provenance extent or exactly one-past. Arithmetic on ptr byte advances by one byte.
+
+[anchor:OPENC-TARGET-PTRCROSS-001]
+### OPENC-TARGET-PTRCROSS-001 — Pointer derivation never changes provenance by arithmetic
+
+Arithmetic cannot move a pointer into another object or allocation, even when numeric addresses are adjacent. A pointer that numerically falls inside another object but retains the wrong provenance is not valid for access to that object.
+
+[anchor:OPENC-TARGET-PTRCOMPARE-001]
+### OPENC-TARGET-PTRCOMPARE-001 — Ordered pointer comparison uses one common provenance
+
+<, <=, >, >=, and pointer subtraction are valid only when both non-null pointers have the same provenance and compatible element interpretation. Equality remains defined under OPENC-PTR-COMPARE-001.
+
+[anchor:OPENC-TARGET-PTRINT-001]
+### OPENC-TARGET-PTRINT-001 — Pointer/integer conversion is unsafe and target-contract bound
+
+Converting a pointer to an integer or an integer to a pointer requires unsafe context and a declared target operation. Pointer-to-integer conversion exposes a target address representation. Integer-to-pointer conversion does not invent usable provenance unless the target operation explicitly associates the address with a declared region. A pointer lacking usable provenance cannot be dereferenced.
+
+[anchor:OPENC-TARGET-FAULTMODEL-001]
+### OPENC-TARGET-FAULTMODEL-001 — Unsafe precondition violations produce bounded target faults
+
+When an unsafe operation violates a documented precondition, the consequence is one of the target's declared fault outcomes, such as a synchronous trap, operating-system fault, hardware fault, or implementation termination. The target record names the permitted outcomes. No such violation authorizes unrelated arbitrary compiler behavior.
+
+[anchor:OPENC-TARGET-NOARBITRARY-001]
+### OPENC-TARGET-NOARBITRARY-001 — Unsafe invalidity does not authorize unrelated compiler invention
+
+The compiler shall not use a possible invalid unsafe operation as unrestricted permission to remove or invent unrelated observable behavior before the fault. Optimizations may rely only on explicit safe rules, proven conditions, or declared unsafe assumptions.
+
+[anchor:OPENC-TARGET-SANITIZE-001]
+### OPENC-TARGET-SANITIZE-001 — Sanitizing targets may trap earlier
+
+An implementation may add bounds, provenance, alignment, lifetime, and use-after-free checks to unsafe operations and trap before the physical target would fault.
+
+[anchor:OPENC-PORTABILITY-PLAIN-001]
+### OPENC-PORTABILITY-PLAIN-001 — Plain OpenC excludes undeclared ABI assumptions
+
+A program that depends on undeclared struct offsets, native serialization layout, hidden calling conventions, or unreported target state is not portable plain OpenC.
+
+[anchor:OPENC-TARGET-SCHEMA-001]
+### OPENC-TARGET-SCHEMA-001 — Core target records have a minimum portable schema
+
+The minimum target record contains: stable target name, architecture, pointer width, endianness, maximum object size, supported integer widths, alignment for each primitive type, floating formats, and the permitted target-fault outcomes. Implementations may add fields without changing Core meaning.
+
+[anchor:OPENC-TARGET-CROSS-001]
+### OPENC-TARGET-CROSS-001 — Cross-compilation uses target context exclusively
+
+When build host and target differ, source validity, isize/usize, layout queries, pointer behavior, and fault classification use the declared target record. The host filesystem, ABI, pointer width, or endianness cannot silently substitute.

@@ -1,0 +1,16 @@
+Appendix B. Candidate completeness and review boundary
+======================================================
+Source: standard/core/OpenC_Core_Current.md#appendix-b-candidate-completeness-and-review-boundary
+
+Appendix B. Candidate completeness and review boundary
+
+Every active rule in this book has a final CC2 disposition of keep, rewrite, or add. Every retired inherited rule has an explicit successor. All P0 and P1 coherence issues identified by Specification Control CB1 have a candidate resolution in this package.
+
+Remaining gates before OpenC Core 1.0 are external to candidate authoring:
+
+- independent grammar, type-system, security, ownership, and usability review;
+- a complete implementation exercising the normative grammar and semantic algorithms;
+- execution of the Core conformance corpus;
+- maintained real programs;
+- resolution of defects exposed by implementation evidence;
+- owner ratification of licensing, governance, and release authority.

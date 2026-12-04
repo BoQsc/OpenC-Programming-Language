@@ -1,0 +1,97 @@
+4. Modules, imports, and visibility
+===================================
+Source: standard/core/OpenC_Core_Current.md#4-modules-imports-and-visibility
+
+4. Modules, imports, and visibility
+
+[anchor:OPENC-MODULE-IDENTITY-001]
+### OPENC-MODULE-IDENTITY-001 — Logical module identity comes from declared project context
+
+Each source unit is assigned exactly one logical module name by explicit project/build context before language processing. Source spelling and file extension do not create module identity. The assignment is reported in diagnostics and reproducibility records.
+
+[anchor:OPENC-MODULE-IMPORT-001]
+### OPENC-MODULE-IMPORT-001 — Imports name one declared logical module
+
+import a.b; makes the exported declarations of logical module a.b available to that source unit. An import does not paste source text, execute initialization code, or discover a module through undeclared filesystem search.
+
+[anchor:OPENC-MODULE-SHORT-001]
+### OPENC-MODULE-SHORT-001 — Short qualifiers are canonical when unambiguous
+
+Documentation should prefer the unambiguous short module qualifier for ordinary calls.
+
+[anchor:OPENC-MODULE-AMBIGUOUS-001]
+### OPENC-MODULE-AMBIGUOUS-001 — Ambiguous short qualifiers are rejected
+
+If two imported module paths have the same final segment, use of that short segment is invalid. Full qualification remains available.
+
+
+import graphics.color;
+import terminal.color;
+
+graphics.color.convert(value);
+
+
+[anchor:OPENC-MODULE-PRIVATE-001]
+### OPENC-MODULE-PRIVATE-001 — Declarations are private by default
+
+A declaration without export shall not be referenced from another module.
+
+[anchor:OPENC-MODULE-EXPORT-001]
+### OPENC-MODULE-EXPORT-001 — Public API is explicit
+
+An exported declaration shall expose only types and contracts visible to its importing modules.
+
+[anchor:OPENC-MODULE-CYCLE-001]
+### OPENC-MODULE-CYCLE-001 — The Core 1.0 candidate rejects module import cycles
+
+The directed graph of logical module imports shall be acyclic. Any strongly connected component containing more than one module, or a self-import, is rejected with a diagnostic showing the cycle path.
+
+[anchor:OPENC-MODULE-MULTISOURCE-001]
+### OPENC-MODULE-MULTISOURCE-001 — Source units assigned to one module form one declaration set
+
+All source units explicitly assigned to the same logical module contribute top-level declarations to one module declaration set. Declarations are order-independent except for module-constant dependency evaluation. Diagnostics retain the originating source unit and location.
+
+[anchor:OPENC-MODULE-DUPLICATE-001]
+### OPENC-MODULE-DUPLICATE-001 — Duplicate declarations are checked across the complete module
+
+After composing all source units of one module, duplicate non-overloadable declarations, duplicate type names, duplicate module constants, and identical function signatures are rejected regardless of source-unit order.
+
+[anchor:OPENC-MODULE-IMPORTLOCAL-001]
+### OPENC-MODULE-IMPORTLOCAL-001 — Imports remain local to their source unit
+
+An import affects only the source unit containing it. Another source unit in the same logical module shall declare its own imports. This keeps source dependencies visible and prevents accidental import-order coupling.
+
+[anchor:OPENC-MODULE-FULLIMPORT-001]
+### OPENC-MODULE-FULLIMPORT-001 — Full qualification still requires an import
+
+Writing graphics.color.convert does not bypass dependency declaration. The source unit shall import graphics.color before using either its short or full qualifier.
+
+[anchor:OPENC-MODULE-IMPORTIDEMPOTENT-001]
+### OPENC-MODULE-IMPORTIDEMPOTENT-001 — Duplicate identical imports have no added effect
+
+Repeated import of the same module in one source unit is permitted and has no semantic effect beyond the first identical import.
+
+[anchor:OPENC-MODULE-ORDER-001]
+### OPENC-MODULE-ORDER-001 — Top-level declaration meaning is source-order independent
+
+Function, type, enum, resource, and module-constant declarations may refer to declarations in the same logical module regardless of source-unit or textual order, subject to cycle and completeness rules. Implementations shall not make validity depend on directory enumeration order.
+
+[anchor:OPENC-MODULE-NOREEXPORT-001]
+### OPENC-MODULE-NOREEXPORT-001 — Imports do not re-export names
+
+Importing a module does not make that module's declarations part of the importing module's public API. Re-export syntax is not part of Core Candidate 2. Users import the defining logical module directly.
+
+[anchor:OPENC-MODULE-MAPPING-001]
+### OPENC-MODULE-MAPPING-001 — Filesystem mapping is outside source-language semantics
+
+Project tooling maps source paths to logical modules and records that mapping. Core does not mandate a source-file extension, directory convention, package manager, or implicit parent-directory search.
+
+[anchor:OPENC-MODULE-CONSTCYCLE-001]
+### OPENC-MODULE-CONSTCYCLE-001 — Module constant cycles are rejected
+
+The dependency graph of module constant initializers shall be acyclic after name resolution. A cycle is rejected even when an implementation could choose an evaluation order or one branch appears unused.
+
+[anchor:OPENC-MODULE-API-001]
+### OPENC-MODULE-API-001 — Exported signatures expose only accessible complete types
+
+An exported declaration shall not expose a private or incomplete type in a position that importing modules must name or lay out. A resource may expose its opaque type identity without exposing its fields.

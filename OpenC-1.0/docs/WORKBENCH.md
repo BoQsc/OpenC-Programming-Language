@@ -1,11 +1,125 @@
 # OpenC workbench
 
-SH-28 implementation guide. Final release qualification is still in progress.
+For language/API lookup and the complete capability map, start with the
+[developer reference](REFERENCE.md) and [capabilities](CAPABILITIES.md).
+This page covers workbench operation and command workflows.
+
+SH-28 workbench guide. The desktop-first startup and automatic scratch saves
+described below are available in the local Easy Run preview; the published
+v1.1.0 binary still uses the original startup behavior.
 
 The Windows x64 workbench is one `openc.exe`. Copy it to any directory and run
 it offline. Windows 10 version 1809 or later supplies the native window controls,
 fonts and ConPTY program terminal. Built-in libraries, starter projects, help and
 rule descriptions are embedded in the executable.
+
+## Offline reference (SH-29)
+
+In the SH-29 development binary, click **Reference (F1)** or press F1 to open
+the full reference in a separate native window. It starts with capabilities
+and precise rules, followed by library/tool contracts, recipes and learning.
+The reader is read-only and opening it preserves your editor text. Type a
+topic/API/diagnostic ID or search text, then press Enter or **Search / Go**.
+Select a topic on the left or a related-topic link below the page. Back and
+Forward retain navigation history; Ctrl+F focuses search; F1 returns to the
+index. No browser, network connection or documentation installation is needed.
+
+```powershell
+openc docs --list
+openc docs --search ownership
+openc docs system.file.read_text
+openc docs OPENC-TYPE-BOOL-001
+openc docs --gui
+openc docs --examples
+openc docs --export-example report C:\Projects\my-report
+openc docs --open-example hello
+```
+
+**Open example** creates a fresh project copy in
+`%LOCALAPPDATA%\OpenC\Scratch\example-...` (with a temporary-directory fallback)
+and opens its entry file in a separate editor. It never replaces existing
+editor code or executes the example automatically. `--export-example` instead
+writes to your chosen new directory; existing destinations are rejected.
+Multi-module examples include their project manifest and additional sources.
+Read the example's instructions for required arguments and input files.
+
+In the terminal workbench, F1 opens a full-page reference view. Ctrl+O selects
+a topic, Ctrl+F searches, and Ctrl+P accepts `:docs TOPIC`, `:search TEXT` or
+`:example ID`. PgUp/PgDn and Up/Down scroll the complete page; Left/Right pan
+long lines; Home/End reach the ends. Enter follows a topic/link on the first
+visible content line. Escape returns to the unchanged source document.
+
+The manual is generated from the same maintained reference, structured
+metadata and sample sources as the repository documentation. Freshness checks
+reject stale generated content. This SH-29 feature is separate from the
+immutable published v1.1.0 executable and its original F1 workbench help.
+
+## Start writing immediately (Easy Run preview)
+
+Double-click `openc.exe`, type the following in the editor, and click **Run**
+(F5):
+
+```openc
+io.println("Hello, world!")
+```
+
+The graphical workbench opens directly. Run saves an unnamed document to a
+unique `scratch-<random>.p` file in `%LOCALAPPDATA%\OpenC\Scratch` without a
+filename prompt, then shows output or errors below the editor. Each Run starts
+a fresh program. Repeated runs update the same scratch file; a new document
+gets a new file. Scratch files remain after closing the workbench. **Save As**
+(Ctrl+Shift+S) lets you choose a permanent location and name.
+
+Short scripts can use top-level statements without an import, `main`, or a
+semicolon on the final expression. This Run mode accepts up to 64 KiB of source.
+A source file with a top-level `main`, or an opened project, uses the native
+build-and-run path instead. The `script` CLI command keeps its usual syntax.
+
+## Windows files and Explorer (local preview)
+
+**Show in Explorer** opens the containing folder with the current source file
+selected. Clicking the displayed file location does the same. For an untitled
+document, OpenC first creates its automatic recovery file without a filename
+prompt. Revealing an existing file preserves any unsaved edits in the editor;
+it does not write those edits over the disk file. **Copy Path** copies the full
+location for use in other applications. The graphical shortcuts are
+Ctrl+Shift+E for Show in Explorer and Ctrl+Shift+C for Copy Path.
+
+Register OpenC for `.p` files using the editor's association controls or:
+
+```powershell
+openc associate
+openc associate --default
+```
+
+Registration applies to the current Windows user and adds OpenC to **Open
+with**. **Enable .p opening** registers OpenC directly, verifies Windows' active
+handler, and confirms when `.p` files will open with this binary. It does not
+open Settings. Enabling sets the ordinary per-user `.p` association directly,
+including replacing an ordinary legacy default. Registration alone preserves
+another default. A protected Windows UserChoice can still take precedence;
+the editor reports that case accurately. **Default Apps** and the explicit
+second command open Windows Settings for that separate choice. Keep the
+binary at the registered location, and register it again after moving it.
+
+The association button reflects Windows' current state: **Disable .p opening**
+when OpenC is the active handler, and **Enable .p opening** otherwise. It checks
+at startup, after each click, and while the editor is open. Disable restores the
+ordinary association recorded before enabling, or removes only OpenC's own
+default when no earlier association was recorded. It also removes OpenC's own
+`.p` candidate entries so Windows does not select it automatically as the only
+candidate. An unrelated application's default and entries are preserved.
+
+Double-clicking a `.p` file associated with OpenC opens that file in a new
+graphical editor, with its path visible and contents ready to edit. It does not
+execute the source automatically. Each open creates a separate window, leaving
+other editors and unsaved work intact. Explicit file opening also works without
+registration:
+
+```powershell
+openc --open "C:\My project\hello.p"
+openc "C:\My project\hello.p"
+```
 
 ## Compile, run and create
 
@@ -70,12 +184,14 @@ openc tui hello/main.p
 openc gui hello/main.p
 ```
 
-`openc` with no arguments opens the terminal workbench when attached to a
-terminal. With redirected input/output it prints ordinary CLI help.
+In the Easy Run preview, double-clicking opens the graphical workbench and
+closes its newly created console. `openc` with no arguments in an existing
+terminal opens the terminal workbench. With redirected input/output it prints
+ordinary CLI help. Explicit `gui` and `tui` select either interface.
 
 Both interfaces provide an editor, file browser, diagnostics, REPL and program
 terminal. The graphical window adds native file dialogs, mouse selection and
-clipboard support. Save a document before building it. The terminal pane accepts
+clipboard support. Run and Build save the document automatically. The terminal pane accepts
 input for the running program; its output can contain terminal control sequences.
 
 | Key | Action |
@@ -89,6 +205,7 @@ input for the running program; its output can contain terminal control sequences
 | F7 | Build |
 | F8 | Cancel the owned build, program or evaluator |
 | Ctrl+N / Ctrl+O / Ctrl+S | New / open / save |
+| Ctrl+Shift+S | Save As (graphical window) |
 | Ctrl+Z / Ctrl+Y | Undo / redo |
 | Ctrl+R | Enter a REPL cell or workbench command |
 | Ctrl+Q | Close, with an unsaved-changes check |

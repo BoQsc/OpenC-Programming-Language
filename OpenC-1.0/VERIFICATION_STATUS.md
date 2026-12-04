@@ -1,4 +1,20 @@
-# OpenC 1.0.0 verification status
+# OpenC verification status
+
+Current published compiler/workbench: [1.1.0](release/PUBLICATION_STATUS.md).
+SH-28's qualification contract is [documented here](docs/SH28_QUALIFICATION.md);
+the published source/release identity must be distinguished from later local
+previews. SH-27's completed qualification is recorded
+[separately](compiler/selfhost/SH27_1_0_1_QUALIFICATION.md).
+
+Use the [capability map](docs/CAPABILITIES.md) for current supported targets,
+execution modes and preview limitations. Source presence, API inventory and
+documentation coverage do not establish execution or release qualification.
+
+## Historical 1.0.0 verification record
+
+The measurements and exclusions below retain their original release context.
+For example, excluding script/live from 1.0 does not exclude the scripting and
+REPL features subsequently published in compiler/workbench 1.1.0.
 
 Date: 2026-09-13
 Host: Windows 10.0.19045, x86-64

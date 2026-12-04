@@ -1,0 +1,40 @@
+Unicode scalars, UTF-8 bytes and failed out
+===========================================
+Source: docs/sh29_examples/unicode/README.md
+
+Unicode scalars, bytes and a failed out
+
+Build openc.project.json to unicode.exe and run it. Exact output:
+
+
+世界🙂
+scalars=3 bytes=10
+combining scalars=2 bytes=3
+out-of-range handled
+
+
+The source's é contains U+0065 followed by U+0301. A user-perceived glyph is
+not necessarily one scalar, and a scalar need not occupy one UTF-8 byte.
+text.length counts scalars; text.byte_length counts bytes. Neither is a
+general terminal display-width calculation.
+
+Indexes are zero based. Index 3 is outside a three-scalar string.
+text.scalar_at reports failure through status; the program never reads
+scalar after that failed out. Replace the deliberate invalid index with 2
+to explore the successful branch, then restore the canonical source before
+running its exact-output manifest case.
+
+
+Canonical entry: main.p
+Mode: native
+
+Expected results (source-authored, not an execution claim):
+[
+  {
+    "id": "length-and-bounds",
+    "args": [],
+    "expected_stdout": "世界🙂\nscalars=3 bytes=10\ncombining scalars=2 bytes=3\nout-of-range handled\n",
+    "expected_stderr": "",
+    "expected_exit": 0
+  }
+]

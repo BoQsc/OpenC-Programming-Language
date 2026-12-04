@@ -1,0 +1,92 @@
+8. Statements and control flow
+==============================
+Source: standard/core/OpenC_Core_Current.md#8-statements-and-control-flow
+
+8. Statements and control flow
+
+[anchor:OPENC-BLOCK-BRACES-001]
+### OPENC-BLOCK-BRACES-001 — Control-flow bodies use braces
+
+if, else, while, for, switch cases, unsafe, and when bodies require braces. Single-statement brace omission is not OpenC.
+
+[anchor:OPENC-STMT-SEMICOLON-001]
+### OPENC-STMT-SEMICOLON-001 — Statement boundaries are explicit
+
+OpenC does not use newline-based semicolon insertion.
+
+[anchor:OPENC-COND-BOOL-001]
+### OPENC-COND-BOOL-001 — Ordinary conditions are bool
+
+The conditions of if, while, and for shall have type bool. Integer, pointer, optional, text, slice, and object truthiness are not part of ordinary module code.
+
+[anchor:OPENC-FOR-SCOPE-001]
+### OPENC-FOR-SCOPE-001 — For-loop declarations are loop-local
+
+Names declared in the initializer are not visible after the loop.
+
+[anchor:OPENC-SWITCH-NOFALL-001]
+### OPENC-SWITCH-NOFALL-001 — Switch cases execute one body without fallthrough
+
+A switch subject is evaluated exactly once. At most one matching case body is entered. Completing that body exits the switch; execution never falls into a later case. break exits the nearest enclosing switch or loop, while continue targets only the nearest enclosing loop.
+
+[anchor:OPENC-SWITCH-ENUM-001]
+### OPENC-SWITCH-ENUM-001 — Enum and boolean switches are exhaustiveness-checkable
+
+A switch over an enum is exhaustive when every enumerator value is covered or a default case exists. A switch over bool is exhaustive when both true and false are covered or a default exists. Strict and critical validation may require exhaustiveness; Core execution remains defined for a non-exhaustive unmatched switch by executing no case body.
+
+
+[anchor:OPENC-SWITCH-DOMAIN-001]
+### OPENC-SWITCH-DOMAIN-001 — Switch subjects use one finite scalar domain
+
+A switch subject has type bool, byte, a fixed-width integer, isize, usize, or one enum type. Floating, text, pointer, reference, optional, aggregate, resource, array, slice, and storage subjects are invalid.
+
+[anchor:OPENC-SWITCH-CASE-001]
+### OPENC-SWITCH-CASE-001 — Switch cases are unique representable constants of the subject type
+
+Every case expression is a constant expression exactly representable as the subject type. Enum cases use the same enum type. Case values are compared by the subject type's ordinary equality. A case does not perform lossy conversion.
+
+[anchor:OPENC-SWITCH-DUPLICATE-001]
+### OPENC-SWITCH-DUPLICATE-001 — Duplicate switch case values are rejected
+
+After constant evaluation and exact conversion to the switch subject type, no two case labels may have the same value. At most one default case is permitted.
+
+[anchor:OPENC-SWITCH-EXECUTE-001]
+### OPENC-SWITCH-EXECUTE-001 — Switch selects one equal case, default, or no body
+
+The subject is evaluated once before any case body. The unique equal case executes when present; otherwise the default body executes when present; otherwise no body executes. Case expressions introduce no runtime evaluation.
+
+[anchor:OPENC-LOOP-CONTEXT-001]
+### OPENC-LOOP-CONTEXT-001 — Break and continue target the nearest eligible construct
+
+break is valid inside a loop or switch and exits the nearest enclosing such construct. continue is valid only inside a loop and begins the next iteration of the nearest enclosing loop. A nested switch does not intercept continue.
+
+
+[anchor:OPENC-IF-EXECUTE-001]
+### OPENC-IF-EXECUTE-001 — If evaluates one boolean condition and one selected branch
+
+An if condition is evaluated exactly once. When true, the first block executes; otherwise the else block or nested if executes when present. The unselected branch has no runtime effects.
+
+[anchor:OPENC-WHILE-EXECUTE-001]
+### OPENC-WHILE-EXECUTE-001 — While checks before every iteration
+
+A while condition is evaluated before the first iteration and before every later iteration. A false result exits the loop. continue transfers to the next condition evaluation; break exits the loop immediately after required cleanup for exited scopes.
+
+[anchor:OPENC-FOR-EXECUTE-001]
+### OPENC-FOR-EXECUTE-001 — For has fixed initializer, condition, iteration, and body order
+
+A for initializer executes once. Before each iteration, the condition executes when present; an omitted condition is true. When true, the body executes, then the iteration expression executes when present, then control returns to the condition. continue transfers to the iteration expression and then the condition. break exits without executing the iteration expression.
+
+[anchor:OPENC-RETURN-TYPE-001]
+### OPENC-RETURN-TYPE-001 — Return matches the function result type
+
+A non-void function returns a compatible value on every reachable completed path. A void function returns no value.
+
+[anchor:OPENC-RETURN-LIFETIME-001]
+### OPENC-RETURN-LIFETIME-001 — Returned borrows remain valid
+
+A function shall not return a safe reference or slice that outlives its owner.
+
+[anchor:OPENC-STMT-UNREACHABLE-001]
+### OPENC-STMT-UNREACHABLE-001 — Unreachable ordinary code produces a warning diagnostic
+
+An ordinary statement that cannot execute because every preceding path terminates produces a flow warning in plain Core. Validation overlays may elevate it to an error. Unreachable source is still parsed and type-checked to prevent hidden invalid syntax or declarations.

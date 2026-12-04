@@ -1,5 +1,9 @@
 
-# Current OpenC Core 1.0 release-candidate authority
+# Current OpenC Core 1.0 language authority
+
+For direct topic lookup, use the [developer reference](../../docs/REFERENCE.md).
+The Core language level and compiler/workbench release version are separate;
+see [publication status](../../release/PUBLICATION_STATUS.md) for released binaries.
 
 Read in this order:
 
