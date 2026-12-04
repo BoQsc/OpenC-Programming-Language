@@ -291,7 +291,7 @@
     },
     {
       "id": "workbench",
-      "sha256": "05a63a8ee566b301c70d8dbe37691d3e409454f3f5ed1b3a59386967a4270670",
+      "sha256": "c669b676de399e246cf8040570a482c8f540c124073b0e91412c5f21a26cb317",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     },

@@ -14,6 +14,7 @@ from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
 
 
 def gui_startup(quiet=None):
+    if os.environ.get("OPENC_PRIVATE_TEST_DESKTOP")=="1":quiet=False
     if quiet is None:quiet=os.environ.get("GITHUB_ACTIONS","").lower()!="true"
     startup=subprocess.STARTUPINFO()
     startup.dwFlags=subprocess.STARTF_USESHOWWINDOW

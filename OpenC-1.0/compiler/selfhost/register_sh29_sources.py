@@ -38,6 +38,10 @@ def required_paths(root: Path) -> dict[str, set[str]]:
                                    "demos": set(), "required_non_source": set()}
     patterns = (
         ("compiler_selfhost", "compiler/selfhost/source/sh29*.p"),
+        ("compiler_selfhost", "compiler/selfhost/source/sh31*.p"),
+        ("tools_python", "compiler/selfhost/*sh31*.py"),
+        ("tools_python", "compiler/selfhost/gui_test_desktop.py"),
+        ("tools_python", "scripts/generate_workbench_icons.py"),
         ("tools_python", "compiler/selfhost/*sh29*.py"),
         ("tools_python", "scripts/*sh29*.py"),
         ("tools_python", "scripts/*reference*.py"),
@@ -46,7 +50,7 @@ def required_paths(root: Path) -> dict[str, set[str]]:
     )
     for group, pattern in patterns:
         groups[group].update(p.relative_to(root).as_posix() for p in root.glob(pattern) if p.is_file())
-    for folder in ("docs/reference", "docs/sh29_examples", "docs/sh30"):
+    for folder in ("docs/reference", "docs/sh29_examples", "docs/sh30", "icons"):
         for path in (root / folder).rglob("*"):
             if path.is_file() and "__pycache__" not in path.parts:
                 group = "demos" if path.suffix == ".p" else "required_non_source"
@@ -54,6 +58,7 @@ def required_paths(root: Path) -> dict[str, set[str]]:
     groups["required_non_source"].update(p.relative_to(root).as_posix() for p in root.glob("docs/*.md"))
     groups["required_non_source"].update(p.relative_to(root).as_posix() for p in root.glob("standard_library/*REFERENCE*.md"))
     groups["required_non_source"].update(p.relative_to(root).as_posix() for p in root.glob("release/SH29*.json"))
+    groups["required_non_source"].add("scripts/requirements-workbench.txt")
     return groups
 
 

@@ -1,4 +1,4 @@
-openc.sh28.release_source_additions.v1	1	529
+openc.sh28.release_source_additions.v1	1	539
 compiler/selfhost/SH28_CONTENT_INTEGRATION.md
 compiler/selfhost/SH28_SHARED_CONSOLE_LAYOUT.md
 compiler/selfhost/SH28_SOURCE_RELEASE_ADDITIONS.tsv
@@ -395,6 +395,16 @@ compiler/selfhost/source/sh28_worker.p
 compiler/selfhost/source/sh29_docs.p
 compiler/selfhost/source/sh29_docs_gui.p
 compiler/selfhost/source/sh29_reference_data.p
+compiler/selfhost/source/sh31_design.p
+compiler/selfhost/source/sh31_editor.p
+compiler/selfhost/source/sh31_events.p
+compiler/selfhost/source/sh31_icon_data.p
+compiler/selfhost/source/sh31_icons.p
+compiler/selfhost/source/sh31_layout.p
+compiler/selfhost/source/sh31_panels.p
+compiler/selfhost/source/sh31_project.p
+compiler/selfhost/source/sh31_settings.p
+compiler/selfhost/source/sh31_window.p
 compiler/selfhost/source/winmd_metadata.p
 compiler/selfhost/source/winmd_projection.p
 compiler/selfhost/source/winmd_projection_layout.p

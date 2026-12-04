@@ -30,6 +30,8 @@ unsafe void sh28_gui_instance_api(ref Sh28Host h) {
     sh28_host_bind(h,115,"user32.dll","ReleaseDC");
     sh28_host_bind(h,116,"gdi32.dll","SelectObject");
     sh28_host_bind(h,117,"gdi32.dll","GetTextMetricsW");
+    sh28_host_bind(h,118,"gdi32.dll","GetTextExtentPoint32W");
+    sh28_u32(h.scratch,0,8);sh28_u32(h.scratch,4,10);sh28_os(h,96,sh28_address(h.scratch),0,0,0,0,0);
 }
 unsafe Sh28GuiFileId sh28_gui_file_id(ref Sh28Host h,text path) {
     Sh28GuiFileId id=Sh28GuiFileId{volume=0,high=0,low=0,valid=false};

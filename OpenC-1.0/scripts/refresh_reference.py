@@ -11,6 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = (
+    "scripts/generate_workbench_icons.py",
     "scripts/generate_sh30_guides.py",
     "scripts/generate_api_reference.py",
     "scripts/generate_sh29_reference.py",

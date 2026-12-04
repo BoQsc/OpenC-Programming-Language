@@ -44,6 +44,17 @@ class Windows:
         }
         for name,(arguments,result) in signatures.items():
             function=getattr(self.user,name);function.argtypes=arguments;function.restype=result
+        if os.environ.get('OPENC_PRIVATE_TEST_DESKTOP')=='1':
+            self.user.GetThreadDesktop.argtypes=[W.DWORD];self.user.GetThreadDesktop.restype=W.HANDLE
+            self.owner.kernel.GetCurrentThreadId.restype=W.DWORD
+            desktop=self.user.GetThreadDesktop(self.owner.kernel.GetCurrentThreadId())
+            self.user.EnumDesktopWindows.argtypes=[W.HANDLE,self.callback,W.LPARAM];self.user.EnumDesktopWindows.restype=W.BOOL
+            def enumerate_private(callback,parameter):
+                C.set_last_error(0)
+                result=self.user.EnumDesktopWindows(desktop,callback,parameter)
+                if not result and C.get_last_error():raise C.WinError(C.get_last_error())
+                return True
+            self.user.EnumWindows=enumerate_private
         self.owner.kernel.OpenProcess.argtypes=[W.DWORD,W.BOOL,W.DWORD]
         self.owner.kernel.OpenProcess.restype=W.HANDLE
         self.owner.kernel.IsProcessInJob.argtypes=[W.HANDLE,W.HANDLE,C.POINTER(W.BOOL)]
@@ -233,7 +244,7 @@ def hold_example_window(native, window, seconds=2):
 def verify_window_example(native, target, report):
     # This gate intentionally observes a visible user workflow. Keep local
     # development off the user's desktop; full qualification runs on Actions.
-    if os.environ.get('GITHUB_ACTIONS')!='true':
+    if os.environ.get('GITHUB_ACTIONS')!='true' and os.environ.get('OPENC_PRIVATE_TEST_DESKTOP')!='1':
         raise RuntimeError('Visible window example qualification requires the hosted Windows desktop')
     from verify_sh28_workbench_gui import post_owned_button
     result={'status':'FAIL','runs':[],'input':'owned control messages; no activation/cursor API'}

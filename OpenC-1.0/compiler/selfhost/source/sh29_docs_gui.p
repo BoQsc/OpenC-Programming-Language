@@ -66,7 +66,8 @@ unsafe void sh29_gui_show(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, us
     sh28_gui_text(h, g.editor, sh28_view(g.edit_text)); sh28_os(h, 34, g.editor, 177, 0, 0, 0, 0);
     usize offset = sh29_offset(sh29_field(entry, 4));
     if offset > 0 && offset < text.byte_length(contents) {
-        usize unit = sh28_gui_unit_at(w.document, offset); sh28_os(h, 34, g.editor, 177, unit, unit, 0, 0); sh28_os(h, 34, g.editor, 183, 0, 0, 0, 0);
+        usize unit = sh28_gui_unit_at(w.document, offset);usize scan=0;while scan<offset {if byte_at_or_zero(contents,scan)==10 {unit=unit+1;}scan=scan+1;}
+        sh28_os(h, 34, g.editor, 177, unit, unit, 0, 0); sh28_os(h, 34, g.editor, 183, 0, 0, 0, 0);
     }
     sh29_gui_links(h, g, contents);
     sh28_gui_text(h, g.status_window, sh29_field(entry, 1));
@@ -84,6 +85,7 @@ unsafe void sh29_gui_show(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, us
     }
 }
 unsafe void sh29_gui_filter(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, text query) {
+    sh28_os(h,34,g.browser,11,0,0,0,0);
     sh28_os(h, 34, g.browser, 388, 0, 0, 0, 0); g.topic_count = 0;
     text index = sh29_index(); usize row = 0; usize at = 0;
     while row < 4096 && at < text.byte_length(index) {
@@ -94,6 +96,7 @@ unsafe void sh29_gui_filter(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, 
             memory.store_usize(g.topic_map + g.topic_count * 8, row); g.topic_count = g.topic_count + 1;
         } row = row + 1;
     }
+    sh28_os(h,34,g.browser,11,1,0,0,0);sh28_os(h,73,g.browser,0,1,0,0,0);
     g.browser_selection = ~cast(usize, 0);
     if g.topic_count > 0 {
         sh28_os(h, 34, g.browser, 390, 0, 0, 0, 0); g.browser_selection = 0;
@@ -142,7 +145,7 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
     if text.byte_length(sh29_index()) == 0 { io.error("error[OPENC-DOCS]: reference unavailable\n"); return 1; }
     Sh28Host h = sh28_host(); sh28_os(h, 47, ~cast(usize, 3), 0, 0, 0, 0, 0);
     Sh28Workbench w = sh28_workbench();
-    Sh28Gui g = Sh28Gui{window = 0, editor = 0, terminal = 0, command = 0, browser = 0, status_window = 0, command_label = 0, guide = 0,
+    Sh28Gui g = Sh28Gui{window = 0, editor = 0, terminal = 0, command = 0, browser = 0, status_window = 0, command_label = 0, guide = 0, status_separator = 0, design = null,
         buttons = memory.alloc(128), message = memory.alloc(48), edit_text = sh28_bytes(2097154), terminal_text = sh28_bytes(4096),
         width = 0, height = 0, dpi = 0, font = 0, revision = 0, terminal_generation = 0, browser_selection = ~cast(usize, 0), high_surrogate = 0, editor_valid = true, showing_diagnostics = false, association_check = 0, association_enabled = false,
         reveal_path = sh28_bytes(0), reveal_started = 0, reveal_next = 0, reveal_pending = false, reveal_generation = 0, reveal_selected_at = 0,

@@ -18,7 +18,7 @@ struct Sh28Workbench {
     usize focus; usize diagnostic_at; bool run_after_build; bool building; bool evaluating;
     bool quit; usize revision;
     Sh28Bytes reference_body; usize reference_line; usize reference_column; bool reference_mode;
-    ptr byte gui_tabs; Sh28Bytes run_source;
+    ptr byte gui_tabs; Sh28Bytes run_source; bool log_repl;
 }
 unsafe Sh28Workbench sh28_workbench() {
     return Sh28Workbench{document = sh28_document(), terminal = sh28_terminal(80, 12),
@@ -30,7 +30,7 @@ unsafe Sh28Workbench sh28_workbench() {
         diagnostic_manifest_bytes=sh28_bytes(1048576),diagnostic_paths=sh28_bytes(1048576),diagnostic_bytes=sh28_bytes(8388608),diagnostic_records=null,diagnostic_count=0,
         focus = 0, diagnostic_at = 0, run_after_build = false, building = false, evaluating = false,
         quit = false, revision = 1, reference_body = sh28_bytes(524288), reference_line = 0, reference_column = 0, reference_mode = false,
-        gui_tabs = null, run_source = sh28_bytes(32768)};
+        gui_tabs = null, run_source = sh28_bytes(32768), log_repl=false};
 }
 unsafe void sh28_workbench_free(ref Sh28Host h, ref Sh28Workbench w) {
     // Let an idle persistent worker discharge language-owned resources on a
@@ -55,9 +55,10 @@ unsafe void sh28_workbench_free(ref Sh28Host h, ref Sh28Workbench w) {
 }
 unsafe void sh28_status(ref Sh28Workbench w, text value) { sh28_set(w.notice, value); w.revision = w.revision + 1; }
 unsafe void sh28_log(ref Sh28Workbench w, text value) {
-    sh28_terminal_feed(w.terminal, value); w.revision = w.revision + 1;
+    if !sh31_capture_log(w,value,false) {sh28_terminal_feed(w.terminal,value);}w.revision=w.revision+1;
 }
 unsafe void sh28_log_text(ref Sh28Workbench w, text value) {
+    if sh31_capture_log(w,value,true) {w.revision=w.revision+1;return;}
     // Piped compiler/REPL output has logical LF newlines. ConPTY output is VT
     // and goes through sh28_log unchanged; only plain streams get ONLCR here.
     usize i = 0; while i < text.byte_length(value) {
@@ -275,11 +276,11 @@ unsafe void sh28_workbench_tick(ref Sh28Host h, ref Sh28Workbench w) {
             else if w.program.cancelled {sh28_put(message,"Stopped");}
             else if w.program.exit_code==0 {sh28_put(message,"Run finished successfully");}
             else {sh28_put(message,"Run failed — see Output for errors; exit code ");sh28_number(message,w.program.exit_code);}
-            sh28_status(w, sh28_view(message));sh28_log(w,"\r\n[");sh28_log_text(w,sh28_view(message));sh28_log(w,"]\r\n");sh28_free(message);
+            sh28_status(w, sh28_view(message));if !was_building && !w.program.cancelled && w.program.exit_code==0 {sh28_log(w,"\u{1b}[92m");}sh28_log(w,"\r\n[");sh28_log_text(w,sh28_view(message));sh28_log(w,"]\u{1b}[0m\r\n");sh28_free(message);
         }
     }
     bool was_evaluating = w.evaluator.running; sh28_child_tick(h, w.evaluator);
-    if w.evaluator.read.length > 0 { sh28_workbench_session_feed(w, sh28_view(w.evaluator.read)); }
+    if w.evaluator.read.length > 0 {w.log_repl=true;sh28_workbench_session_feed(w,sh28_view(w.evaluator.read));w.log_repl=false;}
     if !w.session_frame.ok {
         sh28_child_cancel(h, w.evaluator); sh28_child_close(h, w.evaluator);
         w.evaluating = false; sh28_clear(w.session_frame);

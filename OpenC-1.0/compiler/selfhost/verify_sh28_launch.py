@@ -19,7 +19,9 @@ from benchmark_sh27_production import ROOT, copy_compiler_project, sha256
 from windows_process_measure import run_measured
 
 
-PROBE = r'''
+PROBE = r'''import system.memory;
+import system.process;
+import system.text;
 unsafe usize sh28_launch_api(usize kernel, text name) {
     usize address; status found = sh28_platform_symbol(kernel, name, out address);
     if !found.ok { return 0; }
@@ -151,7 +153,10 @@ def main() -> int:
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     out = args.output.resolve(); out.mkdir(parents=True, exist_ok=False)
-    report = {"status": "FAIL", "compiler_sha256": sha256(args.compiler), "checks": []}
+    report = {"status": "FAIL", "compiler_sha256": sha256(args.compiler), "checks": [],
+              "build_budget_scope": "instrumented compiler fixture, not shipping self-bootstrap",
+              "fixture_private_limit_bytes": 256*1024*1024,
+              "fixture_working_set_limit_bytes": 96*1024*1024}
     try:
         fixture = out / "fixture"; fixture.mkdir()
         project, provenance = copy_compiler_project(args.source_project, fixture)
@@ -162,7 +167,10 @@ def main() -> int:
         marker = '    if primary_argument == "--sh28-session-worker"'
         assert text.count(marker) == 1
         text = text.replace(marker, '    if primary_argument == "--launch-shared-probe" { return sh28_launch_shared_probe(); }\n' + marker)
-        driver.write_text(text + "\n" + PROBE, encoding="utf-8", newline="\n")
+        driver.write_text(text, encoding="utf-8", newline="\n")
+        probe = fixture / "source/launch_probe.p"
+        probe.write_text(PROBE, encoding="utf-8", newline="\n")
+        project['modules']['openc.selfhost.main'].append(str(probe))
         for filename, name in (("sh28_gui.p", "sh28_gui_command"),
                                ("sh28_terminal_tui.p", "sh28_tui_command")):
             source = fixture / "source" / filename
@@ -174,8 +182,8 @@ def main() -> int:
         path.write_text(json.dumps(project, indent=2) + "\n", encoding="utf-8")
         exe = out / "launch-probe.exe"
         measured = run_measured([str(args.compiler.resolve()), "build", "--project=" + str(path),
-            "--output=" + str(exe), "--no-cache"], cwd=ROOT, sample_interval=.01,
-            max_private_bytes=256*1024*1024, max_working_set_bytes=64*1024*1024,
+            "--output=" + str(exe), "--no-cache", "--timings=" + str(out / 'build-timings.json')], cwd=ROOT, sample_interval=.01,
+            max_private_bytes=report['fixture_private_limit_bytes'], max_working_set_bytes=report['fixture_working_set_limit_bytes'],
             max_captured_output_bytes=4*1024*1024, timeout_seconds=120)
         report["build"] = measured
         assert measured["exit_code"] == 0 and not any(measured[k] for k in

@@ -81,7 +81,7 @@ class OwnedProcess:
             startup.dwFlags=subprocess.STARTF_USESTDHANDLES|subprocess.STARTF_USESHOWWINDOW
             # Keep development checks off the user's desktop. Hosted runners
             # have no interactive user; layout/dialog qualification runs there.
-            startup.wShowWindow=4 if os.environ.get('GITHUB_ACTIONS')=='true' else 7
+            startup.wShowWindow=4 if os.environ.get('GITHUB_ACTIONS')=='true' or os.environ.get('OPENC_PRIVATE_TEST_DESKTOP')=='1' else 7
             # SW_SHOWNOACTIVATE / SW_SHOWMINNOACTIVE; no activation/cursor API.
             startup.hStdInput,startup.hStdOutput,startup.hStdError=inherited
             startup.lpAttributeList={'handle_list':inherited}

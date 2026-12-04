@@ -59,6 +59,54 @@ metadata and sample sources as the repository documentation. Freshness checks
 reject stale generated content. This SH-29 feature shipped in 1.2.0; the
 immutable published v1.1.0 executable retains its original F1 workbench help.
 
+## Design v1 graphical workbench
+
+The maintained graphical editor follows the light Design v1 layout. Its icons
+are embedded in the single executable; no icon folder, WebView or UI runtime
+needs to be installed. The historical Classic UI is preserved separately in
+`history/classic-ui-v1/`, not maintained as a second editor implementation.
+
+The primary toolbar provides Run, Stop, Save, Open, New, Build and Evaluate.
+The small arrows on Save/Open/New expose Save As, Open folder and starter-code
+menus. Undo/Redo remain available with Ctrl+Z/Ctrl+Y. Find (Ctrl+F or F3) is an
+inline field: type a query and press Enter; Escape returns to the editor.
+
+Project is an expandable directory tree. Selecting a source opens a tab, never
+executes it. The Project menu opens a folder, refreshes the tree or moves to its
+parent. The tree is bounded to 2,048 loaded entries per root. The current file's
+full path remains available through Copy Path and the location breadcrumb.
+
+The plain-text editor adds syntax colors and a line-number gutter. Saved files
+remain UTF-8 source, never rich text. The status bar shows the current operation,
+a separator and contextual guidance, plus line/column and UTF-8 indicators.
+Tabs keep independent text, selection, scroll position and undo history.
+
+Output retains compiler and run output. REPL retains its own evaluation input
+and results, with a command field shown only in that view. Program is the live
+interactive terminal. Run switches there while a child needs input, then returns
+to Output on completion unless another view was selected. F2 selects Program or
+returns to the editor. Clear affects only the selected view; Copy copies that
+view's text. A running program still belongs to the source from which it began.
+
+Drag either pane divider to resize. Focused dividers accept arrow keys. Settings
+offers **Compact** (default) and **Comfortable** UI density, independent editor
+font sizes (12, 14, 16, 18 or 20), and Reset pane sizes. Compact uses 13-unit UI
+text, 16-unit icons, 40/30/30-unit toolbar/integration/tab rows, tighter tree rows
+and a 22-unit status bar. New profiles use 14-unit editor text. Sizes are logical
+units scaled by Windows DPI, not fixed physical pixels. Density does not change
+editor text size or Windows display scaling; existing font choices are retained.
+These preferences are stored in
+`%LOCALAPPDATA%/OpenC/workbench-v1.ini`; they are not product dependencies.
+
+Run updates the output and status without rebuilding the entire window layout.
+Resize batches control placement before presenting a buffered descendant repaint;
+the parent background does not erase the editor, toolbar or terminal surfaces.
+Subtle pane borders and section dividers separate the work areas. Status text
+and the success indicator share an optically aligned row in both densities.
+
+The build recipe, icon provenance and local noninteractive-desktop verification
+are documented in `docs/WORKBENCH_DESIGN_V1.md` and `icons/README.md`.
+
 ## Start writing immediately
 
 Double-click `openc.exe`, type the following in the editor, and click **Run**
@@ -74,6 +122,10 @@ filename prompt, then shows output or errors below the editor. Each Run starts
 a fresh program. Repeated runs update the same scratch file; a new document
 gets a new file. Scratch files remain after closing the workbench. **Save As**
 (Ctrl+Shift+S) lets you choose a permanent location and name.
+
+The bottom status bar shows the current operation on the left, followed by a
+vertical separator and contextual guidance. The guidance updates for running,
+building, stopped programs and errors without using a row above the editor.
 
 Short scripts can use top-level statements without an import, `main`, or a
 semicolon on the final expression. This Run mode accepts up to 64 KiB of source.
@@ -139,7 +191,7 @@ editor. Different copied binaries and isolated profiles keep their own editors.
 selection, `:open PATH` and **Open example** add or select tabs. Click a tab or
 use Ctrl+Tab / Ctrl+Shift+Tab to move between files. Each tab retains its text,
 undo history, caret/selection and scroll position. An asterisk marks unsaved
-changes. The full location above the tabs identifies the selected file.
+changes. The title, location breadcrumb and Copy Path identify the selected file.
 
 **Close tab** or Ctrl+W closes the selected tab. A dirty tab offers Save,
 Discard or Cancel. Closing the window checks inactive dirty tabs too. Closing

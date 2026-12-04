@@ -261,6 +261,8 @@ def build(compiler: Path, output: Path | None = None) -> Path:
            "sh28_workbench_host.p","sh28_workbench_process.p","sh28_workbench.p",
            "sh28_workbench_session.p","sh28_workbench_context.p","sh28_terminal_tui.p","sh28_terminal_control.p","sh28_gui.p",
            "sh28_gui_instance.p","sh28_gui_tabs.p",
+           "sh31_icon_data.p","sh31_icons.p","sh31_design.p","sh31_layout.p","sh31_editor.p",
+           "sh31_panels.p","sh31_project.p","sh31_settings.p","sh31_events.p","sh31_window.p",
            "sh28_gui_terminal.p","sh28_gui_window.p","sh28_platform.p","project.p","project_part2.p"]
     project={"name":"sh28-hosts", "version":"1.0.0", "edition":"OpenC 1.0",
              "profile":"standard", "target":"windows-x86_64",

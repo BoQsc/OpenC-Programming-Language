@@ -66,7 +66,7 @@ sys.exit(0 if states.count(None)==1 and states.count(0)==len(children)-1 else 1)
 
 
 def verify_tabs(executable,cwd,environment,output):
-    if os.environ.get('GITHUB_ACTIONS')!='true':
+    if os.environ.get('GITHUB_ACTIONS')!='true' and os.environ.get('OPENC_PRIVATE_TEST_DESKTOP')!='1':
         raise RuntimeError('Visible/IPC tab qualification runs on hosted Windows')
     from verify_sh29_gui import Windows
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
@@ -100,7 +100,8 @@ def verify_tabs(executable,cwd,environment,output):
             check('same-process-open-without-execution',pid=owner.pid,hwnd=window,labels=labels)
             select_tab(native,window,0,a)
             restored=(W.DWORD(),W.DWORD());native.message(editor,176,C.addressof(restored[0]),C.addressof(restored[1]))
-            assert [restored[0].value,restored[1].value,native.message(editor,206),native.user.GetScrollPos(editor,0)]==position
+            restored_position=[restored[0].value,restored[1].value,native.message(editor,206),native.user.GetScrollPos(editor,0)]
+            assert restored_position==position,(position,restored_position)
             native.action(window,103);native.wait(lambda:native.text(editor)=='','per-tab Undo')
             native.action(window,104);native.wait(lambda:native.text(editor)==a,'per-tab Redo')
             check('dirty-text-undo-caret-scroll-preserved',position=position)

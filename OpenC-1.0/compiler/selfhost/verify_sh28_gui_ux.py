@@ -84,6 +84,20 @@ def main():
     def action(control):
         record={};report["actions"].append(record)
         post_owned_button(user,window,control,process.pid,record)
+    def bottom_status_layout():
+        rectangles={}
+        for control in (115,202,204,206,207,210):
+            handle=user.GetDlgItem(window,control)
+            if not handle:return None
+            bounds=W.RECT()
+            assert user.GetWindowRect(handle,C.byref(bounds))
+            rectangles[control]=[bounds.left,bounds.top,bounds.right,bounds.bottom]
+        operation,guidance,separator=rectangles[204],rectangles[206],rectangles[210]
+        if not (operation[1]==guidance[1] and operation[3]==guidance[3] and
+                operation[2]<=separator[0]<separator[2]<=guidance[0]<guidance[2] and
+                operation[1]<=separator[1]<separator[3]<=operation[3] and
+                rectangles[207][1]<rectangles[115][3]):return None
+        return {str(control):bounds for control,bounds in rectangles.items()}
     try:
         def find():
             nonlocal window
@@ -97,13 +111,16 @@ def main():
         wait(lambda:"Welcome to OpenC" in text(terminal) and "Ready" in text(status),"welcome and ready")
         assert "Write code" in text(guide) and "Run (F5)" in text(guide)
         assert "Saved automatically" in text(guide)
-        labels={control:text(user.GetDlgItem(window,control)) for control in (107,109,110)}
-        assert labels=={107:"Run (F5)",109:"Stop (F8)",110:"Save As..."},labels
+        labels={control:text(user.GetDlgItem(window,control)) for control in (107,109,102)}
+        assert labels=={107:"Run (F5)",109:"Stop (F8)",102:"Save"},labels
         left=[]
-        for control in (107,109,110):
+        for control in (107,109,102):
             bounds=W.RECT();user.GetWindowRect(user.GetDlgItem(window,control),C.byref(bounds));left.append(bounds.left)
         assert left==sorted(left) and len(set(left))==3,left
         report["checks"]["welcome"]={"labels":labels,"guide":text(guide),"output":text(terminal)}
+        if not user.IsIconic(window):
+            wait(bottom_status_layout,"guidance after operation in bottom status bar")
+            report["checks"]["bottom_status_bar"]={"status":"PASS","welcome":bottom_status_layout()}
 
         assert text(editor)=="",text(editor)
         write('io.println("Hello, world!");\n')
@@ -118,6 +135,9 @@ def main():
         assert "Scratch (autosaved)" in text(window),text(window)
         assert text(editor)==source
         report["checks"]["scratch_run"]={"title":text(window),"status":text(status),"no_save_dialog":True}
+        if not user.IsIconic(window):
+            wait(bottom_status_layout,"status bar after operation text changes")
+            report["checks"]["bottom_status_bar"]["after_run"]=bottom_status_layout()
 
         # Explicit Save As must still offer a named copy after autosave.
         dialog=0
@@ -136,7 +156,10 @@ def main():
                 save_record["observations"].append(state)
             return find_save_dialog()
         started=time.monotonic()
-        action(110)
+        save=user.GetDlgItem(window,102);rectangle=W.RECT();assert user.GetWindowRect(save,C.byref(rectangle))
+        assert user.PostMessageW(save,513,1,((rectangle.bottom-rectangle.top)//2<<16)|(rectangle.right-rectangle.left-3))
+        time.sleep(.05)
+        for key in (40,40,13):assert user.PostMessageW(window,256,key,0)
         try:wait(observe_save_dialog,"explicit Save As dialog",allow_dialog=True)
         finally:save_record["dialog_elapsed_seconds"]=time.monotonic()-started
         dialog_title=text(dialog)
@@ -163,6 +186,9 @@ def main():
         bounds=W.RECT();user.GetWindowRect(window,C.byref(bounds))
         assert user.MoveWindow(window,bounds.left,bounds.top,1000,720,True)
         wait(lambda:text(terminal)==errors,"diagnostics after resize")
+        if not user.IsIconic(window):
+            wait(bottom_status_layout,"bottom status bar after resize")
+            report["checks"]["bottom_status_bar"]["after_resize"]=bottom_status_layout()
         action(102);wait(lambda:text(status)=="Saved","save scratch after diagnostic")
         assert text(terminal)==errors,"Save hid the last build diagnostics"
         assert "Last build failed" in text(guide)

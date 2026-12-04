@@ -6929,17 +6929,17 @@
       "virtual_path": "@openc/docs/topics/windows-modules.txt"
     },
     {
-      "decoded_bytes": 12575,
+      "decoded_bytes": 15780,
       "id": "workbench",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/WORKBENCH.md",
-          "sha256": "136f6ea010faed7a4fd16e980808882b4739e168a514f1434e2d4b1eb29e8622"
+          "sha256": "436982c119317c81fc9117a3d3a2012c395d4ce5d32e87a9e3017a5d72b37cca"
         }
       ],
-      "sha256": "05a63a8ee566b301c70d8dbe37691d3e409454f3f5ed1b3a59386967a4270670",
+      "sha256": "c669b676de399e246cf8040570a482c8f540c124073b0e91412c5f21a26cb317",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     }

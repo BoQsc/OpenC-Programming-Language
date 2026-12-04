@@ -6,7 +6,7 @@ import system.text;
 struct Sh28GuiTab {
     Sh28Document document; Sh28Bytes automatic_path; Sh28Bytes project; Sh28Bytes label;
     Sh28GuiFileId identity; usize serial;
-    usize selection_start; usize selection_end; usize first_line; usize horizontal; usize horizontal_width;
+    usize selection_start; usize selection_end; usize first_line; usize horizontal; usize horizontal_width;usize visible_line;
     bool editor_valid;
 }
 unsafe ptr Sh28GuiTab sh28_gui_tab_at(ref Sh28Gui g,usize index) {
@@ -33,7 +33,7 @@ unsafe void sh28_gui_tab_store(ref Sh28Workbench w,ref Sh28Gui g) {
 unsafe usize sh28_gui_byte_at_unit(ref Sh28Document doc,usize wanted) {
     usize at=0;usize units=0;
     while at<doc.body.length && units<wanted {
-        u8 ch=cast(u8,*(doc.body.data+at));if ch==10 {units=units+1;}
+        u8 ch=cast(u8,*(doc.body.data+at));
         if ch>=240 {units=units+2;}else {units=units+1;}at=sh28_next(sh28_view(doc.body),at);
     }return at;
 }
@@ -44,8 +44,9 @@ unsafe bool sh28_gui_tab_capture(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui 
     ptr byte selection=memory.alloc(8);sh28_workbench_zero(selection,8);
     sh28_os(h,34,g.editor,176,sh28_address(selection),sh28_address(selection+4),0,0);
     tab.selection_start=sh28_read32(selection,0);tab.selection_end=sh28_read32(selection,4);memory.free(selection);
-    tab.first_line=sh28_os(h,34,g.editor,206,0,0,0,0);tab.horizontal=sh28_os(h,111,g.editor,0,0,0,0,0);
+    ptr byte scroll=memory.alloc(8);sh28_workbench_zero(scroll,8);sh28_os(h,34,g.editor,1245,0,sh28_address(scroll),0,0);tab.first_line=sh28_read32(scroll,4);tab.horizontal=sh28_read32(scroll,0);memory.free(scroll);
     tab.horizontal_width=sh28_gui_character_width(h,g);
+    tab.visible_line=sh28_os(h,34,g.editor,206,0,0,0,0);
     w.document.cursor=sh28_gui_byte_at_unit(w.document,tab.selection_end);w.document.anchor=sh28_gui_byte_at_unit(w.document,tab.selection_start);
     tab.document=w.document;return true;
 }
@@ -87,16 +88,10 @@ unsafe void sh28_gui_tab_restore(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui 
     sh28_gui_show_editor(h,w,g);
     sh28_os(h,43,g.editor,0,0,0,0,0);
     sh28_os(h,34,g.editor,177,tab.selection_start,tab.selection_end,0,0);
-    usize first=sh28_os(h,34,g.editor,206,0,0,0,0);usize vertical=sh28_gui_scroll_delta(tab.first_line,first);
     usize width=sh28_gui_character_width(h,g);usize old_width=tab.horizontal_width;if old_width==0 {old_width=width;}
     usize wanted=(tab.horizontal/old_width)*width+(tab.horizontal%old_width)*width/old_width;
-    // EDIT reports pixels via GetScrollPos, but EM_LINESCROLL takes average
-    // characters. Set a small exact pixel remainder with WM_HSCROLL, then
-    // scroll whole characters; this also works beyond the 16-bit thumb range.
-    usize remainder=wanted%width;sh28_os(h,34,g.editor,276,remainder*65536+4,0,0,0);
-    usize current=sh28_os(h,111,g.editor,0,0,0,0,0);
-    usize horizontal=sh28_gui_scroll_delta(wanted/width,current/width);
-    sh28_os(h,34,g.editor,182,horizontal,vertical,0,0);
+    ptr byte scroll=memory.alloc(8);sh28_u32(scroll,0,wanted);sh28_u32(scroll,4,tab.first_line*width/old_width);sh28_os(h,34,g.editor,1246,0,sh28_address(scroll),0,0);memory.free(scroll);
+    usize visible=sh28_os(h,34,g.editor,206,0,0,0,0);if visible!=tab.visible_line {sh28_os(h,34,g.editor,182,0,sh28_gui_scroll_delta(tab.visible_line,visible),0,0);}
     sh28_os(h,34,g.tabs,4876,g.tab_active,0,0,0);
     Sh28Bytes directory=sh28_bytes(32768);sh28_set(directory,sh28_view(w.project));
     if directory.length>0 {sh28_browser(h,w,sh28_view(directory));sh28_gui_browser_fill(h,w,g);}else {sh28_workbench_context(h,w);}
@@ -122,7 +117,7 @@ unsafe usize sh28_gui_tab_find(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g,
 }
 unsafe Sh28GuiTab sh28_gui_tab_record(ref Sh28Host h,Sh28Document document,Sh28Bytes automatic,Sh28Bytes project,usize serial) {
     return Sh28GuiTab{document=document,automatic_path=automatic,project=project,label=sh28_bytes(2048),
-        identity=sh28_gui_file_id(h,sh28_view(document.path)),serial=serial,selection_start=0,selection_end=0,first_line=0,horizontal=0,horizontal_width=1,editor_valid=true};
+        identity=sh28_gui_file_id(h,sh28_view(document.path)),serial=serial,selection_start=0,selection_end=0,first_line=0,horizontal=0,horizontal_width=1,visible_line=0,editor_valid=true};
 }
 unsafe void sh28_gui_tab_free(ref Sh28GuiTab tab) {
     sh28_document_free(tab.document);sh28_free(tab.automatic_path);sh28_free(tab.project);sh28_free(tab.label);

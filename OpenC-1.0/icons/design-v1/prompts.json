@@ -1,0 +1,143 @@
+{
+  "schema": "openc.ui.icon-prompts.v1",
+  "license": "CC0-1.0",
+  "tool": "image_gen.imagegen",
+  "reference": "reference.png",
+  "assets": [
+    {
+      "name": "add",
+      "path": "icons/design-v1/source/add.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Project header add glyph: a dark slate plus sign with evenly weighted rounded lines. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "app",
+      "path": "icons/design-v1/source/app.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the app logo at the titlebar left: a rounded blue square containing one white uppercase C, no other text. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "association",
+      "path": "icons/design-v1/source/association.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Disable .p opening glyph: dark slate outline prohibition circle with one diagonal slash. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "bell",
+      "path": "icons/design-v1/source/bell.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the bottom-right notification glyph: dark slate outline small notification bell with a small clapper. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "build",
+      "path": "icons/design-v1/source/build.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Build toolbar glyph: dark slate outline crossed wrench and small hammer. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "chevron",
+      "path": "icons/design-v1/source/chevron.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the dropdown glyph: a single dark slate small downward V with rounded line ends. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "clear",
+      "path": "icons/design-v1/source/clear.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Clear output glyph: dark slate outline trash bin with a lid, two short internal vertical lines. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "close",
+      "path": "icons/design-v1/source/close.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the document tab close glyph: a single dark slate X with rounded line ends. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "code",
+      "path": "icons/design-v1/source/code.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the code tab glyph: vivid blue angle brackets with a short diagonal slash between them, no document outline. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "copy",
+      "path": "icons/design-v1/source/copy.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Copy Path glyph: dark slate outline two overlapping upright rounded rectangles/pages. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "evaluate",
+      "path": "icons/design-v1/source/evaluate.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Evaluate toolbar glyph: dark slate outline laboratory flask, narrow open neck and triangular round-bottom body. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "explorer",
+      "path": "icons/design-v1/source/explorer.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Show in Explorer glyph: dark slate outline folder with a small tab and slightly offset open front. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "file",
+      "path": "icons/design-v1/source/file.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Project sidebar file glyph: dark slate outline blank document with folded upper-right corner, small simple line marks. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "find",
+      "path": "icons/design-v1/source/find.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Find toolbar glyph: dark slate outline magnifying glass with circular lens and diagonal handle. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "more",
+      "path": "icons/design-v1/source/more.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Project header overflow glyph: three small dark slate circles arranged vertically. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "new",
+      "path": "icons/design-v1/source/new.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the New toolbar glyph: dark slate outline blank document with folded top-right corner and a small plus at lower right. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "open",
+      "path": "icons/design-v1/source/open.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Open toolbar glyph: a simple dark slate outline open folder. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "output",
+      "path": "icons/design-v1/source/output.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Output tab glyph: vivid blue outline small terminal rectangle containing an angle prompt and short underscore. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "program",
+      "path": "icons/design-v1/source/program.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Program tab glyph: dark slate list of three aligned horizontal lines each with a small square bullet at left. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "project",
+      "path": "icons/design-v1/source/project.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Project sidebar header glyph: blue and dark slate outline closed folder, very subtle pale-blue interior. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "reference",
+      "path": "icons/design-v1/source/reference.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Reference glyph: dark slate outline open book, two pages with a clear central spine. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "repl",
+      "path": "icons/design-v1/source/repl.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the REPL tab glyph: dark slate outline square speech bubble with a small lower-left tail. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "run",
+      "path": "icons/design-v1/source/run.png",
+      "prompt": "Use case: background-extraction / logo-brand. Asset type: one production desktop toolbar icon. Use the attached OpenC workbench reference screenshot ONLY as a visual reference. Isolate and regenerate ONLY the Run/play triangle icon visible at the left of the top toolbar: a simple right-pointing triangular play glyph, white with a very subtle cool pale-blue edge. Do NOT reproduce the blue button, any surrounding UI, or any text. Center a single crisp icon with consistent 12% padding on a square genuinely transparent canvas. Flat restrained native desktop UI style, clean antialiased edges, no cast shadow, no 3D extrusions, no checkerboard baked in, no labels. The finished asset is for a CC0 OpenC UI icon collection. Match the reference glyph proportions; it must remain legible at 20-24px."
+    },
+    {
+      "name": "save",
+      "path": "icons/design-v1/source/save.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Save toolbar glyph: a dark slate outline floppy disk, tiny rectangular label at top and square disk panel below. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "settings",
+      "path": "icons/design-v1/source/settings.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Settings glyph: dark slate outline eight-tooth gear with circular hole. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "stop",
+      "path": "icons/design-v1/source/stop.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the Stop toolbar glyph: a small filled slate-blue square with slightly rounded corners. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    },
+    {
+      "name": "success",
+      "path": "icons/design-v1/source/success.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production desktop UI icon. The input screenshot is a visual reference only. Isolate and regenerate ONLY the bottom status success glyph: a solid green circle containing a centered white check mark. Center a single complete glyph occupying about 76% of a square transparent canvas. Match the restrained modern Windows desktop icon style in the reference: uniform clean 2px-equivalent strokes at 24px display size, rounded line ends, dark navy slate #25384c unless the subject specifies blue/green/white, crisp flat shapes. No surrounding buttons, no UI, no labels (except the C in the app logo), no shadows, no gradients outside the app logo, no decorative speckles, no texture, no baked checkerboard. Genuinely transparent background with clean alpha. Must be legible at 20-24px. This is an original regenerated CC0 asset for the OpenC project."
+    }
+  ]
+}

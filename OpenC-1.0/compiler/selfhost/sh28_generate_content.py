@@ -39,7 +39,7 @@ Start a workbench
   openc                              graphical workbench on desktop launch
   openc tui                          explicit terminal workbench
   openc gui                          native graphical workbench
-  openc --open FILE.p                 open a file in a new graphical editor
+  openc --open FILE.p                 open a file as an editor tab
   openc FILE.p                        open a .p file without executing it
   openc repl                         persistent plain prompt
 
@@ -55,10 +55,15 @@ Windows integration
   For untitled code, this first saves a unique recovery .p file, without a dialog.
   Copy Path copies the full disk location. The visible location opens Explorer.
   Graphical shortcuts: Ctrl+Shift+E shows Explorer; Ctrl+Shift+C copies the path.
-  Opening another .p file creates a separate editor and preserves existing work.
+  Opening another .p file adds a tab to the existing matching editor.
+  openc gui --new-window FILE.p explicitly starts a separate editor.
   Opening source never runs it automatically; click Run when ready.
   openc associate                    register OpenC for .p files for this user
   openc associate --default          register and open Windows Default Apps
+  Design v1 provides an icon toolbar, syntax colors, line numbers, a project
+  tree, closable tabs, inline Find, settings and draggable/keyboard splitters.
+  Output keeps build/run logs; REPL keeps evaluation input/results; Program
+  accepts interactive child input. F2 selects Program or returns to the editor.
   The graphical editor provides registration and default-app controls too.
   Enable .p opening registers directly and verifies the active handler without
   opening Settings. Default Apps is a separate, explicit action.

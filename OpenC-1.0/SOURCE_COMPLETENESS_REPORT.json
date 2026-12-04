@@ -3,9 +3,9 @@
   "empty": [],
   "evidence_state": "STRUCTURAL_SOURCE_CHECK_ONLY",
   "missing": [],
-  "required_files": 980,
-  "required_non_source_files": 244,
-  "required_source_files": 736,
+  "required_files": 1027,
+  "required_non_source_files": 277,
+  "required_source_files": 750,
   "schema": "openc.source_completeness_result.v2",
   "source_complete_by_inventory": true,
   "version": "1.1.0"

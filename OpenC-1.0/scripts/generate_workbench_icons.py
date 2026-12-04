@@ -1,0 +1,52 @@
+"""Compile unchanged CC0 PNG masters into bounded embedded BGRA resources."""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+from PIL import Image,ImageOps
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'compiler/selfhost'))
+from sh28_generate_content import compress,decompress
+
+def generate():
+    prompts=json.loads((ROOT/'icons/design-v1/prompts.json').read_text(encoding='utf-8'))
+    rows=[]
+    declarations=['usize sh31_icon_count() { return '+str(len(prompts['assets']))+'; }','text sh31_icon_data(usize icon) {']
+    bounds_data=bytearray()
+    for index,asset in enumerate(prompts['assets']):
+        path=ROOT/asset['path']
+        with Image.open(path) as master:
+            if master.mode!='RGBA' or master.getextrema()[3][0]!=0:raise ValueError('Icon must have genuine transparency: '+str(path))
+            scaled=ImageOps.contain(master,(48,48),Image.Resampling.LANCZOS)
+            canvas=Image.new('RGBA',(48,48));canvas.alpha_composite(scaled,((48-scaled.width)//2,(48-scaled.height)//2))
+        box=canvas.getchannel('A').point(lambda alpha:255 if alpha>=16 else 0).getbbox()
+        if not box:raise ValueError('Empty icon: '+str(path))
+        pixels=[bytes((blue*alpha//255,green*alpha//255,red*alpha//255,alpha)) for red,green,blue,alpha in canvas.get_flattened_data()]
+        packed=compress(b''.join(pixels))
+        if decompress(packed,9216)!=b''.join(pixels):raise ValueError('Icon codec round-trip failed: '+str(path))
+        declarations.append('    if icon=='+str(index)+' { return "'+packed.hex()+'"; }')
+        bounds_data.extend((box[0],box[1],box[2]-box[0],box[3]-box[1]))
+        rows.append({'index':index,'name':asset['name'],'source':asset['path'],'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+                     'source_bytes':path.stat().st_size,'bounds':box,'packed_bytes':len(packed),'pixel_sha256':hashlib.sha256(b''.join(pixels)).hexdigest()})
+    declarations.extend(['    return "";','}'])
+    bounds=['unsafe usize sh31_icon_bound(usize icon,usize field) {',
+            '    if icon>=sh31_icon_count() || field>=4 {return 0;}',
+            '    return sh31_octet("'+bounds_data.hex()+'",icon*8+field*2);','}']
+    names=['text sh31_icon_name(usize icon) {']+['    if icon=='+str(row['index'])+' {return "'+row['name']+'";}' for row in rows]+['    return "";','}']
+    source='\n'.join(declarations+bounds+names)+'\n'
+    manifest={'schema':'openc.ui.embedded-icons.v1','license':'CC0-1.0','size':[48,48],'format':'lzss-128-v1 premultiplied-bgra8; hex','icons':rows,'packed_bytes':sum(row['packed_bytes'] for row in rows)}
+    return {ROOT/'compiler/selfhost/source/sh31_icon_data.p':source.encode(),ROOT/'icons/design-v1/manifest.json':(json.dumps(manifest,indent=2)+'\n').encode()}
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');arguments=parser.parse_args()
+    artifacts=generate()
+    for path,content in artifacts.items():
+        if arguments.check:
+            if not path.is_file() or path.read_bytes()!=content:raise ValueError('Stale generated icon resource: '+str(path))
+        else:path.write_bytes(content)
+    manifest=json.loads(artifacts[ROOT/'icons/design-v1/manifest.json'])
+    print(json.dumps({'status':'PASS','mode':'check' if arguments.check else 'generate','icons':len(manifest['icons'])}))
+
+if __name__=='__main__':main()

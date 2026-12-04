@@ -41,7 +41,7 @@
         119
       ],
       "source": "compiler/selfhost/source/sh28_gui.p",
-      "tokens_sha256": "91579e050945c3751d7b2b9cac5561dc8ca2153ff579c639d59b3d73073e951d"
+      "tokens_sha256": "c1eb20aa0f07006d88df7ba13749e5e69b29b01843960167f1ae514d761a3bbd"
     },
     {
       "actions": [
@@ -66,7 +66,7 @@
       "function": "sh28_gui_action",
       "key_codes": [],
       "source": "compiler/selfhost/source/sh28_gui.p",
-      "tokens_sha256": "a0107451489489bbbacce42de7180068eda44094706af1cac28d4cf3fc2e8fcc"
+      "tokens_sha256": "e981f1ae084dc503fa77ec963cc57916366e6049c921110266358692d9181d6e"
     },
     {
       "actions": [],
@@ -1121,7 +1121,7 @@
     },
     {
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "tokens_sha256": "76e9bb19b1288050a7cb93f984cec3f3bdd34ce3f9247068e4f4bb3b88e7fbfe"
+      "tokens_sha256": "97a495164191b63e7b9640cbd9c1c422d36e22a27ee3180d41ea6b0aeb834705"
     }
   ],
   "schema": "openc.sh29.commands.v1"

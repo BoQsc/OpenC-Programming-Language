@@ -2,8 +2,8 @@
 import system.text;
 
 usize sh28_content_count() { return 104; }
-usize sh28_content_total_decoded_bytes() { return 1226049; }
-text sh28_content_bundle_hash() { return "97f66cd5ea185315a4bb36ec7b7ce17ed7aad4ef7e7cc40818da06065c6968d0"; }
+usize sh28_content_total_decoded_bytes() { return 1229615; }
+text sh28_content_bundle_hash() { return "67942bc64f8cab2b7d11cfb1ed46fce181e92f5a91381082b68cdeaef9153ef6"; }
 text sh28_content_path(usize id) {
     if id == 0 { return "@openc/conformance/fixtures/NATIVE_PLAN.tsv"; }
     if id == 1 { return "@openc/docs/examples/arguments/README.md"; }
@@ -198,8 +198,8 @@ usize sh28_content_decoded_bytes(usize id) {
     if id == 82 { return 3979; }
     if id == 83 { return 43784; }
     if id == 84 { return 14680; }
-    if id == 85 { return 12575; }
-    if id == 86 { return 7939; }
+    if id == 85 { return 15780; }
+    if id == 86 { return 8300; }
     if id == 87 { return 107439; }
     if id == 88 { return 158006; }
     if id == 89 { return 2669; }
@@ -306,8 +306,8 @@ text sh28_content_sha256(usize id) {
     if id == 82 { return "6a8709a70c2687d0a455849ad04a58dc93646903f82837714e7a14993d6fbbf4"; }
     if id == 83 { return "794c6a4cbb8c68a852b28ce951854f1e0d8516ae84e0602172f84f19e6707d54"; }
     if id == 84 { return "8260fad6c753985abb987a3cd1f7212098866d67798cb4ca0fa0aad42884e5f5"; }
-    if id == 85 { return "05a63a8ee566b301c70d8dbe37691d3e409454f3f5ed1b3a59386967a4270670"; }
-    if id == 86 { return "d83c57392f82d2999ac4dbb52a18777a12d4ae7d137db0b1fb3cd6e8552d1960"; }
+    if id == 85 { return "c669b676de399e246cf8040570a482c8f540c124073b0e91412c5f21a26cb317"; }
+    if id == 86 { return "619848a6f529571a6552247a50ea01d0d516428961c2b3086929bcd651de8f7d"; }
     if id == 87 { return "d7423ab263d96d8b1ad8d5637e1db829c2c656a40c4e7d35775d1ce9ec082439"; }
     if id == 88 { return "80b3b31523121f0d806dc1f49832238cff42bc2da3baba5aec14949713a3455e"; }
     if id == 89 { return "572210ebee0610831596934d55fde59b8ecbf02ee3e72d1a6205800f81f38d49"; }
@@ -414,8 +414,8 @@ usize sh28_content_packed_bytes(usize id) {
     if id == 82 { return 3085; }
     if id == 83 { return 23197; }
     if id == 84 { return 7886; }
-    if id == 85 { return 8081; }
-    if id == 86 { return 4800; }
+    if id == 85 { return 10014; }
+    if id == 86 { return 5039; }
     if id == 87 { return 9355; }
     if id == 88 { return 21385; }
     if id == 89 { return 823; }

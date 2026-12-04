@@ -40,6 +40,8 @@ unsafe void sh28_host_bind(ref Sh28Host host, usize id, text dll, text name) {
     if dll == "user32.dll" { slot = 1; } if dll == "gdi32.dll" { slot = 2; }
     if dll == "comdlg32.dll" { slot = 3; } if dll == "msftedit.dll" { slot = 4; }
     if dll == "comctl32.dll" { slot = 5; }
+    if dll == "msimg32.dll" { slot = 6; }
+    if dll == "shell32.dll" { slot = 7; }if dll == "ole32.dll" { slot = 8; }
     usize library = memory.load_usize(host.libraries + slot * 8); usize address;
     if library == 0 {
         usize opened; status loaded = sh28_platform_library_open(dll, out opened); if !loaded.ok { return; }
@@ -49,8 +51,8 @@ unsafe void sh28_host_bind(ref Sh28Host host, usize id, text dll, text name) {
     if resolved.ok { memory.store_usize(host.api + id * 8, address); }
 }
 unsafe Sh28Host sh28_host() {
-    Sh28Host h = Sh28Host{api = memory.alloc(1024), libraries = memory.alloc(768), args = memory.alloc(128), scratch = memory.alloc(4096), pipe_serial = 0};
-    sh28_workbench_zero(h.api, 1024); sh28_workbench_zero(h.libraries, 768); sh28_workbench_zero(h.scratch, 4096);
+    Sh28Host h = Sh28Host{api = memory.alloc(2048), libraries = memory.alloc(768), args = memory.alloc(128), scratch = memory.alloc(4096), pipe_serial = 0};
+    sh28_workbench_zero(h.api, 2048); sh28_workbench_zero(h.libraries, 768); sh28_workbench_zero(h.scratch, 4096);
     // Stable API indices shared by both hosts and the process controller.
     sh28_host_bind(h, 0, "kernel32.dll", "CloseHandle");
     sh28_host_bind(h, 1, "kernel32.dll", "GetStdHandle");
@@ -140,7 +142,7 @@ unsafe Sh28Host sh28_host() {
     return h;
 }
 unsafe void sh28_host_free(ref Sh28Host h) {
-    usize i = 0; while i < 6 { usize library = memory.load_usize(h.libraries + i * 8); if library != 0 { sh28_platform_library_close(library); } i = i + 1; }
+    usize i = 0; while i < 9 { usize library = memory.load_usize(h.libraries + i * 8); if library != 0 { sh28_platform_library_close(library); } i = i + 1; }
     memory.free(h.api); memory.free(h.libraries); memory.free(h.args); memory.free(h.scratch);
 }
 unsafe void sh28_host_free_owner(ptr byte owner) {
