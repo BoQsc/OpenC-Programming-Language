@@ -34,7 +34,7 @@ void sh29_print_reference_help() {
     io.println("  openc finalization-audit");
     io.println("  openc finalization-audit --root=ROOT --vsix-a=A.vsix --vsix-b=B.vsix --clean-profile=EVIDENCE.json --output=REPORT.json");
     io.println("  openc fmt (--check|--write) (--project=PROJECT|SOURCE.p) [--output=FORMAT-RECORD.json]");
-    io.println("  openc gui                            native graphical workbench");
+    io.println("  openc gui [--new-window] [FILE.p]");
     io.println("  openc hash FILE");
     io.println("  openc help");
     io.println("  openc info --project=PROJECT [--context|--sources|--modules|--limits|--dependencies|--target|--types] [--json] [--output=CONTEXT.json]");

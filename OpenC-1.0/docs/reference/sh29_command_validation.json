@@ -27,6 +27,7 @@
         82,
         83,
         86,
+        87,
         89,
         90,
         112,
@@ -39,7 +40,7 @@
         119
       ],
       "source": "compiler/selfhost/source/sh28_gui.p",
-      "tokens_sha256": "1f51a9f48d95dfd26c57768b3945565767ef56a821669122600f47f681e8d8fd"
+      "tokens_sha256": "91579e050945c3751d7b2b9cac5561dc8ca2153ff579c639d59b3d73073e951d"
     },
     {
       "actions": [
@@ -64,7 +65,7 @@
       "function": "sh28_gui_action",
       "key_codes": [],
       "source": "compiler/selfhost/source/sh28_gui.p",
-      "tokens_sha256": "a3d5b1a27f16fe361491fe4b4fa951ecab0bb6eb1a46d7772053382f616f1a55"
+      "tokens_sha256": "a0107451489489bbbacce42de7180068eda44094706af1cac28d4cf3fc2e8fcc"
     },
     {
       "actions": [],
@@ -110,7 +111,7 @@
       "function": "sh28_workbench_command",
       "key_codes": [],
       "source": "compiler/selfhost/source/sh28_workbench.p",
-      "tokens_sha256": "44f692159d668928519813b616e032d3c36356911eb0f03cc7b2c3abdd9370bb"
+      "tokens_sha256": "9087267b7161f13965c371cf3e6bc6dfc4ee5b4fb4ba7be6f2ca951b5c5c14aa"
     }
   ],
   "dispatch_names": [
@@ -589,7 +590,7 @@
     "openc finalization-audit",
     "openc finalization-audit --root=ROOT --vsix-a=A.vsix --vsix-b=B.vsix --clean-profile=EVIDENCE.json --output=REPORT.json",
     "openc fmt (--check|--write) (--project=PROJECT|SOURCE.p) [--output=FORMAT-RECORD.json]",
-    "openc gui                            native graphical workbench",
+    "openc gui [--new-window] [FILE.p]",
     "openc hash FILE",
     "openc help",
     "openc info --project=PROJECT [--context|--sources|--modules|--limits|--dependencies|--target|--types] [--json] [--output=CONTEXT.json]",
@@ -655,6 +656,7 @@
     "--native-build",
     "--native-build-trusted",
     "--native-check",
+    "--new-window",
     "--no-cache",
     "--no-run",
     "--object=",
@@ -711,7 +713,7 @@
     },
     {
       "path": "compiler/selfhost/source/cli.p",
-      "tokens_sha256": "9852d6b1ecfaed2295ba108b57f6ad6c5a671b71d73139f88765066171617c4e"
+      "tokens_sha256": "d99055590a89df99db7e9c03a7aec907f3092e8b3bd66ef34cff1f93cf2b4b75"
     },
     {
       "path": "compiler/selfhost/source/cli_artifact.p",
@@ -879,7 +881,7 @@
     },
     {
       "path": "compiler/selfhost/source/main_driver.p",
-      "tokens_sha256": "344fcf40505304b2e6f1c9a377d6bd3316952601c9d6c6f467d5d1581d05541a"
+      "tokens_sha256": "06184cc3f0b7545c9e36d9f8ea0ed48224b320eae9ad32adfafbde8ba80adcc1"
     },
     {
       "path": "compiler/selfhost/source/sh28_driver.p",
@@ -907,7 +909,7 @@
     },
     {
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "tokens_sha256": "c1fc6cada3e1d58097595a6df3aa874d75a6983b11f6962c13b1e60453689d34"
+      "tokens_sha256": "76e9bb19b1288050a7cb93f984cec3f3bdd34ce3f9247068e4f4bb3b88e7fbfe"
     }
   ],
   "schema": "openc.sh29.command_validation.v1"

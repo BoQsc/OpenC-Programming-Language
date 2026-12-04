@@ -18,6 +18,7 @@ struct Sh28Workbench {
     usize focus; usize diagnostic_at; bool run_after_build; bool building; bool evaluating;
     bool quit; usize revision;
     Sh28Bytes reference_body; usize reference_line; usize reference_column; bool reference_mode;
+    ptr byte gui_tabs; Sh28Bytes run_source;
 }
 unsafe Sh28Workbench sh28_workbench() {
     return Sh28Workbench{document = sh28_document(), terminal = sh28_terminal(80, 12),
@@ -28,7 +29,8 @@ unsafe Sh28Workbench sh28_workbench() {
         diagnostic_source = sh28_bytes(32768), diagnostic_manifest = sh28_bytes(32768), diagnostic_build = false,
         diagnostic_manifest_bytes=sh28_bytes(1048576),diagnostic_paths=sh28_bytes(1048576),diagnostic_bytes=sh28_bytes(8388608),diagnostic_records=null,diagnostic_count=0,
         focus = 0, diagnostic_at = 0, run_after_build = false, building = false, evaluating = false,
-        quit = false, revision = 1, reference_body = sh28_bytes(524288), reference_line = 0, reference_column = 0, reference_mode = false};
+        quit = false, revision = 1, reference_body = sh28_bytes(524288), reference_line = 0, reference_column = 0, reference_mode = false,
+        gui_tabs = null, run_source = sh28_bytes(32768)};
 }
 unsafe void sh28_workbench_free(ref Sh28Host h, ref Sh28Workbench w) {
     // Let an idle persistent worker discharge language-owned resources on a
@@ -46,6 +48,7 @@ unsafe void sh28_workbench_free(ref Sh28Host h, ref Sh28Workbench w) {
     sh28_free(w.repl_history); sh28_free(w.project); sh28_free(w.executable);
     sh28_free(w.session_frame); sh28_free(w.automatic_path);
     sh28_free(w.reference_body);
+    sh28_free(w.run_source);
     sh28_free(w.manifest); sh28_free(w.session_manifest); sh28_free(w.session_source);
     sh28_free(w.diagnostic_source);sh28_free(w.diagnostic_manifest);
     sh28_free(w.diagnostic_manifest_bytes);sh28_free(w.diagnostic_paths);sh28_free(w.diagnostic_bytes);memory.free(w.diagnostic_records);
@@ -88,10 +91,20 @@ unsafe void sh28_browser(ref Sh28Host h, ref Sh28Workbench w, text directory) {
 unsafe bool sh28_workbench_save(ref Sh28Workbench w, text destination) {
     if sh28_prefix(destination,"@openc/") {sh28_status(w,"Embedded source is read-only; save a copy to a disk path");return false;}
     if text.byte_length(destination) == 0 { sh28_status(w, "Save needs a file name"); return false; }
+    if w.gui_tabs!=null {
+        ref Sh28Gui gui=*(reinterpret(ptr Sh28Gui,w.gui_tabs));ref Sh28Host guard=*(reinterpret(ptr Sh28Host,gui.host));
+        if !gui.editor_valid {sh28_status(w,"Source exceeds 1 MiB; shorten it before saving");return false;}
+        bool allowed=sh28_gui_tab_can_save(guard,w,gui,destination);
+        if !allowed {return false;}
+    }
     if !sh28_save(w.document, destination) { sh28_status(w, "Save failed; source remains in editor"); return false; }
+    if w.gui_tabs!=null {
+        ref Sh28Gui gui=*(reinterpret(ptr Sh28Gui,w.gui_tabs));ref Sh28Host guard=*(reinterpret(ptr Sh28Host,gui.host));sh28_gui_tab_saved(guard,w,gui);
+    }
     sh28_status(w, "Saved"); return true;
 }
 unsafe bool sh28_workbench_open(ref Sh28Host h, ref Sh28Workbench w, text source) {
+    if w.gui_tabs!=null {return sh28_gui_tab_open(h,w,*(reinterpret(ptr Sh28Gui,w.gui_tabs)),source);}
     if !sh28_open_bounded(h, w.document, source) { sh28_status(w, "Open failed, invalid UTF-8, or file exceeds 1 MiB"); return false; }
     w.focus=0;
     if sh28_workbench_context(h, w) { sh28_status(w, "Opened; REPL context changed, previous bindings cleared"); return true; }
@@ -175,6 +188,7 @@ unsafe bool sh28_workbench_autosave(ref Sh28Host h, ref Sh28Workbench w) {
 unsafe bool sh28_workbench_build(ref Sh28Host h, ref Sh28Workbench w, bool run) {
     if w.program.running { sh28_status(w, "Cancel the active build/program first"); return false; }
     if !sh28_workbench_autosave(h,w) { return false; }
+    sh28_set(w.run_source,sh28_view(w.document.path));
     sh28_workbench_context(h, w);
     sh28_diagnostic_snapshot(h,w);
     if run && w.manifest.length==0 && !sh28_source_has_entry(sh28_view(w.document.body)) {
@@ -387,7 +401,7 @@ unsafe void sh28_workbench_command(ref Sh28Host h, ref Sh28Workbench w, text com
     if command == ":cancel" { sh28_workbench_cancel(h, w); return; }
     if command == ":build" { sh28_workbench_build(h, w, false); return; }
     if command == ":run" { sh28_workbench_build(h, w, true); return; }
-    if (sh28_prefix(command, ":open ") || sh28_prefix(command, ":newproject ")) && sh28_dirty(w.document) {
+    if w.gui_tabs==null && (sh28_prefix(command, ":open ") || sh28_prefix(command, ":newproject ")) && sh28_dirty(w.document) {
         sh28_status(w, "Unsaved source: Ctrl+S or :write PATH saves; :discard discards"); return;
     }
     if sh28_prefix(command, ":save ") { sh28_workbench_evaluate(h, w, command); return; }

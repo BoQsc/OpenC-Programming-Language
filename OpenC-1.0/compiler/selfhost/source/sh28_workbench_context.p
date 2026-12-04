@@ -112,7 +112,9 @@ unsafe bool sh28_diagnostic_index_open(ref Sh28Host h,ref Sh28Workbench w,usize 
     if kind==2 {
         sh28_free(raw);text embedded;status loaded=sh28_content_read(name,out embedded);
         if !loaded.ok {sh28_status(w,"Embedded diagnostic source unavailable");return false;}
-        bool opened=sh28_document_load(w.document,name,embedded);if opened {w.focus=0;}return opened;
+        bool opened=false;
+        if w.gui_tabs!=null {opened=sh28_gui_diagnostic_tab(h,w,*(reinterpret(ptr Sh28Gui,w.gui_tabs)),name,embedded);}
+        else {opened=sh28_document_load(w.document,name,embedded);}if opened {w.focus=0;}return opened;
     }
     if kind!=1 {sh28_free(raw);return false;}
     ptr byte identity=memory.alloc(record_stride());
@@ -124,7 +126,9 @@ unsafe bool sh28_diagnostic_index_open(ref Sh28Host h,ref Sh28Workbench w,usize 
     if !same {sh28_free(raw);sh28_status(w,"Diagnostic source changed since build; rebuild before navigating");return false;}
     // Load the bytes validated on the same handle, avoiding a second open
     // between validation and display (rename/replacement race).
-    bool disk_opened=sh28_document_load(w.document,name,sh28_view(raw));sh28_free(raw);
+    bool disk_opened=false;
+    if w.gui_tabs!=null {disk_opened=sh28_gui_diagnostic_tab(h,w,*(reinterpret(ptr Sh28Gui,w.gui_tabs)),name,sh28_view(raw));}
+    else {disk_opened=sh28_document_load(w.document,name,sh28_view(raw));}sh28_free(raw);
     if disk_opened {w.focus=0;sh28_workbench_context(h,w);}return disk_opened;
 }
 unsafe usize sh28_diagnostic_offset(ref Sh28Host h,ref Sh28Workbench w,usize index,usize offset) {
@@ -223,6 +227,6 @@ unsafe bool sh28_diagnostic_open(ref Sh28Host h, ref Sh28Workbench w, text file_
         sh28_free(full);return false;
     }
     bool opened=text.equal(sh28_view(full),sh28_view(w.document.path));
-    if !opened && !sh28_dirty(w.document) && sh28_disk_file(h,sh28_view(full)) {opened=sh28_workbench_open(h,w,sh28_view(full));}
+    if !opened && (w.gui_tabs!=null || !sh28_dirty(w.document)) && sh28_disk_file(h,sh28_view(full)) {opened=sh28_workbench_open(h,w,sh28_view(full));}
     sh28_free(full);return opened;
 }

@@ -80,7 +80,7 @@ void cli_print_help() {
     io.println("");
     io.println("usage:");
     io.println("  openc [tui]                          terminal workbench");
-    io.println("  openc gui                            native graphical workbench");
+    io.println("  openc gui [--new-window] [FILE.p]");
     io.println("  openc repl                           persistent plain prompt");
     io.println("  openc eval EXPRESSION                 evaluate once");
     io.println("  openc script FILE.p [-- ARGS...]       execute a script");

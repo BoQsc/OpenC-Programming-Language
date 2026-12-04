@@ -119,7 +119,7 @@ unsafe void sh29_gui_action(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, 
         text id = sh28_view(w.document.path);
         if sh28_prefix(id, "example.") { id = project_slice(id, 8, text.byte_length(id) - 8); }
         if !sh29_open_example(h, id, false) { sh28_gui_text(h, g.status_window, "Select an example topic first. Opening creates a separate editable copy."); }
-        else { sh28_gui_text(h, g.status_window, "Example copy opened in a separate editor. Click Run there when ready."); }
+        else { sh28_gui_text(h, g.status_window, "Example copy opened in an editor tab. Select its tab and click Run when ready."); }
     }
 }
 unsafe bool sh29_gui_key(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, usize target, usize message, usize key) {
@@ -147,7 +147,9 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
         width = 0, height = 0, dpi = 0, font = 0, revision = 0, terminal_generation = 0, browser_selection = ~cast(usize, 0), high_surrogate = 0, editor_valid = true, showing_diagnostics = false, association_check = 0, association_enabled = false,
         reveal_path = sh28_bytes(0), reveal_started = 0, reveal_next = 0, reveal_pending = false, reveal_generation = 0, reveal_selected_at = 0,
         reference = true, topic_map = memory.alloc(32768), topic_count = 0, reference_history = memory.alloc(512), reference_count = 0, reference_at = 0,
-        reference_links = memory.alloc(4096), reference_link_count = 0, reference_link_selection = ~cast(usize, 0)};
+        reference_links = memory.alloc(4096), reference_link_count = 0, reference_link_selection = ~cast(usize, 0),
+        host=reinterpret(ptr byte,&h),tabs=0,close_tab=0,output_label=0,tab_data=null,tab_count=0,tab_active=0,tab_serial=0,pending_tab=~cast(usize,0),
+        pending_close=false,closing=false,open_requests=sh28_bytes(0),profile_token=0};
     sh28_workbench_zero(g.buttons, 128); sh28_workbench_zero(g.reference_history, 512);
     ptr byte context = memory.alloc(24); memory.store_usize(context, sh28_address(reinterpret(ptr byte, &h)));
     memory.store_usize(context + 8, sh28_address(reinterpret(ptr byte, &w))); memory.store_usize(context + 16, sh28_address(reinterpret(ptr byte, &g)));
@@ -158,7 +160,7 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
     g.terminal = sh28_gui_create(h, "LISTBOX", "", 1352728833, g.window, 201);
     g.status_window = sh28_gui_create(h, "STATIC", "Offline reference", 1342177280, g.window, 204);
     g.command_label = sh28_gui_create(h, "STATIC", "Search / topic:", 1342177280, g.window, 205);
-    g.guide = sh28_gui_create(h, "STATIC", "Enter searches; Ctrl+F search; F1 index. Related topic links below each page. Examples open separately.", 1342177280, g.window, 206);
+    g.guide = sh28_gui_create(h, "STATIC", "Enter searches; Ctrl+F search; F1 index. Related topic links below each page. Examples open as editor tabs.", 1342177280, g.window, 206);
     usize i = 0; while i < 5 {
         usize action = i; text caption = "Index (F1)";
         if i == 1 { caption = "Back"; } if i == 2 { caption = "Forward"; }
@@ -192,5 +194,5 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
     }
     sh28_os(h, 41, g.window, 0, 0, 0, 0, 0); if g.font != 0 { sh28_os(h, 61, g.font, 0, 0, 0, 0, 0); }
     memory.free(context); memory.free(g.topic_map); memory.free(g.reference_history); memory.free(g.reference_links); sh28_free(g.edit_text); sh28_free(g.terminal_text); sh28_free(g.reveal_path); memory.free(g.buttons); memory.free(g.message);
-    sh28_workbench_free(h, w); sh28_host_free(h); if !initialized { return 1; } return 0;
+    sh28_free(g.open_requests);sh28_workbench_free(h, w); sh28_host_free(h); if !initialized { return 1; } return 0;
 }

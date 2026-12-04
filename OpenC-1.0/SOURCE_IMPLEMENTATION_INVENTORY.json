@@ -2019,13 +2019,13 @@
       "sha256": "c670fc2aa0ca336585eab28c02926ba370f29101fda94b477a639df6066d930b"
     },
     {
-      "bytes": 17535,
-      "canonical_lf_sha256": "f423837a32bf581aea9f5ff083d97dc6314e8568d25ec856fbeecb796947f01f",
+      "bytes": 17505,
+      "canonical_lf_sha256": "0e7b86a206f5358efd109f83f4ac20a2ff51af6a64e3a9af015a67be1e17931b",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/cli.p",
       "present": true,
-      "sha256": "f423837a32bf581aea9f5ff083d97dc6314e8568d25ec856fbeecb796947f01f"
+      "sha256": "0e7b86a206f5358efd109f83f4ac20a2ff51af6a64e3a9af015a67be1e17931b"
     },
     {
       "bytes": 11661,
@@ -2865,13 +2865,13 @@
       "sha256": "8634d3b43c18fc2a031c5c7b2f3353fa2e8ce4f8f60843f537951d0af6036955"
     },
     {
-      "bytes": 24551,
-      "canonical_lf_sha256": "36d18c4b67233556b696a24680f89261d59eec7b93527607aeb29d1f65faf337",
+      "bytes": 24610,
+      "canonical_lf_sha256": "eeb11eac6e35f157ea5175029478205139656feedd5221345bd33eac6f6f97f4",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/main_driver.p",
       "present": true,
-      "sha256": "36d18c4b67233556b696a24680f89261d59eec7b93527607aeb29d1f65faf337"
+      "sha256": "eeb11eac6e35f157ea5175029478205139656feedd5221345bd33eac6f6f97f4"
     },
     {
       "bytes": 6299,
@@ -3450,13 +3450,13 @@
       "sha256": "448aa8ffd8df81d3eee9d921e5e7549110af01ac23bdf519a0b1e76d098383c1"
     },
     {
-      "bytes": 4636,
-      "canonical_lf_sha256": "92551f5d38290d7d43516708fb1c15c313ce742b06e82c3871f4b0b6b83fbb6f",
+      "bytes": 4632,
+      "canonical_lf_sha256": "21f0296d282e934a2fbde0bc95774d28d1b7e3ea512bb951f21ad86b83c6151c",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_content_data_24.p",
       "present": true,
-      "sha256": "92551f5d38290d7d43516708fb1c15c313ce742b06e82c3871f4b0b6b83fbb6f"
+      "sha256": "21f0296d282e934a2fbde0bc95774d28d1b7e3ea512bb951f21ad86b83c6151c"
     },
     {
       "bytes": 4000,
@@ -3882,13 +3882,13 @@
       "sha256": "d61fab32be9219f8f3d9ba44ee0d4e9f28c70fa6353a9ead7bc0cd272764be25"
     },
     {
-      "bytes": 4966,
-      "canonical_lf_sha256": "d4e5d068363f72af8287225864d41d7177e4b317a9d1749ba69b3bbea0d33ca6",
+      "bytes": 4962,
+      "canonical_lf_sha256": "d872af2eaab0f5144647f5181121333b83a93ee50b9bc7a48736098545189a52",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_content_data_72.p",
       "present": true,
-      "sha256": "d4e5d068363f72af8287225864d41d7177e4b317a9d1749ba69b3bbea0d33ca6"
+      "sha256": "d872af2eaab0f5144647f5181121333b83a93ee50b9bc7a48736098545189a52"
     },
     {
       "bytes": 16476,
@@ -3936,13 +3936,13 @@
       "sha256": "3e930efb5796ac4359816399f7d219fcfc422fa4569b8091c1bc0af4c52fdfa8"
     },
     {
-      "bytes": 25858,
-      "canonical_lf_sha256": "15fc699774298a201537568b6ed37ab34439c7942f1602d88bd1b69f7d2772e6",
+      "bytes": 26006,
+      "canonical_lf_sha256": "94a92309d508a05c7c6094a4c94b0718c3d57c94640e3e66b8b764f444d8cb95",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_content_data_78.p",
       "present": true,
-      "sha256": "15fc699774298a201537568b6ed37ab34439c7942f1602d88bd1b69f7d2772e6"
+      "sha256": "94a92309d508a05c7c6094a4c94b0718c3d57c94640e3e66b8b764f444d8cb95"
     },
     {
       "bytes": 8928,
@@ -3999,13 +3999,13 @@
       "sha256": "d9235a0a5e955a5c3289a7e816580facd8fa10d546f29cefd7fa69904569f4e6"
     },
     {
-      "bytes": 14046,
-      "canonical_lf_sha256": "804a22ead3d4529bd68452c5995a9da798eeb45495572628fd6c422682d893c5",
+      "bytes": 16264,
+      "canonical_lf_sha256": "2a0d65c7f80fcb02bd78e70fc7cbd77a9c02f8411e401ec297fa46d52d20ec5f",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_content_data_85.p",
       "present": true,
-      "sha256": "804a22ead3d4529bd68452c5995a9da798eeb45495572628fd6c422682d893c5"
+      "sha256": "2a0d65c7f80fcb02bd78e70fc7cbd77a9c02f8411e401ec297fa46d52d20ec5f"
     },
     {
       "bytes": 9702,
@@ -4135,12 +4135,12 @@
     },
     {
       "bytes": 30492,
-      "canonical_lf_sha256": "f25e86cd5062a6e8882469a27ef908d0c0ee0a548d5e56dad1a299c41cdc0ddf",
+      "canonical_lf_sha256": "08034665266e100a2e95c677a560ded6bd2ce97f34c04751d0a6dc5128c936f6",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_content_index.p",
       "present": true,
-      "sha256": "f25e86cd5062a6e8882469a27ef908d0c0ee0a548d5e56dad1a299c41cdc0ddf"
+      "sha256": "08034665266e100a2e95c677a560ded6bd2ce97f34c04751d0a6dc5128c936f6"
     },
     {
       "bytes": 9360,
@@ -4323,31 +4323,49 @@
       "sha256": "5a1f24b2427be85d32650035747b05e14e1fee7fdcbb378cf5c42e0e25e39efc"
     },
     {
-      "bytes": 39151,
-      "canonical_lf_sha256": "beba5e7598846ea7ed1d9b954d3c9e296c8040f49cf07ebf95545bb359882119",
+      "bytes": 42812,
+      "canonical_lf_sha256": "967539d0890e33de4a9a306904128d3bb3315cb1fef2c89086947a51055ba5a3",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_gui.p",
       "present": true,
-      "sha256": "beba5e7598846ea7ed1d9b954d3c9e296c8040f49cf07ebf95545bb359882119"
+      "sha256": "967539d0890e33de4a9a306904128d3bb3315cb1fef2c89086947a51055ba5a3"
     },
     {
-      "bytes": 4166,
-      "canonical_lf_sha256": "072886f61f3fa52c541011d45082e3187dd86dca301e408efc210636392bc90f",
+      "bytes": 7790,
+      "canonical_lf_sha256": "9673dff254fde27b55b589582ec813738598ecfacb3ae5781b049c83f270a66c",
+      "evidence_state": "AUTHORED_PRESENT",
+      "group": "compiler_selfhost",
+      "path": "compiler/selfhost/source/sh28_gui_instance.p",
+      "present": true,
+      "sha256": "9673dff254fde27b55b589582ec813738598ecfacb3ae5781b049c83f270a66c"
+    },
+    {
+      "bytes": 18119,
+      "canonical_lf_sha256": "3d4d0b4d69686d7d0cc56761ea89890596422d54f9f703324d0603a12e710d1c",
+      "evidence_state": "AUTHORED_PRESENT",
+      "group": "compiler_selfhost",
+      "path": "compiler/selfhost/source/sh28_gui_tabs.p",
+      "present": true,
+      "sha256": "3d4d0b4d69686d7d0cc56761ea89890596422d54f9f703324d0603a12e710d1c"
+    },
+    {
+      "bytes": 4106,
+      "canonical_lf_sha256": "ceb52e2ea9fe46ecee62dbb309a93309648a5e7f42c9d041e2e6f229aab7033b",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_gui_terminal.p",
       "present": true,
-      "sha256": "072886f61f3fa52c541011d45082e3187dd86dca301e408efc210636392bc90f"
+      "sha256": "ceb52e2ea9fe46ecee62dbb309a93309648a5e7f42c9d041e2e6f229aab7033b"
     },
     {
-      "bytes": 4666,
-      "canonical_lf_sha256": "97fcd44e031eaaeab30a71049080135d7b6686fd8b98f9957edddb7d3ce637e6",
+      "bytes": 5346,
+      "canonical_lf_sha256": "c04c95173ae01c0fcbdaeff6a4e1968c8ad189c30bae91b97e59a99ff676ddc1",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_gui_window.p",
       "present": true,
-      "sha256": "97fcd44e031eaaeab30a71049080135d7b6686fd8b98f9957edddb7d3ce637e6"
+      "sha256": "c04c95173ae01c0fcbdaeff6a4e1968c8ad189c30bae91b97e59a99ff676ddc1"
     },
     {
       "bytes": 8251,
@@ -4512,13 +4530,13 @@
       "sha256": "550d4e71db3e1437f35717a4e8c0d140a15595d378378edf60dcfd9009a5f850"
     },
     {
-      "bytes": 30860,
-      "canonical_lf_sha256": "73f9db3deadeb3e32e9ae17726f054d9a05f5b21f8660c50d5bea6e881946cf7",
+      "bytes": 31721,
+      "canonical_lf_sha256": "3d0229a3112b8a1887ba78a970551c88fb52ee0fff2e82bbf806c5e97027da5c",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_workbench.p",
       "present": true,
-      "sha256": "73f9db3deadeb3e32e9ae17726f054d9a05f5b21f8660c50d5bea6e881946cf7"
+      "sha256": "3d0229a3112b8a1887ba78a970551c88fb52ee0fff2e82bbf806c5e97027da5c"
     },
     {
       "bytes": 5782,
@@ -4530,22 +4548,22 @@
       "sha256": "d2378a63b8c061dbbf492a362154f12508155d4fee6bf5a89289d929c9fc2880"
     },
     {
-      "bytes": 15122,
-      "canonical_lf_sha256": "b4e336d07b7bc21b611d4aba9a3204e67ae1b2283857ee6a363d7a14f148c7ad",
+      "bytes": 15450,
+      "canonical_lf_sha256": "edafc63b8f96da8dae1fbb0bbc1af2ad79d97df05a4629a62f7283874838b129",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_workbench_context.p",
       "present": true,
-      "sha256": "b4e336d07b7bc21b611d4aba9a3204e67ae1b2283857ee6a363d7a14f148c7ad"
+      "sha256": "edafc63b8f96da8dae1fbb0bbc1af2ad79d97df05a4629a62f7283874838b129"
     },
     {
-      "bytes": 12312,
-      "canonical_lf_sha256": "a63bb08c28696a6c0f8cd8a705926dfcd4ebc4f4df0a6c3b8cab4ea2e39aee29",
+      "bytes": 12357,
+      "canonical_lf_sha256": "d2e60a619d1d1f2d5ce3e788922c59938b899006ecc208de33d265b0b323ddd1",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_workbench_host.p",
       "present": true,
-      "sha256": "a63bb08c28696a6c0f8cd8a705926dfcd4ebc4f4df0a6c3b8cab4ea2e39aee29"
+      "sha256": "d2e60a619d1d1f2d5ce3e788922c59938b899006ecc208de33d265b0b323ddd1"
     },
     {
       "bytes": 11701,
@@ -4584,22 +4602,22 @@
       "sha256": "10795ffa480d4d52042b1add26574372d5fe3576eb253f30eaa62b84925aa0b7"
     },
     {
-      "bytes": 15549,
-      "canonical_lf_sha256": "ac2f68bcf226ef72c46400aef65af54e5cfa42a01bd8ab5ae3dee91c7c543a4f",
+      "bytes": 15828,
+      "canonical_lf_sha256": "d9e0e0e0531f246b73ba7575e78ac512ce24c9e2258ed6aab3e8fcf4913158c6",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
       "present": true,
-      "sha256": "ac2f68bcf226ef72c46400aef65af54e5cfa42a01bd8ab5ae3dee91c7c543a4f"
+      "sha256": "d9e0e0e0531f246b73ba7575e78ac512ce24c9e2258ed6aab3e8fcf4913158c6"
     },
     {
-      "bytes": 5337,
-      "canonical_lf_sha256": "8f6da4aa3826d4a5abe653c3e62bb971329b5cb7bf02b6ed9f7a0dfa4df84748",
+      "bytes": 5307,
+      "canonical_lf_sha256": "1eba10dfe79d5e694ebd5261291f0a53a1e0d36361f5defd015d722c1a1d8c3f",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh29_reference_data.p",
       "present": true,
-      "sha256": "8f6da4aa3826d4a5abe653c3e62bb971329b5cb7bf02b6ed9f7a0dfa4df84748"
+      "sha256": "1eba10dfe79d5e694ebd5261291f0a53a1e0d36361f5defd015d722c1a1d8c3f"
     },
     {
       "bytes": 17839,
@@ -5115,13 +5133,13 @@
       "sha256": "ee23d45219f8b172f67acc0fe5de4f6c3ccc940de27df069f7960d4e240619b2"
     },
     {
-      "bytes": 73733,
-      "canonical_lf_sha256": "4918c90ecb8fe3e2353fd18f8e122c65162fdb7ed4e66991ffb636a350ed8f73",
+      "bytes": 75985,
+      "canonical_lf_sha256": "525520719a7d3ca6ac6b4863afce0bd788046f69304ef53e8412e8f6ec71abe9",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/verify_sh28_windows_integration.py",
       "present": true,
-      "sha256": "4918c90ecb8fe3e2353fd18f8e122c65162fdb7ed4e66991ffb636a350ed8f73"
+      "sha256": "525520719a7d3ca6ac6b4863afce0bd788046f69304ef53e8412e8f6ec71abe9"
     },
     {
       "bytes": 13495,
@@ -6465,13 +6483,13 @@
       "sha256": "aab76497d55c38a2a295a0e8b67ec645d5fd60ad5540495f95ed9ff53cd0b5e0"
     },
     {
-      "bytes": 40977,
-      "canonical_lf_sha256": "db4737bac981552c8e018a18d492a1c60473de5713ee06cf1c747bcf33c599fd",
+      "bytes": 43879,
+      "canonical_lf_sha256": "ba5af13120eb192d5ffc0e180f8d210a649c86f78efca271682e021bef2aacbd",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "tools_python",
       "path": "compiler/selfhost/verify_sh29_gui.py",
       "present": true,
-      "sha256": "db4737bac981552c8e018a18d492a1c60473de5713ee06cf1c747bcf33c599fd"
+      "sha256": "ba5af13120eb192d5ffc0e180f8d210a649c86f78efca271682e021bef2aacbd"
     },
     {
       "bytes": 22528,
@@ -6508,6 +6526,15 @@
       "path": "compiler/selfhost/verify_sh30_navigation.py",
       "present": true,
       "sha256": "6917cef734c7f451c4b15eb94fa3600b6da0f455800abd969cdbde90ebf42289"
+    },
+    {
+      "bytes": 13878,
+      "canonical_lf_sha256": "1783c21d7576e6a1cb7ab297f9d260cf2c45ad5f2a9066628be3bb3ac356980f",
+      "evidence_state": "AUTHORED_PRESENT",
+      "group": "tools_python",
+      "path": "compiler/selfhost/verify_sh30_tabs.py",
+      "present": true,
+      "sha256": "1783c21d7576e6a1cb7ab297f9d260cf2c45ad5f2a9066628be3bb3ac356980f"
     },
     {
       "bytes": 5952,
@@ -6603,9 +6630,9 @@
   "missing": [],
   "schema": "openc.source_inventory.v2",
   "totals": {
-    "bytes": 6927027,
+    "bytes": 6980119,
     "empty": 0,
-    "files": 733,
+    "files": 736,
     "missing": 0
   },
   "version": "1.1.0"

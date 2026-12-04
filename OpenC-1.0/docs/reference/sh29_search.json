@@ -9,7 +9,7 @@
     },
     {
       "id": "practical-guide",
-      "sha256": "9b6221839a0ed45c8ac39f8841c7ae47894209c35a6ead7bb89642a2bc46be11",
+      "sha256": "c15a9f4d33a0abc9b6b9871286eeb4ea28a9f17c3297bcf2f677406708456d8b",
       "title": "Practical guide",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
@@ -291,7 +291,7 @@
     },
     {
       "id": "workbench",
-      "sha256": "fd0c92ddd380bce81baa3171ddadae82ba7e0daf7bb4c6a9800dd1a619aa074f",
+      "sha256": "05a63a8ee566b301c70d8dbe37691d3e409454f3f5ed1b3a59386967a4270670",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     },
@@ -339,7 +339,7 @@
     },
     {
       "id": "example.window",
-      "sha256": "615865f00ef9560791832764343a0367866760b1896dad50271de65da4ed428f",
+      "sha256": "d2c7731d2758262ea8415fcb9ecadcace6c9268899d12110d2443463e2c5042b",
       "title": "Open a Windows GUI until you close it",
       "virtual_path": "@openc/docs/topics/example.window.txt"
     },

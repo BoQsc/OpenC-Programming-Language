@@ -1,7 +1,7 @@
 # Open a Windows GUI until you close it
 
 In Reference, open `example.window`, choose **Open example**, then **Run (F5)**
-in the new editor. A separate small window titled **Ready 世界🙂** opens.
+in the example's tab. A separate small window titled **Ready 世界🙂** opens.
 It stays open until you choose its **Close (X)** button. The editor remains
 in its running state while the window is open; **Stop (F8)** cancels the run.
 Opening the example alone does not execute it.

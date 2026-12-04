@@ -308,7 +308,7 @@ unsafe i32 main() {
         return sh28_graphical_open_command();
     }
     if (arguments == 1 || arguments == 2) && primary_argument == "tui" { return sh28_tui_command(); }
-    if (arguments == 1 || arguments == 2) && primary_argument == "gui" { return sh28_gui_command(); }
+    if (arguments == 1 || arguments == 2 || (arguments == 3 && process.argument(1)=="--new-window")) && primary_argument == "gui" { return sh28_gui_command(); }
     if arguments >= 2 && (primary_argument == "build" || primary_argument == "run") &&
         sh28_source_file(process.argument(1)) {
         return sh28_file_command(primary_argument == "run");

@@ -62,6 +62,15 @@ cleanup and preservation of the source editor. The shared unattended manifest
 case passes `--hidden` explicitly and still requires exact output and normal
 exit. These interactive and hidden paths use the same embedded example source.
 
+The GUI gate also checks native horizontal tabs, per-file dirty text and undo,
+caret/selection/scroll restoration, duplicate/case/hard-link file identity,
+failed opens, close Cancel/Discard, saves and save collisions, and a running
+program's source/Stop ownership across tab switches. Six simultaneous cold
+file opens must converge on one GUI with all six tabs. The Windows integration
+gate opens `.p` files through the actual registered Shell verb, requires the
+short-lived launchers to exit successfully and the known GUI PID/HWND to be
+reused, then reopens a dirty file without reloading or duplicating its tab.
+
 ## Reproduce
 
 From `OpenC-1.0`, choose a fresh evidence directory:

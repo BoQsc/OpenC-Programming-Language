@@ -104,7 +104,7 @@ contradictory answers from the README, library docs, roadmap and release pages.
 
 The same maintained sources feed repository navigation and the integrated
 offline reader. The reader provides an index, search, topic/API links,
-diagnostic lookup and examples that open in a separate editor. GUI F1 and a
+diagnostic lookup and examples that open as editable tabs. GUI F1 and a
 visible Reference button preserve the existing editor. The terminal reference
 view scrolls complete pages and returns to the unchanged source with Escape.
 `openc docs` exposes direct CLI lookup and example export/open commands.

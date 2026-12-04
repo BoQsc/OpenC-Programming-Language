@@ -8,10 +8,11 @@ For language/API lookup and the complete capability map, start with the
 developer reference [[reference]] and capabilities [[capabilities]].
 This page covers workbench operation and command workflows.
 
-Published 1.2.0 workbench (https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0) (SH-29 complete).
-The desktop-first startup, automatic scratch saves and Windows integration
-below are included. See the exact qualification record (../VERIFICATION_STATUS.md);
-later documentation edits do not inherit qualification. The qualified binary
+The current source adds SH-30 guides and document tabs. The published
+1.2.0 workbench (https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)
+is the earlier SH-29 baseline; tab behavior below requires an updated binary.
+See the exact qualification record (../VERIFICATION_STATUS.md);
+later source changes have their own qualification. The published binary
 still reports OpenC 1.1.0 via --version and embeds the old 1.1.0 publication
 snapshot deliberately; use the release SHA-256 for identity.
 
@@ -22,9 +23,9 @@ rule descriptions are embedded in the executable.
 
 Offline reference (SH-29)
 
-In the published 1.2.0 binary, click Reference (F1) or press F1 to open
-the full reference in a separate native window. It starts with capabilities
-and precise rules, followed by library/tool contracts, recipes and learning.
+Click Reference (F1) or press F1 to open the full reference in a separate
+native window. The current reader lists Full Reference first, Practical Guide
+second, followed by capabilities, foundations and precise library/tool rules.
 The reader is read-only and opening it preserves your editor text. Type a
 topic/API/diagnostic ID or search text, then press Enter or Search / Go.
 Select a topic on the left or a related-topic link below the page. Back and
@@ -44,8 +45,9 @@ openc docs --open-example hello
 
 Open example creates a fresh project copy in
 %LOCALAPPDATA%\OpenC\Scratch\example-... (with a temporary-directory fallback)
-and opens its entry file in a separate editor. It never replaces existing
-editor code or executes the example automatically. --export-example instead
+and opens its entry file as a tab in the existing editor, or starts an editor
+when none is open. It preserves other tabs and never executes the example
+automatically. --export-example instead
 writes to your chosen new directory; existing destinations are rejected.
 Multi-module examples include their project manifest and additional sources.
 Read the example's instructions for required arguments and input files.
@@ -117,16 +119,49 @@ default when no earlier association was recorded. It also removes OpenC's own
 .p candidate entries so Windows does not select it automatically as the only
 candidate. An unrelated application's default and entries are preserved.
 
-Double-clicking a .p file associated with OpenC opens that file in a new
-graphical editor, with its path visible and contents ready to edit. It does not
-execute the source automatically. Each open creates a separate window, leaving
-other editors and unsaved work intact. Explicit file opening also works without
-registration:
+Double-clicking a .p file associated with OpenC opens it as a horizontal tab
+in the existing graphical editor. Its path is visible and its contents are
+ready to edit. If no editor is running, OpenC starts one. Reopening the same
+file selects its tab and preserves unsaved edits; case variants and hard-link
+aliases of the same disk file also select the existing tab. Opening a file
+never executes it. Explicit opening works without registration:
 
 
 openc --open "C:\My project\hello.p"
 openc "C:\My project\hello.p"
+openc gui --new-window "C:\My project\hello.p"
 
+
+--new-window explicitly requests another editor window. Ordinary file opens
+reuse a matching editor from the same executable and user profile. Concurrent
+launches are serialized during startup so rapid file opens converge on one
+editor. Different copied binaries and isolated profiles keep their own editors.
+
+Document tabs
+
+New (Ctrl+N) creates an untitled tab. Open (Ctrl+O), file-browser source
+selection, :open PATH and Open example add or select tabs. Click a tab or
+use Ctrl+Tab / Ctrl+Shift+Tab to move between files. Each tab retains its text,
+undo history, caret/selection and scroll position. An asterisk marks unsaved
+changes. The full location above the tabs identifies the selected file.
+
+Close tab or Ctrl+W closes the selected tab. A dirty tab offers Save,
+Discard or Cancel. Closing the window checks inactive dirty tabs too. Closing
+the last tab leaves an empty untitled tab. Save and Save As apply to the active
+tab; choosing a file already open in another tab is refused to protect that
+document. A failed open leaves the existing tabs intact.
+
+The output pane, build/program controller and REPL are shared by the window.
+Run and Evaluate use the selected document. A running program continues when
+you select another tab; its source stays identified above the shared output.
+Stop ends that program from any tab. Opening or switching source/project
+contexts can clear prior REPL bindings, with the existing context-change
+notice; editor text and input history remain available.
+
+There are at most 32 open tabs, with the existing 1 MiB source/undo bounds per
+document. An over-limit native edit must be shortened before switching tabs;
+its current text is kept. Closing it permits an explicit Discard. Untitled
+tabs receive independent random recovery files on Run or Show in Explorer.
 
 Compile, run and create
 

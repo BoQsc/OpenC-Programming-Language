@@ -6734,17 +6734,17 @@
       "virtual_path": "@openc/docs/topics/example.unicode.txt"
     },
     {
-      "decoded_bytes": 3112,
+      "decoded_bytes": 3115,
       "id": "example.window",
       "kind": "example",
       "origins": [
         {
           "anchor": "",
           "path": "docs/sh29_examples/window/README.md",
-          "sha256": "b3e39ae13fcccf7c9470d291453cd6dcb7f705a9a65892deadeadc8bbb1e8d2c"
+          "sha256": "4c1bb57d2fc3ec6d03a9c56925bc1bcaaab2f747b545786a20c56e6523521be4"
         }
       ],
-      "sha256": "615865f00ef9560791832764343a0367866760b1896dad50271de65da4ed428f",
+      "sha256": "d2c7731d2758262ea8415fcb9ecadcace6c9268899d12110d2443463e2c5042b",
       "title": "Open a Windows GUI until you close it",
       "virtual_path": "@openc/docs/topics/example.window.txt"
     },
@@ -6824,17 +6824,17 @@
       "virtual_path": "@openc/docs/topics/native.txt"
     },
     {
-      "decoded_bytes": 27988,
+      "decoded_bytes": 28071,
       "id": "practical-guide",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/PRACTICAL_GUIDE.md",
-          "sha256": "2b48e8dfd91e3b64a8dcd56828e9e16a75712fabb05d0b16b4781c97bbced21f"
+          "sha256": "d41a44a130b8ebc327dfefdd51e2466031039dd0209c3adfa903a18f19ad064a"
         }
       ],
-      "sha256": "9b6221839a0ed45c8ac39f8841c7ae47894209c35a6ead7bb89642a2bc46be11",
+      "sha256": "c15a9f4d33a0abc9b6b9871286eeb4ea28a9f17c3297bcf2f677406708456d8b",
       "title": "Practical guide",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
@@ -6929,17 +6929,17 @@
       "virtual_path": "@openc/docs/topics/windows-modules.txt"
     },
     {
-      "decoded_bytes": 10536,
+      "decoded_bytes": 12575,
       "id": "workbench",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/WORKBENCH.md",
-          "sha256": "8ede488160e1c9eb0d0d7467a9b537fc36dea652693ca06431276b8ec1968e9a"
+          "sha256": "136f6ea010faed7a4fd16e980808882b4739e168a514f1434e2d4b1eb29e8622"
         }
       ],
-      "sha256": "fd0c92ddd380bce81baa3171ddadae82ba7e0daf7bb4c6a9800dd1a619aa074f",
+      "sha256": "05a63a8ee566b301c70d8dbe37691d3e409454f3f5ed1b3a59386967a4270670",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     }

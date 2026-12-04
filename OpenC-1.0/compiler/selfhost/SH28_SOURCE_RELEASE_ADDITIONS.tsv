@@ -1,4 +1,4 @@
-openc.sh28.release_source_additions.v1	1	527
+openc.sh28.release_source_additions.v1	1	529
 compiler/selfhost/SH28_CONTENT_INTEGRATION.md
 compiler/selfhost/SH28_SHARED_CONSOLE_LAYOUT.md
 compiler/selfhost/SH28_SOURCE_RELEASE_ADDITIONS.tsv
@@ -363,6 +363,8 @@ compiler/selfhost/source/sh28_eval_values.p
 compiler/selfhost/source/sh28_eval_windows.p
 compiler/selfhost/source/sh28_flow_initialization.p
 compiler/selfhost/source/sh28_gui.p
+compiler/selfhost/source/sh28_gui_instance.p
+compiler/selfhost/source/sh28_gui_tabs.p
 compiler/selfhost/source/sh28_gui_terminal.p
 compiler/selfhost/source/sh28_gui_window.p
 compiler/selfhost/source/sh28_hosted_backend.p

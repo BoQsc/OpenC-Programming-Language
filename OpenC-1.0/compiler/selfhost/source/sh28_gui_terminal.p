@@ -53,7 +53,7 @@ unsafe void sh28_gui_browser_tick(ref Sh28Host h, ref Sh28Workbench w, ref Sh28G
                 text name = text.from_utf8(w.browser.data + start + 4, i - start - 4);
                 Sh28Bytes full = sh28_bytes(32768); sh28_put(full, sh28_view(w.project)); sh28_put(full, "\\"); sh28_put(full, name);
                 if *(w.browser.data + start) == cast(byte, 91) { sh28_browser(h, w, sh28_view(full)); sh28_gui_browser_fill(h, w, g); }
-                else if sh28_gui_discard(h, w, g) { sh28_workbench_open(h, w, sh28_view(full)); sh28_gui_show_editor(h, w, g); }
+                else { sh28_workbench_open(h, w, sh28_view(full)); }
                 sh28_free(full); return;
             }
             index = index + 1; start = i + 1;

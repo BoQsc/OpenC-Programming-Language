@@ -20,8 +20,9 @@ In the graphical workbench:
 2. Enter **`example.hello`** in the search field and choose **Search / Go**.
 3. On that exact example topic, choose **Open example**. OpenC copies the
    complete example into a fresh scratch directory and opens its entry file
-   in a separate editor. Opening it does not execute it.
-4. Choose **Run** (F5) in the new editor. This hello source has `main` and its
+   in a new tab in the existing editor, or starts an editor if none is open.
+   Opening it does not execute it or replace another tab's edits.
+4. Choose **Run** (F5) in that tab. This hello source has `main` and its
    project, so it follows the native build-and-run path. Read program output
    and any compiler diagnostics in the output area.
 
@@ -281,7 +282,7 @@ and requires `:reset`. Files already written and other external effects remain.
 ## 9. Open a Windows GUI until you close it
 
 In Reference, search for `example.window`, choose **Open example**, then
-**Run (F5)** in the new editor. A small separate window titled **Ready 世界🙂**
+**Run (F5)** in the example's tab. A small separate window titled **Ready 世界🙂**
 opens and stays open until you choose **Close (X)**. There is no automatic
 close timer. The editor reports success and `window_result=0` after normal
 closure. **Stop (F8)** cancels the running example and closes its window.

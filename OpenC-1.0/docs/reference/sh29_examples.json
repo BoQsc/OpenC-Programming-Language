@@ -632,10 +632,10 @@
           "virtual_path": "@openc/docs/examples/window/task.p"
         },
         {
-          "decoded_bytes": 2784,
+          "decoded_bytes": 2787,
           "origin": "docs/sh29_examples/window/README.md",
           "relative_path": "README.md",
-          "sha256": "b3e39ae13fcccf7c9470d291453cd6dcb7f705a9a65892deadeadc8bbb1e8d2c",
+          "sha256": "4c1bb57d2fc3ec6d03a9c56925bc1bcaaab2f747b545786a20c56e6523521be4",
           "virtual_path": "@openc/docs/examples/window/README.md"
         }
       ],

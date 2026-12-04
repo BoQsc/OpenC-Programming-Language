@@ -390,9 +390,9 @@
       "sha256": "050d56e8e8f7b4f9bdab2ea3ea0737d88b156d75264bc911694517bb7912d709"
     },
     {
-      "bytes": 2784,
+      "bytes": 2787,
       "path": "docs/sh29_examples/window/README.md",
-      "sha256": "b3e39ae13fcccf7c9470d291453cd6dcb7f705a9a65892deadeadc8bbb1e8d2c"
+      "sha256": "4c1bb57d2fc3ec6d03a9c56925bc1bcaaab2f747b545786a20c56e6523521be4"
     },
     {
       "bytes": 3655,
@@ -410,9 +410,9 @@
       "sha256": "f4167d24c8eb23712a9339f5b16359a3fa5948619fd53bfc4b5cca1b916295df"
     },
     {
-      "bytes": 14503,
+      "bytes": 14586,
       "path": "docs/sh30/authoring/PRACTICAL_GUIDE.md.in",
-      "sha256": "88d994db3a925509611ac791672266eda27d3fcc547cc288f5da5244108f9f5c"
+      "sha256": "ed11b2f8619b6c988c228263f1dee3d3bd41da76df47ee7de191021ea39d479d"
     },
     {
       "bytes": 9755,
@@ -433,9 +433,9 @@
       "sha256": "ce132ac0ffb105bf1a0d1542a0b8ea643509d932de3a7de4118614a9d05896a5"
     },
     {
-      "bytes": 29105,
+      "bytes": 29188,
       "path": "docs/PRACTICAL_GUIDE.md",
-      "sha256": "2b48e8dfd91e3b64a8dcd56828e9e16a75712fabb05d0b16b4781c97bbced21f"
+      "sha256": "d41a44a130b8ebc327dfefdd51e2466031039dd0209c3adfa903a18f19ad064a"
     }
   ],
   "producer": "scripts/generate_sh30_guides.py",

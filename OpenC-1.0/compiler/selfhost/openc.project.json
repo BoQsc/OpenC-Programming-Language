@@ -358,6 +358,8 @@
       "source/sh28_eval_values.p",
       "source/sh28_eval_windows.p",
       "source/sh28_gui.p",
+      "source/sh28_gui_instance.p",
+      "source/sh28_gui_tabs.p",
       "source/sh28_gui_terminal.p",
       "source/sh28_gui_window.p",
       "source/sh28_platform.p",

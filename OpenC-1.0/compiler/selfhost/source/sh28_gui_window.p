@@ -23,6 +23,19 @@ unsafe usize sh28_gui_window_proc(usize window, usize message, usize wparam, usi
         ptr Sh28Host host = reinterpret(ptr Sh28Host, sh28_pointer(memory.load_usize(context)));
         ptr Sh28Workbench workbench = reinterpret(ptr Sh28Workbench, sh28_pointer(memory.load_usize(context + 8)));
         ptr Sh28Gui gui = reinterpret(ptr Sh28Gui, sh28_pointer(memory.load_usize(context + 16)));
+        if message==74 {
+            usize accepted=sh28_gui_receive(*gui,lparam);sh28_platform_library_close(library);return accepted;
+        }
+        if !(*gui).reference && message==78 && lparam!=0 {
+            ptr byte notify=sh28_pointer(lparam);
+            if memory.load_usize(notify)==(*gui).tabs && sh28_read32(notify,16)==4294966745 {
+                (*gui).pending_tab=sh28_os(*host,34,(*gui).tabs,4875,0,0,0,0);
+                sh28_platform_library_close(library);return 0;
+            }
+        }
+        if !(*gui).reference && message==273 && (wparam&65535)==208 {
+            (*gui).pending_close=true;sh28_platform_library_close(library);return 0;
+        }
         if message == 16 {
             if (*gui).reference { (*workbench).quit = true; sh28_platform_library_close(library); return 0; }
             sh28_gui_sync_editor(*host, *workbench, *gui);
