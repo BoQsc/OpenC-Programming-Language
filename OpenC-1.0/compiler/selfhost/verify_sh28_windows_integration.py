@@ -608,6 +608,30 @@ def shell_open(desktop, executable, path, record):
     return Gui(desktop, executable, record, handle=info.process)
 
 
+def close_owned_settings_window(desktop, owned, *, timeout=10, now=time.monotonic, pause=time.sleep):
+    hwnd = owned['hwnd']; attempts = 0
+    def closed():
+        return not desktop.user.IsWindow(hwnd) or not desktop.user.IsWindowVisible(hwnd)
+    deadline = now() + timeout
+    while now() < deadline:
+        if closed():return {'close_attempts':attempts,'closed_only_new_window':True}
+        # A previous Close can destroy the frame between IsWindow and the PID
+        # query. That is successful cleanup, not a change of window ownership.
+        pid = desktop.pid(hwnd)
+        if pid != owned['pid']:
+            if closed():return {'close_attempts':attempts,'closed_only_new_window':True,'closed_during_owner_query':True}
+            raise AssertionError('Settings window ownership changed; refusing closure')
+        # SC_CLOSE follows the modern frame's title-bar close route. Activation
+        # can consume an early request; retry only while this exact owner lives.
+        if not desktop.user.PostMessageW(hwnd,274,61536,0):
+            if closed():return {'close_attempts':attempts,'closed_only_new_window':True,'closed_before_post':True}
+            raise AssertionError('owned Settings Close post failed')
+        attempts += 1
+        pause(.25)
+    assert closed(), 'owned Settings window did not close'
+    return {'close_attempts':attempts,'closed_only_new_window':True}
+
+
 def settings_launch(desktop, gui):
     existing = desktop.settings_windows()
     if existing:
@@ -626,23 +650,53 @@ def settings_launch(desktop, gui):
         assert len(new) < 2, 'Settings ownership ambiguous; no arbitrary window closure'
         time.sleep(.05)
     assert owned, 'Default Apps launch did not expose a uniquely new Settings window'
-    # ApplicationFrameWindow can appear before Settings finishes activation.
-    # An early WM_CLOSE can be consumed during activation. Retry only against
-    # this exact newly owned frame, checking PID ownership before every send.
-    deadline=time.monotonic()+10
-    while time.monotonic()<deadline and desktop.user.IsWindow(owned['hwnd']) and desktop.user.IsWindowVisible(owned['hwnd']):
-        current=next((row for row in desktop.windows() if row['hwnd']==owned['hwnd']),None)
-        assert current and current['pid']==owned['pid'], 'Settings window ownership changed; refusing closure'
-        # Match the title-bar Close action for modern ApplicationFrameWindow
-        # hosts; directly posting WM_CLOSE can be ignored by their activation
-        # path. Never send this command to a frame whose ownership changed.
-        assert desktop.user.PostMessageW(owned['hwnd'],274,61536,0)
-        time.sleep(.25)
-    assert not desktop.user.IsWindow(owned['hwnd']) or not desktop.user.IsWindowVisible(owned['hwnd']), 'owned Settings window did not close'
-    return {'status':'PASS','new_window':owned,'closed_only_new_window':True,'chooser_selection_tested':False}
+    gui.wait(lambda:gui.text(gui.controls[204])=='Windows Default apps opened. Choose an application for .p files.', 'Default Apps Shell success')
+    cleanup = close_owned_settings_window(desktop, owned)
+    return {'status':'PASS','new_window':owned,**cleanup,'chooser_selection_tested':False}
 
 
 class HelperTests(unittest.TestCase):
+    def test_settings_frame_destroyed_during_owner_query_is_closed(self):
+        class FakeDesktop:
+            alive = True
+            def __init__(self):self.user=self
+            def IsWindow(self,hwnd):return self.alive
+            def IsWindowVisible(self,hwnd):return self.alive
+            def pid(self,hwnd):self.alive=False;return 0
+            def PostMessageW(self,*args):raise AssertionError('must not post to a destroyed frame')
+        result=close_owned_settings_window(FakeDesktop(),{'hwnd':17,'pid':123})
+        self.assertTrue(result['closed_during_owner_query'])
+        self.assertEqual(result['close_attempts'],0)
+
+    def test_settings_frame_changed_owner_is_never_closed(self):
+        class FakeDesktop:
+            def __init__(self):self.user=self
+            def IsWindow(self,hwnd):return True
+            def IsWindowVisible(self,hwnd):return True
+            def pid(self,hwnd):return 999
+            def PostMessageW(self,*args):raise AssertionError('must not post to another owner')
+        with self.assertRaisesRegex(AssertionError,'ownership changed'):
+            close_owned_settings_window(FakeDesktop(),{'hwnd':17,'pid':123})
+
+    def test_settings_frame_retries_close_only_for_owned_window(self):
+        clock=[0.0]
+        class FakeDesktop:
+            alive=True;posts=0
+            def __init__(self):self.user=self
+            def IsWindow(self,hwnd):return self.alive
+            def IsWindowVisible(self,hwnd):return self.alive
+            def pid(self,hwnd):return 123
+            def PostMessageW(self,hwnd,message,first,second):
+                assert (hwnd,message,first,second)==(17,274,61536,0)
+                self.posts+=1
+                if self.posts==2:self.alive=False
+                return True
+        def pause(seconds):clock[0]+=seconds
+        desktop=FakeDesktop()
+        result=close_owned_settings_window(desktop,{'hwnd':17,'pid':123},now=lambda:clock[0],pause=pause)
+        self.assertEqual(result['close_attempts'],2)
+        self.assertFalse(desktop.alive)
+
     def test_clipboard_read_lock_retries_transient_owner(self):
         clock=[0.0];attempts=[]
         class Clipboard:
