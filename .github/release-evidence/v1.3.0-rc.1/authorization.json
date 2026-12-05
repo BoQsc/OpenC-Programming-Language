@@ -1,0 +1,21 @@
+{
+  "schema": "openc.prerelease.authorization.v1",
+  "status": "AUTHORIZED",
+  "tag": "v1.3.0-rc.1",
+  "prerelease": true,
+  "owner_instruction": "Merge these changes into master and publish a release with the verified single binary, keeping it under 12 MiB.",
+  "owner_scope_selection": "Publish v1.3.0-rc.1 prerelease (Recommended)",
+  "source_commit": "87bee5aaf56a0f23f6bd8545e0fd5e1de0d777ac",
+  "release_commit": "ac6c8be1e87092b874568269cb216c65cad8e358",
+  "rebuild_performed": false,
+  "assets": [
+    {
+      "id": 835613217,
+      "name": "openc.exe",
+      "url": "https://github.com/BoQsc/OpenC-Programming-Language/releases/download/v1.3.0-rc.1/openc.exe",
+      "bytes": 10906624,
+      "sha256": "7dd406a886cd6eb661e947f945408425c492912ed740ca90afae4950519e839b"
+    }
+  ],
+  "strict_stable_qualification_authorized": false
+}

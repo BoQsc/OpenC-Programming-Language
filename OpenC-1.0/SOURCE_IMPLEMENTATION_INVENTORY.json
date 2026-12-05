@@ -3999,13 +3999,13 @@
       "sha256": "98b264700d1bd21679c2ed11ac8d0a263bcbc28ad9851a0404dfc0aa959fae05"
     },
     {
-      "bytes": 8928,
-      "canonical_lf_sha256": "bd6757820e072745e7356726580826fbc0877737728c16f14e9dfd2b0178a23f",
+      "bytes": 10808,
+      "canonical_lf_sha256": "63d0d4907bf54947893b7d3653d12394f90faa2d4d44f21781da67edae13129f",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_content_data_82.p",
       "present": true,
-      "sha256": "bd6757820e072745e7356726580826fbc0877737728c16f14e9dfd2b0178a23f"
+      "sha256": "63d0d4907bf54947893b7d3653d12394f90faa2d4d44f21781da67edae13129f"
     },
     {
       "bytes": 11160,
@@ -4053,13 +4053,13 @@
       "sha256": "046fbb3db7d6ef81e88d4941801b761c8a79a018c1b82959f1f4e0d9372c7491"
     },
     {
-      "bytes": 25914,
-      "canonical_lf_sha256": "efa9e410af86dfd98e42b4702ca466c2317e8a59e66ec686a3a34dbc02bcc163",
+      "bytes": 26270,
+      "canonical_lf_sha256": "f129a1f51f22a4324d952ee8030392774f85da7965d1f796da55eff2585da287",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_content_data_88.p",
       "present": true,
-      "sha256": "efa9e410af86dfd98e42b4702ca466c2317e8a59e66ec686a3a34dbc02bcc163"
+      "sha256": "f129a1f51f22a4324d952ee8030392774f85da7965d1f796da55eff2585da287"
     },
     {
       "bytes": 10148,
@@ -4162,12 +4162,12 @@
     },
     {
       "bytes": 31345,
-      "canonical_lf_sha256": "aef332653101d9042c81ec7d57a7d4f0432b36344bfff238d52529f7acf38136",
+      "canonical_lf_sha256": "bbb2fc6d4030ec43ac76234a0fb433b6f92760c606e34d0a22b8d8f77b435b60",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_content_index.p",
       "present": true,
-      "sha256": "aef332653101d9042c81ec7d57a7d4f0432b36344bfff238d52529f7acf38136"
+      "sha256": "bbb2fc6d4030ec43ac76234a0fb433b6f92760c606e34d0a22b8d8f77b435b60"
     },
     {
       "bytes": 9360,
@@ -7008,7 +7008,7 @@
   "missing": [],
   "schema": "openc.source_inventory.v2",
   "totals": {
-    "bytes": 7640503,
+    "bytes": 7642739,
     "empty": 0,
     "files": 778,
     "missing": 0

@@ -291,7 +291,7 @@
     },
     {
       "id": "workbench",
-      "sha256": "9eaa2b7db7c780e030fcebf2610a150aa4d9e4317da580626cfaf25f65037ab6",
+      "sha256": "50a786e3c0b9f882647b2088ed3e9a1fb286d6b714d9cd75322c7b9123b94b7b",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     },
@@ -357,7 +357,7 @@
     },
     {
       "id": "publication",
-      "sha256": "bda4839ef1bb115160b09c64ba56445bcf390fe43cb999894cde8219a7ad76cb",
+      "sha256": "3216291696fcae74f7e8a0e1d516971a07fad767abaf43dfd90d3e89529f59da",
       "title": "Publication and preview status",
       "virtual_path": "@openc/docs/topics/publication.txt"
     }

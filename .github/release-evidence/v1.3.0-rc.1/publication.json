@@ -1,0 +1,40 @@
+{
+  "status": "PUBLISHED_PRERELEASE",
+  "tag": "v1.3.0-rc.1",
+  "release_url": "https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.3.0-rc.1",
+  "release_id": 470098426,
+  "published_at": "2026-12-05T06:55:04Z",
+  "prerelease": true,
+  "latest_stable": "v1.2.0",
+  "asset": {
+    "id": 835613217,
+    "name": "openc.exe",
+    "url": "https://github.com/BoQsc/OpenC-Programming-Language/releases/download/v1.3.0-rc.1/openc.exe",
+    "bytes": 10906624,
+    "sha256": "7dd406a886cd6eb661e947f945408425c492912ed740ca90afae4950519e839b"
+  },
+  "merge_commit": "ac6c8be1e87092b874568269cb216c65cad8e358",
+  "qualified_source": "87bee5aaf56a0f23f6bd8545e0fd5e1de0d777ac",
+  "rebuild_performed": false,
+  "anonymous_download_verified": true,
+  "draft_download_verified": true,
+  "previous_releases_unchanged": [
+    "v1.2.0",
+    "v1.1.0",
+    "v1.0.1",
+    "v1.0.0",
+    "v1.0.0-rc.9"
+  ],
+  "strict_release_qualification": false,
+  "post_merge_ci": "ci-followup.json",
+  "all_master_ci_green": false,
+  "schema": "openc.prerelease.publication.v1",
+  "public_download_smoke": "PASS",
+  "local_regression_groups": 22,
+  "hard_limit_bytes": 12582912,
+  "binary_internal_version": "1.1.0",
+  "source_fingerprint": "ea830de03b90cf0eaf3722def1bf881e21a09287ac5e887f1205daf26da9e809",
+  "merge_tree_identical": true,
+  "authorization": "authorization.json",
+  "verification": "verification.json"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "openc.prerelease.ci_followup.v1",
+  "source_commit": "ac6c8be1e87092b874568269cb216c65cad8e358",
+  "all_master_ci_green": false,
+  "stable_qualification": false,
+  "failures_resolved": false,
+  "scope": "Observed completed push runs on the release merge commit. No rerun or assertion waiver is claimed. This prerelease was explicitly authorized with incomplete stable qualification.",
+  "runs": [
+    {"id": 47491379269, "name": "OpenC release integrity tests", "conclusion": "success", "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47491379269"},
+    {"id": 47491151063, "name": "OpenC native cache, module COFF and strict self-host proof", "conclusion": "failure", "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47491151063"},
+    {"id": 47491151048, "name": "OpenC representative medium-app C/D proof", "conclusion": "failure", "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47491151048"},
+    {"id": 47491151040, "name": "OpenC production compiler performance", "conclusion": "failure", "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47491151040"},
+    {"id": 47491151055, "name": "OpenC SH-30 guide and full reference qualification", "conclusion": "failure", "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47491151055"},
+    {"id": 47491151068, "name": "OpenC reference and API documentation", "conclusion": "success", "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47491151068"},
+    {"id": 47491151150, "name": "OpenC SH-29 complete reference qualification", "conclusion": "failure", "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47491151150"},
+    {"id": 47491151155, "name": "OpenC SH-28 complete qualification", "conclusion": "failure", "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47491151155"}
+  ]
+}

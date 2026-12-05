@@ -1,0 +1,12 @@
+{
+  "git_tree_identical": true,
+  "compiled_sources_byte_identical": true,
+  "source_commit": "87bee5aaf56a0f23f6bd8545e0fd5e1de0d777ac",
+  "merge_commit": "ac6c8be1e87092b874568269cb216c65cad8e358",
+  "original_fingerprint": "ea830de03b90cf0eaf3722def1bf881e21a09287ac5e887f1205daf26da9e809",
+  "checkout_fingerprint": "667dd716d237db518efc582d43300ae06e5905dd02993b3fa6527ecd48908465",
+  "checkout_only_line_ending_changes": [
+    ".github/workflows/openc-sh30.yml",
+    "OpenC-1.0/history/classic-ui-v1/manifest.json"
+  ]
+}

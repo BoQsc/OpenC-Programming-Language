@@ -1,6 +1,29 @@
 # OpenC verification status
 
-Current published compiler/workbench: [1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0), **SH-29 complete**.
+## Current prerelease
+
+[v1.3.0-rc.1](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.3.0-rc.1)
+publishes the modern editor, reference and flash-free launch changes as an
+**owner-authorized prerelease, not full SH-30 stable qualification**.
+Its sole `openc.exe` asset is **10,906,624 bytes (10.401367 MiB)**, below 12 MiB,
+SHA-256 `7dd406a886cd6eb661e947f945408425c492912ed740ca90afae4950519e839b`.
+Verified source `87bee5aaf56a0f23f6bd8545e0fd5e1de0d777ac` and master merge
+`ac6c8be1e87092b874568269cb216c65cad8e358` have identical Git trees.
+All 22 local UI/CLI regression groups pass on the same frozen build. Draft and
+anonymous public downloads match its hash; launch and first-visible Light/Night
+checks pass again on the public download. No rebuild or binary rewriting occurred.
+
+Hosted qualification of this source fails during the pinned bootstrap's first
+current-source stage with an unresolved native relocation, before its runtime
+matrix. The strict 64 MiB bootstrap working-set gate also remains open; 96 MiB
+local diagnostic builds do not qualify it. These limitations are disclosed on
+the prerelease. Internal version text remains 1.1.0; use the tag/hash for identity.
+See repository `.github/release-evidence/v1.3.0-rc.1/` for authorization,
+publication, exact-artifact checks and preserved qualification gaps.
+
+## Current stable release
+
+Current stable compiler/workbench: [1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0), **SH-29 complete**.
 All ten [SH-29 release gates](docs/SH29_QUALIFICATION.md) passed in
 [qualification run 47318807845](https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47318807845) on this exact source and binary:
 

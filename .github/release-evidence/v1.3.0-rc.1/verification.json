@@ -1,0 +1,189 @@
+{
+  "schema": "openc.prerelease.verification.v1",
+  "status": "PASS_WITH_DECLARED_PRERELEASE_GAPS",
+  "source_commit": "87bee5aaf56a0f23f6bd8545e0fd5e1de0d777ac",
+  "source_fingerprint": "ea830de03b90cf0eaf3722def1bf881e21a09287ac5e887f1205daf26da9e809",
+  "source_tree": "f6f4ad37a18392768cf40485979a66c78530a6da",
+  "release_commit": "ac6c8be1e87092b874568269cb216c65cad8e358",
+  "sha256": "7dd406a886cd6eb661e947f945408425c492912ed740ca90afae4950519e839b",
+  "bytes": 10906624,
+  "MiB": 10.4013671875,
+  "hard_limit_bytes": 12582912,
+  "under_hard_limit": true,
+  "local_ui_cli_groups": [
+    {
+      "name": "tooltips",
+      "exit_code": 0,
+      "seconds": 1.214
+    },
+    {
+      "name": "night-chrome",
+      "exit_code": 0,
+      "seconds": 2.089
+    },
+    {
+      "name": "gui-ux",
+      "exit_code": 0,
+      "seconds": 1.616
+    },
+    {
+      "name": "night-lifecycle",
+      "exit_code": 0,
+      "seconds": 3.427
+    },
+    {
+      "name": "easy-run",
+      "exit_code": 0,
+      "seconds": 1.814
+    },
+    {
+      "name": "design",
+      "exit_code": 0,
+      "seconds": 6.184
+    },
+    {
+      "name": "commands",
+      "exit_code": 0,
+      "seconds": 5.087
+    },
+    {
+      "name": "repaint",
+      "exit_code": 0,
+      "seconds": 4.107
+    },
+    {
+      "name": "examples",
+      "exit_code": 0,
+      "seconds": 3.867
+    },
+    {
+      "name": "night",
+      "exit_code": 0,
+      "seconds": 8.732
+    },
+    {
+      "name": "scroll",
+      "exit_code": 0,
+      "seconds": 4.776
+    },
+    {
+      "name": "reference",
+      "exit_code": 0,
+      "seconds": 13.535
+    },
+    {
+      "name": "launch",
+      "exit_code": 0,
+      "seconds": 17.65
+    },
+    {
+      "name": "tab-files",
+      "exit_code": 0,
+      "seconds": 17.038
+    },
+    {
+      "name": "headless",
+      "exit_code": 0,
+      "seconds": 33.378
+    },
+    {
+      "name": "reference-design",
+      "exit_code": 0,
+      "seconds": 6.199
+    },
+    {
+      "name": "reference-instance",
+      "exit_code": 0,
+      "seconds": 4.077
+    },
+    {
+      "name": "console-session",
+      "exit_code": 0,
+      "seconds": 3.107
+    },
+    {
+      "name": "first-visible-startup",
+      "exit_code": 0,
+      "seconds": 29.073
+    },
+    {
+      "name": "full-launch",
+      "exit_code": 0,
+      "seconds": 18.987
+    },
+    {
+      "name": "ui-responsiveness",
+      "exit_code": 0,
+      "seconds": 5.593
+    },
+    {
+      "name": "typing",
+      "exit_code": 0,
+      "seconds": 77.747
+    }
+  ],
+  "all_local_groups_serial": true,
+  "compiled_snapshot_matched": true,
+  "source_unchanged_during_local_matrix": true,
+  "binary_unchanged": true,
+  "local_copied_binary_checks": [
+    {
+      "name": "copied-full-launch",
+      "exit_code": 0
+    },
+    {
+      "name": "copied-first-visible",
+      "exit_code": 0
+    },
+    {
+      "name": "gui-helper-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "windows-helper-tests",
+      "exit_code": 0
+    }
+  ],
+  "helper_tests": {
+    "gui": 30,
+    "windows_integration": 15,
+    "status": "PASS"
+  },
+  "public_download_checks": {
+    "sha256_verified": true,
+    "full_launch": "PASS",
+    "shell_cases": 6,
+    "cli_cases": 10,
+    "project_cases": 14,
+    "special_path_snippet": "PASS",
+    "first_visible": "PASS",
+    "first_visible_cases": 8,
+    "early_white_negative_control": "PASS"
+  },
+  "observations": {
+    "actual_os_shell_open": true,
+    "physical_explorer_click": false,
+    "physical_display_video": false,
+    "desktop_switched": false,
+    "global_default_association_changed": false
+  },
+  "strict_release_qualification": false,
+  "qualification_gaps": [
+    {
+      "gate": "hosted pinned bootstrap",
+      "source_commit": "87bee5aaf56a0f23f6bd8545e0fd5e1de0d777ac",
+      "status": "FAIL",
+      "detail": "Stage 1 current-source native link: unresolved or invalid native relocation; runtime qualification skipped.",
+      "sh30_run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47485469274",
+      "sh29_run": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/47485469265"
+    },
+    {
+      "gate": "64 MiB bootstrap working set",
+      "status": "OPEN",
+      "local_diagnostic_guard_bytes": 100663296,
+      "qualifies_strict_contract": false
+    }
+  ],
+  "checkout_proof": "checkout-line-endings.json",
+  "release_payload_rebuilt": false
+}

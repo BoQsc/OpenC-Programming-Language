@@ -4,9 +4,13 @@ For language/API lookup and the complete capability map, start with the
 [developer reference](REFERENCE.md) and [capabilities](CAPABILITIES.md).
 This page covers workbench operation and command workflows.
 
-The current source adds SH-30 guides and document tabs. The published
+The [1.3.0-rc.1 prerelease](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.3.0-rc.1)
+provides the modern editor/reader, SH-30 guides, document tabs and flash-free
+desktop launch. It passed the local UI/CLI matrix, but strict bootstrap release
+qualification remains open; it is not a fully qualified stable release. The stable
 [1.2.0 workbench](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)
-is the earlier SH-29 baseline; tab behavior below requires an updated binary.
+is the earlier SH-29 baseline; the newer behavior below requires the prerelease
+or a current development build.
 See the [exact qualification record](../VERIFICATION_STATUS.md);
 later source changes have their own qualification. The published binary
 still reports `OpenC 1.1.0` via `--version` and embeds the old 1.1.0 publication

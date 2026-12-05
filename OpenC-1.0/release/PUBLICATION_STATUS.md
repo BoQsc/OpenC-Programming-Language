@@ -2,6 +2,9 @@
 
 Current release: **1.2.0 PUBLISHED; SH-29 OFFLINE DEVELOPER REFERENCE**.
 
+This canonical block describes the latest **stable** release. The separately
+published 1.3.0-rc.1 prerelease is recorded below and does not replace it.
+
 Checked against GitHub release metadata on 2026-12-04. The published release
 is [v1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0),
 published at `2026-12-04T11:02:14Z`, with one asset:
@@ -30,6 +33,30 @@ documentation edits do not change that asset or inherit its qualification.
 See [the capability map](../docs/CAPABILITIES.md) for mode, platform and
 library-bundling distinctions. Core remains at language level 1.0. Independent
 external review is not claimed.
+
+## Published 1.3.0-rc.1 prerelease
+
+The owner authorized [v1.3.0-rc.1](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.3.0-rc.1)
+as a **prerelease**, published at `2026-12-05T06:55:04Z`. Its sole executable is
+[`openc.exe`](https://github.com/BoQsc/OpenC-Programming-Language/releases/download/v1.3.0-rc.1/openc.exe),
+**10,906,624 bytes (10.401367 MiB)**, below the 12 MiB hard ceiling.
+SHA-256: `7dd406a886cd6eb661e947f945408425c492912ed740ca90afae4950519e839b`.
+The release/tag points at master merge `ac6c8be1e87092b874568269cb216c65cad8e358`,
+tree-identical to locally verified source `87bee5aaf56a0f23f6bd8545e0fd5e1de0d777ac`.
+The exact binary was uploaded without rebuilding or rewriting its 1.1.0 label
+or embedded pre-publication snapshot. All 22 local UI/CLI groups passed; draft
+and anonymous public downloads match, and launch/startup checks pass again on
+the public download. Earlier release metadata, asset identities/digests and tags
+were checked unchanged; v1.2.0 remains GitHub's latest stable release.
+
+This does not claim SH-30 stable qualification or all-master-CI-green. Hosted
+SH-29/SH-30 qualification of the verified source fails at the pinned bootstrap's
+first current-source native link (unresolved relocation); runtime qualification
+is skipped. The separate 64 MiB bootstrap working-set gate remains open, and
+96 MiB local diagnostic builds do not satisfy it. Publication evidence and the
+owner's explicit prerelease selection are in repository
+`.github/release-evidence/v1.3.0-rc.1/`. Later documentation/resource refreshes
+do not change this immutable binary or inherit its local qualification.
 
 ## Post-merge verification follow-up
 
