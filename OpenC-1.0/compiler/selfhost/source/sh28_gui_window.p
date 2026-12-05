@@ -34,12 +34,16 @@ unsafe usize sh28_gui_window_proc(usize window, usize message, usize wparam, usi
         ptr Sh28Workbench workbench = reinterpret(ptr Sh28Workbench, sh28_pointer(memory.load_usize(context + 8)));
         ptr Sh28Gui gui = reinterpret(ptr Sh28Gui, sh28_pointer(memory.load_usize(context + 16)));
         if message==130 {Sh28Bytes context_key=sh28_wide("OpenC.Context.v1");sh28_os(*host,102,window,sh28_address(context_key.data),0,0,0,0);sh28_free(context_key);}
-        if (*gui).design!=null && (*gui).geometry_pending && !(*reinterpret(ptr Sh31Design,(*gui).design)).paint_committing && (message==15 || message==20 || message==133 || message==43) {sh28_platform_library_close(library);if message==20 || message==43 {return 1;}return 0;}
+        if window!=(*gui).window && (*gui).design!=null && sh28_os(*host,172,window,0,0,0,0,0)==299 {
+            if message==20 {ref Sh31Design scene=*reinterpret(ptr Sh31Design,(*gui).design);sh28_os(*host,39,window,sh28_address((*host).scratch),0,0,0,0);sh28_os(*host,129,wparam,sh28_address((*host).scratch),scene.background,0,0,0);if (*gui).reference {sh32_chrome(*host,*gui,wparam);}else {sh31_chrome(*host,*gui,wparam);}sh28_platform_library_close(library);return 1;}
+            if message==43 || message==78 || message==273 || (message>=306 && message<=312) {usize forwarded=sh28_os(*host,34,(*gui).window,message,wparam,lparam,0,0);sh28_platform_library_close(library);return forwarded;}
+            memory.store_usize(args,window);memory.store_usize(args+8,message);memory.store_usize(args+16,wparam);memory.store_usize(args+24,lparam);usize scene_result=sh28_platform_call(def,args,4);sh28_platform_library_close(library);return scene_result;
+        }
         if message==5 || message==16 {sh31_tooltips_event(*host,*gui,message);}
         if window==(*gui).window && (*gui).design!=null && (*gui).startup_presented {
-            if message==70 && lparam!=0 {sh34_geometry_prepare(*host,*gui,lparam);}
-            if message==5 {(*reinterpret(ptr Sh31Design,(*gui).design)).size_state=wparam;if wparam!=1 && !(*gui).geometry_pending {(*gui).geometry_pending=true;sh34_geometry_begin(*host,*gui);Sh28Bytes key=sh28_wide("OpenC.Geometry.Pending.v1");sh28_os(*host,101,window,sh28_address(key.data),1,0,0,0);sh28_free(key);sh28_os(*host,110,window,32798,0,0,0,0);}sh28_platform_library_close(library);return 0;}
-            if message==32798 {sh34_geometry_complete(*host,*workbench,*gui);sh28_platform_library_close(library);return 0;}
+            if message==70 && lparam!=0 {ptr byte position=sh28_pointer(lparam);usize flags=sh28_read32(position,32);if (flags&1)==0 {sh28_u32(position,32,flags|cast(usize,264));}}
+            if message==71 {ref Sh31Design position_design=*reinterpret(ptr Sh31Design,(*gui).design);position_design.position_dispatch=position_design.position_dispatch+1;memory.store_usize(args,window);memory.store_usize(args+8,message);memory.store_usize(args+16,wparam);memory.store_usize(args+24,lparam);usize positioned=sh28_platform_call(def,args,4);position_design.position_dispatch=position_design.position_dispatch-1;if position_design.position_dispatch==0 && (*gui).geometry_pending {sh34_geometry_begin(*host,*gui);sh34_geometry_complete(*host,*workbench,*gui);}sh28_platform_library_close(library);return positioned;}
+            if message==5 {ref Sh31Design size_design=*reinterpret(ptr Sh31Design,(*gui).design);size_design.size_state=wparam;if wparam!=1 {(*gui).geometry_pending=true;if size_design.position_dispatch==0 {sh34_geometry_begin(*host,*gui);sh34_geometry_complete(*host,*workbench,*gui);}}sh28_platform_library_close(library);return 0;}
         }
         if (*gui).design!=null {Sh31Message design_result=sh31_message(*host,*workbench,*gui,window,message,wparam,lparam);if design_result.handled {sh28_platform_library_close(library);return design_result.value;}}
         if message==74 {
@@ -80,7 +84,7 @@ unsafe usize sh28_gui_window_proc(usize window, usize message, usize wparam, usi
     }
     memory.store_usize(args, window); memory.store_usize(args + 8, message); memory.store_usize(args + 16, wparam); memory.store_usize(args + 24, lparam);
     usize result = sh28_platform_call(def, args, 4); sh28_platform_library_close(library);
-    if address!=0 && (message==71 || (message==131 && wparam!=0)) {ptr byte context=sh28_pointer(address);ptr Sh28Gui gui=reinterpret(ptr Sh28Gui,sh28_pointer(memory.load_usize(context+16)));if window==(*gui).window {if message==131 {return 768;}if (*gui).design!=null {ptr Sh28Host host=reinterpret(ptr Sh28Host,sh28_pointer(memory.load_usize(context)));ptr Sh28Workbench workbench=reinterpret(ptr Sh28Workbench,sh28_pointer(memory.load_usize(context+8)));sh34_geometry_complete(*host,*workbench,*gui);}}}return result;
+    return result;
 }
 unsafe usize sh28_gui_top(ref Sh28Host h, ptr byte context) {
     sh28_host_bind(h,101,"user32.dll","SetPropW");sh28_host_bind(h,102,"user32.dll","RemovePropW");

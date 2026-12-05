@@ -16,9 +16,9 @@
       "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8"
     },
     {
-      "bytes": 16856,
+      "bytes": 16885,
       "path": "compiler/selfhost/openc.project.json",
-      "sha256": "5e5a0397b7dd8548e8e2205fe9029dde7f0a6a9a15aae6b89daeb4f956ca0332"
+      "sha256": "1d65cc220b055c5293758e3587c5b6cd27a87377642089f2951ae2ffda810bb8"
     },
     {
       "bytes": 19813,
@@ -256,9 +256,9 @@
       "sha256": "5db6551825fafcc5632df8c858b649ed8e5694a5f021df703ce75996c3348ec6"
     },
     {
-      "bytes": 47437,
+      "bytes": 47263,
       "path": "compiler/selfhost/source/sh28_gui.p",
-      "sha256": "e71479117656c0b71aae8ad82dd35e3ee617537c65f39d5cebde58af3077dfef"
+      "sha256": "fef504dab01fffcec1df53baf536bdb34eaf46c8d76e1f785a46c298deea275f"
     },
     {
       "bytes": 16770,
@@ -291,14 +291,14 @@
       "sha256": "a6fb7f02b8b6dfb974ce1f33414d2f7179516e6930652b1ec5cd07752e89d5c9"
     },
     {
-      "bytes": 16946,
+      "bytes": 16996,
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "sha256": "0e64b6d6040c2af0b6d8de0391e289dcdd0d54a91f1b16d0a97684267252a282"
+      "sha256": "75553f898844ce7a60512c1f264342b218f5eac237528f3ba072651a2b1b961e"
     },
     {
-      "bytes": 16479,
+      "bytes": 16523,
       "path": "compiler/selfhost/source/sh31_events.p",
-      "sha256": "17a33361d4ad3d0dfaeeffe4ee694b0ba020f5509267489dbf5d8fa1a2c8f565"
+      "sha256": "4b04a1ee44ba87743df473e94905153073c23dc10b8e50f80194e037c22ece75"
     },
     {
       "bytes": 5048,
@@ -306,9 +306,9 @@
       "sha256": "210293cfac2b6118932edac5b13f967d6ca751b55c29104e1af03c14d109d9bb"
     },
     {
-      "bytes": 22088,
+      "bytes": 21851,
       "path": "compiler/selfhost/source/sh31_window.p",
-      "sha256": "df72492d58fc99678f0c0128039cc0bf26c2286349b3e0554ead7dadf9a84c9c"
+      "sha256": "80bbc4e5fd7e3a4cbf9a8157bb5b09af103afc0ef2a841657169fe8b5809aee4"
     },
     {
       "bytes": 5838,
@@ -316,9 +316,9 @@
       "sha256": "adac1adf95bd3dbe4fb21bbd970b32dac83cbe74328861127f9fed8f56d024b5"
     },
     {
-      "bytes": 9096,
+      "bytes": 8891,
       "path": "compiler/selfhost/source/sh32_reference_window.p",
-      "sha256": "639b5c5a6f4210902e7bbe4041412806e39fe788ef0693c2f049efd24ea16414"
+      "sha256": "e5a637c435a3a48baf520eda861c46a047bbaf0ddf6b0b811b560e3e0ac3d6ad"
     },
     {
       "bytes": 3552,
@@ -346,9 +346,9 @@
       "sha256": "ce132ac0ffb105bf1a0d1542a0b8ea643509d932de3a7de4118614a9d05896a5"
     },
     {
-      "bytes": 4973,
+      "bytes": 4971,
       "path": "docs/GUI_FOUNDATIONS.md",
-      "sha256": "f15f4576794099fe13d0eda6fc60c090a5f96583f1ba68b919bf37c421683fba"
+      "sha256": "0e4fca93c475a6a9aa9c0a30fc376a2c49f4b1cc785a8c0fcdae5e9153010b68"
     },
     {
       "bytes": 106610,
@@ -388,7 +388,7 @@
     {
       "bytes": 37449,
       "path": "docs/reference/sh29_commands.json",
-      "sha256": "af3c8f34b70b918ea6dfd2848201e17155fd0bc2f172f8d3bd7616f93490bfdc"
+      "sha256": "432254d81f22d099c92e363a550a01e0fbb7923089126389bc1ed1769bf5e3e3"
     },
     {
       "bytes": 23607,
@@ -1429,9 +1429,9 @@
       "virtual_path": "@openc/docs/topics/grammar.txt"
     },
     {
-      "bytes": 4947,
+      "bytes": 4945,
       "path": "docs/reference/sh29/resources/topics/gui-foundations.txt",
-      "sha256": "51d89ca4b4898b1717275b11cf1f8d3a54f1125fb44e6d4013d4c3ee079ee905",
+      "sha256": "ad7dab87d3ed0a8c821df8df80980a5879653a52ce149c880adb9835f5763109",
       "virtual_path": "@openc/docs/topics/gui-foundations.txt"
     },
     {
@@ -1513,7 +1513,7 @@
     {
       "bytes": 31399,
       "path": "docs/reference/sh29_command_validation.json",
-      "sha256": "f206c57225a3b8a21e1133eaf43d1a7d0e03f77c6b1d57d9295050b46a7b8f2d"
+      "sha256": "db0319ae780d64b800bc58ced47666258cd4c33a51e1ac77a5ec7d8bc74de9c0"
     },
     {
       "bytes": 206653,
@@ -1543,12 +1543,12 @@
     {
       "bytes": 16148,
       "path": "docs/reference/sh29_search.json",
-      "sha256": "87eab3256eb6b4be796d0e585a6460a6f8b90be3b4690b399bd180533e990b1c"
+      "sha256": "10b4df76e28d07120d0378a16743b86a35c574450305eaea2b49c19f627af3c2"
     },
     {
       "bytes": 192511,
       "path": "docs/reference/sh29_topics.json",
-      "sha256": "29f2cd67b7d0c74268f5209cb870832b9a91d1e6b050c6d427c66f30c198492c"
+      "sha256": "dba467b7ee188df3f7ea59d13b8013a83d54242ec49ac089f6ba303c9c5de880"
     }
   ],
   "producer": "scripts/generate_sh29_reference.py",
@@ -2219,10 +2219,10 @@
       "virtual_path": "@openc/docs/topics/grammar.txt"
     },
     {
-      "decoded_bytes": 4947,
+      "decoded_bytes": 4945,
       "origin": "docs/GUI_FOUNDATIONS.md",
       "path": "docs/reference/sh29/resources/topics/gui-foundations.txt",
-      "sha256": "51d89ca4b4898b1717275b11cf1f8d3a54f1125fb44e6d4013d4c3ee079ee905",
+      "sha256": "ad7dab87d3ed0a8c821df8df80980a5879653a52ce149c880adb9835f5763109",
       "virtual_path": "@openc/docs/topics/gui-foundations.txt"
     },
     {
@@ -2306,7 +2306,7 @@
   "schema": "openc.sh29.reference_manifest.v1",
   "totals": {
     "canonical_pages": 67,
-    "decoded_bytes": 1097558,
+    "decoded_bytes": 1097556,
     "resources": 107,
     "topic_rows": 932
   }

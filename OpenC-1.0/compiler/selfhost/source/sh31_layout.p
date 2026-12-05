@@ -51,7 +51,7 @@ unsafe void sh31_layout(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gu
     usize dpi=sh28_os(host,48,gui.window,0,0,0,0,0);if dpi==0 {dpi=96;}
     if width==gui.width && height==gui.height && dpi==gui.dpi {return;}
     if width<400*dpi/96 || height<360*dpi/96 {return;}
-    gui.width=width;gui.height=height;design.arranging=true;sh34_layout_begin(design);design.syntax_local=false;design.syntax_full=true;
+    gui.width=width;gui.height=height;design.arranging=true;if design.scene_host!=0 {sh31_move(host,gui,design.scene_host,0,0,width,height);}if design.paint_depth>0 {sh36_scene_begin(host,gui);}sh34_layout_begin(design);design.syntax_local=false;design.syntax_full=true;
     usize stroke=dpi/96;if stroke==0 {stroke=1;}
     if dpi!=gui.dpi {
 
@@ -122,7 +122,7 @@ unsafe void sh31_layout(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gu
     usize columns=(width-sidebar-16*dpi/96)/sh28_gui_character_width(host,gui);usize rows=(height-bottom-panel_top-header-command_height)/sh31_line_height(host,gui);
     if columns>240 {columns=240;}if columns<1 {columns=1;}if rows>100 {rows=100;}if rows<1 {rows=1;}
     sh28_terminal_resize(workbench.terminal,columns,rows);sh28_terminal_resize(design.repl_terminal,columns,rows);sh28_child_resize(host,workbench.program,columns,rows);
-    gui.terminal_generation=0;design.panel_generation=~cast(usize,0);sh31_scrollbars_tick(host,gui);design.arranging=false;sh31_panel_tick(host,workbench,gui);if !design.theme_changing {sh28_os(host,187,gui.window,0,0,389,0,0);}
+    gui.terminal_generation=0;design.panel_generation=~cast(usize,0);sh31_scrollbars_tick(host,gui);design.arranging=false;sh31_panel_tick(host,workbench,gui);if !design.theme_changing && design.paint_depth==0 {sh36_redraw(host,gui,389);}
 }
 unsafe bool sh31_draw_tab(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui,ptr byte item) {
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);usize index=sh28_read32(item,8);if index>=gui.tab_count {return true;}

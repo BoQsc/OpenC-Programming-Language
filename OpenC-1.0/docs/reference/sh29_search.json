@@ -393,7 +393,7 @@
     },
     {
       "id": "gui-foundations",
-      "sha256": "51d89ca4b4898b1717275b11cf1f8d3a54f1125fb44e6d4013d4c3ee079ee905",
+      "sha256": "ad7dab87d3ed0a8c821df8df80980a5879653a52ce149c880adb9835f5763109",
       "title": "GUI foundations and measurement boundaries",
       "virtual_path": "@openc/docs/topics/gui-foundations.txt"
     },

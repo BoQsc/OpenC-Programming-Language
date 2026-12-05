@@ -6884,17 +6884,17 @@
       "virtual_path": "@openc/docs/topics/grammar.txt"
     },
     {
-      "decoded_bytes": 4947,
+      "decoded_bytes": 4945,
       "id": "gui-foundations",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/GUI_FOUNDATIONS.md",
-          "sha256": "f15f4576794099fe13d0eda6fc60c090a5f96583f1ba68b919bf37c421683fba"
+          "sha256": "0e4fca93c475a6a9aa9c0a30fc376a2c49f4b1cc785a8c0fcdae5e9153010b68"
         }
       ],
-      "sha256": "51d89ca4b4898b1717275b11cf1f8d3a54f1125fb44e6d4013d4c3ee079ee905",
+      "sha256": "ad7dab87d3ed0a8c821df8df80980a5879653a52ce149c880adb9835f5763109",
       "title": "GUI foundations and measurement boundaries",
       "virtual_path": "@openc/docs/topics/gui-foundations.txt"
     },

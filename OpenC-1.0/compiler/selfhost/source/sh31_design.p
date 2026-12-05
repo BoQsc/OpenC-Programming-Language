@@ -32,11 +32,13 @@ struct Sh31Design {
     usize reference_sequence;
     usize paint_dc;usize paint_depth;usize paint_started;usize paint_max;usize paint_count;
     bool paint_committing;
+    usize scene_host;usize gutter_lines;usize position_dispatch;
 }
 unsafe void sh31_api_group(ref Sh28Host host,text library,text entries) {
     usize at=0;while at<text.byte_length(entries) {usize index=sh31_octet(entries,at);at=at+2;usize begin=at;while at<text.byte_length(entries) && sh28_byte(entries,at)!=124 {at=at+1;}sh28_host_bind(host,index,library,project_slice(entries,begin,at-begin));at=at+1;}
 }
 unsafe void sh31_api(ref Sh28Host host) {
+    sh28_host_bind(host,225,"msvcrt.dll","memchr");
     sh28_host_bind(host,210,"dwmapi.dll","DwmSetWindowAttribute");
     sh31_api_group(host,"user32.dll","ceBeginDeferWindowPos|cfDeferWindowPos|d0EndDeferWindowPos|d1ShowWindowAsync|");
     sh28_host_bind(host,195,"user32.dll","LoadCursorW");sh28_host_bind(host,196,"user32.dll","SetCursor");

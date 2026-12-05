@@ -33,7 +33,6 @@ unsafe Sh31Message sh32_message(ref Sh28Host host,ref Sh28Workbench workbench,re
             if message==256 {bool changed=false;if control==224 && (first==37 || first==39) {usize side=design.sidebar;if first==37 && side>=190 {side=side-10;}if first==39 && side<=590 {side=side+10;}design.sidebar=side;changed=true;}if control==225 && (first==38 || first==40) {usize ratio=design.editor_ratio;if first==38 && ratio>=40 {ratio=ratio-5;}if first==40 && ratio<=80 {ratio=ratio+5;}design.editor_ratio=ratio;changed=true;}if changed {sh32_save_panes(host,gui);gui.width=0;sh32_layout(host,gui);return Sh31Message{handled=true,value=0};}}
         }
         if !surface && message==20 {return Sh31Message{handled=true,value=1};}
-        if surface && design.night && !design.arranging && !design.theme_changing && design.paint_depth==0 && !gui.geometry_pending && (message==15 || message==133 || message==791 || message==792) {sh31_scrollbars_tick(host,gui);}
         usize result=sh28_os(host,171,original,window,message,first,second,0);
         if surface && message==11 && first!=0 {design.redraw_mask=design.redraw_mask&~bit;}
         if window==gui.editor && message==794 {sh28_os(host,34,window,1091,0,sh28_rgb_windows(sh31_tone(design,16777215)),0,0);}
@@ -44,7 +43,7 @@ unsafe Sh31Message sh32_message(ref Sh28Host host,ref Sh28Workbench workbench,re
     if message==74 {return Sh31Message{handled=true,value=sh32_reference_receive(host,gui,first,second)};}
     if message==5 {design.size_state=first;if first!=1 {sh32_layout(host,gui);}return Sh31Message{handled=true,value=0};}
     if (message==24 && first!=0 && !gui.startup_presented) || message==794 || message==798 || message==26 {sh31_frame_theme(host,gui);sh31_scrollbars_tick(host,gui);}
-    if message==20 {if design.background!=0 {sh28_os(host,39,gui.window,sh28_address(host.scratch),0,0,0,0);sh28_os(host,129,first,sh28_address(host.scratch),design.background,0,0,0);sh32_chrome(host,gui,first);}return Sh31Message{handled=true,value=1};}
+    if message==20 {if design.background!=0 {sh28_os(host,39,gui.window,sh28_address(host.scratch),0,0,0,0);sh28_os(host,129,first,sh28_address(host.scratch),design.background,0,0,0);if design.scene_host==0 {sh32_chrome(host,gui,first);}}return Sh31Message{handled=true,value=1};}
     if message>=306 && message<=312 {usize brush=design.background;usize color=sh31_tone(design,16185339);if second==gui.command || second==gui.browser || second==gui.terminal || second==gui.editor {brush=design.paper;color=sh31_tone(design,16777215);}sh28_os(host,130,first,sh28_rgb_windows(sh31_tone(design,1515561)),0,0,0,0);sh28_os(host,131,first,sh28_rgb_windows(color),0,0,0,0);return Sh31Message{handled=true,value=brush};}
     if message==273 && (first>>16)==0 {usize control=first&65535;
         if control==222 {sh32_menu(host,workbench,gui);return Sh31Message{handled=true,value=0};}

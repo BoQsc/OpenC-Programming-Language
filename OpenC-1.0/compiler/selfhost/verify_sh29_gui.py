@@ -15,6 +15,7 @@ import traceback
 import os
 
 from verify_sh29_reference import OwnedProcess,write_json,exported_files
+from verify_sh28_workbench_gui import install_scene_lookup
 
 
 class Windows:
@@ -47,6 +48,7 @@ class Windows:
         }
         for name,(arguments,result) in signatures.items():
             function=getattr(self.user,name);function.argtypes=arguments;function.restype=result
+        install_scene_lookup(self.user)
         if os.environ.get('OPENC_PRIVATE_TEST_DESKTOP')=='1':
             self.user.GetThreadDesktop.argtypes=[W.DWORD];self.user.GetThreadDesktop.restype=W.HANDLE
             self.owner.kernel.GetCurrentThreadId.restype=W.DWORD

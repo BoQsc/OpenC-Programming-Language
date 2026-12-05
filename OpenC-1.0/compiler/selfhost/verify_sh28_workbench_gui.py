@@ -13,6 +13,20 @@ import uuid
 from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
 
 
+def install_scene_lookup(user):
+    original=user.GetDlgItem
+    if getattr(original,'openc_scene_lookup',False):return
+    original.argtypes=[W.HWND,C.c_int];original.restype=W.HWND
+    def lookup(window,identifier):
+        control=original(window,identifier)
+        if control or identifier==299:return control
+        scene=original(window,299)
+        return original(scene,identifier) if scene else None
+    lookup.argtypes=original.argtypes;lookup.restype=original.restype
+    lookup.openc_scene_lookup=True
+    user.GetDlgItem=lookup
+
+
 def gui_startup(quiet=None):
     if os.environ.get("OPENC_PRIVATE_TEST_DESKTOP")=="1":quiet=False
     if quiet is None:quiet=os.environ.get("GITHUB_ACTIONS","").lower()!="true"
@@ -325,6 +339,7 @@ def main():
     kernel=C.WinDLL("kernel32",use_last_error=True)
     user.FindWindowW.argtypes=[W.LPCWSTR,W.LPCWSTR]; user.FindWindowW.restype=W.HWND
     user.GetDlgItem.argtypes=[W.HWND,C.c_int]; user.GetDlgItem.restype=W.HWND
+    install_scene_lookup(user)
     user.SendMessageW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM]; user.SendMessageW.restype=W.LPARAM
     user.PostMessageW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM]
     user.SetWindowTextW.argtypes=[W.HWND,W.LPCWSTR]

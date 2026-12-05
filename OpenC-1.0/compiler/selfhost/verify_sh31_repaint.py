@@ -112,7 +112,7 @@ def verify(executable, output, baseline=False):
             assert all(row['run_valid'] > 20 and row['terminal_valid'] > 20 for row in report['phases'].values()), report['phases']
             if not baseline:
                 assert report['style'] & 0x02000000, 'parent must clip child surfaces'
-                assert not report['extended_style'] & 0x02000000, 'global descendant compositing must not delay native scrollbar tracking'
+                assert report['extended_style'] & 0x02000000, 'the native frame must own complete descendant painting'
                 assert all(row['run_changed'] == 0 for row in report['phases'].values()), report['phases']
                 assert all(report['phases'][name]['terminal_changed'] == 0 for name in ('idle', 'run-stop', 'settled')), report['phases']
             report['status'] = 'OBSERVED' if baseline else 'PASS'

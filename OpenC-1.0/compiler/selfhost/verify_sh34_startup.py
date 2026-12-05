@@ -12,10 +12,29 @@ import traceback
 
 from gui_test_desktop import GuiDesktop
 from verify_sh29_reference import isolated_environment
+from verify_sh28_workbench_gui import install_scene_lookup
 
 READY='OpenC.Presentation.Ready.v1'
 CLASS='OpenC.SH28.Workbench.v1'
 PROBE='OpenC.Startup.Probe.v1'
+
+
+def passive_frame_pixels(user,graphics,window,points):
+    bounds=wintypes.RECT();assert user.GetWindowRect(window,ctypes.byref(bounds))
+    width=bounds.right-bounds.left;height=bounds.bottom-bounds.top
+    source=user.GetDCEx(window,None,3);assert source,'Frame readback DC unavailable'
+    target=graphics.CreateCompatibleDC(source);bitmap=0;previous=0
+    try:
+        assert target
+        bitmap=graphics.CreateCompatibleBitmap(source,width,height);assert bitmap
+        previous=graphics.SelectObject(target,bitmap);assert previous
+        assert graphics.BitBlt(target,0,0,width,height,source,0,0,0x00cc0020),'Passive frame copy failed'
+        return {identifier:graphics.GetPixel(target,point[0]-bounds.left,point[1]-bounds.top) for identifier,point in points.items()}
+    finally:
+        if previous:graphics.SelectObject(target,previous)
+        if bitmap:graphics.DeleteObject(bitmap)
+        if target:graphics.DeleteDC(target)
+        user.ReleaseDC(window,source)
 
 
 class StartupObserver:
@@ -50,12 +69,22 @@ class StartupObserver:
             native=self.desktop.windows(self.owner)
             for name in ('IsWindow','GetClassNameW','IsWindowVisible','GetDlgItem','GetClientRect','EnumDesktopWindows'):
                 function=getattr(user,name);original=getattr(native.user,name);function.argtypes=original.argtypes;function.restype=original.restype
+            install_scene_lookup(user)
             user.GetPropW.argtypes=[wintypes.HWND,wintypes.LPCWSTR];user.GetPropW.restype=ctypes.c_void_p
             user.GetDC.argtypes=[wintypes.HWND];user.GetDC.restype=wintypes.HDC
+            user.GetDCEx.argtypes=[wintypes.HWND,wintypes.HRGN,wintypes.DWORD];user.GetDCEx.restype=wintypes.HDC
+            user.MapWindowPoints.argtypes=[wintypes.HWND,wintypes.HWND,ctypes.POINTER(wintypes.POINT),wintypes.UINT];user.MapWindowPoints.restype=ctypes.c_int
+            user.GetWindowRect.argtypes=[wintypes.HWND,ctypes.POINTER(wintypes.RECT)];user.GetWindowRect.restype=wintypes.BOOL
             user.ReleaseDC.argtypes=[wintypes.HWND,wintypes.HDC]
             user.PeekMessageW.argtypes=[ctypes.c_void_p,wintypes.HWND,wintypes.UINT,wintypes.UINT,wintypes.UINT]
             user.TranslateMessage.argtypes=[ctypes.c_void_p];user.DispatchMessageW.argtypes=[ctypes.c_void_p];user.DispatchMessageW.restype=ctypes.c_ssize_t
             graphics.GetPixel.argtypes=[wintypes.HDC,ctypes.c_int,ctypes.c_int];graphics.GetPixel.restype=wintypes.DWORD
+            graphics.GetClipBox.argtypes=[wintypes.HDC,ctypes.POINTER(wintypes.RECT)];graphics.GetClipBox.restype=ctypes.c_int
+            graphics.CreateCompatibleDC.argtypes=[wintypes.HDC];graphics.CreateCompatibleDC.restype=wintypes.HDC
+            graphics.CreateCompatibleBitmap.argtypes=[wintypes.HDC,ctypes.c_int,ctypes.c_int];graphics.CreateCompatibleBitmap.restype=wintypes.HBITMAP
+            graphics.SelectObject.argtypes=[wintypes.HDC,wintypes.HGDIOBJ];graphics.SelectObject.restype=wintypes.HGDIOBJ
+            graphics.BitBlt.argtypes=[wintypes.HDC,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_int,wintypes.HDC,ctypes.c_int,ctypes.c_int,wintypes.DWORD];graphics.BitBlt.restype=wintypes.BOOL
+            graphics.DeleteObject.argtypes=[wintypes.HGDIOBJ];graphics.DeleteDC.argtypes=[wintypes.HDC]
             dwm.DwmGetWindowAttribute.argtypes=[wintypes.HWND,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD]
             dwm.DwmGetWindowAttribute.restype=ctypes.c_long
             callback_type=ctypes.WINFUNCTYPE(None,wintypes.HANDLE,wintypes.DWORD,wintypes.HWND,ctypes.c_long,ctypes.c_long,wintypes.DWORD,wintypes.DWORD)
@@ -106,8 +135,9 @@ class StartupObserver:
                     problems.append('presented-before-ready')
                 if self.kind!='probe' and frame['dark']!=int(self.night):
                     problems.append('wrong-caption-theme')
+                points={}
                 for identifier,expected in targets:
-                    control=window if identifier==0 else user.GetDlgItem(window,identifier)
+                    control=(user.GetDlgItem(window,299) or window) if identifier==0 else user.GetDlgItem(window,identifier)
                     if control and row['first_presented'] is not None and user.GetPropW(control,'SysSetRedraw'):
                         frame['pixels'][str(identifier)]={'redraw_suspended':True}
                         continue
@@ -118,13 +148,12 @@ class StartupObserver:
                     vertical=1 if identifier==0 else 2
                     if identifier==203:
                         horizontal=2;vertical=max(2,rectangle.bottom-3)
-                    dc=user.GetDC(control)
-                    color=0xffffffff
-                    if dc:
-                        try:
-                            color=graphics.GetPixel(dc,horizontal,vertical)
-                        finally:
-                            user.ReleaseDC(control,dc)
+                    point=wintypes.POINT(horizontal,vertical);user.MapWindowPoints(control,None,ctypes.byref(point),1)
+                    points[identifier]=(point.x,point.y)
+                colors=passive_frame_pixels(user,graphics,window,points)
+                for identifier,expected in targets:
+                    if identifier not in points:continue
+                    color=colors[identifier]
                     rgb=((color&255)<<16)|(color&65280)|((color>>16)&255)
                     frame['pixels'][str(identifier)]={'actual':hex(rgb),'expected':hex(expected),'available':color!=0xffffffff}
                     if not frame['ready'] and color==0xffffff:
@@ -251,7 +280,7 @@ def scenario(executable,output,night,kind,source=None,baseline=False):
         finally:
             if hasattr(observer,'thread'):
                 observer.close()
-            report={'status':'FAIL','night':night,'kind':kind,'source_bytes':source.stat().st_size if source else 0,'observer_before_resume':observer.armed.is_set(),'scope':'pre-execution WinEvent SHOW hooks and passive GDI backing pixels from first application-uncloaked visibility; not physical compositor capture','private_desktop':True,'desktop_switched':False,'cursor_moved':False,'windows':list(observer.windows.values()),'events':observer.events,'errors':observer.errors}
+            report={'status':'FAIL','night':night,'kind':kind,'source_bytes':source.stat().st_size if source else 0,'observer_before_resume':observer.armed.is_set(),'scope':'pre-execution WinEvent SHOW hooks and passive frame-DC backing pixels at mapped control coordinates from first application-uncloaked visibility; not physical compositor capture','private_desktop':True,'desktop_switched':False,'cursor_moved':False,'windows':list(observer.windows.values()),'events':observer.events,'errors':observer.errors}
             (output/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     assert observer.windows and not observer.errors
     rows=list(observer.windows.values());violations=[item for row in rows for item in row['violations']]

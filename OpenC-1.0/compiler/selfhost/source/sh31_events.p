@@ -92,8 +92,8 @@ unsafe void sh31_tick(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui 
     bool busy=sh31_busy(workbench);if busy!=design.run_busy {design.run_busy=busy;text caption="Run (F5)";if busy {caption="Stop (F8)";}sh31_caption(host,memory.load_usize(gui.buttons+56),caption);sh28_os(host,73,memory.load_usize(gui.buttons+56),0,0,0,0,0);}
     sh28_workbench_zero(host.scratch,8);
     if sh28_os(host,143,sh28_address(host.scratch),0,0,0,0,0)!=0 {
-        usize point=sh28_read32(host.scratch,0)|(sh28_read32(host.scratch,4)<<32);usize hovered=sh28_os(host,144,point,0,0,0,0,0);if sh28_os(host,173,hovered,0,0,0,0,0)!=gui.window {hovered=0;}
-        if hovered!=design.hover {usize previous=design.hover;design.hover=hovered;if previous!=0 {sh28_os(host,73,previous,0,1,0,0,0);}if sh28_os(host,173,hovered,0,0,0,0,0)==gui.window {sh28_os(host,73,hovered,0,1,0,0,0);}}
+        usize point=sh28_read32(host.scratch,0)|(sh28_read32(host.scratch,4)<<32);usize hovered=sh28_os(host,144,point,0,0,0,0,0);usize parent=sh28_os(host,173,hovered,0,0,0,0,0);if (parent!=gui.window && parent!=design.scene_host) || hovered==design.scene_host {hovered=0;}
+        if hovered!=design.hover {usize previous=design.hover;design.hover=hovered;if previous!=0 {sh28_os(host,73,previous,0,1,0,0,0);}if hovered!=0 {sh28_os(host,73,hovered,0,1,0,0,0);}}
     }
 }
 unsafe bool sh31_action(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui,usize control) {

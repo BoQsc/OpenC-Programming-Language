@@ -59,6 +59,7 @@ class Backdrop:
         user.DrawTextW.argtypes=[wintypes.HDC,wintypes.LPCWSTR,ctypes.c_int,ctypes.POINTER(wintypes.RECT),wintypes.UINT]
         user.RedrawWindow.argtypes=[wintypes.HWND,ctypes.c_void_p,wintypes.HANDLE,wintypes.UINT]
         user.DestroyWindow.argtypes=[wintypes.HWND];user.ShowWindow.argtypes=[wintypes.HWND,ctypes.c_int]
+        user.SetLayeredWindowAttributes.argtypes=[wintypes.HWND,wintypes.DWORD,ctypes.c_ubyte,wintypes.DWORD];user.SetLayeredWindowAttributes.restype=wintypes.BOOL
         graphics.CreateSolidBrush.argtypes=[wintypes.DWORD];graphics.CreateSolidBrush.restype=wintypes.HBRUSH
         graphics.DeleteObject.argtypes=[wintypes.HANDLE];graphics.SetTextColor.argtypes=[wintypes.HDC,wintypes.DWORD];graphics.SetBkMode.argtypes=[wintypes.HDC,ctypes.c_int]
         kernel.GetModuleHandleW.restype=wintypes.HINSTANCE
@@ -86,8 +87,9 @@ class Backdrop:
         entry=WindowClass();entry.size=ctypes.sizeof(entry);entry.procedure=callback;entry.instance=kernel.GetModuleHandleW(None);entry.brush=brush;entry.name='OpenC.FrameAudit.Backdrop.'+uuid.uuid4().hex
         try:
             assert user.RegisterClassExW(ctypes.byref(entry))
-            self.window=user.CreateWindowExW(0x08000088,entry.name,'OpenC neutral recording backdrop',0x80000000,0,0,WIDTH,HEIGHT,None,None,entry.instance,None)
+            self.window=user.CreateWindowExW(0x08080088,entry.name,'OpenC neutral recording backdrop',0x80000000,0,0,WIDTH,HEIGHT,None,None,entry.instance,None)
             assert self.window
+            assert user.SetLayeredWindowAttributes(self.window,0,255,2)
             self.marker=user.CreateWindowExW(0x08000088,entry.name,'OpenC capture stage marker',0x80000000,12,HEIGHT-30,32,24,None,None,entry.instance,None)
             assert self.marker
             user.ShowWindow(self.window,4);user.RedrawWindow(self.window,None,None,0x101);dwm.DwmFlush()

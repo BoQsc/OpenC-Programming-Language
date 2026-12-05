@@ -42,6 +42,7 @@ def required_paths(root: Path) -> dict[str, set[str]]:
         ("compiler_selfhost", "compiler/selfhost/source/sh32*.p"),
         ("compiler_selfhost", "compiler/selfhost/source/sh33*.p"),
         ("compiler_selfhost", "compiler/selfhost/source/sh34*.p"),
+        ("compiler_selfhost", "compiler/selfhost/source/sh36*.p"),
         ("tools_python", "compiler/selfhost/*sh31*.py"),
         ("tools_python", "compiler/selfhost/*sh32*.py"),
         ("tools_python", "compiler/selfhost/*sh33*.py"),

@@ -58,7 +58,10 @@ def verify(executable,output):
                     if not reader:native.wait(lambda:native.text(native.control(window,204))=='Opened','loaded source')
                     native.wait(lambda:all(not native.user.GetUpdateRect(native.control(window,identifier),None,False) for identifier in (200,201,203)),'initial paint')
                     extended=native.user.GetWindowLongPtrW(window,-20)
-                    assert extended&0x02000000,'Descendant painting must share the root geometry transaction'
+                    assert extended&0x02000000,'The native frame must own the complete descendant buffer'
+                    scene=native.user.GetDlgItem(window,299)
+                    assert scene and native.owns(scene)
+                    assert not native.user.GetWindowLongPtrW(scene,-20)&0x02080000,'The scene must not own a competing buffer or separate layered surface'
                     native.user.GetClassLongPtrW.argtypes=[wintypes.HWND,ctypes.c_int];native.user.GetClassLongPtrW.restype=ctypes.c_size_t
                     assert native.user.GetClassLongPtrW(window,-26)&3==3,'Resize must redraw the complete scene instead of preserving stale client pixels'
                     assert not extended&0x00080000,'The root must remain an ordinary native window'

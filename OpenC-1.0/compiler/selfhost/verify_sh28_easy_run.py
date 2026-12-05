@@ -15,6 +15,7 @@ import time
 import unittest
 
 from verify_sh28_workbench_metrics import configure_utf8_output
+from verify_sh28_workbench_gui import install_scene_lookup
 
 HELLO = 'io.println("Hello 世界🙂")'
 NATIVE = 'import system.io;\ni32 main() {io.println("EASY-NATIVE-世界🙂");return 0;}\n'
@@ -95,6 +96,7 @@ class OwnedGui:
         for name, (arguments, result) in signatures.items():
             function = getattr(u, name)
             function.argtypes, function.restype = arguments, result
+        install_scene_lookup(u)
         self.stdout = (directory / 'gui.stdout.bin').open('wb')
         self.stderr = (directory / 'gui.stderr.bin').open('wb')
         startup = subprocess.STARTUPINFO()

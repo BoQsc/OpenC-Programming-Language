@@ -36,7 +36,7 @@ def verify(executable, output, baseline=False):
             report['global_compositing'] = bool(native.user.GetWindowLongPtrW(window, -20) & 0x02000000)
             if not baseline:
                 assert '/ build ' + report['sha256'][:12] + ']' in report['title']
-                assert report['global_compositing'], 'native descendant buffering must remain enabled without style toggles'
+                assert report['global_compositing'], 'the frame must own the single complete descendant buffer'
                 assert not native.user.GetWindowLongPtrW(window, -20) & 0x00080000, 'the root must not use a layered snapshot surface'
             rich_font_pixels(native, editor, native.user.GetDpiForWindow(window))
             remote = owner.kernel.VirtualAllocEx(owner.handle, None, 4096, 0x3000, 4)

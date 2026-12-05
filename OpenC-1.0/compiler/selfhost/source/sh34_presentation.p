@@ -3,21 +3,15 @@ import system.text;
 import system.process;
 
 struct Sh34Placement {usize window;usize left;usize top;usize width;usize height;usize visibility;bool move;}
-unsafe isize sh34_scene_coordinate(ptr byte data,usize offset) {usize value=sh28_read32(data,offset);isize signed_value=cast(isize,value);if value>=2147483648 {signed_value=signed_value-4294967296;}return signed_value;}
-unsafe void sh34_geometry_prepare(ref Sh28Host host,ref Sh28Gui gui,usize position) {
-    ptr byte proposed=sh28_pointer(position);usize flags=sh28_read32(proposed,32);if (flags&1)!=0 || gui.geometry_pending {return;}ptr byte rectangle=memory.alloc(16);scope memory.free(rectangle);if sh28_os(host,154,gui.window,sh28_address(rectangle),0,0,0,0)==0 {return;}
-    isize width=sh34_scene_coordinate(rectangle,8)-sh34_scene_coordinate(rectangle,0);isize height=sh34_scene_coordinate(rectangle,12)-sh34_scene_coordinate(rectangle,4);if width==cast(isize,sh28_read32(proposed,24)) && height==cast(isize,sh28_read32(proposed,28)) {return;}
-    sh28_u32(proposed,32,flags|cast(usize,256));gui.geometry_pending=true;sh34_geometry_begin(host,gui);Sh28Bytes key=sh28_wide("OpenC.Geometry.Pending.v1");sh28_os(host,101,gui.window,sh28_address(key.data),1,0,0,0);sh28_free(key);
-}
 unsafe void sh34_geometry_complete(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
     if !gui.geometry_pending {return;}ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.paint_committing {return;}design.paint_committing=true;if design.size_state!=1 {if gui.reference {sh32_layout(host,gui);}else {sh31_layout(host,workbench,gui);}}sh34_geometry_end(host,gui);design.paint_committing=false;gui.geometry_pending=false;Sh28Bytes key=sh28_wide("OpenC.Geometry.Pending.v1");sh28_os(host,102,gui.window,sh28_address(key.data),0,0,0,0);sh28_free(key);
 }
 unsafe void sh34_geometry_begin(ref Sh28Host host,ref Sh28Gui gui) {
-    ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.paint_depth==0 {design.paint_started=sh28_os(host,27,0,0,0,0,0,0);design.paint_dc=sh28_os(host,114,gui.window,0,0,0,0,0);if design.paint_dc==0 {return;}design.paint_count=design.paint_count+1;Sh28Bytes count_key=sh28_wide("OpenC.Paint.Geometry.Count.v1");sh28_os(host,101,gui.window,sh28_address(count_key.data),design.paint_count,0,0,0);sh28_free(count_key);Sh28Bytes key=sh28_wide("OpenC.Paint.Transaction.v1");sh28_os(host,101,gui.window,sh28_address(key.data),1,0,0,0);sh28_free(key);}design.paint_depth=design.paint_depth+1;
+    ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.paint_depth==0 {design.paint_started=sh28_os(host,27,0,0,0,0,0,0);design.paint_count=design.paint_count+1;Sh28Bytes count_key=sh28_wide("OpenC.Paint.Geometry.Count.v1");sh28_os(host,101,gui.window,sh28_address(count_key.data),design.paint_count,0,0,0);sh28_free(count_key);Sh28Bytes key=sh28_wide("OpenC.Paint.Transaction.v1");sh28_os(host,101,gui.window,sh28_address(key.data),1,0,0,0);sh28_free(key);}design.paint_depth=design.paint_depth+1;
 }
 unsafe void sh34_geometry_end(ref Sh28Host host,ref Sh28Gui gui) {
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.paint_depth==0 {return;}if design.paint_depth>1 {design.paint_depth=design.paint_depth-1;return;}
-    sh31_scrollbars_tick(host,gui);sh28_os(host,187,gui.window,0,0,1413,0,0);sh28_os(host,211,0,0,0,0,0,0);sh28_os(host,115,gui.window,design.paint_dc,0,0,0,0);design.paint_dc=0;design.paint_depth=0;Sh28Bytes key=sh28_wide("OpenC.Paint.Transaction.v1");sh28_os(host,102,gui.window,sh28_address(key.data),0,0,0,0);sh28_free(key);
+    sh31_scrollbars_tick(host,gui);sh36_redraw(host,gui,1413);sh36_scene_end(host,gui);design.paint_depth=0;Sh28Bytes key=sh28_wide("OpenC.Paint.Transaction.v1");sh28_os(host,102,gui.window,sh28_address(key.data),0,0,0,0);sh28_free(key);
     usize elapsed=sh28_os(host,27,0,0,0,0,0,0)-design.paint_started;if elapsed>design.paint_max {design.paint_max=elapsed;}Sh28Bytes timing_key=sh28_wide("OpenC.Paint.Geometry.Max.v1");sh28_os(host,101,gui.window,sh28_address(timing_key.data),design.paint_max+1,0,0,0);sh28_free(timing_key);
 }
 unsafe bool sh34_startup_hold(ref Sh28Host host,ref Sh28Gui gui) {
@@ -27,7 +21,7 @@ unsafe bool sh34_startup_hold(ref Sh28Host host,ref Sh28Gui gui) {
 }
 unsafe bool sh34_startup_present(ref Sh28Host host,ref Sh28Gui gui) {
     if gui.startup_presented {return true;}if !gui.startup_held || gui.design==null || gui.dpi==0 {return false;}
-    sh31_frame_theme(host,gui);sh31_scrollbars_tick(host,gui);if sh28_os(host,187,gui.window,0,0,1413,0,0)==0 || sh28_os(host,211,0,0,0,0,0,0)==0 {return false;}
+    sh31_frame_theme(host,gui);sh31_scrollbars_tick(host,gui);if sh36_redraw(host,gui,1413)==0 || sh28_os(host,211,0,0,0,0,0,0)==0 {return false;}
     Sh28Bytes property=sh28_wide("OpenC.Presentation.Ready.v1");if sh28_os(host,101,gui.window,sh28_address(property.data),1,0,0,0)==0 {sh28_free(property);return false;}sh28_free(property);
     ptr byte disabled=memory.alloc(4);scope memory.free(disabled);sh28_u32(disabled,0,0);usize result=sh28_os(host,210,gui.window,13,sh28_address(disabled),4,0,0);if cast(u32,result)>=2147483648 {return false;}if cast(u32,sh28_os(host,210,gui.window,3,sh28_address(disabled),4,0,0))>=2147483648 {return false;}
     Sh28Bytes transitions=sh28_wide("OpenC.Transitions.Native.v1");usize marked=sh28_os(host,101,gui.window,sh28_address(transitions.data),1,0,0,0);sh28_free(transitions);if marked==0 {return false;}gui.startup_presented=true;return true;
@@ -56,7 +50,6 @@ unsafe void sh34_visible(ref Sh28Host host,ref Sh28Gui gui,usize window,bool sho
     ptr Sh34Placement entry=sh34_placement(design,window);if entry==null {sh31_visible(host,window,shown);return;}(*entry).visibility=128;if shown {(*entry).visibility=64;}
 }
 unsafe void sh34_free(ref Sh28Host host,ref Sh28Gui gui) {
-    ref Sh31Design presentation=*reinterpret(ptr Sh31Design,gui.design);if presentation.paint_dc!=0 {sh28_os(host,115,gui.window,presentation.paint_dc,0,0,0,0);presentation.paint_dc=0;presentation.paint_depth=0;}
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.layout_ops!=null {memory.free(design.layout_ops);design.layout_ops=null;}
 }
 unsafe void sh34_theme_register(ref Sh28Host host,ref Sh28Gui gui) {

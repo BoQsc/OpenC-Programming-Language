@@ -88,7 +88,8 @@ def verify(executable, output):
                 local = max(1, (split.right - split.left) // 2)
                 native.user.ChildWindowFromPointEx.argtypes = [wintypes.HWND, wintypes.POINT, wintypes.UINT]
                 native.user.ChildWindowFromPointEx.restype = wintypes.HWND
-                assert native.user.ChildWindowFromPointEx(window, wintypes.POINT(split.left + local, split.top + 12), 1) == splitter
+                parent=native.user.GetDlgItem(window,299) or window
+                assert native.user.ChildWindowFromPointEx(parent, wintypes.POINT(split.left + local, split.top + 12), 1) == splitter
                 native.post(splitter, 513, 1, (12 << 16) | local)
                 native.post(window, 512, 1, ((split.top + 12) << 16) | (split.left + local + 110))
                 native.wait(lambda: bounds(editor).left > before + 50, 'horizontal project drag')

@@ -11,9 +11,28 @@ import unittest
 from unittest.mock import Mock, patch
 
 from verify_sh28_workbench_gui import (gui_startup, post_owned_button,
-    read_gui_export, submit_gui_command, fresh_gui_result)
+    read_gui_export, submit_gui_command, fresh_gui_result, install_scene_lookup)
 from verify_sh28_workbench_metrics import OwnedMetrics, owned_lineage
 from benchmark_sh27_production import copy_compiler_project
+
+
+class SceneLookupTests(unittest.TestCase):
+    def test_direct_and_nested_controls_use_their_real_handles(self):
+        class Lookup:
+            def __init__(self):self.calls=[]
+            def __call__(self,window,identifier):
+                self.calls.append((window,identifier))
+                return {(100,107):1070,(100,299):2990,(2990,200):2000}.get((window,identifier))
+        user=type('User',(),{})();original=Lookup();user.GetDlgItem=original
+        install_scene_lookup(user)
+        self.assertEqual(user.GetDlgItem(100,107),1070)
+        self.assertEqual(original.calls,[(100,107)])
+        self.assertEqual(user.GetDlgItem(100,200),2000)
+        self.assertEqual(user.GetDlgItem(100,299),2990)
+        self.assertIsNone(user.GetDlgItem(100,114))
+        wrapped=user.GetDlgItem;install_scene_lookup(user)
+        self.assertIs(user.GetDlgItem,wrapped)
+        self.assertEqual(user.GetDlgItem(500,200),None)
 
 
 class SnapshotManifestTests(unittest.TestCase):

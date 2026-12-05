@@ -48,7 +48,7 @@ unsafe void sh32_layout(ref Sh28Host host,ref Sh28Gui gui) {
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.arranging || (gui.geometry_pending && !design.paint_committing) {return;}ref Sh32Reference state=sh32_state(gui);
     sh28_os(host,39,gui.window,sh28_address(host.scratch),0,0,0,0);usize width=sh28_read32(host.scratch,8);usize height=sh28_read32(host.scratch,12);usize dpi=sh28_os(host,48,gui.window,0,0,0,0,0);if dpi==0 {dpi=96;}
     if gui.width==width && gui.height==height && gui.dpi==dpi {return;}if width<400*dpi/96 || height<300*dpi/96 {return;}
-    bool fonts=gui.dpi!=dpi;gui.width=width;gui.height=height;gui.dpi=dpi;design.arranging=true;sh34_layout_begin(design);
+    bool fonts=gui.dpi!=dpi;gui.width=width;gui.height=height;gui.dpi=dpi;design.arranging=true;if design.scene_host!=0 {sh31_move(host,gui,design.scene_host,0,0,width,height);}if design.paint_depth>0 {sh36_scene_begin(host,gui);}sh34_layout_begin(design);
     if fonts {
         usize font_index=0;while font_index<3 {usize previous=design.ui_font;usize size=13;bool bold=false;if font_index==1 {previous=design.bold_font;bold=true;}if font_index==2 {previous=design.small_font;size=12;}
             usize font=sh31_font(host,dpi,size,bold);if font_index==0 {design.ui_font=font;}if font_index==1 {design.bold_font=font;}if font_index==2 {design.small_font=font;}if previous!=0 {sh28_os(host,61,previous,0,0,0,0,0);}font_index=font_index+1;}
@@ -75,8 +75,8 @@ unsafe void sh32_layout(ref Sh28Host host,ref Sh28Gui gui) {
     sh31_move(host,gui,state.ready,pad,height-bottom,24*dpi/96,bottom);sh31_move(host,gui,gui.status_window,36*dpi/96,height-bottom,width*60/100-36*dpi/96,bottom);
     sh31_move(host,gui,state.source,width*60/100,height-bottom,width*40/100-pad,bottom);
     sh34_layout_commit(host,design);sh28_os(host,39,gui.editor,sh28_address(host.scratch),0,0,0,0);usize page_width=sh28_read32(host.scratch,8);usize page_height=sh28_read32(host.scratch,12);
-    if page_width>32*dpi/96 && page_height>24*dpi/96 {sh31_rect(host.scratch,18*dpi/96,12*dpi/96,page_width-32*dpi/96,page_height-24*dpi/96);sh28_os(host,34,gui.editor,179,0,sh28_address(host.scratch),0,0);}
-    design.arranging=false;sh31_scrollbars_tick(host,gui);sh28_os(host,187,gui.window,0,0,133,0,0);
+    if page_width>32*dpi/96 && page_height>24*dpi/96 {sh31_rect(host.scratch,18*dpi/96,12*dpi/96,page_width-32*dpi/96,page_height-24*dpi/96);sh28_os(host,34,gui.editor,180,0,sh28_address(host.scratch),0,0);}
+    design.arranging=false;sh31_scrollbars_tick(host,gui);if design.paint_depth==0 {sh36_redraw(host,gui,133);}
 }
 unsafe void sh32_navigation(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
     if gui.design==null {return;}ref Sh32Reference state=sh32_state(gui);

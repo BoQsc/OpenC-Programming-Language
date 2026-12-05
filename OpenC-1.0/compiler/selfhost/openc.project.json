@@ -400,6 +400,7 @@
       "source/sh32_reference_instance.p",
       "source/sh33_console.p",
       "source/sh34_presentation.p",
+      "source/sh36_scene.p",
       "source/sh34_reference_cache.p",
       "source/sh28_gui_instance.p",
       "source/sh28_gui_tabs.p",

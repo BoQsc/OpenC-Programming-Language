@@ -113,9 +113,11 @@ paints and requests one descendant repaint after placement. Parent
 clipping and owner-drawn button erase handling keep child surfaces intact.
 Owner-drawn controls compose into a temporary bitmap and copy the finished
 control in one operation; every paint releases its bitmap and device context.
-The root uses constant native descendant buffering. A scoped DC brackets the
-entire native geometry operation, not just child layout; ordinary paint DCs are
-released promptly. No snapshot overlay competes with the control surfaces.
+One ordinary native child owns the complete client scene. Layout and complete
+repaint run synchronously after native `WM_WINDOWPOSCHANGED` processing; no frame-window DC is held across
+a geometry change. Native frame buffering is established at creation and never
+toggled. A held scene DC groups complete layout/paint batches; every ordinary
+paint releases its DC promptly.
 Scrolling, typing and responsiveness verifiers remain mandatory.
 Microsoft describes the DC-lifetime tradeoff in
 [The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20171018-00/?p=97245).
@@ -424,7 +426,7 @@ native presentation ready and remove its own cloak. Startup transitions are
 disabled until this first presentation, without changing global Windows animation
 settings. Root-level redraw is never suspended for page or palette changes;
 only child controls are suspended, so the top-level window stays visible. No sleeps,
-transition-time surface swaps or delayed Night-mode repair are used. A failed gate
+timed snapshot overlays or delayed Night-mode repair are used. A failed gate
 exits rather than exposing a partially initialized window. The supported Windows
 GUI requires DWM; command-line modes do not acquire a presentation gate.
 
@@ -437,7 +439,11 @@ not an instruction to testing tools to wait before observing.
 assignment but before the primary process thread resumes. SHOW events and passive
 GDI pixels are collected from initial native visibility, including the cloaked
 interval and the first application-uncloaked frame. Observation never sends a
-paint or PrintWindow request before these samples. It checks caption theme,
+paint or PrintWindow request before these samples. One passive frame-DC bitmap
+copy supplies each sample's mapped control pixels. Individual child-DC reads can
+race native redraw suspension and return an empty clipping region rather than a
+color; the frame copy prevents such mixed-time reads without ignoring failures.
+It checks caption theme,
 chrome, editor, Console, Project/Topics and Reference backgrounds in Light and
 Night mode, with an empty editor, a source file, a large Unicode source and the
 reader. First-frame readiness and palette failures fail the gate; it does not
@@ -498,35 +504,87 @@ Resize notifications update layout without recursively forcing another native
 frame change. Caption refresh remains part of initial presentation and actual
 theme/composition changes, not each minimize/maximize/restore step.
 Root composition styles stay unchanged throughout the window's lifetime.
-The native root uses constant descendant buffering (`WS_EX_COMPOSITED`), not
-a layered root or snapshot overlay. The important boundary is the **parent
-geometry change**, not just the later child layout: acquiring a root DC after
-resize has started is too late to prevent mixed old/new pane pixels.
+The native frame owns its caption, border and one complete descendant buffer
+(`WS_EX_COMPOSITED`, fixed at creation). A single ordinary native
+child (`OpenC.SH36.Scene.v1`, control ID 299) paints the complete client image
+into the frame's native redirection surface. It is not a layered window: a
+separate layered child surface left the first restore-animation client frame
+blank in physical recordings. All existing
+widgets are children of this scene; their HWNDs, native input, selection and
+accessibility controls remain intact. Notifications are forwarded to the same
+per-window model. Internal and test control lookup explicitly traverses the
+scene rather than assuming every widget is an immediate frame child.
 
-The geometry transaction acquires its scoped root DC in
-`WM_WINDOWPOSCHANGING`, before Windows changes the parent size. Resizing discards
-native client-copy preservation (`SWP_NOCOPYBITS` and `WVR_REDRAW`) rather than
-copying stale pane fragments over the new layout. The normal commit runs after
-default `WM_WINDOWPOSCHANGED` handling; a posted commit covers standalone size
-notifications. Native controls are
-placed using deferred positioning, scrollbar covers are synchronized, and the
-whole descendant tree is repainted. Only then does the transaction flush GDI
-and release the DC, allowing the completed buffered scene to be presented.
-The minimized path also releases the transaction; no DC survives until restore.
+For actual size changes, `WM_WINDOWPOSCHANGING` adds `SWP_NOREDRAW |
+SWP_NOCOPYBITS` to the native operation. This prevents automatic client copying
+and intermediate paints from overwriting the explicit completed scene. It does
+not start layout, acquire a DC, or alter the requested native geometry.
+`WM_SIZE` records the new state. The presentation boundary is the return from
+`DefWindowProc(WM_WINDOWPOSCHANGED)`, after native position processing and its
+nested size notifications have completed. A nesting counter prevents an inner
+notification from prematurely committing the outer operation. Direct `WM_SIZE`
+messages outside native position processing still commit synchronously. The
+editor and reader synchronously place all controls in one deferred-position batch,
+apply non-redrawing RichEdit format rectangles (`EM_SETRECTNP`), synchronize
+scrollbar covers and repaint the complete descendant tree once before returning.
+Duplicate layout repaint requests are suppressed inside this transaction. Child
+movement uses `SWP_NOREDRAW | SWP_NOCOPYBITS`, so old child pixels cannot be copied
+over the new pane geometry. Frame erase never draws pane chrome: only the scene
+owns client borders and background details. Complete redraw explicitly paints the
+scene and its widgets instead of relying on incidental parent invalidation.
+Minimize does not lay out the minimized rectangle;
+restore executes the same complete synchronous transaction.
 
-There is no captured bitmap, PrintWindow replay, layered child, extra top-level
-snapshot window, root hide/re-show, composition-style toggle or compositor wait.
+Do not start a paint transaction from `WM_WINDOWPOSCHANGING`, override
+`WM_NCCALCSIZE`, defer the
+resize commit to a posted message, swallow native paint messages or hold a root
+DC across the native geometry operation. Those experimental paths competed with
+Windows' retained frame and descendant buffering. They produced mixed old/new
+panes in actual recordings even when completed-paint checks passed. The simpler
+message-boundary transaction follows the foundation rules: synchronous geometry,
+bounded work, no nested message pump and one owner for presentation ordering.
+
+There is no captured bitmap, PrintWindow replay, extra top-level snapshot window,
+root hide/re-show, arbitrary animation delay or compositor wait. The scene and
+frame share native redirection throughout their lifetime. Native descendant
+buffering is established at frame creation, never switched during a transaction.
+The child scene has neither a descendant buffer nor a layered surface: otherwise
+its presentation can overlap the frame's preserved old client pixels during
+native window movement, producing duplicated controls in recorded frames.
+The scene itself is resized without repaint before its DC
+is acquired; holding a DC across that scene's geometry change left stale clipped
+buffers in physical recordings. The DC is acquired before child placement and
+released after the final paint, then GDI publication is flushed. Ordinary RichEdit
+typing keeps incremental painting and releases every paint DC promptly, rather
+than holding the ancestor DC until a timer expires.
+Paint callbacks never synchronize or reposition scrollbar covers. Geometry,
+theme and input/idle state updates synchronize them before painting, so drawing
+does not recursively mutate the tree being composited. The line-number gutter
+is invalidated for viewport or line-count changes, not each caret-column change;
+its painter queries only visible rows. This prevents a plain character from
+initiating multiple redundant whole-scene paint cycles. Prefix lexical scanning
+yields between tokens after an 8 ms work slice and resumes from a safe token
+boundary. Native bounded byte search skips line comments and the Windows UTF-8
+converter counts UTF-16 units without another scalar walk through each token.
 Ordinary control paints release their DCs promptly. Night-mode native paint
 callbacks cannot reposition scrollbar covers while geometry is pending or
 committing; the commit synchronizes those covers explicitly. Transaction counts
 and maximum duration are exposed through private window properties.
-The native verifier waits for both queued layout and paint completion, checks
+The native verifier waits for complete layout and paint, checks
 that the transaction ran, that no snapshot overlay exists, and that root style,
 document contents, selection and window identity remain unchanged.
 Negative screen coordinates and repeated no-op geometry requests are covered.
 Native state/layout completion has the same 500 ms native-animation allowance
 as physical-frame verification. Typing and content/interaction budgets are
 unchanged; scrollbar callbacks additionally have a 150 ms maximum.
+
+Large-file synchronization normalizes and compares UTF-8 bytes in bounded
+eight-byte chunks before the existing scalar tail and Unicode-boundary checks.
+It preserves the same document, newline, undo and save semantics without extending
+the input debounce or synchronization deadline. The CR detector uses masked
+addition rather than wrapping subtraction, so it remains valid with checked
+arithmetic. The native component fixture exercises empty inputs, all-CR chunks,
+Unicode and every alignment across forty prefix lengths before its host checks.
 
 The self-host project embeds `openc.windows.manifest` via `windows_manifest`.
 It declares Windows compatibility metadata. The bootstrap snapshot carries this

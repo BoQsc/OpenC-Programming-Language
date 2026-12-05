@@ -156,13 +156,14 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
     bool initialized = g.startup_held && g.window != 0 && g.editor != 0 && g.command != 0 && g.browser != 0 && g.terminal != 0 && g.status_window != 0 && g.guide != 0 && g.command_label != 0;
     i = 0; while i < 5 { usize action = i; if i == 3 { action = 5; } if i == 4 { action = 7; } if memory.load_usize(g.buttons + action * 8) == 0 { initialized = false; } i = i + 1; }
     if initialized && !sh32_init(h,w,g) {initialized=false;}
+    if initialized && !sh36_scene_init(h,g) {initialized=false;}
     if initialized && !sh31_tooltips_init(h,g) {initialized=false;}
     sh28_os(h, 34, g.editor, 197, 1048576, 0, 0, 0); sh28_os(h, 34, g.editor, 207, 1, 0, 0, 0);
     sh28_os(h, 34, g.command, 197, 1024, 0, 0, 0);
     if initialized {
         sh29_gui_filter(h, w, g, "");
         if text.byte_length(initial_topic) > 0 { sh28_gui_text(h, g.command, initial_topic); sh29_gui_action(h, w, g, 5); }
-        sh29_gui_layout(h, g); sh28_os(h, 40, g.window, 5, 0, 0, 0, 0); sh31_frame_theme(h,g);sh28_os(h,187,g.window,0,0,1413,0,0);sh28_os(h, 43, g.command, 0, 0, 0, 0, 0);
+        sh29_gui_layout(h, g); sh28_os(h, 40, g.window, 5, 0, 0, 0, 0); sh31_frame_theme(h,g);sh36_redraw(h,g,1413);sh28_os(h, 43, g.command, 0, 0, 0, 0, 0);
         if !sh34_startup_present(h,g) {initialized=false;w.quit=true;io.error("Could not present the initialized reference\n");}
     } else { w.quit = true; io.error("error[OPENC-DOCS]: could not create reference controls\n"); }
     while !w.quit && sh28_os(h, 42, g.window, 0, 0, 0, 0, 0) != 0 {

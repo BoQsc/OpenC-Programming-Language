@@ -131,14 +131,11 @@ unsafe void sh28_gui_sync_editor(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gu
     sh28_gui_get_text(h, g.editor, g.edit_text);
     if !g.edit_text.ok { g.editor_valid = false; sh28_status(w, "Source limit exceeded; shorten the native edit buffer before saving"); return; }
     // Native edit uses CRLF. Normalize to the shared UTF-8/LF document.
-    usize read = 0; usize written = 0;
-    while read < g.edit_text.length { byte b = *(g.edit_text.data + read); if b != cast(byte, 13) { *(g.edit_text.data + written) = b; written = written + 1; } read = read + 1; } g.edit_text.length = written;
-    usize start = 0; usize old_n = w.document.body.length; usize new_n = g.edit_text.length;
-    while start < old_n && start < new_n && *(w.document.body.data + start) == *(g.edit_text.data + start) { start = start + 1; }
+    sh36_normalize_edit(g.edit_text);
+    usize old_n=w.document.body.length;usize new_n=g.edit_text.length;usize common=old_n;if new_n<common {common=new_n;}usize start=sh36_matching_prefix(w.document.body.data,g.edit_text.data,common);
     if start < old_n || start < new_n {
         while start > 0 && start < new_n && cast(u8, *(g.edit_text.data + start)) >= 128 && cast(u8, *(g.edit_text.data + start)) < 192 { start = start - 1; }
-        usize old_end = old_n; usize new_end = new_n;
-        while old_end > start && new_end > start && *(w.document.body.data + old_end - 1) == *(g.edit_text.data + new_end - 1) { old_end = old_end - 1; new_end = new_end - 1; }
+        usize suffix=sh36_matching_suffix(w.document.body.data,old_n,g.edit_text.data,new_n,common-start);usize old_end=old_n-suffix;usize new_end=new_n-suffix;
         while new_end < new_n && cast(u8, *(g.edit_text.data + new_end)) >= 128 && cast(u8, *(g.edit_text.data + new_end)) < 192 { new_end = new_end + 1; old_end = old_end + 1; }
         bool lexical_safe=sh31_edit_safe(sh28_view(w.document.body),sh28_view(g.edit_text),start,old_end,new_end);
         if !sh28_edit(w.document, start, old_end - start, text.from_utf8(g.edit_text.data + start, new_end - start)) {
@@ -532,6 +529,7 @@ unsafe i32 sh28_gui_start_command(text initial_path,bool fresh) {
     }
     if !g.startup_held {initialized=false;w.quit=true;io.error("Could not prepare GUI presentation\n");}
     if initialized && !sh31_init(h,w,g) {initialized=false;w.quit=true;io.error("Could not initialize Design v1\n");}
+    if initialized && !sh36_scene_init(h,g) {initialized=false;w.quit=true;io.error("Could not initialize the editor scene\n");}
     if initialized && !sh31_tooltips_init(h,g) {initialized=false;w.quit=true;io.error("Could not initialize editor tooltips\n");}
     sh28_os(h, 34, g.editor, 197, 1048576, 0, 0, 0); sh28_os(h, 34, g.command, 197, 65536, 0, 0, 0);
 

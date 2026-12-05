@@ -59,7 +59,7 @@ This suite is not the final reusable editor host. It does not qualify custom
 callbacks, native linking of arbitrary Win32 externals, interactive frame resizing,
 Night-mode consistency, DPI transitions, asynchronous workers, or flash-free
 minimize/maximize/restore. General first-class callbacks are not currently a
-publicly promised OpenC 1.0 capability. The editor's unresolved transition gate
+publicly promised OpenC 1.0 capability. The editor's separate transition gate
 must not be relabeled as passed by these lessons.
 
 Promotion to a reusable GUI base

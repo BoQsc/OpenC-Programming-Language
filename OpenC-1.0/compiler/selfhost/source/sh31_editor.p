@@ -65,7 +65,7 @@ unsafe void sh31_highlight(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh2
     usize first_line=sh28_os(host,34,gui.editor,206,0,0,0,0);usize visible_begin=sh28_os(host,34,gui.editor,187,first_line,0,0,0);if visible_begin>1024 {visible_begin=visible_begin-1024;}else {visible_begin=0;}sh28_os(host,39,gui.editor,sh28_address(host.scratch),0,0,0,0);usize rows=sh28_read32(host.scratch,12)/sh31_line_height(host,gui)+2;usize total=sh28_os(host,37,gui.editor,0,0,0,0,0);usize visible_end=sh28_os(host,34,gui.editor,187,first_line+rows,0,0,0);if visible_end>total {visible_end=total;}if visible_end<visible_begin+4096 && total>visible_end {visible_end=visible_begin+4096;if visible_end>total {visible_end=total;}}if visible_end>visible_begin+131072 {visible_end=visible_begin+131072;}
     ptr byte range=memory.alloc(8);ptr byte format=memory.alloc(116);sh28_workbench_zero(format,116);sh28_u32(format,0,116);sh28_u32(format,4,1073741826);
     ptr byte current=memory.alloc(116);sh28_workbench_zero(current,116);if visible_begin==visible_end {sh31_format(host,gui,range,format,current,visible_begin,visible_end,1515561,false);}
-    usize at=0;usize units=0;usize ranges=0;if design.syntax_checkpoint_valid && design.syntax_checkpoint_units<=visible_begin {at=design.syntax_checkpoint_byte;units=design.syntax_checkpoint_units;}
+    usize at=0;usize units=0;usize ranges=0;usize started=sh28_os(host,27,0,0,0,0,0,0);bool incomplete=false;if design.syntax_checkpoint_valid && design.syntax_checkpoint_units<=visible_begin {at=design.syntax_checkpoint_byte;units=design.syntax_checkpoint_units;}
     usize checkpoint_byte=at;usize checkpoint_units=units;
     usize run_begin=visible_begin;usize run_end=visible_begin;usize run_color=1515561;bool run_italic=false;
     bool local=design.syntax_local && design.syntax_edit && !design.syntax_full;bool run_dirty=false;usize dirty_begin=design.syntax_edit_begin;if dirty_begin>0 {dirty_begin=dirty_begin-1;}
@@ -73,7 +73,7 @@ unsafe void sh31_highlight(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh2
         if units<=visible_begin {checkpoint_byte=at;checkpoint_units=units;}
         usize begin=at;usize first=units;usize character=sh28_byte(source,at);usize color=1515561;bool italic=false;
         if character==47 && sh28_byte(source,at+1)==47 {
-            at=at+2;while at<text.byte_length(source) && sh28_byte(source,at)!=10 {at=at+1;}color=2254369;italic=true;
+            at=at+2;if memory.load_usize(host.api+225*8)!=0 {usize found=sh28_os(host,225,sh28_address(workbench.document.body.data+at),10,text.byte_length(source)-at,0,0,0);if found==0 {at=text.byte_length(source);}else {at=found-sh28_address(workbench.document.body.data);}}else {while at<text.byte_length(source) && sh28_byte(source,at)!=10 {at=at+1;}}color=2254369;italic=true;
         }else if character==47 && sh28_byte(source,at+1)==42 {
             at=at+2;while at<text.byte_length(source) && !(sh28_byte(source,at)==42 && sh28_byte(source,at+1)==47) {at=at+1;}if at<text.byte_length(source) {at=at+2;}color=2254369;italic=true;
         }else if character==34 || character==39 {
@@ -82,7 +82,8 @@ unsafe void sh31_highlight(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh2
             at=at+1;while at<text.byte_length(source) && sh31_word(sh28_byte(source,at)) {at=at+1;}
             text word=project_slice(source,begin,at-begin);if sh31_keyword(word) {color=7995573;}else if sh31_type_word(word) || (character>=48 && character<=57) {color=26316;}
         }else {at=sh28_next(source,at);}
-        usize scan=begin;while scan<at {if sh28_byte(source,scan)>=240 {units=units+2;}else {units=units+1;}scan=sh28_next(source,scan);}
+        usize token_units=at-begin;if character>=128 || character==47 || character==34 || character==39 {token_units=sh28_os(host,204,65001,8,sh28_address(workbench.document.body.data+begin),at-begin,0,0);if token_units==0 {usize scan=begin;while scan<at {if sh28_byte(source,scan)>=240 {token_units=token_units+2;}else {token_units=token_units+1;}scan=sh28_next(source,scan);}}}units=units+token_units;
+        if units<=visible_begin && sh28_os(host,27,0,0,0,0,0,0)-started>=8 {checkpoint_byte=at;checkpoint_units=units;incomplete=true;break;}
         if units>visible_begin {usize begin_unit=first;if begin_unit<visible_begin {begin_unit=visible_begin;}usize end_unit=units;if end_unit>visible_end {end_unit=visible_end;}
             bool dirty=!local || (at>=dirty_begin && begin<=design.syntax_edit_end+1);
             if run_end>run_begin && color==run_color && italic==run_italic && begin_unit==run_end {run_end=end_unit;run_dirty=run_dirty || dirty;}
@@ -91,17 +92,16 @@ unsafe void sh31_highlight(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh2
     }
     if run_end>run_begin && run_dirty {sh31_format(host,gui,range,format,current,run_begin,run_end,run_color,run_italic);}
     memory.free(current);
-    design.syntax_edit=false;design.syntax_local=false;design.syntax_full=false;
     sh28_os(host,34,gui.editor,1079,0,sh28_address(selection),0,0);sh28_os(host,34,gui.editor,1246,0,sh28_address(scroll),0,0);sh28_os(host,34,gui.editor,185,modified,0,0,0);
     usize restored_line=sh28_os(host,34,gui.editor,206,0,0,0,0);if restored_line!=first_line {sh28_os(host,34,gui.editor,182,0,sh28_gui_scroll_delta(first_line,restored_line),0,0);}
-    sh28_os(host,34,gui.editor,11,1,0,0,0);sh28_os(host,73,gui.editor,0,0,0,0,0);memory.free(selection);memory.free(scroll);memory.free(range);memory.free(format);sh28_set(design.highlighted,source);design.highlight_begin=visible_begin;design.highlight_end=visible_end;design.syntax_checkpoint_byte=checkpoint_byte;design.syntax_checkpoint_units=checkpoint_units;design.syntax_checkpoint_valid=true;
+    sh28_os(host,34,gui.editor,11,1,0,0,0);sh28_os(host,73,gui.editor,0,0,0,0,0);memory.free(selection);memory.free(scroll);memory.free(range);memory.free(format);design.syntax_checkpoint_byte=checkpoint_byte;design.syntax_checkpoint_units=checkpoint_units;design.syntax_checkpoint_valid=true;if incomplete {design.syntax_due=sh28_os(host,27,0,0,0,0,0,0)+1;return;}design.syntax_edit=false;design.syntax_local=false;design.syntax_full=false;sh28_set(design.highlighted,source);design.highlight_begin=visible_begin;design.highlight_end=visible_end;
 }
 unsafe void sh31_gutter(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui,usize dc,usize width,usize height) {
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);sh31_fill(host,dc,design.background,0,0,width,height);
     usize stroke=gui.dpi/96;if stroke==0 {stroke=1;}sh31_fill(host,dc,design.edge,width-stroke,0,stroke,height);
     usize first=sh28_os(host,34,gui.editor,206,0,0,0,0);usize count=sh28_os(host,34,gui.editor,186,0,0,0,0);usize line=first;
     ptr byte point=memory.alloc(8);Sh28Bytes label=sh28_bytes(32);usize line_height=sh31_line_height_dc(host,gui,dc);
-    while line<count && line<first+150 {
+    usize visible_rows=height/line_height+2;if visible_rows>150 {visible_rows=150;}while line<count && line<first+visible_rows {
         usize index=sh28_os(host,34,gui.editor,187,line,0,0,0);sh28_workbench_zero(point,8);sh28_os(host,34,gui.editor,1062,sh28_address(point),index,0,0);
         usize top=sh28_read32(point,4);if top<height {sh28_clear(label);sh28_number(label,line+1);sh31_label(host,dc,sh28_view(label),0,top,width-10*gui.dpi/96,line_height,sh31_tone(design,6452603),gui.font,34854);}line=line+1;
     }sh28_free(label);memory.free(point);
@@ -119,11 +119,13 @@ unsafe void sh31_editor_tick(ref Sh28Host host,ref Sh28Workbench workbench,ref S
         if begin_unit<design.highlight_begin || end_unit>design.highlight_end {design.syntax_due=now+150;}
     }
     if gui.editor_input_due==0 && design.syntax_due!=0 && now>=design.syntax_due && now>=design.scroll_due && sh28_os(host,192,0,0,0,0,0,0)!=gui.editor {design.syntax_due=0;sh31_highlight(host,workbench,gui);}
+    usize line_count=sh28_os(host,34,gui.editor,186,0,0,0,0);bool gutter_changed=first!=design.first_line || line_count!=design.gutter_lines;
     if caret!=design.caret || first!=design.first_line {
         design.caret=caret;design.first_line=first;usize line=sh28_os(host,34,gui.editor,1078,0,caret,0,0);usize start=sh28_os(host,34,gui.editor,187,line,0,0,0);
         usize column=sh31_column(host,gui,start,caret);
-        Sh28Bytes label=sh28_bytes(128);sh28_put(label,"Ln ");sh28_number(label,line+1);sh28_put(label,", Col ");sh28_number(label,column);sh28_put(label,"  |  UTF-8  |  Windows (x64)");sh28_gui_text(host,design.details,sh28_view(label));sh28_free(label);sh28_os(host,73,design.gutter,0,1,0,0,0);
+        Sh28Bytes label=sh28_bytes(128);sh28_put(label,"Ln ");sh28_number(label,line+1);sh28_put(label,", Col ");sh28_number(label,column);sh28_put(label,"  |  UTF-8  |  Windows (x64)");sh28_gui_text(host,design.details,sh28_view(label));sh28_free(label);
     }
+    if gutter_changed {design.gutter_lines=line_count;sh28_os(host,73,design.gutter,0,0,0,0,0);}
 }
 unsafe usize sh31_column(ref Sh28Host host,ref Sh28Gui gui,usize begin,usize end) {
     if end<begin || end-begin>2097152 {return 1;}ptr byte body=memory.alloc((end-begin+1)*2);scope memory.free(body);ptr byte range=memory.alloc(16);scope memory.free(range);

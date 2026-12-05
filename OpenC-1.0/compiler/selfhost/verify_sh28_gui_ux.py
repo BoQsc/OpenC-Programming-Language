@@ -12,7 +12,7 @@ import subprocess
 import time
 
 from verify_sh28_workbench_metrics import configure_utf8_output
-from verify_sh28_workbench_gui import gui_startup, post_owned_button
+from verify_sh28_workbench_gui import gui_startup, post_owned_button, install_scene_lookup
 
 
 def main():
@@ -32,6 +32,7 @@ def main():
     user.GetWindowThreadProcessId.argtypes=[W.HWND,C.POINTER(W.DWORD)]
     user.GetClassNameW.argtypes=[W.HWND,W.LPWSTR,C.c_int]
     user.GetDlgItem.argtypes=[W.HWND,C.c_int];user.GetDlgItem.restype=W.HWND
+    install_scene_lookup(user)
     user.SendMessageTimeoutW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM,W.UINT,W.UINT,C.POINTER(C.c_size_t)]
     user.SendMessageTimeoutW.restype=W.LPARAM
     user.PostMessageW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM]

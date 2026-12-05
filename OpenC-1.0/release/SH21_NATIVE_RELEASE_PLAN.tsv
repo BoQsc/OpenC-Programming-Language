@@ -1,4 +1,4 @@
-openc.native_release_plan.v1	1	2507
+openc.native_release_plan.v1	1	2508
 compiler/selfhost/SH25_WINDOWS_1_0_FINALIZATION_PLAN.md
 compiler/selfhost/SH25_COMPLETION_EVIDENCE.md
 compiler/selfhost/SH26_COMPLETION_EVIDENCE.md
@@ -2506,3 +2506,4 @@ compiler/selfhost/source/sh28_content_data_122.p
 compiler/selfhost/source/sh28_content_data_123.p
 compiler/selfhost/source/sh28_content_data_124.p
 compiler/selfhost/source/sh28_content_data_125.p
+compiler/selfhost/source/sh36_scene.p

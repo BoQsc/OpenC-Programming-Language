@@ -43,6 +43,7 @@ unsafe void sh28_host_bind(ref Sh28Host host, usize id, text dll, text name) {
     if dll == "msimg32.dll" { slot = 6; }
     if dll == "shell32.dll" { slot = 7; }if dll == "ole32.dll" { slot = 8; }
     if dll == "dwmapi.dll" {slot=9;}
+    if dll == "msvcrt.dll" {slot=10;}
     usize library = memory.load_usize(host.libraries + slot * 8); usize address;
     if library == 0 {
         usize opened; status loaded = sh28_platform_library_open(dll, out opened); if !loaded.ok { return; }
@@ -145,7 +146,7 @@ unsafe Sh28Host sh28_host() {
     return h;
 }
 unsafe void sh28_host_free(ref Sh28Host h) {
-    usize i = 0; while i < 10 { usize library = memory.load_usize(h.libraries + i * 8); if library != 0 { sh28_platform_library_close(library); } i = i + 1; }
+    usize i = 0; while i < 11 { usize library = memory.load_usize(h.libraries + i * 8); if library != 0 { sh28_platform_library_close(library); } i = i + 1; }
     memory.free(h.api); memory.free(h.libraries); memory.free(h.args); memory.free(h.scratch);
 }
 unsafe void sh28_host_free_owner(ptr byte owner) {
@@ -160,7 +161,7 @@ unsafe usize sh28_os(ref Sh28Host h, usize id, usize a, usize b, usize c, usize 
     usize address = memory.load_usize(h.api + id * 8); if address == 0 { return 0; }
     memory.store_usize(h.args, a); memory.store_usize(h.args + 8, b); memory.store_usize(h.args + 16, c);
     memory.store_usize(h.args + 24, d); memory.store_usize(h.args + 32, e); memory.store_usize(h.args + 40, f);
-    return sh28_platform_call(address, h.args, 6);
+    usize result=sh28_platform_call(address,h.args,6);if id==188 && result==0 && b!=299 {memory.store_usize(h.args,a);memory.store_usize(h.args+8,299);usize scene=sh28_platform_call(address,h.args,2);if scene!=0 {memory.store_usize(h.args,scene);memory.store_usize(h.args+8,b);result=sh28_platform_call(address,h.args,2);}}return result;
 }
 unsafe usize sh28_os12(ref Sh28Host h, usize id, usize a, usize b, usize c, usize d, usize e, usize f, usize g, usize j, usize k, usize l, usize m, usize n) {
     usize address = memory.load_usize(h.api + id * 8); if address == 0 { return 0; }

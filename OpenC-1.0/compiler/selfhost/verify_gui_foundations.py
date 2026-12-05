@@ -37,6 +37,15 @@ def handles(native, owner):
     return {"gdi": native.user.GetGuiResources(owner.handle, 0), "user": native.user.GetGuiResources(owner.handle, 1)}
 
 
+def settled_handles(native,owner,window):
+    native.user.RedrawWindow.argtypes=[wintypes.HWND,ctypes.c_void_p,wintypes.HRGN,wintypes.UINT]
+    native.user.RedrawWindow.restype=wintypes.BOOL
+    native.message(window,0)
+    assert native.user.RedrawWindow(window,None,None,384)
+    native.message(window,0)
+    return handles(native,owner)
+
+
 def rectangle(native, window):
     value = wintypes.RECT()
     assert native.user.GetWindowRect(window, ctypes.byref(value))
@@ -181,11 +190,9 @@ def verify(executable, output, embedded=False):
                             case["handles_initial"] = handles(native, owner)
                             native.message(editor, 177, 0, 0)
                             original_units = native.message(editor, 14)
-                            native.post(editor, 258, ord("x"))
-                            wait_until(lambda: native.message(editor, 14) == original_units + 1, "input warmup")
-                            native.post(editor, 258, 8)
-                            wait_until(lambda: native.message(editor, 14) == original_units, "input warmup cleanup")
-                            assert native.text(editor) == expected
+                            warmup="quick_input_identifier_0123456789"
+                            for character in warmup:native.post(editor,258,ord(character))
+                            wait_until(lambda: native.message(editor, 14) == original_units + len(warmup), "representative input warmup")
                             for attempt in range(2):
                                 previous = rectangle(native, editor)
                                 native.post(editor, 256, 117)
@@ -194,8 +201,12 @@ def verify(executable, output, embedded=False):
                             if lesson["rows"] > 100:
                                 native.message(editor, 182, 0, 40)
                                 native.message(editor, 182, 0, -40)
-                            case["resource_measurement"] = "steady-state after input, layout and scrollbar cache warmup"
-                            baseline_handles = handles(native, owner)
+                            for character in warmup:native.post(editor,258,8)
+                            wait_until(lambda:native.message(editor,14)==original_units and not native.user.GetUpdateRect(editor,None,False),"input warmup cleanup")
+                            assert native.text(editor)==expected
+                            case["resource_measurement"] = "steady-state after representative input and narrow/wide layout exercise horizontal and vertical scrollbar caches"
+                            baseline_handles = settled_handles(native, owner, window)
+                            case["handles_before"] = baseline_handles
                             assert 0 < baseline_handles["user"] <= report["budgets"]["user_objects"], baseline_handles
                             assert baseline_handles["gdi"] <= report["budgets"]["gdi_objects"], baseline_handles
                             native.message(editor, 177, 0, 0)
@@ -234,7 +245,8 @@ def verify(executable, output, embedded=False):
                             if lesson["rows"] > 100:
                                 native.post(editor, 182, 0, 40)
                                 wait_until(lambda: native.message(editor, 206) > 0, "native large-text scrolling", timeout=.15)
-                            final_handles = handles(native, owner)
+                            final_handles = settled_handles(native, owner, window)
+                            case["handles_after"] = final_handles
                             assert all(final_handles[key] <= baseline_handles[key] + 2 for key in baseline_handles), final_handles
                             memory = _process_memory(owner.handle)
                             case.update(handles_before=baseline_handles, handles_after=final_handles,

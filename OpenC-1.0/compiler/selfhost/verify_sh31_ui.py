@@ -247,8 +247,9 @@ def verify(executable, output):
             for control in (208, 226):
                 rectangle = bounds(control)
                 point = wintypes.POINT((rectangle[0] + rectangle[2]) // 2, (rectangle[1] + rectangle[3]) // 2)
-                assert native.user.ScreenToClient(window, ctypes.byref(point))
-                assert native.user.ChildWindowFromPointEx(window, point, 1) == native.control(window, control), 'overlay clipped by a sibling'
+                parent=native.user.GetDlgItem(window,299) or window
+                assert native.user.ScreenToClient(parent, ctypes.byref(point))
+                assert native.user.ChildWindowFromPointEx(parent, point, 1) == native.control(window, control), 'overlay clipped by a sibling'
             report['checks'].append('tab close and search hint are above overlapping siblings and hit-testable')
 
             graphics = ctypes.WinDLL('gdi32', use_last_error=True)

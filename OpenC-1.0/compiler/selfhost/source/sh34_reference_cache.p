@@ -8,7 +8,7 @@ unsafe void sh34_reference_begin(ref Sh28Host host,ref Sh28Gui gui) {
 unsafe void sh34_reference_end(ref Sh28Host host,ref Sh28Gui gui,bool full) {
     ref Sh32Reference state=sh32_state(gui);if state.presentation_depth==0 {return;}if full {state.presentation_full=true;}state.presentation_depth=state.presentation_depth-1;if state.presentation_depth>0 {return;}
     sh28_os(host,34,gui.editor,11,1,0,0,0);sh28_os(host,34,gui.browser,11,1,0,0,0);sh28_os(host,34,gui.terminal,11,1,0,0,0);(*reinterpret(ptr Sh31Design,gui.design)).arranging=false;sh31_scrollbars_tick(host,gui);
-    if state.presentation_full {usize flags=389;if (*reinterpret(ptr Sh31Design,gui.design)).theme_changing {flags=flags|1024;}sh28_os(host,187,gui.window,0,0,flags,0,0);}else {sh28_os(host,73,gui.editor,0,0,0,0,0);sh28_os(host,73,gui.browser,0,0,0,0,0);sh28_os(host,73,gui.terminal,0,0,0,0,0);sh28_os(host,187,gui.window,0,0,384,0,0);}
+    if state.presentation_full {usize flags=389;if (*reinterpret(ptr Sh31Design,gui.design)).theme_changing {flags=flags|1024;}sh36_redraw(host,gui,flags);}else {sh28_os(host,73,gui.editor,0,0,0,0,0);sh28_os(host,73,gui.browser,0,0,0,0,0);sh28_os(host,73,gui.terminal,0,0,0,0,0);sh36_redraw(host,gui,384);}
 }
 unsafe usize sh34_topic_hash(text value) {
     usize hash=2166136261;usize at=0;while at<text.byte_length(value) {hash=((hash^cast(usize,sh28_byte(value,at)))*16777619)&4294967295;at=at+1;}return hash%8192;

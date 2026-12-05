@@ -8,6 +8,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 from datetime import datetime, timezone
 from verify_sh28_workbench import ROOT, SOURCE, run
@@ -22,6 +23,7 @@ struct DBuffer { ptr byte data; usize length; usize capacity; bool ok; }
 unsafe DBuffer d_buffer_create(usize capacity) { return DBuffer{data=memory.alloc(capacity), length=0, capacity=capacity, ok=true}; }
 unsafe void d_buffer_destroy(ref DBuffer b) { memory.free(b.data); }
 unsafe void d_put_byte(ref DBuffer b, u8 v) { if b.length < b.capacity { *(b.data+b.length)=cast(byte,v); b.length=b.length+1; } else { b.ok=false; } }
+unsafe void d_put(ref DBuffer buffer,text value) {usize index=0;while index<text.byte_length(value) {d_put_byte(buffer,text.byte_at_unchecked(value,index));index=index+1;}}
 unsafe text d_buffer_text(ref DBuffer b) { return text.from_utf8(b.data,b.length); }
 text cli_version() { return "component-test"; }
 unsafe bool module_cache_compiler_file_hash(text path,ref DBuffer output) { return false; }
@@ -65,6 +67,8 @@ unsafe bool sh29_open_example(ref Sh28Host h,text id,bool print_location) { retu
 unsafe void sh29_gui_action(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g,usize action) { }
 unsafe bool sh29_gui_key(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g,usize target,usize message,usize key) { return false; }
 unsafe void sh32_theme(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g) { }
+unsafe void sh32_layout(ref Sh28Host host,ref Sh28Gui gui) { }
+unsafe void sh32_chrome(ref Sh28Host host,ref Sh28Gui gui,usize dc) { }
 unsafe bool sh32_reference_open(ref Sh28Host h,ref Sh28Gui g,text query) {return false;}
 unsafe void sh32_reference_tick(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g) { }
 unsafe Sh31Message sh32_message(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g,usize window,usize message,usize first,usize second) {return Sh31Message{handled=false,value=0};}
@@ -92,7 +96,15 @@ unsafe i32 sh28_test_repl_codepage(text executable) {
     sh28_os(h,88,input_cp,0,0,0,0,0);sh28_os(h,89,output_cp,0,0,0,0,0);
     sh28_host_free(h);if !same {io.print("\r\nCP_CHANGED\r\n");return 41;}io.print("\r\nCP_UNCHANGED input=437 output=850\r\n");return cast(i32,code);
 }
+unsafe bool sh28_test_text_chunks() {
+    Sh28Bytes input=sh28_bytes(256);Sh28Bytes expected=sh28_bytes(256);bool passed=true;
+    sh28_put(input,"\r\r\r\r\r\r\r\r");sh36_normalize_edit(input);if input.length!=0 {passed=false;}
+    usize padding=0;while padding<40 {sh28_clear(input);sh28_clear(expected);usize index=0;while index<padding {sh28_put(input,"x");sh28_put(expected,"x");index=index+1;}sh28_put(input,"a\r\né🙂\r\nend\r");sh28_put(expected,"a\né🙂\nend");sh36_normalize_edit(input);if !text.equal(sh28_view(input),sh28_view(expected)) {passed=false;}
+        if sh36_matching_prefix(input.data,expected.data,input.length)!=input.length || sh36_matching_suffix(input.data,input.length,expected.data,expected.length,input.length)!=input.length {passed=false;}*(expected.data+padding)=cast(byte,98);if sh36_matching_prefix(input.data,expected.data,input.length)!=padding || sh36_matching_suffix(input.data,input.length,expected.data,expected.length,input.length)!=input.length-padding-1 {passed=false;}padding=padding+1;
+    }if sh36_matching_prefix(input.data,expected.data,0)!=0 || sh36_matching_suffix(input.data,0,expected.data,0,0)!=0 {passed=false;}sh28_free(input);sh28_free(expected);return passed;
+}
 unsafe i32 main() {
+    if !sh28_test_text_chunks() {return 90;}
     text role = ""; if process.argument_count()>0 { role=process.argument(0); }
     bool require_async = role=="--async-probe";
     if role=="--repl-codepage-probe" && process.argument_count()==2 {return sh28_test_repl_codepage(process.argument(1));}
@@ -268,13 +280,14 @@ def build(compiler: Path, output: Path | None = None) -> Path:
            "sh28_workbench_session.p","sh28_workbench_context.p","sh28_terminal_tui.p","sh28_terminal_control.p","sh28_gui.p",
            "sh28_gui_instance.p","sh28_gui_tabs.p",
            "sh31_icon_data.p","sh31_icons.p","sh31_design.p","sh31_layout.p","sh31_editor.p",
-           "sh31_panels.p","sh31_project.p","sh31_settings.p","sh31_events.p","sh31_window.p","sh31_tabs.p","sh31_scrollbars.p","sh33_console.p","sh34_presentation.p",
+           "sh31_panels.p","sh31_project.p","sh31_settings.p","sh31_events.p","sh31_window.p","sh31_tabs.p","sh31_scrollbars.p","sh33_console.p","sh34_presentation.p","sh36_scene.p",
            "sh28_gui_terminal.p","sh28_gui_window.p","sh28_platform.p","project.p","project_part2.p"]
     project={"name":"sh28-hosts", "version":"1.0.0", "edition":"OpenC 1.0",
              "profile":"standard", "target":"windows-x86_64",
              "modules":{"openc.selfhost.main":[str(SOURCE/n) for n in names]+[str(shell_support),str(fixture)]},
              "standard_library_directory":str(ROOT/"standard_library"),
-             "runtime_directory":str(ROOT/"runtime"),"output_directory":str(dest)}
+             "runtime_directory":str(ROOT/"runtime"),"output_directory":str(dest),"windows_manifest":"openc.windows.manifest"}
+    shutil.copyfile(ROOT/"compiler/selfhost/openc.windows.manifest",dest/"openc.windows.manifest")
     manifest=dest/"openc.project.json"
     manifest.write_text(json.dumps(project),encoding="utf-8")
     exe=dest/"workbench.exe"

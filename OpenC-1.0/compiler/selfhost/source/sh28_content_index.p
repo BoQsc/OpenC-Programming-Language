@@ -2,8 +2,8 @@
 import system.text;
 
 usize sh28_content_count() { return 126; }
-usize sh28_content_total_decoded_bytes() { return 1434787; }
-text sh28_content_bundle_hash() { return "15adadc7fafbf7b3794c910b03f37e225c655261a3812f9d9214ac38b03bd2b8"; }
+usize sh28_content_total_decoded_bytes() { return 1434785; }
+text sh28_content_bundle_hash() { return "b2ffb2d823427a60cef4c3c39c88ff6f7037a90028516876c792d97009586425"; }
 text sh28_content_path(usize id) {
     if id == 0 { return "@openc/conformance/fixtures/NATIVE_PLAN.tsv"; }
     if id == 1 { return "@openc/docs/examples/arguments/README.md"; }
@@ -231,7 +231,7 @@ usize sh28_content_decoded_bytes(usize id) {
     if id == 93 { return 3115; }
     if id == 94 { return 12985; }
     if id == 95 { return 14895; }
-    if id == 96 { return 4947; }
+    if id == 96 { return 4945; }
     if id == 97 { return 6873; }
     if id == 98 { return 9909; }
     if id == 99 { return 4035; }
@@ -361,7 +361,7 @@ text sh28_content_sha256(usize id) {
     if id == 93 { return "d2c7731d2758262ea8415fcb9ecadcace6c9268899d12110d2443463e2c5042b"; }
     if id == 94 { return "fbfe56efba79453cd6d47f156727d5a1a4d33686395d70ee2dc54532bd85caf1"; }
     if id == 95 { return "3696152da316aa570bc91b666758a6dc25ce4001f28b9418005d2a0c28b2dcf0"; }
-    if id == 96 { return "51d89ca4b4898b1717275b11cf1f8d3a54f1125fb44e6d4013d4c3ee079ee905"; }
+    if id == 96 { return "ad7dab87d3ed0a8c821df8df80980a5879653a52ce149c880adb9835f5763109"; }
     if id == 97 { return "c4f64f48abb8362f09e5d2459ded870bdab173fb680908d20e1ce22873f78bdb"; }
     if id == 98 { return "0ecd3a542cad868c56da4a2fe81a54650ed89cc11d3af9f826e4a1c5736c69d9"; }
     if id == 99 { return "0b54fe03560febfe63dde97bc9245535ad025a717ab5871197be7f03d8653887"; }
@@ -491,7 +491,7 @@ usize sh28_content_packed_bytes(usize id) {
     if id == 93 { return 2430; }
     if id == 94 { return 8187; }
     if id == 95 { return 4951; }
-    if id == 96 { return 3749; }
+    if id == 96 { return 3740; }
     if id == 97 { return 4054; }
     if id == 98 { return 6282; }
     if id == 99 { return 3036; }

@@ -9,6 +9,7 @@ import os
 import msvcrt
 from verify_sh29_reference import OwnedProcess
 from windows_process_measure import _job_api,_create_job
+from verify_sh28_workbench_gui import install_scene_lookup
 
 class DesktopProcess(OwnedProcess):
     def __init__(self,command,cwd,environment,evidence,desktop,debug=False,before_resume=None,real_console=False):
@@ -69,6 +70,7 @@ class DesktopProcess(OwnedProcess):
 class GuiDesktop:
     def __enter__(self):
         self.user=ctypes.WinDLL('user32',use_last_error=True);self.kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+        install_scene_lookup(self.user)
         self.user.CreateDesktopW.argtypes=[wintypes.LPCWSTR,wintypes.LPCWSTR,ctypes.c_void_p,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p];self.user.CreateDesktopW.restype=wintypes.HANDLE
         self.user.GetThreadDesktop.argtypes=[wintypes.DWORD];self.user.GetThreadDesktop.restype=wintypes.HANDLE
         self.user.SetThreadDesktop.argtypes=[wintypes.HANDLE];self.user.SetThreadDesktop.restype=wintypes.BOOL
@@ -103,15 +105,19 @@ class GuiDesktop:
         for name,arguments,result in (
             ('CreateCompatibleDC',[wintypes.HDC],wintypes.HDC),('CreateCompatibleBitmap',[wintypes.HDC,ctypes.c_int,ctypes.c_int],wintypes.HBITMAP),
             ('SelectObject',[wintypes.HDC,wintypes.HANDLE],wintypes.HANDLE),('DeleteObject',[wintypes.HANDLE],wintypes.BOOL),('DeleteDC',[wintypes.HDC],wintypes.BOOL),
+            ('BitBlt',[wintypes.HDC,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_int,wintypes.HDC,ctypes.c_int,ctypes.c_int,wintypes.DWORD],wintypes.BOOL),
             ('GetDIBits',[wintypes.HDC,wintypes.HBITMAP,wintypes.UINT,wintypes.UINT,ctypes.c_void_p,ctypes.c_void_p,wintypes.UINT],ctypes.c_int)):
             function=getattr(graphics,name);function.argtypes=arguments;function.restype=result
         self.user.GetDC.argtypes=[wintypes.HWND];self.user.GetDC.restype=wintypes.HDC
+        self.user.GetDCEx.argtypes=[wintypes.HWND,wintypes.HRGN,wintypes.DWORD];self.user.GetDCEx.restype=wintypes.HDC
+        self.user.RedrawWindow.argtypes=[wintypes.HWND,ctypes.c_void_p,wintypes.HRGN,wintypes.UINT];self.user.RedrawWindow.restype=wintypes.BOOL
         self.user.GetWindowRect.argtypes=[wintypes.HWND,ctypes.POINTER(wintypes.RECT)];self.user.GetWindowRect.restype=wintypes.BOOL
         self.user.ReleaseDC.argtypes=[wintypes.HWND,wintypes.HDC];self.user.PrintWindow.argtypes=[wintypes.HWND,wintypes.HDC,wintypes.UINT];self.user.PrintWindow.restype=wintypes.BOOL
         bounds=wintypes.RECT();assert self.user.GetWindowRect(window,ctypes.byref(bounds));width,height=bounds.right-bounds.left,bounds.bottom-bounds.top
-        screen=self.user.GetDC(window);memory=graphics.CreateCompatibleDC(screen);bitmap=graphics.CreateCompatibleBitmap(screen,width,height);previous=graphics.SelectObject(memory,bitmap)
+        native.message(window,0);assert self.user.RedrawWindow(window,None,None,384);native.message(window,0)
+        screen=self.user.GetDCEx(window,None,3);memory=graphics.CreateCompatibleDC(screen);bitmap=graphics.CreateCompatibleBitmap(screen,width,height);previous=graphics.SelectObject(memory,bitmap)
         try:
-            assert self.user.PrintWindow(window,memory,2),'Private window capture failed'
+            assert graphics.BitBlt(memory,0,0,width,height,screen,0,0,0x00cc0020),'Private native backing-frame copy failed'
             pixels=ctypes.create_string_buffer(width*height*4);info=ctypes.create_string_buffer(40);struct.pack_into('<IiiHH',info,0,40,width,-height,1,32)
             assert graphics.GetDIBits(memory,bitmap,0,height,pixels,info,0)==height
             image=Image.frombytes('RGB',(width,height),pixels.raw,'raw','BGRX');Path(path).parent.mkdir(parents=True,exist_ok=True);image.save(path)
