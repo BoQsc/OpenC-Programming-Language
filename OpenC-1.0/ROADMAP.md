@@ -14,6 +14,23 @@ bound to source `3b1f3f4` and tree-identical merge `6138b56`; later source or
 documentation edits do not inherit it. The [exact qualification record](VERIFICATION_STATUS.md)
 also discloses the binary's deliberately retained 1.1.0 labels and CI boundaries.
 
+## SH-30: practical guide and full reference
+
+The source now has two reading paths: [Full Reference](docs/REFERENCE.md)
+first, followed by the [Practical Guide](docs/PRACTICAL_GUIDE.md). The reference
+includes [Foundations](docs/FOUNDATIONS.md) and
+[Engineering Practices](docs/ENGINEERING_PRACTICES.md). Both paths include
+canonical tested examples and generated expected results from the same files.
+Short type names such as `File` are ordinary typed code, independent of script
+or native execution. No new import semantics are introduced.
+
+Generation, source registration, both-path navigation, actual example execution
+and retained regressions are bound by the fourteen-gate
+[SH-30 qualification contract](docs/SH30_QUALIFICATION.md). Completion requires
+one final fixed-point candidate under 12 MiB. Local test windows start minimized
+where possible; visible layout/dialog/Explorer checks run on the hosted desktop.
+The published 1.2.0 asset remains the immutable SH-29 release.
+
 ## Completed SH-29: reference and capability discovery
 
 The primary entry is the [developer reference](docs/REFERENCE.md), followed by

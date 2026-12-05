@@ -564,11 +564,21 @@ class Gui:
                     self.window = row['hwnd']; return True
             return False
         self.wait(find, 'owned associated GUI')
-        self.wait(lambda: all(self.desktop.user.GetDlgItem(self.window, i) for i in (107, 111, 112, 113, 114, 115, 200, 201, 204)), 'integration controls')
-        self.controls = {i:self.desktop.user.GetDlgItem(self.window, i) for i in (107,111,112,113,114,115,200,201,204)}
+        self.wait(lambda: all(self.desktop.user.GetDlgItem(self.window, i) for i in (107, 111, 112, 113, 115, 200, 201, 204,207,208)), 'integration controls')
+        self.controls = {i:self.desktop.user.GetDlgItem(self.window, i) for i in (107,111,112,113,115,200,201,204,207,208)}
         if source is not None:self.wait(lambda:self.text(self.controls[200]) == source, 'exact shell-opened source')
 
+    def select_tab(self,index,source):
+        self.message(self.controls[207],4876,index)
+        self.wait(lambda:self.message(self.controls[207],4875)==index and self.text(self.controls[200])==source,'selected file tab')
+
     def click(self, number):
+        if number in (111,112):
+            assert self.desktop.user.PostMessageW(self.controls[207],123,self.controls[207],-1)
+            self.wait(lambda:any(row['pid']==self.pid and row['class']=='#32768' for row in self.desktop.windows()),'tab file context menu')
+            assert self.desktop.user.PostMessageW(self.window,273,7201 if number==111 else 7202,0)
+            assert self.desktop.user.PostMessageW(self.window,31,0,0)
+            return
         button = self.controls[number]
         assert self.desktop.pid(button) == self.pid
         assert self.desktop.user.PostMessageW(button, 245, 0, 0), ('BM_CLICK failed', number)
@@ -582,7 +592,8 @@ class Gui:
     def snapshot(self):
         return {'pid':self.pid, 'hwnd':self.window, 'title':self.text(self.window),
                 'source':self.text(self.controls[200]), 'output':self.text(self.controls[201]),
-                'status':self.text(self.controls[204]), 'file_label':self.text(self.controls[115])}
+                'status':self.text(self.controls[204]), 'file_label':self.text(self.controls[115]),
+                'tab_count':self.message(self.controls[207],4868),'active_tab':self.message(self.controls[207],4875)}
 
     def close(self):
         try:
@@ -597,7 +608,7 @@ class Gui:
             if self.close_handle:self.desktop.kernel.CloseHandle(self.handle)
 
 
-def shell_open(desktop, executable, path, record):
+def shell_open(desktop, executable, path, record, existing=None):
     shell = C.WinDLL('shell32', use_last_error=True)
     shell.ShellExecuteExW.argtypes = [C.POINTER(ShellExecuteInfo)]
     shell.ShellExecuteExW.restype = W.BOOL
@@ -607,6 +618,18 @@ def shell_open(desktop, executable, path, record):
     assert shell.ShellExecuteExW(C.byref(info)), ('registered ShellExecuteExW failed', C.get_last_error())
     assert info.process, 'registered open did not return an owned process'
     record['route'] = 'ShellExecuteExW verb=open, file=.p, registered OS default'
+    if existing is not None:
+        assert canonical(desktop.image(existing.handle))==canonical(executable),'unexpected receiver executable'
+        record['launcher_pid']=desktop.kernel.GetProcessId(info.process)
+        try:
+            if desktop.kernel.WaitForSingleObject(info.process,5000)!=0:
+                record['launcher_forced_cleanup']=True
+                desktop.kernel.TerminateProcess(info.process,1)
+                raise AssertionError('associated launcher did not hand off to the existing GUI')
+            code=W.DWORD();assert desktop.kernel.GetExitCodeProcess(info.process,C.byref(code)) and code.value==0
+            record.update(launcher_exit=code.value,receiver_pid=existing.pid,receiver_hwnd=existing.window,reused_existing_gui=True)
+        finally:desktop.kernel.CloseHandle(info.process)
+        return existing
     return Gui(desktop, executable, record, handle=info.process)
 
 
@@ -642,91 +665,66 @@ def close_owned_settings_window(desktop, owned, *, timeout=10, now=time.monotoni
     return {'close_attempts':attempts,'closed_only_new_window':True,**forced}
 
 
-def settings_launch(desktop, gui):
-    existing = desktop.settings_windows()
-    if existing:
-        gui.click(114)
-        gui.wait(lambda:gui.text(gui.controls[204])=='Windows Default apps opened. Choose an application for .p files.', 'Default Apps Shell success')
-        assert any(desktop.user.IsWindow(row['hwnd']) and desktop.user.IsWindowVisible(row['hwnd']) for row in existing), 'existing Settings window is no longer visible'
-        return {'status':'PASS','existing_window_reused':True,'left_open':True,
-                'shell_success_status':gui.text(gui.controls[204]),'chooser_selection_tested':False}
-    before = {row['hwnd'] for row in desktop.windows()}
-    before_processes = set(desktop.settings_process_ids())
-    launched = W.FILETIME(); desktop.kernel.GetSystemTimeAsFileTime(C.byref(launched))
-    launched_at = (launched.dwHighDateTime << 32) | launched.dwLowDateTime
-    gui.click(114)
-    deadline = time.monotonic() + 10
-    owned = None
-    while time.monotonic() < deadline:
-        new = [row for row in desktop.settings_windows() if row['hwnd'] not in before]
-        if len(new) == 1:owned=new[0];break
-        assert len(new) < 2, 'Settings ownership ambiguous; no arbitrary window closure'
-        time.sleep(.05)
-    assert owned, 'Default Apps launch did not expose a uniquely new Settings window'
-    # UWP Settings can ignore frame-close messages on the hosted desktop.
-    # A fallback is permitted only for an exclusively new application process,
-    # never an existing Settings process or the shared ApplicationFrameHost.
-    app_pid = owned['application_pid']; app_handle = None
-    expected_image = Path(os.environ['SystemRoot'])/'ImmersiveControlPanel/SystemSettings.exe'
-    exclusive_host = os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted'
-    def validate_application(handle):
-        if app_pid in before_processes or desktop.kernel.GetProcessId(handle)!=app_pid:
-            raise RuntimeError('refusing cleanup of pre-existing or changed Settings process')
-        if canonical(desktop.image(handle))!=canonical(expected_image):
-            raise RuntimeError('unexpected Settings application image')
-        created=W.FILETIME();exited=W.FILETIME();kernel=W.FILETIME();user=W.FILETIME()
-        if not desktop.kernel.GetProcessTimes(handle,C.byref(created),C.byref(exited),C.byref(kernel),C.byref(user)):
-            raise RuntimeError('Settings creation time unavailable')
-        created_at=(created.dwHighDateTime << 32) | created.dwLowDateTime
-        if created_at < launched_at:raise RuntimeError('Settings process predates the test launch')
-        frames=[row for row in desktop.settings_windows(include_hidden=True)
-                if row['application_pid']==app_pid and row['class']==owned['class']]
-        if len(frames)!=1 or frames[0]['hwnd']!=owned['hwnd'] or frames[0]['application_hwnd']!=owned['application_hwnd']:
-            raise RuntimeError('Settings application frame ownership is ambiguous')
-        return created_at
-    created_at = None
-    if exclusive_host and app_pid not in before_processes:
-        app_handle = desktop.kernel.OpenProcess(0x101001,False,app_pid)
-        if app_handle:
-            try:created_at=validate_application(app_handle)
-            except BaseException:
-                desktop.kernel.CloseHandle(app_handle);raise
-    def force_close():
-        if not app_handle or not exclusive_host:raise RuntimeError('Settings fallback requires an exclusive hosted desktop')
-        # The retained handle names the original application process even if a
-        # numeric PID is later reused. Never open/terminate the frame's PID.
-        state=desktop.kernel.WaitForSingleObject(app_handle,0)
-        terminated=False
-        if state==258:
-            try:
-                validate_application(app_handle)
-                if desktop.kernel.TerminateProcess(app_handle,1):terminated=True
-                elif desktop.kernel.WaitForSingleObject(app_handle,0)!=0:
-                    raise RuntimeError('owned Settings process cleanup failed')
-            except BaseException:
-                # Natural shutdown may win the race with validation/termination.
-                # A signaled retained handle is sufficient here; the caller
-                # still requires the frame to disappear before reporting PASS.
-                if desktop.kernel.WaitForSingleObject(app_handle,0)!=0:raise
-        elif state!=0:raise RuntimeError('Settings process state unavailable')
-        if desktop.kernel.WaitForSingleObject(app_handle,5000)!=0:raise RuntimeError('owned Settings process cleanup timed out')
-        if desktop.user.IsWindow(owned['hwnd']) and desktop.pid(owned['hwnd'])==owned['pid']:
-            desktop.user.PostMessageW(owned['hwnd'],274,61536,0)
-        return {'forced_owned_settings_cleanup':terminated,'settings_process_cleanup_fallback':True,'application_pid':app_pid,
-                'application_image':str(expected_image),'application_pid_absent_before_launch':True,
-                'exclusive_github_hosted_desktop':True,'launch_filetime':launched_at,'application_creation_filetime':created_at,
-                'preexisting_settings_process_ids':sorted(before_processes),'shared_frame_host_terminated':False}
-    try:
-        try:
-            gui.wait(lambda:gui.text(gui.controls[204])=='Windows Default apps opened. Choose an application for .p files.', 'Default Apps Shell success')
-        finally:
-            cleanup = close_owned_settings_window(desktop, owned, force_close=force_close if app_handle else None)
-    finally:
-        if app_handle:desktop.kernel.CloseHandle(app_handle)
-    return {'status':'PASS','new_window':owned,**cleanup,'chooser_selection_tested':False}
+def validate_new_settings_frames(desktop, owned, before):
+    # UWP can expose a CoreWindow plus hidden auxiliary windows, or reparent
+    # the CoreWindow into a new ApplicationFrameWindow during activation.
+    # Uniqueness of the original application, not a count of hidden frames,
+    # establishes ownership. Every root must still have been created by us.
+    frames = [row for row in desktop.settings_windows(include_hidden=True)
+              if row['application_pid'] == owned['application_pid']]
+    valid = bool(frames) and any(row['application_hwnd'] == owned['application_hwnd'] for row in frames)
+    for row in frames:
+        valid = (valid and row['hwnd'] not in before
+                 and desktop.pid(row['hwnd']) == row['pid']
+                 and desktop.pid(row['application_hwnd']) == owned['application_pid'])
+    if not valid:
+        raise RuntimeError('Settings application frame ownership is ambiguous: ' + json.dumps(frames))
+    return frames
+
+
 
 
 class HelperTests(unittest.TestCase):
+    def test_settings_hidden_auxiliary_frames_are_owned(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        frames=[owned,{'hwnd':18,'pid':123,'application_pid':123,'application_hwnd':18}]
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return frames
+            def pid(self,hwnd):return 123
+        self.assertEqual(validate_new_settings_frames(Desktop(),owned,{1,2}),frames)
+
+    def test_settings_reparented_core_window_keeps_application_identity(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        frames=[{'hwnd':19,'pid':456,'application_pid':123,'application_hwnd':17}]
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return frames
+            def pid(self,hwnd):return {17:123,19:456}[hwnd]
+        self.assertEqual(validate_new_settings_frames(Desktop(),owned,{1,2}),frames)
+
+    def test_settings_preexisting_frame_is_never_claimed(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return [owned]
+            def pid(self,hwnd):return 123
+        with self.assertRaisesRegex(RuntimeError,'ambiguous'):
+            validate_new_settings_frames(Desktop(),owned,{17})
+
+    def test_settings_changed_application_owner_is_never_claimed(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return [owned]
+            def pid(self,hwnd):return 999
+        with self.assertRaisesRegex(RuntimeError,'ambiguous'):
+            validate_new_settings_frames(Desktop(),owned,set())
+
+    def test_settings_missing_original_core_window_is_never_claimed(self):
+        owned={'hwnd':17,'pid':123,'application_pid':123,'application_hwnd':17}
+        class Desktop:
+            def settings_windows(self,include_hidden=False):return [{'hwnd':18,'pid':123,'application_pid':123,'application_hwnd':18}]
+            def pid(self,hwnd):return 123
+        with self.assertRaisesRegex(RuntimeError,'ambiguous'):
+            validate_new_settings_frames(Desktop(),owned,set())
+
     def test_settings_cleanup_fallback_runs_only_after_bounded_close_attempts(self):
         clock=[0.0];forced=[]
         class FakeDesktop:
@@ -876,7 +874,7 @@ def run(executable, output):
         assert report['initial_association']['user_choice_fingerprint']==association_state()['user_choice_fingerprint'], 'protected UserChoice changed'
     def open_associated(path, source):
         record={'opened_path':str(path)};report['processes'].append(record)
-        gui=shell_open(desktop,executable,path,record);guis.append(gui);gui.ready(source)
+        gui=shell_open(desktop,executable,path,record,existing=enable_gui);gui.ready(source)
         return gui
     def reveal(gui,path,button=111):
         explorer.prepare(path.parent)
@@ -977,7 +975,10 @@ def run(executable, output):
         startup=subprocess.STARTUPINFO();startup.dwFlags=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=4
         for suffix in ('stdout','stderr'):
             stream=(output/('enable.'+suffix+'.bin')).open('wb');streams.append(stream)
-        process=subprocess.Popen([str(executable),'gui'],cwd=fixture,env={**os.environ,'LOCALAPPDATA':str(appdata)},
+        # ShellExecute's broker uses this hosted user's ordinary environment.
+        # Match it for the receiver; the copied candidate path and retained
+        # process handle scope every action to this disposable test instance.
+        process=subprocess.Popen([str(executable),'gui'],cwd=fixture,env=os.environ.copy(),
             startupinfo=startup,stdout=streams[-2],stderr=streams[-1])
         enable_gui=Gui(desktop,executable,record,process=process);guis.append(enable_gui);enable_gui.ready()
         enable_gui.wait(lambda:'Ready' in enable_gui.text(enable_gui.controls[204]),'pre-association GUI Ready')
@@ -1012,10 +1013,23 @@ def run(executable, output):
         probe_source='io.println("TOGGLE-OPEN-MUST-NOT-RUN")'
         probe_path.write_bytes(probe_source.encode('utf-8'))
         probe=open_associated(probe_path,probe_source)
-        probe.wait(lambda:probe.text(probe.controls[113])=='Disable .p opening','new process startup reads enabled association')
+        probe.wait(lambda:probe.text(probe.controls[113])=='Disable .p opening','reused process reads enabled association')
+        assert probe is enable_gui,'registered open did not reuse the existing editor'
         assert 'TOGGLE-OPEN-MUST-NOT-RUN' not in probe.text(probe.controls[201]),'shell open executed source'
         report['checks']['enabled_shell_open_and_restart']={**probe.snapshot(),'caption':probe.text(probe.controls[113]),'source_not_executed':True}
         probe.close();guis.remove(probe)
+        assert not probe.record.get('forced_owned_termination'),'association probe did not close normally'
+        # A registered file open is now a tab in the owner. Closing it above
+        # closes that owner too; restart explicitly to retain the independent
+        # startup association check before continuing the toggle tests.
+        record={'route':'Popen GUI restarted after registered tab open'};report['processes'].append(record)
+        process=subprocess.Popen([str(executable),'gui'],cwd=fixture,env=os.environ.copy(),
+            startupinfo=startup,stdout=streams[-2],stderr=streams[-1])
+        enable_gui=Gui(desktop,executable,record,process=process);guis.append(enable_gui);enable_gui.ready()
+        enable_gui.wait(lambda:enable_gui.text(enable_gui.controls[113])=='Disable .p opening',
+            'restarted process startup reads enabled association')
+        report['checks']['enabled_shell_open_and_restart'].update(restarted_pid=enable_gui.pid,
+            restarted_caption=enable_gui.text(enable_gui.controls[113]),normal_close=True)
         report['checks']['disable_restores_legacy_sentinel']=gui_disable(enable_gui,sentinel)
         report['checks']['enable_again_after_disable']=gui_enable(enable_gui)
         external='txtfile'
@@ -1068,6 +1082,7 @@ def run(executable, output):
         original_time=first_path.stat().st_mtime_ns
         explorer=Explorer(output)
         first=open_associated(first_path,source)
+        first_tab=first.message(first.controls[207],4875);first_window=first.window;first_pid=first.pid
         assert not witness.exists()
         assert first_path.read_bytes()==source.encode('utf-8') and first_path.stat().st_mtime_ns==original_time
         report['checks']['shell_open_no_execution']={**first.snapshot(),'exact_source':True,'no_execution_witness':True,'source_file_unchanged':True}
@@ -1099,13 +1114,21 @@ def run(executable, output):
         report['checks']['dirty_named_reveal']=reveal(first,first_path)
         assert first.text(first.controls[200])==dirty and first.text(first.window).endswith(' *')
         assert first_path.read_bytes()==source.encode('utf-8') and first_path.stat().st_mtime_ns==disk_time
+        dirty_snapshot=first.snapshot()
         second=open_associated(second_path,second_source)
-        assert first.pid!=second.pid and first.window!=second.window
-        assert first.text(first.controls[200])==dirty and first.text(first.window).endswith(' *')
+        assert first.pid==second.pid==first_pid and first.window==second.window==first_window
+        second_tab=second.message(second.controls[207],4875);assert second_tab!=first_tab
+        second_snapshot=second.snapshot();first.select_tab(first_tab,dirty)
+        assert first.text(first.window).endswith(' *')
         assert first_path.read_bytes()==source.encode('utf-8')
         assert second_path.read_bytes()==second_source.encode('utf-8')
         assert 'SECOND-MUST-NOT-EXECUTE' not in second.text(second.controls[201])
-        report['checks']['two_opens_preserve_dirty_document']={'first':first.snapshot(),'second':second.snapshot(),'separate_processes':True,'first_dirty_preserved':True}
+        report['checks']['two_opens_preserve_dirty_document']={'first':dirty_snapshot,'second':second_snapshot,'same_process_tabs':True,'first_dirty_preserved':True}
+        second.select_tab(second_tab,second_source);count=second.message(second.controls[207],4868)
+        again=open_associated(first_path,dirty)
+        assert again.message(again.controls[207],4868)==count and again.message(again.controls[207],4875)==first_tab
+        assert again.text(again.window).endswith(' *') and first_path.read_bytes()==source.encode('utf-8')
+        report['checks']['shell_reopen_selects_dirty_tab']={'status':'PASS','same_pid':again.pid,'tab_count':count,'dirty_source_not_reloaded':True}
         # Revert only our test document before ordinary close; never answer a
         # user window's discard prompt or send input to an unrelated process.
         first.write(source);first.wait(lambda:not first.text(first.window).endswith(' *'),'test document cleanup')
@@ -1113,7 +1136,7 @@ def run(executable, output):
         startup=subprocess.STARTUPINFO();startup.dwFlags=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=4
         for suffix in ('stdout','stderr'):
             stream=(output/('unnamed.'+suffix+'.bin')).open('wb');streams.append(stream)
-        process=subprocess.Popen([str(executable),'gui'],cwd=fixture,env={**os.environ,'LOCALAPPDATA':str(appdata)},
+        process=subprocess.Popen([str(executable),'gui','--new-window'],cwd=fixture,env={**os.environ,'LOCALAPPDATA':str(appdata)},
             startupinfo=startup,stdout=streams[-2],stderr=streams[-1])
         unnamed=Gui(desktop,executable,record,process=process);guis.append(unnamed);unnamed.ready()
         unsaved='io.println("Reveal unnamed 世界🙂")'
@@ -1126,7 +1149,7 @@ def run(executable, output):
         unnamed.wait(lambda:unnamed.text(unnamed.controls[204])=='Showing file in Explorer','unnamed Reveal autosave')
         label=unnamed.text(unnamed.controls[115]);assert label.startswith('File: '),label
         saved=Path(label[len('File: '):]).resolve(strict=True)
-        assert saved.parent==scratch.resolve() and re.fullmatch(r'scratch-[0-9a-f]{32}\.p',saved.name)
+        assert saved.parent==scratch.resolve() and re.fullmatch(r'untitled-[0-9]+-[0-9]+-[0-9]+\.p',saved.name)
         assert saved.read_bytes()==unsaved.encode('utf-8')
         deadline=time.monotonic()+10;selected=None
         while time.monotonic()<deadline:
@@ -1144,7 +1167,8 @@ def run(executable, output):
             raise AssertionError('unnamed Reveal did not select the actual saved recovery file')
         assert 'Reveal unnamed' not in unnamed.text(unnamed.controls[201]), 'Reveal executed source'
         report['checks']['unnamed_reveal_autosaves']={'status':'PASS','path':str(saved),'source_utf8_exact':True,'explorer':selected,'no_save_dialog':True,'no_execution':True}
-        report['checks']['default_apps_launch']=settings_launch(desktop,unnamed)
+        assert not desktop.user.GetDlgItem(unnamed.window,114), 'Default Apps button remains exposed'
+        report['checks']['default_apps_button_absent']={'status':'PASS'}
         assert_choice_unchanged()
         assert os.environ.get('LOCALAPPDATA')==original_appdata
         assert report['compiler_sha256']==hashlib.sha256(executable.read_bytes()).hexdigest()

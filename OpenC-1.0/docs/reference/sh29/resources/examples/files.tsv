@@ -9,6 +9,8 @@ eval	expression.p	@openc/docs/examples/eval/expression.p
 hello	README.md	@openc/docs/examples/hello/README.md
 hello	main.p	@openc/docs/examples/hello/main.p
 hello	openc.project.json	@openc/docs/examples/hello/openc.project.json
+input	README.md	@openc/docs/examples/input/README.md
+input	task.p	@openc/docs/examples/input/task.p
 report	README.md	@openc/docs/examples/report/README.md
 report	input.txt	@openc/docs/examples/report/input.txt
 report	main.p	@openc/docs/examples/report/main.p

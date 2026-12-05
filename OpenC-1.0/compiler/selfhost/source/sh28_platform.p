@@ -11,20 +11,67 @@ unsafe usize sh28_gui_callback_address() { return 0; }
 unsafe usize sh28_platform_read_byte() { return 256; }
 unsafe bool sh28_platform_is_terminal() { return false; }
 
-// Implicit Windows launch: 0 = redirected/help, 1 = existing console/TUI,
+unsafe void sh28_platform_prepare_console() {
+    usize kernel;
+    status opened = sh28_platform_library_open("kernel32.dll", out kernel);
+    if !opened.ok { return; }
+    scope sh28_platform_library_close(kernel);
+    usize get_handle; usize get_type; usize attach; usize set_handle;
+    status got = sh28_platform_symbol(kernel, "GetStdHandle", out get_handle);
+    status typed = sh28_platform_symbol(kernel, "GetFileType", out get_type);
+    status attached = sh28_platform_symbol(kernel, "AttachConsole", out attach);
+    status setter = sh28_platform_symbol(kernel, "SetStdHandle", out set_handle);
+    if !got.ok || !typed.ok || !attached.ok || !setter.ok { return; }
+    ptr byte saved = memory.alloc(24);
+    ptr byte valid = memory.alloc(24);
+    ptr byte args = memory.alloc(24);
+    scope memory.free(saved); scope memory.free(valid); scope memory.free(args);
+    if saved == null || valid == null || args == null { return; }
+    usize index = 0;
+    bool needs_attachment = false;
+    while index < 3 {
+        memory.store_usize(args, 4294967286 - index);
+        usize handle = sh28_platform_call(get_handle, args, 1);
+        memory.store_usize(saved + index * 8, handle);
+        memory.store_usize(args, handle);
+        usize type = sh28_platform_call(get_type, args, 1);
+        usize exists = 0;
+        if handle != 0 && handle != ~cast(usize, 0) && type != 0 {
+            exists = 1;
+        } else { needs_attachment = true; }
+        if type == 2 { needs_attachment = true; }
+        memory.store_usize(valid + index * 8, exists);
+        index = index + 1;
+    }
+    if !needs_attachment { return; }
+    memory.store_usize(args, 4294967295);
+    if sh28_platform_call(attach, args, 1) == 0 { return; }
+    index = 0;
+    while index < 3 {
+        if memory.load_usize(valid + index * 8) != 0 {
+            memory.store_usize(args, 4294967286 - index);
+            memory.store_usize(args + 8, memory.load_usize(saved + index * 8));
+            sh28_platform_call(set_handle, args, 2);
+        }
+        index = index + 1;
+    }
+}
+
+// Implicit Windows launch: 0 = redirected/help, 1 = existing console/help,
 // 2 = a newly allocated console/GUI. A one-entry query is sufficient: the
 // documented result is the required process count when the buffer is small.
-// Check BOTH standard handles so redirecting either stream stays noninteractive.
+// Check all standard handles so redirecting any stream stays noninteractive.
 unsafe usize sh28_platform_default_host() {
     usize kernel;
     status opened = sh28_platform_library_open("kernel32.dll", out kernel);
     if !opened.ok { return 0; }
     scope sh28_platform_library_close(kernel);
-    usize get_handle; usize get_mode; usize get_processes;
+    usize get_handle; usize get_mode; usize get_processes;usize get_type;
     status found_handle = sh28_platform_symbol(kernel, "GetStdHandle", out get_handle);
     status found_mode = sh28_platform_symbol(kernel, "GetConsoleMode", out get_mode);
     status found_processes = sh28_platform_symbol(kernel, "GetConsoleProcessList", out get_processes);
-    if !found_handle.ok || !found_mode.ok || !found_processes.ok {
+    status found_type=sh28_platform_symbol(kernel,"GetFileType",out get_type);
+    if !found_handle.ok || !found_mode.ok || !found_processes.ok || !found_type.ok {
         return 0;
     }
     ptr byte args = memory.alloc(24);
@@ -34,18 +81,20 @@ unsafe usize sh28_platform_default_host() {
     if result == null { return 0; }
     scope memory.free(result);
     usize stream = 0;
-    while stream < 2 {
+    while stream < 3 {
         write_usize(args, 0, 4294967286 - stream);
         usize handle = sh28_platform_call(get_handle, args, 1);
         write_usize(args, 0, handle);
         write_usize(args, 8, sh28_platform_word(result));
-        if sh28_platform_call(get_mode, args, 2) == 0 { return 0; }
+        if sh28_platform_call(get_mode, args, 2) == 0 {
+            write_usize(args,0,handle);if sh28_platform_call(get_type,args,1)!=0 {return 0;}
+        }
         stream = stream + 1;
     }
     write_usize(args, 0, sh28_platform_word(result));
     write_usize(args, 8, 1);
     usize clients = sh28_platform_call(get_processes, args, 2);
-    if clients == 1 { return 2; }
+    if clients == 0 || clients == 1 { return 2; }
     // Unknown console ownership must never detach an existing terminal.
     return 1;
 }

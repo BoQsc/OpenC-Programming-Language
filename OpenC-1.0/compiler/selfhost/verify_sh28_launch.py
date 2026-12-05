@@ -1,9 +1,10 @@
-"""Exercise implicit Windows host selection with real hidden consoles.
+"""Exercise context-sensitive Windows startup with real hidden consoles.
 
 The probe keeps the candidate's actual main driver and platform implementation.
 Only GUI/TUI entry bodies are replaced with observable exits, so this test never
-opens an editor or changes foreground focus. No-argument console detachment is
-checked independently in the GUI stub. Existing explicit commands are exercised.
+opens an editor or changes foreground focus. A no-argument fresh-console launch
+selects GUI and detaches only its own console; shared/redirected launches show
+help. Explicit file-open detachment is checked by the same GUI stub.
 """
 from __future__ import annotations
 
@@ -19,7 +20,9 @@ from benchmark_sh27_production import ROOT, copy_compiler_project, sha256
 from windows_process_measure import run_measured
 
 
-PROBE = r'''
+PROBE = r'''import system.memory;
+import system.process;
+import system.text;
 unsafe usize sh28_launch_api(usize kernel, text name) {
     usize address; status found = sh28_platform_symbol(kernel, name, out address);
     if !found.ok { return 0; }
@@ -151,10 +154,14 @@ def main() -> int:
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     out = args.output.resolve(); out.mkdir(parents=True, exist_ok=False)
-    report = {"status": "FAIL", "compiler_sha256": sha256(args.compiler), "checks": []}
+    report = {"status": "FAIL", "compiler_sha256": sha256(args.compiler), "checks": [],
+              "build_budget_scope": "instrumented console-subsystem compatibility fixture, not shipping GUI or self-bootstrap",
+              "fixture_private_limit_bytes": 256*1024*1024,
+              "fixture_working_set_limit_bytes": 96*1024*1024}
     try:
         fixture = out / "fixture"; fixture.mkdir()
         project, provenance = copy_compiler_project(args.source_project, fixture)
+        project['subsystem']='console'
         report["source_project"] = provenance
         driver = fixture / "source/main_driver.p"
         text = driver.read_text(encoding="utf-8")
@@ -162,7 +169,10 @@ def main() -> int:
         marker = '    if primary_argument == "--sh28-session-worker"'
         assert text.count(marker) == 1
         text = text.replace(marker, '    if primary_argument == "--launch-shared-probe" { return sh28_launch_shared_probe(); }\n' + marker)
-        driver.write_text(text + "\n" + PROBE, encoding="utf-8", newline="\n")
+        driver.write_text(text, encoding="utf-8", newline="\n")
+        probe = fixture / "source/launch_probe.p"
+        probe.write_text(PROBE, encoding="utf-8", newline="\n")
+        project['modules']['openc.selfhost.main'].append(str(probe))
         for filename, name in (("sh28_gui.p", "sh28_gui_command"),
                                ("sh28_terminal_tui.p", "sh28_tui_command")):
             source = fixture / "source" / filename
@@ -174,8 +184,8 @@ def main() -> int:
         path.write_text(json.dumps(project, indent=2) + "\n", encoding="utf-8")
         exe = out / "launch-probe.exe"
         measured = run_measured([str(args.compiler.resolve()), "build", "--project=" + str(path),
-            "--output=" + str(exe), "--no-cache"], cwd=ROOT, sample_interval=.01,
-            max_private_bytes=256*1024*1024, max_working_set_bytes=64*1024*1024,
+            "--output=" + str(exe), "--no-cache", "--timings=" + str(out / 'build-timings.json')], cwd=ROOT, sample_interval=.01,
+            max_private_bytes=report['fixture_private_limit_bytes'], max_working_set_bytes=report['fixture_working_set_limit_bytes'],
             max_captured_output_bytes=4*1024*1024, timeout_seconds=120)
         report["build"] = measured
         assert measured["exit_code"] == 0 and not any(measured[k] for k in
@@ -185,17 +195,18 @@ def main() -> int:
         source_file = out / "Unicode 世界 source.P"
         source_file.write_text('import system.file; unsafe i32 main() { file.write_text("must-not-execute.txt", "EXECUTED"); return 0; }\n', encoding="utf-8")
         for name, command, expected in (
-            ("new-console-gui-and-detach", [str(exe)], 72),
-            ("existing-console-tui", [str(exe), "--launch-shared-probe", str(exe)], 71),
-            ("cmd-console-tui", [os.environ["COMSPEC"], "/d", "/c", str(cmd_probe)], 71),
+            ("new-console-gui-detached", [str(exe)], 72),
+            ("new-console-explicit-help", [str(exe), "--help"], 0),
+            ("existing-console-help", [str(exe), "--launch-shared-probe", str(exe)], 0),
+            ("cmd-console-help", [os.environ["COMSPEC"], "/d", "/c", str(cmd_probe)], 0),
             ("redirect-input-only-help", [str(exe), "--launch-shared-probe", str(exe), "input"], 0),
             ("redirect-output-only-help", [str(exe), "--launch-shared-probe", str(exe), "output"], 0),
             ("explicit-gui-keeps-console", [str(exe), "gui"], 73),
             ("explicit-tui", [str(exe), "tui"], 71),
             ("open-file-new-console", [str(exe), "--open", str(source_file)], 72),
-            ("bare-upper-extension-new-console", [str(exe), str(source_file)], 72),
+            ("bare-upper-extension-no-editor", [str(exe), str(source_file)], 0),
             ("open-file-inherited-console", [str(exe), "--launch-shared-probe", str(exe), "open", str(source_file)], 73),
-            ("bare-file-inherited-console", [str(exe), "--launch-shared-probe", str(exe), "bare", str(source_file)], 73)):
+            ("bare-file-inherited-console", [str(exe), "--launch-shared-probe", str(exe), "bare", str(source_file)], 0)):
             code = hidden_console(command, out)
             report["checks"].append({"name": name, "exit_code": code, "expected": expected, "passed": code == expected})
         # Pipe handles do not imply DETACHED_PROCESS. These children inherit
@@ -214,7 +225,7 @@ def main() -> int:
                                     ("explicit-repl", [str(exe), "repl"], b":quit\n", 0),
                                     ("explicit-eval", [str(exe), "eval", "1 + 2"], b"", 0),
                                     ("open-file-redirected", [str(exe), "--open", str(source_file)], b"", redirected_gui_exit),
-                                    ("bare-file-redirected", [str(exe), str(source_file)], b"", redirected_gui_exit),
+                                    ("bare-file-redirected", [str(exe), str(source_file)], b"", 0),
                                     ("open-missing-argument", [str(exe), "--open"], b"", 64),
                                     ("associate-invalid-option", [str(exe), "associate", "--unknown"], b"", 1)):
             result = subprocess.run(command, input=data, capture_output=True, timeout=15, cwd=out)
@@ -228,7 +239,7 @@ def main() -> int:
                 "expected": expected, "passed": passed})
         report["opened_source_not_executed"] = not (out / "must-not-execute.txt").exists()
         assert report["opened_source_not_executed"]
-        assert len(report["checks"]) == 20 and all(row["passed"] for row in report["checks"])
+        assert len(report["checks"]) == 21 and all(row["passed"] for row in report["checks"])
         report["status"] = "PASS"
     except Exception as error:
         report["error"] = repr(error)

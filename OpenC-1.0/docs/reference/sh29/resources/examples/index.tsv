@@ -2,7 +2,8 @@ arguments	Arguments and a useful usage failure	@openc/docs/examples/arguments/ma
 cleanup	Scope cleanup on success and early return	@openc/docs/examples/cleanup/main.p	main.p
 eval	Evaluate one expression without an executable	@openc/docs/examples/eval/expression.p	expression.p
 hello	Hello: a complete native program	@openc/docs/examples/hello/main.p	main.p
+input	Ask for a name in Console	@openc/docs/examples/input/task.p	task.p
 report	Build a two-module UTF-8 report tool	@openc/docs/examples/report/main.p	main.p
 script	A script with a function and program arguments	@openc/docs/examples/script/task.p	task.p
 unicode	Unicode scalars, UTF-8 bytes and failed out	@openc/docs/examples/unicode/main.p	main.p
-window	A bounded Windows UI lifetime in script mode	@openc/docs/examples/window/task.p	task.p
+window	Open a Windows GUI until you close it	@openc/docs/examples/window/task.p	task.p

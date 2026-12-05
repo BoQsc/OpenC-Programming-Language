@@ -4,7 +4,7 @@ import system.process;
 import lesson.summary;
 
 status write_report(text path, text content) {
-    file.File output;
+    File output;
     status opened = file.open_write(path, true, out output);
     if !opened.ok { return opened; }
     scope file.close(output);

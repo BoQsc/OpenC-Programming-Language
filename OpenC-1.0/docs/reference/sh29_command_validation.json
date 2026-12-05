@@ -27,6 +27,7 @@
         82,
         83,
         86,
+        87,
         89,
         90,
         112,
@@ -39,7 +40,7 @@
         119
       ],
       "source": "compiler/selfhost/source/sh28_gui.p",
-      "tokens_sha256": "1f51a9f48d95dfd26c57768b3945565767ef56a821669122600f47f681e8d8fd"
+      "tokens_sha256": "c2df2ad300ee2b883ca6f76fa43fc0be6cf8c74e1eb3563f478199ec892ffd31"
     },
     {
       "actions": [
@@ -57,14 +58,154 @@
         11,
         12,
         13,
-        14,
         15,
         16
       ],
       "function": "sh28_gui_action",
       "key_codes": [],
       "source": "compiler/selfhost/source/sh28_gui.p",
-      "tokens_sha256": "a3d5b1a27f16fe361491fe4b4fa951ecab0bb6eb1a46d7772053382f616f1a55"
+      "tokens_sha256": "6210c8d17526a51001f1219ca6f7f7ef141e33347e6686540c10a0d63b4e575d"
+    },
+    {
+      "actions": [],
+      "function": "sh31_key",
+      "key_codes": [
+        3,
+        13,
+        27,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        86,
+        93,
+        113,
+        121
+      ],
+      "source": "compiler/selfhost/source/sh31_events.p",
+      "tokens_sha256": "88ec73de6cabf6427ddb1d2a028204aa7fc1b706270982a28bab6a6a69a12c57"
+    },
+    {
+      "actions": [],
+      "function": "sh31_editor_menu",
+      "key_codes": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "source": "compiler/selfhost/source/sh31_events.p",
+      "tokens_sha256": "550822ad5efbe9771170d7a484d4441826c64638c62c503ab5314d24503b244f"
+    },
+    {
+      "actions": [],
+      "function": "sh31_tab_menu",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh31_tabs.p",
+      "tokens_sha256": "ccfbedbf70aa3355c0c96091058fd5184310c9f56a143742e569f76589fdd144"
+    },
+    {
+      "actions": [
+        2
+      ],
+      "function": "sh31_tab_file_tick",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh31_tabs.p",
+      "tokens_sha256": "b087e60ef7f454ded4a462960c30ac31df3ce85a159608d0afde0b9935d827a4"
+    },
+    {
+      "actions": [],
+      "function": "sh31_tooltip_text",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh31_window.p",
+      "tokens_sha256": "afe6fcce9b553077726fbd7a9136970dd772044e0b6bf3e16447039712ba1535"
+    },
+    {
+      "actions": [],
+      "function": "sh31_popup",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh31_events.p",
+      "tokens_sha256": "3bdb25f498dbcb95f9ec7a732e27c3f303a119c0660cd804523f779a57de3f99"
+    },
+    {
+      "actions": [],
+      "function": "sh29_gui_key",
+      "key_codes": [
+        9,
+        13,
+        27,
+        37,
+        39,
+        70,
+        76,
+        112
+      ],
+      "source": "compiler/selfhost/source/sh29_docs_gui.p",
+      "tokens_sha256": "f4235f715681475f0b05ec925e390221a8e81332d5463106d45cf39a83babfd7"
+    },
+    {
+      "actions": [
+        0,
+        1,
+        2,
+        5,
+        7
+      ],
+      "function": "sh29_gui_action",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh29_docs_gui.p",
+      "tokens_sha256": "444e389d226328f1a268e7b3bf813e8d6607e2f6f18d8a9ee0fcdcdcad7a92d4"
+    },
+    {
+      "actions": [],
+      "function": "sh32_command",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh32_reference_window.p",
+      "tokens_sha256": "bf665db342961a4a1d85a192d6bb9b678d7129b63ea0c3cd987a9653e9efbd93"
+    },
+    {
+      "actions": [],
+      "function": "sh32_menu",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh32_reference_window.p",
+      "tokens_sha256": "4207b7db3d131489873f381640a82be7b54fba57cf892e405d4b189269909ffc"
+    },
+    {
+      "actions": [],
+      "function": "sh32_reference_open",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh32_reference_instance.p",
+      "tokens_sha256": "f06ec0e234124ddc18fd0933067fe3515167da330d35a07c7e191a5be053621a"
+    },
+    {
+      "actions": [],
+      "function": "sh32_reference_receive",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh32_reference_instance.p",
+      "tokens_sha256": "94d22c551e63f1a2fd74cb23a34894e8a1c8bd8f8935acddd8d7a6a14681afb4"
+    },
+    {
+      "actions": [],
+      "function": "sh33_tools_command",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh33_console.p",
+      "tokens_sha256": "173d3172c59c3fcee6ac7ed12978e13dabf8cccb2a43b99e501645e10662546f"
+    },
+    {
+      "actions": [],
+      "function": "sh33_tools_menu",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/sh33_console.p",
+      "tokens_sha256": "7897dbc92b2f838e3ec07ed53ca1fd5e024f7c30c990f5f33d8e259369f1bfb9"
+    },
+    {
+      "actions": [],
+      "function": "sh28_default_command",
+      "key_codes": [],
+      "source": "compiler/selfhost/source/main_driver.p",
+      "tokens_sha256": "f4203322712232ad0640535663d7702c43a2aae6ef85d037a8076c2519937c99"
     },
     {
       "actions": [],
@@ -110,7 +251,7 @@
       "function": "sh28_workbench_command",
       "key_codes": [],
       "source": "compiler/selfhost/source/sh28_workbench.p",
-      "tokens_sha256": "44f692159d668928519813b616e032d3c36356911eb0f03cc7b2c3abdd9370bb"
+      "tokens_sha256": "9087267b7161f13965c371cf3e6bc6dfc4ee5b4fb4ba7be6f2ca951b5c5c14aa"
     }
   ],
   "dispatch_names": [
@@ -154,6 +295,7 @@
     "com-winrt-audit",
     "contract-audit",
     "docs",
+    "edit",
     "editor-audit",
     "editor-package",
     "eval",
@@ -185,384 +327,389 @@
   ],
   "dispatch_sites": [
     {
-      "line": 112,
+      "line": 118,
       "name": "--bootstrap-build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 119,
+      "line": 125,
       "name": "--windows-build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 131,
+      "line": 137,
       "name": "validate",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 146,
+      "line": 152,
       "name": "build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 161,
+      "line": 167,
       "name": "--emit-d",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 164,
+      "line": 170,
       "name": "--bootstrap-emit-d",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 169,
+      "line": 175,
       "name": "--emit-c",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 172,
+      "line": 178,
       "name": "--bootstrap-emit-c",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 191,
+      "line": 197,
       "name": "--parse",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 193,
+      "line": 199,
       "name": "--project",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 195,
+      "line": 201,
       "name": "--semantic-decl",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 197,
+      "line": 203,
       "name": "--semantic-resolve",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 199,
+      "line": 205,
       "name": "--semantic-flow-safety",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 201,
+      "line": 207,
       "name": "--semantic-ir",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 203,
+      "line": 209,
       "name": "--semantic-ir-native",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 292,
+      "line": 299,
       "name": "docs",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 293,
+      "line": 300,
       "name": "--sh28-session-worker",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 294,
+      "line": 301,
       "name": "eval",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 295,
+      "line": 302,
       "name": "script",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 296,
+      "line": 303,
       "name": "--sh28-run-snippet",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 297,
+      "line": 304,
       "name": "repl",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 298,
+      "line": 305,
       "name": "new",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 299,
+      "line": 306,
       "name": "associate",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 300,
+      "line": 307,
+      "name": "edit",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 308,
       "name": "--open",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 310,
+      "line": 315,
       "name": "tui",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 311,
+      "line": 316,
       "name": "gui",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 312,
+      "line": 317,
       "name": "build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 312,
+      "line": 317,
       "name": "run",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 314,
+      "line": 319,
       "name": "run",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 316,
+      "line": 321,
       "name": "--native-build-trusted",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 327,
+      "line": 332,
       "name": "--native-build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 338,
+      "line": 343,
       "name": "--native-build-trusted",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 347,
+      "line": 352,
       "name": "--native-build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 354,
+      "line": 359,
       "name": "--native-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 361,
+      "line": 366,
       "name": "--native-check",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 368,
+      "line": 373,
       "name": "interface-fingerprint",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 388,
+      "line": 393,
       "name": "--windows-winmd-project",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 394,
+      "line": 399,
       "name": "--windows-pe32-runtime",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 404,
+      "line": 409,
       "name": "--process-guard-output-probe",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 407,
+      "line": 412,
       "name": "--process-guard-memory-probe",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 410,
+      "line": 415,
       "name": "--process-guard-working-set-probe",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 413,
+      "line": 418,
       "name": "--process-guard-timeout-probe",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 416,
+      "line": 421,
       "name": "help",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 417,
+      "line": 422,
       "name": "--help",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 418,
+      "line": 423,
       "name": "-h",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 422,
+      "line": 427,
       "name": "version",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 423,
+      "line": 428,
       "name": "--version",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 427,
+      "line": 432,
       "name": "target",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 432,
+      "line": 437,
       "name": "explain",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 435,
+      "line": 440,
       "name": "hash",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 439,
+      "line": 444,
       "name": "--lsp-audit-batch",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 442,
+      "line": 447,
       "name": "process-guard",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 453,
+      "line": 458,
       "name": "--windows-x64-substrate",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 456,
+      "line": 461,
       "name": "fmt",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 459,
+      "line": 464,
       "name": "info",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 462,
+      "line": 467,
       "name": "test",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 465,
+      "line": 470,
       "name": "audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 468,
+      "line": 473,
       "name": "pe-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 471,
+      "line": 476,
       "name": "lsp-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 474,
+      "line": 479,
       "name": "editor-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 477,
+      "line": 482,
       "name": "editor-package",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 480,
+      "line": 485,
       "name": "finalization-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 483,
+      "line": 488,
       "name": "benchmark",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 486,
+      "line": 491,
       "name": "release",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 489,
+      "line": 494,
       "name": "artifact",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 492,
+      "line": 497,
       "name": "module-coff-link",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 495,
+      "line": 500,
       "name": "pe-coff-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 498,
+      "line": 503,
       "name": "com-winrt-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 501,
+      "line": 506,
       "name": "contract-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 504,
+      "line": 509,
       "name": "workflow",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 508,
+      "line": 513,
       "name": "lsp",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 513,
+      "line": 518,
       "name": "check",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 534,
+      "line": 539,
       "name": "run",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 550,
+      "line": 555,
       "name": "build",
       "source": "compiler/selfhost/source/main_driver.p"
     }
   ],
   "observed_usage": [
+    "openc                                Explorer: editor; terminal/redirected: help",
     "openc --native-audit PROJECT REPORT.json",
     "openc --open FILE.p",
     "openc --windows-pe32-runtime SOURCE.p OUTPUT.exe (console|windows) REPORT.json",
     "openc --windows-winmd-project Windows.Win32.winmd OUTPUT_DIR MANIFEST.json",
     "openc --windows-x64-substrate REPORT.json",
     "openc [build --project=PROJECT --output=OUTPUT-EXE | validate --manifest=MANIFEST --output=REPORT | --emit-d | --bootstrap-emit-d | --emit-c | --bootstrap-emit-c] INPUT OUTPUT",
-    "openc [tui]                          terminal workbench",
     "openc artifact",
     "openc artifact --project=PROJECT --kind=(exe|cached-exe|coff-object|module-coff-set|dll|static-library|import-library) --output=FILE-OR-PREFIX [--module=MODULE (module-coff-set only, no linked-exe)] [--linked-exe=FILE (module-coff-set only)] [--cache-prefix=PREFIX (cached-exe or console module-coff-set with linked-exe)] [--source-partitions=(2|4|8|16|32) (cached-exe or linked module-coff-set)] [--subsystem=(console|windows)] [--manifest=FILE] [--resource=FILE] [--dll-name=NAME] [--report=REPORT.json] [--timings=TIMINGS.json] [--profile-type-queries] [--stable-coff-symbols] [--source-chunks=(1|2|4|auto)]",
     "openc artifact --project=PROJECT --kind=KIND --output=FILE [--subsystem=console|windows] [--manifest=FILE] [--resource=FILE] [--dll-name=NAME] [--report=REPORT.json]",
@@ -579,6 +726,7 @@
     "openc com-winrt-audit --root=ROOT --artifacts=DIR --output=REPORT.json",
     "openc contract-audit --root=ROOT --output=REPORT.json",
     "openc docs [TOPIC|--list|--search TEXT|--gui [TOPIC]|--examples|--open-example ID|--export-example ID DEST]",
+    "openc edit [--gui|--tui] [--new-window] [FILE.p]",
     "openc editor-audit",
     "openc editor-audit --root=ROOT --output=REPORT.json",
     "openc editor-package",
@@ -589,7 +737,7 @@
     "openc finalization-audit",
     "openc finalization-audit --root=ROOT --vsix-a=A.vsix --vsix-b=B.vsix --clean-profile=EVIDENCE.json --output=REPORT.json",
     "openc fmt (--check|--write) (--project=PROJECT|SOURCE.p) [--output=FORMAT-RECORD.json]",
-    "openc gui                            native graphical workbench",
+    "openc gui [--new-window] [FILE.p]",
     "openc hash FILE",
     "openc help",
     "openc info --project=PROJECT [--context|--sources|--modules|--limits|--dependencies|--target|--types] [--json] [--output=CONTEXT.json]",
@@ -614,6 +762,7 @@
     "openc target",
     "openc test (--manifest=TESTS.json|--project=PROJECT) [--list] [--filter=TEXT] [--jobs=N] [--target=TARGET] [--report=RESULT.json] [--no-run]",
     "openc test (--manifest=TESTS.json|--project=PROJECT) [--list] [--filter=TEXT] [--jobs=N] [--target=windows-x86_64-hosted] [--report=RESULT.json] [--no-run]",
+    "openc tui [FILE.p]                    terminal editor",
     "openc validate --manifest=MANIFEST --output=REPORT.json",
     "openc version",
     "openc workflow --root=ROOT --output=REPORT.json [--mode=daily|full]"
@@ -655,6 +804,7 @@
     "--native-build",
     "--native-build-trusted",
     "--native-check",
+    "--new-window",
     "--no-cache",
     "--no-run",
     "--object=",
@@ -693,6 +843,7 @@
     "--target=",
     "--template=",
     "--timings=",
+    "--tui",
     "--types",
     "--version",
     "--vsix-a=",
@@ -711,11 +862,11 @@
     },
     {
       "path": "compiler/selfhost/source/cli.p",
-      "tokens_sha256": "9852d6b1ecfaed2295ba108b57f6ad6c5a671b71d73139f88765066171617c4e"
+      "tokens_sha256": "b709e10bf495094a0736fa8e42f28bd7fc18e079b000eb107b094b5da5b4d0be"
     },
     {
       "path": "compiler/selfhost/source/cli_artifact.p",
-      "tokens_sha256": "e34e09595a8e66fcdaee66b981c736c3a859669615674822205707924df94110"
+      "tokens_sha256": "b180734020182adb65a5d014c08293856f6d331baf2e8bf44098909d7b406fec"
     },
     {
       "path": "compiler/selfhost/source/cli_audit.p",
@@ -879,7 +1030,7 @@
     },
     {
       "path": "compiler/selfhost/source/main_driver.p",
-      "tokens_sha256": "344fcf40505304b2e6f1c9a377d6bd3316952601c9d6c6f467d5d1581d05541a"
+      "tokens_sha256": "e3fd1454ec22d972cc1aa2b7739f4fefc7ad298a6a9a933a3b0b5e19b6063c1b"
     },
     {
       "path": "compiler/selfhost/source/sh28_driver.p",
@@ -903,11 +1054,11 @@
     },
     {
       "path": "compiler/selfhost/source/sh29_docs.p",
-      "tokens_sha256": "969b6732f2d0542fa345895604813e3f95d16d64b665042334770fab7bdb275d"
+      "tokens_sha256": "f085b94fb6724d3263ab63739b59be4236d57582d9f7bfdaa1964616504d84c5"
     },
     {
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "tokens_sha256": "c1fc6cada3e1d58097595a6df3aa874d75a6983b11f6962c13b1e60453689d34"
+      "tokens_sha256": "fd268912c13a7078755479b795428598f02abeffbedbf1ab669548f6eda68cce"
     }
   ],
   "schema": "openc.sh29.command_validation.v1"

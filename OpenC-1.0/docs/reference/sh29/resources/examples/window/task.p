@@ -14,11 +14,9 @@ external(c, "IsWindow") unsafe i32 is_window(usize window);
 external(c, "SetWindowTextW") unsafe i32 set_title(usize window, ptr const byte title);
 external(c, "GetWindowTextLengthW") unsafe i32 title_length(usize window);
 external(c, "ShowWindow") unsafe i32 show_window(usize window, i32 command);
-external(c, "PeekMessageW") unsafe i32 peek_message(ptr byte message, usize window, u32 first, u32 last, u32 remove);
+external(c, "GetMessageW") unsafe i32 get_message(ptr byte message, usize window, u32 first, u32 last);
 external(c, "TranslateMessage") unsafe i32 translate_message(ptr const byte message);
 external(c, "DispatchMessageW") unsafe isize dispatch_message(ptr const byte message);
-external(c, "GetTickCount64") u64 ticks();
-external(c, "Sleep") void sleep(u32 milliseconds);
 
 void close_window(usize handle) {
     unsafe { if is_window(handle) != 0 { destroy_window(handle); } }
@@ -44,7 +42,7 @@ i32 demonstrate_window(bool visible) {
     scope memory.bytes_destroy(message);
     memory.clear(message);
     unsafe {
-        // WS_OVERLAPPEDWINDOW without WS_VISIBLE: the default test is hidden.
+        // Create without WS_VISIBLE; show only for the interactive mode below.
         usize handle = create_window(0, class_name.data, title.data, 13565952,
             120, 120, 360, 120, 0, 0, 0, null);
         if handle == 0 { return 5; }
@@ -54,13 +52,14 @@ i32 demonstrate_window(bool visible) {
         if title_length(handle) != 10 { return 8; }
         if visible {
             show_window(handle, 4); // SW_SHOWNOACTIVATE; no focus/cursor changes.
-            u64 deadline = ticks() + 1200;
-            while ticks() < deadline && is_window(handle) != 0 {
-                while peek_message(message.data, 0, 0, 0, 1) != 0 {
-                    translate_message(message.data);
-                    dispatch_message(message.data);
-                }
-                sleep(5);
+            // Keep servicing the window until its Close button destroys it.
+            while is_window(handle) != 0 {
+                // Wait for input instead of spending evaluator steps polling.
+                i32 received = get_message(message.data, 0, 0, 0);
+                if received < 0 { return 11; }
+                if received == 0 { break; } // WM_QUIT
+                translate_message(message.data);
+                dispatch_message(message.data);
             }
         }
         if is_window(handle) != 0 {
@@ -71,8 +70,9 @@ i32 demonstrate_window(bool visible) {
     return 0;
 }
 
-bool visible = false;
-if process.argument_count() == 1 { visible = process.argument(0) == "--show"; }
+// Run/F5 opens a visible window. Only an explicit --hidden suppresses it.
+bool visible = true;
+if process.argument_count() == 1 && process.argument(0) == "--hidden" { visible = false; }
 i32 result = demonstrate_window(visible);
 io.print("window_result=");
 io.print(result);

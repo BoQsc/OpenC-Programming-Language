@@ -69,7 +69,6 @@ SH28 qualification (../docs/SH28_QUALIFICATION.md). Historical provider and
 bootstrap sources elsewhere in the repository are not the current .p module
 entry points.
 
-<!-- SH29-HOSTED-RECIPES -->
 
 Direct lookup and coverage
 

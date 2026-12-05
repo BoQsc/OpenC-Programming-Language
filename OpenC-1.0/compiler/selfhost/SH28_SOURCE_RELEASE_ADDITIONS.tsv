@@ -1,4 +1,4 @@
-openc.sh28.release_source_additions.v1	1	524
+openc.sh28.release_source_additions.v1	1	551
 compiler/selfhost/SH28_CONTENT_INTEGRATION.md
 compiler/selfhost/SH28_SHARED_CONSOLE_LAYOUT.md
 compiler/selfhost/SH28_SOURCE_RELEASE_ADDITIONS.tsv
@@ -249,6 +249,12 @@ compiler/selfhost/source/sh28_content_data_08.p
 compiler/selfhost/source/sh28_content_data_09.p
 compiler/selfhost/source/sh28_content_data_10.p
 compiler/selfhost/source/sh28_content_data_100.p
+compiler/selfhost/source/sh28_content_data_101.p
+compiler/selfhost/source/sh28_content_data_102.p
+compiler/selfhost/source/sh28_content_data_103.p
+compiler/selfhost/source/sh28_content_data_104.p
+compiler/selfhost/source/sh28_content_data_105.p
+compiler/selfhost/source/sh28_content_data_106.p
 compiler/selfhost/source/sh28_content_data_11.p
 compiler/selfhost/source/sh28_content_data_12.p
 compiler/selfhost/source/sh28_content_data_13.p
@@ -360,6 +366,8 @@ compiler/selfhost/source/sh28_eval_values.p
 compiler/selfhost/source/sh28_eval_windows.p
 compiler/selfhost/source/sh28_flow_initialization.p
 compiler/selfhost/source/sh28_gui.p
+compiler/selfhost/source/sh28_gui_instance.p
+compiler/selfhost/source/sh28_gui_tabs.p
 compiler/selfhost/source/sh28_gui_terminal.p
 compiler/selfhost/source/sh28_gui_window.p
 compiler/selfhost/source/sh28_hosted_backend.p
@@ -390,6 +398,25 @@ compiler/selfhost/source/sh28_worker.p
 compiler/selfhost/source/sh29_docs.p
 compiler/selfhost/source/sh29_docs_gui.p
 compiler/selfhost/source/sh29_reference_data.p
+compiler/selfhost/source/sh31_design.p
+compiler/selfhost/source/sh31_editor.p
+compiler/selfhost/source/sh31_events.p
+compiler/selfhost/source/sh31_icon_data.p
+compiler/selfhost/source/sh31_icons.p
+compiler/selfhost/source/sh31_layout.p
+compiler/selfhost/source/sh31_panels.p
+compiler/selfhost/source/sh31_project.p
+compiler/selfhost/source/sh31_scrollbars.p
+compiler/selfhost/source/sh31_settings.p
+compiler/selfhost/source/sh31_tabs.p
+compiler/selfhost/source/sh31_window.p
+compiler/selfhost/source/sh32_reference.p
+compiler/selfhost/source/sh32_reference_instance.p
+compiler/selfhost/source/sh32_reference_render.p
+compiler/selfhost/source/sh32_reference_window.p
+compiler/selfhost/source/sh33_console.p
+compiler/selfhost/source/sh34_presentation.p
+compiler/selfhost/source/sh34_reference_cache.p
 compiler/selfhost/source/winmd_metadata.p
 compiler/selfhost/source/winmd_projection.p
 compiler/selfhost/source/winmd_projection_layout.p

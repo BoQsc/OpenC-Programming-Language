@@ -91,7 +91,9 @@ def validate_standard_authority() -> dict:
     return result
 
 
-def main() -> int:
+def main(milestone="SH-29") -> int:
+    if milestone not in ("SH-29", "SH-30"):
+        raise ValueError("unsupported qualification milestone")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--freeze-source", action="store_true")
     parser.add_argument("--compiler", type=Path)
@@ -103,13 +105,13 @@ def main() -> int:
     output.mkdir(parents=True, exist_ok=False)
     if args.freeze_source:
         write(output / "source-freeze.json", source_inventory(ROOT))
-        print("SH-29 authored and generated inputs frozen")
+        print(milestone+" authored and generated inputs frozen")
         return 0
     if not all((args.compiler, args.bootstrap_report, args.source_freeze)):
         parser.error("qualification requires --compiler, --bootstrap-report and --source-freeze")
     compiler = args.compiler.resolve(strict=True)
     digest = sha(compiler)
-    report = {"schema": "openc.sh29.final_qualification.v1", "status": "FAIL",
+    report = {"schema": "openc."+milestone.lower().replace("-", "")+".final_qualification.v1", "milestone":milestone,"status": "FAIL",
               "candidate": str(compiler), "sha256": digest, "checks": [],
               "publication_performed": False, "hosted_execution_claimed": False}
     report_path = output / "final-matrix.json"
@@ -143,16 +145,57 @@ def main() -> int:
         gate("generated-reference", ROOT / "scripts/refresh_reference.py", "--check")
         gate("reference-links", ROOT / "scripts/check_reference_docs.py")
         gate("generation-negative-probes", ROOT / "scripts/test_sh29_reference_generation.py")
+        if milestone == "SH-30":
+            gate("learning-generation-negative-probes", ROOT / "scripts/test_sh30_reference_generation.py")
+            gate("gui-harness-regressions", HERE / "test_sh30_gui_harness.py")
         gate("source-registration", HERE / "register_sh29_sources.py", "--check")
         gate("source-inventory", HERE / "verify_sh28_source_inventory.py", "--require-plan")
         gate("offline-reference-examples", HERE / "verify_sh29_reference.py", "--executable", compiler,
              "--output", output / "reference", "--offline", timeout=900)
+        if milestone == "SH-30":
+            gate("shared-example-execution", HERE / "verify_sh30_examples.py", "--executable", compiler,
+                 "--example-report", output / "reference/reference.json", "--output", output / "shared-examples")
         gate("reference-gui", HERE / "verify_sh29_gui.py", "--executable", compiler,
              "--output", output / "gui", "--offline", timeout=300)
+        if milestone == "SH-30":
+            gate("learning-navigation", HERE / "verify_sh30_navigation.py", "--executable", compiler,
+                 "--output", output / "navigation", "--offline", timeout=300)
         gate("workbench-regressions", HERE / "verify_sh28_workbench_ci.py", "--executable", compiler,
              "--output", output / "workbench", timeout=600)
         gate("first-run-gui", HERE / "verify_sh28_gui_ux.py", "--executable", compiler,
              "--output", output / "first-run", timeout=180)
+        gate("design-v1-ui", HERE / "verify_sh31_ui.py", "--executable", compiler,
+             "--output", output / "design-v1", timeout=180)
+        gate("design-v1-repaint", HERE / "verify_sh31_repaint.py", "--executable", compiler,
+             "--output", output / "repaint", timeout=180)
+        gate("design-v1-scroll", HERE / "verify_sh31_scroll.py", "--executable", compiler,
+             "--output", output / "scroll", timeout=180)
+        gate("editor-commands", HERE / "verify_sh31_commands.py", "--executable", compiler,
+             "--output", output / "commands", timeout=180)
+        gate("tab-files-project-drag", HERE / "verify_sh31_tab_files.py", "--executable", compiler,
+             "--output", output / "tab-files", timeout=180)
+        gate("button-tooltips", HERE / "verify_sh31_tooltips.py", "--executable", compiler,
+             "--output", output / "tooltips", timeout=180)
+        gate("night-mode", HERE / "verify_sh31_night.py", "--executable", compiler,
+             "--output", output / "night-mode", timeout=180)
+        gate("night-mode-chrome", HERE / "verify_sh31_night_chrome.py", "--executable", compiler,
+             "--output", output / "night-chrome", timeout=180)
+        gate("night-mode-lifecycle", HERE / "verify_sh31_night_lifecycle.py", "--executable", compiler,
+             "--output", output / "night-lifecycle", timeout=180)
+        gate("large-document-typing", HERE / "verify_sh31_typing.py", "--executable", compiler,
+             "--output", output / "typing", timeout=300)
+        gate("reference-design", HERE / "verify_sh32_reference.py", "--executable", compiler,
+             "--output", output / "reference-design", timeout=180)
+        gate("reference-single-instance", HERE / "verify_sh32_reference_instance.py", "--executable", compiler,
+             "--output", output / "reference-single-instance", timeout=180)
+        gate("console-interactive-session", HERE / "verify_sh33_console.py", "--executable", compiler,
+             "--output", output / "console-interactive-session", timeout=180)
+        gate("ui-responsiveness", HERE / "verify_sh34_ui_responsiveness.py", "--executable", compiler,
+             "--output", output / "ui-responsiveness", timeout=180)
+        gate("first-visible-startup", HERE / "verify_sh34_startup.py", "--executable", compiler,
+             "--output", output / "first-visible-startup", timeout=180)
+        gate("full-launch", HERE / "verify_sh35_launch.py", "--executable", compiler,
+             "--output", output / "full-launch", timeout=300)
         gate("windows-integration", HERE / "verify_sh28_windows_integration.py", "--executable", compiler,
              "--output", output / "windows", timeout=300)
         if source_inventory(ROOT)["fingerprint"] != frozen["fingerprint"]:

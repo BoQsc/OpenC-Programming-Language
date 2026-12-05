@@ -19,7 +19,7 @@
       "eval",
       "{UTF-8 contents of source, stripped final LF}"
     ],
-    "windows_process_policy": "CREATE_NO_WINDOW for compiler/console processes; UI case creates a hidden owned HWND and destroys it normally; do not terminate and count as success"
+    "windows_process_policy": "CREATE_NO_WINDOW for compiler/console processes; UI case passes --hidden explicitly and destroys its owned HWND normally; hosted GUI checks run the visible default and close it normally; do not terminate and count as success"
   },
   "examples": [
     {
@@ -49,6 +49,76 @@
       "resource_files": [
         "main.p",
         "openc.project.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "input",
+      "title": "Ask for a name in Console",
+      "source": "task.p",
+      "mode": "script",
+      "cases": [
+        {
+          "id": "unicode-name",
+          "args": [],
+          "stdin": "Ada 世界🙂\n",
+          "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "empty-answer",
+          "args": [],
+          "stdin": "\n",
+          "expected_stdout": "What is your name? Hello, stranger!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "crlf-answer",
+          "args": [],
+          "stdin": "Ada\r\n",
+          "expected_stdout": "What is your name? Hello, Ada!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "end-of-input",
+          "args": [],
+          "stdin": "",
+          "expected_stdout": "What is your name? No input received.\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "final-line",
+          "args": [],
+          "stdin": "Ada",
+          "expected_stdout": "What is your name? Hello, Ada!\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        },
+        {
+          "id": "too-long",
+          "args": [],
+          "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+          "expected_stdout": "What is your name? Input is too long.\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "directory": "input",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "subsystem": "console",
+      "run_timeout_seconds": 10,
+      "args": [],
+      "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "resource_files": [
+        "task.p",
         "README.md"
       ]
     },
@@ -443,14 +513,16 @@
     },
     {
       "id": "window",
-      "title": "A bounded Windows UI lifetime in script mode",
+      "title": "Open a Windows GUI until you close it",
       "source": "task.p",
       "mode": "script",
       "subsystem": "window",
       "cases": [
         {
           "id": "hidden-window",
-          "args": [],
+          "args": [
+            "--hidden"
+          ],
           "expected_stdout": "window_result=0\n",
           "expected_stderr": "",
           "expected_exit": 0
@@ -461,7 +533,9 @@
       "project": null,
       "target": "windows-x86_64",
       "run_timeout_seconds": 5,
-      "args": [],
+      "args": [
+        "--hidden"
+      ],
       "expected_stdout": "window_result=0\n",
       "expected_stderr": "",
       "expected_exit": 0,

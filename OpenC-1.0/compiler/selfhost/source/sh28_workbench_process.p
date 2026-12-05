@@ -76,6 +76,9 @@ unsafe bool sh28_pipe(ref Sh28Host h, bool input, ref usize parent, ref usize ch
     sh28_os(h, 12, cast(usize, parent), 0, 0, 0, 0, 0); return true;
 }
 unsafe bool sh28_child_start(ref Sh28Host h, ref Sh28Child child, text command, bool terminal, usize cols, usize rows) {
+    return sh28_child_start_environment(h, child, command, terminal, cols, rows, 0);
+}
+unsafe bool sh28_child_start_environment(ref Sh28Host h, ref Sh28Child child, text command, bool terminal, usize cols, usize rows, usize environment) {
     sh28_child_close(h, child); child.failed = false; child.eof = false; child.cancelled = false; child.exit_seen = 0;
     if child.control_thread != 0 { child.failed = true; return false; }
     ptr byte setup = memory.alloc(1024); scope memory.free(setup); sh28_workbench_zero(setup, 1024);
@@ -114,9 +117,10 @@ unsafe bool sh28_child_start(ref Sh28Host h, ref Sh28Child child, text command, 
         flags = flags | 134217728; inherit = 1; sh28_u32(setup, 380, 256);
         memory.store_usize(setup + 320 + 80, child_in); memory.store_usize(setup + 320 + 88, child_out); memory.store_usize(setup + 320 + 96, child_out);
     }
+    if environment != 0 { flags = flags | 1024; }
     Sh28Bytes wide_command = sh28_wide(command);
     if okay {
-        okay = sh28_os12(h, 13, 0, sh28_address(wide_command.data), 0, 0, inherit, flags, 0, 0, sh28_address(setup + 320), sh28_address(setup + 448), 0, 0) != 0;
+        okay = sh28_os12(h, 13, 0, sh28_address(wide_command.data), 0, 0, inherit, flags, environment, 0, sh28_address(setup + 320), sh28_address(setup + 448), 0, 0) != 0;
     }
     sh28_free(wide_command);
     if initialized { sh28_os(h, 16, sh28_address(attributes), 0, 0, 0, 0, 0); }
@@ -132,6 +136,74 @@ unsafe bool sh28_child_start(ref Sh28Host h, ref Sh28Child child, text command, 
     child.running = true; child.exit_code = 259;
     if terminal { sh28_terminal_control_start(h, child); }
     return true;
+}
+unsafe i32 sh28_snippet_environment_order(ptr byte entry) {
+    text prefix = "OPENC_INTERNAL_SNIPPET_";
+    usize index = 0;
+    while index < text.byte_length(prefix) {
+        usize value = sh28_read16(entry, index * 2);
+        if value >= 97 && value <= 122 { value = value - 32; }
+        usize expected = cast(usize, sh28_byte(prefix, index));
+        if value < expected { return -1; }
+        if value > expected { return 1; }
+        index = index + 1;
+    }
+    return 0;
+}
+unsafe void sh28_snippet_environment_value(ref Sh28Bytes environment, text name, text value) {
+    Sh28Bytes entry = sh28_bytes(text.byte_length(name) + text.byte_length(value) + 2);
+    sh28_put(entry, name); sh28_put(entry, "="); sh28_put(entry, value);
+    Sh28Bytes wide = sh28_wide(sh28_view(entry)); sh28_free(entry);
+    if !wide.ok { environment.ok = false; }
+    usize index = 0;
+    while index < wide.length { sh28_octet(environment, cast(u8, *(wide.data + index))); index = index + 1; }
+    sh28_free(wide);
+}
+unsafe bool sh28_snippet_start(ref Sh28Host h, ref Sh28Child child, text source, usize cols, usize rows) {
+    sh28_host_bind(h, 212, "kernel32.dll", "GetEnvironmentStringsW");
+    sh28_host_bind(h, 213, "kernel32.dll", "FreeEnvironmentStringsW");
+    sh28_host_bind(h, 214, "kernel32.dll", "GetSystemDirectoryW");
+    ptr byte inherited = sh28_pointer(sh28_os(h, 212, 0, 0, 0, 0, 0, 0));
+    if inherited == null { return false; }
+    Sh28Bytes environment = sh28_bytes(262144);
+    usize offset = 0; bool inserted = false;
+    while offset < 262140 && sh28_read16(inherited, offset) != 0 {
+        usize start = offset;
+        while offset < 262140 && sh28_read16(inherited, offset) != 0 { offset = offset + 2; }
+        if offset >= 262140 { environment.ok = false; break; }
+        offset = offset + 2;
+        i32 order = sh28_snippet_environment_order(inherited + start);
+        if !inserted && order > 0 {
+            sh28_snippet_environment_value(environment, "OPENC_INTERNAL_SNIPPET_EXE", process.executable_path());
+            sh28_snippet_environment_value(environment, "OPENC_INTERNAL_SNIPPET_FILE", source);
+            inserted = true;
+        }
+        if order != 0 {
+            while start < offset { sh28_octet(environment, cast(u8, *(inherited + start))); start = start + 1; }
+        }
+    }
+    if offset >= 262140 { environment.ok = false; }
+    sh28_os(h, 213, sh28_address(inherited), 0, 0, 0, 0, 0);
+    if !inserted {
+        sh28_snippet_environment_value(environment, "OPENC_INTERNAL_SNIPPET_EXE", process.executable_path());
+        sh28_snippet_environment_value(environment, "OPENC_INTERNAL_SNIPPET_FILE", source);
+    }
+    sh28_octet(environment, 0); sh28_octet(environment, 0);
+    ptr byte system = memory.alloc(65536);
+    if system == null { sh28_free(environment); return false; }
+    usize units = sh28_os(h, 214, sh28_address(system), 32768, 0, 0, 0, 0);
+    Sh28Bytes broker = sh28_bytes(131072);
+    if units == 0 || units >= 32768 { broker.ok = false; }
+    else { sh28_from_wide(broker, system, units); sh28_put(broker, "\\cmd.exe"); }
+    memory.free(system);
+    Sh28Bytes command = sh28_bytes(131072); sh28_quote(command, sh28_view(broker));
+    sh28_put(command, " /d /q /v:off /s /c \"\"%OPENC_INTERNAL_SNIPPET_EXE%\" --sh28-run-snippet \"%OPENC_INTERNAL_SNIPPET_FILE%\"\"");
+    bool started = false;
+    if environment.ok && broker.ok && command.ok {
+        started = sh28_child_start_environment(h, child, sh28_view(command), true, cols, rows, sh28_address(environment.data));
+    }
+    sh28_free(command); sh28_free(broker); sh28_free(environment);
+    return started;
 }
 unsafe bool sh28_child_input(ref Sh28Child child, text input) {
     if !child.running || child.input == 0 { return false; }

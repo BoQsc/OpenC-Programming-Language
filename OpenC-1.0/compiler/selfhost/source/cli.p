@@ -79,8 +79,10 @@ void cli_print_help() {
     io.println("OpenC compiler and workbench");
     io.println("");
     io.println("usage:");
-    io.println("  openc [tui]                          terminal workbench");
-    io.println("  openc gui                            native graphical workbench");
+    io.println("  openc                                Explorer: editor; terminal/redirected: help");
+    io.println("  openc edit [--gui|--tui] [--new-window] [FILE.p]");
+    io.println("  openc tui [FILE.p]                    terminal editor");
+    io.println("  openc gui [--new-window] [FILE.p]");
     io.println("  openc repl                           persistent plain prompt");
     io.println("  openc eval EXPRESSION                 evaluate once");
     io.println("  openc script FILE.p [-- ARGS...]       execute a script");
@@ -127,6 +129,14 @@ void cli_print_version() {
     io.print("OpenC ");
     io.println(cli_version());
     io.println("compiler: OpenC self-hosted native");
+    unsafe {
+        DBuffer identity = d_buffer_create(65);
+        if module_cache_compiler_file_hash(process.executable_path(), identity) {
+            io.print("build-sha256: "); io.println(d_buffer_text(identity));
+        } else { io.println("build-sha256: unavailable"); }
+        io.print("executable: "); io.println(process.executable_path());
+        d_buffer_destroy(identity);
+    }
 }
 
 void cli_print_target() {

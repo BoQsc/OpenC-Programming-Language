@@ -55,6 +55,69 @@ Never reuse an old output/report as evidence that the current invocation passed.
 
 Create, build, check and run
 
+Explicit editor startup
+
+
+openc
+openc edit [--gui|--tui] [--new-window] [FILE.p]
+openc gui [--new-window] [FILE.p]
+openc tui [FILE.p]
+
+
+With no arguments, an Explorer-style launch opens or reuses the GUI editor without
+allocating a console. An existing terminal or redirected
+input/output selects the versioned program header and help, not an editor.
+openc --help always requests help regardless of launch context.
+edit selects the GUI editor by default; --tui selects the terminal editor
+and requires interactive input/output. --gui explicitly selects GUI mode.
+--new-window is GUI-only. Repeated mode flags, unknown options and multiple
+source paths are usage errors (64). Source paths containing spaces must be
+quoted. Opening a file edits it without executing it. gui and tui remain
+explicit compatibility commands; a bare source path no longer launches an editor.
+Windows file associations use openc --open FILE.p and retain editor-tab reuse.
+The GUI's title identifies OpenC Editor and the exact binary build ID.
+
+Windows shell waiting
+
+The current single executable uses the Windows GUI subsystem to avoid automatic
+console windows when opening the editor or a .p file. CLI commands attach to an
+existing parent console when needed and preserve valid redirected handles; they
+do not allocate a new console. Interactive CMD/PowerShell do not automatically
+wait for GUI-subsystem applications. Do not rely on a bare interactive invocation
+for sequencing or its immediately observed exit code.
+
+In interactive CMD, wait explicitly:
+
+
+start "" /wait "C:\Tools\openc.exe" eval "6 * 7"
+echo %errorlevel%
+
+
+CMD command scripts (.cmd/.bat) wait for GUI applications automatically.
+In PowerShell, use a pipeline (also when inspecting $LASTEXITCODE):
+
+
+& .\openc.exe eval "6 * 7" | Out-Host
+$LASTEXITCODE
+$answer = & .\openc.exe eval "6 * 7" | Out-String
+
+
+For Unicode native output in Windows PowerShell 5.1 pipelines, set
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) before the
+pipeline; its legacy default code page otherwise misdecodes UTF-8 bytes.
+
+Automation should wait on the process and capture its standard streams, for
+example Python subprocess.run. Unicode text, redirected input/output/error and
+the process exit status remain available. Explicit gui/edit --gui commands
+from an existing terminal retain that terminal; console-free launches stay
+console-free. This Windows 10-compatible choice prioritizes flash-free single-EXE
+desktop launch over implicit interactive-shell waiting.
+
+Project manifests may specify top-level "subsystem": "windows" for graphical
+executables or "subsystem": "console" (the default for ordinary projects).
+The self-hosted workbench project selects windows; native cold and cached builds
+honor this option. It selects a PE subsystem, not an event loop or GUI framework.
+
 Create a project
 
 
@@ -402,10 +465,11 @@ is a graphical open, not source execution. These opening/association forms
 are local-preview additions; consult the release boundary before relying on
 them in the public 1.1.0 binary.
 
-In the local preview, launching with no arguments from Explorer opens the GUI;
-an existing terminal selects TUI; redirected startup prints ordinary CLI help.
+In the local preview, launching with no arguments from Explorer opens or reuses
+the GUI; an existing terminal or redirected startup prints ordinary CLI help.
 The released 1.1.0 startup is described separately in the workbench guide.
-Opening another source creates another editor and preserves other unsaved work.
+Opening another source creates a tab in the existing editor and preserves other
+unsaved work. Use edit --new-window FILE.p to request a separate editor window.
 
 associate registers the current executable for this user's .p files.
 --default additionally opens Windows Default Apps; registration is not a claim
@@ -417,11 +481,16 @@ file in its containing folder; Copy Path supplies the full path. The exact
 behavior and shortcuts are in Windows integration [[workbench]].
 
 The workbench's F1/help, file operations, F2 pane switch, F3 find, F4 diagnostic,
-F5 run, F6 evaluate, F7 build and F8 cancel are interface actions, not additional
+F5 run, F7 build and F8 cancel are interface actions, not additional
 CLI flags. Workbench commands such as :open, :write, :browse, :newproject,
 :build, :run, :cancel, :eof and :history operate on the owned interface
 state. :eof closes program input; cancellation ends only owned processes.
 Use the complete interaction table [[workbench]] for bindings.
+In the graphical editor, F6 or Ctrl+R opens the optional Interactive Session;
+it does not evaluate the whole document. Tools and the source context menu
+provide explicit selection evaluation and session reset. Console combines
+compiler messages, program output and live program input, without a separate
+Output/Program tab choice. The TUI retains its F6 source-evaluation action.
 
 Language server and editor deployment
 
@@ -480,7 +549,7 @@ Artifact options:
 
 | Option | Meaning and combination rules |
 | --- | --- |
-| --subsystem=console|windows | Select console or graphical PE subsystem; console is default. Cached output must be console. A graphical subsystem does not supply an application event loop. |
+| --subsystem=console|windows | Select console or graphical PE subsystem; console is default. Native cached-exe supports both; module-coff-set remains console-only. A graphical subsystem does not supply an application event loop. |
 | --manifest=FILE | Embed the application manifest bytes as resource type 24, ID 1, language 1033, code page UTF-8; rejected for object/archive/module-set kinds. |
 | --resource=FILE | Embed the file's raw bytes as RCDATA (type 10), ID 1, language 1033; this is not an .rc compiler or general .res importer. Rejected for object/archive/module-set kinds. |
 | --dll-name=NAME | DLL identity for DLL/import-library generation. |

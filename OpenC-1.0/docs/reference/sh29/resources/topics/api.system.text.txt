@@ -54,7 +54,6 @@ use the checked public conversion APIs here for the documented module boundary.
 This page describes the checked-in API and its contracts; it is not an
 execution-verification claim for every call or provider.
 
-<!-- SH29-HOSTED-CONTRACTS -->
 
 Direct API lookup
 

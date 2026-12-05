@@ -103,7 +103,8 @@ def main() -> int:
         assert fresh_exe.read_bytes() == warm_exe.read_bytes()
         version = subprocess.run([str(warm_exe), "--version"], cwd=root,
                                  capture_output=True, text=True, timeout=10)
-        assert (version.returncode, version.stdout, version.stderr) == (0, VERSION, "")
+        expected_version = VERSION + "build-sha256: " + digest(warm_exe) + "\nexecutable: " + str(warm_exe) + "\n"
+        assert (version.returncode, version.stdout, version.stderr) == (0, expected_version, "")
 
         # Authentication is not permission to trust malformed COFF metadata.
         forged = bytearray(raw)

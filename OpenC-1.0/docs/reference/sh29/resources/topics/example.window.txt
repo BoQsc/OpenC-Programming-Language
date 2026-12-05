@@ -1,25 +1,40 @@
-A bounded Windows UI lifetime in script mode
-============================================
+Open a Windows GUI until you close it
+=====================================
 Source: docs/sh29_examples/window/README.md
 
-A bounded Windows UI lifetime in script mode
+Open a Windows GUI until you close it
+
+In Reference, open example.window, choose Open example, then Run (F5)
+in the example's tab. A separate small window titled Ready 世界🙂 opens.
+It stays open until you choose its Close (X) button. The editor remains
+in its running state while the window is open; Stop (F8) cancels the run.
+Opening the example alone does not execute it.
 
 
 openc script task.p
-openc script task.p -- --show
+openc script task.p -- --hidden
 
 
-Both print window_result=0 and exit normally on success. The default creates
-an actual hidden HWND of the system STATIC class, updates its Unicode text,
-checks the UTF-16 title length, destroys the window and verifies that the HWND
-is no longer valid. No clicking, foreground activation, cursor movement,
-registry or clipboard changes are involved. A nonzero printed result identifies
+The first command opens the same visible window and waits until you close it;
+there is no automatic close timer. The explicit --hidden command is for
+automated tests: it creates a hidden HWND, checks and destroys it, and exits
+without user interaction. --show remains compatible with the visible default.
+
+Both print window_result=0 and exit normally on success. The example uses
+the system STATIC class, updates its Unicode title, checks its UTF-16 length,
+and verifies that the HWND is invalid after normal destruction. The visible
+window is shown without foreground activation or cursor movement. No registry
+or clipboard changes are involved. The message loop waits for input instead of
+polling, so an idle window does not consume evaluator steps repeatedly.
+It handles message errors and quit messages explicitly. A nonzero printed result identifies
 an internal failed step; the exact-output test fails even if the script command
 itself exits 0.
 
-The optional --show command shows the small window without activation, pumps
-messages for at most 1.2 seconds and closes it. Closing it yourself sooner is
-also safe. Unattended qualification uses only the hidden default.
+Unattended example execution passes --hidden explicitly. The hosted GUI
+workflow also exercises Reference → Open example → Run/F5, verifies the visible
+window survives beyond the old 1.2-second limit, closes it normally, and checks
+successful output and rerunning. Tests that require visible windows run on the
+disposable hosted desktop rather than the current computer user's desktop.
 
 This is a Windows x64 script-evaluator FFI example, not a claim that arbitrary
 Win32 externals are supported by the native linker. The evaluator's current
@@ -31,7 +46,7 @@ function-pointer callback is not required: the system class supplies one.
 
 The raw declarations are limited to the used Win32 signatures. Consult
 CreateWindowExW (https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-createwindowexw)
-and PeekMessageW (https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-peekmessagew)
+and GetMessageW (https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmessagew)
 before changing styles, parameter widths or message storage. A raw pointer's
 validity remains the caller's responsibility inside unsafe.
 
@@ -43,7 +58,9 @@ Expected results (source-authored, not an execution claim):
 [
   {
     "id": "hidden-window",
-    "args": [],
+    "args": [
+      "--hidden"
+    ],
     "expected_stdout": "window_result=0\n",
     "expected_stderr": "",
     "expected_exit": 0

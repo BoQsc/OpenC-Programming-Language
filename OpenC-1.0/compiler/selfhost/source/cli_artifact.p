@@ -189,7 +189,7 @@ unsafe i32 cli_artifact_command() {
             (options.kind == native_artifact_module_coff_set() &&
                 text.byte_length(options.linked_output_path) == 0) ||
             text.byte_length(options.cache_prefix) > 4096 || module_explicit ||
-            options.subsystem != pe32_subsystem_windows_console()) {
+            (options.kind == native_artifact_module_coff_set() && options.subsystem != pe32_subsystem_windows_console())) {
         valid = false;
     }
     if options.source_partitions != 0 &&
@@ -203,8 +203,7 @@ unsafe i32 cli_artifact_command() {
     if options.kind == native_artifact_cached_executable() &&
         (text.byte_length(options.cache_prefix) == 0 ||
          text.byte_length(options.manifest_path) != 0 ||
-         text.byte_length(options.resource_path) != 0 ||
-         options.subsystem != pe32_subsystem_windows_console()) { valid = false; }
+         text.byte_length(options.resource_path) != 0) { valid = false; }
     if !valid {
         io.error("usage: openc artifact --project=PROJECT --kind=(exe|cached-exe|coff-object|module-coff-set|dll|static-library|import-library) --output=FILE-OR-PREFIX [--module=MODULE (module-coff-set only, no linked-exe)] [--linked-exe=FILE (module-coff-set only)] [--cache-prefix=PREFIX (cached-exe or console module-coff-set with linked-exe)] [--source-partitions=(2|4|8|16|32) (cached-exe or linked module-coff-set)] [--subsystem=(console|windows)] [--manifest=FILE] [--resource=FILE] [--dll-name=NAME] [--report=REPORT.json] [--timings=TIMINGS.json] [--profile-type-queries] [--stable-coff-symbols] [--source-chunks=(1|2|4|auto)]\n");
         return 64;

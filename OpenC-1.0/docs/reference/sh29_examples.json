@@ -57,6 +57,95 @@
       "virtual_entry": "@openc/docs/examples/hello/main.p"
     },
     {
+      "args": [],
+      "cases": [
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
+          "id": "unicode-name",
+          "stdin": "Ada 世界🙂\n"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Hello, stranger!\n",
+          "id": "empty-answer",
+          "stdin": "\n"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Hello, Ada!\n",
+          "id": "crlf-answer",
+          "stdin": "Ada\r\n"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? No input received.\n",
+          "id": "end-of-input",
+          "stdin": ""
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Hello, Ada!\n",
+          "id": "final-line",
+          "stdin": "Ada"
+        },
+        {
+          "args": [],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "What is your name? Input is too long.\n",
+          "id": "too-long",
+          "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+        }
+      ],
+      "directory": "input",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
+      "files": [
+        {
+          "decoded_bytes": 4433,
+          "origin": "docs/sh29_examples/input/task.p",
+          "relative_path": "task.p",
+          "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f",
+          "virtual_path": "@openc/docs/examples/input/task.p"
+        },
+        {
+          "decoded_bytes": 1704,
+          "origin": "docs/sh29_examples/input/README.md",
+          "relative_path": "README.md",
+          "sha256": "93d7b7042b7bd251b9142c5c73914f1d6f5d7c8941d861e983b95e8966df3235",
+          "virtual_path": "@openc/docs/examples/input/README.md"
+        }
+      ],
+      "id": "input",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 10,
+      "source": "task.p",
+      "subsystem": "console",
+      "target": "windows-x86_64",
+      "title": "Ask for a name in Console",
+      "virtual_entry": "@openc/docs/examples/input/task.p"
+    },
+    {
       "args": [
         "Ada 世界🙂"
       ],
@@ -339,10 +428,10 @@
           "virtual_path": "@openc/docs/examples/report/input.txt"
         },
         {
-          "decoded_bytes": 1592,
+          "decoded_bytes": 1587,
           "origin": "docs/sh29_examples/report/main.p",
           "relative_path": "main.p",
-          "sha256": "6cb7bbcfab24db032d786aaccafd30d3239236f9abf172e513711c2729b95121",
+          "sha256": "2f6fb597efaa5623edb2e7be68d64db97592f4f4caf9498f5a157565e0d5ece8",
           "virtual_path": "@openc/docs/examples/report/main.p"
         },
         {
@@ -458,10 +547,10 @@
       "expected_stdout": "committed; handle closed\n",
       "files": [
         {
-          "decoded_bytes": 1448,
+          "decoded_bytes": 1443,
           "origin": "docs/sh29_examples/cleanup/main.p",
           "relative_path": "main.p",
-          "sha256": "d34447a169e2b0c19ccee1fae1af402b98661d5ffbcdf01e5ecf02bcb3c2dfc1",
+          "sha256": "6e170b8d101c7ca72d9c2ebdcaf14be50037785d4be816d1362f130e6b593655",
           "virtual_path": "@openc/docs/examples/cleanup/main.p"
         },
         {
@@ -602,10 +691,14 @@
       "virtual_entry": "@openc/docs/examples/eval/expression.p"
     },
     {
-      "args": [],
+      "args": [
+        "--hidden"
+      ],
       "cases": [
         {
-          "args": [],
+          "args": [
+            "--hidden"
+          ],
           "expected_exit": 0,
           "expected_stderr": "",
           "expected_stdout": "window_result=0\n",
@@ -621,17 +714,17 @@
       "expected_stdout": "window_result=0\n",
       "files": [
         {
-          "decoded_bytes": 3537,
+          "decoded_bytes": 3655,
           "origin": "docs/sh29_examples/window/task.p",
           "relative_path": "task.p",
-          "sha256": "aa788366dc0884bb83d3e0fffc69f4165a9e3b3c69c587b71f432dc2940cbfb6",
+          "sha256": "5d4946ac82eb7a72845a15780b43dc43768c1b6c55dd785bb8a60f4e58a5a2e7",
           "virtual_path": "@openc/docs/examples/window/task.p"
         },
         {
-          "decoded_bytes": 1788,
+          "decoded_bytes": 2787,
           "origin": "docs/sh29_examples/window/README.md",
           "relative_path": "README.md",
-          "sha256": "8b6a9918c0b388ba7616bd152e6b8446992c60cb27b77324d18e490504bb30b7",
+          "sha256": "4c1bb57d2fc3ec6d03a9c56925bc1bcaaab2f747b545786a20c56e6523521be4",
           "virtual_path": "@openc/docs/examples/window/README.md"
         }
       ],
@@ -646,7 +739,7 @@
       "source": "task.p",
       "subsystem": "window",
       "target": "windows-x86_64",
-      "title": "A bounded Windows UI lifetime in script mode",
+      "title": "Open a Windows GUI until you close it",
       "virtual_entry": "@openc/docs/examples/window/task.p"
     }
   ],

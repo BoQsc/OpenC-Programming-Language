@@ -2,9 +2,11 @@
 import system.io;
 
 void sh29_print_reference_help() {
-    io.println("OpenC compiler and workbench");
+    io.println("OpenC 1.1.0 - compiler, scripting and editor");
     io.println("");
     io.println("Usage: openc COMMAND [arguments]");
+    io.println("No arguments: Explorer opens the editor; terminal or redirected streams show help.");
+    io.println("Windows CLI: use a pipeline, command script, or explicit shell waiting; see openc docs tooling.");
     io.println("");
     io.println("  openc --native-audit PROJECT REPORT.json");
     io.println("  openc --open FILE.p");
@@ -24,6 +26,7 @@ void sh29_print_reference_help() {
     io.println("  openc com-winrt-audit --root=ROOT --artifacts=DIR --output=REPORT.json");
     io.println("  openc contract-audit --root=ROOT --output=REPORT.json");
     io.println("  openc docs [TOPIC|--list|--search TEXT|--gui [TOPIC]|--examples|--open-example ID|--export-example ID DEST]");
+    io.println("  openc edit [--gui|--tui] [--new-window] [FILE.p]");
     io.println("  openc editor-audit");
     io.println("  openc editor-audit --root=ROOT --output=REPORT.json");
     io.println("  openc editor-package");
@@ -34,7 +37,7 @@ void sh29_print_reference_help() {
     io.println("  openc finalization-audit");
     io.println("  openc finalization-audit --root=ROOT --vsix-a=A.vsix --vsix-b=B.vsix --clean-profile=EVIDENCE.json --output=REPORT.json");
     io.println("  openc fmt (--check|--write) (--project=PROJECT|SOURCE.p) [--output=FORMAT-RECORD.json]");
-    io.println("  openc gui                            native graphical workbench");
+    io.println("  openc gui [--new-window] [FILE.p]");
     io.println("  openc hash FILE");
     io.println("  openc help");
     io.println("  openc info --project=PROJECT [--context|--sources|--modules|--limits|--dependencies|--target|--types] [--json] [--output=CONTEXT.json]");
@@ -59,7 +62,7 @@ void sh29_print_reference_help() {
     io.println("  openc target");
     io.println("  openc test (--manifest=TESTS.json|--project=PROJECT) [--list] [--filter=TEXT] [--jobs=N] [--target=TARGET] [--report=RESULT.json] [--no-run]");
     io.println("  openc test (--manifest=TESTS.json|--project=PROJECT) [--list] [--filter=TEXT] [--jobs=N] [--target=windows-x86_64-hosted] [--report=RESULT.json] [--no-run]");
-    io.println("  openc tui");
+    io.println("  openc tui [FILE.p]                    terminal editor");
     io.println("  openc validate --manifest=MANIFEST --output=REPORT.json");
     io.println("  openc version");
     io.println("  openc workflow --root=ROOT --output=REPORT.json [--mode=daily|full]");

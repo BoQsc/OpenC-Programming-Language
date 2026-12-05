@@ -1,0 +1,492 @@
+{
+  "cases": [
+    {
+      "case_ids": [
+        "unicode-greeting"
+      ],
+      "case_sha256": {
+        "unicode-greeting": "903b902a1a3b84914ed0f8148e0d03957bb14e12e539d9d5a4e8292355d05cc3"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "hello",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "unicode-name",
+        "empty-answer",
+        "crlf-answer",
+        "end-of-input",
+        "final-line",
+        "too-long"
+      ],
+      "case_sha256": {
+        "crlf-answer": "8a4535ac3a76b2c99cfe31762549d62a6e7b2b1c384a9069af442c5e2115a17e",
+        "empty-answer": "034404b3aa8e35ae1d8c75a9da9bbb27672e3d67f822ea3ce0dabef5290f612e",
+        "end-of-input": "6ef32c9044e2b7991987da33d501279d7568e650c4a46f6abaf1d819c19562bf",
+        "final-line": "bd61a351301f8bf30dd5c0bf90ce844819a3b709694dd40e12bdcabfe55a8a2c",
+        "too-long": "43db2c77559b321a831b9d1c32e3f1bed2934917084fe085c73597b4e923c710",
+        "unicode-name": "07e0a32d3ae68e8c34478a5501e9d22b9be6ff46e07a3f79633f11f9a3fcf8a0"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "input",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "name",
+        "missing-name",
+        "extra-name"
+      ],
+      "case_sha256": {
+        "extra-name": "35a365c95c3399411bb093dab0b718f4bd9e835c06aae03cc33decc9d4d55a7d",
+        "missing-name": "bd352d745cd824723b6ccdcf4b71337548df64f20ae21cbefc62370b46cf9a38",
+        "name": "cd4b232e3dc354b4b0e23ee71b22d4c8dfb97f058bd660dc3462da4512322895"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "arguments",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "length-and-bounds"
+      ],
+      "case_sha256": {
+        "length-and-bounds": "f33a85cbedb9985af6f1d8d3503ac012413b932119258e5704e38a3fdbfadb4f"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "unicode",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "unicode-report",
+        "unterminated-line",
+        "empty-input",
+        "missing-input",
+        "missing-output-directory",
+        "same-path",
+        "usage"
+      ],
+      "case_sha256": {
+        "empty-input": "ae43d3484c3c66e2918b42e6d918a6de4613a7e502a4815479e8fcf627e2f5f4",
+        "missing-input": "8e1c96d976d6d25792b9104ce58dab9fbef85775792c371115116e1de1a8bff0",
+        "missing-output-directory": "344fe93c10886d36af69d77514f8872e09abeb88f588dc137488440a15cee11d",
+        "same-path": "9f2e5dc22946dc4d4e36c94542a032f77ad308cffcd1fcae42d34c204f992967",
+        "unicode-report": "8f4fbd3483b3d4576f2cd8c48d95c7d2e600e34bb8d4ce2f46bbfc0c1b6c78af",
+        "unterminated-line": "85e02728610e93b61a7ebbd2e091f8c1d2bd4df00410ff092ba7c91956076338",
+        "usage": "f67fe140fda8772d1fe6de2c711ecb1533395c1ce35dd87df49b9a6616a5df3b"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "report",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "commit",
+        "cancel-and-recover",
+        "open-failure",
+        "bad-mode"
+      ],
+      "case_sha256": {
+        "bad-mode": "e29f13797319378733add6be21a4c9113c27c0191daba2fe928b5f809d8d5162",
+        "cancel-and-recover": "ecd0bc4b3a502aaaec0dd70e0d674dc1e286d6f9115960f48e42729b3ed45ea0",
+        "commit": "ab6e7bca406267089e28cb24799872ac317a9c296660b2c1c9f7ed4b92b0972c",
+        "open-failure": "69f3e0adc495df8d3ab50e20f0efb15c2fdc1c4d663cd48881d78ae14103b40c"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "cleanup",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "with-argument",
+        "without-argument"
+      ],
+      "case_sha256": {
+        "with-argument": "82f2c6040f93a80e6c1026209f4e8a50bcd86dca819e26806a02b44c388de542",
+        "without-argument": "74c133a5b32e3d519672673d308514da902d6aeffc3d9a47426f31fbcb877540"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "script",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "arithmetic"
+      ],
+      "case_sha256": {
+        "arithmetic": "4321c4d4cc0aa030d3ce2a7802ef94e81812681e8c1e6bcb189788516445dd1b"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "eval",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "hidden-window"
+      ],
+      "case_sha256": {
+        "hidden-window": "3e02a1865c4917aa08c7c01e0c7008f31eafc1c31eae0d774878c7cb576d42aa"
+      },
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "window",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "unicode-greeting"
+      ],
+      "case_sha256": {
+        "unicode-greeting": "903b902a1a3b84914ed0f8148e0d03957bb14e12e539d9d5a4e8292355d05cc3"
+      },
+      "document": "docs/FOUNDATIONS.md",
+      "example_id": "hello",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "length-and-bounds"
+      ],
+      "case_sha256": {
+        "length-and-bounds": "f33a85cbedb9985af6f1d8d3503ac012413b932119258e5704e38a3fdbfadb4f"
+      },
+      "document": "docs/FOUNDATIONS.md",
+      "example_id": "unicode",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "commit",
+        "cancel-and-recover",
+        "open-failure",
+        "bad-mode"
+      ],
+      "case_sha256": {
+        "bad-mode": "e29f13797319378733add6be21a4c9113c27c0191daba2fe928b5f809d8d5162",
+        "cancel-and-recover": "ecd0bc4b3a502aaaec0dd70e0d674dc1e286d6f9115960f48e42729b3ed45ea0",
+        "commit": "ab6e7bca406267089e28cb24799872ac317a9c296660b2c1c9f7ed4b92b0972c",
+        "open-failure": "69f3e0adc495df8d3ab50e20f0efb15c2fdc1c4d663cd48881d78ae14103b40c"
+      },
+      "document": "docs/ENGINEERING_PRACTICES.md",
+      "example_id": "cleanup",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "case_ids": [
+        "unicode-report",
+        "unterminated-line",
+        "empty-input",
+        "missing-input",
+        "missing-output-directory",
+        "same-path",
+        "usage"
+      ],
+      "case_sha256": {
+        "empty-input": "ae43d3484c3c66e2918b42e6d918a6de4613a7e502a4815479e8fcf627e2f5f4",
+        "missing-input": "8e1c96d976d6d25792b9104ce58dab9fbef85775792c371115116e1de1a8bff0",
+        "missing-output-directory": "344fe93c10886d36af69d77514f8872e09abeb88f588dc137488440a15cee11d",
+        "same-path": "9f2e5dc22946dc4d4e36c94542a032f77ad308cffcd1fcae42d34c204f992967",
+        "unicode-report": "8f4fbd3483b3d4576f2cd8c48d95c7d2e600e34bb8d4ce2f46bbfc0c1b6c78af",
+        "unterminated-line": "85e02728610e93b61a7ebbd2e091f8c1d2bd4df00410ff092ba7c91956076338",
+        "usage": "f67fe140fda8772d1fe6de2c711ecb1533395c1ce35dd87df49b9a6616a5df3b"
+      },
+      "document": "docs/ENGINEERING_PRACTICES.md",
+      "example_id": "report",
+      "manifest_sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    }
+  ],
+  "example_case_count": 26,
+  "example_count": 9,
+  "execution_verified": false,
+  "inclusions": [
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "hello",
+      "path": "docs/sh29_examples/hello/main.p",
+      "relative_path": "main.p",
+      "sha256": "a8df95a454acecea8ec691bf7526b14f7339de047242893b5b2edf0b55211666"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "input",
+      "path": "docs/sh29_examples/input/task.p",
+      "relative_path": "task.p",
+      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "arguments",
+      "path": "docs/sh29_examples/arguments/main.p",
+      "relative_path": "main.p",
+      "sha256": "dec3e267b191e6f43b2118df7b044822cce1e9ad62912523340a7c20d01abd64"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "unicode",
+      "path": "docs/sh29_examples/unicode/main.p",
+      "relative_path": "main.p",
+      "sha256": "9255ad93e9be46c53f0641b5c21f8127bc543246e7a9934818abda2c473cf24d"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "report",
+      "path": "docs/sh29_examples/report/main.p",
+      "relative_path": "main.p",
+      "sha256": "2f6fb597efaa5623edb2e7be68d64db97592f4f4caf9498f5a157565e0d5ece8"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "report",
+      "path": "docs/sh29_examples/report/summary.p",
+      "relative_path": "summary.p",
+      "sha256": "6187e752b6e57e6115d9d3a353a6b76526b82f8c9451d2e88efdd143885a7619"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "cleanup",
+      "path": "docs/sh29_examples/cleanup/main.p",
+      "relative_path": "main.p",
+      "sha256": "6e170b8d101c7ca72d9c2ebdcaf14be50037785d4be816d1362f130e6b593655"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "script",
+      "path": "docs/sh29_examples/script/task.p",
+      "relative_path": "task.p",
+      "sha256": "5dda094ee28931767e1d9297af779dc1c5bb6c56f91cc7431397e48a625abfa6"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "eval",
+      "path": "docs/sh29_examples/eval/expression.p",
+      "relative_path": "expression.p",
+      "sha256": "e4eddb200b2fc47b22b3fa5ab29c01b24063e5c21ea09fa78478d2cd5e9811c7"
+    },
+    {
+      "document": "docs/PRACTICAL_GUIDE.md",
+      "example_id": "window",
+      "path": "docs/sh29_examples/window/task.p",
+      "relative_path": "task.p",
+      "sha256": "5d4946ac82eb7a72845a15780b43dc43768c1b6c55dd785bb8a60f4e58a5a2e7"
+    },
+    {
+      "document": "docs/FOUNDATIONS.md",
+      "example_id": "hello",
+      "path": "docs/sh29_examples/hello/main.p",
+      "relative_path": "main.p",
+      "sha256": "a8df95a454acecea8ec691bf7526b14f7339de047242893b5b2edf0b55211666"
+    },
+    {
+      "document": "docs/FOUNDATIONS.md",
+      "example_id": "report",
+      "path": "docs/sh29_examples/report/summary.p",
+      "relative_path": "summary.p",
+      "sha256": "6187e752b6e57e6115d9d3a353a6b76526b82f8c9451d2e88efdd143885a7619"
+    },
+    {
+      "document": "docs/FOUNDATIONS.md",
+      "example_id": "unicode",
+      "path": "docs/sh29_examples/unicode/main.p",
+      "relative_path": "main.p",
+      "sha256": "9255ad93e9be46c53f0641b5c21f8127bc543246e7a9934818abda2c473cf24d"
+    },
+    {
+      "document": "docs/ENGINEERING_PRACTICES.md",
+      "example_id": "cleanup",
+      "path": "docs/sh29_examples/cleanup/main.p",
+      "relative_path": "main.p",
+      "sha256": "6e170b8d101c7ca72d9c2ebdcaf14be50037785d4be816d1362f130e6b593655"
+    },
+    {
+      "document": "docs/ENGINEERING_PRACTICES.md",
+      "example_id": "report",
+      "path": "docs/sh29_examples/report/main.p",
+      "relative_path": "main.p",
+      "sha256": "2f6fb597efaa5623edb2e7be68d64db97592f4f4caf9498f5a157565e0d5ece8"
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 741,
+      "path": "docs/sh29_examples/arguments/README.md",
+      "sha256": "4f2a7f72c9f6fe055890328ed4ca21dd5322c725748f3a43910faf755c63d79d"
+    },
+    {
+      "bytes": 256,
+      "path": "docs/sh29_examples/arguments/main.p",
+      "sha256": "dec3e267b191e6f43b2118df7b044822cce1e9ad62912523340a7c20d01abd64"
+    },
+    {
+      "bytes": 953,
+      "path": "docs/sh29_examples/arguments/openc.project.json",
+      "sha256": "5f4bf93a0e5f2800d41d2de6e02f3d0876b725d63f18a021155e8ae39ff63c3f"
+    },
+    {
+      "bytes": 1030,
+      "path": "docs/sh29_examples/cleanup/README.md",
+      "sha256": "880dcfd802c9f9e6ea999c09c8818a7d5553217f4dc376144600fe2001acb6aa"
+    },
+    {
+      "bytes": 1443,
+      "path": "docs/sh29_examples/cleanup/main.p",
+      "sha256": "6e170b8d101c7ca72d9c2ebdcaf14be50037785d4be816d1362f130e6b593655"
+    },
+    {
+      "bytes": 951,
+      "path": "docs/sh29_examples/cleanup/openc.project.json",
+      "sha256": "4cde10878437008e45d66a85b83bb8b66413d69d564c4a52c7ff6a6dfc4934fc"
+    },
+    {
+      "bytes": 425,
+      "path": "docs/sh29_examples/eval/README.md",
+      "sha256": "41b260d2614f75ffee06504e318d3c7892cd9930d2f732e500519a2e27c9f2b7"
+    },
+    {
+      "bytes": 6,
+      "path": "docs/sh29_examples/eval/expression.p",
+      "sha256": "e4eddb200b2fc47b22b3fa5ab29c01b24063e5c21ea09fa78478d2cd5e9811c7"
+    },
+    {
+      "bytes": 518,
+      "path": "docs/sh29_examples/hello/README.md",
+      "sha256": "333bea6b1d6a1a4ad07906a6ae9f9ea995dc0d9cebe76ab3bd67cab0f641095e"
+    },
+    {
+      "bytes": 86,
+      "path": "docs/sh29_examples/hello/main.p",
+      "sha256": "a8df95a454acecea8ec691bf7526b14f7339de047242893b5b2edf0b55211666"
+    },
+    {
+      "bytes": 949,
+      "path": "docs/sh29_examples/hello/openc.project.json",
+      "sha256": "4841bdddd800c86b6fe53142d7b2453a7b67b51bab48a420a3aaf386ce47c338"
+    },
+    {
+      "bytes": 1704,
+      "path": "docs/sh29_examples/input/README.md",
+      "sha256": "93d7b7042b7bd251b9142c5c73914f1d6f5d7c8941d861e983b95e8966df3235"
+    },
+    {
+      "bytes": 4433,
+      "path": "docs/sh29_examples/input/task.p",
+      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f"
+    },
+    {
+      "bytes": 15731,
+      "path": "docs/sh29_examples/manifest.json",
+      "sha256": "89c0025bbf06d70a27539920c229f07740e2e68b6733fcaf61ff2f821d8ef793"
+    },
+    {
+      "bytes": 1687,
+      "path": "docs/sh29_examples/report/README.md",
+      "sha256": "5d0e8f36d9ec4f3c3c76a6d557f1e6a40b78a34a199cbf972cd37b82c2afc06e"
+    },
+    {
+      "bytes": 16,
+      "path": "docs/sh29_examples/report/input.txt",
+      "sha256": "8b36673f16ebb2a5c4518f3fae9645bf8f164aaadbd31fd250de3f593d699302"
+    },
+    {
+      "bytes": 1587,
+      "path": "docs/sh29_examples/report/main.p",
+      "sha256": "2f6fb597efaa5623edb2e7be68d64db97592f4f4caf9498f5a157565e0d5ece8"
+    },
+    {
+      "bytes": 999,
+      "path": "docs/sh29_examples/report/openc.project.json",
+      "sha256": "4b3c956b5d23cd960548453223cf7602a7109e29cb08fdb5381e132a50e4397d"
+    },
+    {
+      "bytes": 770,
+      "path": "docs/sh29_examples/report/summary.p",
+      "sha256": "6187e752b6e57e6115d9d3a353a6b76526b82f8c9451d2e88efdd143885a7619"
+    },
+    {
+      "bytes": 701,
+      "path": "docs/sh29_examples/script/README.md",
+      "sha256": "0ce56f659c4eda0ba222e3aeecd8d4ffb5281005c065895660a161523f1e0cfd"
+    },
+    {
+      "bytes": 333,
+      "path": "docs/sh29_examples/script/task.p",
+      "sha256": "5dda094ee28931767e1d9297af779dc1c5bb6c56f91cc7431397e48a625abfa6"
+    },
+    {
+      "bytes": 815,
+      "path": "docs/sh29_examples/unicode/README.md",
+      "sha256": "8ba3c5dce97fc7f279ea31188e6dea78c2fc24fb179786754385a0481f1cab94"
+    },
+    {
+      "bytes": 766,
+      "path": "docs/sh29_examples/unicode/main.p",
+      "sha256": "9255ad93e9be46c53f0641b5c21f8127bc543246e7a9934818abda2c473cf24d"
+    },
+    {
+      "bytes": 951,
+      "path": "docs/sh29_examples/unicode/openc.project.json",
+      "sha256": "050d56e8e8f7b4f9bdab2ea3ea0737d88b156d75264bc911694517bb7912d709"
+    },
+    {
+      "bytes": 2787,
+      "path": "docs/sh29_examples/window/README.md",
+      "sha256": "4c1bb57d2fc3ec6d03a9c56925bc1bcaaab2f747b545786a20c56e6523521be4"
+    },
+    {
+      "bytes": 3655,
+      "path": "docs/sh29_examples/window/task.p",
+      "sha256": "5d4946ac82eb7a72845a15780b43dc43768c1b6c55dd785bb8a60f4e58a5a2e7"
+    },
+    {
+      "bytes": 14456,
+      "path": "docs/sh30/authoring/ENGINEERING_PRACTICES.md.in",
+      "sha256": "1dcc5d9b977950a6979cc1fb16b03a5b5e8c331ec76a25c6048c3015fc1f6043"
+    },
+    {
+      "bytes": 11437,
+      "path": "docs/sh30/authoring/FOUNDATIONS.md.in",
+      "sha256": "f4167d24c8eb23712a9339f5b16359a3fa5948619fd53bfc4b5cca1b916295df"
+    },
+    {
+      "bytes": 15331,
+      "path": "docs/sh30/authoring/PRACTICAL_GUIDE.md.in",
+      "sha256": "3566edc082acd19cdbef917bbfbd26fdc8e8f859c1cd1b4c4ea9703ba08c55fe"
+    },
+    {
+      "bytes": 10028,
+      "path": "scripts/generate_sh30_guides.py",
+      "sha256": "0c1cc72f4e3e799662f96429798c776952561155232316d79bb9b5d178aeb66d"
+    }
+  ],
+  "normalization": "UTF-8 without BOM; LF",
+  "outputs": [
+    {
+      "bytes": 21107,
+      "path": "docs/ENGINEERING_PRACTICES.md",
+      "sha256": "a8a6e6f18737c0e289536ae33eec2825d3e22f8bde7bff55db0a681c4ef7baf7"
+    },
+    {
+      "bytes": 13771,
+      "path": "docs/FOUNDATIONS.md",
+      "sha256": "ce132ac0ffb105bf1a0d1542a0b8ea643509d932de3a7de4118614a9d05896a5"
+    },
+    {
+      "bytes": 36582,
+      "path": "docs/PRACTICAL_GUIDE.md",
+      "sha256": "039170d8f752c5bc56216677b22ac0b5af113757a00de23d1933697248c2f98a"
+    }
+  ],
+  "producer": "scripts/generate_sh30_guides.py",
+  "reference_first": [
+    "reference",
+    "practical-guide"
+  ],
+  "schema": "openc.sh30.guides.v1",
+  "shared_source_paths": [
+    "docs/sh29_examples/cleanup/main.p",
+    "docs/sh29_examples/hello/main.p",
+    "docs/sh29_examples/report/main.p",
+    "docs/sh29_examples/report/summary.p",
+    "docs/sh29_examples/unicode/main.p"
+  ]
+}

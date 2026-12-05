@@ -35,6 +35,16 @@ DIAGNOSTICS = "standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json"
 TOOL = BASE + "TOOL_REFERENCE.md"
 WINDOWS = "standard_library/WINDOWS_API_REFERENCE.md"
 BINDINGS = {"sh28_gui_key": "sh28_gui.p", "sh28_gui_action": "sh28_gui.p",
+            "sh31_key": "sh31_events.p", "sh31_editor_menu": "sh31_events.p",
+            "sh31_tab_menu": "sh31_tabs.p", "sh31_tab_file_tick": "sh31_tabs.p",
+            "sh31_tooltip_text": "sh31_window.p",
+            "sh31_popup": "sh31_events.p",
+            "sh29_gui_key": "sh29_docs_gui.p", "sh29_gui_action": "sh29_docs_gui.p",
+            "sh32_command": "sh32_reference_window.p", "sh32_menu": "sh32_reference_window.p",
+            "sh32_reference_open": "sh32_reference_instance.p",
+            "sh32_reference_receive": "sh32_reference_instance.p",
+            "sh33_tools_command": "sh33_console.p", "sh33_tools_menu": "sh33_console.p",
+            "sh28_default_command": "main_driver.p",
             "sh28_tui_key": "sh28_terminal_tui.p", "sh28_workbench_command": "sh28_workbench.p"}
 
 
@@ -97,6 +107,7 @@ def plain(text: str, link_target=None) -> str:
             elif mark[1][0] == fence[0] and len(mark[1]) >= len(fence): fence = None
             lines.append(""); continue
         if fence is None:
+            if re.fullmatch(r"\s*<!--.*?-->\s*", line): continue
             line = re.sub(r'<a\s+[^>]*(?:id|name)=["\']([^"\']+)["\'][^>]*>\s*</a>', lambda m:'[anchor:'+m[1]+']', line)
             rule = re.match(r'^###\s+(OPENC-[A-Z0-9-]+)\b',line)
             if rule: line='[anchor:'+rule[1]+']\n'+line
@@ -426,7 +437,9 @@ def command_pages(b: Reference):
         if command["exposure"] != "internal" and command["name"] not in tool:
             raise ValueError("public command has no authored tool reference: " + command["name"])
     b.topic("tooling", "Compiler and workbench command reference", tool, TOOL)
-    help_lines = ["OpenC compiler and workbench", "", "Usage: openc COMMAND [arguments]", ""]
+    help_lines = ["OpenC " + b.src.text("VERSION").strip() + " - compiler, scripting and editor", "",
+                  "Usage: openc COMMAND [arguments]", "No arguments: Explorer opens the editor; terminal or redirected streams show help.",
+                  "Windows CLI: use a pipeline, command script, or explicit shell waiting; see openc docs tooling.", ""]
     for command in expected["commands"]:
         if command["exposure"] == "internal" or command["name"] != command["canonical"]: continue
         forms = command["synopses"] or ["openc " + command["name"]]
@@ -495,11 +508,12 @@ def tsv(rows, sort_rows=True):
 
 def topic_order(topic):
     id=topic['id']
-    rank=(0 if id=='capabilities' else 1 if id in {'reference','index'} else
-          2 if id.startswith('core.') or id in {'grammar','security'} else
-          3 if id.startswith('api.') or id in {'api-catalog','library','windows-modules','hosted','native'} else
-          4 if id in {'tooling','tooling-spec','workbench','diagnostics'} else
-          5 if id.startswith('example.') else 6 if id=='developer-guide' else 7)
+    rank=(0 if id=='reference' else 1 if id=='practical-guide' else
+          2 if id=='capabilities' else 3 if id=='foundations' else 4 if id=='engineering-practices' else
+          5 if id.startswith('core.') or id in {'grammar','security'} else
+          6 if id.startswith('api.') or id in {'api-catalog','library','windows-modules','hosted','native'} else
+          7 if id in {'tooling','tooling-spec','workbench','diagnostics'} else
+          8 if id.startswith('example.') else 9 if id=='developer-guide' else 10)
     return rank,id
 
 
@@ -554,7 +568,10 @@ def generate(root: Path = ROOT) -> dict[str, bytes]:
     b = Reference(root)
     b.src.raw("scripts/generate_sh29_reference.py"); b.src.raw("scripts/generate_api_reference.py")
     core_pages(b); api_pages(b); command_pages(b); example_pages(b)
-    pages = {"reference": ("Developer reference", "docs/REFERENCE.md"),
+    pages = {"reference": ("Full reference", "docs/REFERENCE.md"),
+             "practical-guide": ("Practical guide", "docs/PRACTICAL_GUIDE.md"),
+             "foundations": ("Language foundations", "docs/FOUNDATIONS.md"),
+             "engineering-practices": ("Engineering practices", "docs/ENGINEERING_PRACTICES.md"),
              "capabilities": ("Capabilities and availability", "docs/CAPABILITIES.md"),
              "developer-guide": ("Developer guide", "docs/DEVELOPER_GUIDE.md"),
              "workbench": ("Workbench reference", "docs/WORKBENCH.md"),
@@ -567,6 +584,7 @@ def generate(root: Path = ROOT) -> dict[str, bytes]:
              "security": ("Core security model", "standard/core/security/OpenC_Core_Security_Model.md"),
              "publication": ("Publication and preview status", "release/PUBLICATION_STATUS.md")}
     for id, (title,path) in pages.items(): b.topic(id,title,b.src.text(path),path)
+    b.src.raw("docs/reference/sh30_guides.json")
     capability_records(b)
     publication_path='release/SH29_REFERENCE_PUBLICATION.json'; publication=b.src.json(publication_path)
     if not publication.get('version') or not publication.get('asset') or not re.fullmatch(r'[a-f0-9]{64}',publication['asset'].get('sha256','')) or publication['asset'].get('bytes',0)<=0:

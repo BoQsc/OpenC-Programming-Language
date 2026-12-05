@@ -12,6 +12,7 @@ import subprocess
 import sys
 import threading
 import traceback
+import os
 
 from verify_sh29_reference import OwnedProcess,write_json,exported_files
 
@@ -19,14 +20,22 @@ from verify_sh29_reference import OwnedProcess,write_json,exported_files
 class Windows:
     def __init__(self,owner):
         self.owner=owner;self.user=C.WinDLL('user32',use_last_error=True)
+        self.dwm=C.WinDLL('dwmapi')
+        self.dwm.DwmGetWindowAttribute.argtypes=[W.HWND,W.DWORD,C.c_void_p,W.DWORD]
+        self.dwm.DwmGetWindowAttribute.restype=C.c_long
         self.callback=C.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
         signatures={
             'EnumWindows':([self.callback,W.LPARAM],W.BOOL),
             'GetWindowThreadProcessId':([W.HWND,C.POINTER(W.DWORD)],W.DWORD),
             'GetClassNameW':([W.HWND,W.LPWSTR,C.c_int],C.c_int),
+            'GetWindowTextW':([W.HWND,W.LPWSTR,C.c_int],C.c_int),
             'GetDlgItem':([W.HWND,C.c_int],W.HWND),
             'IsWindowVisible':([W.HWND],W.BOOL),
             'IsWindow':([W.HWND],W.BOOL),
+            'IsIconic':([W.HWND],W.BOOL),
+            'IsWindowEnabled':([W.HWND],W.BOOL),
+            'GetAncestor':([W.HWND,W.UINT],W.HWND),
+            'GetScrollPos':([W.HWND,C.c_int],C.c_int),
             'GetWindowLongPtrW':([W.HWND,C.c_int],C.c_ssize_t),
             'GetClientRect':([W.HWND,C.POINTER(W.RECT)],W.BOOL),
             'GetWindowRect':([W.HWND,C.POINTER(W.RECT)],W.BOOL),
@@ -38,6 +47,17 @@ class Windows:
         }
         for name,(arguments,result) in signatures.items():
             function=getattr(self.user,name);function.argtypes=arguments;function.restype=result
+        if os.environ.get('OPENC_PRIVATE_TEST_DESKTOP')=='1':
+            self.user.GetThreadDesktop.argtypes=[W.DWORD];self.user.GetThreadDesktop.restype=W.HANDLE
+            self.owner.kernel.GetCurrentThreadId.restype=W.DWORD
+            desktop=self.user.GetThreadDesktop(self.owner.kernel.GetCurrentThreadId())
+            self.user.EnumDesktopWindows.argtypes=[W.HANDLE,self.callback,W.LPARAM];self.user.EnumDesktopWindows.restype=W.BOOL
+            def enumerate_private(callback,parameter):
+                C.set_last_error(0)
+                result=self.user.EnumDesktopWindows(desktop,callback,parameter)
+                if not result and C.get_last_error():raise C.WinError(C.get_last_error())
+                return True
+            self.user.EnumWindows=enumerate_private
         self.owner.kernel.OpenProcess.argtypes=[W.DWORD,W.BOOL,W.DWORD]
         self.owner.kernel.OpenProcess.restype=W.HANDLE
         self.owner.kernel.IsProcessInJob.argtypes=[W.HANDLE,W.HANDLE,C.POINTER(W.BOOL)]
@@ -117,30 +137,43 @@ class Windows:
             if identity['pid'] in pids and self.owns(window):
                 try:
                     name=C.create_unicode_buffer(128);self.user.GetClassNameW(window,name,128)
-                    found.append({**identity,'class':name.value,'title':self.text(window)})
+                    # Root captions are maintained by Windows. Do not send
+                    # WM_GETTEXT to every owned thread's auxiliary/IME window:
+                    # those can exist without servicing application messages.
+                    # Control contents still use the strict message route.
+                    title=C.create_unicode_buffer(4096)
+                    self.user.GetWindowTextW(window,title,len(title))
+                    found.append({**identity,'class':name.value,'title':title.value})
                 except BaseException as error:
-                    # A discovered owned window may disappear before WM_GETTEXT.
+                    # A discovered owned window may disappear during discovery.
                     # An owned, live window's API failures remain fatal.
                     if self.owns(window):errors.append(error)
             return True
         assert self.user.EnumWindows(visit,0)
         if errors:raise errors[0]
-        self.owner.record['last_discovery']={'job_pids':pids,'windows':found}
+        self.owner.record['last_discovery']={'job_pids':pids,'windows':found,'caption_method':'GetWindowTextW'}
         return found
 
-    def wait(self,predicate,description,timeout=5):
+    def wait(self,predicate,description,timeout=5,allow_dialog=False):
         deadline=time.monotonic()+timeout
         while time.monotonic()<deadline:
             result=predicate()
             if result:return result
             dialogs=[row for row in self.windows() if row['class']=='#32770' and self.user.IsWindowVisible(row['hwnd'])]
-            assert not dialogs,('Unexpected owned modal',description,dialogs)
+            assert allow_dialog or not dialogs,('Unexpected owned modal',description,dialogs)
             time.sleep(.005)
         raise AssertionError('Timed out: '+description)
 
     def find(self,reader):
         return [row for row in self.windows() if row['class']=='OpenC.SH28.Workbench.v1' and
-            (row['title'].startswith('OpenC reference') if reader else row['title'].startswith('OpenC - '))]
+            self.user.IsWindowVisible(row['hwnd']) and
+            not self.application_cloaked(row['hwnd']) and
+            (row['title'].startswith('OpenC reference') if reader else row['title'].startswith('OpenC Editor - '))]
+
+    def application_cloaked(self,window):
+        value=W.DWORD()
+        result=self.dwm.DwmGetWindowAttribute(window,14,C.byref(value),4)
+        return result>=0 and bool(value.value&1)
 
     def action(self,window,number):self.post(window,273,number,0)
 
@@ -152,6 +185,37 @@ class Windows:
             data=C.create_unicode_buffer(length+1);self.message(browser,393,index,C.addressof(data))
             result.append(data.value)
         return result
+
+    def tab_items(self,tabs):
+        # TCM_* messages do not marshal pointers across processes. Allocate a
+        # temporary TCITEMW only inside a verified member of this owned Job.
+        assert self.owns(tabs)
+        k=self.owner.kernel
+        k.VirtualAllocEx.argtypes=[W.HANDLE,C.c_void_p,C.c_size_t,W.DWORD,W.DWORD];k.VirtualAllocEx.restype=C.c_void_p
+        k.VirtualFreeEx.argtypes=[W.HANDLE,C.c_void_p,C.c_size_t,W.DWORD];k.VirtualFreeEx.restype=W.BOOL
+        k.WriteProcessMemory.argtypes=[W.HANDLE,C.c_void_p,C.c_void_p,C.c_size_t,C.POINTER(C.c_size_t)];k.WriteProcessMemory.restype=W.BOOL
+        k.ReadProcessMemory.argtypes=[W.HANDLE,C.c_void_p,C.c_void_p,C.c_size_t,C.POINTER(C.c_size_t)];k.ReadProcessMemory.restype=W.BOOL
+        process=k.OpenProcess(0x38,False,self.identity(tabs)['pid']);assert process
+        remote=k.VirtualAllocEx(process,None,16384,0x3000,4);assert remote
+        try:
+            count=self.message(tabs,4868);assert 0<count<=32
+            names=[];rectangles=[]
+            for index in range(count):
+                raw=struct.pack('<III4xQiiq',1,0,0,remote+48,4096,0,0)
+                data=C.create_string_buffer(raw);written=C.c_size_t()
+                assert k.WriteProcessMemory(process,remote,data,len(raw),C.byref(written)) and written.value==len(raw)
+                assert self.message(tabs,4924,index,remote)
+                result=C.create_string_buffer(8192);read=C.c_size_t()
+                assert k.ReadProcessMemory(process,remote+48,result,len(result),C.byref(read)) and read.value==len(result)
+                names.append(result.raw.decode('utf-16-le').split('\0',1)[0])
+                assert self.message(tabs,4874,index,remote)
+                rectangle=C.create_string_buffer(16)
+                assert k.ReadProcessMemory(process,remote,rectangle,16,C.byref(read)) and read.value==16
+                rectangles.append(list(struct.unpack('<iiii',rectangle.raw)))
+            assert len({rectangle[1] for rectangle in rectangles})==1,('tabs are not horizontal',rectangles)
+            return names
+        finally:
+            assert k.VirtualFreeEx(process,remote,0,0x8000);k.CloseHandle(process)
 
     def layout(self,window):
         client=W.RECT();assert self.user.GetClientRect(window,C.byref(client))
@@ -166,6 +230,87 @@ class Windows:
         page=result['controls'][200];links=result['controls'][201];topics=result['controls'][203]
         assert topics[2]<=page[0] and page[3]<=links[1],result
         return result
+
+
+def visible_example_window(native):
+    rows=[row for row in native.windows() if row['class'].casefold()=='static'
+          and row['title']=='Ready 世界🙂' and native.user.IsWindowVisible(row['hwnd'])]
+    assert len(rows)<=1,('Ambiguous owned example windows',rows)
+    return next(iter(rows),None)
+
+
+def hold_example_window(native, window, seconds=2):
+    """The old demo self-closed after 1.2s; require a live visible window past it."""
+    start=time.monotonic();observations=0
+    while time.monotonic()-start<seconds:
+        assert native.identity(window['hwnd'])=={key:window[key] for key in ('hwnd','pid','thread','is_window')}, 'Example window owner/lifetime changed'
+        assert native.owns(window['hwnd']) and native.user.IsWindowVisible(window['hwnd']), 'Example window closed itself'
+        assert not native.user.IsIconic(window['hwnd']), 'Interactive example opened minimized'
+        observations+=1;time.sleep(.05)
+    return {'visible_seconds_before_close':time.monotonic()-start,'live_visible_observations':observations,
+            'window':window,'past_old_1_2_second_deadline':True}
+
+
+def verify_window_example(native, target, report):
+    # This gate intentionally observes a visible user workflow. Keep local
+    # development off the user's desktop; full qualification runs on Actions.
+    if os.environ.get('GITHUB_ACTIONS')!='true' and os.environ.get('OPENC_PRIVATE_TEST_DESKTOP')!='1':
+        raise RuntimeError('Visible window example qualification requires the hosted Windows desktop')
+    from verify_sh28_workbench_gui import post_owned_button
+    result={'status':'FAIL','runs':[],'input':'owned control messages; no activation/cursor API'}
+    report['window_example']=result
+    editor=native.control(target,200);terminal=native.control(target,201);status=native.control(target,204)
+    original=native.text(editor);editor_pid=native.identity(target)['pid']
+    def button(number):
+        record={};post_owned_button(native.user,target,number,editor_pid,record);return record
+    for mode in ('Run button','F5'):
+        record={'start':mode};result['runs'].append(record)
+        assert visible_example_window(native) is None
+        if mode=='Run button':record['action']=button(107)
+        else:native.post(editor,256,116,0) # VK_F5, handled by the real editor route
+        window=native.wait(lambda:visible_example_window(native),'visible default window from '+mode)
+        assert window['pid']!=editor_pid,'Example window replaced its editor'
+        record.update(hold_example_window(native,window))
+        assert native.text(status)!='Run finished successfully','Run finished before the window was closed'
+        native.post(window['hwnd'],16) # WM_CLOSE, normal title-bar Close route
+        native.wait(lambda:not native.user.IsWindow(window['hwnd']),'example normal Close')
+        native.wait(lambda:native.text(status)=='Run finished successfully' and
+                    'window_result=0' in native.text(terminal).splitlines(),'example successful normal completion')
+        assert native.text(editor)==original,'Running example changed its source'
+        assert visible_example_window(native) is None
+        record.update(status='PASS',normal_close=True,output=native.text(terminal))
+    stop={'start':'Run button','action':button(107)};result['stop']=stop
+    window=native.wait(lambda:visible_example_window(native),'visible window before Stop')
+    native.wait(lambda:native.text(native.control(target,107))=='Stop (F8)','combined Stop state')
+    stop['window']=window;stop['action_stop']=button(107)
+    native.wait(lambda:native.text(status)=='Stopped' and not native.user.IsWindow(window['hwnd']),'Stop closes example window')
+    assert visible_example_window(native) is None and native.text(editor)==original
+    stop.update(status='PASS',window_closed=True,editor_preserved=True)
+    result['status']='PASS'
+
+
+def verify_input_example(native, target, report):
+    terminal=native.control(target,201);status=native.control(target,204);editor=native.control(target,200)
+    original=native.text(editor);result={'status':'FAIL','runs':[]};report['input_example']=result
+    for mode,name,greeting in [('Run button','Ada 世界🙂','Hello, Ada 世界🙂!'),('F5','','Hello, stranger!')]:
+        if mode=='Run button':native.action(target,107)
+        else:native.post(editor,256,116)
+        native.wait(lambda:native.text(status).startswith('Running your code') and
+                    'What is your name?' in native.text(terminal),'input example prompt',timeout=30)
+        encoded=(name+'\r').encode('utf-16-le')
+        for offset in range(0,len(encoded),2):native.post(terminal,258,int.from_bytes(encoded[offset:offset+2],'little'))
+        native.wait(lambda:native.text(status)=='Run finished successfully' and greeting in native.text(terminal),
+                    'input example greeting',timeout=20)
+        assert native.text(editor)==original
+        result['runs'].append({'start':mode,'answer':name,'expected_greeting':greeting,'output':native.text(terminal),'status':'PASS'})
+    native.action(target,107)
+    native.wait(lambda:native.text(status).startswith('Running your code') and
+                'What is your name?' in native.text(terminal),'waiting input before Stop',timeout=30)
+    native.wait(lambda:native.text(native.control(target,107))=='Stop (F8)','combined Stop state')
+    native.action(target,107)
+    native.wait(lambda:native.text(status)=='Stopped','Stop cancels waiting input')
+    assert native.text(editor)==original
+    result.update(status='PASS',stop_while_waiting=True,source_preserved=True)
 
 
 def verify_reader(executable,cwd,environment,output,index,resources,examples):
@@ -205,10 +350,10 @@ def verify_reader(executable,cwd,environment,output,index,resources,examples):
             native.wait(lambda:native.text(page)==alias_page,'alias retains full canonical GUI page')
             byte_prefix=resources[alias[2]][:alias.offset].decode('utf-8')
             byte_section=resources[alias[2]][alias.offset:alias.offset+alias.length].decode('utf-8')
-            first=len(byte_prefix.replace('\n','\r\n').encode('utf-16-le'))//2
-            last=first+len(byte_section.replace('\n','\r\n').encode('utf-16-le'))//2
-            # Standard EDIT supports EM_GETSEL with marshalled DWORD pointers;
-            # EM_EXGETSEL is RichEdit-only, so use the standard message here.
+            page_class=C.create_unicode_buffer(128);native.user.GetClassNameW(page,page_class,len(page_class))
+            rich=page_class.value.upper().startswith('RICHEDIT')
+            first=len((byte_prefix if rich else byte_prefix.replace('\n','\r\n')).encode('utf-16-le'))//2
+            last=first+len((byte_section if rich else byte_section.replace('\n','\r\n')).encode('utf-16-le'))//2
             begin=W.DWORD();end=W.DWORD()
             native.message(page,176,C.addressof(begin),C.addressof(end))
             native.wait(lambda:(native.message(page,176,C.addressof(begin),C.addressof(end)) is not None) and
@@ -299,9 +444,13 @@ def verify_reader(executable,cwd,environment,output,index,resources,examples):
                 native.set_text(search,topic_id);native.action(reader,105)
                 native.wait(lambda:native.text(page)==resources[selected[2]].decode('utf-8').replace('\r\n','\n'),'example reference page')
                 before=set(scratch.iterdir()) if scratch.exists() else set()
-                existing={row['hwnd'] for row in native.find(False)}
+                from verify_sh30_tabs import select_tab
+                tab_control=native.control(workbench,207);before_tabs=native.message(tab_control,4868)
+                before_output=native.text(native.control(workbench,201))
                 native.action(reader,107)
-                target=native.wait(lambda:next((row for row in native.find(False) if row['hwnd'] not in existing),None),'separate example editor')['hwnd']
+                native.wait(lambda:native.message(tab_control,4868)==before_tabs+1,'example opened as a tab')
+                assert [row['hwnd'] for row in native.find(False)]==[workbench],'example created another editor process'
+                target=workbench
                 after=set(scratch.iterdir());created=after-before
                 assert len(created)==1,created
                 folder=next(iter(created));assert folder.is_dir() and folder.name.startswith('example-'),folder
@@ -311,17 +460,22 @@ def verify_reader(executable,cwd,environment,output,index,resources,examples):
                     if identifier==example['id']:expected_files[relative]=resources[virtual]
                 assert exported_files(folder)==expected_files,'Opening example changed the allowlisted project'
                 expected_source=expected_files[example['source']].decode('utf-8').replace('\r\n','\n')
-                native.wait(lambda:native.text(native.control(target,200))==expected_source,'canonical example source in new editor')
-                assert not native.text(native.control(target,201)).strip(),'Opening example unexpectedly produced program output'
-                assert native.text(editor)==sentinel and native.text(workbench)==before_title,'Opening example overwrote original dirty editor'
+                native.wait(lambda:native.text(native.control(target,200))==expected_source,'canonical example source in new tab')
+                assert native.text(native.control(target,201))==before_output,'Opening example changed shared program output'
+                select_tab(native,workbench,0,sentinel)
+                assert native.text(workbench)==before_title,'Opening example overwrote original dirty tab'
+                select_tab(native,workbench,before_tabs,expected_source)
                 report['checks'].append({'name':'open-example-buffer-preserved','example':example['id'],
-                    'directory':str(folder),'files':sorted(expected_files),'no_auto_execution_output':True})
-                closing=lifecycle('before-editor-close',example['id'],target)
-                assert closing['example_editor']['pid'] not in (reader_identity['pid'],owner.pid),closing
+                    'directory':str(folder),'files':sorted(expected_files),'no_auto_execution_output':True,'same_process_tab':True})
+                if example['id']=='window':verify_window_example(native,target,report)
+                if example['id']=='input':verify_input_example(native,target,report)
+                closing=lifecycle('before-tab-close',example['id'],target)
+                assert closing['example_editor']['pid']==owner.pid,closing
                 assert closing['reader_exit_code']==259 and closing['reader']['is_window'],('Reader exited while opening example',closing)
-                native.post(target,16)
-                native.wait(lambda:all(row['hwnd']!=target for row in native.find(False)),'example editor closed normally')
-                lifecycle('after-editor-close',example['id'],target)
+                native.post(native.control(workbench,208),245)
+                native.wait(lambda:native.message(tab_control,4868)==before_tabs and native.text(editor)==sentinel,'example tab closed normally')
+                assert native.text(workbench)==before_title
+                lifecycle('after-tab-close',example['id'],target)
             native.post(reader,16)
             native.wait(lambda:not native.find(True),'reader closed after examples')
             assert native.text(editor)==sentinel
@@ -329,18 +483,19 @@ def verify_reader(executable,cwd,environment,output,index,resources,examples):
             cli_example=examples['examples'][0]
             with OwnedProcess([executable,'docs','--open-example',cli_example['id']],cwd,environment,output/'open-example-cli') as opening:
                 assert opening.wait(5)==0
-                actual=Windows(opening)
                 entry=Path((opening.evidence/'stdout.bin').read_text(encoding='utf-8').strip())
                 assert entry.is_file() and entry.parent.parent==scratch and entry.parent.name.startswith('example-'),entry
-                new=actual.wait(lambda:next(iter(actual.find(False)),None),'CLI open-example editor')['hwnd']
                 expected=resources['@openc/docs/examples/'+cli_example['id']+'/'+cli_example['source']].decode('utf-8').replace('\r\n','\n')
-                actual.wait(lambda:actual.text(actual.control(new,200))==expected,'CLI open-example exact source')
-                assert not actual.text(actual.control(new,201)).strip()
-                assert native.text(editor)==sentinel and native.text(workbench)==before_title
-                report['checks'].append({'name':'CLI-open-example-preserves-dirty-editor','entry':str(entry),'no_auto_execution_output':True})
-                actual.post(new,16)
-                actual.wait(lambda:not actual.find(False),'CLI example editor closed normally')
+                native.wait(lambda:native.message(tab_control,4868)==2 and native.text(editor)==expected,'CLI open-example exact source in existing editor tab')
+                assert [row['hwnd'] for row in native.find(False)]==[workbench]
+                select_tab(native,workbench,0,sentinel);assert native.text(workbench)==before_title
+                select_tab(native,workbench,1,expected)
+                report['checks'].append({'name':'CLI-open-example-preserves-dirty-editor','entry':str(entry),'same_process_tab':True,'no_auto_execution_output':True})
+                native.post(native.control(workbench,208),245)
+                native.wait(lambda:native.message(tab_control,4868)==1 and native.text(editor)==sentinel,'CLI example tab closed normally')
             report['dirty_test_editor_cleanup']='owned Job termination; no save/discard modal'
+        from verify_sh30_tabs import verify_tabs
+        report['tabs']=verify_tabs(executable,cwd,environment,output/'tabs')
         report['status']='PASS'
     except BaseException as error:
         report['error']=repr(error);report['traceback']=traceback.format_exc();raise

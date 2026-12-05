@@ -2,16 +2,34 @@
   "algorithm": "case-insensitive canonical title/full-page search plus nonempty alias-ID search; aliases excluded from empty listing; one canonical page per virtual_path",
   "pages": [
     {
+      "id": "reference",
+      "sha256": "6bde4ae1cf347b0b97ca26398d87724be57e43a87ca37f2641042e587f768790",
+      "title": "Full reference",
+      "virtual_path": "@openc/docs/topics/reference.txt"
+    },
+    {
+      "id": "practical-guide",
+      "sha256": "c679ea7f04e7c9dff892068ee03ec9026c732646d9862dad2342ff8938bf2e79",
+      "title": "Practical guide",
+      "virtual_path": "@openc/docs/topics/practical-guide.txt"
+    },
+    {
       "id": "capabilities",
       "sha256": "d35704ab3169e47e6ec58715bf0702255f9799a7efab37dec8652e48edb0467a",
       "title": "Capabilities and availability",
       "virtual_path": "@openc/docs/topics/capabilities.txt"
     },
     {
-      "id": "reference",
-      "sha256": "d7a1a913682eaa7edb57951fec8e568dbc57533cfa000b9824f66b99c88578d0",
-      "title": "Developer reference",
-      "virtual_path": "@openc/docs/topics/reference.txt"
+      "id": "foundations",
+      "sha256": "fbfe56efba79453cd6d47f156727d5a1a4d33686395d70ee2dc54532bd85caf1",
+      "title": "Language foundations",
+      "virtual_path": "@openc/docs/topics/foundations.txt"
+    },
+    {
+      "id": "engineering-practices",
+      "sha256": "72af69b1ea2e837c00fb458fcbaa8f10062ebbc6d78d37369154bd6c585221b9",
+      "title": "Engineering practices",
+      "virtual_path": "@openc/docs/topics/engineering-practices.txt"
     },
     {
       "id": "core.01",
@@ -189,37 +207,37 @@
     },
     {
       "id": "api.system.file",
-      "sha256": "9fb6b6d259c807c5d0920273166b5621788e1bf9ebb400146f8e5a0cfa80e6ad",
+      "sha256": "ec237454ab982df354951b6a9d83a3d292f7ca08e9a4691771136f2e9de34a88",
       "title": "system.file API contracts",
       "virtual_path": "@openc/docs/topics/api.system.file.txt"
     },
     {
       "id": "api.system.io",
-      "sha256": "0fd30840645bf7882de28441dd82845c44b7958f837f520e1d2348c43678589a",
+      "sha256": "25fca5f296e87b1e52b2595039b72037df9e9501c623577991d17f797197eaf4",
       "title": "system.io API contracts",
       "virtual_path": "@openc/docs/topics/api.system.io.txt"
     },
     {
       "id": "api.system.memory",
-      "sha256": "0e3cfa477b875af9408417a3217c8d7778716b2654307089b6cbd1c632b32f4a",
+      "sha256": "b315cdc1a3a20d9f652cc7c514ad67f866b1211d0bd494742d74f718bde15152",
       "title": "system.memory API contracts",
       "virtual_path": "@openc/docs/topics/api.system.memory.txt"
     },
     {
       "id": "api.system.path",
-      "sha256": "15f1a6030519750b50618c08e20a464fa0d299f1644e415d539653b4bb514791",
+      "sha256": "e98dc913df78a9f0154f70f51ea509fa363e53de0ae01f4cf50c5ee59b1d0369",
       "title": "system.path API contracts",
       "virtual_path": "@openc/docs/topics/api.system.path.txt"
     },
     {
       "id": "api.system.process",
-      "sha256": "fff6a77e33b66a7527cae5414a2a823e002c33cad7413df2f0945c513f61fde3",
+      "sha256": "d644c3f5f67a9dff20fb3392994d8fc6b1b23e735cb3cbb7285b398e67e0c296",
       "title": "system.process API contracts",
       "virtual_path": "@openc/docs/topics/api.system.process.txt"
     },
     {
       "id": "api.system.text",
-      "sha256": "943bdb2d5c52025e9ae69e6b7ee3ba29583d6b58e4492f673e11dfb5036e0cb5",
+      "sha256": "2fe640b3574e938cb9461169a8f00bf193eea168b2a1756f52ca75981a380b27",
       "title": "system.text API contracts",
       "virtual_path": "@openc/docs/topics/api.system.text.txt"
     },
@@ -237,7 +255,7 @@
     },
     {
       "id": "library",
-      "sha256": "3531c0fbad72545b730e67a9e1c468622c489b54445f702992300ec7d588016e",
+      "sha256": "0ecd3a542cad868c56da4a2fe81a54650ed89cc11d3af9f826e4a1c5736c69d9",
       "title": "Library contracts and boundaries",
       "virtual_path": "@openc/docs/topics/library.txt"
     },
@@ -261,7 +279,7 @@
     },
     {
       "id": "tooling",
-      "sha256": "794c6a4cbb8c68a852b28ce951854f1e0d8516ae84e0602172f84f19e6707d54",
+      "sha256": "f228be5c358efaf1b620c9adf038d282326ea069beb71bf2bfd5971d9ea2d09f",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },
@@ -273,7 +291,7 @@
     },
     {
       "id": "workbench",
-      "sha256": "fd0c92ddd380bce81baa3171ddadae82ba7e0daf7bb4c6a9800dd1a619aa074f",
+      "sha256": "9eaa2b7db7c780e030fcebf2610a150aa4d9e4317da580626cfaf25f65037ab6",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     },
@@ -302,6 +320,12 @@
       "virtual_path": "@openc/docs/topics/example.hello.txt"
     },
     {
+      "id": "example.input",
+      "sha256": "42ffa6ac7b6aef1190e9a67dc8870e35f6f5ac5a1e10d5e299f64964d2a5c503",
+      "title": "Ask for a name in Console",
+      "virtual_path": "@openc/docs/topics/example.input.txt"
+    },
+    {
       "id": "example.report",
       "sha256": "f030b41694b5e180a481455ceadd9b06f81ad0aeca6875984c5f0e2d3d0b078c",
       "title": "Build a two-module UTF-8 report tool",
@@ -321,13 +345,13 @@
     },
     {
       "id": "example.window",
-      "sha256": "2da488e68a6b1f3ccdde9d46d31a2a6e3556c8ddd30b50e1b67a4c9a17adac32",
-      "title": "A bounded Windows UI lifetime in script mode",
+      "sha256": "d2c7731d2758262ea8415fcb9ecadcace6c9268899d12110d2443463e2c5042b",
+      "title": "Open a Windows GUI until you close it",
       "virtual_path": "@openc/docs/topics/example.window.txt"
     },
     {
       "id": "developer-guide",
-      "sha256": "45169897f77c70b97b58117a718533dcc0b6104fd221a74f2ad389d4c0431a7b",
+      "sha256": "788d74ef34b15c967cb353d6236868fa1080a14d39b755b1f870369005074ae7",
       "title": "Developer guide",
       "virtual_path": "@openc/docs/topics/developer-guide.txt"
     },

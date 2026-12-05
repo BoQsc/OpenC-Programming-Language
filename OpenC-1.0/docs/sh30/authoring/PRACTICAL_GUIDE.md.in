@@ -1,0 +1,346 @@
+# OpenC practical guide
+
+Start with the [full developer reference](REFERENCE.md) when you need a rule,
+library operation or tool option. This guide takes the other route: run a
+complete task, inspect its source, then change it with a known result to compare.
+Keep [Foundations](FOUNDATIONS.md) and [Engineering practices](ENGINEERING_PRACTICES.md)
+beside you for explanations of types, modules, ownership and failure policy.
+
+The examples target Windows x86-64 Hosted. Native programs, scripts and eval
+are distinct execution paths. The [capability map](CAPABILITIES.md) separates
+bundled interfaces, repository interfaces and mode/platform limits. These pages
+do not establish a new release qualification; use the
+[qualification record](../VERIFICATION_STATUS.md) for the exact released binary.
+
+## 1. Open and run your first example
+
+In the graphical workbench:
+
+1. Open **Reference (F1)**. The reference reader preserves your editor buffer.
+2. Enter **`example.hello`** in the search field and choose **Search / Go**.
+3. On that exact example topic, choose **Open example**. OpenC copies the
+   complete example into a fresh scratch directory and opens its entry file
+   in a new tab in the existing editor, or starts an editor if none is open.
+   Opening it does not execute it or replace another tab's edits.
+4. Choose **Run** (F5) in that tab. This hello source has `main` and its
+   project, so it follows the native build-and-run path. Read program output
+   and any compiler diagnostics in the output area.
+
+Use the exact topic ID above: a general search for `hello` can return several
+pages. **Open example** needs an example topic. Other tasks below use
+`example.input`, `example.arguments`, `example.unicode`, `example.report`, `example.cleanup`,
+`example.script`, `example.eval` and `example.window`. Eval is an expression
+resource; use the eval command described below rather than assuming every
+opened `.p` file is a native program. See the
+[workbench workflow](WORKBENCH.md#offline-reference-sh-29) for navigation and
+scratch persistence.
+
+For a terminal workflow, export a complete editable copy to a new directory:
+
+```powershell
+openc docs --export-example hello C:\Projects\hello-lesson
+Set-Location C:\Projects\hello-lesson
+openc build --project=openc.project.json --output=hello.exe
+if ($LASTEXITCODE -eq 0) { ./hello.exe }
+$LASTEXITCODE
+```
+
+The destination must not already exist. Create its parent directory first if
+needed. These commands assume `openc` is on `PATH`; otherwise invoke its full
+path with PowerShell's call operator, such as `& 'C:\tools\openc.exe'`.
+Run the executable only after a successful build so an older executable cannot
+masquerade as the result of a failed edit. Inspect `$LASTEXITCODE` immediately
+after the command you are checking.
+
+Here is the whole [hello source](sh29_examples/hello/main.p), paired with the
+manifest's exact expected results:
+
+{{example:hello/main.p}}
+
+{{cases:hello}}
+
+`i32 main()` is the native entry point; its return value is the program exit
+code. `import system.io;` declares the module dependency, and `io.println`
+writes text followed by a newline. Source and redirected text output are UTF-8;
+terminal fonts can still affect how characters look.
+
+## 2. Choose the execution path for the task
+
+### Ask the user for a name
+
+Open `example.input` through Reference, choose **Open example**, then **Run (F5)**.
+Click **Console**, type a name, and press **Enter**. The answer and result stay in
+that same Console. Do not type your answer into the source editor or optional
+Interactive Session field. **Stop (F8)** cancels a waiting run.
+An empty answer uses `stranger`. The example keeps its greeting logic at the top
+and its bounded Windows input helper below; `system.io` does not yet expose a
+standard `read_line` operation. This example uses the Windows script evaluator,
+not the native linker. See its [instructions](sh29_examples/input/README.md).
+
+{{example:input/task.p}}
+
+{{cases:input}}
+
+### Compare execution paths
+
+| Task | Command shape | Source and result |
+| --- | --- | --- |
+| Build an independent executable | `openc build --project=PROJECT --output=APP.exe` | Native functions including `i32 main()`; Windows x64 executable |
+| Run a native project while editing | `openc run --project=PROJECT -- ARGS` | Builds, launches after success, waits and returns the program exit code |
+| Run a short automation task | `openc script task.p -- ARGS` | Top-level statements and declarations in a bounded evaluator |
+| Calculate an expression | `openc eval EXPRESSION` | Expression text as one command argument; prints the value |
+| Explore over several cells | `openc repl` | Persistent evaluator session; earlier external effects remain |
+
+Use a project for multiple user modules. The single-file native shortcut
+registers bundled modules but does not discover arbitrary neighbouring user
+sources. The examples' native project files map `@openc/` library paths to
+embedded resources; they do not require a separate standard-library directory
+beside a copied compiler. This does not make all repository modules available
+or every declaration executable in every mode.
+
+The evaluator has finite source, value, output and instruction limits. A script
+is not an unrestricted native application. General callbacks and first-class
+function values are outside Native 1.0; Linux, ARM and freestanding targets are
+not established by these Windows examples. Consult the
+[tool reference](reference/TOOL_REFERENCE.md) before adding command options.
+
+For the remaining CLI lessons, use a disposable copy of
+[the complete examples](sh29_examples/README.md) and begin in its
+`docs/sh29_examples` directory. Each command below identifies its subdirectory.
+An exported individual example instead starts directly in that subdirectory.
+
+## 3. Accept an argument and explain mistakes
+
+From the examples directory:
+
+```powershell
+Push-Location arguments
+openc run --project=openc.project.json -- 'Ada 世界🙂'
+$LASTEXITCODE
+openc run --project=openc.project.json
+$LASTEXITCODE
+Pop-Location
+```
+
+{{example:arguments/main.p}}
+
+{{cases:arguments}}
+
+`process.argument_count()` excludes the executable name; index zero is the
+first user argument. Check the count before accessing an argument. Quotes keep
+a name containing spaces in one argument. With `openc run`, put program
+arguments after `--`. With a built executable, pass them directly: the compiler's
+separator is not part of the executable's argument syntax.
+
+The missing-name and extra-name cases are intentional usage failures. An
+expected nonzero program exit is different from a compiler failure. This
+example reports usage on stdout; the case block records that choice precisely
+rather than assuming every error message goes to stderr.
+
+## 4. Count text without confusing scalars and bytes
+
+```powershell
+Push-Location unicode
+openc run --project=openc.project.json
+$LASTEXITCODE
+Pop-Location
+```
+
+{{example:unicode/main.p}}
+
+{{cases:unicode}}
+
+`text.length` counts Unicode scalars and `text.byte_length` counts UTF-8 bytes.
+A combining accent can make two scalars appear as one glyph. Neither count is
+a general grapheme count, terminal column count or normalization operation.
+The source comment identifies the combining spelling used here.
+
+The last lookup deliberately crosses the scalar boundary. `text.scalar_at`
+returns `status` and conditionally initializes its `out` target. The failure
+branch never reads the unavailable scalar. Follow that pattern for your own
+recoverable operations: declaring an output variable does not initialize it.
+
+## 5. Build a report from two modules
+
+The [report project](sh29_examples/report/openc.project.json) registers
+`main.p` as `example.main` and `summary.p` as `lesson.summary`. Keep both files
+and the bundled-module registrations when copying the project.
+
+```powershell
+Push-Location report
+openc build --project=openc.project.json --output=report.exe
+if ($LASTEXITCODE -eq 0) { ./report.exe input.txt report.txt }
+$LASTEXITCODE
+Get-Content -Encoding utf8 report.txt
+Pop-Location
+```
+
+Use a new disposable output path. `Get-Content` displays lines; use the case
+block's exact file contents when checking newline bytes.
+
+{{example:report/main.p}}
+
+{{example:report/summary.p}}
+
+{{cases:report}}
+
+The analysis module exports `Counts` and `analyze`. Project mapping gives the
+module its identity; its short qualifier is `summary`. `analyze` walks scalars,
+counts LF separators, and counts a nonempty unterminated final line. CRLF has
+one LF but contributes both characters to scalar and byte totals. A lone CR
+does not become an extra separator under this algorithm. Empty input stays
+empty for line counting. Keeping the calculation apart from file I/O makes
+that policy visible and testable.
+
+The driver checks arguments, reads UTF-8, analyzes it, and only then opens the
+output. Its `File` local is a resource even though its type name is short.
+Calls use the module qualifier `file`; see
+[modules and types](FOUNDATIONS.md#modules-and-types-answer-different-questions).
+The writer checks open, registers close after success, checks each write, and
+returns the flush status. Success is reported only after those steps succeed.
+
+Try the failure paths from the report directory after a successful build:
+
+```powershell
+./report.exe missing.txt unused.txt
+$LASTEXITCODE
+./report.exe input.txt missing-directory/report.txt
+$LASTEXITCODE
+./report.exe input.txt input.txt
+$LASTEXITCODE
+```
+
+Ensure `missing.txt`, `unused.txt` and `missing-directory` are absent first,
+using a fresh disposable working directory for repeatable results. The case
+block gives the expected exits and required file absence. The same-path guard
+compares argument text only; aliases, hard links and differently spelled paths
+can still refer to the same file. Choose distinct files yourself.
+
+Opening with truncation can destroy previous contents before a later write or
+flush fails. Failure can leave an empty or partial output. The example creates
+no directories, backup or atomic replacement. Treat an output from a failed
+run as incomplete; do not feed it into a later successful-looking workflow.
+See [output policy](ENGINEERING_PRACTICES.md#decide-what-incomplete-output-means)
+before adapting this task to valuable data.
+
+## 6. Release a resource on an early return
+
+```powershell
+Push-Location cleanup
+openc run --project=openc.project.json -- result.txt commit
+$LASTEXITCODE
+openc run --project=openc.project.json -- result.txt cancel
+$LASTEXITCODE
+Pop-Location
+```
+
+{{example:cleanup/main.p}}
+
+{{cases:cleanup}}
+
+`scope file.close(output)` registers a later consuming release after open
+succeeds. It runs on both returns from `write_checked`. A failed open creates
+no usable owner to close. Once cleanup owns that obligation, do not add a
+second manual close or move the owner elsewhere.
+
+The cancellation branch returns before writing, then the caller reopens the
+path and writes a recovery result. That exercises closure across an early
+return. The mode named `commit` is this lesson's branch name, not a transaction
+API: opening may already have truncated the file. Cleanup releases ownership;
+it does not undo filesystem effects. Flush is fallible completion and must
+remain an explicit checked operation before no-fail close.
+
+## 7. Automate a short task with a script
+
+From the examples directory:
+
+```powershell
+openc script script/task.p -- 'from 世界🙂'
+$LASTEXITCODE
+openc script script/task.p
+$LASTEXITCODE
+```
+
+{{example:script/task.p}}
+
+{{cases:script}}
+
+The top-level statements execute in order and call the declared `twice`
+function. The script guards argument access just like the native example.
+Each CLI invocation starts fresh and produces no standalone executable.
+To make a native application, place executable statements inside `main`,
+retain needed declarations/imports, and choose program exit codes explicitly.
+
+The graphical scratch editor has a final-expression convenience and a source
+size bound; it does not redefine native source grammar. The CLI script above
+uses the complete canonical file, including its imports and semicolons.
+
+## 8. Evaluate one expression
+
+The [expression resource](sh29_examples/eval/expression.p) is stored as UTF-8
+for packaging and testing. Eval consumes its contents as an argument, not the
+path to that file:
+
+```powershell
+$expression = [System.IO.File]::ReadAllText((Join-Path (Get-Location) 'eval/expression.p'), [System.Text.Encoding]::UTF8).TrimEnd([char]10)
+openc eval $expression
+$LASTEXITCODE
+```
+
+{{example:eval/expression.p}}
+
+{{cases:eval}}
+
+This expression has no `main` and no script-level sequence of statements.
+For interactive exploration, `openc repl` retains successful earlier cells.
+A compile error preserves the prior session; a runtime fault invalidates it
+and requires `:reset`. Files already written and other external effects remain.
+
+## 9. Open a Windows GUI until you close it
+
+In Reference, search for `example.window`, choose **Open example**, then
+**Run (F5)** in the example's tab. A small separate window titled **Ready 世界🙂**
+opens and stays open until you choose **Close (X)**. There is no automatic
+close timer. The editor reports success and `window_result=0` after normal
+closure. **Stop (F8)** cancels the running example and closes its window.
+
+```powershell
+openc script window/task.p
+# Close the window before the command below can execute.
+$LASTEXITCODE
+```
+
+{{example:window/task.p}}
+
+{{cases:window}}
+
+The default creates a real HWND of the system `STATIC` class, updates
+its Unicode title, checks the UTF-16 title length, and displays it without
+foreground activation or cursor movement. It pumps messages until you close
+the window, then verifies that its handle is invalid. The script prints an internal
+step result: check that text as well as the process exit. A script can exit
+normally while printing a failed internal result.
+
+For unattended tests, use `openc script window/task.p -- --hidden` explicitly.
+That mode checks and destroys a hidden window without waiting for a click;
+the shared manifest case uses this flag. `--show` remains an alias for the
+visible default. Hosted GUI checks exercise the interactive Run/F5 path and
+normal closure separately; visible tests should run on the disposable hosted
+desktop to avoid disturbing the current computer user.
+
+This exact example uses the Windows x64 script evaluator's scalar/pointer FFI
+bridge. It does not establish arbitrary external linking in native mode.
+The system class supplies the window procedure; no user callback is introduced.
+Owned UTF-16 strings remain alive across the Win32 calls, and an owned aligned
+byte buffer holds the x64 message record. Scope actions bound those lifetimes.
+Changing a signature, record layout, pointer range or target requires a fresh
+ABI review; `unsafe` leaves those obligations with the author.
+
+## Continue from a working result
+
+For a small extension, change the report's line policy and add a fixture that
+distinguishes the old and new behavior. Keep the I/O policy explicit. Consult
+[Foundations](FOUNDATIONS.md) for source concepts and
+[Engineering practices](ENGINEERING_PRACTICES.md) for failure-path review,
+security boundaries and validation. Use the [full reference](REFERENCE.md)
+for exact rules, complete library contracts and tool syntax.

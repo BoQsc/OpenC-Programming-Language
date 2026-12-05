@@ -9,7 +9,7 @@ import system.text;
 // model updates. There is no HTML/WebView or mutable process-global state.
 struct Sh28Gui {
     usize window; usize editor; usize terminal; usize command; usize browser; usize status_window;
-    usize command_label; usize guide;
+    usize command_label; usize guide; usize status_separator; ptr byte design;
     ptr byte buttons; ptr byte message; Sh28Bytes edit_text; Sh28Bytes terminal_text;
     usize width; usize height; usize dpi; usize font; usize revision;
     usize terminal_generation; usize browser_selection; usize high_surrogate;
@@ -20,14 +20,26 @@ struct Sh28Gui {
     bool reference; ptr byte topic_map; usize topic_count;
     ptr byte reference_history; usize reference_count; usize reference_at;
     ptr byte reference_links; usize reference_link_count; usize reference_link_selection;
+    ptr byte host; usize tabs; usize close_tab; usize output_label; ptr byte tab_data;
+    usize tab_count; usize tab_active; usize tab_serial; usize pending_tab;
+    bool pending_close; bool closing; Sh28Bytes open_requests; usize profile_token;
+    usize tooltips;ptr byte tooltip_texts;usize tooltip_flags;usize tooltip_dpi;usize tooltip_tab_mode;
+    usize editor_input_due;usize editor_sync_limit;
+    bool startup_held;bool startup_presented;
 }
 unsafe usize sh28_gui_create(ref Sh28Host h, text kind, text title, usize style, usize parent, usize id) {
+    if parent!=0 {style=style|cast(usize,67108864);}
     Sh28Bytes class_name = sh28_wide(kind); Sh28Bytes caption = sh28_wide(title);
     usize handle = sh28_os12(h, 30, 0, sh28_address(class_name.data), sh28_address(caption.data), style, 40, 40, 1100, 760, parent, id, 0, 0);
     sh28_free(class_name); sh28_free(caption); return handle;
 }
 unsafe void sh28_gui_text(ref Sh28Host h, usize handle, text value) {
-    Sh28Bytes wide = sh28_wide(value); sh28_os(h, 35, handle, sh28_address(wide.data), 0, 0, 0, 0); sh28_free(wide);
+    sh28_gui_text_message(h,handle,12,0,value);
+}
+unsafe void sh28_gui_text_message(ref Sh28Host host,usize handle,usize message,usize flags,text value) {
+    usize length=text.byte_length(value);if length>2097154 {return;}Sh28Bytes input=sh28_bytes(length);sh28_put(input,value);scope sh28_free(input);
+    usize units=0;if length>0 {units=sh28_os(host,204,65001,8,sh28_address(input.data),length,0,0);if units==0 {return;}}
+    ptr byte wide=memory.alloc((units+1)*2);scope memory.free(wide);if units>0 && sh28_os(host,204,65001,8,sh28_address(input.data),length,sh28_address(wide),units)!=units {return;}*(wide+units*2)=cast(byte,0);*(wide+units*2+1)=cast(byte,0);sh28_os(host,34,handle,message,flags,sh28_address(wide),0,0);
 }
 unsafe bool sh28_gui_association_enabled() {
     return sh28_shell_is_enabled();
@@ -46,7 +58,9 @@ unsafe void sh28_gui_get_text(ref Sh28Host h, usize handle, ref Sh28Bytes output
     usize length = sh28_os(h, 37, handle, 0, 0, 0, 0, 0);
     if length > output.capacity { sh28_clear(output); output.ok = false; return; }
     ptr byte data = memory.alloc((length + 1) * 2); scope memory.free(data); sh28_workbench_zero(data, (length + 1) * 2);
-    usize got = sh28_os(h, 36, handle, sh28_address(data), length + 1, 0, 0, 0); sh28_from_wide(output, data, got);
+    usize got = sh28_os(h, 36, handle, sh28_address(data), length + 1, 0, 0, 0);sh28_clear(output);if got==0 {return;}
+    usize needed=sh28_os12(h,203,65001,0,sh28_address(data),got,0,0,0,0,0,0,0,0);if needed==0 || needed>output.capacity {output.ok=false;return;}
+    usize written=sh28_os12(h,203,65001,0,sh28_address(data),got,sh28_address(output.data),output.capacity,0,0,0,0,0,0);if written!=needed {output.ok=false;return;}output.length=written;*(output.data+written)=cast(byte,0);
 }
 unsafe usize sh28_gui_confirm(ref Sh28Host h, ref Sh28Gui g, text question, usize flags) {
     Sh28Bytes wide = sh28_wide(question); Sh28Bytes title = sh28_wide("OpenC workbench");
@@ -54,6 +68,7 @@ unsafe usize sh28_gui_confirm(ref Sh28Host h, ref Sh28Gui g, text question, usiz
     sh28_free(wide); sh28_free(title); return result;
 }
 unsafe bool sh28_gui_discard(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g) {
+    if g.tab_count>0 {return sh28_gui_tabs_confirm_all(h,w,g);}
     if g.editor_valid && !sh28_dirty(w.document) { return true; }
     return sh28_gui_confirm(h, g, "Discard unsaved source changes?", 292) == 6;
 }
@@ -77,48 +92,40 @@ unsafe usize sh28_gui_font(ref Sh28Host h, usize dpi) {
     memory.store_usize(h.args + 104, sh28_address(face.data));
     usize font = sh28_platform_call(memory.load_usize(h.api + 60 * 8), h.args, 14); sh28_free(face); return font;
 }
+unsafe usize sh28_gui_status_width(ref Sh28Host host, ref Sh28Workbench workbench, ref Sh28Gui gui) {
+    Sh28Bytes caption=sh28_wide(sh28_view(workbench.notice));
+    usize units=0;if caption.ok && caption.length>=2 {units=(caption.length-2)/2;}
+    usize measured=units*8*gui.dpi/96;
+    usize dc=sh28_os(host,114,gui.status_window,0,0,0,0,0);
+    if dc!=0 {
+        usize font=sh28_os(host,34,gui.status_window,49,0,0,0,0);usize previous=0;
+        if font!=0 {previous=sh28_os(host,116,dc,font,0,0,0,0);}
+        ptr byte extent=memory.alloc(8);sh28_workbench_zero(extent,8);
+        if sh28_os(host,118,dc,sh28_address(caption.data),units,sh28_address(extent),0,0)!=0 {measured=sh28_read32(extent,0);}
+        memory.free(extent);
+        if previous!=0 && previous!=~cast(usize,0) {sh28_os(host,116,dc,previous,0,0,0,0);}
+        sh28_os(host,115,gui.status_window,dc,0,0,0,0);
+    }
+    sh28_free(caption);
+    return measured;
+}
+unsafe void sh28_gui_status_layout(ref Sh28Host host, ref Sh28Workbench workbench, ref Sh28Gui gui) {
+    if gui.dpi==0 || gui.width==0 {return;}
+    usize measured=sh28_gui_status_width(host,workbench,gui);
+    usize padding=8*gui.dpi/96;usize first_width=measured+padding;
+    if first_width>gui.width/2 {first_width=gui.width/2;}
+    usize row_height=(52*gui.dpi/96)/2;usize top=gui.height-row_height;usize divider=2*gui.dpi/96;
+    usize guide_left=first_width+divider+padding;
+    if guide_left>=gui.width {return;}
+    sh28_os(host,38,gui.status_window,0,top,first_width,row_height,1);
+    sh28_os(host,38,gui.status_separator,first_width,top+padding/2,divider,row_height-padding,1);
+    sh28_os(host,38,gui.guide,guide_left,top,gui.width-guide_left,row_height,1);
+}
 unsafe void sh28_gui_layout(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g) {
-    sh28_os(h, 39, g.window, sh28_address(h.scratch), 0, 0, 0, 0);
-    usize width = sh28_read32(h.scratch, 8); usize height = sh28_read32(h.scratch, 12);
-    usize dpi = sh28_os(h, 48, g.window, 0, 0, 0, 0, 0); if dpi == 0 { dpi = 96; }
-    if width == g.width && height == g.height && dpi == g.dpi { return; }
-    g.width = width; g.height = height;
-    if dpi != g.dpi {
-        usize old = g.font; g.font = sh28_gui_font(h, dpi); g.dpi = dpi;
-        sh28_os(h, 34, g.editor, 48, g.font, 1, 0, 0); sh28_os(h, 34, g.terminal, 48, g.font, 1, 0, 0); sh28_os(h, 34, g.command, 48, g.font, 1, 0, 0);
-        if old != 0 { sh28_os(h, 61, old, 0, 0, 0, 0, 0); }
-    }
-    usize toolbar = 32 * dpi / 96; usize integration = 26 * dpi / 96;
-    usize location_height = 20 * dpi / 96; usize guidance = 20 * dpi / 96;
-    usize content_top = toolbar + integration + location_height + guidance; usize bottom = 52 * dpi / 96; usize sidebar = 180 * dpi / 96;
-    if width < sidebar + 160 || height < content_top + bottom + 120 { return; }
-    usize editor_height = (height - content_top - bottom) * 2 / 3; usize term_height = height - content_top - bottom - editor_height;
-    usize i = 0; while i < 11 {
-        usize action = i; if i == 0 { action = 7; } if i == 1 { action = 9; } if i == 2 { action = 10; }
-        if i >= 3 && i <= 9 { action = i - 3; } if i == 10 { action = 8; }
-        usize button = memory.load_usize(g.buttons + action * 8);
-        sh28_os(h, 38, button, i * width / 11, 0, (i + 1) * width / 11 - i * width / 11, toolbar, 1); i = i + 1;
-    }
-    usize shell_button = 0; while shell_button < 5 {
-        usize shell_action = 11 + shell_button; if shell_button == 4 { shell_action = 16; }
-        usize shell_control = memory.load_usize(g.buttons + shell_action * 8);
-        sh28_os(h, 38, shell_control, shell_button * width / 5, toolbar, (shell_button + 1) * width / 5 - shell_button * width / 5, integration, 1);
-        shell_button = shell_button + 1;
-    }
-    sh28_os(h, 38, memory.load_usize(g.buttons + 120), 0, toolbar + integration, width, location_height, 1);
-    sh28_os(h, 38, g.guide, 0, toolbar + integration + location_height, width, guidance, 1);
-    sh28_os(h, 38, g.browser, 0, content_top, sidebar, height - content_top - bottom, 1);
-    sh28_os(h, 38, g.editor, sidebar, content_top, width - sidebar, editor_height, 1);
-    sh28_os(h, 38, g.terminal, sidebar, content_top + editor_height, width - sidebar, term_height, 1);
-    sh28_os(h, 38, g.command_label, 0, height - bottom, sidebar, bottom / 2, 1);
-    sh28_os(h, 38, g.command, sidebar, height - bottom, width - sidebar, bottom / 2, 1);
-    sh28_os(h, 38, g.status_window, 0, height - bottom / 2, width, bottom / 2, 1);
-    usize cols = (width - sidebar) / (8 * dpi / 96); usize rows = term_height / (19 * dpi / 96);
-    if cols > 240 { cols = 240; } if rows > 100 { rows = 100; } if cols < 1 { cols = 1; } if rows < 1 { rows = 1; }
-    sh28_terminal_resize(w.terminal, cols, rows); sh28_child_resize(h, w.program, cols, rows);
-    g.terminal_generation = 0;
+    if g.design!=null {sh31_layout(h,w,g);}
 }
 unsafe void sh28_gui_sync_editor(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g) {
+    g.editor_input_due=0;g.editor_sync_limit=0;
     if sh28_os(h, 34, g.editor, 184, 0, 0, 0, 0) == 0 { return; }
     sh28_gui_get_text(h, g.editor, g.edit_text);
     if !g.edit_text.ok { g.editor_valid = false; sh28_status(w, "Source limit exceeded; shorten the native edit buffer before saving"); return; }
@@ -132,30 +139,57 @@ unsafe void sh28_gui_sync_editor(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gu
         usize old_end = old_n; usize new_end = new_n;
         while old_end > start && new_end > start && *(w.document.body.data + old_end - 1) == *(g.edit_text.data + new_end - 1) { old_end = old_end - 1; new_end = new_end - 1; }
         while new_end < new_n && cast(u8, *(g.edit_text.data + new_end)) >= 128 && cast(u8, *(g.edit_text.data + new_end)) < 192 { new_end = new_end + 1; old_end = old_end + 1; }
+        bool lexical_safe=sh31_edit_safe(sh28_view(w.document.body),sh28_view(g.edit_text),start,old_end,new_end);
         if !sh28_edit(w.document, start, old_end - start, text.from_utf8(g.edit_text.data + start, new_end - start)) {
             g.editor_valid = false; sh28_status(w, "Source exceeds 1 MiB; shorten it before saving"); return;
+        }
+        if g.design!=null {ref Sh31Design design=*reinterpret(ptr Sh31Design,g.design);bool local=lexical_safe && (!design.syntax_edit || design.syntax_local);usize dirty_begin=start;usize dirty_end=new_end;
+            if local && design.syntax_edit {usize previous_begin=design.syntax_edit_begin;usize previous_end=design.syntax_edit_end;
+                if previous_begin>start {if previous_begin>=old_end {previous_begin=new_end+previous_begin-old_end;}else {previous_begin=start;}}
+                if previous_end>=start {if previous_end>=old_end {previous_end=new_end+previous_end-old_end;}else {previous_end=new_end;}}
+                if previous_begin<dirty_begin {dirty_begin=previous_begin;}if previous_end>dirty_end {dirty_end=previous_end;}
+            }
+            design.syntax_local=local;design.syntax_edit=true;design.syntax_edit_begin=dirty_begin;design.syntax_edit_end=dirty_end;if start<=design.syntax_checkpoint_byte {design.syntax_checkpoint_valid=false;}
         }
         w.revision = w.revision + 1;
     }
     sh28_os(h, 34, g.editor, 185, 0, 0, 0, 0);
     g.editor_valid = true;
 }
+unsafe void sh34_gui_sync_tick(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
+    bool pending=gui.editor_input_due>0;if pending {usize now=sh28_os(host,27,0,0,0,0,0,0);if now<gui.editor_input_due && now<gui.editor_sync_limit {return;}}
+    sh28_gui_sync_editor(host,workbench,gui);if pending && gui.design!=null {sh31_title(host,workbench,gui);}
+}
 unsafe usize sh28_gui_unit_at(ref Sh28Document doc, usize byte_offset) {
-    usize i = 0; usize units = 0;
-    while i < byte_offset && i < doc.body.length {
-        u8 b = cast(u8, *(doc.body.data + i)); if b == 10 { units = units + 1; }
-        if b >= 240 { units = units + 2; } else { units = units + 1; } i = sh28_next(sh28_view(doc.body), i);
+    return sh28_gui_text_units(sh28_view(doc.body),byte_offset);
+}
+unsafe usize sh28_gui_text_units(text source,usize byte_offset) {
+    usize offset = 0; usize units = 0;
+    while offset < byte_offset && offset < text.byte_length(source) {
+        u8 character = sh28_byte(source,offset);
+        if character >= 240 { units = units + 2; } else { units = units + 1; } offset = sh28_next(source, offset);
     } return units;
 }
 unsafe void sh28_gui_show_editor(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g) {
-    sh28_clear(g.edit_text); usize i = 0;
-    while i < w.document.body.length { u8 b = cast(u8, *(w.document.body.data + i)); if b == 10 { sh28_octet(g.edit_text, 13); } sh28_octet(g.edit_text, b); i = i + 1; }
-    sh28_gui_text(h, g.editor, sh28_view(g.edit_text)); sh28_os(h, 34, g.editor, 185, 0, 0, 0, 0);
+    if g.editor_valid && g.edit_text.ok {
+        usize first=0;usize old_end=g.edit_text.length;usize new_end=w.document.body.length;
+        while first<old_end && first<new_end && *(g.edit_text.data+first)==*(w.document.body.data+first) {first=first+1;}
+        if first<old_end || first<new_end {
+            while first>0 && first<new_end && cast(u8,*(w.document.body.data+first))>=128 && cast(u8,*(w.document.body.data+first))<192 {first=first-1;}
+            while old_end>first && new_end>first && *(g.edit_text.data+old_end-1)==*(w.document.body.data+new_end-1) {old_end=old_end-1;new_end=new_end-1;}
+            while new_end<w.document.body.length && cast(u8,*(w.document.body.data+new_end))>=128 && cast(u8,*(w.document.body.data+new_end))<192 {new_end=new_end+1;old_end=old_end+1;}
+            usize start_units=sh28_gui_text_units(sh28_view(g.edit_text),first);usize removed_units=sh28_gui_text_units(text.from_utf8(g.edit_text.data+first,old_end-first),old_end-first);
+            sh28_os(h,34,g.editor,177,start_units,start_units+removed_units,0,0);sh28_gui_text_message(h,g.editor,194,0,text.from_utf8(w.document.body.data+first,new_end-first));
+        }
+    }else {sh28_gui_text(h,g.editor,sh28_view(w.document.body));}
+    sh28_set(g.edit_text,sh28_view(w.document.body));sh28_os(h, 34, g.editor, 185, 0, 0, 0, 0);
+    if g.design!=null {ref Sh31Design design=*reinterpret(ptr Sh31Design,g.design);design.syntax_checkpoint_valid=false;design.syntax_local=false;design.syntax_full=true;design.syntax_due=1;}
     sh28_os(h, 34, g.editor, 177, sh28_gui_unit_at(w.document, w.document.cursor), sh28_gui_unit_at(w.document, w.document.anchor), 0, 0);
     sh28_os(h, 34, g.editor, 183, 0, 0, 0, 0);
     g.editor_valid = true;
 }
 unsafe void sh28_gui_browser_fill(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g) {
+    if g.design!=null {sh31_tree_fill(h,w,g);return;}
     sh28_os(h, 34, g.browser, 388, 0, 0, 0, 0); // LB_RESETCONTENT
     usize start = 0; usize i = 0; while i <= w.browser.length {
         if i == w.browser.length || *(w.browser.data + i) == cast(byte, 10) {
@@ -239,6 +273,7 @@ unsafe void sh28_gui_reveal_tick(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gu
 }
 unsafe void sh28_gui_action(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, usize action) {
     if g.reference { sh29_gui_action(h, w, g, action); return; }
+    if g.design!=null && action==8 {sh33_tools_menu(h,w,g);return;}
     usize reveal_generation = g.reveal_generation;
     if action == 11 || action == 15 {
         g.reveal_generation = g.reveal_generation + 1; reveal_generation = g.reveal_generation;
@@ -246,9 +281,9 @@ unsafe void sh28_gui_action(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, 
     }
     sh28_gui_sync_editor(h, w, g);
     if !g.editor_valid && (action == 2 || action == 6 || action == 7 || action == 8 || action == 10) { return; }
-    if action == 0 { if sh28_gui_discard(h, w, g) { sh28_new(w.document); sh28_gui_show_editor(h, w, g); } }
+    if action == 0 { sh28_gui_tab_new(h,w,g); }
     if action == 1 {
-        if sh28_gui_discard(h, w, g) { Sh28Bytes name = sh28_bytes(32768); if sh28_gui_file_dialog(h, g, false, name) { sh28_workbench_open(h, w, sh28_view(name)); sh28_gui_show_editor(h, w, g); } sh28_free(name); }
+        Sh28Bytes name = sh28_bytes(32768); if sh28_gui_file_dialog(h, g, false, name) { sh28_workbench_open(h, w, sh28_view(name)); } sh28_free(name);
     }
     if action == 2 {
         if w.document.path.length > 0 { sh28_workbench_save(w, sh28_view(w.document.path)); }
@@ -256,7 +291,9 @@ unsafe void sh28_gui_action(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, 
     }
     if action == 3 { sh28_undo(w.document, false); sh28_gui_show_editor(h, w, g); }
     if action == 4 { sh28_undo(w.document, true); sh28_gui_show_editor(h, w, g); }
-    if action == 5 { sh28_gui_text(h, g.command, ":find "); sh28_os(h, 43, g.command, 0, 0, 0, 0, 0); sh28_os(h, 34, g.command, 177, 6, 6, 0, 0); }
+    if action == 5 {if g.design!=null {sh31_find_open(h,g);}else {sh28_gui_text(h, g.command, ":find ");sh28_os(h,43,g.command,0,0,0,0,0);sh28_os(h,34,g.command,177,6,6,0,0);}}
+    if g.design!=null && (action==6 || action==7) {sh31_panel_select(h,w,g,0);}
+    if g.design!=null && action==8 {sh31_panel_select(h,w,g,1);}
     if action == 6 || action == 7 { if sh28_workbench_build(h, w, action == 7) { g.showing_diagnostics = false; g.terminal_generation = 0; } }
     if action == 8 { if sh28_workbench_evaluate(h, w, sh28_view(w.document.body)) { g.showing_diagnostics = false; g.terminal_generation = 0; } }
     if action == 9 { sh28_workbench_cancel(h, w); }
@@ -287,22 +324,18 @@ unsafe void sh28_gui_action(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, 
         if g.association_enabled {
             if sh28_shell_disable(process.executable_path()) {
                 if !sh28_gui_association_enabled() {sh28_status(w,".p automatic opening with OpenC disabled");}
-                else {sh28_status(w,"Windows still selects OpenC. Use Default Apps to choose another handler.");}
+                else {sh28_status(w,"Windows still selects OpenC. Choose another handler in Windows Settings.");}
             } else {sh28_status(w,"Could not disable the OpenC association; existing defaults were preserved");}
         } else {
             if sh28_shell_enable(process.executable_path()) {
                 if sh28_shell_is_default(process.executable_path()) { sh28_status(w, ".p files now open with OpenC automatically"); }
-                else { sh28_status(w, "OpenC registered; Windows kept another default. Use Default Apps to change it."); }
+                else { sh28_status(w, "OpenC registered; Windows kept another default. Change it in Windows Settings."); }
             } else { sh28_status(w, "Could not register OpenC for .p files"); }
         }
         sh28_gui_association_refresh(h,g,true);
     }
-    if action == 14 {
-        if sh28_shell_defaults() { sh28_status(w, "Windows Default apps opened. Choose an application for .p files."); }
-        else { sh28_status(w, "Could not open Windows Default apps; open Settings > Apps > Default apps."); }
-    }
     if action == 16 {
-        if !sh29_launch(h, "docs --gui", "") { sh28_status(w, "Could not open the offline reference"); }
+        if !sh32_reference_open(h,g,"") { sh28_status(w, "Could not open the offline reference"); }
     }
     w.revision = w.revision + 1;
 }
@@ -320,14 +353,13 @@ unsafe void sh28_gui_clipboard_input(ref Sh28Host h, ref Sh28Workbench w, ref Sh
 }
 unsafe bool sh28_gui_key(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, usize target, usize message, usize key) {
     if g.reference { return sh29_gui_key(h, w, g, target, message, key); }
+    if g.design!=null && sh31_key(h,w,g,target,message,key) {return true;}
     bool control = (sh28_os(h, 45, 17, 0, 0, 0, 0, 0) & 32768) != 0;
     bool shift = (sh28_os(h, 45, 16, 0, 0, 0, 0, 0) & 32768) != 0;
     if message == 256 {
         if control && key==9 {
-            usize pane=0;if target==g.terminal {pane=1;}if target==g.command {pane=2;}if target==g.browser {pane=3;}
-            if shift {pane=(pane+3)%4;}else {pane=(pane+1)%4;}
-            usize next=g.editor;if pane==1 {next=g.terminal;}if pane==2 {next=g.command;}if pane==3 {next=g.browser;}
-            sh28_os(h,43,next,0,0,0,0,0);return true;
+            usize next=(g.tab_active+1)%g.tab_count;if shift {next=(g.tab_active+g.tab_count-1)%g.tab_count;}
+            sh28_gui_tab_select(h,w,g,next);return true;
         }
         if target==g.browser && key==8 {
             Sh28Bytes full=sh28_absolute_path(h,sh28_view(w.project));
@@ -336,15 +368,16 @@ unsafe bool sh28_gui_key(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, usi
             if parent.length>0 {sh28_browser(h,w,sh28_view(parent));sh28_gui_browser_fill(h,w,g);}sh28_free(parent);sh28_free(full);return true;
         }
         if target == g.terminal && shift && (key == 33 || key == 34) { sh28_terminal_page(w.terminal, key == 33); return true; }
-        if key == 112 { if !sh29_launch(h, "docs --gui", "") { sh28_status(w, "Could not open the offline reference"); } return true; }
+        if key == 112 { if !sh32_reference_open(h,g,"") { sh28_status(w, "Could not open the offline reference"); } return true; }
         if key == 113 { usize focus = g.terminal; if target == g.terminal { focus = g.editor; } sh28_os(h, 43, focus, 0, 0, 0, 0, 0); return true; }
         if key == 114 { sh28_gui_action(h, w, g, 5); return true; }
         if key == 115 { sh28_diagnostic_next(h,w); sh28_gui_show_editor(h, w, g); sh28_os(h,43,g.editor,0,0,0,0,0);return true; }
         if key == 116 { sh28_gui_action(h, w, g, 7); return true; }
-        if key == 117 { sh28_gui_action(h, w, g, 8); return true; }
+        if key == 117 {if g.design!=null {sh31_panel_select(h,w,g,1);}else {sh28_gui_action(h,w,g,8);}return true;}
         if key == 118 { sh28_gui_action(h, w, g, 6); return true; }
         if key == 119 { sh28_gui_action(h, w, g, 9); return true; }
         if control {
+            if key==87 {g.pending_close=true;return true;}
             if shift && key == 69 { sh28_gui_action(h, w, g, 11); return true; }
             if shift && key == 67 { sh28_gui_action(h, w, g, 12); return true; }
             if key == 78 { sh28_gui_action(h, w, g, 0); return true; }
@@ -353,23 +386,25 @@ unsafe bool sh28_gui_key(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, usi
             if key == 90 { sh28_gui_action(h, w, g, 3); return true; }
             if key == 89 { sh28_gui_action(h, w, g, 4); return true; }
             if key == 70 { sh28_gui_action(h, w, g, 5); return true; }
-            if key == 82 || key == 80 { sh28_os(h, 43, g.command, 0, 0, 0, 0, 0); return true; }
+            if key == 82 || key == 80 {if g.design!=null {sh31_panel_select(h,w,g,1);}sh28_os(h,43,g.command,0,0,0,0,0);return true;}
             if key == 81 { if sh28_gui_discard(h, w, g) { w.quit = true; } return true; }
         }
         if target == g.command && key == 13 {
-            sh28_gui_get_text(h, g.command, g.edit_text);
-            text request = sh28_view(g.edit_text);
+            sh28_gui_sync_editor(h,w,g);
+            Sh28Bytes request_text=sh28_bytes(262144);sh28_gui_get_text(h,g.command,request_text);
+            text request = sh28_view(request_text);
             if request == ":docs" || sh28_prefix(request, ":docs ") || sh28_prefix(request, ":search ") {
                 text query = "";
                 if sh28_prefix(request, ":docs ") { query = project_slice(request, 6, text.byte_length(request) - 6); }
                 if sh28_prefix(request, ":search ") { query = project_slice(request, 8, text.byte_length(request) - 8); }
-                if !sh29_launch(h, "docs --gui", query) { sh28_status(w, "Could not open the offline reference"); }
-                sh28_gui_text(h, g.command, ""); return true;
+                if !sh32_reference_open(h,g,query) { sh28_status(w, "Could not open the offline reference"); }
+                sh28_gui_text(h, g.command, ""); sh28_free(request_text);return true;
             }
-            bool editor_focus=sh28_prefix(sh28_view(g.edit_text),":open ") || sh28_prefix(sh28_view(g.edit_text),":find ") || sh28_prefix(sh28_view(g.edit_text),":newproject ") || sh28_view(g.edit_text)==":discard";
-            if g.edit_text.ok { sh28_workbench_command(h, w, sh28_view(g.edit_text)); }
-            if w.building || w.evaluating || sh28_view(g.edit_text) == ":help" { g.showing_diagnostics = false; g.terminal_generation = 0; }
-            sh28_gui_text(h, g.command, ""); sh28_gui_show_editor(h, w, g); sh28_gui_browser_fill(h, w, g);
+            bool opening=sh28_prefix(request,":open ") || sh28_prefix(request,":newproject ");
+            bool editor_focus=opening || sh28_prefix(request,":find ") || request==":discard";
+            if request_text.ok {w.log_repl=g.design!=null;sh28_log(w,"\r\n> ");sh28_log_text(w,request);sh28_log(w,"\r\n");if g.design!=null && (request==":run" || request==":build") {w.log_repl=false;sh31_panel_select(h,w,g,0);}sh28_workbench_command(h, w, request);w.log_repl=false;}
+            if w.building || w.evaluating || request == ":help" { g.showing_diagnostics = false; g.terminal_generation = 0; }
+            sh28_gui_text(h, g.command, ""); if !opening {sh28_gui_show_editor(h,w,g);}sh28_gui_browser_fill(h,w,g);sh28_free(request_text);
             if editor_focus {sh28_os(h,43,g.editor,0,0,0,0,0);}return true;
         }
         if target == g.terminal {
@@ -394,12 +429,16 @@ unsafe bool sh28_gui_key(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Gui g, usi
     return false;
 }
 unsafe i32 sh28_gui_command() {
-    text initial_path = ""; if process.argument_count() > 1 { initial_path = process.argument(1); }
+    text initial_path = "";bool fresh=false;
+    if process.argument_count()>1 && process.argument(0)=="gui" && process.argument(1)=="--new-window" {
+        fresh=true;if process.argument_count()==3 {initial_path=process.argument(2);}
+    }
+    else if process.argument_count() > 1 { initial_path = process.argument(1); }
     else if process.argument_count() == 1 {
         text candidate = process.argument(0); usize length = text.byte_length(candidate);
         if length >= 2 && sh28_byte(candidate, length - 2) == 46 && (sh28_byte(candidate, length - 1) == 112 || sh28_byte(candidate, length - 1) == 80) { initial_path = candidate; }
     }
-    return sh28_gui_open_command(initial_path);
+    return sh28_gui_start_command(initial_path,fresh);
 }
 unsafe usize sh28_gui_shell_begin() {
     // Shell actions can complete asynchronously after returning S_OK. Keep
@@ -423,109 +462,154 @@ unsafe usize sh28_gui_shell_library() {
     return library;
 }
 unsafe i32 sh28_gui_open_command(text initial_path) {
+    return sh28_gui_start_command(initial_path,false);
+}
+unsafe i32 sh28_gui_start_command(text initial_path,bool fresh) {
     Sh28Host h = sh28_host(); sh28_os(h, 47, ~cast(usize, 3), 0, 0, 0, 0, 0); // per-monitor V2
+    sh28_gui_instance_api(h);Sh28Bytes absolute=sh28_bytes(32768);
+    if sh28_prefix(initial_path,"@openc/") {sh28_set(absolute,initial_path);}
+    else if text.byte_length(initial_path)>0 {sh28_free(absolute);absolute=sh28_absolute_path(h,initial_path);}
+    if !absolute.ok {sh28_free(absolute);sh28_host_free(h);io.error("Could not resolve source file path\n");return 1;}
+    Sh28GuiStart startup=sh28_gui_gate(h,sh28_view(absolute),fresh);usize profile=startup.profile;
+    if startup.result!=0 {sh28_free(absolute);sh28_host_free(h);if startup.result<0 {io.error("Could not contact the OpenC editor; retry opening the file\n");return 1;}return 0;}
     usize gui_shell = sh28_gui_shell_library();
     scope sh28_platform_library_close(gui_shell);
     usize gui_ole = sh28_gui_shell_begin();
     scope sh28_gui_shell_end(gui_ole);
     Sh28Workbench w = sh28_workbench();
-    Sh28Gui g = Sh28Gui{window = 0, editor = 0, terminal = 0, command = 0, browser = 0, status_window = 0, command_label = 0, guide = 0,
+    Sh28Gui g = Sh28Gui{window = 0, editor = 0, terminal = 0, command = 0, browser = 0, status_window = 0, command_label = 0, guide = 0, status_separator = 0, design = null,
         buttons = memory.alloc(136), message = memory.alloc(48), edit_text = sh28_bytes(2097154), terminal_text = sh28_bytes(262144),
         width = 0, height = 0, dpi = 0, font = 0, revision = 0, terminal_generation = 0, browser_selection = ~cast(usize, 0), high_surrogate = 0, editor_valid = true, showing_diagnostics = false, association_check = 0, association_enabled = false,
         reveal_path = sh28_bytes(32768), reveal_started = 0, reveal_next = 0, reveal_pending = false, reveal_generation = 0, reveal_selected_at = 0,
         reference = false, topic_map = null, topic_count = 0, reference_history = null, reference_count = 0, reference_at = 0,
-        reference_links = null, reference_link_count = 0, reference_link_selection = ~cast(usize, 0)};
+        reference_links = null, reference_link_count = 0, reference_link_selection = ~cast(usize, 0),
+        host=reinterpret(ptr byte,&h),tabs=0,close_tab=0,output_label=0,tab_data=null,tab_count=0,tab_active=0,tab_serial=0,pending_tab=~cast(usize,0),
+        pending_close=false,closing=false,open_requests=sh28_bytes(1048576),profile_token=profile,
+        tooltips=0,tooltip_texts=null,tooltip_flags=0,tooltip_dpi=0,tooltip_tab_mode=0,editor_input_due=0,editor_sync_limit=0,startup_held=false,startup_presented=false};
     ptr byte callback_context = memory.alloc(24);
     memory.store_usize(callback_context, sh28_address(reinterpret(ptr byte, &h)));
     memory.store_usize(callback_context + 8, sh28_address(reinterpret(ptr byte, &w)));
     memory.store_usize(callback_context + 16, sh28_address(reinterpret(ptr byte, &g)));
     g.window = sh28_gui_top(h, callback_context);
+    g.startup_held=sh34_startup_hold(h,g);
     // CHILD|VISIBLE|BORDER|scrollbars|TABSTOP plus MULTILINE,
     // AUTOHSCROLL|AUTOVSCROLL|NOHIDESEL|WANTRETURN. ES_NUMBER would
     // silently reject ordinary typed source while still allowing paste.
-    g.editor = sh28_gui_create(h, "EDIT", "", 1353781700, g.window, 200);
+    g.editor = sh28_gui_create(h, "RICHEDIT50W", "", 1345393092, g.window, 200);
     g.terminal = sh28_gui_create(h, "RICHEDIT50W", "", 1353775300, g.window, 201);
     g.command = sh28_gui_create(h, "EDIT", "", 1350631552, g.window, 202);
     g.command_label = sh28_gui_create(h, "STATIC", "REPL / command (Ctrl+R):", 1342177280, g.window, 205);
-    g.browser = sh28_gui_create(h, "LISTBOX", "", 1352728833, g.window, 203);
-    g.status_window = sh28_gui_create(h, "STATIC", "Ctrl+R REPL; :browse directory; F1 Help", 1342177280, g.window, 204);
-    g.guide = sh28_gui_create(h, "STATIC", "Write code, then click Run (F5). Saved automatically. Output and errors appear below.", 1342177280, g.window, 206);
+    g.browser = sh28_gui_create(h, "SysTreeView32", "", 1342242855, g.window, 203);
+    g.status_window = sh28_gui_create(h, "STATIC", "Ctrl+R REPL; :browse directory; F1 Help", 1342193676, g.window, 204);
+    g.guide = sh28_gui_create(h, "STATIC", "Write code, then click Run (F5). Saved automatically. Console shows output and errors below.", 1342193676, g.window, 206);
+    g.status_separator=sh28_gui_create(h,"STATIC","",1342177297,g.window,210);
+    sh28_u32(h.scratch,0,8);sh28_u32(h.scratch,4,8);sh28_os(h,96,sh28_address(h.scratch),0,0,0,0,0);
+    g.tabs=sh28_gui_create(h,"SysTabControl32","",1409360896,g.window,207);
+    g.close_tab=sh28_gui_create(h,"BUTTON","Close tab",1342242816,g.window,208);
+    g.output_label=sh28_gui_create(h,"STATIC","Console (shared across tabs)",1342177280,g.window,209);
     sh28_os(h, 34, g.terminal, 1091, 0, sh28_rgb_windows(sh28_default_bg()), 0, 0);
-    Sh28Bytes cue = sh28_wide("REPL expression or :command (Ctrl+R; :help for shortcuts)");
+    Sh28Bytes cue = sh28_wide("OpenC code or :command (Ctrl+R / F6; :help for commands)");
     sh28_os(h, 34, g.command, 5377, 1, sh28_address(cue.data), 0, 0); sh28_free(cue);
     usize i = 0; while i < 17 {
         text name = "New"; if i == 1 { name = "Open"; } if i == 2 { name = "Save"; } if i == 3 { name = "Undo"; } if i == 4 { name = "Redo"; }
         if i == 5 { name = "Find"; } if i == 6 { name = "Build"; } if i == 7 { name = "Run (F5)"; } if i == 8 { name = "Evaluate"; } if i == 9 { name = "Stop (F8)"; } if i == 10 { name = "Save As..."; }
         if i == 11 { name = "Show in Explorer"; } if i == 12 { name = "Copy Path"; }
-        if i == 13 { name = "Enable .p opening"; } if i == 14 { name = "Default Apps"; }
+        if i == 13 { name = "Enable .p opening"; }
         if i == 15 { name = "File not saved yet - click to save automatically and show in Explorer"; }
         if i == 16 { name = "Reference (F1)"; }
         usize button_style = 1342242816; if i == 15 { button_style = button_style + 256; } // BS_LEFT
-        memory.store_usize(g.buttons + i * 8, sh28_gui_create(h, "BUTTON", name, button_style, g.window, 100 + i)); i = i + 1;
+        usize button=0;if i!=14 {button=sh28_gui_create(h,"BUTTON",name,button_style,g.window,100+i);}memory.store_usize(g.buttons+i*8,button);i=i+1;
     }
-    bool initialized=g.window!=0 && g.editor!=0 && g.terminal!=0 && g.command!=0 && g.browser!=0 && g.guide!=0 && g.status_window!=0 && g.command_label!=0;
+    bool initialized=g.window!=0 && g.editor!=0 && g.terminal!=0 && g.command!=0 && g.browser!=0 && g.guide!=0 && g.status_window!=0 && g.status_separator!=0 && g.command_label!=0 && g.tabs!=0 && g.close_tab!=0 && g.output_label!=0;
     usize checked_button = 0; while checked_button < 17 {
-        if memory.load_usize(g.buttons + checked_button * 8) == 0 { initialized = false; }
+        if checked_button!=14 && memory.load_usize(g.buttons + checked_button * 8) == 0 { initialized = false; }
         checked_button = checked_button + 1;
     }
     if !initialized {
         io.error("OpenC could not create the native workbench controls\n");
         sh28_status(w, "Native controls could not be created"); w.quit = true;
     }
+    if !g.startup_held {initialized=false;w.quit=true;io.error("Could not prepare GUI presentation\n");}
+    if initialized && !sh31_init(h,w,g) {initialized=false;w.quit=true;io.error("Could not initialize Design v1\n");}
+    if initialized && !sh31_tooltips_init(h,g) {initialized=false;w.quit=true;io.error("Could not initialize editor tooltips\n");}
     sh28_os(h, 34, g.editor, 197, 1048576, 0, 0, 0); sh28_os(h, 34, g.command, 197, 65536, 0, 0, 0);
+
     sh28_browser(h, w, process.current_directory()); sh28_gui_browser_fill(h, w, g);
+
     bool opened_source = true;
-    if text.byte_length(initial_path) > 0 { opened_source = sh28_workbench_open(h, w, initial_path); }
+    if absolute.length > 0 {
+        if !sh28_prefix(sh28_view(absolute),"@openc/") {
+            Sh28Bytes directory=sh28_gui_project_directory(h,sh28_view(absolute));
+            if directory.length>0 {sh28_browser(h,w,sh28_view(directory));sh28_gui_browser_fill(h,w,g);}sh28_free(directory);
+        }
+        opened_source = sh28_workbench_open(h, w, sh28_view(absolute));
+    }
+    if !sh28_gui_tabs_init(h,w,g) {initialized=false;w.quit=true;}
+
+    w.gui_tabs=reinterpret(ptr byte,&g);
+    Sh28Bytes instance_property=sh28_wide("OpenC.Editor.Tabs.v1");
     sh28_gui_show_editor(h, w, g);
-    sh28_gui_layout(h, w, g); sh28_os(h, 40, g.window, 5, 0, 0, 0, 0); sh28_os(h, 43, g.editor, 0, 0, 0, 0, 0);
+    g.width=0;sh28_gui_layout(h,w,g);if initialized {sh31_highlight(h,w,g);sh31_title(h,w,g);sh28_os(h,40,g.window,5,0,0,0,0);sh31_frame_theme(h,g);sh31_scrollbars_tick(h,g);sh28_os(h,43,g.editor,0,0,0,0,0);}
+    if initialized && sh28_os(h,101,g.window,sh28_address(instance_property.data),profile,0,0,0)==0 {initialized=false;w.quit=true;}
+    sh28_gui_gate_release(h,startup.gate);sh28_free(absolute);
     sh28_gui_association_refresh(h,g,true);
     if !opened_source {
         sh28_log(w, "Could not open source file:\r\n"); sh28_log_text(w, initial_path);
         sh28_log(w, "\r\n"); sh28_log_text(w, sh28_view(w.notice)); sh28_log(w, "\r\nUse Open to select another file.\r\n");
     }
     if text.byte_length(initial_path) == 0 {
-        sh28_log(w, "Welcome to OpenC\r\nWrite code in the editor above, then click Run (F5). Saved automatically.\r\nTry: io.println(\"Hello, world!\");\r\nOutput and compiler errors appear here. Stop (F8) ends running code.\r\nSave As... keeps a named copy of your source. F1 opens help.\r\n");
+        sh28_log(w, "Welcome to OpenC - write code, then Run (F5).\r\nTry: io.println(\"Hello, world!\");\r\nSaved automatically. F1: full reference.\r\n");
         sh28_status(w, "Ready - write code, then Run (F5)");
     }
     while !w.quit && sh28_os(h, 42, g.window, 0, 0, 0, 0, 0) != 0 {
-        usize messages = 0;
-        while messages < 128 && sh28_os(h, 31, sh28_address(g.message), 0, 0, 0, 1, 0) != 0 {
+        usize messages = 0;usize pump_start=sh28_os(h,27,0,0,0,0,0,0);bool edit_batch=false;
+        while messages < 128 && sh28_os(h,27,0,0,0,0,0,0)-pump_start<8 && sh28_os(h, 31, sh28_address(g.message), 0, 0, 0, 1, 0) != 0 {
             usize target = memory.load_usize(g.message); usize message = sh28_read32(g.message, 8); usize key = memory.load_usize(g.message + 16);
             bool consumed = false;
+            sh31_tooltips_event(h,g,message);
+            if g.design!=null && (message==513 || message==516 || message==523 || message==161) {ref Sh31Design design=*reinterpret(ptr Sh31Design,g.design);if target!=design.search && target!=design.search_hint {sh31_find_close(h,g);}}
             if message == 32796 && target == g.window {
                 if key == 11 || key == 15 { sh28_gui_action(h, w, g, key); }
                 consumed = true;
             }
-            if message == 522 && target == g.terminal { sh28_terminal_page(w.terminal, (key >> 16 & 32768) == 0); consumed = true; }
+            if message == 522 && target == g.terminal && (key&12)==0 {if g.design!=null {ref Sh31Design design=*reinterpret(ptr Sh31Design,g.design);if !(design.panel==0 && g.showing_diagnostics) {sh31_panel_wheel(h,w,g,key);consumed=true;}}else {sh28_terminal_page(w.terminal, (key >> 16 & 32768) == 0); consumed = true;}}
             if message == 256 || message == 258 { consumed = sh28_gui_key(h, w, g, target, message, key); }
             if message == 16 || (message == 274 && (key & 65520) == 61536) {
                 consumed = true; sh28_gui_sync_editor(h, w, g); if sh28_gui_discard(h, w, g) { w.quit = true; }
             }
-            if !consumed { sh28_os(h, 32, sh28_address(g.message), 0, 0, 0, 0, 0); sh28_os(h, 33, sh28_address(g.message), 0, 0, 0, 0, 0); }
+            if !consumed {if target==g.editor && message==258 && !edit_batch && w.document.body.length<65536 {sh28_os(h,34,g.editor,11,0,0,0,0);edit_batch=true;}sh28_os(h, 32, sh28_address(g.message), 0, 0, 0, 0, 0); sh28_os(h, 33, sh28_address(g.message), 0, 0, 0, 0, 0);
+                if target==g.editor && message==258 && w.document.body.length>=65536 && sh28_os(h,34,g.editor,184,0,0,0,0)!=0 {usize now=sh28_os(h,27,0,0,0,0,0,0);g.editor_input_due=now+32;if g.editor_sync_limit==0 {g.editor_sync_limit=now+250;sh31_title(h,w,g);}}
+            }
             messages = messages + 1;
         }
+        if edit_batch {sh28_os(h,34,g.editor,11,1,0,0,0);sh28_os(h,187,g.editor,0,0,257,0,0);}
         bool was_building = w.building;
-        sh28_gui_sync_editor(h, w, g); sh28_workbench_tick(h, w); sh28_gui_layout(h, w, g);
+        sh34_gui_sync_tick(h,w,g);sh28_workbench_tick(h, w);if g.design!=null {sh31_tick(h,w,g);}sh28_gui_tabs_tick(h,w,g);sh28_gui_layout(h,w,g);
         sh28_gui_association_refresh(h,g,false);
+        sh31_tooltips_tick(h,g);
         sh28_gui_reveal_tick(h, w, g);
         if was_building && !w.building && !w.program.running && w.program.exit_code != 0 && w.diagnostics.length > 0 { g.showing_diagnostics = true; g.terminal_generation = 0; }
-        if w.focus==1 {sh28_os(h,43,g.terminal,0,0,0,0,0);w.focus=0;}
-        if g.terminal_generation != w.terminal.generation {
+        if w.focus==1 {bool console=true;if g.design!=null {console=(*reinterpret(ptr Sh31Design,g.design)).panel==0;}if console && (!w.program.running || text.equal(sh28_view(w.run_source),sh28_view(w.document.path))) {sh28_os(h,43,g.terminal,0,0,0,0,0);}w.focus=0;}
+        if g.design!=null {sh31_panel_tick(h,w,g);}else if g.terminal_generation != w.terminal.generation {
             if g.showing_diagnostics { sh28_gui_show_diagnostics(h, w, g); }
             else { sh28_gui_terminal_render(h, w, g); }
             g.terminal_generation = w.terminal.generation;
         }
         if g.revision != w.revision {
-            text guidance = "Write code, then click Run (F5). Saved automatically. Output and errors appear below.";
+
+            text guidance = "Write code, then click Run (F5). Saved automatically. Console shows output and errors below.";
             if w.building { guidance = "Building - compiler output appears below. Stop (F8) cancels."; }
             else if w.program.running { guidance = "Running - program output appears below. Stop (F8) ends the program."; }
             else if w.evaluating { guidance = "Evaluating - results appear below. Stop (F8) cancels."; }
             else if g.showing_diagnostics { guidance = "Last build failed - errors are kept below. F4 selects an error; edit the code, then Run (F5)."; }
-            else if sh28_prefix(sh28_view(w.notice), "Build failed") || sh28_prefix(sh28_view(w.notice), "Run failed") { guidance = "Run failed - read the errors below, edit the code, then click Run (F5)."; }
+            else if sh28_prefix(sh28_view(w.notice), "Build failed") || sh28_prefix(sh28_view(w.notice), "Run failed") { guidance = "Run failed - read Console below, edit the code, then click Run (F5)."; }
             else if sh28_view(w.notice) == "Stopped" { guidance = "Stopped - your code is kept. Edit it or click Run (F5) to run again."; }
             else if sh28_prefix(sh28_view(w.notice), "Open failed") { guidance = "Open failed - details appear below. Use Open to select another source file."; }
             else if sh28_prefix(sh28_view(w.notice), "Embedded source has no Explorer location") || sh28_prefix(sh28_view(w.notice), "This file is no longer on disk") || sh28_prefix(sh28_view(w.notice), "Cannot resolve this file location") { guidance = sh28_view(w.notice); }
-            sh28_gui_text(h, g.guide, guidance);
+            sh31_caption(h, g.guide, guidance);
+            Sh28Bytes output_title=sh28_bytes(32832);sh28_put(output_title,"Console (shared across tabs)");
+            if w.run_source.length>0 {sh28_put(output_title," | Program: ");sh28_put(output_title,sh28_view(w.run_source));}
+            sh31_caption(h,g.output_label,sh28_view(output_title));sh28_free(output_title);
             Sh28Bytes location = sh28_bytes(32832);
             if w.document.path.length > 0 {
                 sh28_put(location, "File: ");
@@ -538,19 +622,24 @@ unsafe i32 sh28_gui_open_command(text initial_path) {
                 }
             }
             else { sh28_put(location, "File not saved yet - click to save automatically and show in Explorer"); }
-            sh28_gui_text(h, memory.load_usize(g.buttons + 120), sh28_view(location)); sh28_free(location);
-            sh28_gui_text(h, g.status_window, sh28_view(w.notice));
-            Sh28Bytes title = sh28_bytes(32832); sh28_put(title, "OpenC - ");
-            if sh28_workbench_is_scratch(w) { sh28_put(title, "Scratch (autosaved)"); } else { sh28_put(title, sh28_view(w.document.path)); }
-            if sh28_dirty(w.document) { sh28_put(title, " *"); }
-            sh28_gui_text(h, g.window, sh28_view(title)); sh28_free(title); g.revision = w.revision;
+            sh31_caption(h, memory.load_usize(g.buttons + 120), sh28_view(location)); sh28_free(location);
+            sh31_caption(h, g.status_window, sh28_view(w.notice));
+
+            sh31_status_layout(h,w,g);
+            sh31_title(h,w,g);g.revision=w.revision;
+
         }
-        sh28_gui_browser_tick(h, w, g);
+        if g.design==null {sh28_gui_browser_tick(h,w,g);}
+        if initialized && !g.startup_presented && !sh34_startup_present(h,g) {initialized=false;w.quit=true;io.error("Could not present the initialized editor\n");}
         // Wake immediately for posted keys and cross-thread native control
         // messages; the timeout still services worker pipes without polling.
         sh28_os(h, 90, 0, 0, 8, 1279, 4, 0);
     }
+    g.closing=true;sh28_os(h,102,g.window,sh28_address(instance_property.data),0,0,0,0);sh28_free(instance_property);
+    sh31_tooltips_free(h,g);
     sh28_os(h, 41, g.window, 0, 0, 0, 0, 0); if g.font != 0 { sh28_os(h, 61, g.font, 0, 0, 0, 0, 0); }
+    sh28_gui_tabs_free(w,g);
+    sh31_free(h,g);
     memory.free(callback_context); sh28_workbench_free(h, w); sh28_free(g.edit_text); sh28_free(g.terminal_text); sh28_free(g.reveal_path); memory.free(g.buttons); memory.free(g.message); sh28_host_free(h);
     if !initialized {return 1;}return 0;
 }

@@ -8,6 +8,13 @@ The [qualification record](../VERIFICATION_STATUS.md) identifies the exact binar
 and retained 1.1.0 labels. Later documentation edits do not inherit qualification.
 The work order and maintenance requirements below remain applicable.
 
+SH-30 extends these requirements with [two reading paths](SH30_QUALIFICATION.md):
+[Full Reference](REFERENCE.md) first and [Practical Guide](PRACTICAL_GUIDE.md)
+beside it. The generated guides share canonical sources/results with the
+Foundations and Engineering Practices reference. The priorities below describe
+the SH-29 work order; SH-30's navigation order is Full Reference, then Practical
+Guide, with capability boundaries available from both.
+
 ## Priority and entry points
 
 The first audience includes proficient developers deciding what OpenC can do
@@ -97,7 +104,7 @@ contradictory answers from the README, library docs, roadmap and release pages.
 
 The same maintained sources feed repository navigation and the integrated
 offline reader. The reader provides an index, search, topic/API links,
-diagnostic lookup and examples that open in a separate editor. GUI F1 and a
+diagnostic lookup and examples that open as editable tabs. GUI F1 and a
 visible Reference button preserve the existing editor. The terminal reference
 view scrolls complete pages and returns to the unchanged source with Escape.
 `openc docs` exposes direct CLI lookup and example export/open commands.

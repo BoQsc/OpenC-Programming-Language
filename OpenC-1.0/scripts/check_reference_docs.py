@@ -15,6 +15,7 @@ PAGES = (
     "docs/REFERENCE.md", "docs/CAPABILITIES.md", "docs/DEVELOPER_REFERENCE_PLAN.md",
     "docs/BEGINNER_GUIDE_STATUS.md", "docs/WORKBENCH.md",
     "docs/DEVELOPER_GUIDE.md", "docs/SH29_QUALIFICATION.md",
+    "docs/PRACTICAL_GUIDE.md", "docs/FOUNDATIONS.md", "docs/ENGINEERING_PRACTICES.md", "docs/SH30_QUALIFICATION.md",
     "docs/reference/TOOL_REFERENCE.md", "standard_library/WINDOWS_API_REFERENCE.md",
     "docs/reference/API_CATALOG.md", "standard/README.md",
     "standard/core/README.md", "standard/hosted/README.md",
@@ -105,10 +106,11 @@ def main() -> int:
                     errors.append("source line outside file: " + label)
     # Keep reference/discovery ahead of learning in the main developer entry.
     entry = (ROOT / "README.md").read_text(encoding="utf-8")
-    positions = [entry.find(link) for link in (
-        "docs/CAPABILITIES.md", "docs/REFERENCE.md", "docs/DEVELOPER_GUIDE.md")]
-    if any(value < 0 for value in positions) or positions != sorted(positions):
-        errors.append("developer README must expose capabilities/reference before learning")
+    for label,entry in (("developer",entry),("repository",(REPO/"README.md").read_text(encoding="utf-8-sig"))):
+        positions=[entry.find(link) for link in ("docs/REFERENCE.md","docs/PRACTICAL_GUIDE.md")]
+        if any(value<0 for value in positions) or positions!=sorted(positions):
+            errors.append(label+" README must expose Full Reference before Practical Guide")
+        if "docs/CAPABILITIES.md" not in entry:errors.append(label+" README must expose capability boundaries")
     report = {"status": "FAIL" if errors else "PASS", "pages": len(pages),
               "local_links_and_anchors": local, "remote_links_not_network_checked": remote,
               "api_catalog_source_check": "PASS", "runtime_qualification": False,

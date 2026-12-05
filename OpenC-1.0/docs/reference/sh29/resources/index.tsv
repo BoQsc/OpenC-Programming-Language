@@ -1,5 +1,8 @@
+reference	Full reference	@openc/docs/topics/reference.txt	topic
+practical-guide	Practical guide	@openc/docs/topics/practical-guide.txt	topic
 capabilities	Capabilities and availability	@openc/docs/topics/capabilities.txt	topic
-reference	Developer reference	@openc/docs/topics/reference.txt	topic
+foundations	Language foundations	@openc/docs/topics/foundations.txt	topic
+engineering-practices	Engineering practices	@openc/docs/topics/engineering-practices.txt	topic
 core.01	1. Conformance, terms, and safety outcomes	@openc/docs/topics/core.01.txt	topic
 core.02	2. Source, translation, and build context	@openc/docs/topics/core.02.txt	topic
 core.03	3. Lexical grammar	@openc/docs/topics/core.03.txt	topic
@@ -48,10 +51,11 @@ example.arguments	Arguments and a useful usage failure	@openc/docs/topics/exampl
 example.cleanup	Scope cleanup on success and early return	@openc/docs/topics/example.cleanup.txt	example
 example.eval	Evaluate one expression without an executable	@openc/docs/topics/example.eval.txt	example
 example.hello	Hello: a complete native program	@openc/docs/topics/example.hello.txt	example
+example.input	Ask for a name in Console	@openc/docs/topics/example.input.txt	example
 example.report	Build a two-module UTF-8 report tool	@openc/docs/topics/example.report.txt	example
 example.script	A script with a function and program arguments	@openc/docs/topics/example.script.txt	example
 example.unicode	Unicode scalars, UTF-8 bytes and failed out	@openc/docs/topics/example.unicode.txt	example
-example.window	A bounded Windows UI lifetime in script mode	@openc/docs/topics/example.window.txt	example
+example.window	Open a Windows GUI until you close it	@openc/docs/topics/example.window.txt	example
 developer-guide	Developer guide	@openc/docs/topics/developer-guide.txt	topic
 publication	Publication and preview status	@openc/docs/topics/publication.txt	topic
 OPENC-ARITH-MINUS-001	OPENC-ARITH-MINUS-001	@openc/docs/topics/core.07.txt	alias	1582	147
@@ -541,86 +545,86 @@ api.windows.shell	api.windows.shell	@openc/docs/topics/api.windows.txt	alias	0	1
 api.windows.thread	api.windows.thread	@openc/docs/topics/api.windows.txt	alias	0	164756
 api.windows.window	api.windows.window	@openc/docs/topics/api.windows.txt	alias	0	164756
 api.windows.winrt	api.windows.winrt	@openc/docs/topics/api.windows.txt	alias	0	164756
-system.file	system.file	@openc/docs/topics/api.system.file.txt	alias	0	22414
-system.file.File	system.file.File	@openc/docs/topics/api.system.file.txt	alias	18639	1339
-system.file.File.handle	system.file.File.handle	@openc/docs/topics/api.system.file.txt	alias	19978	1279
-system.file.File.open	system.file.File.open	@openc/docs/topics/api.system.file.txt	alias	21257	1157
-system.file.close	system.file.close	@openc/docs/topics/api.system.file.txt	alias	17518	1121
-system.file.flush	system.file.flush	@openc/docs/topics/api.system.file.txt	alias	16484	1034
-system.file.open-read	system.file.open-read	@openc/docs/topics/api.system.file.txt	alias	4389	1228
-system.file.open-write	system.file.open-write	@openc/docs/topics/api.system.file.txt	alias	5617	1408
-system.file.open_read	system.file.open_read	@openc/docs/topics/api.system.file.txt	alias	4389	1228
-system.file.open_write	system.file.open_write	@openc/docs/topics/api.system.file.txt	alias	5617	1408
-system.file.read-all	system.file.read-all	@openc/docs/topics/api.system.file.txt	alias	7025	1462
-system.file.read-bytes	system.file.read-bytes	@openc/docs/topics/api.system.file.txt	alias	13679	1139
-system.file.read-bytes-raw	system.file.read-bytes-raw	@openc/docs/topics/api.system.file.txt	alias	14818	1666
-system.file.read-text	system.file.read-text	@openc/docs/topics/api.system.file.txt	alias	9755	1318
-system.file.read_all	system.file.read_all	@openc/docs/topics/api.system.file.txt	alias	7025	1462
-system.file.read_bytes	system.file.read_bytes	@openc/docs/topics/api.system.file.txt	alias	13679	1139
-system.file.read_bytes_raw	system.file.read_bytes_raw	@openc/docs/topics/api.system.file.txt	alias	14818	1666
-system.file.read_text	system.file.read_text	@openc/docs/topics/api.system.file.txt	alias	9755	1318
-system.file.write-all	system.file.write-all	@openc/docs/topics/api.system.file.txt	alias	8487	1268
-system.file.write-bytes	system.file.write-bytes	@openc/docs/topics/api.system.file.txt	alias	12206	1473
-system.file.write-text	system.file.write-text	@openc/docs/topics/api.system.file.txt	alias	11073	1133
-system.file.write_all	system.file.write_all	@openc/docs/topics/api.system.file.txt	alias	8487	1268
-system.file.write_bytes	system.file.write_bytes	@openc/docs/topics/api.system.file.txt	alias	12206	1473
-system.file.write_text	system.file.write_text	@openc/docs/topics/api.system.file.txt	alias	11073	1133
-system.io	system.io	@openc/docs/topics/api.system.io.txt	alias	0	16705
-system.io.error	system.io.error	@openc/docs/topics/api.system.io.txt	alias	15788	917
-system.io.print	system.io.print	@openc/docs/topics/api.system.io.txt	alias	0	16705
-system.io.print-bool	system.io.print-bool	@openc/docs/topics/api.system.io.txt	alias	13894	953
-system.io.print-i16	system.io.print-i16	@openc/docs/topics/api.system.io.txt	alias	4700	1009
-system.io.print-i32	system.io.print-i32	@openc/docs/topics/api.system.io.txt	alias	5709	1009
-system.io.print-i64	system.io.print-i64	@openc/docs/topics/api.system.io.txt	alias	6718	1009
-system.io.print-i8	system.io.print-i8	@openc/docs/topics/api.system.io.txt	alias	3696	1004
-system.io.print-isize	system.io.print-isize	@openc/docs/topics/api.system.io.txt	alias	11758	1068
-system.io.print-text	system.io.print-text	@openc/docs/topics/api.system.io.txt	alias	2761	935
-system.io.print-u16	system.io.print-u16	@openc/docs/topics/api.system.io.txt	alias	8731	1009
-system.io.print-u32	system.io.print-u32	@openc/docs/topics/api.system.io.txt	alias	9740	1009
-system.io.print-u64	system.io.print-u64	@openc/docs/topics/api.system.io.txt	alias	10749	1009
-system.io.print-u8	system.io.print-u8	@openc/docs/topics/api.system.io.txt	alias	7727	1004
-system.io.print-usize	system.io.print-usize	@openc/docs/topics/api.system.io.txt	alias	12826	1068
-system.io.println	system.io.println	@openc/docs/topics/api.system.io.txt	alias	14847	941
-system.memory	system.memory	@openc/docs/topics/api.system.memory.txt	alias	0	12480
-system.memory.Bytes	system.memory.Bytes	@openc/docs/topics/api.system.memory.txt	alias	8754	1397
-system.memory.Bytes.data	system.memory.Bytes.data	@openc/docs/topics/api.system.memory.txt	alias	10151	1190
-system.memory.Bytes.length	system.memory.Bytes.length	@openc/docs/topics/api.system.memory.txt	alias	11341	1139
-system.memory.allocate	system.memory.allocate	@openc/docs/topics/api.system.memory.txt	alias	2734	1320
-system.memory.bytes-destroy	system.memory.bytes-destroy	@openc/docs/topics/api.system.memory.txt	alias	4054	1174
-system.memory.bytes_destroy	system.memory.bytes_destroy	@openc/docs/topics/api.system.memory.txt	alias	4054	1174
-system.memory.clear	system.memory.clear	@openc/docs/topics/api.system.memory.txt	alias	7707	1047
-system.memory.copy	system.memory.copy	@openc/docs/topics/api.system.memory.txt	alias	5228	1280
-system.memory.move	system.memory.move	@openc/docs/topics/api.system.memory.txt	alias	6508	1199
-system.path	system.path	@openc/docs/topics/api.system.path.txt	alias	0	6833
-system.path.is-absolute	system.path.is-absolute	@openc/docs/topics/api.system.path.txt	alias	4466	1088
-system.path.is_absolute	system.path.is_absolute	@openc/docs/topics/api.system.path.txt	alias	4466	1088
-system.path.join	system.path.join	@openc/docs/topics/api.system.path.txt	alias	3094	1372
-system.path.normalize	system.path.normalize	@openc/docs/topics/api.system.path.txt	alias	5554	1279
-system.process	system.process	@openc/docs/topics/api.system.process.txt	alias	0	10019
-system.process.argument	system.process.argument	@openc/docs/topics/api.system.process.txt	alias	4242	1099
-system.process.argument-count	system.process.argument-count	@openc/docs/topics/api.system.process.txt	alias	3273	969
-system.process.argument_count	system.process.argument_count	@openc/docs/topics/api.system.process.txt	alias	3273	969
-system.process.current-directory	system.process.current-directory	@openc/docs/topics/api.system.process.txt	alias	5341	992
-system.process.current_directory	system.process.current_directory	@openc/docs/topics/api.system.process.txt	alias	5341	992
-system.process.executable-directory	system.process.executable-directory	@openc/docs/topics/api.system.process.txt	alias	6333	1012
-system.process.executable-path	system.process.executable-path	@openc/docs/topics/api.system.process.txt	alias	7345	983
-system.process.executable_directory	system.process.executable_directory	@openc/docs/topics/api.system.process.txt	alias	6333	1012
-system.process.executable_path	system.process.executable_path	@openc/docs/topics/api.system.process.txt	alias	7345	983
-system.process.run	system.process.run	@openc/docs/topics/api.system.process.txt	alias	8328	1691
-system.text	system.text	@openc/docs/topics/api.system.text.txt	alias	0	12015
-system.text.byte-at	system.text.byte-at	@openc/docs/topics/api.system.text.txt	alias	9006	1085
-system.text.byte-length	system.text.byte-length	@openc/docs/topics/api.system.text.txt	alias	8065	941
-system.text.byte_at	system.text.byte_at	@openc/docs/topics/api.system.text.txt	alias	9006	1085
-system.text.byte_length	system.text.byte_length	@openc/docs/topics/api.system.text.txt	alias	8065	941
-system.text.compare	system.text.compare	@openc/docs/topics/api.system.text.txt	alias	11011	1004
-system.text.decode-utf8	system.text.decode-utf8	@openc/docs/topics/api.system.text.txt	alias	3419	1333
-system.text.decode_utf8	system.text.decode_utf8	@openc/docs/topics/api.system.text.txt	alias	3419	1333
-system.text.encode-utf8	system.text.encode-utf8	@openc/docs/topics/api.system.text.txt	alias	4752	1155
-system.text.encode_utf8	system.text.encode_utf8	@openc/docs/topics/api.system.text.txt	alias	4752	1155
-system.text.equal	system.text.equal	@openc/docs/topics/api.system.text.txt	alias	10091	920
-system.text.length	system.text.length	@openc/docs/topics/api.system.text.txt	alias	5907	959
-system.text.scalar-at	system.text.scalar-at	@openc/docs/topics/api.system.text.txt	alias	6866	1199
-system.text.scalar_at	system.text.scalar_at	@openc/docs/topics/api.system.text.txt	alias	6866	1199
+system.file	system.file	@openc/docs/topics/api.system.file.txt	alias	0	22383
+system.file.File	system.file.File	@openc/docs/topics/api.system.file.txt	alias	18608	1339
+system.file.File.handle	system.file.File.handle	@openc/docs/topics/api.system.file.txt	alias	19947	1279
+system.file.File.open	system.file.File.open	@openc/docs/topics/api.system.file.txt	alias	21226	1157
+system.file.close	system.file.close	@openc/docs/topics/api.system.file.txt	alias	17487	1121
+system.file.flush	system.file.flush	@openc/docs/topics/api.system.file.txt	alias	16453	1034
+system.file.open-read	system.file.open-read	@openc/docs/topics/api.system.file.txt	alias	4358	1228
+system.file.open-write	system.file.open-write	@openc/docs/topics/api.system.file.txt	alias	5586	1408
+system.file.open_read	system.file.open_read	@openc/docs/topics/api.system.file.txt	alias	4358	1228
+system.file.open_write	system.file.open_write	@openc/docs/topics/api.system.file.txt	alias	5586	1408
+system.file.read-all	system.file.read-all	@openc/docs/topics/api.system.file.txt	alias	6994	1462
+system.file.read-bytes	system.file.read-bytes	@openc/docs/topics/api.system.file.txt	alias	13648	1139
+system.file.read-bytes-raw	system.file.read-bytes-raw	@openc/docs/topics/api.system.file.txt	alias	14787	1666
+system.file.read-text	system.file.read-text	@openc/docs/topics/api.system.file.txt	alias	9724	1318
+system.file.read_all	system.file.read_all	@openc/docs/topics/api.system.file.txt	alias	6994	1462
+system.file.read_bytes	system.file.read_bytes	@openc/docs/topics/api.system.file.txt	alias	13648	1139
+system.file.read_bytes_raw	system.file.read_bytes_raw	@openc/docs/topics/api.system.file.txt	alias	14787	1666
+system.file.read_text	system.file.read_text	@openc/docs/topics/api.system.file.txt	alias	9724	1318
+system.file.write-all	system.file.write-all	@openc/docs/topics/api.system.file.txt	alias	8456	1268
+system.file.write-bytes	system.file.write-bytes	@openc/docs/topics/api.system.file.txt	alias	12175	1473
+system.file.write-text	system.file.write-text	@openc/docs/topics/api.system.file.txt	alias	11042	1133
+system.file.write_all	system.file.write_all	@openc/docs/topics/api.system.file.txt	alias	8456	1268
+system.file.write_bytes	system.file.write_bytes	@openc/docs/topics/api.system.file.txt	alias	12175	1473
+system.file.write_text	system.file.write_text	@openc/docs/topics/api.system.file.txt	alias	11042	1133
+system.io	system.io	@openc/docs/topics/api.system.io.txt	alias	0	16674
+system.io.error	system.io.error	@openc/docs/topics/api.system.io.txt	alias	15757	917
+system.io.print	system.io.print	@openc/docs/topics/api.system.io.txt	alias	0	16674
+system.io.print-bool	system.io.print-bool	@openc/docs/topics/api.system.io.txt	alias	13863	953
+system.io.print-i16	system.io.print-i16	@openc/docs/topics/api.system.io.txt	alias	4669	1009
+system.io.print-i32	system.io.print-i32	@openc/docs/topics/api.system.io.txt	alias	5678	1009
+system.io.print-i64	system.io.print-i64	@openc/docs/topics/api.system.io.txt	alias	6687	1009
+system.io.print-i8	system.io.print-i8	@openc/docs/topics/api.system.io.txt	alias	3665	1004
+system.io.print-isize	system.io.print-isize	@openc/docs/topics/api.system.io.txt	alias	11727	1068
+system.io.print-text	system.io.print-text	@openc/docs/topics/api.system.io.txt	alias	2730	935
+system.io.print-u16	system.io.print-u16	@openc/docs/topics/api.system.io.txt	alias	8700	1009
+system.io.print-u32	system.io.print-u32	@openc/docs/topics/api.system.io.txt	alias	9709	1009
+system.io.print-u64	system.io.print-u64	@openc/docs/topics/api.system.io.txt	alias	10718	1009
+system.io.print-u8	system.io.print-u8	@openc/docs/topics/api.system.io.txt	alias	7696	1004
+system.io.print-usize	system.io.print-usize	@openc/docs/topics/api.system.io.txt	alias	12795	1068
+system.io.println	system.io.println	@openc/docs/topics/api.system.io.txt	alias	14816	941
+system.memory	system.memory	@openc/docs/topics/api.system.memory.txt	alias	0	12449
+system.memory.Bytes	system.memory.Bytes	@openc/docs/topics/api.system.memory.txt	alias	8723	1397
+system.memory.Bytes.data	system.memory.Bytes.data	@openc/docs/topics/api.system.memory.txt	alias	10120	1190
+system.memory.Bytes.length	system.memory.Bytes.length	@openc/docs/topics/api.system.memory.txt	alias	11310	1139
+system.memory.allocate	system.memory.allocate	@openc/docs/topics/api.system.memory.txt	alias	2703	1320
+system.memory.bytes-destroy	system.memory.bytes-destroy	@openc/docs/topics/api.system.memory.txt	alias	4023	1174
+system.memory.bytes_destroy	system.memory.bytes_destroy	@openc/docs/topics/api.system.memory.txt	alias	4023	1174
+system.memory.clear	system.memory.clear	@openc/docs/topics/api.system.memory.txt	alias	7676	1047
+system.memory.copy	system.memory.copy	@openc/docs/topics/api.system.memory.txt	alias	5197	1280
+system.memory.move	system.memory.move	@openc/docs/topics/api.system.memory.txt	alias	6477	1199
+system.path	system.path	@openc/docs/topics/api.system.path.txt	alias	0	6802
+system.path.is-absolute	system.path.is-absolute	@openc/docs/topics/api.system.path.txt	alias	4435	1088
+system.path.is_absolute	system.path.is_absolute	@openc/docs/topics/api.system.path.txt	alias	4435	1088
+system.path.join	system.path.join	@openc/docs/topics/api.system.path.txt	alias	3063	1372
+system.path.normalize	system.path.normalize	@openc/docs/topics/api.system.path.txt	alias	5523	1279
+system.process	system.process	@openc/docs/topics/api.system.process.txt	alias	0	9988
+system.process.argument	system.process.argument	@openc/docs/topics/api.system.process.txt	alias	4211	1099
+system.process.argument-count	system.process.argument-count	@openc/docs/topics/api.system.process.txt	alias	3242	969
+system.process.argument_count	system.process.argument_count	@openc/docs/topics/api.system.process.txt	alias	3242	969
+system.process.current-directory	system.process.current-directory	@openc/docs/topics/api.system.process.txt	alias	5310	992
+system.process.current_directory	system.process.current_directory	@openc/docs/topics/api.system.process.txt	alias	5310	992
+system.process.executable-directory	system.process.executable-directory	@openc/docs/topics/api.system.process.txt	alias	6302	1012
+system.process.executable-path	system.process.executable-path	@openc/docs/topics/api.system.process.txt	alias	7314	983
+system.process.executable_directory	system.process.executable_directory	@openc/docs/topics/api.system.process.txt	alias	6302	1012
+system.process.executable_path	system.process.executable_path	@openc/docs/topics/api.system.process.txt	alias	7314	983
+system.process.run	system.process.run	@openc/docs/topics/api.system.process.txt	alias	8297	1691
+system.text	system.text	@openc/docs/topics/api.system.text.txt	alias	0	11984
+system.text.byte-at	system.text.byte-at	@openc/docs/topics/api.system.text.txt	alias	8975	1085
+system.text.byte-length	system.text.byte-length	@openc/docs/topics/api.system.text.txt	alias	8034	941
+system.text.byte_at	system.text.byte_at	@openc/docs/topics/api.system.text.txt	alias	8975	1085
+system.text.byte_length	system.text.byte_length	@openc/docs/topics/api.system.text.txt	alias	8034	941
+system.text.compare	system.text.compare	@openc/docs/topics/api.system.text.txt	alias	10980	1004
+system.text.decode-utf8	system.text.decode-utf8	@openc/docs/topics/api.system.text.txt	alias	3388	1333
+system.text.decode_utf8	system.text.decode_utf8	@openc/docs/topics/api.system.text.txt	alias	3388	1333
+system.text.encode-utf8	system.text.encode-utf8	@openc/docs/topics/api.system.text.txt	alias	4721	1155
+system.text.encode_utf8	system.text.encode_utf8	@openc/docs/topics/api.system.text.txt	alias	4721	1155
+system.text.equal	system.text.equal	@openc/docs/topics/api.system.text.txt	alias	10060	920
+system.text.length	system.text.length	@openc/docs/topics/api.system.text.txt	alias	5876	959
+system.text.scalar-at	system.text.scalar-at	@openc/docs/topics/api.system.text.txt	alias	6835	1199
+system.text.scalar_at	system.text.scalar_at	@openc/docs/topics/api.system.text.txt	alias	6835	1199
 windows.com	windows.com	@openc/docs/topics/api.windows.txt	alias	0	164756
 windows.com.Apartment	windows.com.Apartment	@openc/docs/topics/api.windows.txt	alias	95342	541
 windows.com.Apartment.initialized	windows.com.Apartment.initialized	@openc/docs/topics/api.windows.txt	alias	96074	250

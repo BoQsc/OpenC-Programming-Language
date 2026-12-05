@@ -46,6 +46,12 @@ unsafe i32 build_default_windows_options(
     BuildTimings timings = build_timings_empty();
     timings.emission_mode = 2;
     NativeArtifactOptions options = native_artifact_default_options();
+    options.subsystem = project_windows_subsystem(project_path);
+    if options.subsystem == 0 {
+        io.error("error: project subsystem must be console or windows\n");
+        d_buffer_destroy(record);
+        return 64;
+    }
     DBuffer cache_path = d_buffer_create(text.byte_length(output_executable) + 40);
     ptr byte cache_path_cleanup_owner = reinterpret(ptr byte, &cache_path); scope d_buffer_destroy_owner(cache_path_cleanup_owner);
     if use_cache && cache_path.ok {
@@ -286,6 +292,7 @@ unsafe i32 cli_observe_source_command(usize arguments) {
 }
 
 unsafe i32 main() {
+    sh28_platform_prepare_console();
     usize arguments = process.argument_count();
     text primary_argument = "";
     if arguments != 0 { primary_argument = process.argument(0); }
@@ -297,6 +304,7 @@ unsafe i32 main() {
     if primary_argument == "repl" { return sh28_repl_command(); }
     if primary_argument == "new" { return sh28_new_command(); }
     if primary_argument == "associate" { return sh28_associate_command(arguments); }
+    if primary_argument == "edit" { return sh28_edit_command(); }
     if primary_argument == "--open" {
         if arguments != 2 || text.byte_length(process.argument(1)) == 0 {
             io.error("usage: openc --open FILE.p\n");
@@ -304,11 +312,8 @@ unsafe i32 main() {
         }
         return sh28_graphical_open_command();
     }
-    if arguments == 1 && sh28_graphical_source_file(primary_argument) {
-        return sh28_graphical_open_command();
-    }
     if (arguments == 1 || arguments == 2) && primary_argument == "tui" { return sh28_tui_command(); }
-    if (arguments == 1 || arguments == 2) && primary_argument == "gui" { return sh28_gui_command(); }
+    if (arguments == 1 || arguments == 2 || (arguments == 3 && process.argument(1)=="--new-window")) && primary_argument == "gui" { return sh28_gui_command(); }
     if arguments >= 2 && (primary_argument == "build" || primary_argument == "run") &&
         sh28_source_file(process.argument(1)) {
         return sh28_file_command(primary_argument == "run");
@@ -564,17 +569,25 @@ unsafe i32 main() {
     return cli_observe_source_command(arguments);
 }
 
-// Only implicit startup chooses a host. Explicit gui/tui/repl commands keep
-// their existing behavior, including scripts with redirected streams.
 unsafe i32 sh28_default_command() {
-    usize host = sh28_platform_default_host();
-    if host == 2 {
-        sh28_platform_detach_owned_console();
-        return sh28_gui_command();
-    }
-    if host == 1 { return sh28_tui_command(); }
+    if sh28_platform_default_host()==2 {sh28_platform_detach_owned_console();return sh28_gui_command();}
     sh28_cli_print_help();
     return 0;
+}
+
+unsafe i32 sh28_edit_command() {
+    text source="";bool source_set=false;usize mode=0;bool fresh=false;usize index=1;bool valid=true;
+    while index<process.argument_count() {
+        text argument=process.argument(index);
+        if argument=="--gui" || argument=="--tui" {if mode!=0 {valid=false;}mode=1;if argument=="--tui" {mode=2;}}
+        else if argument=="--new-window" {if fresh {valid=false;}fresh=true;}
+        else if text.byte_length(argument)==0 || sh28_prefix(argument,"-") || source_set {valid=false;}
+        else {source=argument;source_set=true;}
+        index=index+1;
+    }
+    if !valid || (mode==2 && fresh) {io.error("usage: openc edit [--gui|--tui] [--new-window] [FILE.p]\n");return 64;}
+    if mode==2 {return sh28_tui_start_command(source);}
+    sh28_platform_detach_owned_console();return sh28_gui_start_command(source,fresh);
 }
 
 bool sh28_graphical_source_file(text path) {

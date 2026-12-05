@@ -64,7 +64,7 @@ def scratch_files(directory):
 def assert_scratch(path, directory, source):
     path = Path(path).resolve()
     assert path.parent == directory.resolve(), ('scratch escaped private AppData', path)
-    assert re.fullmatch(r'scratch-[0-9a-f]{32}\.p', path.name), path.name
+    assert re.fullmatch(r'untitled-[0-9]+-[0-9]+-[0-9]+\.p', path.name), path.name
     expected = source.encode('utf-8')
     actual = path.read_bytes()
     assert actual == expected, ('saved source bytes differ', actual, expected)
@@ -102,9 +102,6 @@ class OwnedGui:
         startup.wShowWindow = 4  # SW_SHOWNOACTIVATE; no activation/cursor API.
         try:
             if desktop:
-                # Explorer starts a console-subsystem EXE with a new console
-                # and ordinary console handles. Redirecting here would test
-                # the CLI/help path instead of actual double-click startup.
                 self.process = subprocess.Popen([str(executable)], cwd=directory,
                     env=environment, startupinfo=startup, creationflags=subprocess.CREATE_NEW_CONSOLE)
             else:
@@ -116,7 +113,8 @@ class OwnedGui:
         self.window = 0
         self.controls = {}
         self.record.update(pid=self.process.pid, working_directory=str(directory),
-                           localappdata=environment['LOCALAPPDATA'], snapshots=[], desktop_launch=desktop)
+                           localappdata=environment['LOCALAPPDATA'], snapshots=[], desktop_launch=desktop,
+                           arguments=[] if desktop else ['gui'])
 
     def windows(self):
         found = []
@@ -129,7 +127,16 @@ class OwnedGui:
                 self.user.GetClassNameW(hwnd, name, len(name))
                 found.append((hwnd, name.value))
             return True
-        assert self.user.EnumWindows(visit, 0), 'EnumWindows failed'
+        if os.environ.get('OPENC_PRIVATE_TEST_DESKTOP') == '1':
+            kernel = C.WinDLL('kernel32', use_last_error=True)
+            self.user.GetThreadDesktop.argtypes = [W.DWORD]
+            self.user.GetThreadDesktop.restype = W.HANDLE
+            self.user.EnumDesktopWindows.argtypes = [W.HANDLE, self.callback_type, W.LPARAM]
+            C.set_last_error(0)
+            enumerated = self.user.EnumDesktopWindows(self.user.GetThreadDesktop(kernel.GetCurrentThreadId()), visit, 0)
+            assert enumerated or not C.get_last_error(), ('private desktop enumeration failed', C.get_last_error())
+        else:
+            assert self.user.EnumWindows(visit, 0), 'EnumWindows failed'
         return found
 
     def message(self, hwnd, message, first=0, second=0):
@@ -319,17 +326,34 @@ def main():
     gui = None
     try:
         record = {}; report['processes'].append(record)
-        gui = OwnedGui(executable, directory / 'foreign-first-世界', environment, record, desktop=True)
+        gui = OwnedGui(executable, directory / 'foreign-first-世界', environment, record)
         gui.ready()
         assert not scratch_files(scratch)
-        gui.write(HELLO); first = gui.run('Hello 世界🙂')
+        gui.write(HELLO)
+        startup = subprocess.STARTUPINFO()
+        startup.dwFlags = subprocess.STARTF_USESHOWWINDOW
+        startup.wShowWindow = 0
+        repeated = subprocess.Popen([str(executable)], cwd=directory, env=environment,
+            startupinfo=startup, creationflags=subprocess.CREATE_NEW_CONSOLE)
+        try:
+            assert repeated.wait(timeout=10) == 0, 'repeat desktop launch failed'
+        finally:
+            if repeated.poll() is None:
+                repeated.terminate()
+                repeated.wait(timeout=5)
+        reused = gui.snapshot('repeat-desktop-launch')
+        assert reused['editor'] == HELLO and not scratch_files(scratch)
+        assert len([window for window, kind in gui.windows() if kind == 'OpenC.SH28.Workbench.v1']) == 1
+        report['checks']['desktop_startup'] = {'arguments': [], 'repeat_exit_code': repeated.returncode,
+            'reused_existing_editor': True, 'unsaved_source_preserved': True, 'no_automatic_execution': True}
+        first = gui.run('Hello 世界🙂')
         paths = scratch_files(scratch)
         assert len(paths) == 1, ('expected one random recovery file', paths)
         saved = paths.pop()
         report['checks']['untitled_unicode_no_boilerplate'] = {
             **assert_scratch(saved, scratch, HELLO), 'output': first['output'],
             'status': first['status'], 'no_save_as_modal': True}
-        assert 'Scratch (autosaved)' in first['title'], first
+        assert 'untitled-' in first['title'] and 'Scratch (autosaved)' not in first['title'], first
         witness = directory / 'fresh-state-nonce-世界.txt'
         count_code = counter_source(witness)
         gui.write(count_code)

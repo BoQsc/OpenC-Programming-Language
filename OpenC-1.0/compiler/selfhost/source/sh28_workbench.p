@@ -18,6 +18,7 @@ struct Sh28Workbench {
     usize focus; usize diagnostic_at; bool run_after_build; bool building; bool evaluating;
     bool quit; usize revision;
     Sh28Bytes reference_body; usize reference_line; usize reference_column; bool reference_mode;
+    ptr byte gui_tabs; Sh28Bytes run_source; bool log_repl;
 }
 unsafe Sh28Workbench sh28_workbench() {
     return Sh28Workbench{document = sh28_document(), terminal = sh28_terminal(80, 12),
@@ -28,7 +29,8 @@ unsafe Sh28Workbench sh28_workbench() {
         diagnostic_source = sh28_bytes(32768), diagnostic_manifest = sh28_bytes(32768), diagnostic_build = false,
         diagnostic_manifest_bytes=sh28_bytes(1048576),diagnostic_paths=sh28_bytes(1048576),diagnostic_bytes=sh28_bytes(8388608),diagnostic_records=null,diagnostic_count=0,
         focus = 0, diagnostic_at = 0, run_after_build = false, building = false, evaluating = false,
-        quit = false, revision = 1, reference_body = sh28_bytes(524288), reference_line = 0, reference_column = 0, reference_mode = false};
+        quit = false, revision = 1, reference_body = sh28_bytes(524288), reference_line = 0, reference_column = 0, reference_mode = false,
+        gui_tabs = null, run_source = sh28_bytes(32768), log_repl=false};
 }
 unsafe void sh28_workbench_free(ref Sh28Host h, ref Sh28Workbench w) {
     // Let an idle persistent worker discharge language-owned resources on a
@@ -46,15 +48,17 @@ unsafe void sh28_workbench_free(ref Sh28Host h, ref Sh28Workbench w) {
     sh28_free(w.repl_history); sh28_free(w.project); sh28_free(w.executable);
     sh28_free(w.session_frame); sh28_free(w.automatic_path);
     sh28_free(w.reference_body);
+    sh28_free(w.run_source);
     sh28_free(w.manifest); sh28_free(w.session_manifest); sh28_free(w.session_source);
     sh28_free(w.diagnostic_source);sh28_free(w.diagnostic_manifest);
     sh28_free(w.diagnostic_manifest_bytes);sh28_free(w.diagnostic_paths);sh28_free(w.diagnostic_bytes);memory.free(w.diagnostic_records);
 }
 unsafe void sh28_status(ref Sh28Workbench w, text value) { sh28_set(w.notice, value); w.revision = w.revision + 1; }
 unsafe void sh28_log(ref Sh28Workbench w, text value) {
-    sh28_terminal_feed(w.terminal, value); w.revision = w.revision + 1;
+    if !sh31_capture_log(w,value,false) {sh28_terminal_feed(w.terminal,value);}w.revision=w.revision+1;
 }
 unsafe void sh28_log_text(ref Sh28Workbench w, text value) {
+    if sh31_capture_log(w,value,true) {w.revision=w.revision+1;return;}
     // Piped compiler/REPL output has logical LF newlines. ConPTY output is VT
     // and goes through sh28_log unchanged; only plain streams get ONLCR here.
     usize i = 0; while i < text.byte_length(value) {
@@ -88,10 +92,20 @@ unsafe void sh28_browser(ref Sh28Host h, ref Sh28Workbench w, text directory) {
 unsafe bool sh28_workbench_save(ref Sh28Workbench w, text destination) {
     if sh28_prefix(destination,"@openc/") {sh28_status(w,"Embedded source is read-only; save a copy to a disk path");return false;}
     if text.byte_length(destination) == 0 { sh28_status(w, "Save needs a file name"); return false; }
+    if w.gui_tabs!=null {
+        ref Sh28Gui gui=*(reinterpret(ptr Sh28Gui,w.gui_tabs));ref Sh28Host guard=*(reinterpret(ptr Sh28Host,gui.host));
+        if !gui.editor_valid {sh28_status(w,"Source exceeds 1 MiB; shorten it before saving");return false;}
+        bool allowed=sh28_gui_tab_can_save(guard,w,gui,destination);
+        if !allowed {return false;}
+    }
     if !sh28_save(w.document, destination) { sh28_status(w, "Save failed; source remains in editor"); return false; }
+    if w.gui_tabs!=null {
+        ref Sh28Gui gui=*(reinterpret(ptr Sh28Gui,w.gui_tabs));ref Sh28Host guard=*(reinterpret(ptr Sh28Host,gui.host));sh28_gui_tab_saved(guard,w,gui);
+    }
     sh28_status(w, "Saved"); return true;
 }
 unsafe bool sh28_workbench_open(ref Sh28Host h, ref Sh28Workbench w, text source) {
+    if w.gui_tabs!=null {return sh28_gui_tab_open(h,w,*(reinterpret(ptr Sh28Gui,w.gui_tabs)),source);}
     if !sh28_open_bounded(h, w.document, source) { sh28_status(w, "Open failed, invalid UTF-8, or file exceeds 1 MiB"); return false; }
     w.focus=0;
     if sh28_workbench_context(h, w) { sh28_status(w, "Opened; REPL context changed, previous bindings cleared"); return true; }
@@ -130,6 +144,18 @@ unsafe bool sh28_workbench_directory(ref Sh28Host h, text name) {
     sh28_free(wide); return okay;
 }
 unsafe bool sh28_workbench_autosave(ref Sh28Host h, ref Sh28Workbench w) {
+    text preferred="";if w.gui_tabs!=null {ref Sh28Gui gui=*reinterpret(ptr Sh28Gui,w.gui_tabs);if gui.tab_count>0 {preferred=sh28_view((*sh28_gui_tab_at(gui,gui.tab_active)).untitled_name);}}
+    return sh28_workbench_autosave_named(h,w,preferred);
+}
+unsafe bool sh28_untitled_name(ref Sh28Host h,ref Sh28Bytes name,usize serial) {
+    sh28_clear(name);sh28_put(name,"untitled-");sh28_number(name,serial);
+    usize library;status loaded=sh28_platform_library_open("bcrypt.dll",out library);if !loaded.ok {sh28_put(name,".p");return false;}
+    usize random_api;status resolved=sh28_platform_symbol(library,"BCryptGenRandom",out random_api);ptr byte random=memory.alloc(16);bool okay=false;
+    if resolved.ok && random!=null {memory.store_usize(h.args,0);memory.store_usize(h.args+8,sh28_address(random));memory.store_usize(h.args+16,16);memory.store_usize(h.args+24,2);okay=sh28_platform_call(random_api,h.args,4)==0;}
+    if okay {sh28_put(name,"-");sh28_number(name,memory.load_usize(random));sh28_put(name,"-");sh28_number(name,memory.load_usize(random+8));}
+    memory.free(random);sh28_platform_library_close(library);sh28_put(name,".p");return okay && name.ok;
+}
+unsafe bool sh28_workbench_autosave_named(ref Sh28Host h,ref Sh28Workbench w,text preferred) {
     if w.document.path.length != 0 { return sh28_workbench_save(w,sh28_view(w.document.path)); }
     sh28_host_bind(h,91,"kernel32.dll","GetEnvironmentVariableW");
     sh28_host_bind(h,92,"kernel32.dll","CreateDirectoryW");
@@ -146,18 +172,12 @@ unsafe bool sh28_workbench_autosave(ref Sh28Host h, ref Sh28Workbench w) {
     bool okay=directory.ok && sh28_workbench_directory(h,sh28_view(directory));
     sh28_put(directory,"\\Scratch");okay=okay && directory.ok && sh28_workbench_directory(h,sh28_view(directory));
     if !okay {sh28_free(directory);sh28_status(w,"Cannot create the recovery folder; Save As to a writable file and try Run again");return false;}
-    usize library;status loaded=sh28_platform_library_open("bcrypt.dll",out library);
-    if !loaded.ok {sh28_free(directory);sh28_status(w,"Cannot create a unique recovery file; use Save As");return false;}
-    usize random_api;status resolved=sh28_platform_symbol(library,"BCryptGenRandom",out random_api);
-    ptr byte random=memory.alloc(16);Sh28Bytes name=sh28_bytes(32768);
+    Sh28Bytes base=sh28_bytes(128);Sh28Bytes name=sh28_bytes(32768);
     bool saved=false;usize attempt=0;
-    while resolved.ok && random!=null && attempt<16 && !saved {
-        memory.store_usize(h.args,0);memory.store_usize(h.args+8,sh28_address(random));
-        memory.store_usize(h.args+16,16);memory.store_usize(h.args+24,2);
-        if sh28_platform_call(random_api,h.args,4)!=0 {break;}
-        sh28_clear(name);sh28_put(name,sh28_view(directory));sh28_put(name,"\\scratch-");
-        usize at=0;while at<16 {usize b=cast(usize,*(random+at));sh28_octet(name,sh28_byte("0123456789abcdef",b/16));sh28_octet(name,sh28_byte("0123456789abcdef",b%16));at=at+1;}
-        sh28_put(name,".p");if !name.ok {break;}
+    while attempt<16 && !saved {
+        if text.byte_length(preferred)>0 {if attempt!=0 {break;}sh28_set(base,preferred);}
+        else if !sh28_untitled_name(h,base,1) {break;}
+        sh28_clear(name);sh28_put(name,sh28_view(directory));sh28_put(name,"\\");sh28_put(name,sh28_view(base));if !name.ok {break;}
         Sh28Bytes wide=sh28_wide(sh28_view(name));
         // CREATE_NEW reserves only our random file; an existing file is never overwritten.
         usize handle=sh28_os12(h,11,sh28_address(wide.data),1073741824,1,0,1,128,0,0,0,0,0,0);sh28_free(wide);
@@ -168,21 +188,20 @@ unsafe bool sh28_workbench_autosave(ref Sh28Host h, ref Sh28Workbench w) {
         }
         attempt=attempt+1;
     }
-    sh28_platform_library_close(library);memory.free(random);sh28_free(name);sh28_free(directory);
+    sh28_free(base);sh28_free(name);sh28_free(directory);
     if !saved {sh28_status(w,"Could not save your recovery file; code remains in the editor. Use Save As and retry Run");}
     return saved;
 }
 unsafe bool sh28_workbench_build(ref Sh28Host h, ref Sh28Workbench w, bool run) {
     if w.program.running { sh28_status(w, "Cancel the active build/program first"); return false; }
     if !sh28_workbench_autosave(h,w) { return false; }
+    sh28_set(w.run_source,sh28_view(w.document.path));
     sh28_workbench_context(h, w);
     sh28_diagnostic_snapshot(h,w);
     if run && w.manifest.length==0 && !sh28_source_has_entry(sh28_view(w.document.body)) {
         if w.document.body.length>65536 {sh28_status(w,"Quick Run supports scripts up to 64 KiB; use a main program or project for larger code");return false;}
-        Sh28Bytes script=sh28_bytes(131072);sh28_quote(script,process.executable_path());
-        sh28_put(script," --sh28-run-snippet ");sh28_quote(script,sh28_view(w.document.path));
         sh28_clear(w.diagnostics);w.diagnostic_at=0;w.diagnostic_build=false;
-        bool snippet_started=sh28_child_start(h,w.program,sh28_view(script),true,w.terminal.columns,w.terminal.rows);sh28_free(script);
+        bool snippet_started=sh28_snippet_start(h,w.program,sh28_view(w.document.path),w.terminal.columns,w.terminal.rows);
         if !snippet_started {sh28_status(w,"Cannot start your script; code is saved and ready to retry");return false;}
         w.terminal.viewport=0;sh28_log(w,"\u{1b}[0m\u{1b}[2J\u{1b}[H");
         w.building=false;w.run_after_build=false;w.focus=1;
@@ -261,11 +280,11 @@ unsafe void sh28_workbench_tick(ref Sh28Host h, ref Sh28Workbench w) {
             else if w.program.cancelled {sh28_put(message,"Stopped");}
             else if w.program.exit_code==0 {sh28_put(message,"Run finished successfully");}
             else {sh28_put(message,"Run failed — see Output for errors; exit code ");sh28_number(message,w.program.exit_code);}
-            sh28_status(w, sh28_view(message));sh28_log(w,"\r\n[");sh28_log_text(w,sh28_view(message));sh28_log(w,"]\r\n");sh28_free(message);
+            sh28_status(w, sh28_view(message));if !was_building && !w.program.cancelled && w.program.exit_code==0 {sh28_log(w,"\u{1b}[92m");}sh28_log(w,"\r\n[");sh28_log_text(w,sh28_view(message));sh28_log(w,"]\u{1b}[0m\r\n");sh28_free(message);
         }
     }
     bool was_evaluating = w.evaluator.running; sh28_child_tick(h, w.evaluator);
-    if w.evaluator.read.length > 0 { sh28_workbench_session_feed(w, sh28_view(w.evaluator.read)); }
+    if w.evaluator.read.length > 0 {w.log_repl=true;sh28_workbench_session_feed(w,sh28_view(w.evaluator.read));w.log_repl=false;}
     if !w.session_frame.ok {
         sh28_child_cancel(h, w.evaluator); sh28_child_close(h, w.evaluator);
         w.evaluating = false; sh28_clear(w.session_frame);
@@ -364,6 +383,7 @@ unsafe void sh28_diagnostic_next(ref Sh28Host h, ref Sh28Workbench w) {
     sh28_status(w, "Diagnostic file is unmapped or unavailable; no location was guessed");
 }
 unsafe void sh28_workbench_help(ref Sh28Workbench w) {
+    if w.gui_tabs!=null {sh28_log(w,"\r\nOpenC Editor\r\nRun (F5 / Ctrl+Enter) starts a fresh program or script. F8 stops.\r\nConsole shows compiler messages and program output; type answers there only while a program runs. F2 focuses Console.\r\nTools > Interactive Session (F6 / Ctrl+R) accepts OpenC code and retains values.\r\nRight-click a source selection to evaluate only that selection. Clear removes the visible transcript; Reset Session discards bindings. Close Session hides the optional tool.\r\nF1 opens the full reference. F3 finds; F4 selects an error; F7 builds without running.\r\n:help, :reset, :history, :vars, :type EXPR, :save/:export PATH; :eof closes program input.\r\n");return;}
     sh29_terminal(w, "", false);
     sh28_log(w,"\r\nWrite code, then Run (F5). Example: io.println(\"Hello\")\r\nRun saves untitled code to a unique recovery .p file without a dialog.\r\nEach Run starts fresh; Save As keeps a named copy. Errors appear in Output.\r\n");
     // Host help must remain readable after malformed/unfinished child output.
@@ -387,7 +407,7 @@ unsafe void sh28_workbench_command(ref Sh28Host h, ref Sh28Workbench w, text com
     if command == ":cancel" { sh28_workbench_cancel(h, w); return; }
     if command == ":build" { sh28_workbench_build(h, w, false); return; }
     if command == ":run" { sh28_workbench_build(h, w, true); return; }
-    if (sh28_prefix(command, ":open ") || sh28_prefix(command, ":newproject ")) && sh28_dirty(w.document) {
+    if w.gui_tabs==null && (sh28_prefix(command, ":open ") || sh28_prefix(command, ":newproject ")) && sh28_dirty(w.document) {
         sh28_status(w, "Unsaved source: Ctrl+S or :write PATH saves; :discard discards"); return;
     }
     if sh28_prefix(command, ":save ") { sh28_workbench_evaluate(h, w, command); return; }

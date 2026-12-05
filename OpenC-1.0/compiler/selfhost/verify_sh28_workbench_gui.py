@@ -7,9 +7,68 @@ from pathlib import Path
 import subprocess
 import struct
 import json
+import os
 import time
 import uuid
 from verify_sh28_workbench_metrics import OwnedMetrics, configure_utf8_output
+
+
+def gui_startup(quiet=None):
+    if os.environ.get("OPENC_PRIVATE_TEST_DESKTOP")=="1":quiet=False
+    if quiet is None:quiet=os.environ.get("GITHUB_ACTIONS","").lower()!="true"
+    startup=subprocess.STARTUPINFO()
+    startup.dwFlags=subprocess.STARTF_USESHOWWINDOW
+    startup.wShowWindow=7 if quiet else 4 # SW_SHOWMINNOACTIVE / SW_SHOWNOACTIVATE
+    return startup
+
+
+def post_owned_button(user,window,control,pid,record):
+    """Queue one real button notification, without activation or input injection."""
+    button=user.GetDlgItem(window,control)
+    owner=W.DWORD();user.GetWindowThreadProcessId(button,C.byref(owner))
+    assert button and owner.value==pid and user.GetAncestor(button,2)==window,"Button is not owned"
+    assert user.IsWindowEnabled(button),"Owned button is disabled"
+    record.update(control=control,button=button,message="BM_CLICK",attempts=1)
+    assert user.PostMessageW(button,245,0,0),"Post BM_CLICK failed"
+
+
+def submit_gui_command(value,write,post_enter,read_command,wait,completion=None,record=None):
+    """Do not reuse the field until the queued Enter handler has consumed it.
+
+    A previous 'Cell completed' status is not acknowledgement of this request.
+    Asynchronous callers must supply a result specific to the new operation.
+    """
+    if record is None:record={}
+    record.update(command=value,consumed=False,completed=False)
+    wait(lambda:read_command()=="","empty command field before "+value)
+    write(value)
+    assert read_command()==value,"Command text did not reach the owned field"
+    assert post_enter(),"Post command Enter failed"
+    wait(lambda:read_command()=="","command consumed: "+value)
+    record["consumed"]=True
+    if completion is not None:
+        wait(completion,"command result: "+value)
+        record["completed"]=True
+
+
+def fresh_gui_result(expected,read_terminal,read_status):
+    def result_visible():return any(line.strip()==expected for line in read_terminal().splitlines())
+    assert not result_visible(),"Command result already visible; choose a fresh result witness: "+expected
+    return lambda:result_visible() and "completed" in read_status()
+
+
+def read_gui_export(path,wait,record):
+    """Observe the new export after its exclusive writer closes, within wait's budget."""
+    result=None
+    record.update(path=str(path),observations=[])
+    def readable():
+        nonlocal result
+        try:result=path.read_text(encoding="utf-8")
+        except (FileNotFoundError,PermissionError) as error:
+            record["observations"].append(type(error).__name__);return False
+        record["observations"].append("readable");return True
+    wait(readable,"closed, readable session export")
+    return result
 
 
 class MonitorInfo(C.Structure):
@@ -249,6 +308,7 @@ def main():
     p.add_argument("--source-argument",action="store_true",help="exercise canonical openc gui FILE.p dispatch")
     p.add_argument("--projects",action="store_true",help="exercise multi-module build/import and context replacement")
     p.add_argument("--output",type=Path,help="fresh evidence directory")
+    p.add_argument("--quiet-startup",action="store_true",default=None,help="start minimized without activation (local default; hosted Actions defaults to shown without activation)")
     args=p.parse_args()
     findings=[]
     observations={"schema":"openc.sh28.native_controls.v1","status":"FAIL","checks":{}}
@@ -287,7 +347,11 @@ def main():
     kernel.GlobalAlloc.argtypes=[W.UINT,C.c_size_t];kernel.GlobalAlloc.restype=W.HGLOBAL
     kernel.GlobalLock.argtypes=[W.HGLOBAL];kernel.GlobalLock.restype=C.c_void_p
     kernel.GlobalUnlock.argtypes=[W.HGLOBAL]
-    process=subprocess.Popen([str(exe),"gui"]+([str(source)] if args.source_argument else []),cwd=dest,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    startup=gui_startup(args.quiet_startup)
+    observations["startup_show_window"]=startup.wShowWindow
+    process=subprocess.Popen([str(exe),"gui"]+([str(source)] if args.source_argument else []),cwd=dest,
+        startupinfo=startup,creationflags=subprocess.CREATE_NO_WINDOW,
+        stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     metrics=OwnedMetrics(process.pid,dest/"ui-metrics.json")
     metrics.program_names.add((source.name+".exe").lower())
     if args.integration:metrics.report["required_gates"]=["idle_gui","worker","tool_tree","generated_program","keypress","warm_evaluation","cancellation"]
@@ -372,7 +436,7 @@ def main():
              user.SendMessageW(editor,184,0,0)==0 and not text(window).endswith(" *"),"saved model before mouse New")
         mouse_record={};observations["checks"]["mouse"]=mouse_record
         owned_mouse_click(user,window,new_button,process.pid,wait,mouse_record)
-        wait(lambda:text(editor)=="" and text(window)=="OpenC - " and
+        wait(lambda:text(editor)=="" and text(window).startswith("OpenC Editor - ") and
              user.SendMessageW(editor,184,0,0)==0,"mouse New action")
         mouse_record.update(document_cleared=True,new_document_title=text(window),model_clean=True)
         set_text(command,":open "+str(source));user.PostMessageW(command,256,13,0)
@@ -468,17 +532,21 @@ def main():
         assert text(editor)==document_before_resize,"DPI callback changed source text"
         dpi_record["document_preserved"]=True
         # Trigger terminal help through the actual command field, then Enter.
-        set_text(command,":help")
-        user.PostMessageW(command,256,13,0)
-        wait(lambda:"OpenC workbench" in text(terminal),"native terminal grid renderer")
+        submit_gui_command(":help",lambda value:set_text(command,value),
+            lambda:user.PostMessageW(command,256,13,0),lambda:text(command),wait,
+            lambda:"OpenC workbench" in text(terminal))
         if args.integration:
             set_text(editor,"import system.io;\r\ni32 main() { return 0; }\r\n");user.SendMessageW(editor,185,1,0);user.SendMessageW(window,273,102,0)
-            def submit(value,completion=True):
-                set_text(command,value);user.PostMessageW(command,256,13,0)
-                time.sleep(.04)
-                if completion:wait(lambda:"completed" in text(user.GetDlgItem(window,204)),"worker completion: "+value)
-            submit("i32 workbench_counter=40;")
-            submit("workbench_counter+2")
+            observations["commands"]=[]
+            def submit(value,completion=True,expected=None):
+                assert not completion or expected is not None,"Asynchronous command needs a new result"
+                record={};observations["commands"].append(record)
+                result=fresh_gui_result(expected,lambda:text(terminal),lambda:text(user.GetDlgItem(window,204))) if completion else None
+                submit_gui_command(value,lambda value:set_text(command,value),
+                    lambda:user.PostMessageW(command,256,13,0),lambda:text(command),wait,
+                    result,record)
+            submit("i32 workbench_counter=40; workbench_counter",expected="40")
+            submit("workbench_counter+2",expected="42")
             wait(lambda:"42" in text(terminal),"persistent worker result")
             warm=[]
             for index in range(64):
@@ -492,9 +560,10 @@ def main():
             metrics.checkpoint("idle GUI after long session")
             exported=dest/"exported-session.p"
             if exported.exists():exported.unlink()
-            submit(":export "+str(exported))
-            wait(exported.exists,"normalized session export")
-            exported_text=exported.read_text(encoding="utf-8")
+            submit(":export "+str(exported),completion=False)
+            export_record={};observations["checks"]["export"]=export_record
+            exported_text=read_gui_export(exported,wait,export_record)
+            wait(lambda:"completed" in text(user.GetDlgItem(window,204)),"export worker completion")
             assert "workbench_counter" in exported_text and ":export" not in exported_text and exported_text.rstrip().endswith(";")
             program=r'''import system.io;
 i32 main() {
@@ -585,12 +654,12 @@ i32 main() {
                 time.sleep(.3)
                 user.SendMessageW(window,273,107,0)
                 wait(lambda:"MULTI:42" in text(terminal),"selected-root multi-module build/run")
-                submit("import project.math; math.answer()")
+                submit("import project.math; math.answer()",expected="42")
                 wait(lambda:any(line.strip()=="42" for line in text(terminal).splitlines()),"project A evaluator import")
-                submit("i32 context_sticky=99;")
+                submit("i32 context_sticky=99; context_sticky",expected="99")
                 submit(":open "+str(project_b/"main.p"),completion=False)
                 wait(lambda:"context reset" in text(user.GetDlgItem(window,204)),"explicit project session reset")
-                submit("import project.math; math.answer()")
+                submit("import project.math; math.answer()",expected="7")
                 wait(lambda:any(line.strip()=="7" for line in text(terminal).splitlines()),"project B evaluator import")
                 user.SendMessageW(window,273,107,0)
                 wait(lambda:"MULTI:7" in text(terminal),"adjacent manifest takes precedence")
