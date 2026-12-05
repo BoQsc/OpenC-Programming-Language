@@ -1275,7 +1275,7 @@
     },
     {
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "tokens_sha256": "7600525744aec4b3ccc940df39e062ddc1bd5fe4645f145d126c7b81b6eb0baa"
+      "tokens_sha256": "fd268912c13a7078755479b795428598f02abeffbedbf1ab669548f6eda68cce"
     }
   ],
   "schema": "openc.sh29.commands.v1"

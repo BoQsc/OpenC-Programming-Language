@@ -16,6 +16,7 @@ unsafe bool sh32_reference_open(ref Sh28Host host,ref Sh28Gui gui,text query) {
 }
 unsafe bool sh32_reference_peer(ref Sh28Host host,ref Sh31Design design,usize window) {
     if window==0 || sh28_os(host,42,window,0,0,0,0,0)==0 || sh28_os(host,201,window,0,0,0,0,0)==0 {return false;}
+    Sh28Bytes ready=sh28_wide("OpenC.Presentation.Ready.v1");bool prepared=sh28_os(host,100,window,sh28_address(ready.data),0,0,0,0)==1;sh28_free(ready);if !prepared {return false;}
     sh28_u32(host.scratch,0,0);sh28_os(host,104,window,sh28_address(host.scratch),0,0,0,0);
     return sh28_read32(host.scratch,0)==design.reference_pid && sh28_gui_peer(host,window,sh28_gui_file_id(host,process.executable_path()));
 }

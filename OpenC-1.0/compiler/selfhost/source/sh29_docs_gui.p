@@ -134,11 +134,12 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
         reference_links = memory.alloc(4096), reference_link_count = 0, reference_link_selection = ~cast(usize, 0),
         host=reinterpret(ptr byte,&h),tabs=0,close_tab=0,output_label=0,tab_data=null,tab_count=0,tab_active=0,tab_serial=0,pending_tab=~cast(usize,0),
         pending_close=false,closing=false,open_requests=sh28_bytes(0),profile_token=0,
-        tooltips=0,tooltip_texts=null,tooltip_flags=0,tooltip_dpi=0,tooltip_tab_mode=0,editor_input_due=0,editor_sync_limit=0};
+        tooltips=0,tooltip_texts=null,tooltip_flags=0,tooltip_dpi=0,tooltip_tab_mode=0,editor_input_due=0,editor_sync_limit=0,startup_held=false,startup_presented=false};
     sh28_workbench_zero(g.buttons, 128); sh28_workbench_zero(g.reference_history, 512);
     ptr byte context = memory.alloc(24); memory.store_usize(context, sh28_address(reinterpret(ptr byte, &h)));
     memory.store_usize(context + 8, sh28_address(reinterpret(ptr byte, &w))); memory.store_usize(context + 16, sh28_address(reinterpret(ptr byte, &g)));
     g.window = sh28_gui_top(h, context);
+    g.startup_held=sh34_startup_hold(h,g);
     g.editor = sh28_gui_create(h, "RICHEDIT50W", "", 1352730692, g.window, 200);
     g.command = sh28_gui_create(h, "EDIT", "", 1350631552, g.window, 202);
     g.browser = sh28_gui_create(h, "LISTBOX", "", 1352728913, g.window, 203);
@@ -152,7 +153,7 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
         if i == 3 { action = 5; caption = "Search / Go"; } if i == 4 { action = 7; caption = "Open example"; }
         memory.store_usize(g.buttons + action * 8, sh28_gui_create(h, "BUTTON", caption, 1342242816, g.window, 100 + action)); i = i + 1;
     }
-    bool initialized = g.window != 0 && g.editor != 0 && g.command != 0 && g.browser != 0 && g.terminal != 0 && g.status_window != 0 && g.guide != 0 && g.command_label != 0;
+    bool initialized = g.startup_held && g.window != 0 && g.editor != 0 && g.command != 0 && g.browser != 0 && g.terminal != 0 && g.status_window != 0 && g.guide != 0 && g.command_label != 0;
     i = 0; while i < 5 { usize action = i; if i == 3 { action = 5; } if i == 4 { action = 7; } if memory.load_usize(g.buttons + action * 8) == 0 { initialized = false; } i = i + 1; }
     if initialized && !sh32_init(h,w,g) {initialized=false;}
     if initialized && !sh31_tooltips_init(h,g) {initialized=false;}
@@ -162,6 +163,7 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
         sh29_gui_filter(h, w, g, "");
         if text.byte_length(initial_topic) > 0 { sh28_gui_text(h, g.command, initial_topic); sh29_gui_action(h, w, g, 5); }
         sh29_gui_layout(h, g); sh28_os(h, 40, g.window, 5, 0, 0, 0, 0); sh31_frame_theme(h,g);sh28_os(h,187,g.window,0,0,1413,0,0);sh28_os(h, 43, g.command, 0, 0, 0, 0, 0);
+        if !sh34_startup_present(h,g) {initialized=false;w.quit=true;io.error("Could not present the initialized reference\n");}
     } else { w.quit = true; io.error("error[OPENC-DOCS]: could not create reference controls\n"); }
     while !w.quit && sh28_os(h, 42, g.window, 0, 0, 0, 0, 0) != 0 {
         usize messages = 0;usize pump_start=sh28_os(h,27,0,0,0,0,0,0);

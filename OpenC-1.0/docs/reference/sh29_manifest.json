@@ -256,9 +256,9 @@
       "sha256": "5db6551825fafcc5632df8c858b649ed8e5694a5f021df703ce75996c3348ec6"
     },
     {
-      "bytes": 46985,
+      "bytes": 47387,
       "path": "compiler/selfhost/source/sh28_gui.p",
-      "sha256": "34e9526c506d7c2131bbb8cfe881cbe77143e7c898aed3dfd737d931f140964a"
+      "sha256": "5c5e5e9d5723577952250f2aaa283b18d76b5de2e1865fb5b982e8be29891dcc"
     },
     {
       "bytes": 16770,
@@ -291,9 +291,9 @@
       "sha256": "a6fb7f02b8b6dfb974ce1f33414d2f7179516e6930652b1ec5cd07752e89d5c9"
     },
     {
-      "bytes": 16690,
+      "bytes": 16923,
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "sha256": "cf7fbc78875ae5f7886beaf36c26331a444fbc4a46eb888ef01b4c0b2d9551d8"
+      "sha256": "77482a2dc701173cdc59ce7c05d6895a5b6c90ff6473e6567a16009ccaad9643"
     },
     {
       "bytes": 16267,
@@ -311,9 +311,9 @@
       "sha256": "5936a2ec70c87ed9a9dc5f6b6374a1174ed5da504d957893444046d0398dc313"
     },
     {
-      "bytes": 5656,
+      "bytes": 5838,
       "path": "compiler/selfhost/source/sh32_reference_instance.p",
-      "sha256": "ceee937ff315eafcf041f3a8b19aa86b0a48c4c546301d71d93eacf657e321c0"
+      "sha256": "adac1adf95bd3dbe4fb21bbd970b32dac83cbe74328861127f9fed8f56d024b5"
     },
     {
       "bytes": 9051,
@@ -383,7 +383,7 @@
     {
       "bytes": 37449,
       "path": "docs/reference/sh29_commands.json",
-      "sha256": "94c504adbde9cd8e7aa716f90819defd6682bd39288da41bf983011376df626e"
+      "sha256": "94f44e389df27cecb0bf48eea182a1dd13f40ed5f90727a09a994ac8f5923b82"
     },
     {
       "bytes": 17702,
@@ -1319,7 +1319,7 @@
     {
       "bytes": 31379,
       "path": "docs/reference/sh29_command_validation.json",
-      "sha256": "214c8ab1ef78c386a184f06f890b0577f33ce4b46660dcb7c6b469010446260d"
+      "sha256": "dc5e650a381a86cd4a2dd270e7345b3ad0ce6f3904bb9a60175ecd75002f57ec"
     },
     {
       "bytes": 206653,

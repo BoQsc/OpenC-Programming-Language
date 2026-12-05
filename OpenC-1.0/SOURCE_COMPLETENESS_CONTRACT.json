@@ -898,6 +898,7 @@
       "compiler/selfhost/verify_sh32_reference.py",
       "compiler/selfhost/verify_sh32_reference_instance.py",
       "compiler/selfhost/verify_sh33_console.py",
+      "compiler/selfhost/verify_sh34_startup.py",
       "compiler/selfhost/verify_sh34_ui_responsiveness.py",
       "scripts/check_reference_docs.py",
       "scripts/generate_api_reference.py",

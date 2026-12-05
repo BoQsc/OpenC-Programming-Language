@@ -20,6 +20,9 @@ from verify_sh29_reference import OwnedProcess,write_json,exported_files
 class Windows:
     def __init__(self,owner):
         self.owner=owner;self.user=C.WinDLL('user32',use_last_error=True)
+        self.dwm=C.WinDLL('dwmapi')
+        self.dwm.DwmGetWindowAttribute.argtypes=[W.HWND,W.DWORD,C.c_void_p,W.DWORD]
+        self.dwm.DwmGetWindowAttribute.restype=C.c_long
         self.callback=C.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
         signatures={
             'EnumWindows':([self.callback,W.LPARAM],W.BOOL),
@@ -164,7 +167,13 @@ class Windows:
     def find(self,reader):
         return [row for row in self.windows() if row['class']=='OpenC.SH28.Workbench.v1' and
             self.user.IsWindowVisible(row['hwnd']) and
+            not self.application_cloaked(row['hwnd']) and
             (row['title'].startswith('OpenC reference') if reader else row['title'].startswith('OpenC Editor - '))]
+
+    def application_cloaked(self,window):
+        value=W.DWORD()
+        result=self.dwm.DwmGetWindowAttribute(window,14,C.byref(value),4)
+        return result>=0 and bool(value.value&1)
 
     def action(self,window,number):self.post(window,273,number,0)
 

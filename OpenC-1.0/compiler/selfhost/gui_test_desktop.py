@@ -11,10 +11,11 @@ from verify_sh29_reference import OwnedProcess
 from windows_process_measure import _job_api,_create_job
 
 class DesktopProcess(OwnedProcess):
-    def __init__(self,command,cwd,environment,evidence,desktop,debug=False):
+    def __init__(self,command,cwd,environment,evidence,desktop,debug=False,before_resume=None):
         super().__init__(command,cwd,environment,evidence)
         self.desktop_name=desktop
         self.debug=debug
+        self.before_resume=before_resume
 
     def __enter__(self):
         self.kernel=_job_api();self.job=_create_job(self.kernel,512*1024*1024);self.native_build=False
@@ -41,6 +42,9 @@ class DesktopProcess(OwnedProcess):
             if not self.kernel.CreateProcessW(None,command,None,None,True,flags,environment,str(self.cwd),startup,information):raise ctypes.WinError(ctypes.get_last_error())
             self.handle,thread,self.pid,_=struct.unpack_from('<QQII',information)
             if not self.kernel.AssignProcessToJobObject(self.job,self.handle):raise ctypes.WinError(ctypes.get_last_error())
+            if self.before_resume is not None:
+                self.before_resume(self)
+                self.record['observer_installed_before_execution']=True
             if self.kernel.ResumeThread(thread)!=1:raise RuntimeError('Primary GUI thread failed to resume')
             self.record.update(pid=self.pid,job_assigned_before_execution=True,private_desktop=self.desktop_name)
             return self
@@ -75,7 +79,7 @@ class GuiDesktop:
         if not self.user.SetThreadDesktop(self.handle):self.user.CloseDesktop(self.handle);raise ctypes.WinError(ctypes.get_last_error())
         return self
 
-    def process(self,command,cwd,environment,evidence):return DesktopProcess(command,cwd,environment,evidence,self.name)
+    def process(self,command,cwd,environment,evidence,before_resume=None):return DesktopProcess(command,cwd,environment,evidence,self.name,before_resume=before_resume)
 
     def windows(self,owner):
         from verify_sh29_gui import Windows

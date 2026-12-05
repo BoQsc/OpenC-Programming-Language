@@ -63,6 +63,7 @@ class CommandTests(unittest.TestCase):
         from verify_sh29_gui import Windows
         native=Windows.__new__(Windows)
         native.owner=Mock(record={})
+        native.dwm=Mock(DwmGetWindowAttribute=lambda window,key,value,size:0)
         native.callback=lambda function:function
         native.job_pids=lambda:[123]
         native.identity=lambda hwnd:{'hwnd':hwnd,'pid':123,'thread':42,'is_window':True}
@@ -82,16 +83,25 @@ class CommandTests(unittest.TestCase):
         native.message.assert_not_called();native.text.assert_not_called()
         self.assertEqual(native.owner.record['last_discovery']['caption_method'],'GetWindowTextW')
 
-    def test_discovery_waits_for_hidden_startup_to_be_shown(self):
+    def test_discovery_waits_for_hidden_and_cloaked_startup(self):
         from verify_sh29_gui import Windows
         native=Windows.__new__(Windows)
         native.windows=lambda:[{'hwnd':17,'class':'OpenC.SH28.Workbench.v1','title':'OpenC Editor - initialized'},
                                {'hwnd':18,'class':'OpenC.SH28.Workbench.v1','title':'OpenC reference'}]
         visible=set()
+        cloaked=set()
+        def attribute(window,key,value,size):
+            self.assertEqual(key,14)
+            value._obj.value=1 if window in cloaked else 0
+            return 0
+        native.dwm=Mock(DwmGetWindowAttribute=attribute)
         native.user=Mock(IsWindowVisible=lambda window:window in visible)
         self.assertEqual(native.find(False),[])
         self.assertEqual(native.find(True),[])
         visible.add(17)
+        cloaked.add(17)
+        self.assertEqual(native.find(False),[])
+        cloaked.remove(17)
         self.assertEqual([row['hwnd'] for row in native.find(False)],[17])
         visible.add(18)
         self.assertEqual([row['hwnd'] for row in native.find(True)],[18])

@@ -4350,13 +4350,13 @@
       "sha256": "5a1f24b2427be85d32650035747b05e14e1fee7fdcbb378cf5c42e0e25e39efc"
     },
     {
-      "bytes": 46985,
-      "canonical_lf_sha256": "34e9526c506d7c2131bbb8cfe881cbe77143e7c898aed3dfd737d931f140964a",
+      "bytes": 47387,
+      "canonical_lf_sha256": "5c5e5e9d5723577952250f2aaa283b18d76b5de2e1865fb5b982e8be29891dcc",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh28_gui.p",
       "present": true,
-      "sha256": "34e9526c506d7c2131bbb8cfe881cbe77143e7c898aed3dfd737d931f140964a"
+      "sha256": "5c5e5e9d5723577952250f2aaa283b18d76b5de2e1865fb5b982e8be29891dcc"
     },
     {
       "bytes": 7955,
@@ -4629,13 +4629,13 @@
       "sha256": "a6fb7f02b8b6dfb974ce1f33414d2f7179516e6930652b1ec5cd07752e89d5c9"
     },
     {
-      "bytes": 16690,
-      "canonical_lf_sha256": "cf7fbc78875ae5f7886beaf36c26331a444fbc4a46eb888ef01b4c0b2d9551d8",
+      "bytes": 16923,
+      "canonical_lf_sha256": "77482a2dc701173cdc59ce7c05d6895a5b6c90ff6473e6567a16009ccaad9643",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
       "present": true,
-      "sha256": "cf7fbc78875ae5f7886beaf36c26331a444fbc4a46eb888ef01b4c0b2d9551d8"
+      "sha256": "77482a2dc701173cdc59ce7c05d6895a5b6c90ff6473e6567a16009ccaad9643"
     },
     {
       "bytes": 5531,
@@ -4647,13 +4647,13 @@
       "sha256": "7741fcc4542073eed1b29d0e9849effd30e4c9a536e1daf194008d1c4b1cfcb5"
     },
     {
-      "bytes": 22363,
-      "canonical_lf_sha256": "635cb10b70fd69a55183fbd1837081c22126c13585d07b84b7dd3225851c58e3",
+      "bytes": 22399,
+      "canonical_lf_sha256": "cdee88affe5192484660f5b7340d222fc9a14ad750f9e1ebb2f4783e02515933",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh31_design.p",
       "present": true,
-      "sha256": "635cb10b70fd69a55183fbd1837081c22126c13585d07b84b7dd3225851c58e3"
+      "sha256": "cdee88affe5192484660f5b7340d222fc9a14ad750f9e1ebb2f4783e02515933"
     },
     {
       "bytes": 17206,
@@ -4764,13 +4764,13 @@
       "sha256": "5397d50d1cf7ca4e9e536379845a102508a300b3f1e0295ce734539fe95e01b3"
     },
     {
-      "bytes": 5656,
-      "canonical_lf_sha256": "ceee937ff315eafcf041f3a8b19aa86b0a48c4c546301d71d93eacf657e321c0",
+      "bytes": 5838,
+      "canonical_lf_sha256": "adac1adf95bd3dbe4fb21bbd970b32dac83cbe74328861127f9fed8f56d024b5",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh32_reference_instance.p",
       "present": true,
-      "sha256": "ceee937ff315eafcf041f3a8b19aa86b0a48c4c546301d71d93eacf657e321c0"
+      "sha256": "adac1adf95bd3dbe4fb21bbd970b32dac83cbe74328861127f9fed8f56d024b5"
     },
     {
       "bytes": 11344,
@@ -4800,13 +4800,13 @@
       "sha256": "6f5339662af96e6aeb142540d3cf3ecb4e2b0f5db99a1445118ba106855fd261"
     },
     {
-      "bytes": 4073,
-      "canonical_lf_sha256": "dbfc5262bf0d6be7fd00607d4beeccae72668058c948e8248bac678f50779276",
+      "bytes": 5521,
+      "canonical_lf_sha256": "8d06aa30e7f88f04e1f66b13c8654fe63f2e15670c01b1eb1d2859fa7abbfaa5",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "compiler_selfhost",
       "path": "compiler/selfhost/source/sh34_presentation.p",
       "present": true,
-      "sha256": "dbfc5262bf0d6be7fd00607d4beeccae72668058c948e8248bac678f50779276"
+      "sha256": "8d06aa30e7f88f04e1f66b13c8654fe63f2e15670c01b1eb1d2859fa7abbfaa5"
     },
     {
       "bytes": 5373,
@@ -6663,13 +6663,13 @@
       "sha256": "3522f388c2fc3ff955240e1c808f75d745d3bc8b0c58385eaf0c27e67c9bc0c6"
     },
     {
-      "bytes": 9636,
-      "canonical_lf_sha256": "875193c6ecd6fc4679dc024ce35b8f4a6b0cd225ff27228ceb3127fce360a191",
+      "bytes": 9903,
+      "canonical_lf_sha256": "5167a0c6d923f830bf42efe4aedd77e86a35ca001a482380f22b6a04db5f0ba3",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "tools_python",
       "path": "compiler/selfhost/gui_test_desktop.py",
       "present": true,
-      "sha256": "875193c6ecd6fc4679dc024ce35b8f4a6b0cd225ff27228ceb3127fce360a191"
+      "sha256": "5167a0c6d923f830bf42efe4aedd77e86a35ca001a482380f22b6a04db5f0ba3"
     },
     {
       "bytes": 15217,
@@ -6699,22 +6699,22 @@
       "sha256": "31e801083688fc03d536d369dad113a0b9d05ebdb2da047a82d8b17ce8bf2bd6"
     },
     {
-      "bytes": 12347,
-      "canonical_lf_sha256": "81b9ceb47e75e26dd07e44841b2dc012996b465bc9efc103c449ee7630bbb2c7",
+      "bytes": 12516,
+      "canonical_lf_sha256": "6fbf05a415721f24c2be3cf747b399101e5377a349ba5e7d5b6f2015253a969b",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "tools_python",
       "path": "compiler/selfhost/verify_sh29_final.py",
       "present": true,
-      "sha256": "81b9ceb47e75e26dd07e44841b2dc012996b465bc9efc103c449ee7630bbb2c7"
+      "sha256": "6fbf05a415721f24c2be3cf747b399101e5377a349ba5e7d5b6f2015253a969b"
     },
     {
-      "bytes": 46764,
-      "canonical_lf_sha256": "879fb668abd702cefe36557fb80aaad30b4f5905bb49e5ee8f88ae66c9e692ce",
+      "bytes": 47184,
+      "canonical_lf_sha256": "689c7499daa675273f6b28059623d1dc3b60445c0c98aefe7d1ee31c7bc582ca",
       "evidence_state": "AUTHORED_PRESENT",
       "group": "tools_python",
       "path": "compiler/selfhost/verify_sh29_gui.py",
       "present": true,
-      "sha256": "879fb668abd702cefe36557fb80aaad30b4f5905bb49e5ee8f88ae66c9e692ce"
+      "sha256": "689c7499daa675273f6b28059623d1dc3b60445c0c98aefe7d1ee31c7bc582ca"
     },
     {
       "bytes": 23045,
@@ -6879,6 +6879,15 @@
       "sha256": "7c2fac0d89031a89b5f0992948e70d945dfb7f1b615fc07e3b7db41236732ce1"
     },
     {
+      "bytes": 17785,
+      "canonical_lf_sha256": "7256e2259d8fbf17c07c706fa2c6359c9535f7b1967c3c1c76b61a74796d1ba2",
+      "evidence_state": "AUTHORED_PRESENT",
+      "group": "tools_python",
+      "path": "compiler/selfhost/verify_sh34_startup.py",
+      "present": true,
+      "sha256": "7256e2259d8fbf17c07c706fa2c6359c9535f7b1967c3c1c76b61a74796d1ba2"
+    },
+    {
       "bytes": 15691,
       "canonical_lf_sha256": "5b2550115a83069f96a070a2bcc6aac767dc4d42b32a21899c50576fcb03644b",
       "evidence_state": "AUTHORED_PRESENT",
@@ -6990,9 +6999,9 @@
   "missing": [],
   "schema": "openc.source_inventory.v2",
   "totals": {
-    "bytes": 7583615,
+    "bytes": 7604557,
     "empty": 0,
-    "files": 776,
+    "files": 777,
     "missing": 0
   },
   "version": "1.1.0"

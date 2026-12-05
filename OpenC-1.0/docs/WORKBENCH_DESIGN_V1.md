@@ -409,3 +409,34 @@ The test also stalls only its owned reader UI thread and checks editor response,
 latest-request ordering and idempotent IPC. Performance checks run without other
 qualification jobs competing for CPU. These are native backing-surface timings,
 not guarantees of zero-duration compilation, disk I/O or physical display latency.
+
+## First-visible startup
+
+Editor and Reference acquire an application-owned DWM presentation cloak while
+the top-level window is still hidden. Child controls, fonts, saved Light/Night
+colors, document contents, pane geometry and initial feedback are prepared before
+presentation. After showing the still-cloaked window, the host synchronously
+repaints the frame and every child and flushes GDI. Only then does it mark the
+native presentation ready and remove its own cloak. Startup transitions are
+disabled only for this transaction and restored afterward. No sleeps, permanent
+layered/composited styles or delayed Night-mode repair are used. A failed gate
+exits rather than exposing a partially initialized window. The supported Windows
+GUI requires DWM; command-line modes do not acquire a presentation gate.
+
+Windows defines application cloaking as hiding a window while DWM still composes
+it: [DWMWA_CLOAK](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute).
+The ready marker is `OpenC.Presentation.Ready.v1`; it is a presentation invariant,
+not an instruction to testing tools to wait before observing.
+
+`verify_sh34_startup.py` installs its private-desktop WinEvent observer after Job
+assignment but before the primary process thread resumes. SHOW events and passive
+GDI pixels are collected from initial native visibility, including the cloaked
+interval and the first application-uncloaked frame. Observation never sends a
+paint or PrintWindow request before these samples. It checks caption theme,
+chrome, editor, Console, Project/Topics and Reference backgrounds in Light and
+Night mode, with an empty editor, a source file, a large Unicode source and the
+reader. First-frame readiness and palette failures fail the gate; it does not
+wait for the existing editor "ready" status. A real owned negative-control window
+deliberately exposes white before setting ready, and must be detected. Settled
+screenshots are captured only after passive observation has stopped. Evidence is
+native first-presentation/backing-surface evidence, not physical-display video.

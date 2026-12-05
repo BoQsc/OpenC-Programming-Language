@@ -201,7 +201,7 @@ unsafe bool sh31_init(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui 
     sh28_os12(host,72,gui.close_tab,0,0,0,0,0,19,0,0,0,0,0);sh28_os12(host,72,design.search_hint,0,0,0,0,0,19,0,0,0,0,0);
     index=0;while index<4 {usize label=gui.status_window;if index==1 {label=gui.guide;}if index==2 {label=design.details;}if index==3 {label=gui.command_label;}usize style=sh28_os(host,142,label,4294967280,0,0,0,0);sh28_os(host,140,label,4294967280,style|cast(usize,512),0,0,0);index=index+1;}
     index=0;while index<2 {usize flat_control=gui.terminal;if index==1 {flat_control=design.search;}usize style=sh28_os(host,142,flat_control,4294967280,0,0,0,0);sh28_os(host,140,flat_control,4294967280,style&~cast(usize,8388608),0,0,0);usize extended=sh28_os(host,142,flat_control,4294967276,0,0,0,0);sh28_os(host,140,flat_control,4294967276,extended&~cast(usize,512),0,0,0);sh28_os12(host,72,flat_control,0,0,0,0,0,55,0,0,0,0,0);index=index+1;}
-    sh28_os(host,34,gui.editor,1091,0,16777215,0,0);sh28_os(host,34,gui.editor,1228,8,8,0,0);sh28_os(host,34,gui.editor,1106,0,0,0,0);
+    sh28_os(host,34,gui.editor,1091,0,sh28_rgb_windows(sh31_tone(design,16777215)),0,0);sh28_os(host,34,gui.editor,1228,8,8,0,0);sh28_os(host,34,gui.editor,1106,0,0,0,0);
     if !sh31_scrollbars_init(host,gui) {return false;}sh31_theme_apply(host,workbench,gui);sh31_app_icon(host,gui);
 
     return true;

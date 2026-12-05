@@ -3,6 +3,18 @@ import system.text;
 import system.process;
 
 struct Sh34Placement {usize window;usize left;usize top;usize width;usize height;usize visibility;bool move;}
+unsafe bool sh34_startup_hold(ref Sh28Host host,ref Sh28Gui gui) {
+    if gui.window==0 {return false;}sh28_host_bind(host,210,"dwmapi.dll","DwmSetWindowAttribute");sh28_host_bind(host,211,"gdi32.dll","GdiFlush");
+    if memory.load_usize(host.api+210*8)==0 || memory.load_usize(host.api+211*8)==0 {return false;}ptr byte enabled=memory.alloc(4);scope memory.free(enabled);sh28_u32(enabled,0,1);
+    usize result=sh28_os(host,210,gui.window,13,sh28_address(enabled),4,0,0);if cast(u32,result)>=2147483648 {return false;}sh28_os(host,210,gui.window,3,sh28_address(enabled),4,0,0);return true;
+}
+unsafe bool sh34_startup_present(ref Sh28Host host,ref Sh28Gui gui) {
+    if gui.startup_presented {return true;}if !gui.startup_held || gui.design==null || gui.dpi==0 {return false;}
+    sh31_frame_theme(host,gui);sh31_scrollbars_tick(host,gui);if sh28_os(host,187,gui.window,0,0,1413,0,0)==0 || sh28_os(host,211,0,0,0,0,0,0)==0 {return false;}
+    Sh28Bytes property=sh28_wide("OpenC.Presentation.Ready.v1");if sh28_os(host,101,gui.window,sh28_address(property.data),1,0,0,0)==0 {sh28_free(property);return false;}sh28_free(property);
+    ptr byte disabled=memory.alloc(4);scope memory.free(disabled);sh28_u32(disabled,0,0);usize result=sh28_os(host,210,gui.window,13,sh28_address(disabled),4,0,0);if cast(u32,result)>=2147483648 {return false;}
+    gui.startup_presented=true;sh28_os(host,210,gui.window,3,sh28_address(disabled),4,0,0);return true;
+}
 unsafe ptr Sh34Placement sh34_placement(ref Sh31Design design,usize window) {
     usize index=0;while index<design.layout_count {ptr Sh34Placement found=reinterpret(ptr Sh34Placement,design.layout_ops+index*size_of(Sh34Placement));if (*found).window==window {return found;}index=index+1;}
     if design.layout_count>=128 {return null;}ptr Sh34Placement entry=reinterpret(ptr Sh34Placement,design.layout_ops+design.layout_count*size_of(Sh34Placement));sh28_workbench_zero(reinterpret(ptr byte,entry),size_of(Sh34Placement));(*entry).window=window;design.layout_count=design.layout_count+1;return entry;
