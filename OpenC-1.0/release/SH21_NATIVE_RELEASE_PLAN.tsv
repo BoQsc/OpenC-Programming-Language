@@ -1,4 +1,4 @@
-openc.native_release_plan.v1	1	2437
+openc.native_release_plan.v1	1	2438
 compiler/selfhost/SH25_WINDOWS_1_0_FINALIZATION_PLAN.md
 compiler/selfhost/SH25_COMPLETION_EVIDENCE.md
 compiler/selfhost/SH26_COMPLETION_EVIDENCE.md
@@ -2436,3 +2436,4 @@ compiler/selfhost/source/sh34_presentation.p
 compiler/selfhost/source/sh34_reference_cache.p
 compiler/selfhost/verify_sh34_ui_responsiveness.py
 compiler/selfhost/verify_sh34_startup.py
+compiler/selfhost/verify_sh35_launch.py

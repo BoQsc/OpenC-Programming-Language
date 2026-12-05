@@ -17,6 +17,13 @@ it offline. Windows 10 version 1809 or later supplies the native window controls
 fonts and ConPTY program terminal. Built-in libraries, starter projects, help and
 rule descriptions are embedded in the executable.
 
+Explorer double-click uses the GUI-subsystem executable: no console is allocated
+and an existing editor receives files as tabs. CLI commands retain parent-console
+or redirected streams. Interactive shells do not implicitly wait for this GUI
+EXE: use CMD `start "" /wait openc.exe ...`, a CMD script, or PowerShell
+`& .\openc.exe ... | Out-Host`. Wait before reading the exit code. See
+[Windows shell waiting](reference/TOOL_REFERENCE.md#windows-shell-waiting).
+
 ## Offline reference (SH-29)
 
 Click **Reference (F1)** or press F1 to open the full reference in a separate

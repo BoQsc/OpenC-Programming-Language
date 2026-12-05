@@ -418,7 +418,9 @@ colors, document contents, pane geometry and initial feedback are prepared befor
 presentation. After showing the still-cloaked window, the host synchronously
 repaints the frame and every child and flushes GDI. Only then does it mark the
 native presentation ready and remove its own cloak. Startup transitions are
-disabled only for this transaction and restored afterward. No sleeps, permanent
+disabled for this window's lifetime, without changing global Windows animation
+settings. Root-level redraw is never suspended for page or palette changes;
+only child controls are suspended, so the top-level window stays visible. No sleeps, permanent
 layered/composited styles or delayed Night-mode repair are used. A failed gate
 exits rather than exposing a partially initialized window. The supported Windows
 GUI requires DWM; command-line modes do not acquire a presentation gate.
@@ -440,3 +442,35 @@ wait for the existing editor "ready" status. A real owned negative-control windo
 deliberately exposes white before setting ready, and must be detected. Settled
 screenshots are captured only after passive observation has stopped. Evidence is
 native first-presentation/backing-surface evidence, not physical-display video.
+
+## Full Windows launch flow
+
+The shipping self-host project selects PE GUI subsystem 2. CLI preparation
+attaches only to an existing parent console and restores valid inherited handles;
+it never allocates a console. This avoids a console appearing before application
+code can hide it. Windows 10 interactive shells require explicit waiting or a
+pipeline; see the tool reference. Ordinary compiled projects remain console
+subsystem 3 unless their manifest explicitly requests `windows`.
+
+`verify_sh35_launch.py` invokes the real OS `ShellExecuteExW` open/default-verb
+route from a console-free helper on an owned private desktop. The candidate has
+normal show state and no console-suppression creation flags. Light/Night tests
+cover cold and repeated EXE opens, cold `.p` opens and warm file-tab reuse, and
+the Reference reader. The `.p` route uses a unique test-owned class key without
+changing the user's default association. The observer rejects visible console
+windows, extra top-level editor windows and any hide/recloak after first
+presentation. Real console, CMD script and PowerShell pipeline checks cover
+help, Unicode output, evaluation, input streams and usage-error exit codes.
+This is actual OS shell-launch and native visibility evidence, not a physical
+Explorer mouse double-click or physical-display video.
+
+GUI-subsystem executables do not automatically receive ConPTY standard handles.
+Quick Run therefore starts the system-directory `cmd.exe` as an owned ConPTY
+console broker, with AutoRun and delayed expansion disabled. Only the fixed
+internal snippet command is brokered; native user programs still launch directly.
+Executable/source paths are passed through a private, sorted Unicode environment
+block and expanded once inside quotes, preserving literal `%`, `!`, `&` and
+parentheses. Reserved snippet variables from the parent are removed; the editor's
+environment is never changed. No helper EXE/script is extracted or shipped.
+The suspended broker and its worker stay in the same kill-on-close Job. Console
+input/VT output, Unicode, exit codes and Stop retain the existing terminal path.

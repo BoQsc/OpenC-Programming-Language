@@ -46,6 +46,12 @@ unsafe i32 build_default_windows_options(
     BuildTimings timings = build_timings_empty();
     timings.emission_mode = 2;
     NativeArtifactOptions options = native_artifact_default_options();
+    options.subsystem = project_windows_subsystem(project_path);
+    if options.subsystem == 0 {
+        io.error("error: project subsystem must be console or windows\n");
+        d_buffer_destroy(record);
+        return 64;
+    }
     DBuffer cache_path = d_buffer_create(text.byte_length(output_executable) + 40);
     ptr byte cache_path_cleanup_owner = reinterpret(ptr byte, &cache_path); scope d_buffer_destroy_owner(cache_path_cleanup_owner);
     if use_cache && cache_path.ok {
@@ -286,6 +292,7 @@ unsafe i32 cli_observe_source_command(usize arguments) {
 }
 
 unsafe i32 main() {
+    sh28_platform_prepare_console();
     usize arguments = process.argument_count();
     text primary_argument = "";
     if arguments != 0 { primary_argument = process.argument(0); }

@@ -279,7 +279,7 @@
     },
     {
       "id": "tooling",
-      "sha256": "fa0a849870b4cc164b6ff21d7cfa3fe5bd1607389882e393dda48c04b44e2bc1",
+      "sha256": "f228be5c358efaf1b620c9adf038d282326ea069beb71bf2bfd5971d9ea2d09f",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },
@@ -291,7 +291,7 @@
     },
     {
       "id": "workbench",
-      "sha256": "ccd046f848910a96324df525add0fc688ff75af5ba768e23ec1ac2a3dada14d7",
+      "sha256": "9eaa2b7db7c780e030fcebf2610a150aa4d9e4317da580626cfaf25f65037ab6",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     },

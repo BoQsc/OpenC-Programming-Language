@@ -6,6 +6,7 @@ from ctypes import wintypes as W
 from pathlib import Path
 import struct
 import json
+import os
 import re
 import subprocess
 import threading
@@ -90,10 +91,33 @@ def main():
     if args.plain_repl:
         if not args.probe_executable:p.error("--plain-repl requires --probe-executable")
         launch=[str(args.probe_executable.resolve()),"--repl-codepage-probe",str(exe)]
-    command=C.create_unicode_buffer(subprocess.list2cmdline(launch))
-    assert k.CreateProcessW(None,command,None,None,False,0x80000,None,str(dest),si,pi),C.get_last_error()
+    raw=exe.read_bytes();nt=struct.unpack_from('<I',raw,60)[0]
+    shell_host=not args.plain_repl and struct.unpack_from('<H',raw,nt+92)[0]==2
+    environment=None;flags=0x80000
+    command_line=subprocess.list2cmdline(launch)
+    if shell_host:
+        system=C.create_unicode_buffer(32768);assert k.GetSystemDirectoryW(system,len(system))
+        inherited={name:value for name,value in os.environ.items() if not name.upper().startswith('OPENC_TEST_TUI_')}
+        inherited.update(OPENC_TEST_TUI_EXE=str(exe),OPENC_TEST_TUI_SOURCE=str(source))
+        environment=C.create_unicode_buffer('\0'.join(name+'='+value for name,value in sorted(inherited.items(),key=lambda item:item[0].upper()))+'\0\0')
+        command_line='"'+str(Path(system.value)/'cmd.exe')+'" /d /q /v:off /s /c ""%OPENC_TEST_TUI_EXE%" edit --tui'+(' "%OPENC_TEST_TUI_SOURCE%"' if args.source_argument else '')+'"'
+        flags|=0x400
+    command=C.create_unicode_buffer(command_line)
+    assert k.CreateProcessW(None,command,None,None,False,flags,environment,str(dest),si,pi),C.get_last_error()
     proc,thread=struct.unpack_from("<QQ",pi);k.CloseHandle(thread)
     metrics=OwnedMetrics(k.GetProcessId(W.HANDLE(proc)),dest/"ui-metrics.json")
+    if shell_host:
+        bootstrap=metrics;candidate=None;deadline=time.monotonic()+10
+        try:
+            while candidate is None and time.monotonic()<deadline:
+                candidate=bootstrap.running_program(exe,set())
+                if candidate is None:time.sleep(.005)
+            assert candidate is not None,'Console shell did not launch the exact GUI-subsystem candidate'
+        finally:
+            bootstrap.stop_event.set();bootstrap.thread.join(5)
+        metrics=OwnedMetrics(candidate['pid'],dest/"ui-metrics.json")
+        metrics.report['console_bootstrap']={'pid':bootstrap.pid,'host':'system cmd.exe','candidate_pid':candidate['pid'],'scope':'real terminal-shell launch; metrics root is candidate, not shell'}
+        k.CloseHandle(candidate['handle'])
     if args.integration:metrics.report["required_gates"]=["worker","tool_tree","cancellation"]
     k.DeleteProcThreadAttributeList(attrs);k.CloseHandle(ir);k.CloseHandle(ow)
     output=bytearray();lock=threading.Lock()

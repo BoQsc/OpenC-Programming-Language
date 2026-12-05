@@ -11,11 +11,12 @@ from verify_sh29_reference import OwnedProcess
 from windows_process_measure import _job_api,_create_job
 
 class DesktopProcess(OwnedProcess):
-    def __init__(self,command,cwd,environment,evidence,desktop,debug=False,before_resume=None):
+    def __init__(self,command,cwd,environment,evidence,desktop,debug=False,before_resume=None,real_console=False):
         super().__init__(command,cwd,environment,evidence)
         self.desktop_name=desktop
         self.debug=debug
         self.before_resume=before_resume
+        self.real_console=real_console
 
     def __enter__(self):
         self.kernel=_job_api();self.job=_create_job(self.kernel,512*1024*1024);self.native_build=False
@@ -36,9 +37,11 @@ class DesktopProcess(OwnedProcess):
         inherited=(wintypes.HANDLE*len(handles))(*handles);assert self.kernel.UpdateProcThreadAttribute(attributes,0,0x20002,inherited,ctypes.sizeof(inherited),None,None)
         struct.pack_into('<I',startup,0,112);struct.pack_into('<Q',startup,16,ctypes.addressof(desktop));struct.pack_into('<I',startup,60,257);struct.pack_into('<H',startup,64,4)
         struct.pack_into('<QQQ',startup,80,*handles);struct.pack_into('<Q',startup,104,ctypes.addressof(attributes))
+        if self.real_console:
+            struct.pack_into('<I',startup,60,1);struct.pack_into('<H',startup,64,1);struct.pack_into('<QQQ',startup,80,0,0,0)
         thread=0
         try:
-            flags=4|0x08000000|0x400|0x80000|(2 if self.debug else 0)
+            flags=4|(0x10 if self.real_console else 0x08000000)|0x400|0x80000|(2 if self.debug else 0)
             if not self.kernel.CreateProcessW(None,command,None,None,True,flags,environment,str(self.cwd),startup,information):raise ctypes.WinError(ctypes.get_last_error())
             self.handle,thread,self.pid,_=struct.unpack_from('<QQII',information)
             if not self.kernel.AssignProcessToJobObject(self.job,self.handle):raise ctypes.WinError(ctypes.get_last_error())
@@ -79,7 +82,7 @@ class GuiDesktop:
         if not self.user.SetThreadDesktop(self.handle):self.user.CloseDesktop(self.handle);raise ctypes.WinError(ctypes.get_last_error())
         return self
 
-    def process(self,command,cwd,environment,evidence,before_resume=None):return DesktopProcess(command,cwd,environment,evidence,self.name,before_resume=before_resume)
+    def process(self,command,cwd,environment,evidence,before_resume=None,real_console=False):return DesktopProcess(command,cwd,environment,evidence,self.name,before_resume=before_resume,real_console=real_console)
 
     def windows(self,owner):
         from verify_sh29_gui import Windows

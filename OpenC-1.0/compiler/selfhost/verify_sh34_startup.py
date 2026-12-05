@@ -28,6 +28,7 @@ class StartupObserver:
         self.errors=[]
         self.windows={}
         self.events=[]
+        self.console_windows=[]
         self.started=time.perf_counter()
 
     def install(self,owner):
@@ -67,22 +68,30 @@ class StartupObserver:
                     return
                 name=ctypes.create_unicode_buffer(128)
                 user.GetClassNameW(window,name,len(name))
+                if name.value=='ConsoleWindowClass' and user.IsWindowVisible(window):
+                    record={'hwnd':window,'pid':native.identity(window)['pid']}
+                    if record not in self.console_windows:
+                        self.console_windows.append(record)
                 if name.value not in (CLASS,PROBE):
                     return
                 if window not in self.windows:
                     if not native.owns(window):
                         return
-                    self.windows[window]={'hwnd':window,'pid':native.identity(window)['pid'],'visible_samples':0,'presented_samples':0,'cloaked_samples':0,'ready_samples':0,'first_visible':None,'first_presented':None,'early_white_samples':0,'violations':[]}
+                    self.windows[window]={'hwnd':window,'pid':native.identity(window)['pid'],'visible_samples':0,'presented_samples':0,'cloaked_samples':0,'ready_samples':0,'first_visible':None,'first_presented':None,'early_white_samples':0,'visibility_losses':[],'violations':[]}
                 row=self.windows[window]
                 if event is not None:
                     self.events.append({'window':window,'event':event,'ms':(time.perf_counter()-self.started)*1000})
                 if not user.IsWindowVisible(window):
+                    if row['first_presented'] is not None:
+                        row['visibility_losses'].append({'event':event,'ms':(time.perf_counter()-self.started)*1000,'kind':'hidden'})
                     return
                 row['visible_samples']+=1
                 cloak=attribute(window,14)
                 if row['first_visible'] is None:
                     row['first_visible']={'ms':(time.perf_counter()-self.started)*1000,'cloak':cloak,'ready':bool(user.GetPropW(window,READY))}
                 if cloak&1:
+                    if row['first_presented'] is not None:
+                        row['visibility_losses'].append({'event':event,'ms':(time.perf_counter()-self.started)*1000,'kind':'recloaked'})
                     row['cloaked_samples']+=1
                     return
                 row['presented_samples']+=1
@@ -99,6 +108,9 @@ class StartupObserver:
                     problems.append('wrong-caption-theme')
                 for identifier,expected in targets:
                     control=window if identifier==0 else user.GetDlgItem(window,identifier)
+                    if control and row['first_presented'] is not None and user.GetPropW(control,'SysSetRedraw'):
+                        frame['pixels'][str(identifier)]={'redraw_suspended':True}
+                        continue
                     if not control or not user.IsWindowVisible(control):
                         problems.append('missing-control-'+str(identifier));continue
                     rectangle=wintypes.RECT();assert user.GetClientRect(control,ctypes.byref(rectangle))
@@ -135,7 +147,7 @@ class StartupObserver:
             user.SetWinEventHook.argtypes=[wintypes.DWORD,wintypes.DWORD,wintypes.HMODULE,callback_type,wintypes.DWORD,wintypes.DWORD,wintypes.DWORD]
             user.SetWinEventHook.restype=wintypes.HANDLE
             user.UnhookWinEvent.argtypes=[wintypes.HANDLE]
-            hook=user.SetWinEventHook(0x8000,0x8003,None,callback,0,0,2)
+            hook=user.SetWinEventHook(0x8000,0x8018,None,callback,0,0,2)
             assert hook
             self.armed.set()
             message=ctypes.create_string_buffer(48)
@@ -227,7 +239,7 @@ def scenario(executable,output,night,kind,source=None,baseline=False):
                         assert owner.poll() is None,owner.poll()
                         time.sleep(.005)
                     assert any(row['first_presented'] for row in observer.windows.values()),'No first presentation observed'
-                    time.sleep(.5)
+                    time.sleep(2)
                     observer.close()
                     native=desktop.windows(owner)
                     for window,row in observer.windows.items():
@@ -247,7 +259,9 @@ def scenario(executable,output,night,kind,source=None,baseline=False):
         assert any('wrong-color-0' in item['problems'] for item in violations),'Observer failed to catch deliberate early white frame'
         assert any(row['early_white_samples'] for row in rows),'Observer did not sample the deliberate pre-ready white surface'
     elif not baseline:
+        assert len(rows)==1,'Transient or recreated OpenC top-level window during launch'
         assert not violations,violations[:2]
+        assert not any(row['visibility_losses'] for row in rows),'OpenC disappeared or recloaked after first presentation'
         assert all(row['first_presented'] and row['presented_samples']>=10 for row in rows)
         assert any(event['event']==0x8002 for event in observer.events),'No initial SHOW event observed'
     report['status']='OBSERVED' if baseline else 'PASS'

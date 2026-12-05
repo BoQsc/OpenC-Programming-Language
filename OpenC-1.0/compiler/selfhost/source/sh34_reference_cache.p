@@ -3,11 +3,11 @@ import system.text;
 
 struct Sh34Topic {text row;text identity;text resource_name;}
 unsafe void sh34_reference_begin(ref Sh28Host host,ref Sh28Gui gui) {
-    ref Sh32Reference state=sh32_state(gui);state.presentation_depth=state.presentation_depth+1;if state.presentation_depth>1 {return;}state.presentation_full=false;(*reinterpret(ptr Sh31Design,gui.design)).arranging=true;state.presentation_shown=(sh28_os(host,142,gui.window,4294967280,0,0,0,0)&268435456)!=0;if state.presentation_shown {sh28_os(host,34,gui.window,11,0,0,0,0);}sh28_os(host,34,gui.editor,11,0,0,0,0);sh28_os(host,34,gui.browser,11,0,0,0,0);sh28_os(host,34,gui.terminal,11,0,0,0,0);
+    ref Sh32Reference state=sh32_state(gui);state.presentation_depth=state.presentation_depth+1;if state.presentation_depth>1 {return;}state.presentation_full=false;(*reinterpret(ptr Sh31Design,gui.design)).arranging=true;sh28_os(host,34,gui.editor,11,0,0,0,0);sh28_os(host,34,gui.browser,11,0,0,0,0);sh28_os(host,34,gui.terminal,11,0,0,0,0);
 }
 unsafe void sh34_reference_end(ref Sh28Host host,ref Sh28Gui gui,bool full) {
     ref Sh32Reference state=sh32_state(gui);if state.presentation_depth==0 {return;}if full {state.presentation_full=true;}state.presentation_depth=state.presentation_depth-1;if state.presentation_depth>0 {return;}
-    sh28_os(host,34,gui.editor,11,1,0,0,0);sh28_os(host,34,gui.browser,11,1,0,0,0);sh28_os(host,34,gui.terminal,11,1,0,0,0);if sh32_state(gui).presentation_shown {sh28_os(host,34,gui.window,11,1,0,0,0);}(*reinterpret(ptr Sh31Design,gui.design)).arranging=false;sh31_scrollbars_tick(host,gui);
+    sh28_os(host,34,gui.editor,11,1,0,0,0);sh28_os(host,34,gui.browser,11,1,0,0,0);sh28_os(host,34,gui.terminal,11,1,0,0,0);(*reinterpret(ptr Sh31Design,gui.design)).arranging=false;sh31_scrollbars_tick(host,gui);
     if state.presentation_full {sh28_os(host,187,gui.window,0,0,389,0,0);}else {sh28_os(host,73,gui.editor,0,0,0,0,0);sh28_os(host,73,gui.browser,0,0,0,0,0);sh28_os(host,73,gui.terminal,0,0,0,0,0);sh28_os(host,187,gui.window,0,0,384,0,0);}
 }
 unsafe usize sh34_topic_hash(text value) {

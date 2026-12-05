@@ -194,6 +194,8 @@ def main(milestone="SH-29") -> int:
              "--output", output / "ui-responsiveness", timeout=180)
         gate("first-visible-startup", HERE / "verify_sh34_startup.py", "--executable", compiler,
              "--output", output / "first-visible-startup", timeout=180)
+        gate("full-launch", HERE / "verify_sh35_launch.py", "--executable", compiler,
+             "--output", output / "full-launch", timeout=300)
         gate("windows-integration", HERE / "verify_sh28_windows_integration.py", "--executable", compiler,
              "--output", output / "windows", timeout=300)
         if source_inventory(ROOT)["fingerprint"] != frozen["fingerprint"]:

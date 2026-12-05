@@ -1079,11 +1079,11 @@
     },
     {
       "path": "compiler/selfhost/source/cli.p",
-      "tokens_sha256": "814a0b29d9e8bf08e66ca250d40bf2f33a91aaddf25e2d0f4e3100ff9bac2198"
+      "tokens_sha256": "b709e10bf495094a0736fa8e42f28bd7fc18e079b000eb107b094b5da5b4d0be"
     },
     {
       "path": "compiler/selfhost/source/cli_artifact.p",
-      "tokens_sha256": "e34e09595a8e66fcdaee66b981c736c3a859669615674822205707924df94110"
+      "tokens_sha256": "b180734020182adb65a5d014c08293856f6d331baf2e8bf44098909d7b406fec"
     },
     {
       "path": "compiler/selfhost/source/cli_audit.p",
@@ -1247,7 +1247,7 @@
     },
     {
       "path": "compiler/selfhost/source/main_driver.p",
-      "tokens_sha256": "c93ed2eb2e9d23fe2a9b3e4226c00ae2bc295c8b9f383d57a487a406a5a93cd5"
+      "tokens_sha256": "e3fd1454ec22d972cc1aa2b7739f4fefc7ad298a6a9a933a3b0b5e19b6063c1b"
     },
     {
       "path": "compiler/selfhost/source/sh28_driver.p",

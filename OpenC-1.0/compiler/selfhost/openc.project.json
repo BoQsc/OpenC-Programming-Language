@@ -4,6 +4,7 @@
   "edition": "OpenC 1.0",
   "profile": "standard",
   "target": "windows-x86_64",
+  "subsystem": "windows",
   "modules": {
     "openc.selfhost.main": [
       "source/main.p",

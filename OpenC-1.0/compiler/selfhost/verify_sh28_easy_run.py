@@ -326,7 +326,7 @@ def main():
     gui = None
     try:
         record = {}; report['processes'].append(record)
-        gui = OwnedGui(executable, directory / 'foreign-first-世界', environment, record, desktop=True)
+        gui = OwnedGui(executable, directory / 'foreign-first-世界', environment, record)
         gui.ready()
         assert not scratch_files(scratch)
         gui.write(HELLO)

@@ -900,6 +900,7 @@
       "compiler/selfhost/verify_sh33_console.py",
       "compiler/selfhost/verify_sh34_startup.py",
       "compiler/selfhost/verify_sh34_ui_responsiveness.py",
+      "compiler/selfhost/verify_sh35_launch.py",
       "scripts/check_reference_docs.py",
       "scripts/generate_api_reference.py",
       "scripts/generate_sh29_reference.py",

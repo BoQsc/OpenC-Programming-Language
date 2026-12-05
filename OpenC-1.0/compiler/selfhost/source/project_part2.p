@@ -4,6 +4,50 @@ import system.memory;
 import system.path;
 import system.text;
 
+unsafe usize project_windows_subsystem(text filename) {
+    text source;
+    status loaded = file.read_text(filename, out source);
+    if !loaded.ok { return 3; }
+    JsonState syntax = JsonState{ cursor = 0, failed = false };
+    project_json_skip_value(source, syntax);
+    project_json_skip_space(source, syntax);
+    if syntax.failed || syntax.cursor != text.byte_length(source) { return 3; }
+    JsonState state = JsonState{ cursor = 0, failed = false };
+    if !project_json_take(source, state, 123) { return 3; }
+    usize result = 3;
+    bool seen = false;
+    project_json_skip_space(source, state);
+    if byte_at_or_zero(source, state.cursor) == 125 {
+        state.cursor = state.cursor + 1;
+    } else {
+        while !state.failed {
+            TextSpan key = project_json_string(source, state);
+            if !project_json_take(source, state, 58) { return 0; }
+            if span_equals_ascii(source, key.start, key.length, "subsystem") {
+                if seen { return 0; }
+                seen = true;
+                TextSpan value = project_json_string(source, state);
+                if span_equals_ascii(source, value.start, value.length, "windows") {
+                    result = 2;
+                } else if span_equals_ascii(source, value.start, value.length, "console") {
+                    result = 3;
+                } else { return 0; }
+            } else { project_json_skip_value(source, state); }
+            project_json_skip_space(source, state);
+            u8 delimiter = byte_at_or_zero(source, state.cursor);
+            if delimiter == 125 {
+                state.cursor = state.cursor + 1;
+                break;
+            }
+            if delimiter != 44 { return 0; }
+            state.cursor = state.cursor + 1;
+        }
+    }
+    project_json_skip_space(source, state);
+    if state.failed || state.cursor != text.byte_length(source) { return 0; }
+    return result;
+}
+
 unsafe bool project_parse_json(
     text source,
     ptr byte module_data,

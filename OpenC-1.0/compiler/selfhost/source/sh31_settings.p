@@ -49,11 +49,11 @@ unsafe void sh31_theme_tick(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh
 unsafe void sh31_theme_apply(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
     if gui.reference {sh32_theme(host,workbench,gui);return;}
     sh28_gui_sync_editor(host,workbench,gui);
-    ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);bool shown=(sh28_os(host,142,gui.window,4294967280,0,0,0,0)&268435456)!=0;design.theme_changing=true;if shown {sh28_os(host,34,gui.window,11,0,0,0,0);}
+    ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);design.theme_changing=true;sh28_os(host,34,gui.editor,11,0,0,0,0);sh28_os(host,34,gui.browser,11,0,0,0,0);sh28_os(host,34,gui.terminal,11,0,0,0,0);
     sh31_palette_apply(host,design);sh28_os(host,34,gui.editor,1091,0,sh28_rgb_windows(sh31_tone(design,16777215)),0,0);sh31_scrollbars_tick(host,gui);
     sh31_editor_base(host,gui);
     if gui.dpi!=0 {sh31_tree_images(host,gui);sh31_highlight(host,workbench,gui);}design.syntax_due=1;
-    if shown {sh28_os(host,34,gui.window,11,1,0,0,0);}design.theme_changing=false;sh31_frame_theme(host,gui);sh28_os(host,187,gui.window,0,0,1413,0,0);
+    sh28_os(host,34,gui.editor,11,1,0,0,0);sh28_os(host,34,gui.browser,11,1,0,0,0);sh28_os(host,34,gui.terminal,11,1,0,0,0);design.theme_changing=false;sh31_frame_theme(host,gui);sh28_os(host,187,gui.window,0,0,1413,0,0);
 }
 unsafe void sh31_frame_theme(ref Sh28Host host,ref Sh28Gui gui) {
     if gui.design==null {return;}ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.frame_sync || design.theme_changing {return;}design.frame_sync=true;

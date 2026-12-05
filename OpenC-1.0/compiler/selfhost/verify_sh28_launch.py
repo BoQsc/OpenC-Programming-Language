@@ -155,12 +155,13 @@ def main() -> int:
     args = p.parse_args()
     out = args.output.resolve(); out.mkdir(parents=True, exist_ok=False)
     report = {"status": "FAIL", "compiler_sha256": sha256(args.compiler), "checks": [],
-              "build_budget_scope": "instrumented compiler fixture, not shipping self-bootstrap",
+              "build_budget_scope": "instrumented console-subsystem compatibility fixture, not shipping GUI or self-bootstrap",
               "fixture_private_limit_bytes": 256*1024*1024,
               "fixture_working_set_limit_bytes": 96*1024*1024}
     try:
         fixture = out / "fixture"; fixture.mkdir()
         project, provenance = copy_compiler_project(args.source_project, fixture)
+        project['subsystem']='console'
         report["source_project"] = provenance
         driver = fixture / "source/main_driver.p"
         text = driver.read_text(encoding="utf-8")

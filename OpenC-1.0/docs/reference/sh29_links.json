@@ -717,6 +717,10 @@
       "target": "../VERIFICATION_STATUS.md"
     },
     {
+      "source": "docs/WORKBENCH.md",
+      "target": "reference/TOOL_REFERENCE.md#windows-shell-waiting"
+    },
+    {
       "source": "docs/reference/API_CATALOG.md",
       "target": "../../scripts/generate_api_reference.py"
     },

@@ -200,10 +200,8 @@ unsafe bool sh28_workbench_build(ref Sh28Host h, ref Sh28Workbench w, bool run) 
     sh28_diagnostic_snapshot(h,w);
     if run && w.manifest.length==0 && !sh28_source_has_entry(sh28_view(w.document.body)) {
         if w.document.body.length>65536 {sh28_status(w,"Quick Run supports scripts up to 64 KiB; use a main program or project for larger code");return false;}
-        Sh28Bytes script=sh28_bytes(131072);sh28_quote(script,process.executable_path());
-        sh28_put(script," --sh28-run-snippet ");sh28_quote(script,sh28_view(w.document.path));
         sh28_clear(w.diagnostics);w.diagnostic_at=0;w.diagnostic_build=false;
-        bool snippet_started=sh28_child_start(h,w.program,sh28_view(script),true,w.terminal.columns,w.terminal.rows);sh28_free(script);
+        bool snippet_started=sh28_snippet_start(h,w.program,sh28_view(w.document.path),w.terminal.columns,w.terminal.rows);
         if !snippet_started {sh28_status(w,"Cannot start your script; code is saved and ready to retry");return false;}
         w.terminal.viewport=0;sh28_log(w,"\u{1b}[0m\u{1b}[2J\u{1b}[H");
         w.building=false;w.run_after_build=false;w.focus=1;

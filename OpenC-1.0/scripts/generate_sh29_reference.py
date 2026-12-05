@@ -438,7 +438,8 @@ def command_pages(b: Reference):
             raise ValueError("public command has no authored tool reference: " + command["name"])
     b.topic("tooling", "Compiler and workbench command reference", tool, TOOL)
     help_lines = ["OpenC " + b.src.text("VERSION").strip() + " - compiler, scripting and editor", "",
-                  "Usage: openc COMMAND [arguments]", "No arguments: show this help. Editors open only through explicit commands.", ""]
+                  "Usage: openc COMMAND [arguments]", "No arguments: Explorer opens the editor; terminal or redirected streams show help.",
+                  "Windows CLI: use a pipeline, command script, or explicit shell waiting; see openc docs tooling.", ""]
     for command in expected["commands"]:
         if command["exposure"] == "internal" or command["name"] != command["canonical"]: continue
         forms = command["synopses"] or ["openc " + command["name"]]

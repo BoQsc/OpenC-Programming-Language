@@ -5,7 +5,8 @@ void sh29_print_reference_help() {
     io.println("OpenC 1.1.0 - compiler, scripting and editor");
     io.println("");
     io.println("Usage: openc COMMAND [arguments]");
-    io.println("No arguments: show this help. Editors open only through explicit commands.");
+    io.println("No arguments: Explorer opens the editor; terminal or redirected streams show help.");
+    io.println("Windows CLI: use a pipeline, command script, or explicit shell waiting; see openc docs tooling.");
     io.println("");
     io.println("  openc --native-audit PROJECT REPORT.json");
     io.println("  openc --open FILE.p");

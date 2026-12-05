@@ -60,8 +60,8 @@ openc gui [--new-window] [FILE.p]
 openc tui [FILE.p]
 ```
 
-With no arguments, an Explorer-style launch opens or reuses the GUI editor and
-detaches only its own newly allocated console. An existing terminal or redirected
+With no arguments, an Explorer-style launch opens or reuses the GUI editor without
+allocating a console. An existing terminal or redirected
 input/output selects the versioned program header and help, not an editor.
 `openc --help` always requests help regardless of launch context.
 `edit` selects the GUI editor by default; `--tui` selects the terminal editor
@@ -72,6 +72,47 @@ quoted. Opening a file edits it without executing it. `gui` and `tui` remain
 explicit compatibility commands; a bare source path no longer launches an editor.
 Windows file associations use `openc --open FILE.p` and retain editor-tab reuse.
 The GUI's title identifies OpenC Editor and the exact binary build ID.
+
+### Windows shell waiting
+
+The current single executable uses the Windows GUI subsystem to avoid automatic
+console windows when opening the editor or a `.p` file. CLI commands attach to an
+existing parent console when needed and preserve valid redirected handles; they
+do not allocate a new console. Interactive CMD/PowerShell do not automatically
+wait for GUI-subsystem applications. Do not rely on a bare interactive invocation
+for sequencing or its immediately observed exit code.
+
+In interactive CMD, wait explicitly:
+
+```bat
+start "" /wait "C:\Tools\openc.exe" eval "6 * 7"
+echo %errorlevel%
+```
+
+CMD command scripts (`.cmd`/`.bat`) wait for GUI applications automatically.
+In PowerShell, use a pipeline (also when inspecting `$LASTEXITCODE`):
+
+```powershell
+& .\openc.exe eval "6 * 7" | Out-Host
+$LASTEXITCODE
+$answer = & .\openc.exe eval "6 * 7" | Out-String
+```
+
+For Unicode native output in Windows PowerShell 5.1 pipelines, set
+`[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)` before the
+pipeline; its legacy default code page otherwise misdecodes UTF-8 bytes.
+
+Automation should wait on the process and capture its standard streams, for
+example Python `subprocess.run`. Unicode text, redirected input/output/error and
+the process exit status remain available. Explicit `gui`/`edit --gui` commands
+from an existing terminal retain that terminal; console-free launches stay
+console-free. This Windows 10-compatible choice prioritizes flash-free single-EXE
+desktop launch over implicit interactive-shell waiting.
+
+Project manifests may specify top-level `"subsystem": "windows"` for graphical
+executables or `"subsystem": "console"` (the default for ordinary projects).
+The self-hosted workbench project selects `windows`; native cold and cached builds
+honor this option. It selects a PE subsystem, not an event loop or GUI framework.
 
 ### Create a project
 
@@ -504,7 +545,7 @@ Artifact options:
 
 | Option | Meaning and combination rules |
 | --- | --- |
-| `--subsystem=console|windows` | Select console or graphical PE subsystem; console is default. Cached output must be console. A graphical subsystem does not supply an application event loop. |
+| `--subsystem=console|windows` | Select console or graphical PE subsystem; console is default. Native `cached-exe` supports both; `module-coff-set` remains console-only. A graphical subsystem does not supply an application event loop. |
 | `--manifest=FILE` | Embed the application manifest bytes as resource type 24, ID 1, language 1033, code page UTF-8; rejected for object/archive/module-set kinds. |
 | `--resource=FILE` | Embed the file's raw bytes as RCDATA (type 10), ID 1, language 1033; this is not an `.rc` compiler or general `.res` importer. Rejected for object/archive/module-set kinds. |
 | `--dll-name=NAME` | DLL identity for DLL/import-library generation. |
