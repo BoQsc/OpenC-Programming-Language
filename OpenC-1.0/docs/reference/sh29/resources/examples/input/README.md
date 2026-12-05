@@ -1,10 +1,10 @@
 # Ask the user for input
 
 Open **Reference (F1)**, find **`example.input`**, and choose **Open example**.
-Press **Run (F5)**, click inside the **Program** terminal, type your name, and
-press **Enter**. The greeting appears there; after the program exits, OpenC
-returns to **Output** with the retained result. Typing in the source editor or
-the REPL field does not send input to the running program. **Stop (F8)** cancels
+Press **Run (F5)**, click inside **Console**, type your name, and
+press **Enter**. The greeting and completion message stay in that same Console.
+Typing in the source editor or the optional Interactive Session field
+does not send input to the running program. **Stop (F8)** cancels
 the program if you do not want to answer.
 
 For example, enter `Ada 世界🙂`:

@@ -131,17 +131,22 @@ unsafe void sh29_list(ref Sh28Bytes output, text query) {
 }
 // Launch only this executable with fixed verbs and correctly quoted arguments.
 // Independent reference/editor windows survive the originating editor closing.
-unsafe bool sh29_launch(ref Sh28Host h, text verb, text argument) {
+struct Sh29Spawn {bool started;usize child;usize identity;}
+unsafe Sh29Spawn sh29_spawn(ref Sh28Host h,text verb,text argument) {
+    usize child=0;usize identity=0;
     Sh28Bytes command = sh28_bytes(65536); sh28_quote(command, process.executable_path());
     sh28_put(command, " "); sh28_put(command, verb);
     if text.byte_length(argument) > 0 { sh28_put(command, " "); sh28_quote(command, argument); }
     Sh28Bytes wide = sh28_wide(sh28_view(command)); sh28_free(command);
     ptr byte startup = memory.alloc(104); ptr byte information = memory.alloc(24);
-    if startup == null || information == null || !wide.ok { memory.free(startup); memory.free(information); sh28_free(wide); return false; }
+    if startup == null || information == null || !wide.ok { memory.free(startup); memory.free(information); sh28_free(wide); return Sh29Spawn{started=false,child=0,identity=0}; }
     sh28_workbench_zero(startup, 104); sh28_workbench_zero(information, 24); sh28_u32(startup, 0, 104);
     bool started = sh28_os12(h, 13, 0, sh28_address(wide.data), 0, 0, 0, 134217728, 0, 0, sh28_address(startup), sh28_address(information), 0, 0) != 0;
-    if started { sh28_close(h, memory.load_usize(information + 8)); sh28_close(h, memory.load_usize(information)); }
-    memory.free(startup); memory.free(information); sh28_free(wide); return started;
+    if started { sh28_close(h, memory.load_usize(information + 8));child=memory.load_usize(information);identity=sh28_read32(information,16); }
+    memory.free(startup); memory.free(information); sh28_free(wide); return Sh29Spawn{started=started,child=child,identity=identity};
+}
+unsafe bool sh29_launch(ref Sh28Host h,text verb,text argument) {
+    Sh29Spawn result=sh29_spawn(h,verb,argument);sh28_close(h,result.child);return result.started;
 }
 unsafe bool sh29_relative_file(text name) {
     usize n = text.byte_length(name); if n == 0 || n > 240 { return false; }

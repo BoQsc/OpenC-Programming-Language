@@ -14,7 +14,7 @@ Implementation order:
    tabs, expandable project tree, splitters and the combined status bar.
 4. Add a plain-text-safe formatted editor with syntax colors, line gutter,
    Unicode selection, per-tab view state, undo and line/column indicators.
-5. Add working Output, REPL and Program views, search, settings and contextual
+5. Add a unified Console and optional Interactive Session, search, settings and contextual
    actions while retaining Run/Stop, autosave, reference and Explorer behavior.
 6. Exercise real controls and file opens on an isolated Windows desktop,
    inspect rendered captures, verify size and complete the regression matrix
@@ -36,6 +36,35 @@ close hit targets remain easy to click. Splitters and tree imagery use density
 metrics. Windows DPI scaling remains enabled. Editor text defaults to 14 units
 for new profiles and is configured independently; saved font choices survive
 density changes and restart. Settings marks the active font and density.
+Choosing an editor font size always reapplies it, even when it is already checked.
+It also clears temporary editor zoom, making the same menu choice a reset to the
+configured size without changing source text, selection or undo availability.
+
+## Large-document input
+
+Native text transfer uses bounded Windows UTF-8/UTF-16 conversion rather than
+per-character conversion loops. Workbench buffer clearing and overlapping moves
+use the existing native memory primitives. Caret line/column calculation reads
+only the current line rather than walking the whole document twice per key.
+Highlighting retains a neutral-token checkpoint before the viewport; edits at or
+before it invalidate that checkpoint, as do whole-buffer replacements and font
+resets. Multiline lexical context is retained by restarting at a token boundary.
+Adjacent equal-style tokens form one run, and already-correct native runs are
+left alone rather than clearing and reapplying the entire visible palette.
+Edits that cannot change quote/comment/escape boundaries update only intersecting
+syntax runs and their neighbors; pending safe edits merge into an adjusted dirty
+range. Structural edits, viewport changes and full replacements retain full visible
+recoloring; the lexical-context and palette rules are not disabled for speed.
+Model-to-editor updates apply only the changed range, avoiding whole-document
+reloads for Undo/Redo and leaving unchanged text in place during navigation.
+The 1 MiB source cap, UTF-8/LF saves, model Undo/Redo and syntax colors remain.
+
+`verify_sh31_typing.py` types at the start, middle and end of 512/900 KiB Unicode
+documents in both themes, including slower input that allows highlighting
+between keys and dense-code fixtures. It gates posted-character/native-paint acknowledgement at 50 ms
+p95 / 150 ms maximum, checks exact saved bytes, line/column reporting and
+Undo/Redo, and checks lexical-cache invalidation after edits before the viewport.
+These are private-desktop native timings, not physical-display compositor times.
 
 ## Rebuild and verify
 
@@ -80,10 +109,15 @@ It also checks retained GDI object counts after repeated paints. This is a
 backing-surface regression probe, not a recording of visible compositor frames:
 intermediate terminal colors while geometry is moving are reported separately.
 Layout skips unchanged rectangles and captions, suppresses intermediate movement
-paints and requests one buffered descendant repaint after placement. Parent
+paints and requests one descendant repaint after placement. Parent
 clipping and owner-drawn button erase handling keep child surfaces intact.
 Owner-drawn controls compose into a temporary bitmap and copy the finished
 control in one operation; every paint releases its bitmap and device context.
+The root deliberately does not use `WS_EX_COMPOSITED`: global descendant
+buffering can delay native scrollbar presentation. Local owner-draw buffering
+and child clipping retain the anti-flicker behavior without that global style.
+Microsoft describes the scrolling/presentation tradeoff in
+[The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20171018-00/?p=97245).
 Output/Program switches share geometry and do not trigger a full relayout.
 
 To run other message-driven GUI verifiers without disturbing a local user, wrap
@@ -100,8 +134,278 @@ scrolling; zero-delta events do nothing. Normal Windows wheel line/character
 settings are read without changing them. Ctrl/Shift wheel gestures stay native.
 `verify_sh31_scroll.py` replays precision wheel and scrollbar messages on a private
 desktop, including reversals, idle anchors, source preservation and terminal history.
-It does not claim to emulate or certify a particular physical touchpad driver.
+It does not claim to emulate or certify a particular physical touchpad driver
+or a real mouse's native modal scrollbar drag.
+
+Build identity is computed once from the running executable's SHA-256, not
+injected from a mutable Git checkout. The GUI title shows 12 hex digits;
+Settings > Copy build information and `--version` expose the complete hash and
+executable path. Copying or renaming an identical executable retains its ID.
+The native bootstrap's byte-exact fixed point is unchanged by this scheme.
+
+Inactive tab close gestures intercept mouse-down before the native tab control
+can select the tab and move the active close-button overlay. Mouse capture
+tracks the original tab serial until release; releasing outside or losing capture
+cancels. Clean inactive closes do not reload the active editor. The Design v1
+verifier sends full down/up gestures, including cancellation, nonadjacent tabs,
+active selection preservation and unsaved-change Cancel/Discard dialogs.
+Border painting is deferred while child rectangles are being rearranged, so
+reentrant native editor resize/erase callbacks cannot mix old child coordinates
+with the new parent height. The final repaint draws the complete settled chrome.
 Its source/undo ownership stays in the shared plain-text document model. The
 tree lazily loads at most 2,048 entries. Panel terminal grids/scrollback retain
 the existing bounds. Window chrome and native dialogs follow the installed
 Windows version; they are not bitmap replicas of the supplied illustration.
+
+Explorer double-click startup opens or reuses the GUI without arguments. Only
+the launch's own newly allocated console is detached. No arguments in an existing
+terminal or with redirected handles prints the generated versioned header/help;
+`edit [FILE.p]` opens the GUI editor and `edit --tui [FILE.p]` opens the terminal
+editor. `gui`, `tui` and the Shell's `--open` remain explicit compatibility routes.
+The GUI title says OpenC Editor. The primary toolbar has one Run/Stop control,
+driven by build/evaluator/program state, and Ctrl+Enter runs from the source pane.
+Find input is hidden when dismissed and retains its query behind the Find button.
+The editor context menu uses the shared document history and native Unicode
+clipboard operations; it is available by right-click, Menu key and Shift+F10.
+`verify_sh31_commands.py` covers these workflows on a private desktop, including
+scoped keyboard modifiers on owned input queues without global input injection
+or changing the user's clipboard. The final regression matrix includes it.
+
+The Project divider is a full-height, eight-logical-pixel drag target beside the
+header and tree, with a horizontal resize cursor, minimum/maximum bounds and
+capture-loss cleanup. Both drag and keyboard resizing persist the same width.
+Untitled tabs generate their integer-suffixed basename when created, then reuse
+it on automatic save, Run, Copy Path and Show in Explorer. Recovery files still
+live in the existing Scratch directory; no existing user files are renamed.
+File-location buttons move from the toolbar to a tab context menu. The menu pins
+the clicked tab's serial, so an inactive tab remains the target even if indexes
+shift. Clipboard/Shell actions are deferred out of the native menu callback;
+background-tab location resolution preserves the active editor and its edits.
+`verify_sh31_tab_files.py` exercises drag/capture/persistence and file-action
+routing using the current source snapshot with only the clipboard/Explorer
+boundaries replaced by private test-file providers. The instrumented executable
+is test machinery, not the shipping binary. It checks stable names, exact Unicode
+contents, active/inactive targets and collision refusal without changing the
+user's clipboard. The report records both compiler and fixture identities.
+Actual Explorer selection remains a separate hosted Windows Shell integration
+gate; local tab-menu tests do not launch the user's Explorer.
+
+Buttons use native Unicode Win32 tooltips, including icon-only controls and the
+reference reader. Tool descriptions include applicable shortcuts and dropdown
+actions. The shared tooltip manager owns each text buffer until the tooltip
+control releases it, updates Run/Stop and association text on state changes,
+scales wrapping for DPI changes and destroys tooltip windows before their owner
+controls. Tab-close hit targets have a close-specific hint. No icon assets,
+external documentation files or extra runtime are required.
+
+Double-clicking any letter, digit or underscore within a source identifier selects
+the entire identifier, including leading, repeated and trailing underscores.
+For example, either half of `somename1_somename2` selects the whole name.
+Punctuation still separates identifiers; other text retains native selection
+behavior. Selection uses RichEdit UTF-16 indices, including after non-ASCII text,
+and does not change source or undo history. `verify_sh31_commands.py` exercises
+full mouse double-click sequences at every character of representative names.
+Both halves of each glyph are checked, including the final character before a
+separator or the end of the document; nearest-caret hit testing is adjusted to
+the character under the pointer.
+The same selection fixture is reused in Night mode by `verify_sh31_night.py`.
+Tool information uses the Win64 layout through `lParam` (64 bytes), compatible
+with both system common-control versions rather than requiring the newer
+reserved field. `verify_sh31_tooltips.py` checks every actual button, dynamic
+labels, tab-close hints and native wrapped popup rendering on a private desktop.
+
+Settings > Night mode persists the `DesignV1.night` flag alongside density,
+font and pane sizes. One palette mapping covers editor syntax, labels, borders,
+native control colors and owner-drawn surfaces. Dark icon strokes are tinted
+from the original embedded pixels on each change, retaining alpha and colored
+symbols; tree images blend against the active background rather than white.
+Theme changes preserve source, undo history, selection, scroll and pane sizes.
+The terminal keeps its ANSI palette. Native popups/dialogs and the separate
+reference reader retain their Windows appearance; the title bar requests the
+documented DWM dark-frame attribute when available. No undocumented theme API,
+new icon files or runtime dependency is used. `verify_sh31_night.py` exercises
+the real Settings toggle, rendering, syntax, Run, persistence and light-mode
+restoration on a private desktop without activating the user's screen.
+
+Night-mode scrollbars are standard SCROLLBAR controls with editor-owned paint
+and input, positioned over the backing controls' native scrollbar rectangles.
+Their range/page/position is synchronized with the original controls; accessible
+scrollbar identity and state remain available. RichEdit dragging uses 32-bit
+scroll coordinates rather than packing positions into 16-bit scroll messages.
+The original light-mode scrollbars are retained and revealed when Night mode is
+disabled. Arrow repeat, capture cancellation, wheel forwarding and keyboard
+navigation are handled without private Windows theme APIs or system changes.
+Tree custom draw overrides active/inactive selection colors. Night-mode tabs
+paint their entire client surface with flat borders, retaining native tab layout
+and hit testing. Border-style changes explicitly refresh cached nonclient frames.
+Default editor colors are reapplied after text/font replacement, and highlighting
+covers long visible lines rather than stopping at a fixed 4096-unit window.
+`verify_sh31_night_chrome.py` inspects every scrollbar/corner, selected rows and
+long-line colors, and exercises drags beyond 65535, arrows, repeat, cancellation,
+keyboard navigation, resizing and light/night restoration on a private desktop.
+
+The editor is constructed hidden, with no class background brush that can erase
+the client area white. Theme, fonts, source, syntax, tab geometry and the full
+window title are prepared before showing it or publishing the reusable-window
+property. Scrollbar geometry is synchronized inside layout and native control
+resize/text/paint callbacks, with a reentrancy guard rather than an idle-loop-only
+update. A backing control's WM_SETREDRAW pause retains its dark scrollbar covers;
+the temporarily cleared WS_VISIBLE flag is not mistaken for an intentional hide.
+Scrollbar rectangles are mapped into editor-client coordinates before size checks,
+so crossing a negative virtual-screen coordinate does not expose a light bar.
+Theme changes suspend root redraw and restore its previous visibility, then
+invalidate the client and nonclient frames together. All native control-color
+fallback brushes are reapplied consistently, including button, dialog and
+scrollbar color requests during restoration. DWM attributes and
+SWP_FRAMECHANGED are applied on first show, theme/composition notifications and
+maximize/minimize restoration; maximizing is not required to initialize a caption.
+`verify_sh31_night_lifecycle.py` checks normal captions before any maximize,
+synchronous scrollbar geometry and redraw-pause retention, stresses resize,
+theme/composition messages, restore and Run/Stop, and samples owned GDI surfaces
+for white. Show-state changes serialize with the sampler's DC reads, avoiding
+sampling a window minimized between the visibility check and pixel read. Pixels
+are checked between completed show-state transitions, not inside compositor
+animations. Private-desktop backing samples and DWM attributes are not claimed
+to be physical compositor-frame or hardware-display verification.
+
+UI RAM observation validates process creation times along parent chains and again
+after opening measurement handles. Reused PIDs cannot adopt older orphaned user
+applications into the observed tool tree. This corrects ownership only; RAM and
+latency thresholds are unchanged.
+
+## F1 Reference Design v1
+
+The offline graphical reader now uses the same native presentation and Night
+palette as the editor, without a WebView, external fonts or runtime asset files.
+Full reference remains first. The five navigation actions retain F1, Alt+Left,
+Alt+Right, Ctrl+F/Ctrl+L and Enter; unavailable history/example actions are disabled.
+Topics have compact bold identifiers, related links have their own pane, and the
+current-page header returns to the index through its small close target.
+The footer shows readiness and the page's actual source filename.
+
+The read-only RichEdit page formats headings, source attribution, code and safe
+internal topic links while retaining the complete canonical resource text for
+copying, searching and verification. Internal links navigate in the same reader;
+external addresses are not automatically launched. This is native text formatting,
+not an HTML browser or a promise to interpret every Markdown extension.
+Open example still creates a separate editable copy in the existing editor and
+never runs it. CLI and terminal reference views retain their canonical resources.
+
+Drag the vertical separator to resize Topics, or focus it and use Left/Right.
+Drag the horizontal separator to resize Related links, or use Up/Down.
+Reader pane sizes use separate INI keys and do not overwrite editor font or panes.
+Topics' ellipsis menu provides search, index, pane reset and Night mode.
+Night mode is shared through the editor's existing per-user setting; already-open
+reader and editor processes follow changes within their bounded polling interval.
+The reader shares palette, recolored embedded icons, dark scrollbar rendering and
+interaction, fallback brushes and native DWM-frame initialization with the editor.
+
+Thirteen separately regenerated transparent CC0 icon masters, exact prompts,
+reference artwork and a deterministic embedding manifest live in
+`icons/reference-v1/`. `generate_workbench_icons.py` embeds them alongside the
+existing editor family and checks source/pixel hashes and codec round trips.
+The software remains 0BSD; no new runtime dependency or license restriction is added.
+
+## Simplified execution surface
+
+Run/Stop is the primary execution action; every Run starts a fresh program or
+script. Tools replaces the whole-document Evaluate button. Console is the single
+default compiler/output/live-input surface; it does not switch between duplicated
+Output and Program tabs. Ordinary logs and live VT data use one bounded terminal
+model instead of duplicating every program stream into another buffer.
+Program input is forwarded only while a live non-build child owns Console.
+Idle Console and evaluation transcripts remain read-only and support selection/copy.
+
+Interactive Session is optional: Tools, F6 or Ctrl+R opens its tab and OpenC-code
+field without executing the document. Tools and the source context menu can
+evaluate only the selected UTF-16 range, converted to canonical UTF-8 boundaries.
+Its values/transcript are independent of fresh Run and Console. Clear removes the
+visible transcript without dropping bindings; Reset clears the session, including
+cancelling only a busy evaluator, not a concurrently waiting program. Closing the
+optional view hides its controls but retains values until Reset/context change.
+CLI eval/script/repl and the TUI's existing evaluation shortcut remain available.
+
+`verify_sh33_console.py` checks default control visibility, real Tools menus,
+fresh execution, persistent values, selection-only evaluation, scoped Clear/Reset,
+Console compiler errors, Unicode/empty program input, Stop while waiting, an
+evaluator reset beside a live program, optional-view closure and Night rendering.
+
+`verify_sh32_reference.py` opens the reader through actual editor F1, verifies
+canonical text and native formatting, clicks an inline link, navigates history,
+opens an example tab, manipulates splitters and dark scroll thumbs, checks shared
+Night mode in both directions and inspects rendered light/dark client surfaces.
+All windows run on an owned private desktop without switching desktops, moving
+the cursor, touching the clipboard or changing real file associations.
+These are native backing-surface/DWM checks, not physical compositor capture.
+
+### One reader per editor
+
+F1, the Reference button and editor `:docs` / `:search` requests share one
+reader per editor window. Repeated requests while the reader starts do not
+launch additional processes. Plain F1 brings the existing reader forward,
+restores it if minimized and preserves its page, history, selection, scroll
+and maximized state. Explicit topic/search requests navigate that same reader.
+Closing the reader allows F1 to recreate it; terminated readers are recoverable.
+
+Each editor retains its own reader process handle and identity. Two editors
+do not steal one another's readers, and independently launched `docs --gui`
+windows remain independent. Discovery verifies a live process, window PID and
+executable identity rather than matching a title alone. Startup discovery waits
+for the fully initialized visible window. Bounded Unicode IPC only copies a
+reference query; it never compiles or executes code. Requests are processed
+outside the receiving callback. The editor releases its tracking handle at
+shutdown without terminating the independent reader.
+
+`verify_sh32_reference_instance.py` exercises actual F1/button startup bursts,
+same-HWND/PID reuse, native thread activation, minimized/maximized restoration,
+unchanged reading position, topic/search/history, two editors in the same profile,
+an independent standalone reader, normal close and forced owned-child termination,
+and reader survival after its editor closes. All test windows use a private desktop;
+native activation is not claimed to be physical foreground-compositor capture.
+
+## Responsive, ordered presentation
+
+Editor and Reference layouts collect geometry and visibility changes into one
+bounded native deferred-position transaction. Selected pane contents are committed
+before the new controls are painted. Reference navigation replaces the page,
+formatting, related links, title and history controls before releasing redraw;
+ordinary navigation repaints changed surfaces rather than the whole toolbar.
+Initially hidden windows remain hidden until their first layout is ready.
+
+Both message pumps preserve FIFO ordering and yield after 128 messages or 8 ms,
+so queued input cannot indefinitely starve worker feedback and presentation.
+Small source buffers share one redraw per bounded pump slice, not one full repaint
+per queued character. Buffers >= 64 KiB retain RichEdit's incremental painting;
+disabling redraw for each character would repeatedly relayout a large document.
+Large-buffer model copies coalesce until 32 ms of input idle, with a 250 ms maximum
+interval during continuous typing. Native text/caret/dirty feedback is immediate;
+Save, Run, tab changes, theme changes and close explicitly synchronize first.
+Syntax formatting does not apply stale model ranges while this copy is pending.
+Reader formatting coalesces consecutive code lines
+and applies link overrides afterward, avoiding repeated per-line font reflow.
+Light/Night icon pixels are decoded and tinted once per window. The reader keeps
+the native DWM binding loaded instead of reopening it for each frame transition.
+The reader keeps
+an immutable indexed catalog and bounded color-span cache; changing its palette
+preserves selection, scroll, fonts, hidden separators and link effects instead of
+reparsing/reformatting the page. Hash verification of embedded resources remains
+mandatory. Shared Night changes notify only matching executable/profile windows;
+settings polling remains a fallback for external changes.
+
+Reader requests have monotonically increasing sequence IDs. Duplicate/older
+requests cannot replace newer content or reset the reading position. A stalled
+reader costs at most a 25 ms send attempt before the editor returns to its loop;
+bounded retries and asynchronous restore replace long synchronous cross-process
+window operations. There is still only one reader per editor.
+
+`verify_sh34_ui_responsiveness.py` measures settled native content/paint for pane
+and file-tab switching, resize, both splitters, F1 restore, shared Night changes,
+reference navigation and Run/Stop feedback. Local operations target p95 <= 50 ms;
+full document/shared-theme transitions target p95 <= 100 ms, with a 150 ms maximum
+for either class on the test host. Cold reader startup is measured separately
+(<= 1 s); a 1503-character queued burst must preserve exact order and save bytes
+within 2 s. The separate large-document typing gate retains its 50 ms p95 budget.
+The test also stalls only its owned reader UI thread and checks editor response,
+latest-request ordering and idempotent IPC. Performance checks run without other
+qualification jobs competing for CPU. These are native backing-surface timings,
+not guarantees of zero-duration compilation, disk I/O or physical display latency.

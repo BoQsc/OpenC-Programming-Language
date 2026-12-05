@@ -11,7 +11,7 @@ unsafe usize sh28_gui_callback_address() { return 0; }
 unsafe usize sh28_platform_read_byte() { return 256; }
 unsafe bool sh28_platform_is_terminal() { return false; }
 
-// Implicit Windows launch: 0 = redirected/help, 1 = existing console/TUI,
+// Implicit Windows launch: 0 = redirected/help, 1 = existing console/help,
 // 2 = a newly allocated console/GUI. A one-entry query is sufficient: the
 // documented result is the required process count when the buffer is small.
 // Check BOTH standard handles so redirecting either stream stays noninteractive.

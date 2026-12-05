@@ -83,7 +83,8 @@ def verify_tabs(executable,cwd,environment,output):
             native=Windows(owner);window=native.wait(lambda:next(iter(native.find(False)),None),'tabbed workbench')['hwnd']
             editor=native.control(window,200);tabs=native.control(window,207);status=native.control(window,204)
             native.wait(lambda:'Ready' in native.text(status),'tabbed workbench ready')
-            assert native.tab_items(tabs)==['Untitled 1']
+            initial_name=native.tab_items(tabs)[0]
+            assert initial_name.startswith('untitled-1-') and initial_name.endswith('.p'),initial_name
             native.set_text(editor,a.replace('\n','\r\n'));native.message(editor,185,1,0)
             native.wait(lambda:native.text(window).endswith(' *'),'unsaved first tab')
             native.message(editor,177,200,220);native.message(editor,182,30,18)
@@ -95,7 +96,7 @@ def verify_tabs(executable,cwd,environment,output):
                 assert [row['hwnd'] for row in native.find(False)]==[window],'file opening created another editor process'
             open_file(first,'open-first')
             native.wait(lambda:native.message(tabs,4868)==2 and native.text(editor)==b,'file opened in second tab')
-            labels=native.tab_items(tabs);assert labels[0]=='Untitled 1 *' and labels[1]==first.name,labels
+            labels=native.tab_items(tabs);assert labels[0]==initial_name+' *' and labels[1]==first.name,labels
             assert not witness.exists() and first.read_bytes()==initial_bytes and first.stat().st_mtime_ns==initial_time
             check('same-process-open-without-execution',pid=owner.pid,hwnd=window,labels=labels)
             select_tab(native,window,0,a)

@@ -35,6 +35,16 @@ DIAGNOSTICS = "standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json"
 TOOL = BASE + "TOOL_REFERENCE.md"
 WINDOWS = "standard_library/WINDOWS_API_REFERENCE.md"
 BINDINGS = {"sh28_gui_key": "sh28_gui.p", "sh28_gui_action": "sh28_gui.p",
+            "sh31_key": "sh31_events.p", "sh31_editor_menu": "sh31_events.p",
+            "sh31_tab_menu": "sh31_tabs.p", "sh31_tab_file_tick": "sh31_tabs.p",
+            "sh31_tooltip_text": "sh31_window.p",
+            "sh31_popup": "sh31_events.p",
+            "sh29_gui_key": "sh29_docs_gui.p", "sh29_gui_action": "sh29_docs_gui.p",
+            "sh32_command": "sh32_reference_window.p", "sh32_menu": "sh32_reference_window.p",
+            "sh32_reference_open": "sh32_reference_instance.p",
+            "sh32_reference_receive": "sh32_reference_instance.p",
+            "sh33_tools_command": "sh33_console.p", "sh33_tools_menu": "sh33_console.p",
+            "sh28_default_command": "main_driver.p",
             "sh28_tui_key": "sh28_terminal_tui.p", "sh28_workbench_command": "sh28_workbench.p"}
 
 
@@ -427,7 +437,8 @@ def command_pages(b: Reference):
         if command["exposure"] != "internal" and command["name"] not in tool:
             raise ValueError("public command has no authored tool reference: " + command["name"])
     b.topic("tooling", "Compiler and workbench command reference", tool, TOOL)
-    help_lines = ["OpenC compiler and workbench", "", "Usage: openc COMMAND [arguments]", ""]
+    help_lines = ["OpenC " + b.src.text("VERSION").strip() + " - compiler, scripting and editor", "",
+                  "Usage: openc COMMAND [arguments]", "No arguments: show this help. Editors open only through explicit commands.", ""]
     for command in expected["commands"]:
         if command["exposure"] == "internal" or command["name"] != command["canonical"]: continue
         forms = command["synopses"] or ["openc " + command["name"]]

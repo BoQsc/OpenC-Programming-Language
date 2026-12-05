@@ -33,6 +33,22 @@ class Entry(C.Structure):
                 ("name", W.WCHAR * 260)]
 
 
+def owned_lineage(root, expected_creation, parents, creation_of):
+    if creation_of(root) != expected_creation:
+        return {}
+    owned = {root: expected_creation}
+    examined = {root}
+    while True:
+        children = {pid for pid, parent in parents.items() if parent in owned and pid not in examined}
+        if not children:
+            return owned
+        for pid in children:
+            examined.add(pid)
+            creation = creation_of(pid)
+            if creation is not None and creation >= owned[parents[pid]]:
+                owned[pid] = creation
+
+
 class OwnedMetrics:
     def __init__(self, pid: int, output: Path):
         self.pid, self.output = pid, output
@@ -49,17 +65,37 @@ class OwnedMetrics:
         k.GetProcessTimes.argtypes=[W.HANDLE,C.POINTER(W.FILETIME),C.POINTER(W.FILETIME),C.POINTER(W.FILETIME),C.POINTER(W.FILETIME)]
         k.QueryFullProcessImageNameW.argtypes=[W.HANDLE,W.DWORD,W.LPWSTR,C.POINTER(W.DWORD)]
         k.WaitForSingleObject.argtypes=[W.HANDLE,W.DWORD]
+        self.root_creation = self._creation(pid)
+        if self.root_creation is None:
+            raise RuntimeError('Cannot establish owned UI process identity')
         self.report = {"schema": "openc.sh28.owned_ui_metrics.v1", "root_pid": pid,
                        "measurement": "descendant snapshots at 20ms intervals; includes console hosts when owned ancestry identifies them",
                        "hard_enforcement": False, "samples": 0, "root_samples":0,"root_peak_private_bytes": 0,
                        "root_peak_working_set_bytes": 0, "tree_peak_private_bytes": 0,
                        "tree_peak_working_set_bytes": 0, "checkpoints": [], "actions": [], "errors": []}
+        self.report['root_creation_filetime'] = self.root_creation
+        self.report['ancestry_validation'] = 'creation-ordered parent chains plus handle identity revalidation; PID reuse does not adopt older orphan processes'
         self.program_names=set()
         self.report.update(worker_peak_private_bytes=0,generated_program_peak_private_bytes=0,worker_samples=0,generated_program_samples=0,latency={},required_gates=[],process_peaks={},cancellation_runs=[])
         self.lock = threading.Lock()
         self.stop_event = threading.Event()
         self.thread = threading.Thread(target=self._loop, daemon=True)
         self.thread.start()
+
+    def _handle_creation(self, handle):
+        creation=W.FILETIME();exit_time=W.FILETIME();kernel=W.FILETIME();user=W.FILETIME()
+        if not self.kernel.GetProcessTimes(handle,C.byref(creation),C.byref(exit_time),C.byref(kernel),C.byref(user)):
+            return None
+        return (creation.dwHighDateTime<<32)|creation.dwLowDateTime
+
+    def _creation(self, pid):
+        handle=self.kernel.OpenProcess(0x1000,False,pid)
+        if not handle:
+            return None
+        try:
+            return self._handle_creation(handle)
+        finally:
+            self.kernel.CloseHandle(handle)
 
     def _inventory(self):
         k = self.kernel
@@ -76,15 +112,11 @@ class OwnedMetrics:
                 available = k.Process32NextW(snapshot, C.byref(entry))
         finally:
             k.CloseHandle(snapshot)
-        owned = {self.pid}
-        while True:
-            children = {pid for pid, parent in parents.items() if parent in owned}
-            if children <= owned: break
-            owned |= children
-        return owned,names
+        identities = owned_lineage(self.pid,self.root_creation,parents,self._creation)
+        return set(identities),names,identities
 
     def _sample(self):
-        k=self.kernel;owned,names=self._inventory()
+        k=self.kernel;owned,names,identities=self._inventory()
         private = working = 0
         root = None
         workers=[];programs=[]
@@ -92,6 +124,8 @@ class OwnedMetrics:
             handle = k.OpenProcess(0x410, False, pid)
             if not handle: continue  # process can exit between enumeration and open
             try:
+                if self._handle_creation(handle) != identities[pid]:
+                    continue
                 counters = _process_memory(handle)
                 private += int(counters.PrivateUsage)
                 working += int(counters.WorkingSetSize)
@@ -136,7 +170,7 @@ class OwnedMetrics:
 
     def running_program(self, executable, seen):
         """Return a handle and creation identity only for a new live owned EXE."""
-        owned,names=self._inventory();k=self.kernel
+        owned,names,identities=self._inventory();k=self.kernel
         expected=str(Path(executable).resolve()).casefold()
         for pid in owned-{self.pid}:
             if names.get(pid)!=Path(executable).name.lower():continue
@@ -151,6 +185,7 @@ class OwnedMetrics:
                 user_cpu=(user.dwHighDateTime<<32)|user.dwLowDateTime
                 if user_cpu==0:continue  # require observed execution of the busy-loop workload
                 identity=(pid,(creation.dwHighDateTime<<32)|creation.dwLowDateTime)
+                if identity[1]!=identities[pid]:continue
                 code=W.DWORD();assert k.GetExitCodeProcess(handle,C.byref(code))
                 if identity in seen or code.value!=259 or k.WaitForSingleObject(handle,0)!=258:continue
                 seen.add(identity);keep=True

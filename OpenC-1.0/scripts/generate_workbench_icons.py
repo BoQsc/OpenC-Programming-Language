@@ -12,6 +12,8 @@ from sh28_generate_content import compress,decompress
 
 def generate():
     prompts=json.loads((ROOT/'icons/design-v1/prompts.json').read_text(encoding='utf-8'))
+    reference=json.loads((ROOT/'icons/reference-v1/prompts.json').read_text(encoding='utf-8'))
+    prompts['assets'].extend(reference['assets'])
     rows=[]
     declarations=['usize sh31_icon_count() { return '+str(len(prompts['assets']))+'; }','text sh31_icon_data(usize icon) {']
     bounds_data=bytearray()
@@ -37,7 +39,9 @@ def generate():
     names=['text sh31_icon_name(usize icon) {']+['    if icon=='+str(row['index'])+' {return "'+row['name']+'";}' for row in rows]+['    return "";','}']
     source='\n'.join(declarations+bounds+names)+'\n'
     manifest={'schema':'openc.ui.embedded-icons.v1','license':'CC0-1.0','size':[48,48],'format':'lzss-128-v1 premultiplied-bgra8; hex','icons':rows,'packed_bytes':sum(row['packed_bytes'] for row in rows)}
-    return {ROOT/'compiler/selfhost/source/sh31_icon_data.p':source.encode(),ROOT/'icons/design-v1/manifest.json':(json.dumps(manifest,indent=2)+'\n').encode()}
+    reference_manifest=dict(manifest,icons=[row for row in rows if row['name'].startswith('ref-')])
+    reference_manifest['packed_bytes']=sum(row['packed_bytes'] for row in reference_manifest['icons'])
+    return {ROOT/'compiler/selfhost/source/sh31_icon_data.p':source.encode(),ROOT/'icons/design-v1/manifest.json':(json.dumps(manifest,indent=2)+'\n').encode(),ROOT/'icons/reference-v1/manifest.json':(json.dumps(reference_manifest,indent=2)+'\n').encode()}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');arguments=parser.parse_args()

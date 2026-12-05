@@ -2,9 +2,10 @@
 import system.io;
 
 void sh29_print_reference_help() {
-    io.println("OpenC compiler and workbench");
+    io.println("OpenC 1.1.0 - compiler, scripting and editor");
     io.println("");
     io.println("Usage: openc COMMAND [arguments]");
+    io.println("No arguments: show this help. Editors open only through explicit commands.");
     io.println("");
     io.println("  openc --native-audit PROJECT REPORT.json");
     io.println("  openc --open FILE.p");
@@ -24,6 +25,7 @@ void sh29_print_reference_help() {
     io.println("  openc com-winrt-audit --root=ROOT --artifacts=DIR --output=REPORT.json");
     io.println("  openc contract-audit --root=ROOT --output=REPORT.json");
     io.println("  openc docs [TOPIC|--list|--search TEXT|--gui [TOPIC]|--examples|--open-example ID|--export-example ID DEST]");
+    io.println("  openc edit [--gui|--tui] [--new-window] [FILE.p]");
     io.println("  openc editor-audit");
     io.println("  openc editor-audit --root=ROOT --output=REPORT.json");
     io.println("  openc editor-package");
@@ -59,7 +61,7 @@ void sh29_print_reference_help() {
     io.println("  openc target");
     io.println("  openc test (--manifest=TESTS.json|--project=PROJECT) [--list] [--filter=TEXT] [--jobs=N] [--target=TARGET] [--report=RESULT.json] [--no-run]");
     io.println("  openc test (--manifest=TESTS.json|--project=PROJECT) [--list] [--filter=TEXT] [--jobs=N] [--target=windows-x86_64-hosted] [--report=RESULT.json] [--no-run]");
-    io.println("  openc tui");
+    io.println("  openc tui [FILE.p]                    terminal editor");
     io.println("  openc validate --manifest=MANIFEST --output=REPORT.json");
     io.println("  openc version");
     io.println("  openc workflow --root=ROOT --output=REPORT.json [--mode=daily|full]");

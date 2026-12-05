@@ -23,6 +23,7 @@ def verify(executable, output, baseline=False):
     report = {'status': 'FAIL', 'sha256': hashlib.sha256(executable.read_bytes()).hexdigest(),
               'method': 'owned WM_MOUSEWHEEL/WM_MOUSEHWHEEL/WM_VSCROLL messages; no cursor movement or desktop switching',
               'hardware_touchpad_tested': False}
+    report['physical_scrollbar_drag_tested'] = False
     try:
         with GuiDesktop() as desktop, desktop.process([executable, 'gui', '--new-window', source], output,
                 isolated_environment(output / 'state'), output / 'owner') as owner:
@@ -31,6 +32,11 @@ def verify(executable, output, baseline=False):
             editor = native.control(window, 200)
             status = native.control(window, 204)
             native.wait(lambda: native.text(status) == 'Opened', 'source ready')
+            report['title'] = native.text(window)
+            report['global_compositing'] = bool(native.user.GetWindowLongPtrW(window, -20) & 0x02000000)
+            if not baseline:
+                assert '/ build ' + report['sha256'][:12] + ']' in report['title']
+                assert not report['global_compositing'], 'native scrollbar must not inherit global compositing'
             rich_font_pixels(native, editor, native.user.GetDpiForWindow(window))
             remote = owner.kernel.VirtualAllocEx(owner.handle, None, 4096, 0x3000, 4)
             assert remote
@@ -81,8 +87,10 @@ def verify(executable, output, baseline=False):
                 report['wheel_characters'] = setting(108)
                 report['thumb_tracking'] = []
                 for position in (10000, 20000, 30000, 50000, 60000, 30000, 20000):
+                    started = time.perf_counter()
                     native.message(editor, 277, 5 | (position << 16))
-                    report['thumb_tracking'].append({'requested': position, 'first': first(), 'point': point()})
+                    elapsed = time.perf_counter() - started
+                    report['thumb_tracking'].append({'requested': position, 'first': first(), 'point': point(), 'message_seconds': elapsed})
                     time.sleep(.025)
                 native.message(editor, 277, 8)
                 before = (first(), point())

@@ -25,6 +25,7 @@ unsafe usize sh28_gui_window_proc(usize window, usize message, usize wparam, usi
         ptr Sh28Host host = reinterpret(ptr Sh28Host, sh28_pointer(memory.load_usize(context)));
         ptr Sh28Workbench workbench = reinterpret(ptr Sh28Workbench, sh28_pointer(memory.load_usize(context + 8)));
         ptr Sh28Gui gui = reinterpret(ptr Sh28Gui, sh28_pointer(memory.load_usize(context + 16)));
+        if message==5 || message==16 {sh31_tooltips_event(*host,*gui,message);}
         if (*gui).design!=null {Sh31Message design_result=sh31_message(*host,*workbench,*gui,window,message,wparam,lparam);if design_result.handled {sh28_platform_library_close(library);return design_result.value;}}
         if message==74 {
             usize accepted=sh28_gui_receive(*gui,lparam);sh28_platform_library_close(library);return accepted;
@@ -74,12 +75,12 @@ unsafe usize sh28_gui_window_proc(usize window, usize message, usize wparam, usi
 unsafe usize sh28_gui_top(ref Sh28Host h, ptr byte context) {
     ptr byte window_class = memory.alloc(80); scope memory.free(window_class); sh28_workbench_zero(window_class, 80);
     Sh28Bytes name = sh28_wide("OpenC.SH28.Workbench.v1"); scope sh28_free(name);
-    Sh28Bytes title = sh28_wide("OpenC workbench"); scope sh28_free(title);
+    Sh28Bytes title = sh28_wide("OpenC Editor"); scope sh28_free(title);
     sh28_u32(window_class, 0, 80); sh28_u32(window_class, 4, 0);
     memory.store_usize(window_class + 8, sh28_gui_callback_address());
     memory.store_usize(window_class + 24, sh28_os(h, 68, 0, 0, 0, 0, 0, 0));
-    memory.store_usize(window_class + 48, 6); memory.store_usize(window_class + 64, sh28_address(name.data));
+    memory.store_usize(window_class + 48, 0); memory.store_usize(window_class + 64, sh28_address(name.data));
     if sh28_os(h, 67, sh28_address(window_class), 0, 0, 0, 0, 0) == 0 { return 0; }
-    return sh28_os12(h, 30, 33554432, sh28_address(name.data), sh28_address(title.data), 315555840,
+    return sh28_os12(h, 30, 0, sh28_address(name.data), sh28_address(title.data), 47120384,
         40, 40, 1100, 760, 0, 0, memory.load_usize(window_class + 24), sh28_address(context));
 }

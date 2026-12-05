@@ -1,4 +1,4 @@
-openc.native_release_plan.v1	1	2399
+openc.native_release_plan.v1	1	2436
 compiler/selfhost/SH25_WINDOWS_1_0_FINALIZATION_PLAN.md
 compiler/selfhost/SH25_COMPLETION_EVIDENCE.md
 compiler/selfhost/SH26_COMPLETION_EVIDENCE.md
@@ -2398,3 +2398,40 @@ compiler/selfhost/source/sh28_content_data_104.p
 compiler/selfhost/source/sh28_content_data_105.p
 compiler/selfhost/source/sh28_content_data_106.p
 compiler/selfhost/verify_sh31_scroll.py
+compiler/selfhost/verify_sh31_commands.py
+compiler/selfhost/source/sh31_tabs.p
+compiler/selfhost/verify_sh31_tab_files.py
+compiler/selfhost/verify_sh31_tooltips.py
+compiler/selfhost/verify_sh31_night.py
+compiler/selfhost/source/sh31_scrollbars.p
+compiler/selfhost/verify_sh31_night_chrome.py
+compiler/selfhost/verify_sh31_night_lifecycle.py
+compiler/selfhost/verify_sh31_typing.py
+icons/reference-v1/manifest.json
+icons/reference-v1/prompts.json
+icons/reference-v1/reference.png
+icons/reference-v1/source/ref-app.png
+icons/reference-v1/source/ref-back.png
+icons/reference-v1/source/ref-close.png
+icons/reference-v1/source/ref-forward.png
+icons/reference-v1/source/ref-grip.png
+icons/reference-v1/source/ref-index.png
+icons/reference-v1/source/ref-link.png
+icons/reference-v1/source/ref-more.png
+icons/reference-v1/source/ref-open.png
+icons/reference-v1/source/ref-page.png
+icons/reference-v1/source/ref-ready.png
+icons/reference-v1/source/ref-search.png
+icons/reference-v1/source/ref-topics.png
+compiler/selfhost/source/sh32_reference.p
+compiler/selfhost/source/sh32_reference_render.p
+compiler/selfhost/source/sh32_reference_window.p
+icons/reference-v1/README.md
+compiler/selfhost/verify_sh32_reference.py
+compiler/selfhost/source/sh32_reference_instance.p
+compiler/selfhost/verify_sh32_reference_instance.py
+compiler/selfhost/source/sh33_console.p
+compiler/selfhost/verify_sh33_console.py
+compiler/selfhost/source/sh34_presentation.p
+compiler/selfhost/source/sh34_reference_cache.p
+compiler/selfhost/verify_sh34_ui_responsiveness.py

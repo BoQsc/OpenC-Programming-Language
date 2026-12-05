@@ -1,9 +1,10 @@
-"""Exercise implicit Windows host selection with real hidden consoles.
+"""Exercise context-sensitive Windows startup with real hidden consoles.
 
 The probe keeps the candidate's actual main driver and platform implementation.
 Only GUI/TUI entry bodies are replaced with observable exits, so this test never
-opens an editor or changes foreground focus. No-argument console detachment is
-checked independently in the GUI stub. Existing explicit commands are exercised.
+opens an editor or changes foreground focus. A no-argument fresh-console launch
+selects GUI and detaches only its own console; shared/redirected launches show
+help. Explicit file-open detachment is checked by the same GUI stub.
 """
 from __future__ import annotations
 
@@ -193,17 +194,18 @@ def main() -> int:
         source_file = out / "Unicode 世界 source.P"
         source_file.write_text('import system.file; unsafe i32 main() { file.write_text("must-not-execute.txt", "EXECUTED"); return 0; }\n', encoding="utf-8")
         for name, command, expected in (
-            ("new-console-gui-and-detach", [str(exe)], 72),
-            ("existing-console-tui", [str(exe), "--launch-shared-probe", str(exe)], 71),
-            ("cmd-console-tui", [os.environ["COMSPEC"], "/d", "/c", str(cmd_probe)], 71),
+            ("new-console-gui-detached", [str(exe)], 72),
+            ("new-console-explicit-help", [str(exe), "--help"], 0),
+            ("existing-console-help", [str(exe), "--launch-shared-probe", str(exe)], 0),
+            ("cmd-console-help", [os.environ["COMSPEC"], "/d", "/c", str(cmd_probe)], 0),
             ("redirect-input-only-help", [str(exe), "--launch-shared-probe", str(exe), "input"], 0),
             ("redirect-output-only-help", [str(exe), "--launch-shared-probe", str(exe), "output"], 0),
             ("explicit-gui-keeps-console", [str(exe), "gui"], 73),
             ("explicit-tui", [str(exe), "tui"], 71),
             ("open-file-new-console", [str(exe), "--open", str(source_file)], 72),
-            ("bare-upper-extension-new-console", [str(exe), str(source_file)], 72),
+            ("bare-upper-extension-no-editor", [str(exe), str(source_file)], 0),
             ("open-file-inherited-console", [str(exe), "--launch-shared-probe", str(exe), "open", str(source_file)], 73),
-            ("bare-file-inherited-console", [str(exe), "--launch-shared-probe", str(exe), "bare", str(source_file)], 73)):
+            ("bare-file-inherited-console", [str(exe), "--launch-shared-probe", str(exe), "bare", str(source_file)], 0)):
             code = hidden_console(command, out)
             report["checks"].append({"name": name, "exit_code": code, "expected": expected, "passed": code == expected})
         # Pipe handles do not imply DETACHED_PROCESS. These children inherit
@@ -222,7 +224,7 @@ def main() -> int:
                                     ("explicit-repl", [str(exe), "repl"], b":quit\n", 0),
                                     ("explicit-eval", [str(exe), "eval", "1 + 2"], b"", 0),
                                     ("open-file-redirected", [str(exe), "--open", str(source_file)], b"", redirected_gui_exit),
-                                    ("bare-file-redirected", [str(exe), str(source_file)], b"", redirected_gui_exit),
+                                    ("bare-file-redirected", [str(exe), str(source_file)], b"", 0),
                                     ("open-missing-argument", [str(exe), "--open"], b"", 64),
                                     ("associate-invalid-option", [str(exe), "associate", "--unknown"], b"", 1)):
             result = subprocess.run(command, input=data, capture_output=True, timeout=15, cwd=out)
@@ -236,7 +238,7 @@ def main() -> int:
                 "expected": expected, "passed": passed})
         report["opened_source_not_executed"] = not (out / "must-not-execute.txt").exists()
         assert report["opened_source_not_executed"]
-        assert len(report["checks"]) == 20 and all(row["passed"] for row in report["checks"])
+        assert len(report["checks"]) == 21 and all(row["passed"] for row in report["checks"])
         report["status"] = "PASS"
     except Exception as error:
         report["error"] = repr(error)

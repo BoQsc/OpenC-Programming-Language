@@ -4,7 +4,7 @@ import system.text;
 // Only documents are per-tab. The bounded build/terminal/REPL controller is
 // shared by the window, so opening a file cannot duplicate compiler workers.
 struct Sh28GuiTab {
-    Sh28Document document; Sh28Bytes automatic_path; Sh28Bytes project; Sh28Bytes label;
+    Sh28Document document; Sh28Bytes automatic_path; Sh28Bytes project; Sh28Bytes label;Sh28Bytes untitled_name;
     Sh28GuiFileId identity; usize serial;
     usize selection_start; usize selection_end; usize first_line; usize horizontal; usize horizontal_width;usize visible_line;
     bool editor_valid;
@@ -61,7 +61,7 @@ unsafe usize sh28_gui_character_width(ref Sh28Host h,ref Sh28Gui g) {
 unsafe void sh28_gui_tab_label(ref Sh28GuiTab tab,ref Sh28Bytes value) {
     sh28_clear(value);text path=sh28_view(tab.document.path);usize first=0;usize at=0;
     while at<text.byte_length(path) {if sh28_byte(path,at)==47 || sh28_byte(path,at)==92 {first=at+1;}at=at+1;}
-    if text.byte_length(path)==0 {sh28_put(value,"Untitled ");sh28_number(value,tab.serial);}
+    if text.byte_length(path)==0 {sh28_put(value,sh28_view(tab.untitled_name));}
     else {sh28_put(value,project_slice(path,first,text.byte_length(path)-first));}
     if !tab.editor_valid || sh28_dirty(tab.document) {sh28_put(value," *");}
 }
@@ -116,11 +116,12 @@ unsafe usize sh28_gui_tab_find(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g,
     }return ~cast(usize,0);
 }
 unsafe Sh28GuiTab sh28_gui_tab_record(ref Sh28Host h,Sh28Document document,Sh28Bytes automatic,Sh28Bytes project,usize serial) {
-    return Sh28GuiTab{document=document,automatic_path=automatic,project=project,label=sh28_bytes(2048),
+    Sh28Bytes name=sh28_bytes(128);if document.path.length==0 {sh28_untitled_name(h,name,serial);}
+    return Sh28GuiTab{document=document,automatic_path=automatic,project=project,label=sh28_bytes(2048),untitled_name=name,
         identity=sh28_gui_file_id(h,sh28_view(document.path)),serial=serial,selection_start=0,selection_end=0,first_line=0,horizontal=0,horizontal_width=1,visible_line=0,editor_valid=true};
 }
 unsafe void sh28_gui_tab_free(ref Sh28GuiTab tab) {
-    sh28_document_free(tab.document);sh28_free(tab.automatic_path);sh28_free(tab.project);sh28_free(tab.label);
+    sh28_document_free(tab.document);sh28_free(tab.automatic_path);sh28_free(tab.project);sh28_free(tab.label);sh28_free(tab.untitled_name);
 }
 // Takes ownership of document even on failure. Active model ownership moves
 // into its slot before the new slot becomes active; no text/history is cloned.
@@ -176,21 +177,33 @@ unsafe bool sh28_gui_tab_confirm(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui 
     if saved {saved=sh28_workbench_save(w,sh28_view(name));}sh28_free(name);return saved;
 }
 unsafe void sh28_gui_tab_close(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g) {
-    if !sh28_gui_tab_confirm(h,w,g) {return;}sh28_gui_tab_store(w,g);
+    sh28_gui_tab_close_at(h,w,g,g.tab_active);
+}
+unsafe void sh28_gui_tab_close_at(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g,usize closing) {
+    if closing>=g.tab_count {return;}usize original=g.tab_active;bool restore_editor=closing==original;
+    if closing!=original {
+        if !sh28_gui_tab_capture(h,w,g) {return;}ref Sh28GuiTab target=*sh28_gui_tab_at(g,closing);
+        if !target.editor_valid || sh28_dirty(target.document) {if !sh28_gui_tab_select(h,w,g,closing) {return;}restore_editor=true;}
+    }
+    if restore_editor {
+        bool confirmed=sh28_gui_tab_confirm(h,w,g);sh28_gui_tab_store(w,g);
+        if !confirmed {if closing!=original {g.tab_active=original;sh28_gui_tab_restore(h,w,g);}return;}
+    }
     if g.tab_count==1 {
         sh28_new(w.document);sh28_clear(w.automatic_path);g.tab_serial=g.tab_serial+1;
         ref Sh28GuiTab tab=*sh28_gui_tab_at(g,0);tab.serial=g.tab_serial;tab.identity.valid=false;
+        sh28_untitled_name(h,tab.untitled_name,tab.serial);
         tab.selection_start=0;tab.selection_end=0;tab.first_line=0;tab.horizontal=0;
         sh28_gui_show_editor(h,w,g);sh28_workbench_context(h,w);sh28_gui_tabs_refresh(h,w,g);sh28_status(w,"New untitled tab");return;
     }
-    usize closing=g.tab_active;Sh28GuiTab removed=*sh28_gui_tab_at(g,closing);
-    usize next=closing+1;if next>=g.tab_count {next=closing-1;}
+    Sh28GuiTab removed=*sh28_gui_tab_at(g,closing);
+    usize next=original;if original==closing {next=closing+1;if next>=g.tab_count {next=closing-1;}}
     ref Sh28GuiTab chosen=*sh28_gui_tab_at(g,next);
     w.document=chosen.document;w.automatic_path=chosen.automatic_path;w.project=chosen.project;
     sh28_os(h,34,g.tabs,4872,closing,0,0,0);
     if closing+1<g.tab_count {sh28_memmove(g.tab_data+closing*size_of(Sh28GuiTab),g.tab_data+(closing+1)*size_of(Sh28GuiTab),(g.tab_count-closing-1)*size_of(Sh28GuiTab),false);}
     g.tab_count=g.tab_count-1;g.tab_active=next;if next>closing {g.tab_active=next-1;}
-    sh28_gui_tab_free(removed);sh28_gui_tab_restore(h,w,g);sh28_gui_tabs_refresh(h,w,g);sh28_status(w,"Tab closed");
+    g.pending_tab=~cast(usize,0);sh28_gui_tab_free(removed);if restore_editor {sh28_gui_tab_restore(h,w,g);}else {sh28_os(h,34,g.tabs,4876,g.tab_active,0,0,0);}sh28_gui_tabs_refresh(h,w,g);sh28_status(w,"Tab closed");
 }
 unsafe bool sh28_gui_tabs_confirm_all(ref Sh28Host h,ref Sh28Workbench w,ref Sh28Gui g) {
     if g.open_requests.length>0 {sh28_status(w,"Opening requested files; close again after they are loaded");return false;}
@@ -250,6 +263,6 @@ unsafe void sh28_gui_tabs_free(ref Sh28Workbench w,ref Sh28Gui g) {
     sh28_gui_tab_store(w,g);usize index=0;
     while index<g.tab_count {
         ref Sh28GuiTab tab=*sh28_gui_tab_at(g,index);
-        if index!=g.tab_active {sh28_gui_tab_free(tab);}else {sh28_free(tab.label);}index=index+1;
+        if index!=g.tab_active {sh28_gui_tab_free(tab);}else {sh28_free(tab.label);sh28_free(tab.untitled_name);}index=index+1;
     }memory.free(g.tab_data);sh28_free(g.open_requests);
 }

@@ -112,12 +112,13 @@ def main():
         wait(lambda:"Welcome to OpenC" in text(terminal) and "Ready" in text(status),"welcome and ready")
         assert "Write code" in text(guide) and "Run (F5)" in text(guide)
         assert "Saved automatically" in text(guide)
-        labels={control:text(user.GetDlgItem(window,control)) for control in (107,109,102)}
-        assert labels=={107:"Run (F5)",109:"Stop (F8)",102:"Save"},labels
+        labels={control:text(user.GetDlgItem(window,control)) for control in (107,102)}
+        assert labels=={107:"Run (F5)",102:"Save"},labels
+        assert not user.IsWindowVisible(user.GetDlgItem(window,109))
         left=[]
-        for control in (107,109,102):
+        for control in (107,102):
             bounds=W.RECT();user.GetWindowRect(user.GetDlgItem(window,control),C.byref(bounds));left.append(bounds.left)
-        assert left==sorted(left) and len(set(left))==3,left
+        assert left==sorted(left) and len(set(left))==2,left
         report["checks"]["welcome"]={"labels":labels,"guide":text(guide),"output":text(terminal)}
         if not user.IsIconic(window):
             wait(bottom_status_layout,"guidance after operation in bottom status bar")
@@ -133,7 +134,7 @@ def main():
         source='io.println("GUI-SCRATCH-世界");\n'
         write(source);action(107)
         wait(lambda:"GUI-SCRATCH-世界" in text(terminal) and text(status)=="Run finished successfully","untitled script Run")
-        assert "Scratch (autosaved)" in text(window),text(window)
+        assert "untitled-1-" in text(window) and "Scratch (autosaved)" not in text(window),text(window)
         assert text(editor)==source
         report["checks"]["scratch_run"]={"title":text(window),"status":text(status),"no_save_dialog":True}
         if not user.IsIconic(window):
@@ -167,13 +168,14 @@ def main():
         assert user.PostMessageW(dialog,273,2,0) # IDCANCEL on this owned dialog
         wait(lambda:not any(hwnd==dialog and user.IsWindowVisible(hwnd) for hwnd,_ in windows()),
              "Save As cancellation",allow_dialog=True)
-        assert text(editor)==source and "Scratch (autosaved)" in text(window)
+        assert text(editor)==source and "untitled-" in text(window) and "Scratch (autosaved)" not in text(window)
         save_record.update(status="PASS",explicit_dialog_after_autosave=True,caption=dialog_title,
             cancel_preserved_source=True)
 
         write('i32 main() { while true {} return 0; }\n');action(107)
         wait(lambda:text(guide).startswith("Running -"),"running state")
-        action(109);wait(lambda:text(status)=="Stopped","Stop")
+        wait(lambda:text(user.GetDlgItem(window,107))=="Stop (F8)","Run becomes Stop")
+        action(107);wait(lambda:text(status)=="Stopped","Stop")
         report["checks"]["stop"]={"status":text(status),"guide":text(guide)}
 
         bad='i32 main() { return "bad"; }\n'

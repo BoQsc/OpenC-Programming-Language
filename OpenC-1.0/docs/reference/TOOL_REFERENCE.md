@@ -51,6 +51,28 @@ Never reuse an old output/report as evidence that the current invocation passed.
 
 ## Create, build, check and run
 
+### Explicit editor startup
+
+```text
+openc
+openc edit [--gui|--tui] [--new-window] [FILE.p]
+openc gui [--new-window] [FILE.p]
+openc tui [FILE.p]
+```
+
+With no arguments, an Explorer-style launch opens or reuses the GUI editor and
+detaches only its own newly allocated console. An existing terminal or redirected
+input/output selects the versioned program header and help, not an editor.
+`openc --help` always requests help regardless of launch context.
+`edit` selects the GUI editor by default; `--tui` selects the terminal editor
+and requires interactive input/output. `--gui` explicitly selects GUI mode.
+`--new-window` is GUI-only. Repeated mode flags, unknown options and multiple
+source paths are usage errors (`64`). Source paths containing spaces must be
+quoted. Opening a file edits it without executing it. `gui` and `tui` remain
+explicit compatibility commands; a bare source path no longer launches an editor.
+Windows file associations use `openc --open FILE.p` and retain editor-tab reuse.
+The GUI's title identifies OpenC Editor and the exact binary build ID.
+
 ### Create a project
 
 ```text
@@ -398,10 +420,11 @@ is a graphical **open**, not source execution. These opening/association forms
 are local-preview additions; consult the release boundary before relying on
 them in the public 1.1.0 binary.
 
-In the local preview, launching with no arguments from Explorer opens the GUI;
-an existing terminal selects TUI; redirected startup prints ordinary CLI help.
+In the local preview, launching with no arguments from Explorer opens or reuses
+the GUI; an existing terminal or redirected startup prints ordinary CLI help.
 The released 1.1.0 startup is described separately in the workbench guide.
-Opening another source creates another editor and preserves other unsaved work.
+Opening another source creates a tab in the existing editor and preserves other
+unsaved work. Use `edit --new-window FILE.p` to request a separate editor window.
 
 `associate` registers the current executable for this user's `.p` files.
 `--default` additionally opens Windows Default Apps; registration is not a claim
@@ -413,11 +436,16 @@ file in its containing folder; Copy Path supplies the full path. The exact
 behavior and shortcuts are in [Windows integration](../WORKBENCH.md#windows-files-and-explorer).
 
 The workbench's F1/help, file operations, F2 pane switch, F3 find, F4 diagnostic,
-F5 run, F6 evaluate, F7 build and F8 cancel are interface actions, not additional
+F5 run, F7 build and F8 cancel are interface actions, not additional
 CLI flags. Workbench commands such as `:open`, `:write`, `:browse`, `:newproject`,
 `:build`, `:run`, `:cancel`, `:eof` and `:history` operate on the owned interface
 state. `:eof` closes program input; cancellation ends only owned processes.
 Use the [complete interaction table](../WORKBENCH.md#both-interfaces) for bindings.
+In the graphical editor, F6 or Ctrl+R opens the optional Interactive Session;
+it does not evaluate the whole document. Tools and the source context menu
+provide explicit selection evaluation and session reset. Console combines
+compiler messages, program output and live program input, without a separate
+Output/Program tab choice. The TUI retains its F6 source-evaluation action.
 
 ## Language server and editor deployment
 

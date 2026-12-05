@@ -1,0 +1,72 @@
+{
+  "tool": "image_gen.imagegen",
+  "reference": "icons/reference-v1/reference.png",
+  "license": "CC0-1.0",
+  "assets": [
+    {
+      "name": "ref-index",
+      "path": "icons/reference-v1/source/ref-index.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one production OpenC Reference desktop UI icon. The input screenshot is a visual style reference ONLY; do not reproduce the UI. Regenerate ONLY the Index toolbar book icon as one separate complete original glyph: an open book with two symmetric outlined pages, a central spine, slight outward page curves, no letters. Restrained modern Windows desktop icon style matching the reference, clean uniform rounded strokes equivalent to 2px at 24px, vivid accessible blue #087ee5. A single flat icon centered, occupying 75% of a square canvas, enough transparent padding. Genuinely transparent RGBA background, crisp clean alpha. No button, no frame, no labels, no gradients, no shadow, no photo texture, no checkerboard, no other symbols or multiple variants. Must remain clear at 16-24px. CC0 artwork for OpenC."
+    },
+    {
+      "name": "ref-forward",
+      "path": "icons/reference-v1/source/ref-forward.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY a dark slate right arrow: one horizontal shaft and a simple open chevron pointing right. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-app",
+      "path": "icons/reference-v1/source/ref-app.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY the OpenC app mark: a blue rounded square, subtle restrained blue gradient permitted inside the square, a single white capital C centered, no other letters. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-back",
+      "path": "icons/reference-v1/source/ref-back.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY a dark slate left arrow: one horizontal shaft and a simple open chevron pointing left. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-search",
+      "path": "icons/reference-v1/source/ref-search.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY a dark slate magnifying glass: a perfect open circular lens and a short diagonal handle pointing down-right. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-open",
+      "path": "icons/reference-v1/source/ref-open.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY a dark slate open-in-editor/external-link glyph: a thin open square with an arrow leaving its upper-right corner diagonally up-right. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-topics",
+      "path": "icons/reference-v1/source/ref-topics.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY a dark slate topics/library glyph: three thin stacked diamond-shaped layers, separated vertically, no letters. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-more",
+      "path": "icons/reference-v1/source/ref-more.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY exactly three small dark slate circular dots in one horizontal row, equal spacing, no border. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-close",
+      "path": "icons/reference-v1/source/ref-close.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY one small dark slate diagonal X close glyph with rounded ends, equal arms, no circle or surrounding box. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-page",
+      "path": "icons/reference-v1/source/ref-page.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY a dark slate document outline: upright paper page with a folded top-right corner, no text lines or letters. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-link",
+      "path": "icons/reference-v1/source/ref-link.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY a vivid accessible blue #087ee5 chain-link glyph: two interlocking rounded oblong outlines, angled diagonally. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-ready",
+      "path": "icons/reference-v1/source/ref-ready.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY a filled green #0aa12b circular status badge with a centered crisp white checkmark, no border or shadow. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    },
+    {
+      "name": "ref-grip",
+      "path": "icons/reference-v1/source/ref-grip.png",
+      "prompt": "Use case: logo-brand / background-extraction. Asset type: one separate production OpenC Reference UI icon. The input screenshot is a visual reference ONLY; do not reproduce the UI. Regenerate ONLY exactly three tiny dark slate rounded capsules in one horizontal row, the center capsule slightly longer, a subtle drag-handle glyph with no border. Match a restrained modern Windows desktop icon family: uniform clean 2px-equivalent strokes at 24px, rounded ends, dark navy slate #25384c unless blue/green/white is specified. One complete glyph centered in a square canvas, occupying 75% of canvas, generous genuinely transparent RGBA padding. Crisp flat alpha, no background, no button, no frame, no shadows, no photo texture, no speckles, no checkerboard, no additional icons, no labels except the C explicitly requested for the app. Clear at 16-24px. Original CC0 artwork."
+    }
+  ]
+}

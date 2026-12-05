@@ -10,6 +10,25 @@ from unittest.mock import Mock, patch
 
 from verify_sh28_workbench_gui import (gui_startup, post_owned_button,
     read_gui_export, submit_gui_command, fresh_gui_result)
+from verify_sh28_workbench_metrics import owned_lineage
+
+
+class OwnershipTests(unittest.TestCase):
+    def test_includes_live_descendants_and_console_hosts(self):
+        parents={10:1,20:10,30:20,40:10}
+        creation={10:100,20:110,30:120,40:115}
+        self.assertEqual(owned_lineage(10,100,parents,creation.get),creation)
+
+    def test_reused_child_pid_does_not_adopt_older_orphan_or_its_children(self):
+        parents={10:1,20:10,30:20,40:30,50:20}
+        creation={10:100,20:200,30:150,40:250,50:210}
+        self.assertEqual(owned_lineage(10,100,parents,creation.get),{10:100,20:200,50:210})
+
+    def test_reused_root_pid_is_not_the_owned_process(self):
+        self.assertEqual(owned_lineage(10,100,{20:10},{10:200,20:210}.get),{})
+
+    def test_disappearing_process_does_not_adopt_its_descendants(self):
+        self.assertEqual(owned_lineage(10,100,{20:10,30:20},{10:100,30:120}.get),{10:100})
 
 
 class CommandQueue:
@@ -51,16 +70,31 @@ class CommandTests(unittest.TestCase):
         native.message=Mock(side_effect=AssertionError('auxiliary thread need not pump messages'))
         native.text=Mock(side_effect=AssertionError('discovery must not query control contents'))
         class User:
+            def IsWindowVisible(self,hwnd):return True
             def EnumWindows(self,visit,_):
                 visit(17,0);visit(18,0);return True
             def GetClassNameW(self,hwnd,data,size):
                 data.value='IME' if hwnd==17 else 'OpenC.SH28.Workbench.v1';return len(data.value)
             def GetWindowTextW(self,hwnd,data,size):
-                data.value='Default IME' if hwnd==17 else 'OpenC - hello.p';return len(data.value)
+                data.value='Default IME' if hwnd==17 else 'OpenC Editor - hello.p';return len(data.value)
         native.user=User()
         self.assertEqual(native.find(False)[0]['hwnd'],18)
         native.message.assert_not_called();native.text.assert_not_called()
         self.assertEqual(native.owner.record['last_discovery']['caption_method'],'GetWindowTextW')
+
+    def test_discovery_waits_for_hidden_startup_to_be_shown(self):
+        from verify_sh29_gui import Windows
+        native=Windows.__new__(Windows)
+        native.windows=lambda:[{'hwnd':17,'class':'OpenC.SH28.Workbench.v1','title':'OpenC Editor - initialized'},
+                               {'hwnd':18,'class':'OpenC.SH28.Workbench.v1','title':'OpenC reference'}]
+        visible=set()
+        native.user=Mock(IsWindowVisible=lambda window:window in visible)
+        self.assertEqual(native.find(False),[])
+        self.assertEqual(native.find(True),[])
+        visible.add(17)
+        self.assertEqual([row['hwnd'] for row in native.find(False)],[17])
+        visible.add(18)
+        self.assertEqual([row['hwnd'] for row in native.find(True)],[18])
 
     def test_old_sleep_and_status_can_overwrite_a_queued_command(self):
         queue=CommandQueue()

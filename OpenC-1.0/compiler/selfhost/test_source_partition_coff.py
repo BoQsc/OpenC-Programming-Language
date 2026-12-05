@@ -76,7 +76,8 @@ def main() -> int:
             )
             assert exe.is_file()
             version = guarded([str(exe), "--version"], root)
-            assert version["stdout"] == VERSION and version["stderr"] == "", version
+            expected_version = VERSION + "build-sha256: " + sha256(exe) + "\nexecutable: " + str(exe) + "\n"
+            assert version["stdout"] == expected_version and version["stderr"] == "", version
             report["variants"][str(count)] = {
                 "linked_exe_sha256": sha256(exe),
                 "object_count": len(pieces),

@@ -124,10 +124,10 @@
           "virtual_path": "@openc/docs/examples/input/task.p"
         },
         {
-          "decoded_bytes": 1737,
+          "decoded_bytes": 1704,
           "origin": "docs/sh29_examples/input/README.md",
           "relative_path": "README.md",
-          "sha256": "9409516eb1c5bf07d3da4d3d0c46dfffa93e8c3538006d3a7b0fc640eee2ac23",
+          "sha256": "93d7b7042b7bd251b9142c5c73914f1d6f5d7c8941d861e983b95e8966df3235",
           "virtual_path": "@openc/docs/examples/input/README.md"
         }
       ],
@@ -142,7 +142,7 @@
       "source": "task.p",
       "subsystem": "console",
       "target": "windows-x86_64",
-      "title": "Ask for a name in the Program terminal",
+      "title": "Ask for a name in Console",
       "virtual_entry": "@openc/docs/examples/input/task.p"
     },
     {

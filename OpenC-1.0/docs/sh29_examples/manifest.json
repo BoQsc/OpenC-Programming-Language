@@ -54,7 +54,7 @@
     },
     {
       "id": "input",
-      "title": "Ask for a name in the Program terminal",
+      "title": "Ask for a name in Console",
       "source": "task.p",
       "mode": "script",
       "cases": [

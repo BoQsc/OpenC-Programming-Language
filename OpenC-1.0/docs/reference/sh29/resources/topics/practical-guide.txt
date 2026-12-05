@@ -93,8 +93,9 @@ terminal fonts can still affect how characters look.
 Ask the user for a name
 
 Open example.input through Reference, choose Open example, then Run (F5).
-Click the Program terminal, type a name, and press Enter. Do not type your
-answer into the source editor or REPL field. Stop (F8) cancels a waiting run.
+Click Console, type a name, and press Enter. The answer and result stay in
+that same Console. Do not type your answer into the source editor or optional
+Interactive Session field. Stop (F8) cancels a waiting run.
 An empty answer uses stranger. The example keeps its greeting logic at the top
 and its bounded Windows input helper below; system.io does not yet expose a
 standard read_line operation. This example uses the Windows script evaluator,

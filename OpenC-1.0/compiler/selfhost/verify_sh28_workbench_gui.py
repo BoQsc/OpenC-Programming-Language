@@ -436,7 +436,7 @@ def main():
              user.SendMessageW(editor,184,0,0)==0 and not text(window).endswith(" *"),"saved model before mouse New")
         mouse_record={};observations["checks"]["mouse"]=mouse_record
         owned_mouse_click(user,window,new_button,process.pid,wait,mouse_record)
-        wait(lambda:text(editor)=="" and text(window)=="OpenC - " and
+        wait(lambda:text(editor)=="" and text(window).startswith("OpenC Editor - ") and
              user.SendMessageW(editor,184,0,0)==0,"mouse New action")
         mouse_record.update(document_cleared=True,new_document_title=text(window),model_clean=True)
         set_text(command,":open "+str(source));user.PostMessageW(command,256,13,0)

@@ -573,6 +573,12 @@ class Gui:
         self.wait(lambda:self.message(self.controls[207],4875)==index and self.text(self.controls[200])==source,'selected file tab')
 
     def click(self, number):
+        if number in (111,112):
+            assert self.desktop.user.PostMessageW(self.controls[207],123,self.controls[207],-1)
+            self.wait(lambda:any(row['pid']==self.pid and row['class']=='#32768' for row in self.desktop.windows()),'tab file context menu')
+            assert self.desktop.user.PostMessageW(self.window,273,7201 if number==111 else 7202,0)
+            assert self.desktop.user.PostMessageW(self.window,31,0,0)
+            return
         button = self.controls[number]
         assert self.desktop.pid(button) == self.pid
         assert self.desktop.user.PostMessageW(button, 245, 0, 0), ('BM_CLICK failed', number)
@@ -1143,7 +1149,7 @@ def run(executable, output):
         unnamed.wait(lambda:unnamed.text(unnamed.controls[204])=='Showing file in Explorer','unnamed Reveal autosave')
         label=unnamed.text(unnamed.controls[115]);assert label.startswith('File: '),label
         saved=Path(label[len('File: '):]).resolve(strict=True)
-        assert saved.parent==scratch.resolve() and re.fullmatch(r'scratch-[0-9a-f]{32}\.p',saved.name)
+        assert saved.parent==scratch.resolve() and re.fullmatch(r'untitled-[0-9]+-[0-9]+-[0-9]+\.p',saved.name)
         assert saved.read_bytes()==unsaved.encode('utf-8')
         deadline=time.monotonic()+10;selected=None
         while time.monotonic()<deadline:

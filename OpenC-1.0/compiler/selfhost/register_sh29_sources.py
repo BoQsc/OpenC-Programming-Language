@@ -39,7 +39,13 @@ def required_paths(root: Path) -> dict[str, set[str]]:
     patterns = (
         ("compiler_selfhost", "compiler/selfhost/source/sh29*.p"),
         ("compiler_selfhost", "compiler/selfhost/source/sh31*.p"),
+        ("compiler_selfhost", "compiler/selfhost/source/sh32*.p"),
+        ("compiler_selfhost", "compiler/selfhost/source/sh33*.p"),
+        ("compiler_selfhost", "compiler/selfhost/source/sh34*.p"),
         ("tools_python", "compiler/selfhost/*sh31*.py"),
+        ("tools_python", "compiler/selfhost/*sh32*.py"),
+        ("tools_python", "compiler/selfhost/*sh33*.py"),
+        ("tools_python", "compiler/selfhost/*sh34*.py"),
         ("tools_python", "compiler/selfhost/gui_test_desktop.py"),
         ("tools_python", "scripts/generate_workbench_icons.py"),
         ("tools_python", "compiler/selfhost/*sh29*.py"),

@@ -199,6 +199,9 @@ unsafe void sh28_tui_input(ref Sh28Host h, ref Sh28Workbench w, ref Sh28Tui t, u
     if decoded != 0 { sh28_tui_key(h, w, t, decoded, 0, control, shift); }
 }
 unsafe i32 sh28_tui_command() {
+    text source="";if process.argument_count()>1 {source=process.argument(1);}return sh28_tui_start_command(source);
+}
+unsafe i32 sh28_tui_start_command(text source) {
     Sh28Host h = sh28_host();
     Sh28Tui t = Sh28Tui{input = sh28_os(h, 1, 4294967286, 0, 0, 0, 0, 0), output = sh28_os(h, 1, 4294967285, 0, 0, 0, 0, 0),
         input_mode = 0, output_mode = 0, input_cp = 0, output_cp = 0, columns = 80, rows = 24, prompt = 0, high_surrogate = 0,
@@ -215,7 +218,7 @@ unsafe i32 sh28_tui_command() {
     sh28_os(h, 3, t.input, 648, 0, 0, 0, 0); sh28_os(h, 3, t.output, t.output_mode | 4, 0, 0, 0, 0);
     sh28_host_write(h, t.output, "\u{1b}[?1049h\u{1b}[?25l");
     Sh28Workbench w = sh28_workbench(); sh28_status(w, "Ctrl+P commands; Ctrl+R REPL; F1 help");
-    if process.argument_count() > 1 { sh28_workbench_open(h, w, process.argument(1)); }
+    if text.byte_length(source)>0 { sh28_workbench_open(h, w, source); }
     usize revision = 0; ptr byte event = memory.alloc(32);
     while !w.quit {
         if sh28_os(h, 7, t.output, sh28_address(h.scratch), 0, 0, 0, 0) != 0 {

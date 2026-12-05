@@ -163,7 +163,8 @@ class Windows:
 
     def find(self,reader):
         return [row for row in self.windows() if row['class']=='OpenC.SH28.Workbench.v1' and
-            (row['title'].startswith('OpenC reference') if reader else row['title'].startswith('OpenC - '))]
+            self.user.IsWindowVisible(row['hwnd']) and
+            (row['title'].startswith('OpenC reference') if reader else row['title'].startswith('OpenC Editor - '))]
 
     def action(self,window,number):self.post(window,273,number,0)
 
@@ -271,7 +272,8 @@ def verify_window_example(native, target, report):
         record.update(status='PASS',normal_close=True,output=native.text(terminal))
     stop={'start':'Run button','action':button(107)};result['stop']=stop
     window=native.wait(lambda:visible_example_window(native),'visible window before Stop')
-    stop['window']=window;stop['action_stop']=button(109)
+    native.wait(lambda:native.text(native.control(target,107))=='Stop (F8)','combined Stop state')
+    stop['window']=window;stop['action_stop']=button(107)
     native.wait(lambda:native.text(status)=='Stopped' and not native.user.IsWindow(window['hwnd']),'Stop closes example window')
     assert visible_example_window(native) is None and native.text(editor)==original
     stop.update(status='PASS',window_closed=True,editor_preserved=True)
@@ -295,7 +297,8 @@ def verify_input_example(native, target, report):
     native.action(target,107)
     native.wait(lambda:native.text(status).startswith('Running your code') and
                 'What is your name?' in native.text(terminal),'waiting input before Stop',timeout=30)
-    native.action(target,109)
+    native.wait(lambda:native.text(native.control(target,107))=='Stop (F8)','combined Stop state')
+    native.action(target,107)
     native.wait(lambda:native.text(status)=='Stopped','Stop cancels waiting input')
     assert native.text(editor)==original
     result.update(status='PASS',stop_while_waiting=True,source_preserved=True)
@@ -338,10 +341,10 @@ def verify_reader(executable,cwd,environment,output,index,resources,examples):
             native.wait(lambda:native.text(page)==alias_page,'alias retains full canonical GUI page')
             byte_prefix=resources[alias[2]][:alias.offset].decode('utf-8')
             byte_section=resources[alias[2]][alias.offset:alias.offset+alias.length].decode('utf-8')
-            first=len(byte_prefix.replace('\n','\r\n').encode('utf-16-le'))//2
-            last=first+len(byte_section.replace('\n','\r\n').encode('utf-16-le'))//2
-            # Standard EDIT supports EM_GETSEL with marshalled DWORD pointers;
-            # EM_EXGETSEL is RichEdit-only, so use the standard message here.
+            page_class=C.create_unicode_buffer(128);native.user.GetClassNameW(page,page_class,len(page_class))
+            rich=page_class.value.upper().startswith('RICHEDIT')
+            first=len((byte_prefix if rich else byte_prefix.replace('\n','\r\n')).encode('utf-16-le'))//2
+            last=first+len((byte_section if rich else byte_section.replace('\n','\r\n')).encode('utf-16-le'))//2
             begin=W.DWORD();end=W.DWORD()
             native.message(page,176,C.addressof(begin),C.addressof(end))
             native.wait(lambda:(native.message(page,176,C.addressof(begin),C.addressof(end)) is not None) and

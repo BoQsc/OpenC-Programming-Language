@@ -86,7 +86,7 @@ def main():
     si=C.create_string_buffer(112);pi=C.create_string_buffer(24)
     struct.pack_into("<I",si,0,112);struct.pack_into("<I",si,60,0x100)
     struct.pack_into("<Q",si,104,C.addressof(attrs))
-    launch=[str(exe),"tui"]+([str(source)] if args.source_argument else [])
+    launch=[str(exe),"edit","--tui"]+([str(source)] if args.source_argument else [])
     if args.plain_repl:
         if not args.probe_executable:p.error("--plain-repl requires --probe-executable")
         launch=[str(args.probe_executable.resolve()),"--repl-codepage-probe",str(exe)]

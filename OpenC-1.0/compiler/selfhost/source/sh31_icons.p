@@ -1,7 +1,7 @@
 import system.memory;
 import system.text;
 
-struct Sh31Icon { usize bitmap; usize dc; usize previous; ptr byte pixels; }
+struct Sh31Icon { usize bitmap; usize dc; usize previous; ptr byte pixels;ptr byte palettes; }
 unsafe usize sh31_hex(text value,usize offset) {
     usize digit=sh28_byte(value,offset);if digit>=97 {return digit-87;}return digit-48;
 }
@@ -27,6 +27,8 @@ unsafe bool sh31_icons_init(ref Sh28Host host,ref Sh31Design design) {
         ptr byte pixels=sh28_pointer(memory.load_usize(output));icon.pixels=pixels;memory.free(info);memory.free(output);
         if icon.bitmap==0 || pixels==null {return false;}
         if !sh31_icon_unpack(sh31_icon_data(index),pixels) {return false;}
+        icon.palettes=memory.alloc(18432);if icon.palettes==null {return false;}sh28_workbench_copy(icon.palettes,pixels,9216);sh28_workbench_copy(icon.palettes+9216,pixels,9216);
+        if sh31_icon_name(index)!="app" {usize at=0;while at<9216 {ptr byte pixel=icon.palettes+9216+at;usize alpha=cast(usize,cast(u8,*(pixel+3)));if alpha>0 && cast(usize,cast(u8,*pixel))*2<alpha && cast(usize,cast(u8,*(pixel+1)))*2<alpha && cast(usize,cast(u8,*(pixel+2)))*2<alpha {*(pixel)=cast(byte,240*alpha/255);*(pixel+1)=cast(byte,232*alpha/255);*(pixel+2)=cast(byte,227*alpha/255);}at=at+4;}}
         icon.dc=sh28_os(host,134,0,0,0,0,0,0);if icon.dc==0 {return false;}
         icon.previous=sh28_os(host,116,icon.dc,icon.bitmap,0,0,0,0);index=index+1;
     }return true;
@@ -38,11 +40,14 @@ unsafe void sh31_icon_draw(ref Sh28Host host,ref Sh31Design design,usize dc,text
     if width>height {target_height=size*height/width;}else {target_width=size*width/height;}
     sh28_os12(host,137,dc,left+(size-target_width)/2,top+(size-target_height)/2,target_width,target_height,icon.dc,sh31_icon_bound(index,0),sh31_icon_bound(index,1),width,height,33488896,0);
 }
+unsafe void sh31_icons_theme(ref Sh31Design design) {
+    usize index=0;while index<sh31_icon_count() {ref Sh31Icon icon=*reinterpret(ptr Sh31Icon,design.icons+index*size_of(Sh31Icon));if icon.pixels!=null && icon.palettes!=null {usize offset=0;if design.night {offset=9216;}sh28_workbench_copy(icon.pixels,icon.palettes+offset,9216);}index=index+1;}
+}
 unsafe void sh31_icons_free(ref Sh28Host host,ref Sh31Design design) {
     if design.icons==null {return;}usize index=0;
     while index<sh31_icon_count() {
         ref Sh31Icon icon=*reinterpret(ptr Sh31Icon,design.icons+index*size_of(Sh31Icon));
         if icon.dc!=0 {if icon.previous!=0 {sh28_os(host,116,icon.dc,icon.previous,0,0,0,0);}sh28_os(host,136,icon.dc,0,0,0,0,0);}
-        if icon.bitmap!=0 {sh28_os(host,61,icon.bitmap,0,0,0,0,0);}index=index+1;
+        if icon.bitmap!=0 {sh28_os(host,61,icon.bitmap,0,0,0,0,0);}if icon.palettes!=null {memory.free(icon.palettes);}index=index+1;
     }memory.free(design.icons);design.icons=null;
 }

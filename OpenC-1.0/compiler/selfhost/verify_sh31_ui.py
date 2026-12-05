@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import shutil
 import struct
+import subprocess
 import time
 
 from gui_test_desktop import GuiDesktop
@@ -39,6 +40,25 @@ def rich_font_pixels(native, editor, dpi):
     finally:
         assert kernel.VirtualFreeEx(process, remote, 0, 0x8000)
         kernel.CloseHandle(process)
+
+
+def rich_zoom(native, editor):
+    kernel = native.owner.kernel
+    kernel.VirtualAllocEx.argtypes = [wintypes.HANDLE, ctypes.c_void_p, ctypes.c_size_t, wintypes.DWORD, wintypes.DWORD]
+    kernel.VirtualAllocEx.restype = ctypes.c_void_p
+    kernel.VirtualFreeEx.argtypes = [wintypes.HANDLE, ctypes.c_void_p, ctypes.c_size_t, wintypes.DWORD]
+    kernel.ReadProcessMemory.argtypes = [wintypes.HANDLE, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.POINTER(ctypes.c_size_t)]
+    assert native.owns(editor)
+    remote = kernel.VirtualAllocEx(native.owner.handle, None, 4096, 0x3000, 4)
+    assert remote
+    try:
+        assert native.message(editor, 1248, remote, remote + 4)
+        result = ctypes.create_string_buffer(8)
+        transferred = ctypes.c_size_t()
+        assert kernel.ReadProcessMemory(native.owner.handle, remote, result, 8, ctypes.byref(transferred)) and transferred.value == 8
+        return struct.unpack('<ii', result)
+    finally:
+        assert kernel.VirtualFreeEx(native.owner.handle, remote, 0, 0x8000)
 
 
 def tab_rectangle(native, tabs, index):
@@ -121,8 +141,8 @@ def verify_chrome(native, window, path, report, density):
     search = rectangle(211)
     status = rectangle(204)
     icon = rectangle(228)
-    integration = rectangle(111)
-    stop = rectangle(109)
+    integration = rectangle(113)
+    run = rectangle(107)
     details = rectangle(223)
     guide = rectangle(206)
     client_left, client_top = origin.x - outer.left, origin.y - outer.top
@@ -132,7 +152,7 @@ def verify_chrome(native, window, path, report, density):
         'integration-divider': (client_left + 4, rectangle(207)[1] - 1),
         'integration-divider-under-actions': ((integration[0] + integration[2]) // 2, rectangle(207)[1] - 1),
         'integration-section-divider': (integration[2] - 1, (integration[1] + integration[3]) // 2),
-        'toolbar-section-divider': (stop[2] + 2 * dpi // 96, (stop[1] + stop[3]) // 2),
+        'toolbar-section-divider': (run[2] + 2 * dpi // 96, (run[1] + run[3]) // 2),
         'project-left': (client_left, (editor[1] + editor[3]) // 2),
         'project-right': (gutter[0] - stroke - 6 * dpi // 96 - 1, (editor[1] + editor[3]) // 2),
         'project-header-divider': (client_left + 4, editor[1] - stroke * 2),
@@ -204,6 +224,14 @@ def verify(executable, output):
             status = native.control(window, 204)
             tabs = native.control(window, 207)
             native.wait(lambda: native.text(status) == 'Opened', 'initial source')
+            digest = hashlib.sha256(copied.read_bytes()).hexdigest()
+            identity = subprocess.run([str(copied), '--version'], capture_output=True, text=True, timeout=15, check=True).stdout
+            assert 'build-sha256: ' + digest in identity, identity
+            assert 'executable: ' + str(copied) in identity, identity
+            build_label = '/ build ' + digest[:12] + ']'
+            assert build_label in native.text(window), native.text(window)
+            report['build_identity'] = {'sha256': digest, 'title': native.text(window), 'cli': identity}
+            report['checks'].append('copied-alone GUI title and CLI identify exact executable SHA-256 and path')
             assert native.text(editor) == body
             native.user.MoveWindow.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.BOOL]
             assert native.user.MoveWindow(window, 0, 0, 1400, 1000, True)
@@ -240,6 +268,7 @@ def verify(executable, output):
                 native.wait(lambda: any(row['class'] == '#32768' for row in native.windows()), 'Settings popup')
                 for key in [40] * down_count + [13]:
                     native.post(window, 256, key)
+                native.wait(lambda: not any(row['class'] == '#32768' for row in native.windows()), 'Settings choice completed')
 
             dpi = native.user.GetDpiForWindow(window)
             assert font_pixels(203) == 13 * dpi // 96
@@ -249,17 +278,24 @@ def verify(executable, output):
             report['checks'].append('Compact is the default: DPI-scaled 13 px chrome, 14 px editor, 40/30/30 rows')
 
             assert not native.user.GetDlgItem(window,114), 'Default Apps button was not removed'
-            for control in (107, 109, 102, 101, 100, 106, 108, 111, 112, 113, 116,
-                            211, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 227, 228):
+            assert not native.user.IsWindowVisible(native.control(window, 109)), 'separate Stop control must stay hidden'
+            assert not native.user.IsWindowVisible(native.control(window, 211)), 'Find input starts inactive'
+            assert all(not native.user.IsWindowVisible(native.control(window, control)) for control in (111, 112)), 'file location actions belong to the tab menu'
+            for control in (107, 102, 101, 100, 106, 108, 113, 116,
+                            214, 215, 216, 219, 220, 221, 222, 223, 224, 225, 227, 228):
                 assert native.user.IsWindowVisible(native.control(window, control)), control
                 rectangle = bounds(control)
                 assert rectangle[2] > rectangle[0] and rectangle[3] > rectangle[1], (control, rectangle)
             assert native.tab_items(tabs) == ['window.p']
+            assert native.text(native.control(window,108))=='Tools'
+            assert native.text(native.control(window,216))=='Console'
+            assert all(not native.user.IsWindowVisible(native.control(window,control)) for control in (217,218,229))
             report['checks'].append('copied-alone embedded shell, icons, controls, horizontal tabs and Unicode source')
 
             native.action(window, 107)
             native.wait(lambda: native.text(status) == 'Run finished successfully', 'native build and Run', timeout=30)
             native.wait(lambda: 'DESIGN-V1-RUN' in native.text(terminal), 'program output')
+            assert build_label in native.text(window)
             assert first.read_text(encoding='utf-8') == body
             report['checks'].append('Run compiles and executes; source remains plain UTF-8')
             desktop.capture(native, window, output / 'design-v1.png')
@@ -323,7 +359,7 @@ def verify(executable, output):
             native.wait(lambda: not native.text(terminal).strip(), 'clear selected view')
             native.action(window, 216)
             native.wait(lambda: 'DESIGN-V1-RUN' in native.text(terminal), 'other view unaffected by Clear')
-            report['checks'].append('Output, REPL and Program are distinct; evaluation, echo and scoped Clear work')
+            report['checks'].append('Console and optional Interactive Session retain independent transcripts; evaluation, echo and scoped Clear work')
 
             native.action(window, 226)
             native.wait(lambda: not native.user.IsWindowVisible(native.control(window, 226)), 'Find hint focuses real input')
@@ -350,6 +386,33 @@ def verify(executable, output):
             native.wait(lambda: font_pixels(200) == 18 * dpi // 96, 'independent editor font applied')
             assert font_pixels(203) == 13 * dpi // 96
             report['checks'].append('real Settings menu changes and persists editor font')
+            unzoomed = rich_zoom(native, editor)
+            selected = native.message(editor, 176)
+            modified = native.message(editor, 184)
+            undo_available = native.message(editor, 198)
+            from verify_sh31_night import settings as night_setting
+            font_resets = []
+            for night in (False, True):
+                if night:
+                    assert not night_setting(native, window, True)
+                for ordinal, logical in enumerate((12, 14, 16, 18, 20), 1):
+                    choose_setting(ordinal)
+                    native.wait(lambda: font_pixels(200) == logical * dpi // 96, 'configured font size applied')
+                    for numerator, denominator in ((2, 1), (1, 2), (3, 2)):
+                        assert native.message(editor, 1249, numerator, denominator)
+                        assert rich_zoom(native, editor) == (numerator, denominator)
+                        choose_setting(ordinal)
+                        native.wait(lambda: rich_zoom(native, editor) == unzoomed, 'same selected font resets editor zoom')
+                        assert font_pixels(200) == logical * dpi // 96 and font_pixels(203) == 13 * dpi // 96
+                        assert native.text(editor) == body and native.message(editor, 176) == selected
+                        assert native.message(editor, 184) == modified and native.message(editor, 198) == undo_available
+                        font_resets.append({'night': night, 'size': logical, 'zoom_before_reset': [numerator, denominator], 'reset_ratio': unzoomed})
+                if night:
+                    assert night_setting(native, window, True)
+            choose_setting(4)
+            native.wait(lambda: font_pixels(200) == 18 * dpi // 96, 'persisted test font restored')
+            report['font_reapply'] = font_resets
+            report['checks'].append('selecting the already checked font size resets temporary zoom without changing source, selection or undo availability')
 
             tree = native.control(window, 203)
             loaded = tree_items(native, tree)
@@ -386,14 +449,72 @@ def verify(executable, output):
             assert any(path.read_text(encoding='utf-8') == script for path in scratch)
             report['checks'].append('New, Unicode scripting, random autosave and Run need no file dialog')
 
-            rectangle = tab_rectangle(native, tabs, 0)
-            native.post(tabs, 514, 0, (((rectangle[1] + rectangle[3]) // 2) << 16) | (rectangle[2] - 3))
+            def close_inactive(index, release_outside=False, cancel=False):
+                selected = native.message(tabs, 4875)
+                unchanged = native.text(editor)
+                rectangle = tab_rectangle(native, tabs, index)
+                close_point = (((rectangle[1] + rectangle[3]) // 2) << 16) | (rectangle[2] - 3)
+                native.post(tabs, 513, 1, close_point)
+                time.sleep(.12)
+                assert native.message(tabs, 4875) == selected and native.text(editor) == unchanged, 'pressing an inactive close must not activate its tab'
+                if cancel:
+                    native.message(tabs, 31)
+                native.post(tabs, 514, 0, 0 if release_outside else close_point)
+
+            close_inactive(0, release_outside=True)
+            time.sleep(.12)
+            assert native.message(tabs, 4868) == 2 and native.text(editor) == script
+            close_inactive(0, cancel=True)
+            time.sleep(.12)
+            assert native.message(tabs, 4868) == 2 and native.text(editor) == script
+            close_inactive(0)
             native.wait(lambda: native.message(tabs, 4868) == 1 and native.text(editor) == script, 'smaller inactive close target')
-            report['checks'].append('compact inactive close hit region closes the intended tab without losing the active document')
+            report['checks'].append('one full mouse down/up closes an inactive tab; release outside and canceled capture do not close it')
+
+            for label, opened in (('first', first), ('second', second)):
+                with desktop.process([copied, '--open', opened], product, environment, output / ('close-' + label)) as launcher:
+                    assert launcher.wait(10) == 0
+                native.wait(lambda: native.text(editor) == (body if opened == first else second_body), 'open ' + label + ' close fixture')
+            assert native.message(tabs, 4868) == 3
+            native.message(editor, 177, 2, 8)
+            selection = native.message(editor, 176)
+            close_inactive(0)
+            native.wait(lambda: native.message(tabs, 4868) == 2 and native.message(tabs, 4875) == 1, 'nonadjacent left tab closes without activating its neighbor')
+            assert native.text(editor) == second_body and native.message(editor, 176) == selection
+            rectangle = tab_rectangle(native, tabs, 0)
+            body_point = (((rectangle[1] + rectangle[3]) // 2) << 16) | (rectangle[0] + 8)
+            native.post(tabs, 513, 1, body_point)
+            native.post(tabs, 514, 0, body_point)
+            native.wait(lambda: native.text(editor) == body and native.message(tabs, 4875) == 0, 'tab body still selects normally')
+            close_inactive(1)
+            native.wait(lambda: native.message(tabs, 4868) == 1 and native.text(editor) == body, 'right inactive tab closes in one click')
+            report['checks'].append('left, right and nonadjacent inactive closes preserve active document and selection; body clicks still select')
+
+            with desktop.process([copied, '--open', second], product, environment, output / 'close-dirty') as launcher:
+                assert launcher.wait(10) == 0
+            native.wait(lambda: native.text(editor) == second_body, 'dirty close fixture')
+            dirty_body = second_body + 'io.println("unsaved close regression");\n'
+            native.set_text(editor, dirty_body)
+            native.message(editor, 185, 1)
+            native.wait(lambda: native.text(window).endswith(' *'), 'dirty close source captured')
+            rectangle = tab_rectangle(native, tabs, 0)
+            body_point = (((rectangle[1] + rectangle[3]) // 2) << 16) | (rectangle[0] + 8)
+            native.post(tabs, 513, 1, body_point)
+            native.post(tabs, 514, 0, body_point)
+            native.wait(lambda: native.text(editor) == body, 'leave unsaved tab inactive')
+            for answer in (2, 7):
+                close_inactive(1)
+                dialog = native.wait(lambda: next((row['hwnd'] for row in native.windows() if row['class'] == '#32770' and native.user.IsWindowVisible(row['hwnd'])), None), 'unsaved tab confirmation', allow_dialog=True)
+                native.action(dialog, answer)
+                native.wait(lambda: native.text(editor) == body and native.message(tabs, 4875) == 0, 'active tab restored after dirty close', allow_dialog=True)
+                expected_count = 2 if answer == 2 else 1
+                native.wait(lambda: native.message(tabs, 4868) == expected_count, 'Cancel keeps tab; Discard closes it')
+            assert second.read_text(encoding='utf-8') == second_body
+            report['checks'].append('inactive unsaved close respects Cancel and Discard without changing the prior active tab or disk source')
 
             assert native.user.MoveWindow(window, 0, 0, 680, 520, True)
             time.sleep(.15)
-            panel_rectangles = [bounds(control) for control in (216, 217, 218, 219, 220)]
+            panel_rectangles = [bounds(control) for control in (216, 217, 218, 229, 219, 220) if native.user.IsWindowVisible(native.control(window,control))]
             assert all(left[2] <= right[0] for left, right in zip(panel_rectangles, panel_rectangles[1:])), panel_rectangles
             desktop.capture(native, window, output / 'narrow.png')
             verify_chrome(native, window, output / 'narrow.png', report, 'compact')

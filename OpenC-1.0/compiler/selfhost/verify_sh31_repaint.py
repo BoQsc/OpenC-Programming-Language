@@ -93,7 +93,8 @@ def verify(executable, output, baseline=False):
                 native.action(window, 107)
                 native.wait(lambda: native.text(status).startswith('Program terminal active'), 'running program ' + str(attempt), timeout=15)
                 time.sleep(.04)
-                native.action(window, 109)
+                native.wait(lambda: native.text(native.control(window, 107)) == 'Stop (F8)', 'combined Stop state')
+                native.action(window, 107)
                 native.wait(lambda: native.text(status) == 'Stopped', 'stopped program ' + str(attempt))
             phase[0] = 'resize'
             for attempt in range(40):
@@ -111,7 +112,7 @@ def verify(executable, output, baseline=False):
             assert all(row['run_valid'] > 20 and row['terminal_valid'] > 20 for row in report['phases'].values()), report['phases']
             if not baseline:
                 assert report['style'] & 0x02000000, 'parent must clip child surfaces'
-                assert report['extended_style'] & 0x02000000, 'parent must buffer descendant painting'
+                assert not report['extended_style'] & 0x02000000, 'global descendant compositing must not delay native scrollbar tracking'
                 assert all(row['run_changed'] == 0 for row in report['phases'].values()), report['phases']
                 assert all(report['phases'][name]['terminal_changed'] == 0 for name in ('idle', 'run-stop', 'settled')), report['phases']
             report['status'] = 'OBSERVED' if baseline else 'PASS'

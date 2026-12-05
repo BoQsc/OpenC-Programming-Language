@@ -57,12 +57,12 @@ unsafe void sh31_tree_images(ref Sh28Host host,ref Sh28Gui gui) {
         if bitmap!=0 && dc!=0 {ptr byte pixels=sh28_pointer(memory.load_usize(output));sh28_workbench_zero(pixels,size*size*4);text name="file";if index==0 {name="project";}if index==2 {name="code";}
             usize icon_index=sh31_icon_find(name);ref Sh31Icon icon=*reinterpret(ptr Sh31Icon,design.icons+icon_index*size_of(Sh31Icon));usize left=sh31_icon_bound(icon_index,0);usize top=sh31_icon_bound(icon_index,1);usize width=sh31_icon_bound(icon_index,2);usize height=sh31_icon_bound(icon_index,3);
             usize row=0;while row<size {usize column=0;while column<size {ptr byte source=icon.pixels+((top+row*height/size)*48+left+column*width/size)*4;ptr byte target=pixels+(row*size+column)*4;usize alpha=cast(usize,cast(u8,*(source+3)));
-                if alpha<16 {sh28_u32(target,0,16711935);}else {usize channel=0;while channel<3 {*(target+channel)=cast(byte,cast(usize,cast(u8,*(source+channel)))+255-alpha);channel=channel+1;}*(target+3)=cast(byte,255);}column=column+1;}row=row+1;}
+                if alpha<16 {sh28_u32(target,0,16711935);}else {usize background=sh31_tone(design,16777215);usize channel=0;while channel<3 {usize shade=(background>>(channel*8))&255;*(target+channel)=cast(byte,cast(usize,cast(u8,*(source+channel)))+shade*(255-alpha)/255);channel=channel+1;}*(target+3)=cast(byte,255);}column=column+1;}row=row+1;}
             sh28_os(host,181,images,bitmap,16711935,0,0,0);}
         if dc!=0 {sh28_os(host,136,dc,0,0,0,0,0);}if bitmap!=0 {sh28_os(host,61,bitmap,0,0,0,0,0);}memory.free(output);memory.free(info);index=index+1;
     }
     sh28_os(host,34,gui.browser,4361,0,images,0,0);if design.image_list!=0 {sh28_os(host,165,design.image_list,0,0,0,0,0);}design.image_list=images;
-    sh28_os(host,34,gui.browser,4381,0,16777215,0,0);sh28_os(host,34,gui.browser,4382,0,sh28_rgb_windows(1515561),0,0);sh28_os(host,34,gui.browser,4379,sh31_density_value(design,22,26)*gui.dpi/96,0,0,0);
+    sh28_os(host,34,gui.browser,4381,0,sh28_rgb_windows(sh31_tone(design,16777215)),0,0);sh28_os(host,34,gui.browser,4382,0,sh28_rgb_windows(sh31_tone(design,1515561)),0,0);sh28_os(host,34,gui.browser,4379,sh31_density_value(design,22,26)*gui.dpi/96,0,0,0);
 }
 unsafe void sh31_tree_tick(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);usize index=design.pending_tree;design.pending_tree=~cast(usize,0);

@@ -6689,18 +6689,18 @@
       "virtual_path": "@openc/docs/topics/example.hello.txt"
     },
     {
-      "decoded_bytes": 4030,
+      "decoded_bytes": 3975,
       "id": "example.input",
       "kind": "example",
       "origins": [
         {
           "anchor": "",
           "path": "docs/sh29_examples/input/README.md",
-          "sha256": "9409516eb1c5bf07d3da4d3d0c46dfffa93e8c3538006d3a7b0fc640eee2ac23"
+          "sha256": "93d7b7042b7bd251b9142c5c73914f1d6f5d7c8941d861e983b95e8966df3235"
         }
       ],
-      "sha256": "7cccb3b9157e75c703636eb3c6797fcfbeab9a2f15e230f0daccb9007684a44d",
-      "title": "Ask for a name in the Program terminal",
+      "sha256": "42ffa6ac7b6aef1190e9a67dc8870e35f6f5ac5a1e10d5e299f64964d2a5c503",
+      "title": "Ask for a name in Console",
       "virtual_path": "@openc/docs/topics/example.input.txt"
     },
     {
@@ -6839,17 +6839,17 @@
       "virtual_path": "@openc/docs/topics/native.txt"
     },
     {
-      "decoded_bytes": 35172,
+      "decoded_bytes": 35232,
       "id": "practical-guide",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/PRACTICAL_GUIDE.md",
-          "sha256": "2a715aa0aa282a8795e877a8599a74744dcc3a55ae86d34d408ea614271d506f"
+          "sha256": "039170d8f752c5bc56216677b22ac0b5af113757a00de23d1933697248c2f98a"
         }
       ],
-      "sha256": "64ca258a15eec58ea82955b0bff481573f9f277db09637c2da1349c44b5d6580",
+      "sha256": "c679ea7f04e7c9dff892068ee03ec9026c732646d9862dad2342ff8938bf2e79",
       "title": "Practical guide",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
@@ -6899,17 +6899,17 @@
       "virtual_path": "@openc/docs/topics/security.txt"
     },
     {
-      "decoded_bytes": 43784,
+      "decoded_bytes": 45272,
       "id": "tooling",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/reference/TOOL_REFERENCE.md",
-          "sha256": "e7dc47746e7adbcb254d3bc7f976d560fcfc343574550c8da1b73964865193bd"
+          "sha256": "49d2efe02fe790434c02147a4648538664cdfefd89b0af9135b8030e2d334d85"
         }
       ],
-      "sha256": "794c6a4cbb8c68a852b28ce951854f1e0d8516ae84e0602172f84f19e6707d54",
+      "sha256": "fa0a849870b4cc164b6ff21d7cfa3fe5bd1607389882e393dda48c04b44e2bc1",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },
@@ -6944,17 +6944,17 @@
       "virtual_path": "@openc/docs/topics/windows-modules.txt"
     },
     {
-      "decoded_bytes": 16125,
+      "decoded_bytes": 21077,
       "id": "workbench",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/WORKBENCH.md",
-          "sha256": "f1f67aaf73179971b773533202d12c7c44871495eab8bb40d493eaae78e9e600"
+          "sha256": "d485597331b2f48c757fbb8abeaf6e86cab50cd27e4763b4c4bcecead1f57920"
         }
       ],
-      "sha256": "ef4b8c1a66d2ea8a4c31d0d4e86bf7ec4527ff519dac42afb8b60df645f78bb3",
+      "sha256": "ccd046f848910a96324df525add0fc688ff75af5ba768e23ec1ac2a3dada14d7",
       "title": "Workbench reference",
       "virtual_path": "@openc/docs/topics/workbench.txt"
     }

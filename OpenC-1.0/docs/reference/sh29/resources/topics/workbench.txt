@@ -70,31 +70,83 @@ are embedded in the single executable; no icon folder, WebView or UI runtime
 needs to be installed. The historical Classic UI is preserved separately in
 history/classic-ui-v1/, not maintained as a second editor implementation.
 
-The primary toolbar provides Run, Stop, Save, Open, New, Build and Evaluate.
+The primary toolbar provides one Run/Stop button, Save, Open, New, Build and Tools.
+There is no whole-document Evaluate button. Tools opens the optional Interactive
+Session; F6 or Ctrl+R opens it without executing the current document.
+The Run button becomes Stop while a build, evaluator or program is active, then
+returns to Run on completion or cancellation. F8 remains the Stop shortcut.
+The window title explicitly identifies the application as OpenC Editor.
+Hover over any button for an explanation and its available keyboard shortcuts.
+Tooltips cover icon-only controls, pane dividers, tab closing and the separate
+reference window. Run/Stop and .p-association hints follow the current action.
+Settings > Night mode is a checked toggle for a dark editor, project tree,
+tabs, toolbars, search, REPL input and status bar, with brighter syntax colors
+and icons. It applies immediately without changing the source, selection or
+pane sizes, and is remembered in the per-user workbench-v1.ini file.
+Editor, output and Project scrollbars, their corner junctions, selected Project
+rows and flat tab borders also use explicit dark colors, even when Windows is
+in light mode. Scrollbars support thumb dragging, arrow/track clicks, held-arrow
+repeat and arrow/Page/Home/End keys. Turn Night mode off to restore the native
+light scrollbars. Console and Interactive Session retain their ANSI colors.
+Native menus, file dialogs and the separate reference
+reader use Windows' own appearance; a dark editor title bar is requested where
+the Windows version and system theme support it. Long visible lines are colored
+across the viewport; text outside the highlighted region remains readable.
+The title bar shows the version and build followed by the first 12 hexadecimal
+digits of the running executable's SHA-256. Settings > Copy build information
+copies the complete hash and executable path for bug reports. openc --version
+prints the same full identity. This identifies the actual binary, not just its
+filename or a release number; older builds without this label are not this update.
+Restart an already-open editor after replacing a downloaded executable.
 The small arrows on Save/Open/New expose Save As, Open folder and starter-code
 menus. Undo/Redo remain available with Ctrl+Z/Ctrl+Y. Find (Ctrl+F or F3) is an
-inline field: type a query and press Enter; Escape returns to the editor.
+inline field: activate Find or Ctrl+F, type a query and press Enter. Clicking
+elsewhere or Escape hides the input and restores the Find button without losing
+the query. The text input cannot receive clicks while inactive; activate Find
+again to edit the retained query.
+Right-click the source editor, press the Menu key or Shift+F10 for Undo/Redo,
+Cut/Copy/Paste/Delete, Select All, Find, Run/Stop and Build. Unavailable editing
+actions are disabled. Ctrl+Enter in the source editor also builds and runs;
+Enter in Program remains program input, not a Run shortcut.
 
-Project is an expandable directory tree. Selecting a source opens a tab, never
+Project is an expandable directory tree. Drag its right-hand divider horizontally
+to resize it; the pointer changes to a left/right resize cursor. The divider
+extends alongside the Project header and tree, and its width persists on restart.
+Selecting a source opens a tab, never
 executes it. The Project menu opens a folder, refreshes the tree or moves to its
 parent. The tree is bounded to 2,048 loaded entries per root. The current file's
-full path remains available through Copy Path and the location breadcrumb.
+full path remains available through the tab's right-click Copy Path action and
+the location breadcrumb. Show in Explorer and Copy Path live in tab context
+menus rather than the toolbar; right-clicking an inactive tab targets that file
+without replacing the active editor contents.
 
 The plain-text editor adds syntax colors and a line-number gutter. Saved files
 remain UTF-8 source, never rich text. The status bar shows the current operation,
 a separator and contextual guidance, plus line/column and UTF-8 indicators.
 Tabs keep independent text, selection, scroll position and undo history.
 Tab close glyphs are deliberately small, with larger unchanged click targets.
+An inactive tab closes with one click on its X without first selecting it or
+changing the current document. Releasing outside the X cancels the gesture.
+Unsaved changes still require Save, Discard or Cancel; Cancel keeps the tab.
 Precision touchpad deltas accumulate in both directions instead of being
 dropped or treated as full pages. Editor coloring is cached ahead of the visible
 region and deferred during scrolling/scrollbar capture so it does not fight navigation.
 
-Output retains compiler and run output. REPL retains its own evaluation input
-and results, with a command field shown only in that view. Program is the live
-interactive terminal. Run switches there while a child needs input, then returns
-to Output on completion unless another view was selected. F2 selects Program or
-returns to the editor. Clear affects only the selected view; Copy copies that
-view's text. A running program still belongs to the source from which it began.
+Console is the single default view for compiler diagnostics and program output.
+While a program is running, type its answers in that same Console; after it exits,
+the result stays there. Idle Console is read-only. F2 focuses Console or returns
+to the source editor. There is no separate Output/Program tab choice.
+
+Tools > Interactive Session (Ctrl+R or F6) opens an optional persistent evaluation
+view with a field explicitly labelled OpenC code. Entering code here evaluates a
+cell, not input to the running program. Right-click a source selection and choose
+Evaluate selection in Interactive Session to evaluate only that selection.
+Run always starts fresh and never borrows the session's variables.
+Clear removes only the visible transcript; Reset Session discards variables and
+declarations without changing Console or source. Close Session hides the optional
+view, retaining its state until reset or a source/project context change.
+Copy copies the visible view's text. A running program still belongs to the
+source from which it began. Run/Stop cancels an active program or evaluation.
 
 Drag either pane divider to resize. Focused dividers accept arrow keys. Settings
 offers Compact (default) and Comfortable UI density, independent editor
@@ -117,18 +169,21 @@ are documented in docs/WORKBENCH_DESIGN_V1.md and icons/README.md.
 
 Start writing immediately
 
-Double-click openc.exe, type the following in the editor, and click Run
+Run openc edit, type the following in the editor, and click Run
 (F5):
 
 
 io.println("Hello, world!")
 
 
-The graphical workbench opens directly. Run saves an unnamed document to a
-unique scratch-<random>.p file in %LOCALAPPDATA%\OpenC\Scratch without a
+Each New document receives a stable untitled-<tab number>-<integer>-<integer>.p
+name immediately. Run saves it in %LOCALAPPDATA%\OpenC\Scratch without a
 filename prompt, then shows output or errors below the editor. Each Run starts
-a fresh program. Repeated runs update the same scratch file; a new document
-gets a new file. Scratch files remain after closing the workbench. Save As
+a fresh program. Repeated runs update the same untitled file; a new document
+gets a new name. The tab name, on-disk basename and Copy Path result stay
+consistent; obtaining a location does not rename it to scratch-.... The internal
+Scratch recovery folder is retained for compatibility, and existing files are
+not renamed. Untitled files remain after closing the workbench. Save As
 (Ctrl+Shift+S) lets you choose a permanent location and name.
 
 The bottom status bar shows the current operation on the left, followed by a
@@ -142,10 +197,12 @@ build-and-run path instead. The script CLI command keeps its usual syntax.
 
 Windows files and Explorer
 
-Show in Explorer opens the containing folder with the current source file
+Right-click a file tab for Show in Explorer and Copy Path. These actions
+apply to the clicked tab, including an inactive one, without activating it.
+Show in Explorer opens the containing folder with that source file
 selected. Clicking the displayed file location does the same. For an untitled
 document, OpenC first creates its automatic recovery file without a filename
-prompt. Revealing an existing file preserves any unsaved edits in the editor;
+prompt, retaining the untitled basename already shown in the tab. Revealing an existing file preserves any unsaved edits in the editor;
 it does not write those edits over the disk file. Copy Path copies the full
 location for use in other applications. The graphical shortcuts are
 Ctrl+Shift+E for Show in Explorer and Ctrl+Shift+C for Copy Path.
@@ -207,8 +264,9 @@ the last tab leaves an empty untitled tab. Save and Save As apply to the active
 tab; choosing a file already open in another tab is refused to protect that
 document. A failed open leaves the existing tabs intact.
 
-The output pane, build/program controller and REPL are shared by the window.
-Run and Evaluate use the selected document. A running program continues when
+Console, the build/program controller and optional Interactive Session are shared
+by the window. Run uses the selected document; selection evaluation uses only
+the selected code. A running program continues when
 you select another tab; its source stays identified above the shared output.
 Stop ends that program from any tab. Opening or switching source/project
 contexts can clear prior REPL bindings, with the existing context-change
@@ -278,14 +336,20 @@ without terminal control sequences.
 Both interfaces
 
 
-openc tui hello/main.p
-openc gui hello/main.p
+openc edit hello/main.p
+openc edit --tui hello/main.p
 
 
-In 1.2.0, double-clicking opens the graphical workbench and
-closes its newly created console. openc with no arguments in an existing
-terminal opens the terminal workbench. With redirected input/output it prints
-ordinary CLI help. Explicit gui and tui select either interface.
+Double-click openc.exe in Explorer to open the graphical editor, or reuse its
+existing window without replacing unsaved code or running anything. A console
+allocated just for that launch is detached; an existing terminal is never closed.
+openc without arguments in an existing terminal or with redirected streams
+prints the program header and help. openc --help always requests help.
+Use openc edit [FILE.p] to request the GUI editor from any context or
+openc edit --tui [FILE.p] for the terminal editor. edit --gui is explicit GUI
+mode and edit --new-window bypasses existing-window reuse. Legacy gui and
+tui commands remain explicit aliases. A bare source path does not open an editor.
+Windows .p associations continue using the explicit --open FILE.p command.
 
 Both interfaces provide an editor, file browser, diagnostics, REPL and program
 terminal. The graphical window adds native file dialogs, mouse selection and
@@ -295,17 +359,17 @@ input for the running program; its output can contain terminal control sequences
 | Key | Action |
 | --- | --- |
 | F1 | Offline help |
-| F2 | Switch editor/program terminal |
+| F2 | GUI: switch source editor/Console; TUI: switch editor/program terminal |
 | F3 or Ctrl+F | Find |
 | F4 | Next diagnostic |
-| F5 | Build and run |
-| F6 | Evaluate editor source |
+| F5; Ctrl+Enter in GUI source editor | Build and run |
+| F6 | GUI: open Interactive Session without executing source; TUI: evaluate source |
 | F7 | Build |
 | F8 | Cancel the owned build, program or evaluator |
 | Ctrl+N / Ctrl+O / Ctrl+S | New / open / save |
 | Ctrl+Shift+S | Save As (graphical window) |
 | Ctrl+Z / Ctrl+Y | Undo / redo |
-| Ctrl+R | Enter a REPL cell or workbench command |
+| Ctrl+R | GUI: open Interactive Session; TUI: enter a REPL cell or command |
 | Ctrl+Q | Close, with an unsaved-changes check |
 | Shift+PageUp / Shift+PageDown | Scroll the program terminal |
 

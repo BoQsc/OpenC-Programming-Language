@@ -170,6 +170,28 @@ def main(milestone="SH-29") -> int:
              "--output", output / "repaint", timeout=180)
         gate("design-v1-scroll", HERE / "verify_sh31_scroll.py", "--executable", compiler,
              "--output", output / "scroll", timeout=180)
+        gate("editor-commands", HERE / "verify_sh31_commands.py", "--executable", compiler,
+             "--output", output / "commands", timeout=180)
+        gate("tab-files-project-drag", HERE / "verify_sh31_tab_files.py", "--executable", compiler,
+             "--output", output / "tab-files", timeout=180)
+        gate("button-tooltips", HERE / "verify_sh31_tooltips.py", "--executable", compiler,
+             "--output", output / "tooltips", timeout=180)
+        gate("night-mode", HERE / "verify_sh31_night.py", "--executable", compiler,
+             "--output", output / "night-mode", timeout=180)
+        gate("night-mode-chrome", HERE / "verify_sh31_night_chrome.py", "--executable", compiler,
+             "--output", output / "night-chrome", timeout=180)
+        gate("night-mode-lifecycle", HERE / "verify_sh31_night_lifecycle.py", "--executable", compiler,
+             "--output", output / "night-lifecycle", timeout=180)
+        gate("large-document-typing", HERE / "verify_sh31_typing.py", "--executable", compiler,
+             "--output", output / "typing", timeout=300)
+        gate("reference-design", HERE / "verify_sh32_reference.py", "--executable", compiler,
+             "--output", output / "reference-design", timeout=180)
+        gate("reference-single-instance", HERE / "verify_sh32_reference_instance.py", "--executable", compiler,
+             "--output", output / "reference-single-instance", timeout=180)
+        gate("console-interactive-session", HERE / "verify_sh33_console.py", "--executable", compiler,
+             "--output", output / "console-interactive-session", timeout=180)
+        gate("ui-responsiveness", HERE / "verify_sh34_ui_responsiveness.py", "--executable", compiler,
+             "--output", output / "ui-responsiveness", timeout=180)
         gate("windows-integration", HERE / "verify_sh28_windows_integration.py", "--executable", compiler,
              "--output", output / "windows", timeout=300)
         if source_inventory(ROOT)["fingerprint"] != frozen["fingerprint"]:
