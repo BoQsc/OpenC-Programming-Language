@@ -26,6 +26,7 @@ exact source and binary; later documentation edits do not inherit qualification.
 | Understand source units, modules versus types, imports and project mapping | [Foundations](FOUNDATIONS.md#modules-and-types-answer-different-questions) |
 | Understand plain values, resources, views, initialization and status/out proof | [Foundations](FOUNDATIONS.md) |
 | Design statuses, output publication, ownership and cleanup | [Engineering practices](ENGINEERING_PRACTICES.md) |
+| Build small, measurable GUI examples without mistaking them for a qualified framework | [GUI foundations](GUI_FOUNDATIONS.md) |
 | Review flush, partial output and replacement policy | [Incomplete output](ENGINEERING_PRACTICES.md#decide-what-incomplete-output-means) |
 | Review bounds, Unicode, unsafe/FFI, security and failure-path testing | [Engineering practices](ENGINEERING_PRACTICES.md) |
 

@@ -114,6 +114,15 @@ executables or `"subsystem": "console"` (the default for ordinary projects).
 The self-hosted workbench project selects `windows`; native cold and cached builds
 honor this option. It selects a PE subsystem, not an event loop or GUI framework.
 
+`openc build` also accepts an optional top-level `"windows_manifest": "app.manifest"`
+path, resolved relative to the project file. The XML is embedded as PE
+`RT_MANIFEST/1`; it is not shipped or extracted as a runtime sidecar. Duplicate,
+empty or non-string values are rejected, and a missing manifest fails the build.
+Manifest-bearing builds currently bypass the object cache so changes to the XML
+cannot reuse a stale resource. The self-host project uses this field to declare
+Windows compatibility needed by its retained transition surface. Explicit
+`openc artifact` builds use their existing `--manifest=FILE` option instead.
+
 ### Create a project
 
 ```text

@@ -3,13 +3,13 @@
   "pages": [
     {
       "id": "reference",
-      "sha256": "6bde4ae1cf347b0b97ca26398d87724be57e43a87ca37f2641042e587f768790",
+      "sha256": "19a08043da43a05c503bdb22f91bffa8126b7c2b6a19f333449f60a040e0a53a",
       "title": "Full reference",
       "virtual_path": "@openc/docs/topics/reference.txt"
     },
     {
       "id": "practical-guide",
-      "sha256": "c679ea7f04e7c9dff892068ee03ec9026c732646d9862dad2342ff8938bf2e79",
+      "sha256": "19aa0cbeb0ddb7b51c44c9bb9f7abb63c54677d237f8330518b24f27651a1262",
       "title": "Practical guide",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
@@ -279,7 +279,7 @@
     },
     {
       "id": "tooling",
-      "sha256": "f228be5c358efaf1b620c9adf038d282326ea069beb71bf2bfd5971d9ea2d09f",
+      "sha256": "92f33db398a84e7ead3087ceacb837b4b0fbe4b23fc5d6689af9072f6e828759",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },
@@ -312,6 +312,42 @@
       "sha256": "4700e5b86a2027a7458a1f493b6031bffe203e7f568ad020c55a2bff6edef26c",
       "title": "Evaluate one expression without an executable",
       "virtual_path": "@openc/docs/topics/example.eval.txt"
+    },
+    {
+      "id": "example.gui-bulk-text",
+      "sha256": "af5abf1bbb2bf22962495c53c588c016ed486ee4f3db9575195018411f0947ec",
+      "title": "GUI foundation: publish a large text buffer once",
+      "virtual_path": "@openc/docs/topics/example.gui-bulk-text.txt"
+    },
+    {
+      "id": "example.gui-dirty-state",
+      "sha256": "f6e6d53b38285fc85bbca5d4f443f9981d909482c28c2b58bbcf3f2b69926e63",
+      "title": "GUI foundation: track changes without copying the document",
+      "virtual_path": "@openc/docs/topics/example.gui-dirty-state.txt"
+    },
+    {
+      "id": "example.gui-event-batch",
+      "sha256": "42974b43738ba6eff9e06755bd069173e1482d600b1556b488c9d237e734b487",
+      "title": "GUI foundation: bounded, ordered event batches",
+      "virtual_path": "@openc/docs/topics/example.gui-event-batch.txt"
+    },
+    {
+      "id": "example.gui-idle",
+      "sha256": "ac495efc6060f98dc8734ddf8c1409d266cdbb1ed1a20b10c4c1edc8d0507371",
+      "title": "GUI foundation: wait instead of polling",
+      "virtual_path": "@openc/docs/topics/example.gui-idle.txt"
+    },
+    {
+      "id": "example.gui-layout",
+      "sha256": "279e9a402addeb5ec21fa8000d16457d5a31511ca5c201ebf18b96d2f7694404",
+      "title": "GUI foundation: calculate layout, then place controls",
+      "virtual_path": "@openc/docs/topics/example.gui-layout.txt"
+    },
+    {
+      "id": "example.gui-lifetime",
+      "sha256": "8a7796f7e3655c975348c85c256658e5d11b157bda683851e04eea7da8e9fe0a",
+      "title": "GUI foundation: release every owned window",
+      "virtual_path": "@openc/docs/topics/example.gui-lifetime.txt"
     },
     {
       "id": "example.hello",
@@ -354,6 +390,12 @@
       "sha256": "788d74ef34b15c967cb353d6236868fa1080a14d39b755b1f870369005074ae7",
       "title": "Developer guide",
       "virtual_path": "@openc/docs/topics/developer-guide.txt"
+    },
+    {
+      "id": "gui-foundations",
+      "sha256": "51d89ca4b4898b1717275b11cf1f8d3a54f1125fb44e6d4013d4c3ee079ee905",
+      "title": "GUI foundations and measurement boundaries",
+      "virtual_path": "@openc/docs/topics/gui-foundations.txt"
     },
     {
       "id": "publication",

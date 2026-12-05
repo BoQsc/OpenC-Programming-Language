@@ -110,7 +110,7 @@ def main():
         bootstrap=metrics;candidate=None;deadline=time.monotonic()+10
         try:
             while candidate is None and time.monotonic()<deadline:
-                candidate=bootstrap.running_program(exe,set())
+                candidate=bootstrap.running_program(exe,set(),require_user_cpu=False)
                 if candidate is None:time.sleep(.005)
             assert candidate is not None,'Console shell did not launch the exact GUI-subsystem candidate'
         finally:

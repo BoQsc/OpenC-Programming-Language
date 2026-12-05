@@ -78,9 +78,20 @@ def copy_compiler_project(source_project: Path | None, destination: Path) -> tup
     for name in ("standard_library_directory", "runtime_directory"):
         if name in data:
             data[name] = str((selected.parent / data[name]).resolve(strict=True))
+    manifest_record=None
+    if data.get('windows_manifest'):
+        original=(selected.parent/data['windows_manifest']).resolve(strict=True)
+        target=destination/'windows.manifest'
+        shutil.copyfile(original,target)
+        identity=sha256(original)
+        if identity!=sha256(target):
+            raise ValueError('compiler manifest changed during copy: '+str(original))
+        data['windows_manifest']='windows.manifest'
+        manifest_record={'input':str(original),'copied':'windows.manifest','bytes':target.stat().st_size,'sha256':identity}
     data["output_directory"] = "build"
     provenance = {"path": str(selected), "sha256": sha256(selected), "inputs": inputs,
                   "scope": "explicit candidate snapshot" if source_project else "current canonical project"}
+    if manifest_record is not None:provenance['windows_manifest']=manifest_record
     (destination / "source-project-provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
     return data, provenance
 

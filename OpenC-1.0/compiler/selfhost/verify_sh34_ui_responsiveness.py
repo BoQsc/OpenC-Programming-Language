@@ -118,7 +118,7 @@ def verify(executable,output,baseline=False):
             native.user.GetUpdateRect.argtypes=[wintypes.HWND,ctypes.c_void_p,wintypes.BOOL]
             native.user.GetUpdateRect.restype=wintypes.BOOL
             def painted(control):
-                return not native.user.GetUpdateRect(control,None,False)
+                return not native.presentation_pending(control) and not native.user.GetUpdateRect(control,None,False)
             native.action(window,107)
             native.wait(lambda:native.text(status)=='Run finished successfully' and 'CONSOLE-READY' in native.text(terminal),'Console marker',timeout=30)
             native.action(window,217)
@@ -212,7 +212,16 @@ def verify(executable,output,baseline=False):
                 raise
             report['ordered_burst_ms']=(time.perf_counter()-begin)*1000
             assert native.owns(editor)
-            native.action(window,102);native.wait(lambda:source.read_text(encoding='utf-8')==body+text,'ordered burst save')
+            native.action(window,102)
+            try:
+                native.wait(lambda:native.text(status)=='Saved','ordered burst save acknowledgement')
+                assert source.read_text(encoding='utf-8')==body+text,'ordered burst saved bytes differ'
+            except BaseException:
+                report['burst_save_failure']={'status':native.text(status),'title':native.text(window),'editor':native.text(editor),
+                    'modified':native.message(editor,184),'disk':source.read_text(encoding='utf-8'),
+                    'tabs':native.tab_items(tabs),'selected':native.message(tabs,4875),
+                    'extended_style':native.user.GetWindowLongPtrW(window,-20)}
+                raise
             report['checks'].append('1503 queued characters preserve exact order and UTF-8 save; native paint settles')
             native.set_text(editor,'import system.io;\ni32 main() {io.println("RUN-READY");while true {}return 0;}\n');native.message(editor,185,1)
             for index in range(6):

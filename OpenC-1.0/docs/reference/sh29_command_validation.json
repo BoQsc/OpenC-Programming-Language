@@ -327,377 +327,377 @@
   ],
   "dispatch_sites": [
     {
-      "line": 118,
+      "line": 121,
       "name": "--bootstrap-build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 125,
+      "line": 128,
       "name": "--windows-build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 137,
+      "line": 140,
       "name": "validate",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 152,
+      "line": 155,
       "name": "build",
-      "source": "compiler/selfhost/source/main_driver.p"
-    },
-    {
-      "line": 167,
-      "name": "--emit-d",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
       "line": 170,
+      "name": "--emit-d",
+      "source": "compiler/selfhost/source/main_driver.p"
+    },
+    {
+      "line": 173,
       "name": "--bootstrap-emit-d",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 175,
+      "line": 178,
       "name": "--emit-c",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 178,
+      "line": 181,
       "name": "--bootstrap-emit-c",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 197,
+      "line": 200,
       "name": "--parse",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 199,
+      "line": 202,
       "name": "--project",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 201,
+      "line": 204,
       "name": "--semantic-decl",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 203,
+      "line": 206,
       "name": "--semantic-resolve",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 205,
+      "line": 208,
       "name": "--semantic-flow-safety",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 207,
+      "line": 210,
       "name": "--semantic-ir",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 209,
+      "line": 212,
       "name": "--semantic-ir-native",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 299,
+      "line": 302,
       "name": "docs",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 300,
+      "line": 303,
       "name": "--sh28-session-worker",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 301,
+      "line": 304,
       "name": "eval",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 302,
+      "line": 305,
       "name": "script",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 303,
+      "line": 306,
       "name": "--sh28-run-snippet",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 304,
+      "line": 307,
       "name": "repl",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 305,
+      "line": 308,
       "name": "new",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 306,
+      "line": 309,
       "name": "associate",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 307,
+      "line": 310,
       "name": "edit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 308,
+      "line": 311,
       "name": "--open",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 315,
+      "line": 318,
       "name": "tui",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 316,
+      "line": 319,
       "name": "gui",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 317,
+      "line": 320,
       "name": "build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 317,
+      "line": 320,
       "name": "run",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 319,
+      "line": 322,
       "name": "run",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 321,
+      "line": 324,
       "name": "--native-build-trusted",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 332,
+      "line": 335,
       "name": "--native-build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 343,
+      "line": 346,
       "name": "--native-build-trusted",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 352,
+      "line": 355,
       "name": "--native-build",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 359,
+      "line": 362,
       "name": "--native-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 366,
+      "line": 369,
       "name": "--native-check",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 373,
+      "line": 376,
       "name": "interface-fingerprint",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 393,
+      "line": 396,
       "name": "--windows-winmd-project",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 399,
+      "line": 402,
       "name": "--windows-pe32-runtime",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 409,
+      "line": 412,
       "name": "--process-guard-output-probe",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 412,
+      "line": 415,
       "name": "--process-guard-memory-probe",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 415,
+      "line": 418,
       "name": "--process-guard-working-set-probe",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 418,
+      "line": 421,
       "name": "--process-guard-timeout-probe",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 421,
+      "line": 424,
       "name": "help",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 422,
+      "line": 425,
       "name": "--help",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 423,
+      "line": 426,
       "name": "-h",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 427,
+      "line": 430,
       "name": "version",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 428,
+      "line": 431,
       "name": "--version",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 432,
+      "line": 435,
       "name": "target",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 437,
+      "line": 440,
       "name": "explain",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 440,
+      "line": 443,
       "name": "hash",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 444,
+      "line": 447,
       "name": "--lsp-audit-batch",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 447,
+      "line": 450,
       "name": "process-guard",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 458,
+      "line": 461,
       "name": "--windows-x64-substrate",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 461,
+      "line": 464,
       "name": "fmt",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 464,
+      "line": 467,
       "name": "info",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 467,
+      "line": 470,
       "name": "test",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 470,
+      "line": 473,
       "name": "audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 473,
+      "line": 476,
       "name": "pe-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 476,
+      "line": 479,
       "name": "lsp-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 479,
+      "line": 482,
       "name": "editor-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 482,
+      "line": 485,
       "name": "editor-package",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 485,
+      "line": 488,
       "name": "finalization-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 488,
+      "line": 491,
       "name": "benchmark",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 491,
+      "line": 494,
       "name": "release",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 494,
+      "line": 497,
       "name": "artifact",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 497,
+      "line": 500,
       "name": "module-coff-link",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 500,
+      "line": 503,
       "name": "pe-coff-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 503,
+      "line": 506,
       "name": "com-winrt-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 506,
+      "line": 509,
       "name": "contract-audit",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 509,
+      "line": 512,
       "name": "workflow",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 513,
+      "line": 516,
       "name": "lsp",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 518,
+      "line": 521,
       "name": "check",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 539,
+      "line": 542,
       "name": "run",
       "source": "compiler/selfhost/source/main_driver.p"
     },
     {
-      "line": 555,
+      "line": 558,
       "name": "build",
       "source": "compiler/selfhost/source/main_driver.p"
     }
@@ -1030,7 +1030,7 @@
     },
     {
       "path": "compiler/selfhost/source/main_driver.p",
-      "tokens_sha256": "e3fd1454ec22d972cc1aa2b7739f4fefc7ad298a6a9a933a3b0b5e19b6063c1b"
+      "tokens_sha256": "57ad1793811882a00405ba0b4e2f2bd6d785ac13ca0cc8b5f1ca19afe07312bf"
     },
     {
       "path": "compiler/selfhost/source/sh28_driver.p",
@@ -1058,7 +1058,7 @@
     },
     {
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "tokens_sha256": "fd268912c13a7078755479b795428598f02abeffbedbf1ab669548f6eda68cce"
+      "tokens_sha256": "b3841c2c6e4df7468f2e0513aee2b32f978d1f34694ee0c559f6b7ce4ed10a00"
     }
   ],
   "schema": "openc.sh29.command_validation.v1"

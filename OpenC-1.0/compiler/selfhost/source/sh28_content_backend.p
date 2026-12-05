@@ -3,7 +3,7 @@ import system.text;
 // SH-28 extends the canonical runtime data area from 96 to 128 bytes.
 // +96 is the process-owned 2048-byte table pointer; +104 is an aligned
 // qword lock (0 free, 1 held). +112 is optional Shell32 ownership/release
-// state; +120..127 stay reserved. Slots 0..95 retain their SH-27 meanings
+// state; +120 caches the immutable USER32 context resolver. Slots 0..95 retain their SH-27 meanings
 // in native images and module COFF links.
 unsafe void sh28_content_native_lock(ref NativeFunction function) {
     native_data_address(function, 104, 10);

@@ -50,6 +50,12 @@ workbench	Workbench reference	@openc/docs/topics/workbench.txt	topic
 example.arguments	Arguments and a useful usage failure	@openc/docs/topics/example.arguments.txt	example
 example.cleanup	Scope cleanup on success and early return	@openc/docs/topics/example.cleanup.txt	example
 example.eval	Evaluate one expression without an executable	@openc/docs/topics/example.eval.txt	example
+example.gui-bulk-text	GUI foundation: publish a large text buffer once	@openc/docs/topics/example.gui-bulk-text.txt	example
+example.gui-dirty-state	GUI foundation: track changes without copying the document	@openc/docs/topics/example.gui-dirty-state.txt	example
+example.gui-event-batch	GUI foundation: bounded, ordered event batches	@openc/docs/topics/example.gui-event-batch.txt	example
+example.gui-idle	GUI foundation: wait instead of polling	@openc/docs/topics/example.gui-idle.txt	example
+example.gui-layout	GUI foundation: calculate layout, then place controls	@openc/docs/topics/example.gui-layout.txt	example
+example.gui-lifetime	GUI foundation: release every owned window	@openc/docs/topics/example.gui-lifetime.txt	example
 example.hello	Hello: a complete native program	@openc/docs/topics/example.hello.txt	example
 example.input	Ask for a name in Console	@openc/docs/topics/example.input.txt	example
 example.report	Build a two-module UTF-8 report tool	@openc/docs/topics/example.report.txt	example
@@ -57,6 +63,7 @@ example.script	A script with a function and program arguments	@openc/docs/topics
 example.unicode	Unicode scalars, UTF-8 bytes and failed out	@openc/docs/topics/example.unicode.txt	example
 example.window	Open a Windows GUI until you close it	@openc/docs/topics/example.window.txt	example
 developer-guide	Developer guide	@openc/docs/topics/developer-guide.txt	topic
+gui-foundations	GUI foundations and measurement boundaries	@openc/docs/topics/gui-foundations.txt	topic
 publication	Publication and preview status	@openc/docs/topics/publication.txt	topic
 OPENC-ARITH-MINUS-001	OPENC-ARITH-MINUS-001	@openc/docs/topics/core.07.txt	alias	1582	147
 OPENC-ARITH-TYPE-001	OPENC-ARITH-TYPE-001	@openc/docs/topics/core.07.txt	alias	1370	212

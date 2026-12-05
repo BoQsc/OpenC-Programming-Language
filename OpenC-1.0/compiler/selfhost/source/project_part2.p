@@ -48,6 +48,24 @@ unsafe usize project_windows_subsystem(text filename) {
     return result;
 }
 
+unsafe bool project_windows_manifest(text filename,ref DBuffer output) {
+    text source;status loaded=file.read_text(filename,out source);if !loaded.ok {return true;}
+    JsonState syntax=JsonState{cursor=0,failed=false};project_json_skip_value(source,syntax);project_json_skip_space(source,syntax);
+    if syntax.failed || syntax.cursor!=text.byte_length(source) {return true;}
+    JsonState state=JsonState{cursor=0,failed=false};if !project_json_take(source,state,123) {return true;}bool seen=false;project_json_skip_space(source,state);
+    if byte_at_or_zero(source,state.cursor)==125 {state.cursor=state.cursor+1;}else {
+        while !state.failed {
+            TextSpan key=project_json_string(source,state);if !project_json_take(source,state,58) {return false;}
+            if span_equals_ascii(source,key.start,key.length,"windows_manifest") {
+                if seen {return false;}seen=true;TextSpan value=project_json_string(source,state);if state.failed || value.length==0 {return false;}
+                text resolved=path.join(path.directory(filename),project_slice(source,value.start,value.length));d_put(output,resolved);
+            }else {project_json_skip_value(source,state);}
+            project_json_skip_space(source,state);u8 delimiter=byte_at_or_zero(source,state.cursor);if delimiter==125 {state.cursor=state.cursor+1;break;}if delimiter!=44 {return false;}state.cursor=state.cursor+1;
+        }
+    }
+    project_json_skip_space(source,state);return !state.failed && state.cursor==text.byte_length(source) && output.ok;
+}
+
 unsafe bool project_parse_json(
     text source,
     ptr byte module_data,

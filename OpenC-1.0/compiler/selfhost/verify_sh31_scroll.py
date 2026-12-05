@@ -36,7 +36,8 @@ def verify(executable, output, baseline=False):
             report['global_compositing'] = bool(native.user.GetWindowLongPtrW(window, -20) & 0x02000000)
             if not baseline:
                 assert '/ build ' + report['sha256'][:12] + ']' in report['title']
-                assert not report['global_compositing'], 'native scrollbar must not inherit global compositing'
+                assert report['global_compositing'], 'native descendant buffering must remain enabled without style toggles'
+                assert not native.user.GetWindowLongPtrW(window, -20) & 0x00080000, 'the root must not use a layered snapshot surface'
             rich_font_pixels(native, editor, native.user.GetDpiForWindow(window))
             remote = owner.kernel.VirtualAllocEx(owner.handle, None, 4096, 0x3000, 4)
             assert remote
@@ -91,6 +92,8 @@ def verify(executable, output, baseline=False):
                     native.message(editor, 277, 5 | (position << 16))
                     elapsed = time.perf_counter() - started
                     report['thumb_tracking'].append({'requested': position, 'first': first(), 'point': point(), 'message_seconds': elapsed})
+                    if not baseline:
+                        assert elapsed <= .150, ('Scrollbar callback exceeded 150 ms', elapsed)
                     time.sleep(.025)
                 native.message(editor, 277, 8)
                 before = (first(), point())

@@ -100,7 +100,7 @@ unsafe void sh31_gutter(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gu
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);sh31_fill(host,dc,design.background,0,0,width,height);
     usize stroke=gui.dpi/96;if stroke==0 {stroke=1;}sh31_fill(host,dc,design.edge,width-stroke,0,stroke,height);
     usize first=sh28_os(host,34,gui.editor,206,0,0,0,0);usize count=sh28_os(host,34,gui.editor,186,0,0,0,0);usize line=first;
-    ptr byte point=memory.alloc(8);Sh28Bytes label=sh28_bytes(32);usize line_height=sh31_line_height(host,gui);
+    ptr byte point=memory.alloc(8);Sh28Bytes label=sh28_bytes(32);usize line_height=sh31_line_height_dc(host,gui,dc);
     while line<count && line<first+150 {
         usize index=sh28_os(host,34,gui.editor,187,line,0,0,0);sh28_workbench_zero(point,8);sh28_os(host,34,gui.editor,1062,sh28_address(point),index,0,0);
         usize top=sh28_read32(point,4);if top<height {sh28_clear(label);sh28_number(label,line+1);sh31_label(host,dc,sh28_view(label),0,top,width-10*gui.dpi/96,line_height,sh31_tone(design,6452603),gui.font,34854);}line=line+1;

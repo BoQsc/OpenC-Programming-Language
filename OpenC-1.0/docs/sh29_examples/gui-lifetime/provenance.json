@@ -1,0 +1,15 @@
+{
+  "schema": "openc.gui_foundation_source.v1",
+  "id": "gui-lifetime",
+  "host_sha256": "d46e121ea8a993ed830b6c1c2acef622595566578f78eb081264cacf01e471dd",
+  "configuration": {
+    "id": "gui-lifetime",
+    "title": "GUI foundation: release every owned window",
+    "mode": 5,
+    "rows": 1,
+    "cycles": 128,
+    "focus": "Create, validate, and normally destroy 128 hidden windows before opening the lesson window. Scope cleanup also covers early returns. The test runner checks process USER/GDI resource counts."
+  },
+  "source_sha256": "ccf58694012e82e93579bcc366413fe7e6dd4b6f2fad760c7579f0d616d87319",
+  "execution_verified": false
+}

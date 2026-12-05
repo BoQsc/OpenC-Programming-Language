@@ -217,7 +217,14 @@ class Windows:
         finally:
             assert k.VirtualFreeEx(process,remote,0,0x8000);k.CloseHandle(process)
 
+    def presentation_pending(self,window):
+        self.user.GetAncestor.argtypes=[W.HWND,W.UINT];self.user.GetAncestor.restype=W.HWND
+        self.user.GetPropW.argtypes=[W.HWND,W.LPCWSTR];self.user.GetPropW.restype=C.c_void_p
+        root=self.user.GetAncestor(window,2) or window
+        return bool(self.user.GetPropW(root,'OpenC.Geometry.Pending.v1') or self.user.GetPropW(root,'OpenC.Paint.Transaction.v1'))
+
     def layout(self,window):
+        self.wait(lambda:not self.presentation_pending(window),'committed layout',timeout=.5)
         client=W.RECT();assert self.user.GetClientRect(window,C.byref(client))
         result={'dpi':self.user.GetDpiForWindow(window),'client':[client.left,client.top,client.right,client.bottom],
                 'monitor_count':self.user.GetSystemMetrics(80),'controls':{}}

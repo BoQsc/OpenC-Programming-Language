@@ -26,6 +26,7 @@ struct Sh28Gui {
     usize tooltips;ptr byte tooltip_texts;usize tooltip_flags;usize tooltip_dpi;usize tooltip_tab_mode;
     usize editor_input_due;usize editor_sync_limit;
     bool startup_held;bool startup_presented;
+    bool geometry_pending;
 }
 unsafe usize sh28_gui_create(ref Sh28Host h, text kind, text title, usize style, usize parent, usize id) {
     if parent!=0 {style=style|cast(usize,67108864);}
@@ -485,7 +486,7 @@ unsafe i32 sh28_gui_start_command(text initial_path,bool fresh) {
         reference_links = null, reference_link_count = 0, reference_link_selection = ~cast(usize, 0),
         host=reinterpret(ptr byte,&h),tabs=0,close_tab=0,output_label=0,tab_data=null,tab_count=0,tab_active=0,tab_serial=0,pending_tab=~cast(usize,0),
         pending_close=false,closing=false,open_requests=sh28_bytes(1048576),profile_token=profile,
-        tooltips=0,tooltip_texts=null,tooltip_flags=0,tooltip_dpi=0,tooltip_tab_mode=0,editor_input_due=0,editor_sync_limit=0,startup_held=false,startup_presented=false};
+        tooltips=0,tooltip_texts=null,tooltip_flags=0,tooltip_dpi=0,tooltip_tab_mode=0,editor_input_due=0,editor_sync_limit=0,startup_held=false,startup_presented=false,geometry_pending=false};
     ptr byte callback_context = memory.alloc(24);
     memory.store_usize(callback_context, sh28_address(reinterpret(ptr byte, &h)));
     memory.store_usize(callback_context + 8, sh28_address(reinterpret(ptr byte, &w)));

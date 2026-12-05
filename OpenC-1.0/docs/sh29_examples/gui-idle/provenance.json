@@ -1,0 +1,15 @@
+{
+  "schema": "openc.gui_foundation_source.v1",
+  "id": "gui-idle",
+  "host_sha256": "d46e121ea8a993ed830b6c1c2acef622595566578f78eb081264cacf01e471dd",
+  "configuration": {
+    "id": "gui-idle",
+    "title": "GUI foundation: wait instead of polling",
+    "mode": 0,
+    "rows": 1,
+    "cycles": 0,
+    "focus": "A blocking message loop does no application work while idle. There is no timer, Sleep loop, or repeated redraw."
+  },
+  "source_sha256": "220c8b0d097a283868444e63db0bd8373280dbbb07ff4cc1614d4bf9f3d1625d",
+  "execution_verified": false
+}

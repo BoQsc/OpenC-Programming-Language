@@ -325,6 +325,34 @@
       "target": "PRACTICAL_GUIDE.md"
     },
     {
+      "source": "docs/GUI_FOUNDATIONS.md",
+      "target": "REFERENCE.md"
+    },
+    {
+      "source": "docs/GUI_FOUNDATIONS.md",
+      "target": "sh29_examples/gui-idle/README.md"
+    },
+    {
+      "source": "docs/GUI_FOUNDATIONS.md",
+      "target": "sh29_examples/gui-bulk-text/README.md"
+    },
+    {
+      "source": "docs/GUI_FOUNDATIONS.md",
+      "target": "sh29_examples/gui-event-batch/README.md"
+    },
+    {
+      "source": "docs/GUI_FOUNDATIONS.md",
+      "target": "sh29_examples/gui-dirty-state/README.md"
+    },
+    {
+      "source": "docs/GUI_FOUNDATIONS.md",
+      "target": "sh29_examples/gui-layout/README.md"
+    },
+    {
+      "source": "docs/GUI_FOUNDATIONS.md",
+      "target": "sh29_examples/gui-lifetime/README.md"
+    },
+    {
       "source": "docs/PRACTICAL_GUIDE.md",
       "target": "REFERENCE.md"
     },
@@ -422,6 +450,34 @@
     },
     {
       "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "GUI_FOUNDATIONS.md"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/gui-idle/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/gui-bulk-text/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/gui-event-batch/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/gui-dirty-state/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/gui-layout/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
+      "target": "sh29_examples/gui-lifetime/task.p"
+    },
+    {
+      "source": "docs/PRACTICAL_GUIDE.md",
       "target": "FOUNDATIONS.md"
     },
     {
@@ -463,6 +519,10 @@
     {
       "source": "docs/REFERENCE.md",
       "target": "ENGINEERING_PRACTICES.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "GUI_FOUNDATIONS.md"
     },
     {
       "source": "docs/REFERENCE.md",

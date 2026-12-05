@@ -1,5 +1,7 @@
 """Queued-command, owned-button and quiet-startup regressions; no user input."""
 import ctypes as C
+import hashlib
+import json
 from ctypes import wintypes as W
 import os
 from pathlib import Path
@@ -10,10 +12,53 @@ from unittest.mock import Mock, patch
 
 from verify_sh28_workbench_gui import (gui_startup, post_owned_button,
     read_gui_export, submit_gui_command, fresh_gui_result)
-from verify_sh28_workbench_metrics import owned_lineage
+from verify_sh28_workbench_metrics import OwnedMetrics, owned_lineage
+from benchmark_sh27_production import copy_compiler_project
+
+
+class SnapshotManifestTests(unittest.TestCase):
+    def test_explicit_compiler_snapshot_carries_manifest_and_identity(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);source=root/'input';source.mkdir()
+            (source/'main.p').write_text('i32 main() {return 0;}')
+            payload=b'<assembly manifestVersion="1.0"/>'
+            (source/'app.manifest').write_bytes(payload)
+            descriptor=source/'openc.project.json'
+            descriptor.write_text(json.dumps({'modules':{'probe':['main.p']},'windows_manifest':'app.manifest'}))
+            project,provenance=copy_compiler_project(descriptor,root/'copy')
+            self.assertEqual(project['windows_manifest'],'windows.manifest')
+            self.assertEqual((root/'copy/windows.manifest').read_bytes(),payload)
+            self.assertEqual(provenance['windows_manifest']['sha256'],hashlib.sha256(payload).hexdigest())
+            self.assertEqual(provenance['windows_manifest']['input'],str((source/'app.manifest').resolve()))
 
 
 class OwnershipTests(unittest.TestCase):
+    def test_idle_console_bootstrap_does_not_require_busy_loop_cpu(self):
+        metrics=OwnedMetrics.__new__(OwnedMetrics)
+        metrics.pid=10
+        executable=Path('idle-openc.exe').resolve()
+        metrics._inventory=lambda:({10,20},{20:executable.name.lower()},{10:100,20:110})
+        def image_name(handle,flags,image,size):
+            image.value=str(executable)
+            return True
+        def process_times(handle,creation,exit_time,kernel,user):
+            creation._obj.dwLowDateTime=110
+            user._obj.dwLowDateTime=0
+            return True
+        def exit_code(handle,code):
+            code._obj.value=259
+            return True
+        metrics.kernel=Mock(OpenProcess=lambda *arguments:123,
+                            QueryFullProcessImageNameW=image_name,GetProcessTimes=process_times,
+                            GetExitCodeProcess=exit_code,WaitForSingleObject=lambda *arguments:258)
+        self.assertIsNone(metrics.running_program(executable,set()))
+        metrics.kernel.CloseHandle.assert_called_once_with(123)
+        candidate=metrics.running_program(executable,set(),require_user_cpu=False)
+        self.assertEqual(candidate['pid'],20)
+        self.assertTrue(candidate['verified_running'])
+        self.assertEqual(candidate['user_cpu_before_cancel_100ns'],0)
+        metrics.kernel.CloseHandle.assert_called_once_with(123)
+
     def test_includes_live_descendants_and_console_hosts(self):
         parents={10:1,20:10,30:20,40:10}
         creation={10:100,20:110,30:120,40:115}

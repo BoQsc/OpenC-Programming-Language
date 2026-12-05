@@ -1,6 +1,12 @@
 arguments	Arguments and a useful usage failure	@openc/docs/examples/arguments/main.p	main.p
 cleanup	Scope cleanup on success and early return	@openc/docs/examples/cleanup/main.p	main.p
 eval	Evaluate one expression without an executable	@openc/docs/examples/eval/expression.p	expression.p
+gui-bulk-text	GUI foundation: publish a large text buffer once	@openc/docs/examples/gui-bulk-text/task.p	task.p
+gui-dirty-state	GUI foundation: track changes without copying the document	@openc/docs/examples/gui-dirty-state/task.p	task.p
+gui-event-batch	GUI foundation: bounded, ordered event batches	@openc/docs/examples/gui-event-batch/task.p	task.p
+gui-idle	GUI foundation: wait instead of polling	@openc/docs/examples/gui-idle/task.p	task.p
+gui-layout	GUI foundation: calculate layout, then place controls	@openc/docs/examples/gui-layout/task.p	task.p
+gui-lifetime	GUI foundation: release every owned window	@openc/docs/examples/gui-lifetime/task.p	task.p
 hello	Hello: a complete native program	@openc/docs/examples/hello/main.p	main.p
 input	Ask for a name in Console	@openc/docs/examples/input/task.p	task.p
 report	Build a two-module UTF-8 report tool	@openc/docs/examples/report/main.p	main.p

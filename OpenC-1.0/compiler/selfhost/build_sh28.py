@@ -39,6 +39,8 @@ def make_project(root: Path, output: Path, extra_modules: Path | None = None) ->
 
     for name, sources in project["modules"].items():
         project["modules"][name] = [snapshot(canonical/source) for source in sources]
+    if project.get("windows_manifest"):
+        project["windows_manifest"] = snapshot(canonical / project["windows_manifest"])
     if extra_modules:
         external = json.loads(extra_modules.read_text(encoding="utf-8"))
         for name, sources in external.items():

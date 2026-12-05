@@ -1,0 +1,11 @@
+{
+  "schema": "openc.gui_foundations.v1",
+  "examples": [
+    {"id": "gui-idle", "title": "GUI foundation: wait instead of polling", "mode": 0, "rows": 1, "cycles": 0, "focus": "A blocking message loop does no application work while idle. There is no timer, Sleep loop, or repeated redraw."},
+    {"id": "gui-bulk-text", "title": "GUI foundation: publish a large text buffer once", "mode": 1, "rows": 8192, "cycles": 0, "focus": "Allocate one bounded UTF-16 buffer, fill it geometrically, then publish it with one SetWindowTextW call. Do not append a control one character at a time."},
+    {"id": "gui-event-batch", "title": "GUI foundation: bounded, ordered event batches", "mode": 2, "rows": 1, "cycles": 0, "focus": "Process at most eight queued messages before updating application status. Verify every application event sequence number. F5 posts another 32 events."},
+    {"id": "gui-dirty-state", "title": "GUI foundation: track changes without copying the document", "mode": 3, "rows": 1, "cycles": 0, "focus": "Ask the native edit control for its dirty bit, not its complete text, after each bounded batch. Update status only when the bit changes. F5 acknowledges changes; it does not save a file."},
+    {"id": "gui-layout", "title": "GUI foundation: calculate layout, then place controls", "mode": 4, "rows": 1, "cycles": 0, "focus": "F6 switches between full-width and split layouts. Calculate dimensions before moving controls, suppress intermediate movement redraws, then request one descendant repaint. This is not a transition-frame qualification claim."},
+    {"id": "gui-lifetime", "title": "GUI foundation: release every owned window", "mode": 5, "rows": 1, "cycles": 128, "focus": "Create, validate, and normally destroy 128 hidden windows before opening the lesson window. Scope cleanup also covers early returns. The test runner checks process USER/GDI resource counts."}
+  ]
+}

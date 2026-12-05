@@ -1,4 +1,4 @@
-openc.sh28.release_source_additions.v1	1	551
+openc.sh28.release_source_additions.v1	1	570
 compiler/selfhost/SH28_CONTENT_INTEGRATION.md
 compiler/selfhost/SH28_SHARED_CONSOLE_LAYOUT.md
 compiler/selfhost/SH28_SOURCE_RELEASE_ADDITIONS.tsv
@@ -255,8 +255,27 @@ compiler/selfhost/source/sh28_content_data_103.p
 compiler/selfhost/source/sh28_content_data_104.p
 compiler/selfhost/source/sh28_content_data_105.p
 compiler/selfhost/source/sh28_content_data_106.p
+compiler/selfhost/source/sh28_content_data_107.p
+compiler/selfhost/source/sh28_content_data_108.p
+compiler/selfhost/source/sh28_content_data_109.p
 compiler/selfhost/source/sh28_content_data_11.p
+compiler/selfhost/source/sh28_content_data_110.p
+compiler/selfhost/source/sh28_content_data_111.p
+compiler/selfhost/source/sh28_content_data_112.p
+compiler/selfhost/source/sh28_content_data_113.p
+compiler/selfhost/source/sh28_content_data_114.p
+compiler/selfhost/source/sh28_content_data_115.p
+compiler/selfhost/source/sh28_content_data_116.p
+compiler/selfhost/source/sh28_content_data_117.p
+compiler/selfhost/source/sh28_content_data_118.p
+compiler/selfhost/source/sh28_content_data_119.p
 compiler/selfhost/source/sh28_content_data_12.p
+compiler/selfhost/source/sh28_content_data_120.p
+compiler/selfhost/source/sh28_content_data_121.p
+compiler/selfhost/source/sh28_content_data_122.p
+compiler/selfhost/source/sh28_content_data_123.p
+compiler/selfhost/source/sh28_content_data_124.p
+compiler/selfhost/source/sh28_content_data_125.p
 compiler/selfhost/source/sh28_content_data_13.p
 compiler/selfhost/source/sh28_content_data_14.p
 compiler/selfhost/source/sh28_content_data_15.p

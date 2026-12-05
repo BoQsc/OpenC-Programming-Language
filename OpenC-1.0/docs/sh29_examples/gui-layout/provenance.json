@@ -1,0 +1,15 @@
+{
+  "schema": "openc.gui_foundation_source.v1",
+  "id": "gui-layout",
+  "host_sha256": "d46e121ea8a993ed830b6c1c2acef622595566578f78eb081264cacf01e471dd",
+  "configuration": {
+    "id": "gui-layout",
+    "title": "GUI foundation: calculate layout, then place controls",
+    "mode": 4,
+    "rows": 1,
+    "cycles": 0,
+    "focus": "F6 switches between full-width and split layouts. Calculate dimensions before moving controls, suppress intermediate movement redraws, then request one descendant repaint. This is not a transition-frame qualification claim."
+  },
+  "source_sha256": "2c7750c1454fd941781952f7910d51a25444404919fe7710d1d2c9d97db9bbc6",
+  "execution_verified": false
+}

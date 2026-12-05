@@ -741,6 +741,318 @@
       "target": "windows-x86_64",
       "title": "Open a Windows GUI until you close it",
       "virtual_entry": "@openc/docs/examples/window/task.p"
+    },
+    {
+      "args": [
+        "--hidden"
+      ],
+      "cases": [
+        {
+          "args": [
+            "--hidden"
+          ],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "gui-idle result=0\n",
+          "id": "hidden-contract"
+        }
+      ],
+      "directory": "gui-idle",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "gui-idle result=0\n",
+      "files": [
+        {
+          "decoded_bytes": 11209,
+          "origin": "docs/sh29_examples/gui-idle/task.p",
+          "relative_path": "task.p",
+          "sha256": "220c8b0d097a283868444e63db0bd8373280dbbb07ff4cc1614d4bf9f3d1625d",
+          "virtual_path": "@openc/docs/examples/gui-idle/task.p"
+        },
+        {
+          "decoded_bytes": 2355,
+          "origin": "docs/sh29_examples/gui-idle/README.md",
+          "relative_path": "README.md",
+          "sha256": "5aa83f31df9774d6715cab5f1575b9e65076c491fa662aa389bd8108adcbf354",
+          "virtual_path": "@openc/docs/examples/gui-idle/README.md"
+        }
+      ],
+      "id": "gui-idle",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 30,
+      "source": "task.p",
+      "subsystem": "window",
+      "target": "windows-x86_64",
+      "title": "GUI foundation: wait instead of polling",
+      "virtual_entry": "@openc/docs/examples/gui-idle/task.p"
+    },
+    {
+      "args": [
+        "--hidden"
+      ],
+      "cases": [
+        {
+          "args": [
+            "--hidden"
+          ],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "gui-bulk-text result=0\n",
+          "id": "hidden-contract"
+        }
+      ],
+      "directory": "gui-bulk-text",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "gui-bulk-text result=0\n",
+      "files": [
+        {
+          "decoded_bytes": 11226,
+          "origin": "docs/sh29_examples/gui-bulk-text/task.p",
+          "relative_path": "task.p",
+          "sha256": "26fdc7a0738b043936c018f7ecf58c370969203e82c6641fd10af7682ec4ef70",
+          "virtual_path": "@openc/docs/examples/gui-bulk-text/task.p"
+        },
+        {
+          "decoded_bytes": 2419,
+          "origin": "docs/sh29_examples/gui-bulk-text/README.md",
+          "relative_path": "README.md",
+          "sha256": "93b9cf4c727f6271ff4c9d505808d3bd75008a570573e04455ce6690df6e8762",
+          "virtual_path": "@openc/docs/examples/gui-bulk-text/README.md"
+        }
+      ],
+      "id": "gui-bulk-text",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 30,
+      "source": "task.p",
+      "subsystem": "window",
+      "target": "windows-x86_64",
+      "title": "GUI foundation: publish a large text buffer once",
+      "virtual_entry": "@openc/docs/examples/gui-bulk-text/task.p"
+    },
+    {
+      "args": [
+        "--hidden"
+      ],
+      "cases": [
+        {
+          "args": [
+            "--hidden"
+          ],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "gui-event-batch result=0\n",
+          "id": "hidden-contract"
+        }
+      ],
+      "directory": "gui-event-batch",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "gui-event-batch result=0\n",
+      "files": [
+        {
+          "decoded_bytes": 11223,
+          "origin": "docs/sh29_examples/gui-event-batch/task.p",
+          "relative_path": "task.p",
+          "sha256": "8d7afdb0d7eef89a6821c2e8aff0aed521425b44ab6f9a0a47a9e84cec5ef3b2",
+          "virtual_path": "@openc/docs/examples/gui-event-batch/task.p"
+        },
+        {
+          "decoded_bytes": 2414,
+          "origin": "docs/sh29_examples/gui-event-batch/README.md",
+          "relative_path": "README.md",
+          "sha256": "1920a09b6a4960b21b809e58f0177d4c8b60d6487858c23a0f8c2cba81270969",
+          "virtual_path": "@openc/docs/examples/gui-event-batch/README.md"
+        }
+      ],
+      "id": "gui-event-batch",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 30,
+      "source": "task.p",
+      "subsystem": "window",
+      "target": "windows-x86_64",
+      "title": "GUI foundation: bounded, ordered event batches",
+      "virtual_entry": "@openc/docs/examples/gui-event-batch/task.p"
+    },
+    {
+      "args": [
+        "--hidden"
+      ],
+      "cases": [
+        {
+          "args": [
+            "--hidden"
+          ],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "gui-dirty-state result=0\n",
+          "id": "hidden-contract"
+        }
+      ],
+      "directory": "gui-dirty-state",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "gui-dirty-state result=0\n",
+      "files": [
+        {
+          "decoded_bytes": 11235,
+          "origin": "docs/sh29_examples/gui-dirty-state/task.p",
+          "relative_path": "task.p",
+          "sha256": "52c300bdf5e214f279ef91e5f68563d7a34046032e49107eb353d6502f8d08f4",
+          "virtual_path": "@openc/docs/examples/gui-dirty-state/task.p"
+        },
+        {
+          "decoded_bytes": 2463,
+          "origin": "docs/sh29_examples/gui-dirty-state/README.md",
+          "relative_path": "README.md",
+          "sha256": "bf03ec4447351e8e9ca2150f06ae5aec68544229146a8d553bdc7387d4dddf36",
+          "virtual_path": "@openc/docs/examples/gui-dirty-state/README.md"
+        }
+      ],
+      "id": "gui-dirty-state",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 30,
+      "source": "task.p",
+      "subsystem": "window",
+      "target": "windows-x86_64",
+      "title": "GUI foundation: track changes without copying the document",
+      "virtual_entry": "@openc/docs/examples/gui-dirty-state/task.p"
+    },
+    {
+      "args": [
+        "--hidden"
+      ],
+      "cases": [
+        {
+          "args": [
+            "--hidden"
+          ],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "gui-layout result=0\n",
+          "id": "hidden-contract"
+        }
+      ],
+      "directory": "gui-layout",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "gui-layout result=0\n",
+      "files": [
+        {
+          "decoded_bytes": 11225,
+          "origin": "docs/sh29_examples/gui-layout/task.p",
+          "relative_path": "task.p",
+          "sha256": "2c7750c1454fd941781952f7910d51a25444404919fe7710d1d2c9d97db9bbc6",
+          "virtual_path": "@openc/docs/examples/gui-layout/task.p"
+        },
+        {
+          "decoded_bytes": 2485,
+          "origin": "docs/sh29_examples/gui-layout/README.md",
+          "relative_path": "README.md",
+          "sha256": "f9bd93554798eed2032810bce238ca62cc8685629cb99652ae7e843b15b2f508",
+          "virtual_path": "@openc/docs/examples/gui-layout/README.md"
+        }
+      ],
+      "id": "gui-layout",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 30,
+      "source": "task.p",
+      "subsystem": "window",
+      "target": "windows-x86_64",
+      "title": "GUI foundation: calculate layout, then place controls",
+      "virtual_entry": "@openc/docs/examples/gui-layout/task.p"
+    },
+    {
+      "args": [
+        "--hidden"
+      ],
+      "cases": [
+        {
+          "args": [
+            "--hidden"
+          ],
+          "expected_exit": 0,
+          "expected_stderr": "",
+          "expected_stdout": "gui-lifetime result=0\n",
+          "id": "hidden-contract"
+        }
+      ],
+      "directory": "gui-lifetime",
+      "entry_relative": "task.p",
+      "entry_relative_path": "task.p",
+      "execution_verified": false,
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "expected_stdout": "gui-lifetime result=0\n",
+      "files": [
+        {
+          "decoded_bytes": 11218,
+          "origin": "docs/sh29_examples/gui-lifetime/task.p",
+          "relative_path": "task.p",
+          "sha256": "ccf58694012e82e93579bcc366413fe7e6dd4b6f2fad760c7579f0d616d87319",
+          "virtual_path": "@openc/docs/examples/gui-lifetime/task.p"
+        },
+        {
+          "decoded_bytes": 2444,
+          "origin": "docs/sh29_examples/gui-lifetime/README.md",
+          "relative_path": "README.md",
+          "sha256": "ca84da92aa3038e87ac525be9d5d746a92eb670443ef0a574df54694cfa64aa4",
+          "virtual_path": "@openc/docs/examples/gui-lifetime/README.md"
+        }
+      ],
+      "id": "gui-lifetime",
+      "mode": "script",
+      "project": null,
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ],
+      "run_timeout_seconds": 30,
+      "source": "task.p",
+      "subsystem": "window",
+      "target": "windows-x86_64",
+      "title": "GUI foundation: release every owned window",
+      "virtual_entry": "@openc/docs/examples/gui-lifetime/task.p"
     }
   ],
   "schema": "openc.sh29.examples_index.v1"

@@ -53,12 +53,12 @@ unsafe void sh31_theme_apply(ref Sh28Host host,ref Sh28Workbench workbench,ref S
     sh31_palette_apply(host,design);sh28_os(host,34,gui.editor,1091,0,sh28_rgb_windows(sh31_tone(design,16777215)),0,0);sh31_scrollbars_tick(host,gui);
     sh31_editor_base(host,gui);
     if gui.dpi!=0 {sh31_tree_images(host,gui);sh31_highlight(host,workbench,gui);}design.syntax_due=1;
-    sh28_os(host,34,gui.editor,11,1,0,0,0);sh28_os(host,34,gui.browser,11,1,0,0,0);sh28_os(host,34,gui.terminal,11,1,0,0,0);design.theme_changing=false;sh31_frame_theme(host,gui);sh28_os(host,187,gui.window,0,0,1413,0,0);
+    sh28_os(host,34,gui.editor,11,1,0,0,0);sh28_os(host,34,gui.browser,11,1,0,0,0);sh28_os(host,34,gui.terminal,11,1,0,0,0);sh31_frame_theme(host,gui);design.theme_changing=false;sh28_os(host,187,gui.window,0,0,1413,0,0);
 }
 unsafe void sh31_frame_theme(ref Sh28Host host,ref Sh28Gui gui) {
-    if gui.design==null {return;}ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.frame_sync || design.theme_changing {return;}design.frame_sync=true;
+    if gui.design==null {return;}ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.frame_sync {return;}design.frame_sync=true;
     ptr byte enabled=memory.alloc(4);usize night=0;if design.night {night=1;}sh28_u32(enabled,0,night);sh28_os(host,210,gui.window,20,sh28_address(enabled),4,0,0);memory.free(enabled);
-    sh28_os12(host,72,gui.window,0,0,0,0,0,55,0,0,0,0,0);sh28_os(host,187,gui.window,0,0,1345,0,0);design.frame_sync=false;
+    usize flags=55;if design.theme_changing {flags=flags|8;}sh28_os12(host,72,gui.window,0,0,0,0,0,flags,0,0,0,0,0);if !design.theme_changing {sh28_os(host,187,gui.window,0,0,1345,0,0);}design.frame_sync=false;
 }
 unsafe void sh31_title(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
     Sh28Bytes title=sh28_bytes(32832);sh28_put(title,"OpenC Editor - ");

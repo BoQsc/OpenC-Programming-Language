@@ -543,6 +543,204 @@
         "task.p",
         "README.md"
       ]
+    },
+    {
+      "id": "gui-idle",
+      "title": "GUI foundation: wait instead of polling",
+      "source": "task.p",
+      "mode": "script",
+      "subsystem": "window",
+      "directory": "gui-idle",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "run_timeout_seconds": 30,
+      "args": [
+        "--hidden"
+      ],
+      "expected_stdout": "gui-idle result=0\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "cases": [
+        {
+          "id": "hidden-contract",
+          "args": [
+            "--hidden"
+          ],
+          "expected_stdout": "gui-idle result=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
+    },
+    {
+      "id": "gui-bulk-text",
+      "title": "GUI foundation: publish a large text buffer once",
+      "source": "task.p",
+      "mode": "script",
+      "subsystem": "window",
+      "directory": "gui-bulk-text",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "run_timeout_seconds": 30,
+      "args": [
+        "--hidden"
+      ],
+      "expected_stdout": "gui-bulk-text result=0\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "cases": [
+        {
+          "id": "hidden-contract",
+          "args": [
+            "--hidden"
+          ],
+          "expected_stdout": "gui-bulk-text result=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
+    },
+    {
+      "id": "gui-event-batch",
+      "title": "GUI foundation: bounded, ordered event batches",
+      "source": "task.p",
+      "mode": "script",
+      "subsystem": "window",
+      "directory": "gui-event-batch",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "run_timeout_seconds": 30,
+      "args": [
+        "--hidden"
+      ],
+      "expected_stdout": "gui-event-batch result=0\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "cases": [
+        {
+          "id": "hidden-contract",
+          "args": [
+            "--hidden"
+          ],
+          "expected_stdout": "gui-event-batch result=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
+    },
+    {
+      "id": "gui-dirty-state",
+      "title": "GUI foundation: track changes without copying the document",
+      "source": "task.p",
+      "mode": "script",
+      "subsystem": "window",
+      "directory": "gui-dirty-state",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "run_timeout_seconds": 30,
+      "args": [
+        "--hidden"
+      ],
+      "expected_stdout": "gui-dirty-state result=0\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "cases": [
+        {
+          "id": "hidden-contract",
+          "args": [
+            "--hidden"
+          ],
+          "expected_stdout": "gui-dirty-state result=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
+    },
+    {
+      "id": "gui-layout",
+      "title": "GUI foundation: calculate layout, then place controls",
+      "source": "task.p",
+      "mode": "script",
+      "subsystem": "window",
+      "directory": "gui-layout",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "run_timeout_seconds": 30,
+      "args": [
+        "--hidden"
+      ],
+      "expected_stdout": "gui-layout result=0\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "cases": [
+        {
+          "id": "hidden-contract",
+          "args": [
+            "--hidden"
+          ],
+          "expected_stdout": "gui-layout result=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
+    },
+    {
+      "id": "gui-lifetime",
+      "title": "GUI foundation: release every owned window",
+      "source": "task.p",
+      "mode": "script",
+      "subsystem": "window",
+      "directory": "gui-lifetime",
+      "entry_relative_path": "task.p",
+      "project": null,
+      "target": "windows-x86_64",
+      "run_timeout_seconds": 30,
+      "args": [
+        "--hidden"
+      ],
+      "expected_stdout": "gui-lifetime result=0\n",
+      "expected_stderr": "",
+      "expected_exit": 0,
+      "cases": [
+        {
+          "id": "hidden-contract",
+          "args": [
+            "--hidden"
+          ],
+          "expected_stdout": "gui-lifetime result=0\n",
+          "expected_stderr": "",
+          "expected_exit": 0
+        }
+      ],
+      "resource_files": [
+        "task.p",
+        "README.md"
+      ]
     }
   ]
 }

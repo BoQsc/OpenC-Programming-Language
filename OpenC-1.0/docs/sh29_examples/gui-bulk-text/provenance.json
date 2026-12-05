@@ -1,0 +1,15 @@
+{
+  "schema": "openc.gui_foundation_source.v1",
+  "id": "gui-bulk-text",
+  "host_sha256": "d46e121ea8a993ed830b6c1c2acef622595566578f78eb081264cacf01e471dd",
+  "configuration": {
+    "id": "gui-bulk-text",
+    "title": "GUI foundation: publish a large text buffer once",
+    "mode": 1,
+    "rows": 8192,
+    "cycles": 0,
+    "focus": "Allocate one bounded UTF-16 buffer, fill it geometrically, then publish it with one SetWindowTextW call. Do not append a control one character at a time."
+  },
+  "source_sha256": "26fdc7a0738b043936c018f7ecf58c370969203e82c6641fd10af7682ec4ef70",
+  "execution_verified": false
+}

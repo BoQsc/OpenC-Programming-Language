@@ -15,6 +15,7 @@ PAGES = (
     "docs/REFERENCE.md", "docs/CAPABILITIES.md", "docs/DEVELOPER_REFERENCE_PLAN.md",
     "docs/BEGINNER_GUIDE_STATUS.md", "docs/WORKBENCH.md",
     "docs/DEVELOPER_GUIDE.md", "docs/SH29_QUALIFICATION.md",
+    "docs/GUI_FOUNDATIONS.md",
     "docs/PRACTICAL_GUIDE.md", "docs/FOUNDATIONS.md", "docs/ENGINEERING_PRACTICES.md", "docs/SH30_QUALIFICATION.md",
     "docs/reference/TOOL_REFERENCE.md", "standard_library/WINDOWS_API_REFERENCE.md",
     "docs/reference/API_CATALOG.md", "standard/README.md",

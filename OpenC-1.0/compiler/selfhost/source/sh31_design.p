@@ -30,6 +30,8 @@ struct Sh31Design {
     bool session_open;usize session_close;
     ptr byte layout_ops;usize layout_count;bool layout_queue;
     usize reference_sequence;
+    usize paint_dc;usize paint_depth;usize paint_started;usize paint_max;usize paint_count;
+    bool paint_committing;
 }
 unsafe void sh31_api_group(ref Sh28Host host,text library,text entries) {
     usize at=0;while at<text.byte_length(entries) {usize index=sh31_octet(entries,at);at=at+2;usize begin=at;while at<text.byte_length(entries) && sh28_byte(entries,at)!=124 {at=at+1;}sh28_host_bind(host,index,library,project_slice(entries,begin,at-begin));at=at+1;}
@@ -77,20 +79,22 @@ unsafe void sh31_chrome(ref Sh28Host host,ref Sh28Gui gui,usize dc) {
         usize control=gui.editor;if index==1 {control=gui.terminal;}if index==2 {control=design.search;}
         if sh28_os(host,154,control,sh28_address(bounds),0,0,0,0)!=0 {
             sh28_os(host,186,0,gui.window,sh28_address(bounds),2,0,0);usize left=sh28_read32(bounds,0);usize upper=sh28_read32(bounds,4);usize right=sh28_read32(bounds,8);usize lower=sh28_read32(bounds,12);
+            usize inset=3*gui.dpi/96;usize header=sh31_density_value(design,30,40)*gui.dpi/96;
+            if left>gui.width || upper>gui.height || right<left || lower<upper || upper<stroke || (index==1 && (left<stroke || upper<header)) || (index==2 && (left<inset || upper<inset)) {index=index+1;continue;}
             if index==0 {left=sidebar;upper=upper-stroke;right=right+stroke;lower=lower+stroke;}
             else if index==1 {left=left-stroke;upper=upper-sh31_density_value(design,30,40)*gui.dpi/96;right=right+stroke;lower=gui.height-bottom-6*gui.dpi/96;}
-            else {usize inset=3*gui.dpi/96;left=left-inset;upper=upper-inset;right=right+inset;lower=lower+inset;}
-            sh31_border(host,design,dc,left,upper,right-left,lower-upper,stroke);
-            if index==1 {sh31_fill(host,dc,design.edge,left,upper+sh31_density_value(design,30,40)*gui.dpi/96-stroke,right-left,stroke);}
+            else {left=left-inset;upper=upper-inset;right=right+inset;lower=lower+inset;}
+            if right>left && lower>upper {sh31_border(host,design,dc,left,upper,right-left,lower-upper,stroke);
+                if index==1 {sh31_fill(host,dc,design.edge,left,upper+header-stroke,right-left,stroke);}}
         }index=index+1;
     }
     index=0;while index<3 {
         usize action=7;if index==1 {action=0;}if index==2 {action=8;}
         usize control=memory.load_usize(gui.buttons+action*8);
-        if sh28_os(host,154,control,sh28_address(bounds),0,0,0,0)!=0 {sh28_os(host,186,0,gui.window,sh28_address(bounds),2,0,0);usize left=sh28_read32(bounds,8)+2*gui.dpi/96;usize upper=sh28_read32(bounds,4)+8*gui.dpi/96;usize height=sh28_read32(bounds,12)-sh28_read32(bounds,4);if height>16*gui.dpi/96 {sh31_fill(host,dc,design.edge,left,upper,stroke,height-16*gui.dpi/96);}}
+        if sh28_os(host,154,control,sh28_address(bounds),0,0,0,0)!=0 {sh28_os(host,186,0,gui.window,sh28_address(bounds),2,0,0);usize left=sh28_read32(bounds,8)+2*gui.dpi/96;usize upper=sh28_read32(bounds,4);usize lower=sh28_read32(bounds,12);if lower>=upper && upper<=gui.height {usize height=lower-upper;if height>16*gui.dpi/96 {sh31_fill(host,dc,design.edge,left,upper+8*gui.dpi/96,stroke,height-16*gui.dpi/96);}}}
         index=index+1;
     }
-    if sh28_os(host,154,design.details,sh28_address(bounds),0,0,0,0)!=0 {sh28_os(host,186,0,gui.window,sh28_address(bounds),2,0,0);sh31_fill(host,dc,design.edge,sh28_read32(bounds,0)-6*gui.dpi/96,gui.height-bottom+4*gui.dpi/96,stroke,bottom-8*gui.dpi/96);}
+    if sh28_os(host,154,design.details,sh28_address(bounds),0,0,0,0)!=0 {sh28_os(host,186,0,gui.window,sh28_address(bounds),2,0,0);usize left=sh28_read32(bounds,0);if left>=6*gui.dpi/96 && left<=gui.width {sh31_fill(host,dc,design.edge,left-6*gui.dpi/96,gui.height-bottom+4*gui.dpi/96,stroke,bottom-8*gui.dpi/96);}}
     memory.free(bounds);
 }
 unsafe void sh31_label(ref Sh28Host host,usize dc,text caption,usize left,usize top,usize width,usize height,usize color,usize font,usize flags) {
@@ -207,7 +211,7 @@ unsafe bool sh31_init(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui 
     return true;
 }
 unsafe void sh31_free(ref Sh28Host host,ref Sh28Gui gui) {
-    if gui.design==null {return;}ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);sh34_free(gui);sh31_icons_free(host,design);
+    if gui.design==null {return;}ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);sh34_free(host,gui);sh31_icons_free(host,design);
     if design.scrollbars!=null {memory.free(design.scrollbars);}if design.scroll_thumb!=0 {sh28_os(host,61,design.scroll_thumb,0,0,0,0,0);}
     if design.ui_font!=0 {sh28_os(host,61,design.ui_font,0,0,0,0,0);}if design.bold_font!=0 {sh28_os(host,61,design.bold_font,0,0,0,0,0);}if design.small_font!=0 {sh28_os(host,61,design.small_font,0,0,0,0,0);}
     sh28_os(host,61,design.background,0,0,0,0,0);sh28_os(host,61,design.paper,0,0,0,0,0);sh28_os(host,61,design.edge,0,0,0,0,0);sh28_os(host,61,design.dark,0,0,0,0,0);sh28_os(host,61,design.blue,0,0,0,0,0);

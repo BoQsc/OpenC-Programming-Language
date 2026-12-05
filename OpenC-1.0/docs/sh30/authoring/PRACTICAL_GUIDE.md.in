@@ -336,6 +336,51 @@ byte buffer holds the x64 message record. Scope actions bound those lifetimes.
 Changing a signature, record layout, pointer range or target requires a fresh
 ABI review; `unsafe` leaves those obligations with the author.
 
+## Small GUI performance contracts
+
+Read [GUI foundations](GUI_FOUNDATIONS.md) for the scope, measurements and public
+callback boundary before treating these lessons as a framework. They share one
+generated host. Each is independently runnable, uses explicit hidden test mode,
+and keeps its window open normally. F6 changes layout; F5 acknowledges changes
+or queues an event batch, not a file save. The complete sources and hidden-case
+contracts below come from the same files exported by F1 Reference.
+
+### Wait instead of polling
+
+{{example:gui-idle/task.p}}
+
+{{cases:gui-idle}}
+
+### Publish a large text buffer once
+
+{{example:gui-bulk-text/task.p}}
+
+{{cases:gui-bulk-text}}
+
+### Bound and preserve event order
+
+{{example:gui-event-batch/task.p}}
+
+{{cases:gui-event-batch}}
+
+### Track dirty state without whole-document copies
+
+{{example:gui-dirty-state/task.p}}
+
+{{cases:gui-dirty-state}}
+
+### Calculate and commit layout
+
+{{example:gui-layout/task.p}}
+
+{{cases:gui-layout}}
+
+### Release resources on normal and early returns
+
+{{example:gui-lifetime/task.p}}
+
+{{cases:gui-lifetime}}
+
 ## Continue from a working result
 
 For a small extension, change the report's line policy and add a fixture that

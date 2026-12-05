@@ -113,10 +113,11 @@ paints and requests one descendant repaint after placement. Parent
 clipping and owner-drawn button erase handling keep child surfaces intact.
 Owner-drawn controls compose into a temporary bitmap and copy the finished
 control in one operation; every paint releases its bitmap and device context.
-The root deliberately does not use `WS_EX_COMPOSITED`: global descendant
-buffering can delay native scrollbar presentation. Local owner-draw buffering
-and child clipping retain the anti-flicker behavior without that global style.
-Microsoft describes the scrolling/presentation tradeoff in
+The root uses constant native descendant buffering. A scoped DC brackets the
+entire native geometry operation, not just child layout; ordinary paint DCs are
+released promptly. No snapshot overlay competes with the control surfaces.
+Scrolling, typing and responsiveness verifiers remain mandatory.
+Microsoft describes the DC-lifetime tradeoff in
 [The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20171018-00/?p=97245).
 Output/Program switches share geometry and do not trigger a full relayout.
 
@@ -253,12 +254,14 @@ update. A backing control's WM_SETREDRAW pause retains its dark scrollbar covers
 the temporarily cleared WS_VISIBLE flag is not mistaken for an intentional hide.
 Scrollbar rectangles are mapped into editor-client coordinates before size checks,
 so crossing a negative virtual-screen coordinate does not expose a light bar.
-Theme changes suspend root redraw and restore its previous visibility, then
-invalidate the client and nonclient frames together. All native control-color
+Theme changes suspend the native editor, project and output controls' repaint,
+without clearing root visibility, then invalidate client and nonclient frames
+together. All native control-color
 fallback brushes are reapplied consistently, including button, dialog and
 scrollbar color requests during restoration. DWM attributes and
-SWP_FRAMECHANGED are applied on first show, theme/composition notifications and
-maximize/minimize restoration; maximizing is not required to initialize a caption.
+SWP_FRAMECHANGED are applied on first show and theme/composition notifications;
+state changes update layout without forcing another frame calculation.
+Maximizing is not required to initialize a caption.
 `verify_sh31_night_lifecycle.py` checks normal captions before any maximize,
 synchronous scrollbar geometry and redraw-pause retention, stresses resize,
 theme/composition messages, restore and Run/Stop, and samples owned GDI surfaces
@@ -418,10 +421,10 @@ colors, document contents, pane geometry and initial feedback are prepared befor
 presentation. After showing the still-cloaked window, the host synchronously
 repaints the frame and every child and flushes GDI. Only then does it mark the
 native presentation ready and remove its own cloak. Startup transitions are
-disabled for this window's lifetime, without changing global Windows animation
+disabled until this first presentation, without changing global Windows animation
 settings. Root-level redraw is never suspended for page or palette changes;
-only child controls are suspended, so the top-level window stays visible. No sleeps, permanent
-layered/composited styles or delayed Night-mode repair are used. A failed gate
+only child controls are suspended, so the top-level window stays visible. No sleeps,
+transition-time surface swaps or delayed Night-mode repair are used. A failed gate
 exits rather than exposing a partially initialized window. The supported Windows
 GUI requires DWM; command-line modes do not acquire a presentation gate.
 
@@ -474,3 +477,142 @@ parentheses. Reserved snippet variables from the parent are removed; the editor'
 environment is never changed. No helper EXE/script is extracted or shipped.
 The suspended broker and its worker stay in the same kill-on-close Job. Console
 input/VT output, Unicode, exit codes and Stop retain the existing terminal path.
+
+## Native minimize, maximize and restore
+
+This section records unqualified implementation experiments, not an authoritative
+GUI base. Physical recordings still expose mixed Night-mode frames, and the
+current resize responsiveness gate remains open. Use the narrow tested contracts
+in [GUI foundations](GUI_FOUNDATIONS.md); do not infer production qualification
+from native-state or completed-paint checks.
+
+Transition qualification is separate from completed native paint. Passing a
+private-desktop test does not establish a flash-free compositor transition.
+The current native controls retain `WS_CLIPCHILDREN` between presentations,
+without switching composition modes during those transitions.
+The per-window forced animation opt-out is limited to startup. Once the first
+complete frame is painted and uncloaked, OpenC restores normal Windows transitions
+and publishes `OpenC.Transitions.Native.v1`. The system's animation preferences
+remain unchanged. The editor and reference use the same presentation path.
+Resize notifications update layout without recursively forcing another native
+frame change. Caption refresh remains part of initial presentation and actual
+theme/composition changes, not each minimize/maximize/restore step.
+Root composition styles stay unchanged throughout the window's lifetime.
+The native root uses constant descendant buffering (`WS_EX_COMPOSITED`), not
+a layered root or snapshot overlay. The important boundary is the **parent
+geometry change**, not just the later child layout: acquiring a root DC after
+resize has started is too late to prevent mixed old/new pane pixels.
+
+The geometry transaction acquires its scoped root DC in
+`WM_WINDOWPOSCHANGING`, before Windows changes the parent size. Resizing discards
+native client-copy preservation (`SWP_NOCOPYBITS` and `WVR_REDRAW`) rather than
+copying stale pane fragments over the new layout. The normal commit runs after
+default `WM_WINDOWPOSCHANGED` handling; a posted commit covers standalone size
+notifications. Native controls are
+placed using deferred positioning, scrollbar covers are synchronized, and the
+whole descendant tree is repainted. Only then does the transaction flush GDI
+and release the DC, allowing the completed buffered scene to be presented.
+The minimized path also releases the transaction; no DC survives until restore.
+
+There is no captured bitmap, PrintWindow replay, layered child, extra top-level
+snapshot window, root hide/re-show, composition-style toggle or compositor wait.
+Ordinary control paints release their DCs promptly. Night-mode native paint
+callbacks cannot reposition scrollbar covers while geometry is pending or
+committing; the commit synchronizes those covers explicitly. Transaction counts
+and maximum duration are exposed through private window properties.
+The native verifier waits for both queued layout and paint completion, checks
+that the transaction ran, that no snapshot overlay exists, and that root style,
+document contents, selection and window identity remain unchanged.
+Negative screen coordinates and repeated no-op geometry requests are covered.
+Native state/layout completion has the same 500 ms native-animation allowance
+as physical-frame verification. Typing and content/interaction budgets are
+unchanged; scrollbar callbacks additionally have a 150 ms maximum.
+
+The self-host project embeds `openc.windows.manifest` via `windows_manifest`.
+It declares Windows compatibility metadata. The bootstrap snapshot carries this
+file, and ordinary `openc build`
+preserves it. Manifest-bearing builds currently bypass the object cache; explicit
+artifact builds retain their existing `--manifest` option. No manifest or helper
+program is extracted at runtime. Windows describes the
+[client-area preservation contract](https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-nccalcsize)
+and [window-positioning contract](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowpos).
+Theme changes also combine the frame refresh with their final full redraw,
+rather than painting the same presentation twice.
+The root stays visible throughout. Gutter measurement
+reuses its paint DC. Native widgets remain the
+input/accessibility controls; no extra top-level window or replacement editor is created.
+Callbacks reuse an immutable USER32 resolver and window-private context property;
+native controls keep their own user data. Border painting rejects transient,
+inverted or off-client rectangles. These changes do not by themselves establish
+that the physical-frame gate passes. No replacement editor, top-level snapshot window,
+animation delay or system animation setting change is used.
+
+`verify_sh36_transitions.py` checks native states, paint completion, HWND identity,
+caption palette and document/selection preservation, including restores to
+negative screen coordinates, for both windows and themes
+on private desktops. This is not a physical frame recording. The explicit
+`record_sh36_desktop.py` tool records the active monitor with Windows Graphics
+Capture or DXGI Desktop Duplication and lossless RGB FFmpeg output, behind a neutral privacy backdrop;
+it briefly shows only owned test windows. Escape aborts. Never run this interactive
+check as an unattended background test. FFmpeg and Pillow are test dependencies,
+not extracted or shipped runtime dependencies.
+The recorder waits for an idle input interval and aborts on real keyboard/mouse
+activity. An interrupted or obscured recording is not valid qualification evidence.
+Only its owned test windows are excluded from Aero Peek during capture; a separate
+topmost stage marker stays readable even when a native control fills the monitor.
+This capture-only setting is not applied to ordinary editor windows.
+Hover tooltips are disabled only for the owned capture windows, so a stationary
+user cursor cannot introduce a timed popup into a geometry comparison.
+
+`verify_sh36_frames.py` examines every captured transition frame against complete
+pre/post states. Only the native caption is masked; changed client pixels above
+8 levels are limited to 0.25% of the frame (caret/antialiasing tolerance). Black
+holes, white flashes, stale pane geometry and a return to the old surface after
+completion fail. Animation-free captures require a complete target within 150 ms;
+user-selected native Windows animations have a 500 ms completion allowance.
+Native content/interaction responsiveness budgets are unchanged. Capture markers,
+frame counts and settled surfaces are validated, and capture gaps are reported.
+Recorded samples do not prove every refresh of a higher-frequency display.
+Native scaling/fading cannot pixel-match a static desktop. Such exceptions do
+not pass automatically: every exceptional frame must be visually inspected and
+listed in an explicit `openc.sh36.native_animation_review.v1` JSON review with
+its cropped RGB hash, footage hash, executable hash, reviewer and notes. The
+only permitted classification is `coherent_native_transition`; actual rendering
+defects must never receive it. `--review` verifies those identities, rejects
+unused/mismatched entries and still rejects a bounce to the old completed scene.
+Reports distinguish exact pixel comparisons from visually reviewed animation
+frames. Full-resolution `review-frame-*.png` files support inspection.
+Native restore can briefly show a coherent cropped source surface before the
+destination layout appears; the same effect was reproduced in a normal Windows
+Notepad control recording. That is distinct from mixed old/new pane fragments,
+blank controls or wrong-theme fills, which must still fail visual review.
+Keep raw captures local; any accidentally exposed desktop content must be
+redacted before sharing. Unit tests cover black/white defects and mask scope.
+
+The complete 27-group UI/CLI matrix, including the GUI foundation lessons, is reproduced with:
+
+```
+python compiler/selfhost/verify_sh36_matrix.py --executable BUILD/openc.exe --source-project BUILD/input/openc.project.json --output OUTPUT --record-desktop
+```
+
+Use a fresh output directory and the candidate's actual compiler source snapshot.
+All checks run serially, with exclusive responsiveness/typing measurements before
+the two consecutive visible recordings (Editor and Reference, Light and Night).
+Frame analysis follows both recordings, so no additional windows appear during
+analysis. For an interactive session, add `--wait-for-capture-ready`; after all
+quiet checks pass, the runner waits up to five minutes for `OUTPUT/capture.ready`.
+Create that empty signal file only when the user is ready to leave input idle
+for about 30 seconds. One executable
+hash and an unchanged source inventory bind the result; component passes from
+different binaries cannot produce a matrix pass. The 12 MiB binary ceiling is
+enforced. Omitting desktop recording intentionally cannot produce full PASS.
+This matrix does not waive the separate strict bootstrap/release qualification.
+During transition development, add `--capture-first` to validate both recordings
+before spending time on the quiet suite. A failed physical audit then stops the
+run; a passing audit still requires all 25 quiet groups on that same executable
+and unchanged source inventory. Performance checks never overlap recording.
+Use `--capture-method wgc` for Windows Graphics Capture. After explicit frame
+review, `--recordings CAPTURE_ROOT --capture-first` re-audits an existing pair
+without reopening windows, then runs all quiet checks. It copies only the raw
+movies, metadata and optional review into fresh evidence, verifies executable,
+producer and movie hashes, and binds the final result to unchanged sources.

@@ -1247,7 +1247,7 @@
     },
     {
       "path": "compiler/selfhost/source/main_driver.p",
-      "tokens_sha256": "e3fd1454ec22d972cc1aa2b7739f4fefc7ad298a6a9a933a3b0b5e19b6063c1b"
+      "tokens_sha256": "57ad1793811882a00405ba0b4e2f2bd6d785ac13ca0cc8b5f1ca19afe07312bf"
     },
     {
       "path": "compiler/selfhost/source/sh28_driver.p",
@@ -1275,7 +1275,7 @@
     },
     {
       "path": "compiler/selfhost/source/sh29_docs_gui.p",
-      "tokens_sha256": "fd268912c13a7078755479b795428598f02abeffbedbf1ab669548f6eda68cce"
+      "tokens_sha256": "b3841c2c6e4df7468f2e0513aee2b32f978d1f34694ee0c559f6b7ce4ed10a00"
     }
   ],
   "schema": "openc.sh29.commands.v1"

@@ -62,7 +62,7 @@ unsafe Sh31Message sh31_message(ref Sh28Host host,ref Sh28Workbench workbench,re
         usize control=sh28_os(host,172,window,0,0,0,0,0);usize original=design.button_proc;
         bool surface=window==gui.editor || window==gui.terminal || window==gui.browser;
         usize redraw_bit=1;if window==gui.terminal {redraw_bit=2;}if window==gui.browser {redraw_bit=4;}if surface && message==11 && first==0 && (sh28_os(host,142,window,4294967280,0,0,0,0)&268435456)!=0 {design.redraw_mask=design.redraw_mask|redraw_bit;}
-        if surface && design.night && !design.arranging && !design.theme_changing && (message==15 || message==133 || message==791 || message==792) {sh31_scrollbars_tick(host,gui);}
+        if surface && design.night && !design.arranging && !design.theme_changing && design.paint_depth==0 && !gui.geometry_pending && (message==15 || message==133 || message==791 || message==792) {sh31_scrollbars_tick(host,gui);}
         if control>=230 && control<=235 {return sh31_scroll_message(host,workbench,gui,control-230,message,first,second);}
         if message==20 && window==gui.tabs && design.night {sh28_os(host,39,window,sh28_address(host.scratch),0,0,0,0);sh28_os(host,129,first,sh28_address(host.scratch),design.background,0,0,0);return Sh31Message{handled=true,value=1};}
         if message==20 && !surface && window!=gui.tabs {return Sh31Message{handled=true,value=1};}
@@ -113,13 +113,13 @@ unsafe Sh31Message sh31_message(ref Sh28Host host,ref Sh28Workbench workbench,re
         if surface && message==11 && first!=0 {design.redraw_mask=design.redraw_mask&~redraw_bit;}
         if window==gui.editor && (message==12 || message==48) {sh31_editor_base(host,gui);}
         if surface && message==794 {if window==gui.editor {sh28_os(host,34,window,1091,0,sh28_rgb_windows(sh31_tone(design,16777215)),0,0);sh31_editor_base(host,gui);}if window==gui.terminal {sh28_os(host,34,window,1091,0,sh28_rgb_windows(sh28_default_bg()),0,0);}if window==gui.browser {sh28_os(host,34,window,4381,0,sh28_rgb_windows(sh31_tone(design,16777215)),0,0);sh28_os(host,34,window,4382,0,sh28_rgb_windows(sh31_tone(design,1515561)),0,0);}}
-        if surface && !design.arranging && !design.theme_changing && (message==5 || message==71 || message==126 || message==11 || message==12 || message==48 || message==182 || message==1246 || message==276 || message==277 || message==522 || message==526 || message==794) {sh31_scrollbars_tick(host,gui);}
+        if surface && !design.arranging && !design.theme_changing && design.paint_depth==0 && !gui.geometry_pending && (message==5 || message==71 || message==126 || message==11 || message==12 || message==48 || message==182 || message==1246 || message==276 || message==277 || message==522 || message==526 || message==794) {sh31_scrollbars_tick(host,gui);}
         if window==gui.editor && (message==277 || message==276 || message==522 || message==526 || message==256 || message==258) {sh28_os(host,73,design.gutter,0,0,0,0,0);}
         return Sh31Message{handled=true,value=result};
     }
     if message==43 {bool drawn=sh31_draw_item(host,workbench,gui,second);return Sh31Message{handled=drawn,value=1};}
-    if message==5 {usize previous=design.size_state;design.size_state=first;if first!=1 {sh31_layout(host,workbench,gui);if previous!=first && (previous!=0 || first!=0) {sh31_frame_theme(host,gui);}}return Sh31Message{handled=true,value=0};}
-    if (message==24 && first!=0) || message==794 || message==798 || message==26 {sh31_frame_theme(host,gui);sh31_scrollbars_tick(host,gui);}
+    if message==5 {design.size_state=first;if first!=1 {sh31_layout(host,workbench,gui);}return Sh31Message{handled=true,value=0};}
+    if (message==24 && first!=0 && !gui.startup_presented) || message==794 || message==798 || message==26 {sh31_frame_theme(host,gui);sh31_scrollbars_tick(host,gui);}
     if message==20 {
         sh28_os(host,39,gui.window,sh28_address(host.scratch),0,0,0,0);sh28_os(host,129,first,sh28_address(host.scratch),design.background,0,0,0);sh31_chrome(host,gui,first);return Sh31Message{handled=true,value=1};
     }

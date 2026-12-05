@@ -9,16 +9,19 @@ unsafe void sh31_move(ref Sh28Host host,ref Sh28Gui gui,usize window,usize left,
     memory.free(bounds);if same {return;}
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);
     if design.layout_queue {ptr Sh34Placement entry=sh34_placement(design,window);if entry!=null {(*entry).left=left;(*entry).top=top;(*entry).width=width;(*entry).height=height;(*entry).move=true;return;}}
-    usize flags=20;if design.arranging {flags=28;}sh28_os12(host,72,window,0,left,top,width,height,flags,0,0,0,0,0);
+    usize flags=276;if design.arranging {flags=284;}sh28_os12(host,72,window,0,left,top,width,height,flags,0,0,0,0,0);
 }
 unsafe void sh31_visible(ref Sh28Host host,usize window,bool shown) {bool visible=(sh28_os(host,142,window,4294967280,0,0,0,0)&268435456)!=0;if visible==shown {return;}usize command=0;if shown {command=4;}sh28_os(host,40,window,command,0,0,0,0);}
 unsafe void sh31_caption(ref Sh28Host host,usize window,text value) {
     usize units=sh28_os(host,37,window,0,0,0,0,0);Sh28Bytes previous=sh28_bytes(units*3+4);sh28_gui_get_text(host,window,previous);bool same=previous.ok && text.equal(sh28_view(previous),value);sh28_free(previous);if !same {sh28_gui_text(host,window,value);}
 }
 unsafe usize sh31_line_height(ref Sh28Host host,ref Sh28Gui gui) {
-    usize dc=sh28_os(host,114,gui.editor,0,0,0,0,0);if dc==0 {return 19*gui.dpi/96;}usize previous=sh28_os(host,116,dc,gui.font,0,0,0,0);
+    usize dc=sh28_os(host,114,gui.editor,0,0,0,0,0);if dc==0 {return 19*gui.dpi/96;}usize height=sh31_line_height_dc(host,gui,dc);sh28_os(host,115,gui.editor,dc,0,0,0,0);return height;
+}
+unsafe usize sh31_line_height_dc(ref Sh28Host host,ref Sh28Gui gui,usize dc) {
+    usize previous=sh28_os(host,116,dc,gui.font,0,0,0,0);
     ptr byte metrics=memory.alloc(64);sh28_workbench_zero(metrics,64);usize height=19*gui.dpi/96;if sh28_os(host,117,dc,sh28_address(metrics),0,0,0,0)!=0 {height=sh28_read32(metrics,0)+sh28_read32(metrics,16);}
-    memory.free(metrics);if previous!=0 {sh28_os(host,116,dc,previous,0,0,0,0);}sh28_os(host,115,gui.editor,dc,0,0,0,0);if height==0 {height=1;}return height;
+    memory.free(metrics);if previous!=0 {sh28_os(host,116,dc,previous,0,0,0,0);}if height==0 {height=1;}return height;
 }
 unsafe void sh31_status_layout(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
     if gui.design==null {sh28_gui_status_layout(host,workbench,gui);return;}
@@ -43,7 +46,7 @@ unsafe void sh31_close_position(ref Sh28Host host,ref Sh28Gui gui) {
 }
 unsafe void sh31_layout(ref Sh28Host host,ref Sh28Workbench workbench,ref Sh28Gui gui) {
 
-    ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.arranging {return;}
+    ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if design.arranging || (gui.geometry_pending && !design.paint_committing) {return;}
     sh28_os(host,39,gui.window,sh28_address(host.scratch),0,0,0,0);usize width=sh28_read32(host.scratch,8);usize height=sh28_read32(host.scratch,12);
     usize dpi=sh28_os(host,48,gui.window,0,0,0,0,0);if dpi==0 {dpi=96;}
     if width==gui.width && height==gui.height && dpi==gui.dpi {return;}

@@ -149,6 +149,8 @@ def main(milestone="SH-29") -> int:
             gate("learning-generation-negative-probes", ROOT / "scripts/test_sh30_reference_generation.py")
             gate("gui-harness-regressions", HERE / "test_sh30_gui_harness.py")
         gate("source-registration", HERE / "register_sh29_sources.py", "--check")
+        gate("gui-foundation-contracts", HERE / "verify_gui_foundations.py", "--executable", compiler,
+             "--embedded", "--output", output / "gui-foundations", timeout=180)
         gate("source-inventory", HERE / "verify_sh28_source_inventory.py", "--require-plan")
         gate("offline-reference-examples", HERE / "verify_sh29_reference.py", "--executable", compiler,
              "--output", output / "reference", "--offline", timeout=900)
@@ -196,6 +198,8 @@ def main(milestone="SH-29") -> int:
              "--output", output / "first-visible-startup", timeout=180)
         gate("full-launch", HERE / "verify_sh35_launch.py", "--executable", compiler,
              "--output", output / "full-launch", timeout=300)
+        gate("window-transitions", HERE / "verify_sh36_transitions.py", "--executable", compiler,
+             "--output", output / "window-transitions", timeout=180)
         gate("windows-integration", HERE / "verify_sh28_windows_integration.py", "--executable", compiler,
              "--output", output / "windows", timeout=300)
         if source_inventory(ROOT)["fingerprint"] != frozen["fingerprint"]:

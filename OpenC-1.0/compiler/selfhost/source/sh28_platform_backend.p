@@ -113,6 +113,15 @@ unsafe bool sh28_native_intrinsic(ref IrContext context, ref DCompilerCallSpan c
         sh28_native_terminal_emit(function, result); return true;
     }
     bool gui_callback = native_compiler_span_is(call_span, "sh28_gui_callback_address");
+    if native_compiler_span_is(call_span,"sh28_gui_cached_context") {
+        if d_operand_count(context,instruction)!=1 {function.code.ok=false;return true;}
+        native_cache_prepare_address(function,120,"user32.dll","GetPropW");
+        x64_mov_r64_memory(function.code,0,4,608);x64_mov_r64_imm64(function.code,11,cast(u64,1));x64_cmp_r64_r64(function.code,0,11);
+        usize unavailable=native_skip(function.code,4);
+        native_load(function,d_operand_value(context,instruction,0),1);native_constant_ascii(function,"OpenC.Context.v1",true,2);x64_call_r64(function.code,0);
+        usize complete=native_jump(function.code);native_skip_end(function.code,unavailable);x64_mov_r64_imm64(function.code,0,cast(u64,0));native_skip_end(function.code,complete);
+        native_store(function,result,0);return true;
+    }
     if gui_callback || native_compiler_span_is(call_span, "sh28_terminal_callback_address") {
         if d_operand_count(context, instruction) != 0 { function.code.ok = false; return true; }
         text callback_name = "sh28_terminal_control_proc";

@@ -567,11 +567,15 @@ def validate_publication(record, markdown):
 def generate(root: Path = ROOT) -> dict[str, bytes]:
     b = Reference(root)
     b.src.raw("scripts/generate_sh29_reference.py"); b.src.raw("scripts/generate_api_reference.py")
+    for path in ("scripts/generate_gui_foundations.py", "docs/sh29_examples/gui-foundations/catalog.json",
+                 "docs/sh29_examples/gui-foundations/host.p.in"):
+        b.src.raw(path)
     core_pages(b); api_pages(b); command_pages(b); example_pages(b)
     pages = {"reference": ("Full reference", "docs/REFERENCE.md"),
              "practical-guide": ("Practical guide", "docs/PRACTICAL_GUIDE.md"),
              "foundations": ("Language foundations", "docs/FOUNDATIONS.md"),
              "engineering-practices": ("Engineering practices", "docs/ENGINEERING_PRACTICES.md"),
+             "gui-foundations": ("GUI foundations and measurement boundaries", "docs/GUI_FOUNDATIONS.md"),
              "capabilities": ("Capabilities and availability", "docs/CAPABILITIES.md"),
              "developer-guide": ("Developer guide", "docs/DEVELOPER_GUIDE.md"),
              "workbench": ("Workbench reference", "docs/WORKBENCH.md"),

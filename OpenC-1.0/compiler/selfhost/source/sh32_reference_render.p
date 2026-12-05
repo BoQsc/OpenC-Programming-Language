@@ -74,5 +74,5 @@ unsafe void sh32_chrome(ref Sh28Host host,ref Sh28Gui gui,usize dc) {
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);if gui.width==0 || gui.dpi==0 {return;}
     usize dpi=gui.dpi;sh31_fill(host,dc,design.edge,0,44*dpi/96,gui.width,1);sh31_fill(host,dc,design.edge,0,gui.height-30*dpi/96,gui.width,1);
     ptr byte bounds=memory.alloc(16);usize index=0;while index<4 {usize target=gui.command;if index==1 {target=gui.editor;}if index==2 {target=gui.browser;}if index==3 {target=gui.terminal;}
-        if sh28_os(host,154,target,sh28_address(bounds),0,0,0,0)!=0 {sh28_os(host,186,0,gui.window,sh28_address(bounds),2,0,0);usize left=sh28_read32(bounds,0);usize top=sh28_read32(bounds,4);usize right=sh28_read32(bounds,8);usize bottom=sh28_read32(bounds,12);if left>0 && top>0 {sh31_border(host,design,dc,left-1,top-1,right-left+2,bottom-top+2,1);}}index=index+1;}memory.free(bounds);
+        if sh28_os(host,154,target,sh28_address(bounds),0,0,0,0)!=0 {sh28_os(host,186,0,gui.window,sh28_address(bounds),2,0,0);usize left=sh28_read32(bounds,0);usize top=sh28_read32(bounds,4);usize right=sh28_read32(bounds,8);usize bottom=sh28_read32(bounds,12);if left>0 && top>0 && left<=gui.width && top<=gui.height && right>=left && bottom>=top {sh31_border(host,design,dc,left-1,top-1,right-left+2,bottom-top+2,1);}}index=index+1;}memory.free(bounds);
 }

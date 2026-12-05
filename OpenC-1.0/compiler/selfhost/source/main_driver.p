@@ -52,9 +52,12 @@ unsafe i32 build_default_windows_options(
         d_buffer_destroy(record);
         return 64;
     }
+    DBuffer manifest_path=d_buffer_create(32768);ptr byte manifest_cleanup_owner=reinterpret(ptr byte,&manifest_path);scope d_buffer_destroy_owner(manifest_cleanup_owner);
+    if !project_windows_manifest(project_path,manifest_path) {io.error("error: project windows_manifest must be one nonempty path string\n");d_buffer_destroy(record);return 64;}
+    options.manifest_path=d_buffer_text(manifest_path);
     DBuffer cache_path = d_buffer_create(text.byte_length(output_executable) + 40);
     ptr byte cache_path_cleanup_owner = reinterpret(ptr byte, &cache_path); scope d_buffer_destroy_owner(cache_path_cleanup_owner);
-    if use_cache && cache_path.ok {
+    if use_cache && cache_path.ok && text.byte_length(options.manifest_path)==0 {
         d_put(cache_path, output_executable);
         d_put(cache_path, ".openc-cache/objects");
         if cache_path.ok {

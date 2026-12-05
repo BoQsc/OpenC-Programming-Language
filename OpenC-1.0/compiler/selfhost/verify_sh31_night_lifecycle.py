@@ -153,6 +153,8 @@ def verify(executable, output):
                                 with frame_sampling:
                                     if native.user.IsIconic(window):
                                         continue
+                                    retained=native.user.GetDlgItem(window,300)
+                                    before_covered=bool(retained and native.user.IsWindowVisible(retained))
                                     dc = native.user.GetDC(control)
                                     if not dc:
                                         continue
@@ -160,12 +162,13 @@ def verify(executable, output):
                                         color = graphics.GetPixel(dc, horizontal, vertical)
                                     finally:
                                         native.user.ReleaseDC(control, dc)
+                                    after_covered=bool(retained and native.user.IsWindowVisible(retained))
                                 if color == 0xffffffff:
                                     samples['unavailable'] += 1
                                 else:
                                     samples['valid'] += 1
                                     if all((color >> shift) & 255 > 210 for shift in (0, 8, 16)) and len(samples['white']) < 20:
-                                        samples['white'].append({'control': identifier, 'color': hex(color), 'phase': phase[0], 'screen': [origin.x, origin.y],
+                                        samples['white'].append({'control': identifier, 'color': hex(color), 'phase': phase[0], 'screen': [origin.x, origin.y], 'before_covered':before_covered,'after_covered':after_covered,
                                             'before_bounds': before_bounds, 'after_bounds': bounds(native, window),
                                             'before_iconic': before_iconic, 'after_iconic': bool(native.user.IsIconic(window))})
                         time.sleep(.001)

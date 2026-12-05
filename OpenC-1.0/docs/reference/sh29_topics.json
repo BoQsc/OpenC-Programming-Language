@@ -6674,6 +6674,96 @@
       "virtual_path": "@openc/docs/topics/example.eval.txt"
     },
     {
+      "decoded_bytes": 2795,
+      "id": "example.gui-bulk-text",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/gui-bulk-text/README.md",
+          "sha256": "93b9cf4c727f6271ff4c9d505808d3bd75008a570573e04455ce6690df6e8762"
+        }
+      ],
+      "sha256": "af5abf1bbb2bf22962495c53c588c016ed486ee4f3db9575195018411f0947ec",
+      "title": "GUI foundation: publish a large text buffer once",
+      "virtual_path": "@openc/docs/topics/example.gui-bulk-text.txt"
+    },
+    {
+      "decoded_bytes": 2863,
+      "id": "example.gui-dirty-state",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/gui-dirty-state/README.md",
+          "sha256": "bf03ec4447351e8e9ca2150f06ae5aec68544229146a8d553bdc7387d4dddf36"
+        }
+      ],
+      "sha256": "f6e6d53b38285fc85bbca5d4f443f9981d909482c28c2b58bbcf3f2b69926e63",
+      "title": "GUI foundation: track changes without copying the document",
+      "virtual_path": "@openc/docs/topics/example.gui-dirty-state.txt"
+    },
+    {
+      "decoded_bytes": 2790,
+      "id": "example.gui-event-batch",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/gui-event-batch/README.md",
+          "sha256": "1920a09b6a4960b21b809e58f0177d4c8b60d6487858c23a0f8c2cba81270969"
+        }
+      ],
+      "sha256": "42974b43738ba6eff9e06755bd069173e1482d600b1556b488c9d237e734b487",
+      "title": "GUI foundation: bounded, ordered event batches",
+      "virtual_path": "@openc/docs/topics/example.gui-event-batch.txt"
+    },
+    {
+      "decoded_bytes": 2703,
+      "id": "example.gui-idle",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/gui-idle/README.md",
+          "sha256": "5aa83f31df9774d6715cab5f1575b9e65076c491fa662aa389bd8108adcbf354"
+        }
+      ],
+      "sha256": "ac495efc6060f98dc8734ddf8c1409d266cdbb1ed1a20b10c4c1edc8d0507371",
+      "title": "GUI foundation: wait instead of polling",
+      "virtual_path": "@openc/docs/topics/example.gui-idle.txt"
+    },
+    {
+      "decoded_bytes": 2865,
+      "id": "example.gui-layout",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/gui-layout/README.md",
+          "sha256": "f9bd93554798eed2032810bce238ca62cc8685629cb99652ae7e843b15b2f508"
+        }
+      ],
+      "sha256": "279e9a402addeb5ec21fa8000d16457d5a31511ca5c201ebf18b96d2f7694404",
+      "title": "GUI foundation: calculate layout, then place controls",
+      "virtual_path": "@openc/docs/topics/example.gui-layout.txt"
+    },
+    {
+      "decoded_bytes": 2806,
+      "id": "example.gui-lifetime",
+      "kind": "example",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh29_examples/gui-lifetime/README.md",
+          "sha256": "ca84da92aa3038e87ac525be9d5d746a92eb670443ef0a574df54694cfa64aa4"
+        }
+      ],
+      "sha256": "8a7796f7e3655c975348c85c256658e5d11b157bda683851e04eea7da8e9fe0a",
+      "title": "GUI foundation: release every owned window",
+      "virtual_path": "@openc/docs/topics/example.gui-lifetime.txt"
+    },
+    {
       "decoded_bytes": 853,
       "id": "example.hello",
       "kind": "example",
@@ -6794,6 +6884,21 @@
       "virtual_path": "@openc/docs/topics/grammar.txt"
     },
     {
+      "decoded_bytes": 4947,
+      "id": "gui-foundations",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/GUI_FOUNDATIONS.md",
+          "sha256": "f15f4576794099fe13d0eda6fc60c090a5f96583f1ba68b919bf37c421683fba"
+        }
+      ],
+      "sha256": "51d89ca4b4898b1717275b11cf1f8d3a54f1125fb44e6d4013d4c3ee079ee905",
+      "title": "GUI foundations and measurement boundaries",
+      "virtual_path": "@openc/docs/topics/gui-foundations.txt"
+    },
+    {
       "decoded_bytes": 6873,
       "id": "hosted",
       "kind": "topic",
@@ -6839,17 +6944,17 @@
       "virtual_path": "@openc/docs/topics/native.txt"
     },
     {
-      "decoded_bytes": 35232,
+      "decoded_bytes": 105051,
       "id": "practical-guide",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/PRACTICAL_GUIDE.md",
-          "sha256": "039170d8f752c5bc56216677b22ac0b5af113757a00de23d1933697248c2f98a"
+          "sha256": "4e8ad8f067e9e96647c7748b871119a1d5b658e1fbb493926caf4168ea8303a6"
         }
       ],
-      "sha256": "c679ea7f04e7c9dff892068ee03ec9026c732646d9862dad2342ff8938bf2e79",
+      "sha256": "19aa0cbeb0ddb7b51c44c9bb9f7abb63c54677d237f8330518b24f27651a1262",
       "title": "Practical guide",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
@@ -6869,17 +6974,17 @@
       "virtual_path": "@openc/docs/topics/publication.txt"
     },
     {
-      "decoded_bytes": 8439,
+      "decoded_bytes": 8567,
       "id": "reference",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/REFERENCE.md",
-          "sha256": "64add84ff4ab10077ba65cadd4804142e5c59a38ef23c21eec1dbb39628a300b"
+          "sha256": "72c8582c1fc48618595428e6d72e1853f824a14b402e955fe34f593636a55a4e"
         }
       ],
-      "sha256": "6bde4ae1cf347b0b97ca26398d87724be57e43a87ca37f2641042e587f768790",
+      "sha256": "19a08043da43a05c503bdb22f91bffa8126b7c2b6a19f333449f60a040e0a53a",
       "title": "Full reference",
       "virtual_path": "@openc/docs/topics/reference.txt"
     },
@@ -6899,17 +7004,17 @@
       "virtual_path": "@openc/docs/topics/security.txt"
     },
     {
-      "decoded_bytes": 47105,
+      "decoded_bytes": 47726,
       "id": "tooling",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/reference/TOOL_REFERENCE.md",
-          "sha256": "a36b37f9de94486abc713b2bd16e850ea35745643b19fc9b958917cde813ef99"
+          "sha256": "cdedcfcc34830256f6fcf57844e1c4cd68d59a40bd0f82dbeb6ae1776e061a50"
         }
       ],
-      "sha256": "f228be5c358efaf1b620c9adf038d282326ea069beb71bf2bfd5971d9ea2d09f",
+      "sha256": "92f33db398a84e7ead3087ceacb837b4b0fbe4b23fc5d6689af9072f6e828759",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },

@@ -47,8 +47,11 @@ def required_paths(root: Path) -> dict[str, set[str]]:
         ("tools_python", "compiler/selfhost/*sh33*.py"),
         ("tools_python", "compiler/selfhost/*sh34*.py"),
         ("tools_python", "compiler/selfhost/*sh35*.py"),
+        ("tools_python", "compiler/selfhost/*sh36*.py"),
         ("tools_python", "compiler/selfhost/gui_test_desktop.py"),
         ("tools_python", "scripts/generate_workbench_icons.py"),
+        ("tools_python", "scripts/generate_gui_foundations.py"),
+        ("tools_python", "compiler/selfhost/*gui_foundations*.py"),
         ("tools_python", "compiler/selfhost/*sh29*.py"),
         ("tools_python", "scripts/*sh29*.py"),
         ("tools_python", "scripts/*reference*.py"),
@@ -66,6 +69,7 @@ def required_paths(root: Path) -> dict[str, set[str]]:
     groups["required_non_source"].update(p.relative_to(root).as_posix() for p in root.glob("standard_library/*REFERENCE*.md"))
     groups["required_non_source"].update(p.relative_to(root).as_posix() for p in root.glob("release/SH29*.json"))
     groups["required_non_source"].add("scripts/requirements-workbench.txt")
+    groups["required_non_source"].add("compiler/selfhost/openc.windows.manifest")
     return groups
 
 

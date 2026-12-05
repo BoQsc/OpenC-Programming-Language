@@ -30,6 +30,7 @@ Foundations and engineering reference
 | Understand source units, modules versus types, imports and project mapping | Foundations [[foundations]] |
 | Understand plain values, resources, views, initialization and status/out proof | Foundations [[foundations]] |
 | Design statuses, output publication, ownership and cleanup | Engineering practices [[engineering-practices]] |
+| Build small, measurable GUI examples without mistaking them for a qualified framework | GUI foundations [[gui-foundations]] |
 | Review flush, partial output and replacement policy | Incomplete output [[engineering-practices]] |
 | Review bounds, Unicode, unsafe/FFI, security and failure-path testing | Engineering practices [[engineering-practices]] |
 

@@ -7,19 +7,22 @@ import system.text;
 // A winning initializer retains one DLL reference until process exit. Losing
 // initializers release theirs; sentinel 1 remembers an unavailable API.
 unsafe void native_cache_prepare_sha(ref NativeFunction function) {
-    native_data_address(function, 0, 10);
+    native_cache_prepare_address(function,0,"bcrypt.dll","BCryptHash");
+}
+unsafe void native_cache_prepare_address(ref NativeFunction function,usize offset,text library,text symbol) {
+    native_data_address(function, offset, 10);
     x64_mov_r64_memory(function.code, 0, 10, 0);
     x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
     x64_emit_u8(function.code, 192);
     usize cached = native_skip(function.code, 5);
-    native_windows_dynamic_prepare(function, "bcrypt.dll", "BCryptHash");
+    native_windows_dynamic_prepare(function, library, symbol);
     x64_mov_r64_memory(function.code, 11, 4, 608);
     x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133);
     x64_emit_u8(function.code, 219);
     usize found = native_skip(function.code, 5);
     x64_mov_r64_imm64(function.code, 11, cast(u64, 1));
     native_skip_end(function.code, found);
-    native_data_address(function, 0, 10);
+    native_data_address(function, offset, 10);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
     native_atomic_compare_exchange_r10_r11(function);
     usize lost = native_skip(function.code, 5);

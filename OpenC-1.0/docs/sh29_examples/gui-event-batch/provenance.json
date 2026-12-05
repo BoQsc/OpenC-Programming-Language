@@ -1,0 +1,15 @@
+{
+  "schema": "openc.gui_foundation_source.v1",
+  "id": "gui-event-batch",
+  "host_sha256": "d46e121ea8a993ed830b6c1c2acef622595566578f78eb081264cacf01e471dd",
+  "configuration": {
+    "id": "gui-event-batch",
+    "title": "GUI foundation: bounded, ordered event batches",
+    "mode": 2,
+    "rows": 1,
+    "cycles": 0,
+    "focus": "Process at most eight queued messages before updating application status. Verify every application event sequence number. F5 posts another 32 events."
+  },
+  "source_sha256": "8d7afdb0d7eef89a6821c2e8aff0aed521425b44ab6f9a0a47a9e84cec5ef3b2",
+  "execution_verified": false
+}

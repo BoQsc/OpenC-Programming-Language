@@ -8,6 +8,7 @@ unsafe usize sh28_platform_word(ptr byte value) { return 0; }
 unsafe ptr byte sh28_platform_pointer(usize value) { return null; }
 unsafe usize sh28_platform_call(usize address, ptr byte arguments, usize count) { return 0; }
 unsafe usize sh28_gui_callback_address() { return 0; }
+unsafe usize sh28_gui_cached_context(usize window) { return 0; }
 unsafe usize sh28_platform_read_byte() { return 256; }
 unsafe bool sh28_platform_is_terminal() { return false; }
 

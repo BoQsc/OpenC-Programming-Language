@@ -168,7 +168,7 @@ class OwnedMetrics:
         root = self._sample()
         with self.lock: self.report["checkpoints"].append({"name": name, "root": root})
 
-    def running_program(self, executable, seen):
+    def running_program(self, executable, seen, require_user_cpu=True):
         """Return a handle and creation identity only for a new live owned EXE."""
         owned,names,identities=self._inventory();k=self.kernel
         expected=str(Path(executable).resolve()).casefold()
@@ -183,7 +183,7 @@ class OwnedMetrics:
                 creation=W.FILETIME();exit_time=W.FILETIME();kernel=W.FILETIME();user=W.FILETIME()
                 assert k.GetProcessTimes(handle,C.byref(creation),C.byref(exit_time),C.byref(kernel),C.byref(user))
                 user_cpu=(user.dwHighDateTime<<32)|user.dwLowDateTime
-                if user_cpu==0:continue  # require observed execution of the busy-loop workload
+                if require_user_cpu and user_cpu==0:continue
                 identity=(pid,(creation.dwHighDateTime<<32)|creation.dwLowDateTime)
                 if identity[1]!=identities[pid]:continue
                 code=W.DWORD();assert k.GetExitCodeProcess(handle,C.byref(code))

@@ -134,7 +134,7 @@ unsafe i32 sh29_gui_reference(text initial_topic) {
         reference_links = memory.alloc(4096), reference_link_count = 0, reference_link_selection = ~cast(usize, 0),
         host=reinterpret(ptr byte,&h),tabs=0,close_tab=0,output_label=0,tab_data=null,tab_count=0,tab_active=0,tab_serial=0,pending_tab=~cast(usize,0),
         pending_close=false,closing=false,open_requests=sh28_bytes(0),profile_token=0,
-        tooltips=0,tooltip_texts=null,tooltip_flags=0,tooltip_dpi=0,tooltip_tab_mode=0,editor_input_due=0,editor_sync_limit=0,startup_held=false,startup_presented=false};
+        tooltips=0,tooltip_texts=null,tooltip_flags=0,tooltip_dpi=0,tooltip_tab_mode=0,editor_input_due=0,editor_sync_limit=0,startup_held=false,startup_presented=false,geometry_pending=false};
     sh28_workbench_zero(g.buttons, 128); sh28_workbench_zero(g.reference_history, 512);
     ptr byte context = memory.alloc(24); memory.store_usize(context, sh28_address(reinterpret(ptr byte, &h)));
     memory.store_usize(context + 8, sh28_address(reinterpret(ptr byte, &w))); memory.store_usize(context + 16, sh28_address(reinterpret(ptr byte, &g)));

@@ -4,6 +4,7 @@ import system.text;
 
 unsafe void sh31_subclass(ref Sh28Host host,ref Sh28Gui gui,usize window,usize kind) {
     ref Sh31Design design=*reinterpret(ptr Sh31Design,gui.design);
+    usize context=sh28_os(host,142,gui.window,4294967275,0,0,0,0);Sh28Bytes context_key=sh28_wide("OpenC.Context.v1");sh28_os(host,101,window,sh28_address(context_key.data),context,0,0,0);sh28_free(context_key);
     usize previous=sh28_os(host,140,window,4294967292,sh28_gui_callback_address(),0,0,0);
     if kind==0 {design.editor_proc=previous;}else if kind==1 {design.button_proc=previous;}else if kind==2 {design.static_proc=previous;}else if kind==3 {design.tab_proc=previous;}else if kind==4 {design.scroll_proc=previous;}else if kind==5 {design.tree_proc=previous;}else {design.terminal_proc=previous;}
 }
