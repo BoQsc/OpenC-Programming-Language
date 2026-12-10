@@ -72,7 +72,7 @@ unsafe void cli_json_text(ref DBuffer output, text value) {
 }
 
 text cli_version() {
-    return "1.1.0";
+    return "1.4.0-dev.SH37";
 }
 
 void cli_print_help() {
@@ -311,6 +311,8 @@ unsafe void cli_render_failed_output(text output) {
             } else {
                 cli_render_flow_error(line);
             }
+        } else if starts_with_ascii(line, 0, "error[OPENC-ACCEPTANCE] ") {
+            io.error(line); io.error("\n");
         } else if starts_with_ascii(line, 0, "PROJECT_ERROR ") {
             CliWordCursor words = CliWordCursor{ value = 0 };
             cli_next_word(line, words);

@@ -24,6 +24,35 @@ unsafe bool backend_native_scalar_emit_call(
         if kind != 3 || target >= context.symbols.length || count > 30 {
             function.code.ok = false; return true;
         }
+        CExternalLinkSpan external_link = c_external_link_span(context, target);
+        text external_name = "";
+        bool kernel_call = false;
+        usize kernel_import = pe32_import_count();
+        if external_link.found {
+            text external_source = d_symbol_source(context, target);
+            external_name = project_slice(external_source, external_link.start, external_link.length);
+            usize arity = native_kernel32_arity(external_name);
+            kernel_call = arity != 255;
+            if kernel_call {
+                if arity != count || hidden || (!native_scalar_type(context, type_id) && type_id != semantic_type_void()) { function.code.ok = false; return true; }
+                usize parameter_index = 0;
+                while parameter_index < count {
+                    usize parameter = c_call_parameter(context, instruction, parameter_index);
+                    if parameter >= context.symbols.length || !native_scalar_type(context, read_record_field(context.symbol_data, parameter, 4)) { function.code.ok = false; return true; }
+                    parameter_index = parameter_index + 1;
+                }
+                usize imported = 0;
+                while imported < pe32_import_count() { if pe32_import_name(imported) == external_name { kernel_import = imported; break; } imported = imported + 1; }
+                if kernel_import == pe32_import_count() {
+                    native_import(function, 6); x64_mov_memory_r64(function.code, 4, 624, 0);
+                    native_windows_dynamic_prepare(function, "kernel32.dll", external_name);
+                    x64_mov_r64_memory(function.code, 0, 4, 608); native_runtime_nonzero(function);
+                    x64_mov_r64_memory(function.code, 1, 4, 600); native_constant_ascii(function, "SetLastError", false, 2);
+                    native_import(function, 20); native_runtime_nonzero(function); x64_mov_memory_r64(function.code, 4, 616, 0);
+                    x64_mov_r64_memory(function.code, 1, 4, 624); x64_call_r64(function.code, 0);
+                }
+            }
+        }
         usize argument = 0;
         if hidden {
             native_address(function, result, 0);
@@ -100,7 +129,16 @@ unsafe bool backend_native_scalar_emit_call(
             }
             argument = argument + 1;
         }
-        x64_call_symbol(function.code, target, 0);
+        if kernel_call {
+            if kernel_import < pe32_import_count() { native_import(function, kernel_import); }
+            else {
+                x64_mov_r64_memory(function.code, 0, 4, 608); x64_call_r64(function.code, 0);
+                x64_mov_memory_r64(function.code, 4, 624, 0); native_import(function, 6); x64_mov_memory_r64(function.code, 4, 632, 0);
+                native_windows_dynamic_close(function);
+                x64_mov_r64_memory(function.code, 1, 4, 632); x64_mov_r64_memory(function.code, 0, 4, 616); x64_call_r64(function.code, 0);
+                x64_mov_r64_memory(function.code, 0, 4, 624);
+            }
+        } else { x64_call_symbol(function.code, target, 0); }
         if result != 0 && !hidden {
             if native_float_type(context, type_id) { x64_movq_r64_xmm(function.code, 0, 0); }
             native_store(function, result, 0);
@@ -176,4 +214,18 @@ unsafe bool backend_native_scalar_emit_call(
         x64_add_rsp(function.code, function.frame_size); x64_ret(function.code); return true;
     }
     return false;
+}
+
+usize native_kernel32_arity(text name) {
+    if name == "CompareStringOrdinal" { return 5; }
+    if name == "GetStdHandle" || name == "FindClose" || name == "GetFileAttributesW" || name == "DeleteFileW" || name == "RemoveDirectoryW" || name == "SetLastError" || name == "CloseHandle" || name == "ResumeThread" || name == "ExitProcess" { return 1; }
+    if name == "GetConsoleMode" || name == "FindFirstFileW" || name == "FindNextFileW" || name == "CreateDirectoryW" || name == "CreateJobObjectW" || name == "AssignProcessToJobObject" || name == "TerminateJobObject" || name == "TerminateProcess" || name == "WaitForSingleObject" || name == "GetExitCodeProcess" { return 2; }
+    if name == "MoveFileExW" || name == "GetEnvironmentVariableW" || name == "SetHandleInformation" { return 3; }
+    if name == "CreatePipe" || name == "SetInformationJobObject" { return 4; }
+    if name == "ReadFile" || name == "ReadConsoleW" || name == "WriteFile" { return 5; }
+    if name == "MultiByteToWideChar" || name == "PeekNamedPipe" { return 6; }
+    if name == "WideCharToMultiByte" { return 8; }
+    if name == "CreateProcessW" { return 10; }
+    if name == "GetLastError" || name == "GetTickCount64" { return 0; }
+    return 255;
 }

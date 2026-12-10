@@ -211,6 +211,32 @@ unsafe usize resolution_find_aggregate_for_type(
     return symbols.length;
 }
 
+unsafe usize resolution_find_imported_type(text project_source, text project_root,
+    ptr byte module_data, ref PackedBuffer modules, ptr byte source_data,
+    ptr byte symbol_data, ptr byte detail_data, ref PackedBuffer symbols,
+    ptr byte syntax_data, ref PackedBuffer syntax, usize own_module,
+    usize source_record, text source, usize start, usize length) {
+    usize selected = symbols.length;
+    usize candidate_module = 0;
+    while candidate_module < modules.length {
+        text module_name = project_slice(project_source, read_record_field(module_data, candidate_module, 0), read_record_field(module_data, candidate_module, 1));
+        if candidate_module != own_module && semantic_syntax_import(source, syntax_data, syntax, module_name) {
+            usize candidate = resolution_find_top_unqualified(project_source, project_root, source_data,
+                symbol_data, detail_data, symbols, candidate_module, source_record, source, start, length);
+            if candidate < symbols.length {
+                usize kind = read_record_field(symbol_data, candidate, 0);
+                if (kind == resolution_symbol_struct() || kind == resolution_symbol_resource() || kind == resolution_symbol_enum()) &&
+                    resolution_is_exported(project_source, project_root, source_data, symbol_data, candidate) {
+                    if selected < symbols.length { return symbols.length; }
+                    selected = candidate;
+                }
+            }
+        }
+        candidate_module = candidate_module + 1;
+    }
+    return selected;
+}
+
 unsafe usize resolution_find_nonlocal_name(
     text project_source,
     text project_root,
@@ -222,6 +248,8 @@ unsafe usize resolution_find_nonlocal_name(
     ref PackedBuffer symbols,
     usize module_index,
     usize source_record,
+    ptr byte syntax_data,
+    ref PackedBuffer syntax,
     text source,
     usize start,
     usize length,
@@ -277,7 +305,8 @@ unsafe usize resolution_find_nonlocal_name(
                     project_source, short_start, short_length
                 );
             if short_qualifier { qualifier_length = first_length; }
-            if full_qualifier || short_qualifier {
+            text module_name = project_slice(project_source, module_start, module_length);
+            if (full_qualifier || short_qualifier) && (candidate_module == module_index || semantic_syntax_import(source, syntax_data, syntax, module_name)) {
                 usize direct = resolution_find_top_unqualified(
                     project_source, project_root, source_data,
                     symbol_data, detail_data, symbols,
@@ -298,6 +327,8 @@ unsafe usize resolution_find_nonlocal_name(
             module_index, source_record, source, start, length
         );
         if top < symbols.length { return top; }
+        return resolution_find_imported_type(project_source, project_root, module_data, modules, source_data,
+            symbol_data, detail_data, symbols, syntax_data, syntax, module_index, source_record, source, start, length);
     }
     return symbols.length;
 }

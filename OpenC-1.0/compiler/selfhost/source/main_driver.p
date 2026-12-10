@@ -57,7 +57,7 @@ unsafe i32 build_default_windows_options(
     options.manifest_path=d_buffer_text(manifest_path);
     DBuffer cache_path = d_buffer_create(text.byte_length(output_executable) + 40);
     ptr byte cache_path_cleanup_owner = reinterpret(ptr byte, &cache_path); scope d_buffer_destroy_owner(cache_path_cleanup_owner);
-    if use_cache && cache_path.ok && text.byte_length(options.manifest_path)==0 {
+    if use_cache && cache_path.ok {
         d_put(cache_path, output_executable);
         d_put(cache_path, ".openc-cache/objects");
         if cache_path.ok {

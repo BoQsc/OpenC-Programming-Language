@@ -12,8 +12,11 @@ without following a tutorial. Read the [capability map](CAPABILITIES.md) for
 the difference between specified behavior, the supported Windows target,
 execution modes, and release boundaries.
 
-Compiler/tooling release: [1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0) (SH-29 complete). Core language
-level: 1.0. The links below describe the current source tree; use the matching
+Current development: SH-37 compiler and public libraries. Run `openc version`
+for the version, exact binary SHA-256 and executable path. The historical
+reference release is [1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)
+(SH-29 complete); this is not a latest-release assertion. Core language level:
+1.0. The links below describe the current source tree; use the matching
 tag when reproducing a published binary. A source declaration or specification
 entry alone does not establish support in every target or evaluator mode.
 The [qualification record](../VERIFICATION_STATUS.md) binds the release to its
@@ -32,10 +35,12 @@ exact source and binary; later documentation edits do not inherit qualification.
 
 These are explanatory references grounded in the Core and library sources,
 not additional normative language rules. In particular, keep the distinction
-between Core's import requirements and the compiler's current acceptance of
-bare `File` without an import in a registered project; the
+between a module dependency and an imported type's ownership category. SH-37
+enforces source-local imports and accepts unambiguous imported `File` names
+in declarations and constructors; the
 [Foundations note](FOUNDATIONS.md#modules-and-types-answer-different-questions)
-records that implementation boundary without promising import enforcement.
+explains visibility, qualification and ambiguity without adding wildcard
+function imports or weakening resource cleanup.
 
 ## Language
 

@@ -75,24 +75,13 @@ unsafe usize semantic_resolve_type(
     usize base_length = base_end - base_start;
     usize result = semantic_builtin_type(source, base_start, base_length);
     if result == semantic_type_error() {
-        result = semantic_find_named(
+        result = semantic_find_visible_named(
             project_source, project_root,
             module_data, modules, source_data,
-            type_data, types,
-            source, base_start, base_length
+            type_data, types, source_record,
+            source, token_data, tokens, base_start, base_length
         );
-        if result == semantic_type_error() {
-            usize module_index = semantic_source_module(
-                module_data, modules, source_record
-            );
-            result = semantic_declare_named(
-                project_source, project_root,
-                module_data, modules, source_data,
-                type_data, types,
-                module_index, source_record, source,
-                base_start, base_length, false, false
-            );
-        }
+        if result == semantic_type_error() { return result; }
     }
     bool const_qualified = leading_const || constructor_const;
     if constructor == 12 || constructor == 13 || constructor == 14 || constructor == 15 {

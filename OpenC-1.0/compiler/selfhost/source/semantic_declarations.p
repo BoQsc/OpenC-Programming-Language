@@ -70,13 +70,16 @@ unsafe void semantic_predeclare_parsed_source(
             !semantic_inside_when(syntax_data, syntax, record) {
             usize name_start = read_record_field(syntax_data, record, 3);
             usize name_length = read_record_field(syntax_data, record, 4);
-            semantic_declare_named(
+            usize declared_type = semantic_declare_named(
                 project_source, project_root,
                 module_data, modules, source_data,
                 type_data, types,
                 module_index, source_record, source,
                 name_start, name_length, true, kind == 4
             );
+            if semantic_prefix_has(source, token_data, tokens, read_record_field(syntax_data, record, 1), name_start, "export") {
+                write_record_field(type_data, declared_type, 4, read_record_field(type_data, declared_type, 4) | cast(usize, 16));
+            }
             semantic_declare_named(
                 project_source, project_root,
                 module_data, modules, source_data,
@@ -194,11 +197,11 @@ unsafe void semantic_emit_source_declarations(
                     read_record_field(syntax_data, type_node, 2)
                 );
             } else {
-                type_id = semantic_find_named(
+                type_id = semantic_find_visible_named(
                     project_source, project_root,
                     module_data, modules, source_data,
-                    type_data, types,
-                    source, name_start, name_length
+                    type_data, types, source_record,
+                    source, token_data, tokens, name_start, name_length
                 );
             }
             if kind != 2 {

@@ -70,14 +70,13 @@ imported module paths share that segment, use full qualification. Under §4,
 full qualification still requires an import. A filename or directory hierarchy
 alone neither imports a module nor determines its logical identity.
 
-**Implementation boundary:** the current compiler accepts bare `File` in the
-registered project both with and without `import system.file;`. That observed
-acceptance is not a promise of import strictness, and these pages do not claim
-that a missing import is currently rejected. Keep the explicit import in
-authored examples to express the dependency. An import-enforcement audit is
-needed before making stronger compiler claims. Bare type-name acceptance
-also does not establish a new wildcard import, re-export, or type-search rule
-in Core. Consult the defining declaration for a type's ownership category.
+**SH-37 source lookup:** `import system.file;` makes the exported `File` type
+available as `File`, `file.File` or `system.file.File`, including aggregate
+constructor expressions. It does not import unqualified function names or
+re-export dependencies. Missing imports and ambiguous imported short type names
+are rejected; fully qualify colliding types. Source-local declarations take
+precedence over imported short names. The same rules apply regardless of project
+module order. A shorter spelling never changes the type's ownership category.
 
 The [report project](sh29_examples/report/openc.project.json) makes this
 distinction concrete: `summary.p` is assigned to `lesson.summary`, while the

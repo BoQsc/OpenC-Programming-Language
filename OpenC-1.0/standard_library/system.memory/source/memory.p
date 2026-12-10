@@ -24,6 +24,18 @@ export void bytes_destroy(own Bytes bytes) {
     runtime_release(bytes.data);
 }
 
+export status byte_at(ref const Bytes bytes, usize index, out u8 value) {
+    if index >= bytes.length { return status{code = 2}; }
+    unsafe { value = cast(u8, *(bytes.data + index)); }
+    return status{code = 0};
+}
+
+export status set_byte(ref Bytes bytes, usize index, u8 value) {
+    if index >= bytes.length { return status{code = 2}; }
+    unsafe { *(bytes.data + index) = cast(byte, value); }
+    return status{code = 0};
+}
+
 export void copy(ref Bytes destination, ref const Bytes source, usize count) {
     if count > destination.length || count > source.length {
         return;

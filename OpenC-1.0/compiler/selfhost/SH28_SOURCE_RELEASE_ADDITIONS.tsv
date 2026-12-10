@@ -1,4 +1,4 @@
-openc.sh28.release_source_additions.v1	1	571
+openc.sh28.release_source_additions.v1	1	589
 compiler/selfhost/SH28_CONTENT_INTEGRATION.md
 compiler/selfhost/SH28_SHARED_CONSOLE_LAYOUT.md
 compiler/selfhost/SH28_SOURCE_RELEASE_ADDITIONS.tsv
@@ -421,6 +421,8 @@ compiler/selfhost/source/sh31_design.p
 compiler/selfhost/source/sh31_editor.p
 compiler/selfhost/source/sh31_events.p
 compiler/selfhost/source/sh31_icon_data.p
+compiler/selfhost/source/sh31_icon_data_0.p
+compiler/selfhost/source/sh31_icon_data_1.p
 compiler/selfhost/source/sh31_icons.p
 compiler/selfhost/source/sh31_layout.p
 compiler/selfhost/source/sh31_panels.p
@@ -560,6 +562,22 @@ tests/sh28_core_differential/resource_domain_full.p
 tests/sh28_core_differential/resource_initializer_full.p
 tests/sh28_core_differential/resource_return_full.p
 tests/sh28_core_differential/scope_owner_borrow_full.p
+tests/sh28_core_differential/sh37_bytes.p
+tests/sh28_core_differential/sh37_chunk-input.p
+tests/sh28_core_differential/sh37_directory-invalid-path.p
+tests/sh28_core_differential/sh37_empty-input.p
+tests/sh28_core_differential/sh37_environment_child.p
+tests/sh28_core_differential/sh37_execution-environment.p
+tests/sh28_core_differential/sh37_filesystem.p
+tests/sh28_core_differential/sh37_float-display.p
+tests/sh28_core_differential/sh37_float-specials.p
+tests/sh28_core_differential/sh37_integers.p
+tests/sh28_core_differential/sh37_line-input.p
+tests/sh28_core_differential/sh37_line-limit.p
+tests/sh28_core_differential/sh37_process-exit.p
+tests/sh28_core_differential/sh37_process-path-scratch.p
+tests/sh28_core_differential/sh37_unicode-text.p
+tests/sh28_core_differential/sh37_utf16-errors.p
 tests/sh28_core_differential/test_diagnostic_evidence.py
 tests/sh28_core_differential/text_boundaries.p
 tests/sh28_core_differential/text_buffers.p

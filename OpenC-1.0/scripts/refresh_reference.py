@@ -14,6 +14,8 @@ STAGES = (
     "scripts/generate_workbench_icons.py",
     "scripts/generate_gui_foundations.py",
     "scripts/generate_sh30_guides.py",
+    "scripts/generate_sh37_contracts.py",
+    "scripts/generate_sh37_cases.py",
     "scripts/generate_api_reference.py",
     "scripts/generate_sh29_reference.py",
     "compiler/selfhost/sh28_generate_content.py",

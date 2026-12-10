@@ -87,7 +87,7 @@ def main():
         report["compiler"] = inspect(compiler)
         if report["compiler"]["status"] != "PASS": raise ValueError("shipping PE does not pass size gate")
         version = (root / "VERSION").read_text(encoding="utf-8").strip()
-        if not version or any(c not in "0123456789.-abcdefghijklmnopqrstuvwxyz" for c in version):
+        if not version or any(c not in "0123456789.-abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" for c in version):
             raise ValueError("unsafe candidate version")
         report["version"] = version
         prefix = f"OpenC-{version}/"

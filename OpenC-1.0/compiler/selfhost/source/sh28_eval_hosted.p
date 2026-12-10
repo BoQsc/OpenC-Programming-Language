@@ -19,9 +19,21 @@ unsafe bool sh28_hosted_call(ref Sh28Session session, ref IrContext context,
     if count > 1 { b = sh28_value(session, d_operand_value(context, instruction, 1)); }
     if count > 2 { c = sh28_value(session, d_operand_value(context, instruction, 2)); }
     if name == "io.print" || name == "io.println" {
-        sh28_format(session, a, session.output); if name == "io.println" { d_put(session.output, "\n"); } return session.output.ok;
+        sh28_format(session, a, session.output); if name == "io.println" { d_put(session.output, "\n"); }
+        if session.stream_output && session.output.ok {
+            if session.output.length > 1048576 - session.streamed_output_bytes { session.output.ok = false; return false; }
+            io.print(d_buffer_text(session.output)); session.streamed_output_bytes = session.streamed_output_bytes + session.output.length; session.output.length = 0;
+        }
+        return session.output.ok;
     }
-    if name == "io.error" { d_put(session.error_output, sh28_text(a)); return session.error_output.ok; }
+    if name == "io.error" {
+        d_put(session.error_output, sh28_text(a));
+        if session.stream_output && session.error_output.ok {
+            if session.error_output.length > 1048576 - session.streamed_error_bytes { session.error_output.ok = false; return false; }
+            io.error(d_buffer_text(session.error_output)); session.streamed_error_bytes = session.streamed_error_bytes + session.error_output.length; session.error_output.length = 0;
+        }
+        return session.error_output.ok;
+    }
     if name == "text.length" { write_record_field(destination, 0, 0, text.length(sh28_text(a))); return true; }
     if name == "text.byte_at_unchecked" {
         text string = sh28_text(a); usize index = sh28_word(b);

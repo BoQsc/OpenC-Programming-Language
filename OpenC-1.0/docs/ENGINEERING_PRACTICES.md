@@ -43,9 +43,9 @@ within the backing owner's live interval.
 
 `File` remains the resource declared by `system.file` when written with the
 short type spelling. Keep explicit imports and project module registration;
-neither a shorter type name nor the compiler's current acceptance of bare
-`File` without an import weakens its cleanup obligation. See
-[the import implementation boundary](FOUNDATIONS.md#modules-and-types-answer-different-questions).
+neither a shorter type name nor full qualification weakens its cleanup
+obligation or removes the import requirement. See
+[source-local lookup](FOUNDATIONS.md#modules-and-types-answer-different-questions).
 
 Here is the complete cleanup example, shared with the practical path:
 

@@ -86,7 +86,7 @@ def copy_compiler_project(source_project: Path | None, destination: Path) -> tup
         identity=sha256(original)
         if identity!=sha256(target):
             raise ValueError('compiler manifest changed during copy: '+str(original))
-        data['windows_manifest']='windows.manifest'
+        data['windows_manifest']=str(target.resolve())
         manifest_record={'input':str(original),'copied':'windows.manifest','bytes':target.stat().st_size,'sha256':identity}
     data["output_directory"] = "build"
     provenance = {"path": str(selected), "sha256": sha256(selected), "inputs": inputs,

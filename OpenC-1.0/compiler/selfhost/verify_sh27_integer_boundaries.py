@@ -35,14 +35,9 @@ def compact_oracle_compiler(compiler: Path, root: Path, source_project: Path | N
     canonical = project_input.parent
     source_root = root / "oracle-source"
     source_root.mkdir(exist_ok=False)
-    manifest = json.loads(project_input.read_text(encoding="utf-8"))
-    original_hashes = {}
-    for name in manifest["modules"]["openc.selfhost.main"]:
-        original = canonical / name
-        destination = source_root / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(original, destination)
-        original_hashes[name] = sha256(original)
+    from benchmark_sh27_production import copy_compiler_project
+    manifest, provenance = copy_compiler_project(project_input, source_root)
+    original_hashes = {item['copied']: item['sha256'] for item in provenance['inputs']}
     changed = source_root / next(name for name in manifest["modules"]["openc.selfhost.main"]
                                  if Path(name).name == "backend_c_project.p")
     text = changed.read_text(encoding="utf-8")

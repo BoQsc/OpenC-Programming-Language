@@ -51,6 +51,19 @@ unsafe void acceptance_report_span(ref IrContext context, text category, text re
         return;
     }
     if context.suppress_acceptance_diagnostics { return; }
+    text diagnostic_source;
+    status diagnostic_loaded = project_read_source_record(context.project_source, context.project_root, context.source_data, source_record, out diagnostic_source);
+    if diagnostic_loaded.ok {
+        SourcePosition position = position_at(diagnostic_source, start);
+        DBuffer message = d_buffer_create(8192);
+        d_put(message, "error[OPENC-ACCEPTANCE] ");
+        d_put(message, project_source_record_path(context.project_source, context.project_root, context.source_data, source_record));
+        d_put(message, ":"); d_put_usize(message, position.line); d_put(message, ":"); d_put_usize(message, position.column); d_put(message, ": ");
+        d_put(message, acceptance_reason_message(reason));
+        d_put(message, " ("); d_put(message, category); d_put(message, "/"); d_put(message, reason); d_put(message, ")\n");
+        if message.ok { io.error(d_buffer_text(message)); }
+        d_buffer_destroy(message);
+    }
     io.print("ACCEPTANCE_DETAIL ");
     io.print(category);
     io.print(" ");
@@ -61,6 +74,16 @@ unsafe void acceptance_report_span(ref IrContext context, text category, text re
     io.print(start);
     io.print(" ");
     io.println(length);
+}
+
+text acceptance_reason_message(text reason) {
+    if reason == "unknown_named_type" { return "type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names"; }
+    if reason == "initializer_type" { return "initializer is not compatible with the declared type; check the declaration, constructor and imports"; }
+    if reason == "return_type" { return "return expression does not match the function result type; check names, imports and conversions"; }
+    if reason == "overload_selection" { return "no unique compatible function overload; check argument count, argument types and imports"; }
+    if reason == "export" { return "declaration is private to another module; use an exported operation"; }
+    if reason == "unavailable_or_ambiguous_alias" { return "module qualifier is unavailable or ambiguous; add a source-local import or use its full name"; }
+    return "source violates the indicated language constraint";
 }
 
 unsafe void acceptance_mask_external_declarations(ref IrContext context) {

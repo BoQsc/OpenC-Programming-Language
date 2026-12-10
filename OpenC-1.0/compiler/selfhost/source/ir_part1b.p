@@ -546,7 +546,8 @@ unsafe usize ir_find_nonlocal_name(
                     context.project_source, short_start, short_length
                 );
             if short_qualifier { qualifier_length = first_length; }
-            if full_qualifier || short_qualifier {
+            text module_name = project_slice(context.project_source, module_start, module_length);
+            if (full_qualifier || short_qualifier) && (candidate_module == context.module_index || semantic_syntax_import(context.source, context.syntax_data, context.syntax, module_name)) {
                 usize direct = ir_find_top_unqualified(
                     context, candidate_module,
                     start + qualifier_length + 1,
@@ -565,6 +566,9 @@ unsafe usize ir_find_nonlocal_name(
             context, context.module_index, start, length
         );
         if top < context.symbols.length { return top; }
+        return resolution_find_imported_type(context.project_source, context.project_root, context.module_data, context.modules,
+            context.source_data, context.symbol_data, context.detail_data, context.symbols, context.syntax_data, context.syntax,
+            context.module_index, context.source_record, context.source, start, length);
     }
     return context.symbols.length;
 }

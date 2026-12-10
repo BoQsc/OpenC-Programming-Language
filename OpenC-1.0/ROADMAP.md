@@ -1,6 +1,15 @@
 # OpenC roadmap
 
-## Current state
+## SH-37: everyday language and libraries
+
+The next complete compiler/library milestone is [SH-37](docs/SH37_QUALIFICATION.md):
+source-local imports and consistent type construction; public bounded input,
+numeric/text conversion, filesystem traversal and supervised process execution;
+three maintained CLI programs; generated/tested contracts; strict same-binary
+compiler qualification under 12 MiB. GUI work and a new release are excluded.
+Its evidence must identify the exact source fingerprint and executable hash.
+
+## Historical release context
 
 [OpenC 1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0) is the published SH-29 single-binary
 Windows x86-64 Hosted workbench. SH-27 production-performance and integrity

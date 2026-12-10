@@ -2,8 +2,8 @@
 import system.text;
 
 usize sh28_content_count() { return 126; }
-usize sh28_content_total_decoded_bytes() { return 1434785; }
-text sh28_content_bundle_hash() { return "b2ffb2d823427a60cef4c3c39c88ff6f7037a90028516876c792d97009586425"; }
+usize sh28_content_total_decoded_bytes() { return 1513181; }
+text sh28_content_bundle_hash() { return "fb34cab311488d9f087a9e23427d6d23901c980bbcc8b0aafb58394d28c353ec"; }
 text sh28_content_path(usize id) {
     if id == 0 { return "@openc/conformance/fixtures/NATIVE_PLAN.tsv"; }
     if id == 1 { return "@openc/docs/examples/arguments/README.md"; }
@@ -161,8 +161,8 @@ usize sh28_content_decoded_bytes(usize id) {
     if id == 23 { return 86; }
     if id == 24 { return 949; }
     if id == 25 { return 1465; }
-    if id == 26 { return 1704; }
-    if id == 27 { return 4433; }
+    if id == 26 { return 1514; }
+    if id == 27 { return 590; }
     if id == 28 { return 1687; }
     if id == 29 { return 16; }
     if id == 30 { return 1587; }
@@ -175,16 +175,16 @@ usize sh28_content_decoded_bytes(usize id) {
     if id == 37 { return 951; }
     if id == 38 { return 2787; }
     if id == 39 { return 3655; }
-    if id == 40 { return 92775; }
-    if id == 41 { return 42856; }
-    if id == 42 { return 22383; }
-    if id == 43 { return 16674; }
-    if id == 44 { return 12449; }
+    if id == 40 { return 98243; }
+    if id == 41 { return 47730; }
+    if id == 42 { return 36567; }
+    if id == 43 { return 22233; }
+    if id == 44 { return 14214; }
     if id == 45 { return 6802; }
-    if id == 46 { return 9988; }
-    if id == 47 { return 11984; }
+    if id == 46 { return 14770; }
+    if id == 47 { return 22042; }
     if id == 48 { return 164756; }
-    if id == 49 { return 8434; }
+    if id == 49 { return 9665; }
     if id == 50 { return 2872; }
     if id == 51 { return 4932; }
     if id == 52 { return 4978; }
@@ -213,7 +213,7 @@ usize sh28_content_decoded_bytes(usize id) {
     if id == 75 { return 4253; }
     if id == 76 { return 863; }
     if id == 77 { return 76415; }
-    if id == 78 { return 20038; }
+    if id == 78 { return 20011; }
     if id == 79 { return 1428; }
     if id == 80 { return 2408; }
     if id == 81 { return 771; }
@@ -224,20 +224,20 @@ usize sh28_content_decoded_bytes(usize id) {
     if id == 86 { return 2865; }
     if id == 87 { return 2806; }
     if id == 88 { return 853; }
-    if id == 89 { return 3975; }
+    if id == 89 { return 3752; }
     if id == 90 { return 4491; }
     if id == 91 { return 1304; }
     if id == 92 { return 1238; }
     if id == 93 { return 3115; }
-    if id == 94 { return 12985; }
+    if id == 94 { return 12913; }
     if id == 95 { return 14895; }
     if id == 96 { return 4945; }
     if id == 97 { return 6873; }
-    if id == 98 { return 9909; }
+    if id == 98 { return 10100; }
     if id == 99 { return 4035; }
-    if id == 100 { return 105051; }
+    if id == 100 { return 101199; }
     if id == 101 { return 8261; }
-    if id == 102 { return 8567; }
+    if id == 102 { return 8854; }
     if id == 103 { return 3764; }
     if id == 104 { return 3979; }
     if id == 105 { return 47726; }
@@ -246,12 +246,12 @@ usize sh28_content_decoded_bytes(usize id) {
     if id == 108 { return 8306; }
     if id == 109 { return 107439; }
     if id == 110 { return 158006; }
-    if id == 111 { return 2669; }
-    if id == 112 { return 1268; }
-    if id == 113 { return 1440; }
+    if id == 111 { return 9569; }
+    if id == 112 { return 6299; }
+    if id == 113 { return 1873; }
     if id == 114 { return 3860; }
-    if id == 115 { return 1009; }
-    if id == 116 { return 1926; }
+    if id == 115 { return 18181; }
+    if id == 116 { return 10594; }
     if id == 117 { return 2248; }
     if id == 118 { return 2037; }
     if id == 119 { return 85; }
@@ -291,8 +291,8 @@ text sh28_content_sha256(usize id) {
     if id == 23 { return "a8df95a454acecea8ec691bf7526b14f7339de047242893b5b2edf0b55211666"; }
     if id == 24 { return "4841bdddd800c86b6fe53142d7b2453a7b67b51bab48a420a3aaf386ce47c338"; }
     if id == 25 { return "ebd17621802b6dd9d5d661c46643a7cfedc30fe350eabd13e3de30c50711384a"; }
-    if id == 26 { return "93d7b7042b7bd251b9142c5c73914f1d6f5d7c8941d861e983b95e8966df3235"; }
-    if id == 27 { return "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f"; }
+    if id == 26 { return "44adeb3af0e65d6e6985816a3983ee25509fe388b63d3e49558aa50339f36090"; }
+    if id == 27 { return "0c81eae8681e580eb9a4662dba146259779e7721185620a47ae001476563155b"; }
     if id == 28 { return "5d0e8f36d9ec4f3c3c76a6d557f1e6a40b78a34a199cbf972cd37b82c2afc06e"; }
     if id == 29 { return "8b36673f16ebb2a5c4518f3fae9645bf8f164aaadbd31fd250de3f593d699302"; }
     if id == 30 { return "2f6fb597efaa5623edb2e7be68d64db97592f4f4caf9498f5a157565e0d5ece8"; }
@@ -305,16 +305,16 @@ text sh28_content_sha256(usize id) {
     if id == 37 { return "050d56e8e8f7b4f9bdab2ea3ea0737d88b156d75264bc911694517bb7912d709"; }
     if id == 38 { return "4c1bb57d2fc3ec6d03a9c56925bc1bcaaab2f747b545786a20c56e6523521be4"; }
     if id == 39 { return "5d4946ac82eb7a72845a15780b43dc43768c1b6c55dd785bb8a60f4e58a5a2e7"; }
-    if id == 40 { return "b4aec15169cd10fbfeacb7287080c1c17e2cd53b0274b28df4ec99738f9003ed"; }
-    if id == 41 { return "15ba1536344f99b7cb989fdeaba1c4c07b6ab8830f235246c34cb82efeb8cbe1"; }
-    if id == 42 { return "ec237454ab982df354951b6a9d83a3d292f7ca08e9a4691771136f2e9de34a88"; }
-    if id == 43 { return "25fca5f296e87b1e52b2595039b72037df9e9501c623577991d17f797197eaf4"; }
-    if id == 44 { return "b315cdc1a3a20d9f652cc7c514ad67f866b1211d0bd494742d74f718bde15152"; }
+    if id == 40 { return "a257fadfd6da772b17ab4928faef117f5b4b2e5f02930a931cd72e68b0173c85"; }
+    if id == 41 { return "1131adc170765a4dbbe0d29ece329ca042f9eb5ae47368c0d4a495006b68f21c"; }
+    if id == 42 { return "4a0ce9fff3f36edb2f0c791412de7fde626aff76c4fb052d49a1de371506f1c3"; }
+    if id == 43 { return "293be85b5873bdfb0118b90775d9d12725a59ccca654f541d2d2c9941ddb9342"; }
+    if id == 44 { return "cabff18d73b84ec53590c871b9353c39b3ca8d475c69a1fa2c7fec35931e3546"; }
     if id == 45 { return "e98dc913df78a9f0154f70f51ea509fa363e53de0ae01f4cf50c5ee59b1d0369"; }
-    if id == 46 { return "d644c3f5f67a9dff20fb3392994d8fc6b1b23e735cb3cbb7285b398e67e0c296"; }
-    if id == 47 { return "2fe640b3574e938cb9461169a8f00bf193eea168b2a1756f52ca75981a380b27"; }
+    if id == 46 { return "7d36ce61783cb0733c4f482b26bcfd8e8721231d5df51f124dd0fae105813d23"; }
+    if id == 47 { return "2a97f68f5ede84cf631b6206fb07f58fde8005a7271214382b0813a28b901117"; }
     if id == 48 { return "98cd2792a550f583a83ca7fcd772b58d25e7bb6ba2589bcdcc55a4dab74ca929"; }
-    if id == 49 { return "d35704ab3169e47e6ec58715bf0702255f9799a7efab37dec8652e48edb0467a"; }
+    if id == 49 { return "c2e5f14926ea6341f1382a72f998e6bca02edc7428aaf0f94edf6d7990a1308d"; }
     if id == 50 { return "46544aa49212b16fcc2082804918c7f5ba4ebbfda0412b052d2a3e8ea9f44a6d"; }
     if id == 51 { return "b11c6d833fed18989fd4e7427cc2e009dc9a070e8861f09ad77d7d40841c4c8a"; }
     if id == 52 { return "913cd52ce83fe626b9545655398fba31302aef66da9be41408dd47a8476640cd"; }
@@ -343,7 +343,7 @@ text sh28_content_sha256(usize id) {
     if id == 75 { return "ef9039ab34e8d74e8d2f913b09ec90e6987f3d2f5b339493860db846a7703652"; }
     if id == 76 { return "788d74ef34b15c967cb353d6236868fa1080a14d39b755b1f870369005074ae7"; }
     if id == 77 { return "50a4bcc7f91cc99bdd72670b3be2e75896317b372cf94fc5595df2b5d954c85f"; }
-    if id == 78 { return "72af69b1ea2e837c00fb458fcbaa8f10062ebbc6d78d37369154bd6c585221b9"; }
+    if id == 78 { return "6806b2fc8137751f30f72838d8db00f60c2f350cb28603740a8cb299f0511007"; }
     if id == 79 { return "daa0fc97f2655f8538092be92578ea6b5384727ea48fd266a9013b63eb4f40bf"; }
     if id == 80 { return "c2b8104d65c606e326f296400b26452d3d39bfc20926a11a37d466a82ab0763b"; }
     if id == 81 { return "4700e5b86a2027a7458a1f493b6031bffe203e7f568ad020c55a2bff6edef26c"; }
@@ -354,20 +354,20 @@ text sh28_content_sha256(usize id) {
     if id == 86 { return "279e9a402addeb5ec21fa8000d16457d5a31511ca5c201ebf18b96d2f7694404"; }
     if id == 87 { return "8a7796f7e3655c975348c85c256658e5d11b157bda683851e04eea7da8e9fe0a"; }
     if id == 88 { return "406e37c6920fd2495d55da810eae7815900952dcb138d88aa3e3995e28973882"; }
-    if id == 89 { return "42ffa6ac7b6aef1190e9a67dc8870e35f6f5ac5a1e10d5e299f64964d2a5c503"; }
+    if id == 89 { return "d3d6ba7c419ed39ac8bbf4624b463a77b8437d50b26deb780fa0e9952af122f0"; }
     if id == 90 { return "f030b41694b5e180a481455ceadd9b06f81ad0aeca6875984c5f0e2d3d0b078c"; }
     if id == 91 { return "19c8fb1cdfb8e743d5b2f3d3ea78c2bf3ea0eb2019daaf049392e5ea9cfa3c72"; }
     if id == 92 { return "cdaf46cb2ee0ed705bf8613b1a1cca6cccb99996cf2fec37245492f79ab0e2ed"; }
     if id == 93 { return "d2c7731d2758262ea8415fcb9ecadcace6c9268899d12110d2443463e2c5042b"; }
-    if id == 94 { return "fbfe56efba79453cd6d47f156727d5a1a4d33686395d70ee2dc54532bd85caf1"; }
+    if id == 94 { return "8bd7eda572ccb87356094352eff1f7d6feb8b7e472bb33f6a2090a132fb23705"; }
     if id == 95 { return "3696152da316aa570bc91b666758a6dc25ce4001f28b9418005d2a0c28b2dcf0"; }
     if id == 96 { return "ad7dab87d3ed0a8c821df8df80980a5879653a52ce149c880adb9835f5763109"; }
     if id == 97 { return "c4f64f48abb8362f09e5d2459ded870bdab173fb680908d20e1ce22873f78bdb"; }
-    if id == 98 { return "0ecd3a542cad868c56da4a2fe81a54650ed89cc11d3af9f826e4a1c5736c69d9"; }
+    if id == 98 { return "f2c3e0ca496b591f3d6e9ce38ace1a1236dd42f1bd6784996fb2c44b0218d077"; }
     if id == 99 { return "0b54fe03560febfe63dde97bc9245535ad025a717ab5871197be7f03d8653887"; }
-    if id == 100 { return "19aa0cbeb0ddb7b51c44c9bb9f7abb63c54677d237f8330518b24f27651a1262"; }
+    if id == 100 { return "16a08ef1421f06088c1dc7c0bea5fc1e08132fc91d0feb10ff2a02018465337c"; }
     if id == 101 { return "3216291696fcae74f7e8a0e1d516971a07fad767abaf43dfd90d3e89529f59da"; }
-    if id == 102 { return "19a08043da43a05c503bdb22f91bffa8126b7c2b6a19f333449f60a040e0a53a"; }
+    if id == 102 { return "1e48d9919762b142289fb9c009fa611f6c688db8fc5d8c4e067ddea141e75f94"; }
     if id == 103 { return "978847ecc711c76b04bf183a766226d32449d42b2209e13eb354c1545be41537"; }
     if id == 104 { return "6a8709a70c2687d0a455849ad04a58dc93646903f82837714e7a14993d6fbbf4"; }
     if id == 105 { return "92f33db398a84e7ead3087ceacb837b4b0fbe4b23fc5d6689af9072f6e828759"; }
@@ -376,12 +376,12 @@ text sh28_content_sha256(usize id) {
     if id == 108 { return "3055625e87a6d728118bc0a425d028408fce900a75fb669bf058dea2de16173d"; }
     if id == 109 { return "d7423ab263d96d8b1ad8d5637e1db829c2c656a40c4e7d35775d1ce9ec082439"; }
     if id == 110 { return "80b3b31523121f0d806dc1f49832238cff42bc2da3baba5aec14949713a3455e"; }
-    if id == 111 { return "572210ebee0610831596934d55fde59b8ecbf02ee3e72d1a6205800f81f38d49"; }
-    if id == 112 { return "134d96408bac60b39c4ac56ec0690b50f44c5c499fb72b04a5e7e038055ac419"; }
-    if id == 113 { return "1fc69c00a8a5ba10e42f8aace2539acd5aa34296943f5a661e8b765a44940433"; }
+    if id == 111 { return "5c80119382760380e750619bf50372574a8aba518f9f6371b2485d8b484668b9"; }
+    if id == 112 { return "dd460553663e9feea5bc54dba0001842839b7298698b4f41bfa512505ebed40b"; }
+    if id == 113 { return "fb8ab0ce570696204ba2991d85352669551888bb6655adce4d94f15542f9a115"; }
     if id == 114 { return "801455cccc6f9f68c658a9c3b0fb83f2e7125e98fc80959f71da66483985335c"; }
-    if id == 115 { return "69f070a2478cac11f044d35a5bd0ffd08e1ad22cb5252ab959b2d1ca738a0b71"; }
-    if id == 116 { return "bb16d7baa1d01ca6396c93a8fdca7baf71d124499bba1a527eb7a4d457418ed7"; }
+    if id == 115 { return "eae457606c3709dc1b0547fb3a4b683da862daadec41e57ff42b38cd532ea20b"; }
+    if id == 116 { return "a402c7ab3d5f1c753f5ac53e3d840579d68b988b83f5532d6139cf24fb0f768a"; }
     if id == 117 { return "0aee33516b4f2cc12c374e9ed5169fa9595c54620758280492563c698cc1fcdf"; }
     if id == 118 { return "d6dcc0586af4d708145521c75b42b03a43465c041909b05d40aa823ed86226d2"; }
     if id == 119 { return "4d839184ec1e9e455d02dc624b594e4cc2e236f5c2d391d873558f2aa17917d4"; }
@@ -421,8 +421,8 @@ usize sh28_content_packed_bytes(usize id) {
     if id == 23 { return 87; }
     if id == 24 { return 419; }
     if id == 25 { return 858; }
-    if id == 26 { return 1496; }
-    if id == 27 { return 1860; }
+    if id == 26 { return 1343; }
+    if id == 27 { return 351; }
     if id == 28 { return 1459; }
     if id == 29 { return 17; }
     if id == 30 { return 793; }
@@ -435,16 +435,16 @@ usize sh28_content_packed_bytes(usize id) {
     if id == 37 { return 421; }
     if id == 38 { return 2265; }
     if id == 39 { return 1949; }
-    if id == 40 { return 21335; }
-    if id == 41 { return 10647; }
-    if id == 42 { return 8198; }
-    if id == 43 { return 3412; }
-    if id == 44 { return 5099; }
+    if id == 40 { return 22357; }
+    if id == 41 { return 11622; }
+    if id == 42 { return 11832; }
+    if id == 43 { return 5874; }
+    if id == 44 { return 5791; }
     if id == 45 { return 3805; }
-    if id == 46 { return 4489; }
-    if id == 47 { return 5088; }
+    if id == 46 { return 6764; }
+    if id == 47 { return 8526; }
     if id == 48 { return 36667; }
-    if id == 49 { return 5638; }
+    if id == 49 { return 6425; }
     if id == 50 { return 1819; }
     if id == 51 { return 3213; }
     if id == 52 { return 3235; }
@@ -473,7 +473,7 @@ usize sh28_content_packed_bytes(usize id) {
     if id == 75 { return 2961; }
     if id == 76 { return 756; }
     if id == 77 { return 20015; }
-    if id == 78 { return 10722; }
+    if id == 78 { return 10706; }
     if id == 79 { return 928; }
     if id == 80 { return 1338; }
     if id == 81 { return 627; }
@@ -484,20 +484,20 @@ usize sh28_content_packed_bytes(usize id) {
     if id == 86 { return 2337; }
     if id == 87 { return 2269; }
     if id == 88 { return 711; }
-    if id == 89 { return 1827; }
+    if id == 89 { return 1645; }
     if id == 90 { return 2169; }
     if id == 91 { return 887; }
     if id == 92 { return 1022; }
     if id == 93 { return 2430; }
-    if id == 94 { return 8187; }
+    if id == 94 { return 8133; }
     if id == 95 { return 4951; }
     if id == 96 { return 3740; }
     if id == 97 { return 4054; }
-    if id == 98 { return 6282; }
+    if id == 98 { return 6407; }
     if id == 99 { return 3036; }
-    if id == 100 { return 20237; }
+    if id == 100 { return 19135; }
     if id == 101 { return 5353; }
-    if id == 102 { return 5617; }
+    if id == 102 { return 5776; }
     if id == 103 { return 2862; }
     if id == 104 { return 3085; }
     if id == 105 { return 24979; }
@@ -506,12 +506,12 @@ usize sh28_content_packed_bytes(usize id) {
     if id == 108 { return 5023; }
     if id == 109 { return 9355; }
     if id == 110 { return 21385; }
-    if id == 111 { return 823; }
-    if id == 112 { return 306; }
-    if id == 113 { return 594; }
+    if id == 111 { return 2970; }
+    if id == 112 { return 2127; }
+    if id == 113 { return 736; }
     if id == 114 { return 1417; }
-    if id == 115 { return 350; }
-    if id == 116 { return 639; }
+    if id == 115 { return 5504; }
+    if id == 116 { return 3531; }
     if id == 117 { return 798; }
     if id == 118 { return 856; }
     if id == 119 { return 86; }

@@ -10,12 +10,23 @@ D_HOSTED_CLI        minimum Hosted console and process-argument behavior
 E_NATIVE_OUT_POINTER Native out-pointer boundary example
 ```
 
-Each directory contains canonical `.p` source, an `openc.project.json`, and an expected-result record.
+Each original A–E directory contains canonical `.p` source, an `openc.project.json`, and an expected-result record.
 
-There are five project directories in this tree. The historical four-program
+The first five project directories are retained. The historical four-program
 qualification covered A through D; E is the additional Native-boundary example.
 Execution claims belong to the recorded release/test revision, not this directory
 list. Each project includes its own expected-result record.
+
+## SH-37 everyday programs
+
+- [Streaming text filter](SH37_TEXT_FILTER/README.md): byte-preserving stdin/stdout, optional ASCII uppercase.
+- [Recursive folder search](SH37_FOLDER_SEARCH/README.md): bounded UTF-8 file search with reparse-point avoidance.
+- [Supervised task runner](SH37_TASK_RUNNER/README.md): explicit executable/arguments, timeout, separate bounded output and child exit code.
+
+These three projects use public libraries only. Their shared native/script
+success and failure scenarios are in `compiler/selfhost/verify_sh37_programs.py`.
+See [SH-37 qualification](../docs/SH37_QUALIFICATION.md) for the complete
+same-binary gate; a component report alone is not milestone completion.
 
 `tests/run_maintained.py` verifies expected exit codes and Hosted output. Check
 the target in each project manifest before building: retained Linux target

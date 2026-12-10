@@ -47,6 +47,8 @@ unsafe void native_process_executable_directory(ref NativeFunction function,
     x64_mov_memory_r64(function.code, 4, 48, 0);
     x64_mov_memory_r64(function.code, 4, 56, 0);
     native_import(function, 13); native_runtime_nonzero(function);
+    x64_mov_r64_memory(function.code, 8, 4, 480);
+    native_heap_free_r8(function);
     x64_mov_r64_memory(function.code, 11, 4, 504);
     x64_mov_r64_memory(function.code, 10, 4, 496);
     x64_add_r64_r64(function.code, 11, 10);
@@ -100,6 +102,8 @@ unsafe void native_process_executable_path(ref NativeFunction function,
     x64_mov_memory_r64(function.code, 4, 48, 0);
     x64_mov_memory_r64(function.code, 4, 56, 0);
     native_import(function, 13); native_runtime_nonzero(function);
+    x64_mov_r64_memory(function.code, 8, 4, 480);
+    native_heap_free_r8(function);
     x64_mov_r64_memory(function.code, 11, 4, 504);
     x64_mov_r64_memory(function.code, 10, 4, 496);
     x64_add_r64_r64(function.code, 11, 10);
@@ -157,6 +161,8 @@ unsafe void native_process_current_directory(ref NativeFunction function,
     x64_mov_memory_r64(function.code, 4, 48, 0);
     x64_mov_memory_r64(function.code, 4, 56, 0);
     native_import(function, 13); native_runtime_nonzero(function);
+    x64_mov_r64_memory(function.code, 8, 4, 480);
+    native_heap_free_r8(function);
     x64_mov_r64_memory(function.code, 11, 4, 504);
     x64_mov_r64_memory(function.code, 10, 4, 496);
     x64_add_r64_r64(function.code, 11, 10);

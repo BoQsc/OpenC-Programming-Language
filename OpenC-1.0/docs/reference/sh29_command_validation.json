@@ -862,11 +862,11 @@
     },
     {
       "path": "compiler/selfhost/source/cli.p",
-      "tokens_sha256": "b709e10bf495094a0736fa8e42f28bd7fc18e079b000eb107b094b5da5b4d0be"
+      "tokens_sha256": "ffac3faffa086d99ca4a7853e4a70a89a56f6785bf9b46c35f3b97c7ec36fdc7"
     },
     {
       "path": "compiler/selfhost/source/cli_artifact.p",
-      "tokens_sha256": "b180734020182adb65a5d014c08293856f6d331baf2e8bf44098909d7b406fec"
+      "tokens_sha256": "cd77b70622e47d88e89c0335e4feae0f6f2a5d2c2e7ba630dbb3b5f7a3f3aad5"
     },
     {
       "path": "compiler/selfhost/source/cli_audit.p",
@@ -1026,11 +1026,11 @@
     },
     {
       "path": "compiler/selfhost/source/cli_workflow.p",
-      "tokens_sha256": "d2305c672fc31fe295477a1bbc5cdae2b6d9032713b710dca7eace7a398b87d6"
+      "tokens_sha256": "1a86cce0d5440e8c4ab67fcdf2f74ebc7b9fa50630cfd00222aecbd04043036f"
     },
     {
       "path": "compiler/selfhost/source/main_driver.p",
-      "tokens_sha256": "57ad1793811882a00405ba0b4e2f2bd6d785ac13ca0cc8b5f1ca19afe07312bf"
+      "tokens_sha256": "f30f3769038f468f5abeef1e172f8edd5f5fe99e50c6662a21e774aefd995f99"
     },
     {
       "path": "compiler/selfhost/source/sh28_driver.p",
@@ -1038,15 +1038,15 @@
     },
     {
       "path": "compiler/selfhost/source/sh28_eval.p",
-      "tokens_sha256": "ac10327e0bb6ad9eef30be52ae5b1db0c98d00bf37c62111c6a84e4cd88e7c3e"
+      "tokens_sha256": "7c9338ef3c4ef0389cba96366707b15ebd545baca1dd5ffb1c709a65c588216f"
     },
     {
       "path": "compiler/selfhost/source/sh28_script.p",
-      "tokens_sha256": "08bfb0465396de1569025ef799e3f1ac9ca2619d88d512cbb7464df177b84c21"
+      "tokens_sha256": "b660b31bea7e0d8d9f5eb387b0d5199c45b8e38afbf7e7b9931debb35832cf9f"
     },
     {
       "path": "compiler/selfhost/source/sh28_session.p",
-      "tokens_sha256": "2fc29e38ece12436aa1a8376b98bb59abdc0641a7e2133c03a5b9197550042e6"
+      "tokens_sha256": "369b333cd86512b4a37343f1253e553b62210169e249804ebf3aa605a86d4600"
     },
     {
       "path": "compiler/selfhost/source/sh28_templates.p",

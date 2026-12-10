@@ -188,6 +188,7 @@ unsafe status native_write_image_options(
         next_rva = x64_align_up(rsrc_rva + rsrc.length, 4096);
     }
     layout.image_size = next_rva;
+    if options.cache_write_event != 0 { native_cache_wait_for_write(options.cache_write_event); }
     X64Code code = x64_code_create(code_size + 64, 1);
     if dll {
         x64_mov_r64_imm64(code, 0, cast(u64, 1));
@@ -293,10 +294,15 @@ unsafe status native_write_image_options(
                 destination = read_usize(addresses, target * size_of(usize));
             }
             if destination == 0 || offset + 4 > size {
-                io.error("error[OPENC-NATIVE-LINK-DETAIL]: source-symbol=");
-                io.print(symbol); io.error(" target="); io.print(target);
-                io.error(" relocation-offset="); io.print(offset);
-                io.error(" function-bytes="); io.print(size); io.error("\n");
+                DBuffer detail = d_buffer_create(8192);
+                d_put(detail, "error[OPENC-NATIVE-LINK-DETAIL]: source-symbol="); d_put_usize(detail, symbol);
+                text failed_source = d_symbol_source(context, symbol);
+                d_put(detail, " name="); d_put(detail, project_slice(failed_source, read_record_field(context.symbol_data, symbol, 2), read_record_field(context.symbol_data, symbol, 3)));
+                d_put(detail, " target="); d_put_usize(detail, target);
+                if target < context.symbols.length { text target_source = d_symbol_source(context, target); d_put(detail, " name="); d_put(detail, project_slice(target_source, read_record_field(context.symbol_data, target, 2), read_record_field(context.symbol_data, target, 3))); }
+                d_put(detail, " relocation-offset="); d_put_usize(detail, offset); d_put(detail, " function-bytes="); d_put_usize(detail, size); d_put(detail, "\n");
+                if detail.ok { io.error(d_buffer_text(detail)); }
+                d_buffer_destroy(detail);
                 linked = false; break;
             }
             i64 delta = cast(i64, destination) - cast(i64, start + offset + 4);
@@ -309,6 +315,8 @@ unsafe status native_write_image_options(
         native_copy_range(constant_data, objects, relocation + relocations * 8, constants);
         cursor = relocation + relocations * 8 + constants;
     }
+    d_buffer_destroy(objects);
+    objects = DBuffer{data = null, length = 0, capacity = 0, ok = true};
     Pe32Section text_section = native_section(".text", code.bytes.length, layout.text_rva, 1024, pe32_section_code());
     Pe32Section rdata_section = native_section(".rdata", 1536 + constant_size, layout.rdata_rva, text_section.raw_pointer + text_section.raw_size, pe32_section_read_only_data());
     Pe32Section data_section = native_section(".data", 128, layout.data_rva, rdata_section.raw_pointer + rdata_section.raw_size, pe32_section_read_write_data());

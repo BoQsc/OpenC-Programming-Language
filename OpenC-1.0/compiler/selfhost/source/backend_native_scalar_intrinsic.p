@@ -243,6 +243,52 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
     // Every compiler-only matcher, including the constant fallback, requires
     // a source span belonging to openc.selfhost.main.
     if !call_span.found { return false; }
+    bool bulk_clear = native_compiler_span_is(call_span, "sh28_bulk_clear");
+    if bulk_clear || native_compiler_span_is(call_span, "sh28_bulk_move") {
+        usize expected = 3; if bulk_clear { expected = 2; }
+        if d_operand_count(context, instruction) != expected { function.code.ok = false; return true; }
+        native_load(function, d_operand_value(context, instruction, 0), 10);
+        if bulk_clear {
+            native_load(function, d_operand_value(context, instruction, 1), 9);
+            sh28_hosted_clear(function);
+        } else {
+            native_load(function, d_operand_value(context, instruction, 1), 11);
+            native_load(function, d_operand_value(context, instruction, 2), 9);
+            sh28_hosted_move(function);
+        }
+        return true;
+    }
+    bool cache_event_create = native_compiler_span_is(call_span, "native_cache_create_write_event");
+    bool cache_event_wait = native_compiler_span_is(call_span, "native_cache_wait_for_write");
+    bool cache_event_signal = native_compiler_span_is(call_span, "native_cache_signal_write_event");
+    bool cache_event_close = native_compiler_span_is(call_span, "native_cache_close_write_event");
+    if cache_event_create || cache_event_wait || cache_event_signal || cache_event_close {
+        usize arguments = 1; if cache_event_create { arguments = 0; }
+        if d_operand_count(context, instruction) != arguments { function.code.ok = false; return true; }
+        text symbol = "CloseHandle";
+        if cache_event_create { symbol = "CreateEventW"; }
+        else if cache_event_wait { symbol = "WaitForSingleObject"; }
+        else if cache_event_signal { symbol = "SetEvent"; }
+        native_windows_dynamic_prepare(function, "kernel32.dll", symbol);
+        x64_mov_r64_memory(function.code, 0, 4, 608); native_runtime_nonzero(function);
+        if cache_event_create {
+            x64_mov_r64_imm64(function.code, 1, cast(u64, 0));
+            x64_mov_r64_imm64(function.code, 2, cast(u64, 1));
+            x64_mov_r64_imm64(function.code, 8, cast(u64, 0));
+            x64_mov_r64_imm64(function.code, 9, cast(u64, 0));
+        } else {
+            native_load(function, d_operand_value(context, instruction, 0), 1);
+            if cache_event_wait { x64_mov_r64_imm64(function.code, 2, cast(u64, 4294967295)); }
+        }
+        x64_mov_r64_memory(function.code, 11, 4, 608); x64_call_r64(function.code, 11);
+        if cache_event_create { native_store(function, result, 0); }
+        else if cache_event_wait {
+            x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133); x64_emit_u8(function.code, 192);
+            native_require(function.code, 4);
+        } else { native_runtime_nonzero(function); }
+        native_windows_dynamic_close(function);
+        return true;
+    }
     if native_compiler_span_is(call_span, "compiler_release_argument_library") {
         if d_operand_count(context, instruction) != 0 {
             function.code.ok = false; return true;

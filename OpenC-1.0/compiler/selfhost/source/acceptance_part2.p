@@ -96,7 +96,7 @@ unsafe usize acceptance_validate_type_refs(ref IrContext context) {
                 element = read_record_field(context.type_data, element, 1);
                 kind = acceptance_kind(context, element);
             }
-            if !acceptance_known_named_type(context, element) {
+            if element == semantic_type_error() || !acceptance_known_named_type(context, element) {
                 acceptance_report_node(context, "type_refs", "unknown_named_type", node);
                 errors = errors + 1;
             }

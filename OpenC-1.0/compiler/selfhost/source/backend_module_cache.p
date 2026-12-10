@@ -14,6 +14,7 @@ import system.text;
 // for the maximum. Cache buffers still allocate only the actual record count;
 // serialized frontend/object size limits remain independent bounds.
 usize module_cache_symbol_limit() { return 65536; }
+usize module_cache_source_limit() { return 8388608; }
 
 struct ModuleCacheState {
     bool enabled;
@@ -330,7 +331,7 @@ unsafe bool module_cache_project_key(
     ref DBuffer output
 ) {
     if modules.length == 0 || modules.length > 64 ||
-        source_bytes > 4194304 || text.byte_length(project_source) > 1048576 {
+        source_bytes > module_cache_source_limit() || text.byte_length(project_source) > 1048576 {
         return false;
     }
     DBuffer input = d_buffer_create(
@@ -668,7 +669,7 @@ unsafe bool module_cache_prepare(
     text prefix, usize entry_module, ref ModuleCacheState cache, ref BuildTimings timings
 ) {
     if context.modules.length == 0 || context.modules.length > 64 ||
-        timings.source_bytes > 4194304 || context.symbols.length > module_cache_symbol_limit() {
+        timings.source_bytes > module_cache_source_limit() || context.symbols.length > module_cache_symbol_limit() {
         return false;
     }
     usize name_index = 0;
@@ -942,7 +943,7 @@ unsafe bool source_partition_cache_prepare(
     }
     if partitions < 2 || partitions > 32 || source_count < partitions ||
         context.modules.length == 0 || context.modules.length > 64 ||
-        timings.source_bytes > 4194304 || context.symbols.length > module_cache_symbol_limit() {
+        timings.source_bytes > module_cache_source_limit() || context.symbols.length > module_cache_symbol_limit() {
         return false;
     }
     cache.keys = d_buffer_create(partitions * 64 + 1);

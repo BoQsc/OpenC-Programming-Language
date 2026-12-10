@@ -18,16 +18,14 @@ The terminal echoes the characters you type; redirected input is not echoed.
 An empty answer greets `stranger`. A redirected EOF before any characters
 prints `No input received.`; a final line without a newline is accepted.
 
-From a terminal, run `openc script task.p`. This is a Windows x64 **script**,
-not a native `main` program: the bundled scalar FFI resolves the Windows calls.
-The standard `system.io` module currently provides output, not `io.read_line`.
-Script `io.print` output is collected until execution finishes, so the local
-`write_prompt` helper writes directly to standard output before waiting.
-The example's local `read_line` helper reads one line, accepts at most 1,024
-UTF-8 bytes, and reports unavailable, invalid, or oversized input without using
-an uninitialized name. Console input uses UTF-16 and converts to UTF-8; redirected
-input must already be UTF-8. Console code pages are not changed. Buffers are
-released with `scope` cleanup. The supplied stdin handle is borrowed, not closed.
+From a terminal, run `openc script task.p`. The script uses public
+`io.print` and `io.read_line`; it contains no FFI or private input helper.
+CLI script output is written before reading, so the prompt is visible while
+waiting. The same calls work inside a native `i32 main()` program.
 
-The script reports input problems in its output and finishes normally; it does
-not advertise native executable generation or a new standard-library API.
+The lesson accepts at most 1,024 UTF-8 bytes for a name. The library itself
+accepts lines up to 64 KiB, trims LF and one preceding CR, and reports EOF,
+invalid encoding, I/O errors and limits without publishing an invalid output.
+Console input is UTF-16; redirected input must be UTF-8. No console code-page
+change or stdin-handle ownership transfer is performed. See the
+[public input contract](../../../standard_library/system.io/README.md#system.io.read-line).

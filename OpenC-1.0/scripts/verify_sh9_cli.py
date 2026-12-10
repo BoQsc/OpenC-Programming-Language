@@ -73,7 +73,9 @@ def main() -> int:
             completed,
             completed.returncode == 0
             and completed.stdout
-            == f"OpenC {expected_version}\ncompiler: OpenC self-hosted native\n",
+            .startswith(f"OpenC {expected_version}\ncompiler: OpenC self-hosted native\n")
+            and "build-sha256: " in completed.stdout
+            and str(compiler.resolve()) in completed.stdout,
         )
     )
 

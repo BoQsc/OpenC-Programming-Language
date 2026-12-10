@@ -185,7 +185,8 @@ def worker(dll: Path) -> dict:
     # Measure the actual frozen fixture, which may precede the live manifest.
     count = native.cache_resource_count()
     decoded_bytes = native.cache_resource_bytes()
-    assert 0 < count < 128 and decoded_bytes <= 1048576
+    from sh28_generate_content import MAX_RESOURCES, MAX_DECODED
+    assert 0 < count <= MAX_RESOURCES and decoded_bytes <= MAX_DECODED
     barrier = threading.Barrier(16)
 
     def read(ordinal: int) -> dict[int, set[int]]:

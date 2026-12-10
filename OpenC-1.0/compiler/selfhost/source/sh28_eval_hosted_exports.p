@@ -7,6 +7,9 @@ import system.text;
 // still parsed, checked and executed as Core IR; only these runtime leaves
 // bridge to the same Hosted operations used by native programs.
 text sh28_hosted_alias(text name) {
+    if name == "oc_text_trim" { return "text.trim"; }
+    if name == "oc_text_concat" { return "text.concat"; }
+    if name == "oc_text_slice" { return "text.slice"; }
     if name == "oc_io_print_text" || name == "oc_io_print_i64" || name == "oc_io_print_u64" || name == "oc_io_print_bool" { return "io.print"; }
     if name == "oc_io_println_text" { return "io.println"; }
     if name == "oc_io_error_text" { return "io.error"; }

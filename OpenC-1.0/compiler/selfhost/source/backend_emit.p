@@ -129,7 +129,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
             artifact_options.source_chunks = 4;
         } else if sources.length >= 2 &&
             total_source_length >= 196608 &&
-            total_source_length <= 4194304 {
+            total_source_length <= module_cache_source_limit() {
             artifact_options.source_chunks = 2;
         } else {
             artifact_options.source_chunks = 1;
@@ -234,6 +234,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     // The cache is proportional to live token/syntax records, not parser
     // capacity estimates, and is released on every return from this build.
     ptr byte parsed_source_cache = null;
+    bool retain_parsed_sources = sources.length <= 256;
     if c_backend && timings.emission_mode != 0 {
         parsed_source_cache = memory.alloc(
             (sources.length + 1) * record_stride()
@@ -366,10 +367,10 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                         }
                     }
                 }
-                resolution_cache_parsed_source(
-                    parsed_source_cache, source_record, parsed
-                );
-                if !parsed.reusable {
+                if retain_parsed_sources {
+                    resolution_cache_parsed_source(parsed_source_cache, source_record, parsed);
+                }
+                if !retain_parsed_sources || !parsed.reusable {
                     resolution_release_parsed_source(parsed);
                 }
             } else {
@@ -408,11 +409,15 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                     resolution_cached_parsed_source(
                         parsed_source_cache, source_record
                     );
+                bool parsed_owned = false;
                 if parsed.token_data == null && frontend.rows.data != null {
                     parsed = resolution_parse_source_retained_profiled(project_source,
                         project_root, source_data, source_record, declaration_parse_profile);
-                    resolution_cache_parsed_source(parsed_source_cache, source_record, parsed);
-                    if !parsed.reusable { resolution_release_parsed_source(parsed); }
+                    parsed_owned = true;
+                    if retain_parsed_sources && parsed.reusable {
+                        resolution_cache_parsed_source(parsed_source_cache, source_record, parsed);
+                        parsed_owned = false;
+                    }
                 }
                 if parsed.reusable {
                     text source;
@@ -440,6 +445,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                         symbol_data, detail_data, symbols
                     );
                 }
+                if parsed_owned { resolution_release_parsed_source(parsed); }
             } else {
                 resolution_collect_source_symbols(
                     project_source, project_root, module_data, modules,
@@ -572,7 +578,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
         if parallel_flow {
             usize flow_worker_count = 2;
             if artifact_options.source_chunks == 4 &&
-                sources.length >= 32 && total_source_length >= 1048576 {
+                sources.length >= 32 && sources.length <= 256 && total_source_length >= 1048576 {
                 flow_worker_count = 4;
             }
             timings.parallel_flow_workers = flow_worker_count;

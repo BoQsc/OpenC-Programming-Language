@@ -122,6 +122,7 @@ unsafe bool sh28_session_compile(ref Sh28Session session, text cell, bool expres
     if session.windows_get_last_error != 0 { last_error = sh28_eval_windows_error(session); }
     if !session.valid { sh28_error(session, "error[SH28-SESSION]: reset required after runtime fault"); sh28_session_restore_windows_error(session.windows_set_last_error, last_error); return false; }
     session.ready = false; session.output.length = 0; session.error_output.length = 0; session.diagnostic.length = 0; session.diagnostic.ok = true;
+    session.streamed_output_bytes = 0; session.streamed_error_bytes = 0;
     if !sh28_script_parse(session, cell, expression) { sh28_session_restore_windows_error(session.windows_set_last_error, last_error); return false; }
     if session.declarations.length + session.pending_declarations.length > session.declarations.capacity ||
         session.statements.length + session.pending_statements.length > session.statements.capacity {
@@ -182,6 +183,7 @@ unsafe i32 sh28_script_command() {
     text source; status loaded = file.read_text(process.argument(1), out source);
     if !loaded.ok { io.error("error[SH28-SOURCE]: cannot read script\n"); return 1; }
     Sh28Session session = sh28_session_create();
+    session.stream_output = true;
     session.argument_first = count; if count > 2 { session.argument_first = 3; }
     if !sh28_session_configure_file(session, process.argument(1)) { io.error(sh28_session_diagnostic(session)); sh28_session_destroy(session); return 1; }
     if !sh28_session_compile(session, source, expression) || !sh28_session_execute(session) {

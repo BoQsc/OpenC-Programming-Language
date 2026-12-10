@@ -334,7 +334,7 @@ unsafe NativeFrontendState native_frontend_open(
 ) {
     NativeFrontendState state = native_frontend_empty();
     if text.byte_length(prefix) == 0 || source_count < 2 || source_count > 512 ||
-        source_bytes > 4194304 { return state; }
+        source_bytes > module_cache_source_limit() { return state; }
     state.source_count = source_count;
     state.source_bytes = source_bytes;
     state.source_chunks = source_chunks;

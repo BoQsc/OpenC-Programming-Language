@@ -46,6 +46,9 @@ def main() -> int:
                 command = [str(compiler), "artifact", f"--project={project}",
                            "--kind=" + ("cached-exe" if cached else "exe"),
                            f"--output={image}", f"--timings={timing}", "--source-chunks=4"]
+                command.append('--subsystem='+project_data.get('subsystem', 'console'))
+                if project_data.get('windows_manifest'):
+                    command.append('--manifest='+project_data['windows_manifest'])
                 if cached:
                     command += ["--source-partitions=32", f"--cache-prefix={selected_prefix}"]
                 # Cache publication uses distinct output executables. Two
@@ -62,7 +65,7 @@ def main() -> int:
                     max_private_bytes=256 * MIB, max_working_set_bytes=64 * MIB,
                     max_captured_output_bytes=MIB, timeout_seconds=120)
                 data = json.loads(timing.read_text()) if timing.is_file() else {}
-                result = {"measurement": measured, "cache": data.get("object_cache", {}),
+                result = {"command": command, "measurement": measured, "cache": data.get("object_cache", {}),
                           "frontend": data.get("frontend_cache", {}),
                           "phases_ms": data.get("phases_ms"),
                           "sha256": sha256(image) if image.is_file() else None}
@@ -90,6 +93,17 @@ def main() -> int:
             assert warm["frontend"]["predeclare_hits"] == warm["cache"]["flow_sources_skipped"], warm
             assert warm["frontend"]["resolution_hits"] == warm["cache"]["flow_sources_skipped"], warm
             assert direct["sha256"] == cold["sha256"] == warm["sha256"] == sha256(compiler)
+            if project_data.get('windows_manifest'):
+                manifest = Path(project_data['windows_manifest'])
+                original_manifest = manifest.read_bytes()
+                manifest.write_bytes(original_manifest.replace(b'</assembly>', b'<!-- SH37 cache relink -->\n</assembly>'))
+                assert manifest.read_bytes() != original_manifest
+                changed_manifest = build('manifest-edit', True)
+                fresh_manifest = build('manifest-fresh', False)
+                assert changed_manifest['cache']['hits'] == 32
+                assert changed_manifest['sha256'] == fresh_manifest['sha256'] != direct['sha256']
+                manifest.write_bytes(original_manifest)
+                assert build('manifest-restored', True)['sha256'] == direct['sha256']
             bundle_path = Path(str(prefix) + ".bundle")
             original_bundle = bundle_path.read_bytes()
             assert struct.unpack_from("<IIII", original_bundle) == (1112425295, 1, 32,
@@ -111,15 +125,21 @@ def main() -> int:
 
             def forge(name: str, damaged: bytes) -> None:
                 header = bytearray(original_bundle[:16 + 32 * 136])
-                objects = bytearray()
+                units = []
+                cursor = len(header)
+                view = memoryview(original_bundle)
                 for partition in range(32):
                     slot = 16 + partition * 136
                     offset, length = struct.unpack_from("<II", original_bundle, slot + 128)
-                    unit = damaged if partition == selected_partition else original_bundle[offset:offset + length]
+                    unit = damaged if partition == selected_partition else view[offset:offset + length]
                     header[slot + 64:slot + 128] = hashlib.sha256(unit).hexdigest().encode()
-                    struct.pack_into("<II", header, slot + 128, len(header) + len(objects), len(unit))
-                    objects.extend(unit)
-                bundle_path.write_bytes(header + objects)
+                    struct.pack_into("<II", header, slot + 128, cursor, len(unit))
+                    cursor += len(unit)
+                    units.append(unit)
+                with bundle_path.open('wb') as stream:
+                    stream.write(header)
+                    for unit in units:
+                        stream.write(unit)
                 recovered = build(name, True)
                 assert recovered["cache"]["hits"] == 31 and recovered["cache"]["misses"] == 1
                 assert recovered["sha256"] == direct["sha256"]
@@ -137,22 +157,23 @@ def main() -> int:
             struct.pack_into("<I", invalid_relocation, 16 + 24 + code + unwind, code - 3)
             forge("invalid-relocation", invalid_relocation)
             forge("truncated", payload[:-1])
-            bad_version = bytearray(original_bundle)
-            struct.pack_into("<I", bad_version, 4, 0xFFFFFFFF)
-            bundle_path.write_bytes(bad_version)
+            bundle_path.write_bytes(original_bundle)
+            with bundle_path.open('r+b') as stream:
+                stream.seek(4)
+                stream.write(struct.pack('<I', 0xFFFFFFFF))
             version = build("cache-version-change", True)
             assert version["cache"]["hits"] == 0 and version["cache"]["misses"] == 32
             assert version["sha256"] == direct["sha256"]
 
             frontend_path = Path(str(prefix) + ".frontend")
             frontend_bytes = frontend_path.read_bytes()
-            assert hashlib.sha256(frontend_bytes[:-64]).hexdigest().encode() == frontend_bytes[-64:]
+            assert hashlib.sha256(memoryview(frontend_bytes)[:-64]).hexdigest().encode() == frontend_bytes[-64:]
 
             def damage_frontend(name: str, offset: int, value: int, rehash: bool = True) -> None:
                 damaged = bytearray(frontend_bytes)
                 struct.pack_into("<I", damaged, offset, value)
                 if rehash:
-                    damaged[-64:] = hashlib.sha256(damaged[:-64]).hexdigest().encode()
+                    damaged[-64:] = hashlib.sha256(memoryview(damaged)[:-64]).hexdigest().encode()
                 frontend_path.write_bytes(damaged)
                 rebuilt = build(name, True)
                 assert rebuilt["frontend"]["predeclare_hits"] == 0, rebuilt

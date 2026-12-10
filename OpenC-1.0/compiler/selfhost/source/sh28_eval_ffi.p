@@ -35,6 +35,9 @@ unsafe bool sh28_eval_external(ref Sh28Session session, ref IrContext context, u
     if !link.found { sh28_error(session, "error[SH28-ABI]: missing external link name"); return false; }
     text source = d_symbol_source(context, target);
     text name = project_slice(source, link.start, link.length);
+    if name == "ExitProcess" && !session.stream_output && project_module_is(context.project_source, context.module_data, read_record_field(context.detail_data, target, 0), "system.process") {
+        sh28_error(session, "error[SH37-MODE]: process.exit requires a native program or CLI session"); return false;
+    }
     if sh28_hosted_external_name(name) { return sh28_hosted_external(session, context, name, arguments, count, destination); }
     if sh28_eval_windows_name(name) { return sh28_eval_windows(session, name, arguments, count, destination); }
     usize result_type = read_record_field(context.symbol_data, target, 4);

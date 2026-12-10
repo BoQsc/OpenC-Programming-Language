@@ -63,7 +63,7 @@ unsafe usize resolution_find_name(
     return resolution_find_nonlocal_name(
         project_source, project_root, module_data, modules,
         source_data, symbol_data, detail_data, symbols,
-        module_index, source_record, source,
+        module_index, source_record, syntax_data, syntax, source,
         start, length, first_length
     );
 }

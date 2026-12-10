@@ -46,24 +46,10 @@ unsafe bool sh28_compile_source(ref Sh28Session session) {
         memory.free(token_data); memory.free(syntax_data); memory.free(module_data); memory.free(source_data);
         sh28_error(session, "error[SH28-LIMIT]: session exceeds 16384 AST nodes"); return false;
     }
-    capacity = syntax.length * 4 + 128;
-    types.capacity = capacity; symbols.capacity = capacity;
-    type_data = memory.alloc(capacity * record_stride());
-    symbol_data = memory.alloc(capacity * record_stride());
-    detail_data = memory.alloc(capacity * record_stride());
-    if type_data == null || symbol_data == null || detail_data == null {
-        memory.free(token_data); memory.free(syntax_data); memory.free(module_data); memory.free(source_data);
-        memory.free(type_data); memory.free(symbol_data); memory.free(detail_data);
-        sh28_error(session, "error[SH28-MEMORY]: semantic allocation failed"); return false;
-    }
-    semantic_initialize_types(type_data, types);
+    memory.free(token_data); memory.free(syntax_data);
+    token_data = null; syntax_data = null;
     IrContext base = backend_base_context("sh28.session", "", module_data, modules, source_data,
         type_data, types, symbol_data, detail_data, symbols, 1);
-    semantic_predeclare_parsed_source(base.project_source, "", module_data, modules, source_data,
-        0, 0, type_data, base.types, source, token_data, tokens, syntax_data, syntax);
-    resolution_collect_parsed_source_symbols(base.project_source, "", module_data, modules, source_data,
-        0, 0, type_data, base.types, symbol_data, detail_data, base.symbols,
-        source, token_data, tokens, syntax_data, syntax);
     if !sh28_eval_modules_prepare(session, base) {
         memory.free(token_data); memory.free(syntax_data);
         memory.free(base.module_data); memory.free(base.source_data); memory.free(base.type_data);

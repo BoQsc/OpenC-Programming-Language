@@ -1,10 +1,10 @@
 # `system.io`
 
-Writes immutable text and primitive values to the standard output or diagnostic stream.
+Reads bounded lines or redirected byte chunks and writes text, numbers and bytes.
 
 [OpenC source](source/io.p) · [Library index](../README.md) · [Full reference](../../docs/REFERENCE.md) · [Capabilities](../../docs/CAPABILITIES.md) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
 
-## Public functions (14)
+## Public functions (19)
 
 Signatures below are the current source `export` declarations. Import with
 `import system.io;` and call through `io.…`.
@@ -25,6 +25,11 @@ Signatures below are the current source `export` declarations. Import with
 | `export void print(usize value)` | Write to stdout without a line ending. |
 | `export void print(bool value)` | Write to stdout without a line ending. |
 | `export void error(text value)` | Write text to stderr without a line ending. |
+| `export void print(f32 value)` | Display a floating-point number. |
+| `export void print(f64 value)` | Display a floating-point number. |
+| `export status read_line(out text value)` | Read a bounded UTF-8/console line. |
+| `export status read_chunk(ref memory.Bytes buffer, out usize count)` | Read redirected bytes. |
+| `export status write_chunk(ref const memory.Bytes buffer, usize count, bool diagnostic)` | Write redirected bytes. |
 
 ## Contracts and boundaries
 
@@ -35,9 +40,10 @@ does not append a newline.
 
 These functions borrow their arguments and return no status. Output order is
 preserved within a thread. Provider failures follow the Hosted failure contract;
-they are not reported as a successful `status` result. There are no exported
-input, formatted-print, floating-point-print, or primitive `println` overloads in
-this source.
+they are not reported as a successful `status` result. Floating-point display
+is not a shortest-round-trip serialization contract. There is no format-string
+API or primitive `println` overload. The input/chunk APIs return checked status
+and have the explicit limits documented below.
 
 This page describes the checked-in API and its contracts; it is not an
 execution-verification claim for every call or provider.
@@ -502,3 +508,163 @@ return 1; // application chooses failure exit status
 ```
 
 [Module source](source/io.p) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
+
+<!-- SH37-CONTRACTS -->
+
+## SH-37 public APIs
+
+Generated from `docs/sh37/library_contracts.json`. These contracts describe
+source behavior; execution qualification is recorded separately.
+
+<a id="system.io.read-line"></a>
+
+## `system.io.read-line`
+
+```openc
+export status read_line(out text value);
+```
+
+### Parameters
+
+`value` is an uninitialized output for one line from standard input.
+
+### Results and failures
+
+Status 0 publishes the line; 1 means EOF before any input; 2 means the 64 KiB UTF-8/65,536 UTF-16-unit limit was exceeded; 3 means I/O or invalid encoding. Empty lines succeed. A final unterminated line succeeds. A failure can consume input and does not publish an output. After an overlong line, the stream may be positioned inside that line.
+
+### Ownership and encoding
+
+The operation borrows standard input without closing it. The returned immutable text follows the Hosted text lifetime. Windows consoles are read as UTF-16 and converted strictly to UTF-8; files and pipes must contain UTF-8. LF and one preceding CR are removed; other CR bytes are preserved.
+
+### Target and execution modes
+
+Windows x64 native and script modes perform real blocking input on their inherited stream. Script resource and instruction limits still apply. Use read_chunk for efficient bulk pipelines; read_line intentionally does not read ahead and cannot discard a following line.
+
+### Example
+
+```openc
+text line; status read = io.read_line(out line);
+if read.ok { io.println(line); }
+```
+
+<a id="system.io.read-chunk"></a>
+
+## `system.io.read-chunk`
+
+```openc
+export status read_chunk(ref memory.Bytes buffer, out usize received);
+```
+
+### Parameters
+
+`buffer` is a live owned byte buffer of length 1 through 1,048,576. `received` is an uninitialized count output.
+
+### Results and failures
+
+Status 0 publishes a count, including zero at EOF. Status 2 rejects buffer size; 3 reports I/O failure; 4 rejects console input. Only the received prefix is initialized by this call; a short read is not necessarily EOF.
+
+### Ownership and encoding
+
+Borrows the buffer and standard input; closes neither. Data is raw bytes without decoding or line conversion. UTF-8 sequences may cross chunk boundaries. Console users should choose read_line.
+
+### Target and execution modes
+
+Windows x64 native and script execution use inherited input. Reads block until data or EOF. Buffer and session limits apply independently.
+
+### Example
+
+```openc
+usize received; status read = io.read_chunk(buffer, out received);
+if read.ok { io.print(received); }
+```
+
+<a id="system.io.write-chunk"></a>
+
+## `system.io.write-chunk`
+
+```openc
+export status write_chunk(ref const memory.Bytes buffer, usize count, bool diagnostic);
+```
+
+### Parameters
+
+`buffer` is a live byte owner. `count` is the prefix length, at most buffer.length and 1,048,576. `diagnostic` selects stderr instead of stdout.
+
+### Results and failures
+
+Status 0 means the prefix was written, including handling short writes. Status 2 rejects bounds, 3 reports I/O failure, and 4 rejects a console destination. Failure may leave a partially written prefix; it is not transactional or a disk-flush guarantee.
+
+### Ownership and encoding
+
+Borrows buffer and process stream handles without closing either. Bytes are unchanged, with no newline or encoding conversion. Use print/println for console text.
+
+### Target and execution modes
+
+Windows x64 native and script modes write directly to inherited redirected streams. No shell is created. Output ordering follows call order; evaluator capture and supervision can impose additional limits.
+
+### Example
+
+```openc
+status written = io.write_chunk(buffer, received, false);
+if !written.ok { io.error("Write failed\n"); }
+```
+
+<a id="system.io.print-f64"></a>
+
+## `system.io.print-f64`
+
+```openc
+export void print(f64 value);
+```
+
+### Parameters
+
+`value` is a binary64 number to display without a newline.
+
+### Results and failures
+
+Uses text.format_f64 display spelling, including nan/inf. This overload returns no status. A formatting allocation failure writes a diagnostic instead of publishing a numeric value; stream failure follows the Hosted output contract.
+
+### Ownership and encoding
+
+Borrows its numeric argument. Output is locale-independent UTF-8/ASCII with no separator. Formatting is display-oriented, not a correctly rounded shortest round-trip serialization guarantee.
+
+### Target and execution modes
+
+Windows x64 native and script modes use the same source wrapper and public formatter. Captured evaluator output remains bounded.
+
+### Example
+
+```openc
+io.print(1.25); // 1.25
+```
+
+<a id="system.io.print-f32"></a>
+
+## `system.io.print-f32`
+
+```openc
+export void print(f32 value);
+```
+
+### Parameters
+
+`value` is a binary32 number to display without a newline.
+
+### Results and failures
+
+Widening to f64 preserves the binary32 value and uses the f64 display operation. Formatting failure is reported on stderr; output failure follows the Hosted output contract.
+
+### Ownership and encoding
+
+The numeric value is borrowed. Output is locale-independent ASCII without a newline; it does not promise shortest round-trip spelling.
+
+### Target and execution modes
+
+Windows x64 native and script paths share the source implementation. Script output limits remain applicable.
+
+### Example
+
+```openc
+io.print(cast(f32, 1.25));
+```

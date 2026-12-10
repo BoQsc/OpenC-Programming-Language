@@ -20,6 +20,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,6 +32,8 @@ WARNING = re.compile(rb"(?m)^warning\[(OPENC-[A-Z0-9-]+)\][^\r\n]*(?:\r?\n)?")
 BUILD_ERRORS = (b"ACCEPTANCE_ERROR", b"SEMANTIC_ERROR", b"OPENC-BACKEND-SYNTAX", b"PARSE_ERROR", b"LEX_ERROR", b"ERROR ")
 DIAGNOSTIC_PHASES = {item["rule"]: item["phase"] for item in json.loads(
     (ROOT / "standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json").read_text())["rules"]}
+RAW_DIRECTORY = None
+RAW_LOCK = threading.Lock()
 
 
 def diagnostic_phase(rule, producer=None):
@@ -65,18 +68,72 @@ def artifact(path):
 
 
 def raw(data):
+    if RAW_DIRECTORY is not None and len(data) >= 4096:
+        return store_raw(data, RAW_DIRECTORY)
     return {"text": data.decode("utf-8", "replace"), "base64": base64.b64encode(data).decode()}
 
 
+def store_raw(data, directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    digest = sha(data)
+    path = directory/(digest+'.bin')
+    with RAW_LOCK:
+        if path.exists():
+            if path.read_bytes() != data:
+                raise ValueError('raw observation destination was modified')
+        else:
+            with path.open('xb') as stream:
+                stream.write(data)
+    return {'artifact': {'path': str(path), 'bytes': len(data), 'sha256': digest},
+            'text_excerpt': data[:256].decode('utf-8', 'replace')}
+
+
 def unraw(record, key):
-    return base64.b64decode(record[key]["base64"])
+    value = record[key]
+    if 'base64' in value:
+        return base64.b64decode(value['base64'])
+    expected = value['artifact']
+    data = Path(expected['path']).read_bytes()
+    if len(data) != expected['bytes'] or sha(data) != expected['sha256']:
+        raise ValueError('raw observation identity changed: '+expected['path'])
+    return data
 
 
-def child(argv, cwd, timeout, stdin=b""):
+def spool_raw_observations(value, directory):
+    if isinstance(value, dict):
+        if 'base64' in value and 'text' in value:
+            data = base64.b64decode(value['base64'], validate=True)
+            if len(data) >= 4096:
+                return store_raw(data, directory)
+            return value
+        for key in value:
+            value[key] = spool_raw_observations(value[key], directory)
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            value[index] = spool_raw_observations(item, directory)
+    return value
+
+
+def raw_observations_intact(value):
+    if isinstance(value, dict):
+        if 'artifact' in value and 'text_excerpt' in value:
+            try:
+                unraw({'value': value}, 'value')
+            except (OSError, ValueError):
+                return False
+        return all(raw_observations_intact(item) for item in value.values())
+    if isinstance(value, list):
+        return all(raw_observations_intact(item) for item in value)
+    return True
+
+
+def child(argv, cwd, timeout, stdin=b"", environment=None):
     """Kill the entire Windows process tree on timeout, retain partial output."""
     started = time.monotonic()
     argv = [str(x) for x in argv]
     options = {}
+    if environment:
+        options['env'] = dict(os.environ, **environment)
     if os.name == "nt":
         options["creationflags"] = subprocess.CREATE_NO_WINDOW
     try:
@@ -547,6 +604,16 @@ def load_cases():
         cases.append({"origin": "supplement", "kind": "runtime", "diagnostic_rule": "", "profile": "standard",
                       "rules": [], "project": None, "expected_stdout": None, **case,
                       "sources": [DATA / case["source"]]})
+    from verify_sh37_libraries import CASES, PREFIX
+    for name, body, stdin, expected in CASES:
+        if name in {'invalid-input', 'environment'}:
+            continue
+        cases.append({'origin': 'supplement', 'kind': 'runtime', 'diagnostic_rule': '', 'profile': 'standard',
+                      'rules': [], 'project': None, 'expected_stdout': expected.decode('utf-8'),
+                      'id': 'sh37/'+name, 'expected': 'accept', 'return': 0,
+                      'stdin': stdin.decode('utf-8'), 'terminates_process': name == 'process-exit',
+                      'required_libraries': True,
+                      'sources': [DATA/('sh37_'+name+'.p')]})
     policies = json.loads((DATA / "policies.json").read_text())
     for case in cases:
         case["budget_policy"] = case["id"] in policies["native_timeout_vm_budget"]
@@ -675,9 +742,21 @@ def run_case(case, args, work):
     script_project.write_text(json.dumps(script_document, indent=2))
     row["script_project"] = artifact(script_project)
     row["script_input_sha256"] = sha(script_file.read_bytes())
+    execution_environment = None
+    if case['id'] == 'sh37/execution-environment':
+        from verify_sh37_programs import project as helper_project
+        helper_directory = folder/'environment-helper'
+        helper_directory.mkdir()
+        helper_manifest = helper_project(helper_directory, DATA/'sh37_environment_child.p', False)
+        helper_binary = helper_directory/'helper.exe'
+        helper_build = child([args.native, 'build', '--project='+str(helper_manifest), '--output='+str(helper_binary), '--no-cache'], folder, args.build_timeout)
+        row['helper_build'] = helper_build
+        if helper_build['code'] != 0:
+            raise RuntimeError('SH-37 environment helper failed to build')
+        execution_environment = {'SH37_HELPER': str(helper_binary)}
     script_args = case.get("args", [])
     evaluated = child([args.script, "script", script_file, "--", *script_args], script_cwd,
-                      args.run_timeout, case.get("stdin", "").encode())
+                      args.run_timeout, case.get("stdin", "").encode(), environment=execution_environment)
     row["script"] = evaluated
     phase = script_phase(evaluated)
     row["script_phase"] = phase
@@ -693,6 +772,8 @@ def run_case(case, args, work):
         if len(matches) == 1:
             result = int(matches[0].group(1)) & 0xFFFFFFFF
             script_out = script_out[:matches[0].start()] + script_out[matches[0].end():]
+        elif case.get('terminates_process') and phase == 'completed':
+            result = evaluated['code']
     elif phase == "completed":
         result = 0
     row["script_main_result"] = result
@@ -796,7 +877,7 @@ def run_case(case, args, work):
     else:
         row["native_generated_artifact"] = artifact(native_exe)
         native = child([native_exe, *script_args], native_cwd, args.run_timeout,
-                       case.get("stdin", "").encode())
+                       case.get("stdin", "").encode(), environment=execution_environment)
         row["native"] = native
         row["native_effects"] = effects(native_cwd)
         native_out = unraw(native, "stdout"); native_err = unraw(native, "stderr")
@@ -909,6 +990,7 @@ def guarded_case(case, args, work):
 
 
 def main():
+    global RAW_DIRECTORY
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--native", type=Path, required=True, help="Immutable canonical compiler artifact")
     p.add_argument("--script", type=Path, help="Defaults to --native; separate evaluator artifact is explicitly recorded")
@@ -934,13 +1016,15 @@ def main():
     native_artifact = artifact(args.native); script_artifact = artifact(args.script)
     work = args.output.resolve() / (time.strftime("%Y%m%d-%H%M%S") + "-" + str(os.getpid()))
     work.mkdir(parents=True)
+    RAW_DIRECTORY = work/'raw'
     (work / "harness.py").write_bytes(Path(__file__).read_bytes())
     cases, sessions = load_cases()
     selected = [c for c in cases if re.search(args.select, c["id"])]
     selected_sessions = [c for c in sessions if re.search(args.select, c["id"])]
     frozen = args.native.parent.parent / "input/snapshot/compiler/selfhost/source"
     inventory_source = args.source_inventory.resolve() if args.source_inventory else frozen if frozen.is_dir() else None
-    report = {"schema": "sh28-core-differential-v2", "native_artifact": native_artifact,
+    report = {"schema": "sh28-core-differential-v3", "native_artifact": native_artifact,
+              "raw_storage": "inline below 4096 bytes; otherwise exact content-addressed artifacts with SHA-256 and a preview",
               "script_artifact": script_artifact, "same_binary": native_artifact["sha256"] == script_artifact["sha256"],
               "native_plan": artifact(FIXTURES / "NATIVE_PLAN.tsv"),
               "manifest": artifact(FIXTURES / "MANIFEST.json"), "inventory": inventory(inventory_source),
@@ -972,10 +1056,10 @@ def main():
     save()
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         for row in pool.map(lambda case: guarded_case(case, args, work), selected):
-            report["rows"].append(row); save()
+            report["rows"].append(spool_raw_observations(row, work/'raw')); save()
             print(row["status"], row["id"], ", ".join(row.get("reasons", [])), flush=True)
     for case in selected_sessions:
-        row = run_session(case, args, work); report["rows"].append(row); save()
+        row = run_session(case, args, work); report["rows"].append(spool_raw_observations(row, work/'raw')); save()
         print(row["status"], "session/" + row["id"], ", ".join(row["reasons"]), flush=True)
     # Execute, rather than borrow, the native command/record contracts using
     # the exact observed compiler. Its adapter is not used as a VM oracle.
@@ -984,6 +1068,7 @@ def main():
         contract_file = work / "native-conformance.json"
         report["native_contract_process"] = child([args.native, "validate", FIXTURES / "MANIFEST.json", contract_file],
                                                    work, args.native_conformance_timeout)
+        report['native_contract_process'] = spool_raw_observations(report['native_contract_process'], work/'raw')
         if contract_file.is_file():
             try:
                 native_contract = json.loads(contract_file.read_text(encoding="utf-8"))
@@ -1059,6 +1144,7 @@ def main():
     report["inputs_unchanged"] = all(artifact(Path(item["path"])) == item for item in
                                      report["input_artifacts"] + report["testdata"] + [report["harness"]])
     report["gate_checks"] = {
+        "raw_observation_integrity": raw_observations_intact(report['rows']) and raw_observations_intact(report.get('native_contract_process')),
         "complete_selection": not report["partial"], "same_binary": report["same_binary"],
         "faithful_module_sources": args.entry_mode == "module-source",
         "shipping_file_cli": args.native_mode == "file",

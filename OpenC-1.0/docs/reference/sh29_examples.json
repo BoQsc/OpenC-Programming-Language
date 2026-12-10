@@ -117,17 +117,17 @@
       "expected_stdout": "What is your name? Hello, Ada 世界🙂!\n",
       "files": [
         {
-          "decoded_bytes": 4433,
+          "decoded_bytes": 590,
           "origin": "docs/sh29_examples/input/task.p",
           "relative_path": "task.p",
-          "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f",
+          "sha256": "0c81eae8681e580eb9a4662dba146259779e7721185620a47ae001476563155b",
           "virtual_path": "@openc/docs/examples/input/task.p"
         },
         {
-          "decoded_bytes": 1704,
+          "decoded_bytes": 1514,
           "origin": "docs/sh29_examples/input/README.md",
           "relative_path": "README.md",
-          "sha256": "93d7b7042b7bd251b9142c5c73914f1d6f5d7c8941d861e983b95e8966df3235",
+          "sha256": "44adeb3af0e65d6e6985816a3983ee25509fe388b63d3e49558aa50339f36090",
           "virtual_path": "@openc/docs/examples/input/README.md"
         }
       ],

@@ -2,7 +2,7 @@
 import system.io;
 
 void sh29_print_reference_help() {
-    io.println("OpenC 1.1.0 - compiler, scripting and editor");
+    io.println("OpenC 1.4.0-dev.SH37 - compiler, scripting and editor");
     io.println("");
     io.println("Usage: openc COMMAND [arguments]");
     io.println("No arguments: Explorer opens the editor; terminal or redirected streams show help.");

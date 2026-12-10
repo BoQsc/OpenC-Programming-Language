@@ -25,7 +25,10 @@ def verify_bundle() -> dict:
     origins = set(bundle.FILE_INPUTS)
     for entry in manifest["resources"]:
         raw, origin = resources[entry["path"]]
-        assert origin.startswith("generator:") or origin in origins
+        if not origin.startswith('generator:'):
+            path = (bundle.ROOT/origin).resolve(strict=True)
+            assert path.is_relative_to(bundle.ROOT.resolve())
+            assert origin in origins or path.is_relative_to((bundle.ROOT/'docs/reference/sh29/resources').resolve())
         assert b"\r" not in raw and not raw.startswith(b"\xef\xbb\xbf")
         assert bundle.ROOT.as_posix().encode().lower() not in raw.lower()
         assert b"-----BEGIN PRIVATE KEY-----" not in raw

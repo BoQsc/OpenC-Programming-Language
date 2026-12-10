@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -16,15 +17,16 @@ from windows_process_measure import run_measured
 
 def unavailable_runtime(runtime: str) -> tuple[str, dict]:
     implementations = (("crypt32.dll", "CryptHashCertificate2"), ("bcrypt.dll", "BCryptHash"))
-    matches = [(library, api, runtime.count(f'"{library}", "{api}"'))
-               for library, api in implementations if f'"{library}", "{api}"' in runtime]
-    if len(matches) != 1 or matches[0][2] != 1:
+    matches = [(library, api, list(re.finditer(re.escape('"'+library+'"')+r'\s*,\s*'+re.escape('"'+api+'"'), runtime)))
+               for library, api in implementations]
+    matches = [item for item in matches if item[2]]
+    if len(matches) != 1 or len(matches[0][2]) != 1:
         raise ValueError("expected exactly one recognized optional SHA API callsite: " + repr(matches))
-    library, api, count = matches[0]
-    original = f'"{library}", "{api}"'
-    replacement = f'"{library}", "OpenC_SH27_MissingHash"'
-    return runtime.replace(original, replacement), {"library": library, "api": api,
-        "anchor_matches": count, "missing_api": "OpenC_SH27_MissingHash"}
+    library, api, found = matches[0]
+    match = found[0]
+    replacement = match[0].replace('"'+api+'"', '"OpenC_SH27_MissingHash"')
+    return runtime[:match.start()]+replacement+runtime[match.end():], {"library": library, "api": api,
+        "anchor_matches": 1, "missing_api": "OpenC_SH27_MissingHash"}
 
 
 def main() -> int:

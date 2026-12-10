@@ -237,6 +237,92 @@ unsafe usize semantic_find_named(
     return semantic_type_error();
 }
 
+bool semantic_import_span(text source, usize start, usize end, text module_name) {
+    usize matched = 0;
+    usize cursor = start;
+    while cursor < end {
+        u8 character = byte_at_or_zero(source, cursor);
+        if is_space(character) { cursor = cursor + 1; continue; }
+        if character == 47 && byte_at_or_zero(source, cursor + 1) == 47 {
+            while cursor < end && byte_at_or_zero(source, cursor) != 10 { cursor = cursor + 1; }
+            continue;
+        }
+        if character == 47 && byte_at_or_zero(source, cursor + 1) == 42 {
+            cursor = cursor + 2; usize depth = 1;
+            while cursor < end && depth > 0 {
+                if byte_at_or_zero(source, cursor) == 47 && byte_at_or_zero(source, cursor + 1) == 42 { depth = depth + 1; cursor = cursor + 2; }
+                else if byte_at_or_zero(source, cursor) == 42 && byte_at_or_zero(source, cursor + 1) == 47 { depth = depth - 1; cursor = cursor + 2; }
+                else { cursor = cursor + 1; }
+            }
+            continue;
+        }
+        if character == 59 { break; }
+        if matched >= text.byte_length(module_name) || character != byte_at_or_zero(module_name, matched) { return false; }
+        matched = matched + 1; cursor = cursor + 1;
+    }
+    return matched == text.byte_length(module_name);
+}
+
+unsafe bool semantic_tokens_import(text source, ptr byte token_data, ref PackedBuffer tokens, text module_name) {
+    usize token = 0;
+    while token < tokens.length {
+        usize start = read_record_field(token_data, token, 1);
+        if span_equals_ascii(source, start, read_record_field(token_data, token, 2), "import") {
+            usize finish = token + 1;
+            while finish < tokens.length && !span_equals_ascii(source, read_record_field(token_data, finish, 1), read_record_field(token_data, finish, 2), ";") { finish = finish + 1; }
+            if finish < tokens.length && semantic_import_span(source, start + 6, read_record_field(token_data, finish, 1), module_name) { return true; }
+            token = finish;
+        }
+        token = token + 1;
+    }
+    return false;
+}
+
+unsafe bool semantic_syntax_import(text source, ptr byte syntax_data, ref PackedBuffer syntax, text module_name) {
+    usize node = 0;
+    while node < syntax.length {
+        if read_record_field(syntax_data, node, 0) == 1 {
+            usize start = read_record_field(syntax_data, node, 1);
+            if semantic_import_span(source, start + 6, start + read_record_field(syntax_data, node, 2), module_name) { return true; }
+        }
+        node = node + 1;
+    }
+    return false;
+}
+
+unsafe usize semantic_find_visible_named(text project_source, text project_root,
+    ptr byte module_data, ref PackedBuffer modules, ptr byte source_data,
+    ptr byte type_data, ref PackedBuffer types, usize source_record,
+    text source, ptr byte token_data, ref PackedBuffer tokens, usize start, usize length) {
+    usize own_module = semantic_source_module(module_data, modules, source_record);
+    usize selected = semantic_type_error();
+    bool ambiguous = false;
+    usize type_id = 19;
+    while type_id < types.length {
+        usize flags = read_record_field(type_data, type_id, 4);
+        if read_record_field(type_data, type_id, 0) == 9 && (flags & 12) == 4 {
+            usize declaration_source = read_record_field(type_data, type_id, 1);
+            usize candidate_module = semantic_source_module(module_data, modules, declaration_source);
+            text declared;
+            status loaded = project_read_source_record(project_source, project_root, source_data, declaration_source, out declared);
+            if loaded.ok {
+                bool bare = semantic_spans_equal(source, start, length, declared, read_record_field(type_data, type_id, 2), read_record_field(type_data, type_id, 3));
+                if bare || semantic_named_equals_span(project_source, project_root, module_data, modules, source_data, type_data, type_id, source, start, length) {
+                    if candidate_module == own_module { return type_id; }
+                    text module_name = project_slice(project_source, read_record_field(module_data, candidate_module, 0), read_record_field(module_data, candidate_module, 1));
+                    if (flags & 16) != 0 && semantic_tokens_import(source, token_data, tokens, module_name) {
+                        if selected != semantic_type_error() { ambiguous = true; }
+                        selected = type_id;
+                    }
+                }
+            }
+        }
+        type_id = type_id + 1;
+    }
+    if ambiguous { return semantic_type_error(); }
+    return selected;
+}
+
 unsafe bool semantic_declared_name_exists(
     text project_source,
     text project_root,

@@ -3,31 +3,31 @@
   "pages": [
     {
       "id": "reference",
-      "sha256": "19a08043da43a05c503bdb22f91bffa8126b7c2b6a19f333449f60a040e0a53a",
+      "sha256": "1e48d9919762b142289fb9c009fa611f6c688db8fc5d8c4e067ddea141e75f94",
       "title": "Full reference",
       "virtual_path": "@openc/docs/topics/reference.txt"
     },
     {
       "id": "practical-guide",
-      "sha256": "19aa0cbeb0ddb7b51c44c9bb9f7abb63c54677d237f8330518b24f27651a1262",
+      "sha256": "16a08ef1421f06088c1dc7c0bea5fc1e08132fc91d0feb10ff2a02018465337c",
       "title": "Practical guide",
       "virtual_path": "@openc/docs/topics/practical-guide.txt"
     },
     {
       "id": "capabilities",
-      "sha256": "d35704ab3169e47e6ec58715bf0702255f9799a7efab37dec8652e48edb0467a",
+      "sha256": "c2e5f14926ea6341f1382a72f998e6bca02edc7428aaf0f94edf6d7990a1308d",
       "title": "Capabilities and availability",
       "virtual_path": "@openc/docs/topics/capabilities.txt"
     },
     {
       "id": "foundations",
-      "sha256": "fbfe56efba79453cd6d47f156727d5a1a4d33686395d70ee2dc54532bd85caf1",
+      "sha256": "8bd7eda572ccb87356094352eff1f7d6feb8b7e472bb33f6a2090a132fb23705",
       "title": "Language foundations",
       "virtual_path": "@openc/docs/topics/foundations.txt"
     },
     {
       "id": "engineering-practices",
-      "sha256": "72af69b1ea2e837c00fb458fcbaa8f10062ebbc6d78d37369154bd6c585221b9",
+      "sha256": "6806b2fc8137751f30f72838d8db00f60c2f350cb28603740a8cb299f0511007",
       "title": "Engineering practices",
       "virtual_path": "@openc/docs/topics/engineering-practices.txt"
     },
@@ -201,25 +201,25 @@
     },
     {
       "id": "api-catalog",
-      "sha256": "15ba1536344f99b7cb989fdeaba1c4c07b6ab8830f235246c34cb82efeb8cbe1",
+      "sha256": "1131adc170765a4dbbe0d29ece329ca042f9eb5ae47368c0d4a495006b68f21c",
       "title": "Public declaration inventory",
       "virtual_path": "@openc/docs/topics/api-catalog.txt"
     },
     {
       "id": "api.system.file",
-      "sha256": "ec237454ab982df354951b6a9d83a3d292f7ca08e9a4691771136f2e9de34a88",
+      "sha256": "4a0ce9fff3f36edb2f0c791412de7fde626aff76c4fb052d49a1de371506f1c3",
       "title": "system.file API contracts",
       "virtual_path": "@openc/docs/topics/api.system.file.txt"
     },
     {
       "id": "api.system.io",
-      "sha256": "25fca5f296e87b1e52b2595039b72037df9e9501c623577991d17f797197eaf4",
+      "sha256": "293be85b5873bdfb0118b90775d9d12725a59ccca654f541d2d2c9941ddb9342",
       "title": "system.io API contracts",
       "virtual_path": "@openc/docs/topics/api.system.io.txt"
     },
     {
       "id": "api.system.memory",
-      "sha256": "b315cdc1a3a20d9f652cc7c514ad67f866b1211d0bd494742d74f718bde15152",
+      "sha256": "cabff18d73b84ec53590c871b9353c39b3ca8d475c69a1fa2c7fec35931e3546",
       "title": "system.memory API contracts",
       "virtual_path": "@openc/docs/topics/api.system.memory.txt"
     },
@@ -231,13 +231,13 @@
     },
     {
       "id": "api.system.process",
-      "sha256": "d644c3f5f67a9dff20fb3392994d8fc6b1b23e735cb3cbb7285b398e67e0c296",
+      "sha256": "7d36ce61783cb0733c4f482b26bcfd8e8721231d5df51f124dd0fae105813d23",
       "title": "system.process API contracts",
       "virtual_path": "@openc/docs/topics/api.system.process.txt"
     },
     {
       "id": "api.system.text",
-      "sha256": "2fe640b3574e938cb9461169a8f00bf193eea168b2a1756f52ca75981a380b27",
+      "sha256": "2a97f68f5ede84cf631b6206fb07f58fde8005a7271214382b0813a28b901117",
       "title": "system.text API contracts",
       "virtual_path": "@openc/docs/topics/api.system.text.txt"
     },
@@ -255,7 +255,7 @@
     },
     {
       "id": "library",
-      "sha256": "0ecd3a542cad868c56da4a2fe81a54650ed89cc11d3af9f826e4a1c5736c69d9",
+      "sha256": "f2c3e0ca496b591f3d6e9ce38ace1a1236dd42f1bd6784996fb2c44b0218d077",
       "title": "Library contracts and boundaries",
       "virtual_path": "@openc/docs/topics/library.txt"
     },
@@ -357,7 +357,7 @@
     },
     {
       "id": "example.input",
-      "sha256": "42ffa6ac7b6aef1190e9a67dc8870e35f6f5ac5a1e10d5e299f64964d2a5c503",
+      "sha256": "d3d6ba7c419ed39ac8bbf4624b463a77b8437d50b26deb780fa0e9952af122f0",
       "title": "Ask for a name in Console",
       "virtual_path": "@openc/docs/topics/example.input.txt"
     },

@@ -4,7 +4,10 @@ Provides arguments, process location queries, and synchronous child execution.
 
 [OpenC source](source/process.p) · [Library index](../README.md) · [Full reference](../../docs/REFERENCE.md) · [Capabilities](../../docs/CAPABILITIES.md) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
 
-## Public functions (6)
+## Original Hosted functions (6)
+
+SH-37 adds `environment`, structured `execute` and explicit process `exit`.
+Their ownership, quoting, supervision and mode contracts appear below.
 
 Signatures below are the current source `export` declarations. Import with
 `import system.process;` and call through `process.…`.
@@ -264,3 +267,104 @@ if exit_code != 0 { io.error("Child reported failure\n"); return 2; }
 ```
 
 [Module source](source/process.p) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
+
+<!-- SH37-CONTRACTS -->
+
+## SH-37 public APIs
+
+Generated from `docs/sh37/library_contracts.json`. These contracts describe
+source behavior; execution qualification is recorded separately.
+
+<a id="system.process.exit"></a>
+
+## `system.process.exit`
+
+```openc
+export void exit(i32 code);
+```
+
+### Parameters
+
+`code` is the intended process exit code. Its 32-bit representation is preserved for Windows.
+
+### Results and failures
+
+Terminates the current process immediately and does not return. This is explicit process termination, not a Core return or recoverable failure. It does not execute pending scope actions or flush buffered external libraries; finish required work and cleanup before calling it.
+
+### Ownership and encoding
+
+No owner is transferred. Windows closes process handles during termination, but application-level rollback or file completion is not promised. String encoding is not involved.
+
+### Target and execution modes
+
+Windows x64 native programs and CLI script/eval/REPL sessions can terminate their own process. Capture-only embedded evaluator sessions reject this operation with SH37-MODE instead of terminating their host. This mode boundary is deliberate.
+
+### Example
+
+```openc
+i32 result = main();
+process.exit(result);
+```
+
+<a id="system.process.environment"></a>
+
+## `system.process.environment`
+
+```openc
+export status environment(text name, out text value);
+```
+
+### Parameters
+
+`name` identifies one environment variable without equals or NUL. `value` must be uninitialized.
+
+### Results and failures
+
+Status 0 publishes a value, including an existing empty value. Status 1 means absent, 2 rejects input/size limits, and 3 reports retrieval failure or an observed size-changing race. No output is published on failure.
+
+### Ownership and encoding
+
+Borrows the name and returns independent immutable UTF-8 text. Temporary UTF-16 buffers are released. The current process environment is read without modification.
+
+### Target and execution modes
+
+Windows x64 native programs read their process environment; scripts read the hosting process environment. This is intentionally a host-context difference, not a separate script process.
+
+### Example
+
+```openc
+text value; status found = process.environment("TEMP", out value);
+if found.ok { io.println(value); }
+```
+
+<a id="system.process.execute"></a>
+
+## `system.process.execute`
+
+```openc
+export status execute(text program, const text[] arguments, text directory, const text[] variables, u32 timeout_ms, usize output_limit, out i32 exit_code, out memory.Bytes output, out memory.Bytes errors);
+```
+
+### Parameters
+
+`program` identifies the executable. `arguments` excludes argv[0] and contains at most 64 items. `directory` is the child working directory, or empty to inherit. An empty `variables` slice inherits the environment; otherwise at most 64 NAME=VALUE strings form a complete child environment. Names are Unicode, sorted using Windows ordinal case-insensitive comparison; duplicate names are rejected case-insensitively. Values may be empty. timeout_ms is 1..300000; output_limit is 1..4194304 bytes per captured stream. All three outputs must be uninitialized.
+
+### Results and failures
+
+Status 0 means launch/supervision completed and publishes the child exit code plus separate stdout/stderr byte owners; a nonzero child exit code is not launch failure. Status 2 rejects bounds or command/environment encoding, 3 reports launch/I/O/supervision failure, 4 means timeout, and 5 means output limit. Failure publishes none of the outputs and terminates the owned Job. The job has a 256 MiB aggregate memory limit and descendants are terminated when supervision ends.
+
+### Ownership and encoding
+
+Borrows strings and slices, quotes each argument with Windows backslash/quote rules, and invokes no shell. Quoting follows the Windows CRT argv convention; applications such as cmd.exe that parse their own command language need application-specific arguments. Input strings must not contain NUL; command and environment blocks are bounded to 32,767 UTF-16 units. Successful output/errors are raw bytes, each requiring memory.bytes_destroy once. Child stdin is inherited; arbitrary output encoding is not guessed or decoded.
+
+### Target and execution modes
+
+Windows x64 native and script paths execute real child processes without a console window. The same source supervisor drains both streams and enforces time/output limits. Script reset does not undo child side effects. Cancellation outside ordinary cleanup requires the host's process-lifetime policy.
+
+### Example
+
+```openc
+i32 code; Bytes output; Bytes errors;
+status ran = process.execute(program, arguments, "", variables, 5000, 1048576, out code, out output, out errors);
+if ran.ok { scope memory.bytes_destroy(output); scope memory.bytes_destroy(errors); io.print(code); }
+```

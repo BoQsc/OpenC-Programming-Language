@@ -22,6 +22,7 @@ struct NativeArtifactOptions {
     ptr byte frontend_state;
     bool cold_cache_pending;
     usize cache_type_count;
+    usize cache_write_event;
 }
 usize native_artifact_executable() { return 0; }
 usize native_artifact_coff_object() { return 1; }
@@ -53,7 +54,8 @@ NativeArtifactOptions native_artifact_default_options() {
         cache_compiler_hash = "",
         frontend_state = null,
         cold_cache_pending = false,
-        cache_type_count = 0
+        cache_type_count = 0,
+        cache_write_event = 0
     };
 }
 

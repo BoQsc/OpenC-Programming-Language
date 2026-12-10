@@ -1,8 +1,9 @@
 # OpenC standard library
 
 The six `system.*` modules below are authored in OpenC `.p` source. Their public
-surface currently contains **47 exported function declarations**, counting
-`print` overloads separately, and the `File` and `Bytes` resource types.
+surface currently contains **75 exported function declarations**, counting
+`print` overloads separately, three resources (`File`, `Bytes`, `Directory`),
+one metadata struct (`DirectoryEntry`) and eleven public fields.
 
 Start with the [language and API reference](../docs/REFERENCE.md) and
 [capabilities and limits](../docs/CAPABILITIES.md). The
@@ -12,12 +13,12 @@ exports beyond that minimum.
 
 | Module | Public functions | Reference | OpenC source |
 | --- | ---: | --- | --- |
-| `system.io` | 14 | [Console and diagnostic output](system.io/README.md) | [io.p](system.io/source/io.p) |
-| `system.file` | 11 | [Owned files and whole-file byte/text I/O](system.file/README.md) | [file.p](system.file/source/file.p) |
-| `system.memory` | 5 | [Owned byte buffers and byte operations](system.memory/README.md) | [memory.p](system.memory/source/memory.p) |
+| `system.io` | 19 | [Console, redirected input and diagnostic output](system.io/README.md) | [io.p](system.io/source/io.p) |
+| `system.file` | 18 | [Owned files, directories and metadata](system.file/README.md) | [file.p](system.file/source/file.p) |
+| `system.memory` | 7 | [Owned byte buffers and byte operations](system.memory/README.md) | [memory.p](system.memory/source/memory.p) |
 | `system.path` | 3 | [Lexical path operations](system.path/README.md) | [path.p](system.path/source/path.p) |
-| `system.process` | 6 | [Arguments, process locations, and child execution](system.process/README.md) | [process.p](system.process/source/process.p) |
-| `system.text` | 8 | [UTF-8 conversion, access, and comparison](system.text/README.md) | [text.p](system.text/source/text.p) |
+| `system.process` | 9 | [Arguments, environment and supervised execution](system.process/README.md) | [process.p](system.process/source/process.p) |
+| `system.text` | 19 | [UTF conversion, search and numeric conversion](system.text/README.md) | [text.p](system.text/source/text.p) |
 
 ## Using the modules
 
@@ -45,7 +46,7 @@ Operational failure does not publish an output owner. A checked runtime failure
 returned failure status.
 
 `ref` parameters borrow a value. `own` parameters consume an owner; release each
-`File` or `Bytes` resource exactly once with its matching cleanup function.
+`File`, `Directory` or `Bytes` resource exactly once with its matching cleanup function.
 Register no-fail cleanup with `scope` after successful acquisition. `flush` is
 fallible and must be checked explicitly before closing when completion matters.
 A `text` result is not a `Bytes` owner: its lifetime follows its producer's
@@ -61,7 +62,8 @@ intrinsic spellings do not automatically add source exports to this inventory.
 These pages describe the checked-in source and the Hosted contract. They do not
 claim that every API, provider, or target has been execution-verified. Current
 qualification evidence is tracked separately in
-[SH28 qualification](../docs/SH28_QUALIFICATION.md). Historical provider and
+[SH-37 compiler/library qualification](../docs/SH37_QUALIFICATION.md) and
+[SH-28 workbench qualification](../docs/SH28_QUALIFICATION.md). Historical provider and
 bootstrap sources elsewhere in the repository are not the current `.p` module
 entry points.
 
@@ -74,7 +76,7 @@ with stable anchors such as `system.io.print-i32`, `system.file.open-read`,
 `system.memory.Bytes`, and `system.memory.Bytes.data`. Every entry explains
 parameters, results/failures, ownership/encoding, target/execution modes and an
 example. The [Hosted coverage map](../docs/reference/HOSTED_CONTRACT_COVERAGE.json)
-joins all **47 functions, 2 resources and 4 fields** to their declarations and
+joins all **75 functions, 3 resources, 1 struct and 11 fields** to their declarations and
 README anchors. It records source identity and illustrative-example status;
 explanatory coverage is not execution qualification.
 

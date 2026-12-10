@@ -211,10 +211,15 @@ struct NativeCachePublication {
     usize length;
     ptr byte encoded_owner;
     bool published;
+    usize write_event;
     status written;
 }
 
 unsafe i32 native_object_cache_publish_link_jobs(ptr NativeCachePublication work) { return 3; }
+unsafe usize native_cache_create_write_event() { return 0; }
+unsafe void native_cache_signal_write_event(usize event) { }
+unsafe void native_cache_close_write_event(usize event) { }
+unsafe void native_cache_wait_for_write(usize event) { }
 
 unsafe void native_object_cache_publish_pool(
     ptr byte instance, ref NativeCachePublication publication, ptr byte work
@@ -227,6 +232,7 @@ unsafe void native_object_cache_publish_pool(
     ref DBuffer encoded = *(reinterpret(ptr DBuffer, publication.encoded_owner));
     d_buffer_destroy(encoded);
     encoded = DBuffer{data = null, length = 0, capacity = 0, ok = true};
+    if publication.write_event != 0 { native_cache_signal_write_event(publication.write_event); }
 }
 
 unsafe void native_object_cache_link_main(ref NativeCachePublication publication) {
@@ -395,13 +401,18 @@ unsafe status native_object_cache_write_image(
                 (!has_hits || merged.length == merged_bytes) {
                 ptr byte image_objects = reinterpret(ptr byte, &objects);
                 if has_hits { image_objects = reinterpret(ptr byte, &merged); }
+                bool backpressure = bundle_bytes > 4194304;
+                usize write_event = 0;
+                if backpressure { write_event = native_cache_create_write_event(); }
                 NativeCachePublication publication = NativeCachePublication{
                     context = reinterpret(ptr byte, &context), objects = image_objects,
                     options = reinterpret(ptr byte, &options), output_path = output_path,
                     cache_path = d_buffer_text(path), data = next.data, length = next.length,
                     encoded_owner = reinterpret(ptr byte, &next),
-                    published = false, written = status{code = 1}};
-                i32 launch = native_object_cache_publish_link_jobs(&publication);
+                    published = false, write_event = write_event, written = status{code = 1}};
+                options.cache_write_event = publication.write_event;
+                i32 launch = 3;
+                if !backpressure || publication.write_event != 0 { launch = native_object_cache_publish_link_jobs(&publication); }
                 if launch != 0 {
                     publication.published = module_cache_publish(
                         publication.cache_path, publication.data, publication.length);
@@ -409,8 +420,11 @@ unsafe status native_object_cache_write_image(
                     // throughout linking once its write has finished.
                     d_buffer_destroy(next);
                     next = DBuffer{data = null, length = 0, capacity = 0, ok = true};
+                    if publication.write_event != 0 { native_cache_signal_write_event(publication.write_event); }
                     native_object_cache_link_main(publication);
                 } else { timings.object_cache_publish_parallel = true; }
+                options.cache_write_event = 0;
+                if publication.write_event != 0 { native_cache_close_write_event(publication.write_event); }
                 published = publication.published;
                 written = publication.written;
                 linked = true;

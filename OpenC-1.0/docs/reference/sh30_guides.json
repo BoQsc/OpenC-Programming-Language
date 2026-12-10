@@ -278,7 +278,7 @@
       "example_id": "input",
       "path": "docs/sh29_examples/input/task.p",
       "relative_path": "task.p",
-      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f"
+      "sha256": "0c81eae8681e580eb9a4662dba146259779e7721185620a47ae001476563155b"
     },
     {
       "document": "docs/PRACTICAL_GUIDE.md",
@@ -531,14 +531,14 @@
       "sha256": "4841bdddd800c86b6fe53142d7b2453a7b67b51bab48a420a3aaf386ce47c338"
     },
     {
-      "bytes": 1704,
+      "bytes": 1514,
       "path": "docs/sh29_examples/input/README.md",
-      "sha256": "93d7b7042b7bd251b9142c5c73914f1d6f5d7c8941d861e983b95e8966df3235"
+      "sha256": "44adeb3af0e65d6e6985816a3983ee25509fe388b63d3e49558aa50339f36090"
     },
     {
-      "bytes": 4433,
+      "bytes": 590,
       "path": "docs/sh29_examples/input/task.p",
-      "sha256": "dce6afd41480e104dc97d93e92961f1fa8c0d1be919a7a3afb26ac6516612e0f"
+      "sha256": "0c81eae8681e580eb9a4662dba146259779e7721185620a47ae001476563155b"
     },
     {
       "bytes": 20707,
@@ -606,19 +606,19 @@
       "sha256": "5d4946ac82eb7a72845a15780b43dc43768c1b6c55dd785bb8a60f4e58a5a2e7"
     },
     {
-      "bytes": 14456,
+      "bytes": 14427,
       "path": "docs/sh30/authoring/ENGINEERING_PRACTICES.md.in",
-      "sha256": "1dcc5d9b977950a6979cc1fb16b03a5b5e8c331ec76a25c6048c3015fc1f6043"
+      "sha256": "730c236a7a5f8f6f85531f64fe30bf936bd6b65afef2c9f3176d055fb8e319d6"
     },
     {
-      "bytes": 11437,
+      "bytes": 11371,
       "path": "docs/sh30/authoring/FOUNDATIONS.md.in",
-      "sha256": "f4167d24c8eb23712a9339f5b16359a3fa5948619fd53bfc4b5cca1b916295df"
+      "sha256": "a1fe92418ba4b9ff6e53191a2ecc2302f237e4e72b68a97bd3e35d4365c1996a"
     },
     {
-      "bytes": 16419,
+      "bytes": 16410,
       "path": "docs/sh30/authoring/PRACTICAL_GUIDE.md.in",
-      "sha256": "b7b4364120923951eb7b689649279ed93fd5a9ca72c022176f41ff0f5d0368d5"
+      "sha256": "3d893a0b874cedc45bbe959215b66ea09397f5fcbe535a84d769f418066ec3b6"
     },
     {
       "bytes": 10028,
@@ -629,19 +629,19 @@
   "normalization": "UTF-8 without BOM; LF",
   "outputs": [
     {
-      "bytes": 21107,
+      "bytes": 21078,
       "path": "docs/ENGINEERING_PRACTICES.md",
-      "sha256": "a8a6e6f18737c0e289536ae33eec2825d3e22f8bde7bff55db0a681c4ef7baf7"
+      "sha256": "7c3d685af84db593ced54f09a4a0a27eed58ee4569190bfb3167754226c54f1e"
     },
     {
-      "bytes": 13771,
+      "bytes": 13705,
       "path": "docs/FOUNDATIONS.md",
-      "sha256": "ce132ac0ffb105bf1a0d1542a0b8ea643509d932de3a7de4118614a9d05896a5"
+      "sha256": "238dfa5cbf94d7bd04e2b755f886a41325ccb92436f041d85d1ee7b03e4c483c"
     },
     {
-      "bytes": 106610,
+      "bytes": 102758,
       "path": "docs/PRACTICAL_GUIDE.md",
-      "sha256": "4e8ad8f067e9e96647c7748b871119a1d5b658e1fbb493926caf4168ea8303a6"
+      "sha256": "a6bf05426f44e8660a5080a5014858a9beeba223c09666e1324d5b9b22737ed3"
     }
   ],
   "producer": "scripts/generate_sh30_guides.py",

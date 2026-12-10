@@ -194,16 +194,6 @@ unsafe usize flow_call_selection(
         syntax_data, syntax, module_index, source_record,
         callee, source
     );
-    if first >= symbols.length {
-        first = flow_qualified_function_symbol(
-            project_source, project_root,
-            module_data, modules, source_data,
-            symbol_data, detail_data, symbols,
-            source,
-            read_record_field(syntax_data, callee, 1),
-            read_record_field(syntax_data, callee, 2)
-        );
-    }
     if first >= symbols.length { return symbols.length; }
     ResolutionCallSelection selection = resolution_select_call(
         project_source, project_root,

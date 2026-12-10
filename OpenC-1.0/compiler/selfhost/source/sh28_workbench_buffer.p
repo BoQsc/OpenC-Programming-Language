@@ -3,8 +3,21 @@ import system.text;
 
 // Small, bounded owning byte buffer. Text views never outlive their owner.
 struct Sh28Bytes { ptr byte data; usize length; usize capacity; bool ok; }
-external(c, "oc_memory_move") unsafe void sh28_bulk_move(ptr byte destination, ptr const byte source, usize count);
-external(c, "oc_memory_clear") unsafe void sh28_bulk_clear(ptr byte destination, usize count);
+unsafe void sh28_bulk_move(ptr byte destination, ptr const byte source, usize count) {
+    usize destination_address = memory.load_usize(reinterpret(ptr byte, &destination));
+    usize source_address = memory.load_usize(reinterpret(ptr byte, &source));
+    if destination_address <= source_address {
+        usize offset = 0;
+        while offset < count { *(destination + offset) = *(source + offset); offset = offset + 1; }
+    } else {
+        usize remaining = count;
+        while remaining > 0 { remaining = remaining - 1; *(destination + remaining) = *(source + remaining); }
+    }
+}
+unsafe void sh28_bulk_clear(ptr byte destination, usize count) {
+    usize offset = 0;
+    while offset < count { *(destination + offset) = cast(byte, 0); offset = offset + 1; }
+}
 unsafe void sh28_workbench_zero(ptr byte data, usize n) { sh28_bulk_clear(data,n); }
 unsafe void sh28_workbench_copy(ptr byte to, ptr byte from, usize n) { sh28_bulk_move(to,from,n); }
 unsafe void sh28_memmove(ptr byte to, ptr byte from, usize n, bool backward) {

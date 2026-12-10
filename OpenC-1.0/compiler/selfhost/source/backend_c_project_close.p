@@ -169,7 +169,11 @@ unsafe i32 c_emit_project(
             native_layout_index = native_layout_index + 1;
         }
     }
-    DBuffer output = d_buffer_create(output_capacity * 2 + 1048576);
+    usize initial_output_capacity = output_capacity * 2 + 1048576;
+    if timings.emission_mode == 2 &&
+        (artifact_options.source_chunks == 2 || artifact_options.source_chunks == 4) &&
+        c_project_source_count(base) >= artifact_options.source_chunks { initial_output_capacity = 1; }
+    DBuffer output = d_buffer_create(initial_output_capacity);
     if timings.emission_mode == 1 {
         d_put(output, "{\"schema\":\"openc.native_backend_audit.v1\",\"scope\":\"all_project_functions\",\"native_backend_complete\":false,\"functions\":[\n");
     } else if timings.emission_mode == 0 {

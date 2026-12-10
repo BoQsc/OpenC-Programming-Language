@@ -406,16 +406,17 @@ unsafe bool sh28_eval_modules_prepare(ref Sh28Session session, ref IrContext bas
         memory.free(module_data); memory.free(source_data); sh28_eval_modules_release_body(state); return false;
     }
     usize capacity = state.node_count * 4 + 128;
+    usize symbol_capacity = state.node_count + 128;
     ptr byte type_data = memory.alloc(capacity * record_stride());
-    ptr byte symbol_data = memory.alloc(capacity * record_stride());
-    ptr byte detail_data = memory.alloc(capacity * record_stride());
+    ptr byte symbol_data = memory.alloc(symbol_capacity * record_stride());
+    ptr byte detail_data = memory.alloc(symbol_capacity * record_stride());
     if type_data == null || symbol_data == null || detail_data == null {
         memory.free(type_data); memory.free(symbol_data); memory.free(detail_data);
         memory.free(module_data); memory.free(source_data); sh28_eval_modules_release_body(state);
         sh28_eval_modules_error(session, "SH28-MEMORY", "semantic tables allocation failed"); return false;
     }
     PackedBuffer types = PackedBuffer{ length = 0, capacity = capacity };
-    PackedBuffer symbols = PackedBuffer{ length = 0, capacity = capacity };
+    PackedBuffer symbols = PackedBuffer{ length = 0, capacity = symbol_capacity };
     semantic_initialize_types(type_data, types);
     usize phase = 0;
     while phase < 2 {
@@ -462,6 +463,30 @@ unsafe bool sh28_eval_modules_prepare(ref Sh28Session session, ref IrContext bas
     return true;
 }
 
+unsafe bool sh37_canonical_hosted_source(ref IrContext base, usize source_record) {
+    usize module_index = semantic_source_module(base.module_data, base.modules, source_record);
+    text module_name = project_slice(base.project_source, read_record_field(base.module_data, module_index, 0), read_record_field(base.module_data, module_index, 1));
+    if module_name != "system.io" && module_name != "system.file" && module_name != "system.memory" &&
+        module_name != "system.text" && module_name != "system.path" && module_name != "system.process" { return false; }
+    return project_source_record_path(base.project_source, base.project_root, base.source_data, source_record) == sh28_content_module_path(module_name);
+}
+
+unsafe bool sh37_canonical_hosted_graph(ref IrContext base, ref Sh28EvalModules state) {
+    if sh28_project_profile(base.project_source) != "standard" { return false; }
+    usize module_index = 0; bool found = false;
+    while module_index < base.modules.length {
+        text name = project_slice(base.project_source, read_record_field(base.module_data, module_index, 0), read_record_field(base.module_data, module_index, 1));
+        if name == "system.io" || name == "system.file" || name == "system.memory" || name == "system.text" || name == "system.path" || name == "system.process" {
+            if read_record_field(base.module_data, module_index, 3) != 1 { return false; }
+            usize source_record = read_record_field(base.module_data, module_index, 2);
+            if source_record >= state.source_count || !sh37_canonical_hosted_source(base, source_record) { return false; }
+            found = true;
+        }
+        module_index = module_index + 1;
+    }
+    return found;
+}
+
 unsafe bool sh28_eval_modules_validate_body(ref Sh28Session session, ref IrContext base,
     ref Sh28EvalModules state, bool skip_root) {
     BuildTimings timings = build_timings_empty();
@@ -469,9 +494,15 @@ unsafe bool sh28_eval_modules_validate_body(ref Sh28Session session, ref IrConte
     bool valid = true;
     bool saved_suppression = base.suppress_acceptance_diagnostics;
     base.suppress_acceptance_diagnostics = true;
+    bool canonical = sh37_canonical_hosted_graph(base, state);
+    if !canonical { session.canonical_hosted_validated = false; }
     usize source_record = 0;
     if skip_root { source_record = 1; }
     while source_record < state.source_count && valid {
+        if canonical && session.canonical_hosted_validated && source_record != 0 && sh37_canonical_hosted_source(base, source_record) {
+            source_record = source_record + 1;
+            continue;
+        }
         usize module_index = read_usize(state.source_modules, source_record * 8);
         valid = c_emit_source_record_mode(base, unused_output, module_index, source_record,
             0, timings, true, null, state.parsed, false);
@@ -500,6 +531,7 @@ unsafe bool sh28_eval_modules_validate_body(ref Sh28Session session, ref IrConte
         source_record = source_record + 1;
     }
     if valid { c_close_lowering_types(base); }
+    if valid && canonical { session.canonical_hosted_validated = true; }
     base.suppress_acceptance_diagnostics = saved_suppression;
     d_buffer_destroy(unused_output);
     return valid;

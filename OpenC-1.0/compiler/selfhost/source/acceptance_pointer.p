@@ -88,6 +88,11 @@ unsafe usize acceptance_validate_pointer_order(ref IrContext context) {
             usize left = ir_left_expression(
                 context, node, operator_start
             );
+            usize left_type = ir_node_type(context, left, semantic_type_error());
+            if acceptance_kind(context, left_type) != 13 {
+                node = node + 1;
+                continue;
+            }
             usize right = ir_right_expression(
                 context, node,
                 operator_start + read_record_field(

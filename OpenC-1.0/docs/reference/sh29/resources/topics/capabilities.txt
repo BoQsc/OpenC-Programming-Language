@@ -4,6 +4,27 @@ Source: docs/CAPABILITIES.md
 
 OpenC capabilities and availability
 
+SH-37 current-source additions
+
+The development compiler identifies itself as 1.4.0-dev.SH37 plus its binary
+SHA-256 and executable path. This is separate from the historical release labels
+below. Full Reference remains the primary lookup path.
+
+- Imports are source-local; exported short type names and constructors agree.
+  Missing imports and ambiguous short types are rejected; ownership is unchanged.
+- Public line/chunk input, byte access, UTF-16 conversion, integer parsing and
+  numeric display remove private FFI from ordinary scripting. Float display is
+  not shortest-round-trip serialization; floating-point parsing is not added.
+- Directory owners/metadata and nonrecursive create/remove/rename support real
+  folder programs. Enumeration order is unspecified; reparse points are explicit.
+- Structured child execution takes an executable and argument slice, cwd and
+  environment, drains separate streams, and enforces time/output/Job memory bounds.
+- Three complete programs (../programs/README.md#sh-37-everyday-programs) and
+  the qualification contract (SH37_QUALIFICATION.md) define tested scope. No GUI,
+  networking framework, concurrency framework, registry or new target is implied.
+
+Historical release map
+
 This is the discovery map for developers evaluating what to build with OpenC.
 Use the reference [[reference]] for definitions and signatures. The supported
 release target is Windows x86-64 Hosted; the Core language level is 1.0 and the

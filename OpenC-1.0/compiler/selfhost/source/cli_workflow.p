@@ -552,9 +552,13 @@ unsafe i32 cli_workflow_command() {
 
     DBuffer command = d_buffer_create(32768);
     cli_workflow_command_start(command, compiler, "version");
+    DBuffer expected_version = d_buffer_create(128);
+    d_put(expected_version, "OpenC ");
+    d_put(expected_version, cli_version());
     cli_workflow_execute(
-        report, counters, "version", command, "OpenC 1.0.1"
+        report, counters, "version", command, d_buffer_text(expected_version)
     );
+    d_buffer_destroy(expected_version);
     d_buffer_destroy(command);
 
     command = d_buffer_create(32768);

@@ -13,7 +13,9 @@ export resource Bytes {
 }
 ```
 
-## Public functions (5)
+## Original Hosted functions (5)
+
+SH-37 adds bounds-checked `byte_at` and `set_byte`; their contracts appear below.
 
 Signatures below are the current source `export` declarations. Import with
 `import system.memory;` and call through `memory.…`.
@@ -337,3 +339,72 @@ io.print(bytes.length); io.println(" bytes");
 ```
 
 [Module source](source/memory.p) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
+
+<!-- SH37-CONTRACTS -->
+
+## SH-37 public APIs
+
+Generated from `docs/sh37/library_contracts.json`. These contracts describe
+source behavior; execution qualification is recorded separately.
+
+<a id="system.memory.byte-at"></a>
+
+## `system.memory.byte-at`
+
+```openc
+export status byte_at(ref const Bytes bytes, usize index, out u8 value);
+```
+
+### Parameters
+
+`bytes` is a live byte owner, `index` a byte offset, and `value` an uninitialized output.
+
+### Results and failures
+
+Status 0 publishes the selected byte. Status 2 rejects index >= length without reading storage or publishing an output.
+
+### Ownership and encoding
+
+Borrows the owner read-only and performs no allocation or encoding conversion. No ownership transfers.
+
+### Target and execution modes
+
+Windows x64 native and script paths share the source bounds check and read. Session resource limits remain applicable.
+
+### Example
+
+```openc
+u8 value; status found = memory.byte_at(buffer, 0, out value);
+if found.ok { io.print(value); }
+```
+
+<a id="system.memory.set-byte"></a>
+
+## `system.memory.set-byte`
+
+```openc
+export status set_byte(ref Bytes bytes, usize index, u8 value);
+```
+
+### Parameters
+
+`bytes` is a live mutable byte owner, `index` a byte offset and `value` the replacement byte.
+
+### Results and failures
+
+Status 0 writes the byte. Status 2 rejects index >= length and performs no write. Buffer length is not changed.
+
+### Ownership and encoding
+
+Borrows the owner mutably without allocation, transfer or encoding conversion. Other aliases remain subject to ordinary borrow rules.
+
+### Target and execution modes
+
+Windows x64 native and script paths share the source operation. It is not an unchecked pointer API.
+
+### Example
+
+```openc
+status changed = memory.set_byte(buffer, 0, 65);
+if !changed.ok { io.error("Invalid byte offset\n"); }
+```

@@ -16,11 +16,11 @@ Compiler intrinsics such as `memory.alloc` are not exported declarations in [sys
 
 ## Coverage
 
-27 modules; 27 project source entries; 191 public declarations; 54 aggregate fields/enum variants; 108 private external provider declarations excluded.
+27 modules; 27 project source entries; 221 public declarations; 61 aggregate fields/enum variants; 152 private external provider declarations excluded.
 
 | Surface | Modules | Functions | Resources | Structs | Enums | Constants |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hosted | 6 | 47 | 2 | 0 | 0 | 0 |
+| Hosted | 6 | 75 | 3 | 1 | 0 | 0 |
 | Friendly Windows | 12 | 64 | 13 | 3 | 0 | 0 |
 | COM / WinRT | 2 | 28 | 4 | 2 | 0 | 0 |
 | Generated raw | 7 | 28 | 0 | 0 | 0 | 0 |
@@ -29,12 +29,12 @@ Zero counts mean no such public declarations exist in these project sources; the
 
 | Module | Public declarations | Fields / variants | Source |
 | --- | ---: | ---: | --- |
-| `system.file` | 12 | 2 | [source](../../standard_library/system.file/source/file.p) |
-| `system.io` | 14 | 0 | [source](../../standard_library/system.io/source/io.p) |
-| `system.memory` | 6 | 2 | [source](../../standard_library/system.memory/source/memory.p) |
+| `system.file` | 21 | 9 | [source](../../standard_library/system.file/source/file.p) |
+| `system.io` | 19 | 0 | [source](../../standard_library/system.io/source/io.p) |
+| `system.memory` | 8 | 2 | [source](../../standard_library/system.memory/source/memory.p) |
 | `system.path` | 3 | 0 | [source](../../standard_library/system.path/source/path.p) |
-| `system.process` | 6 | 0 | [source](../../standard_library/system.process/source/process.p) |
-| `system.text` | 8 | 0 | [source](../../standard_library/system.text/source/text.p) |
+| `system.process` | 9 | 0 | [source](../../standard_library/system.process/source/process.p) |
+| `system.text` | 19 | 0 | [source](../../standard_library/system.text/source/text.p) |
 | `windows.com` | 20 | 7 | [source](../../standard_library/windows.com/source/com.p) |
 | `windows.console` | 2 | 0 | [source](../../standard_library/windows.console/source/console.p) |
 | `windows.file` | 18 | 8 | [source](../../standard_library/windows.file/source/file.p) |
@@ -61,9 +61,9 @@ Zero counts mean no such public declarations exist in these project sources; the
 
 Source: [standard_library/system.file/source/file.p](../../standard_library/system.file/source/file.p).
 
-Source SHA-256: `572210ebee0610831596934d55fde59b8ecbf02ee3e72d1a6205800f81f38d49`.
+Source SHA-256: `5c80119382760380e750619bf50372574a8aba518f9f6371b2485d8b484668b9`.
 
-12 public declarations; 9 private external provider declarations excluded.
+21 public declarations; 20 private external provider declarations excluded.
 
 ### `File` (resource)
 
@@ -172,18 +172,99 @@ export status flush(ref File file);
 export void close(own File file);
 ```
 
+### `Directory` (resource)
+
+[Source line 101](../../standard_library/system.file/source/file.p#L101)
+
+```openc
+export resource Directory {
+    own ptr byte data;
+    usize handle;
+    bool first;
+}
+```
+
+### `DirectoryEntry` (struct)
+
+[Source line 107](../../standard_library/system.file/source/file.p#L107)
+
+```openc
+export struct DirectoryEntry {
+    text name;
+    bool is_directory;
+    bool is_symlink;
+    u64 size;
+}
+```
+
+### `open_directory` (function)
+
+[Source line 143](../../standard_library/system.file/source/file.p#L143)
+
+```openc
+export status open_directory(text path, out Directory result);
+```
+
+### `close_directory` (function)
+
+[Source line 161](../../standard_library/system.file/source/file.p#L161)
+
+```openc
+export void close_directory(own Directory directory);
+```
+
+### `next_entry` (function)
+
+[Source line 183](../../standard_library/system.file/source/file.p#L183)
+
+```openc
+export status next_entry(ref Directory directory, out DirectoryEntry result);
+```
+
+### `info` (function)
+
+[Source line 197](../../standard_library/system.file/source/file.p#L197)
+
+```openc
+export status info(text path, out DirectoryEntry result);
+```
+
+### `create_directory` (function)
+
+[Source line 208](../../standard_library/system.file/source/file.p#L208)
+
+```openc
+export status create_directory(text path);
+```
+
+### `remove` (function)
+
+[Source line 215](../../standard_library/system.file/source/file.p#L215)
+
+```openc
+export status remove(text path);
+```
+
+### `rename` (function)
+
+[Source line 229](../../standard_library/system.file/source/file.p#L229)
+
+```openc
+export status rename(text source, text destination, bool replace);
+```
+
 
 ## system.io
 
 Source: [standard_library/system.io/source/io.p](../../standard_library/system.io/source/io.p).
 
-Source SHA-256: `134d96408bac60b39c4ac56ec0690b50f44c5c499fb72b04a5e7e038055ac419`.
+Source SHA-256: `dd460553663e9feea5bc54dba0001842839b7298698b4f41bfa512505ebed40b`.
 
-14 public declarations; 6 private external provider declarations excluded.
+19 public declarations; 13 private external provider declarations excluded.
 
 ### `print` (function)
 
-[Source line 8](../../standard_library/system.io/source/io.p#L8)
+[Source line 11](../../standard_library/system.io/source/io.p#L11)
 
 ```openc
 export void print(text value);
@@ -191,7 +272,7 @@ export void print(text value);
 
 ### `println` (function)
 
-[Source line 12](../../standard_library/system.io/source/io.p#L12)
+[Source line 15](../../standard_library/system.io/source/io.p#L15)
 
 ```openc
 export void println(text value);
@@ -199,7 +280,7 @@ export void println(text value);
 
 ### `print` (function)
 
-[Source line 16](../../standard_library/system.io/source/io.p#L16)
+[Source line 19](../../standard_library/system.io/source/io.p#L19)
 
 ```openc
 export void print(i8 value);
@@ -207,7 +288,7 @@ export void print(i8 value);
 
 ### `print` (function)
 
-[Source line 17](../../standard_library/system.io/source/io.p#L17)
+[Source line 20](../../standard_library/system.io/source/io.p#L20)
 
 ```openc
 export void print(i16 value);
@@ -215,7 +296,7 @@ export void print(i16 value);
 
 ### `print` (function)
 
-[Source line 18](../../standard_library/system.io/source/io.p#L18)
+[Source line 21](../../standard_library/system.io/source/io.p#L21)
 
 ```openc
 export void print(i32 value);
@@ -223,7 +304,7 @@ export void print(i32 value);
 
 ### `print` (function)
 
-[Source line 19](../../standard_library/system.io/source/io.p#L19)
+[Source line 22](../../standard_library/system.io/source/io.p#L22)
 
 ```openc
 export void print(i64 value);
@@ -231,7 +312,7 @@ export void print(i64 value);
 
 ### `print` (function)
 
-[Source line 20](../../standard_library/system.io/source/io.p#L20)
+[Source line 23](../../standard_library/system.io/source/io.p#L23)
 
 ```openc
 export void print(u8 value);
@@ -239,7 +320,7 @@ export void print(u8 value);
 
 ### `print` (function)
 
-[Source line 21](../../standard_library/system.io/source/io.p#L21)
+[Source line 24](../../standard_library/system.io/source/io.p#L24)
 
 ```openc
 export void print(u16 value);
@@ -247,7 +328,7 @@ export void print(u16 value);
 
 ### `print` (function)
 
-[Source line 22](../../standard_library/system.io/source/io.p#L22)
+[Source line 25](../../standard_library/system.io/source/io.p#L25)
 
 ```openc
 export void print(u32 value);
@@ -255,7 +336,7 @@ export void print(u32 value);
 
 ### `print` (function)
 
-[Source line 23](../../standard_library/system.io/source/io.p#L23)
+[Source line 26](../../standard_library/system.io/source/io.p#L26)
 
 ```openc
 export void print(u64 value);
@@ -263,7 +344,7 @@ export void print(u64 value);
 
 ### `print` (function)
 
-[Source line 24](../../standard_library/system.io/source/io.p#L24)
+[Source line 27](../../standard_library/system.io/source/io.p#L27)
 
 ```openc
 export void print(isize value);
@@ -271,7 +352,7 @@ export void print(isize value);
 
 ### `print` (function)
 
-[Source line 25](../../standard_library/system.io/source/io.p#L25)
+[Source line 28](../../standard_library/system.io/source/io.p#L28)
 
 ```openc
 export void print(usize value);
@@ -279,18 +360,58 @@ export void print(usize value);
 
 ### `print` (function)
 
-[Source line 26](../../standard_library/system.io/source/io.p#L26)
+[Source line 29](../../standard_library/system.io/source/io.p#L29)
 
 ```openc
 export void print(bool value);
 ```
 
+### `print` (function)
+
+[Source line 30](../../standard_library/system.io/source/io.p#L30)
+
+```openc
+export void print(f64 value);
+```
+
+### `print` (function)
+
+[Source line 34](../../standard_library/system.io/source/io.p#L34)
+
+```openc
+export void print(f32 value);
+```
+
 ### `error` (function)
 
-[Source line 28](../../standard_library/system.io/source/io.p#L28)
+[Source line 36](../../standard_library/system.io/source/io.p#L36)
 
 ```openc
 export void error(text value);
+```
+
+### `write_chunk` (function)
+
+[Source line 48](../../standard_library/system.io/source/io.p#L48)
+
+```openc
+export status write_chunk(ref const memory.Bytes buffer, usize count, bool diagnostic);
+```
+
+### `read_chunk` (function)
+
+[Source line 64](../../standard_library/system.io/source/io.p#L64)
+
+```openc
+export status read_chunk(ref memory.Bytes buffer, out usize received);
+```
+
+### `read_line` (function)
+
+[Source line 81](../../standard_library/system.io/source/io.p#L81)
+
+```openc
+export status read_line(out text value);
 ```
 
 
@@ -298,9 +419,9 @@ export void error(text value);
 
 Source: [standard_library/system.memory/source/memory.p](../../standard_library/system.memory/source/memory.p).
 
-Source SHA-256: `1fc69c00a8a5ba10e42f8aace2539acd5aa34296943f5a661e8b765a44940433`.
+Source SHA-256: `fb8ab0ce570696204ba2991d85352669551888bb6655adce4d94f15542f9a115`.
 
-6 public declarations; 5 private external provider declarations excluded.
+8 public declarations; 5 private external provider declarations excluded.
 
 ### `Bytes` (resource)
 
@@ -329,9 +450,25 @@ export status allocate(usize size, out Bytes bytes);
 export void bytes_destroy(own Bytes bytes);
 ```
 
-### `copy` (function)
+### `byte_at` (function)
 
 [Source line 27](../../standard_library/system.memory/source/memory.p#L27)
+
+```openc
+export status byte_at(ref const Bytes bytes, usize index, out u8 value);
+```
+
+### `set_byte` (function)
+
+[Source line 33](../../standard_library/system.memory/source/memory.p#L33)
+
+```openc
+export status set_byte(ref Bytes bytes, usize index, u8 value);
+```
+
+### `copy` (function)
+
+[Source line 39](../../standard_library/system.memory/source/memory.p#L39)
 
 ```openc
 export void copy(ref Bytes destination, ref const Bytes source, usize count);
@@ -339,7 +476,7 @@ export void copy(ref Bytes destination, ref const Bytes source, usize count);
 
 ### `move` (function)
 
-[Source line 37](../../standard_library/system.memory/source/memory.p#L37)
+[Source line 49](../../standard_library/system.memory/source/memory.p#L49)
 
 ```openc
 export void move(ref Bytes destination, ref const Bytes source, usize count);
@@ -347,7 +484,7 @@ export void move(ref Bytes destination, ref const Bytes source, usize count);
 
 ### `clear` (function)
 
-[Source line 47](../../standard_library/system.memory/source/memory.p#L47)
+[Source line 59](../../standard_library/system.memory/source/memory.p#L59)
 
 ```openc
 export void clear(ref Bytes bytes);
@@ -391,13 +528,21 @@ export text normalize(text value);
 
 Source: [standard_library/system.process/source/process.p](../../standard_library/system.process/source/process.p).
 
-Source SHA-256: `69f070a2478cac11f044d35a5bd0ffd08e1ad22cb5252ab959b2d1ca738a0b71`.
+Source SHA-256: `eae457606c3709dc1b0547fb3a4b683da862daadec41e57ff42b38cd532ea20b`.
 
-6 public declarations; 6 private external provider declarations excluded.
+9 public declarations; 27 private external provider declarations excluded.
+
+### `exit` (function)
+
+[Source line 12](../../standard_library/system.process/source/process.p#L12)
+
+```openc
+export void exit(i32 code);
+```
 
 ### `argument_count` (function)
 
-[Source line 8](../../standard_library/system.process/source/process.p#L8)
+[Source line 14](../../standard_library/system.process/source/process.p#L14)
 
 ```openc
 export usize argument_count();
@@ -405,7 +550,7 @@ export usize argument_count();
 
 ### `argument` (function)
 
-[Source line 12](../../standard_library/system.process/source/process.p#L12)
+[Source line 18](../../standard_library/system.process/source/process.p#L18)
 
 ```openc
 export text argument(usize index);
@@ -413,7 +558,7 @@ export text argument(usize index);
 
 ### `current_directory` (function)
 
-[Source line 16](../../standard_library/system.process/source/process.p#L16)
+[Source line 22](../../standard_library/system.process/source/process.p#L22)
 
 ```openc
 export text current_directory();
@@ -421,7 +566,7 @@ export text current_directory();
 
 ### `executable_directory` (function)
 
-[Source line 20](../../standard_library/system.process/source/process.p#L20)
+[Source line 26](../../standard_library/system.process/source/process.p#L26)
 
 ```openc
 export text executable_directory();
@@ -429,7 +574,7 @@ export text executable_directory();
 
 ### `executable_path` (function)
 
-[Source line 24](../../standard_library/system.process/source/process.p#L24)
+[Source line 30](../../standard_library/system.process/source/process.p#L30)
 
 ```openc
 export text executable_path();
@@ -437,10 +582,27 @@ export text executable_path();
 
 ### `run` (function)
 
-[Source line 28](../../standard_library/system.process/source/process.p#L28)
+[Source line 34](../../standard_library/system.process/source/process.p#L34)
 
 ```openc
 export status run(text command, out i32 exit_code, out text output);
+```
+
+### `environment` (function)
+
+[Source line 70](../../standard_library/system.process/source/process.p#L70)
+
+```openc
+export status environment(text name, out text value);
+```
+
+### `execute` (function)
+
+[Source line 205](../../standard_library/system.process/source/process.p#L205)
+
+```openc
+export status execute(text program, const text[] arguments, text directory, const text[] variables,
+    u32 timeout_ms, usize output_limit, out i32 exit_code, out memory.Bytes output, out memory.Bytes errors);
 ```
 
 
@@ -448,13 +610,101 @@ export status run(text command, out i32 exit_code, out text output);
 
 Source: [standard_library/system.text/source/text.p](../../standard_library/system.text/source/text.p).
 
-Source SHA-256: `bb16d7baa1d01ca6396c93a8fdca7baf71d124499bba1a527eb7a4d457418ed7`.
+Source SHA-256: `a402c7ab3d5f1c753f5ac53e3d840579d68b988b83f5532d6139cf24fb0f768a`.
 
-8 public declarations; 11 private external provider declarations excluded.
+19 public declarations; 16 private external provider declarations excluded.
+
+### `encode_utf16` (function)
+
+[Source line 20](../../standard_library/system.text/source/text.p#L20)
+
+```openc
+export status encode_utf16(text value, bool terminated, out memory.Bytes result);
+```
+
+### `decode_utf16` (function)
+
+[Source line 38](../../standard_library/system.text/source/text.p#L38)
+
+```openc
+export status decode_utf16(ref const memory.Bytes bytes, bool terminated, out text result);
+```
+
+### `trim` (function)
+
+[Source line 57](../../standard_library/system.text/source/text.p#L57)
+
+```openc
+export text trim(text value);
+```
+
+### `concat` (function)
+
+[Source line 58](../../standard_library/system.text/source/text.p#L58)
+
+```openc
+export text concat(text left, text right);
+```
+
+### `slice` (function)
+
+[Source line 59](../../standard_library/system.text/source/text.p#L59)
+
+```openc
+export status slice(text value, usize start, usize end, out text result);
+```
+
+### `find` (function)
+
+[Source line 61](../../standard_library/system.text/source/text.p#L61)
+
+```openc
+export status find(text value, text needle, usize start, out usize byte_index);
+```
+
+### `parse_u64` (function)
+
+[Source line 83](../../standard_library/system.text/source/text.p#L83)
+
+```openc
+export status parse_u64(text value, out u64 result);
+```
+
+### `parse_i64` (function)
+
+[Source line 99](../../standard_library/system.text/source/text.p#L99)
+
+```openc
+export status parse_i64(text value, out i64 result);
+```
+
+### `format_u64` (function)
+
+[Source line 122](../../standard_library/system.text/source/text.p#L122)
+
+```openc
+export status format_u64(u64 value, out text result);
+```
+
+### `format_i64` (function)
+
+[Source line 135](../../standard_library/system.text/source/text.p#L135)
+
+```openc
+export status format_i64(i64 value, out text result);
+```
+
+### `format_f64` (function)
+
+[Source line 144](../../standard_library/system.text/source/text.p#L144)
+
+```openc
+export status format_f64(f64 value, out text result);
+```
 
 ### `decode_utf8` (function)
 
-[Source line 15](../../standard_library/system.text/source/text.p#L15)
+[Source line 177](../../standard_library/system.text/source/text.p#L177)
 
 ```openc
 export status decode_utf8(ref const memory.Bytes bytes, out text value);
@@ -462,7 +712,7 @@ export status decode_utf8(ref const memory.Bytes bytes, out text value);
 
 ### `encode_utf8` (function)
 
-[Source line 19](../../standard_library/system.text/source/text.p#L19)
+[Source line 181](../../standard_library/system.text/source/text.p#L181)
 
 ```openc
 export status encode_utf8(text value, out memory.Bytes bytes);
@@ -470,7 +720,7 @@ export status encode_utf8(text value, out memory.Bytes bytes);
 
 ### `length` (function)
 
-[Source line 23](../../standard_library/system.text/source/text.p#L23)
+[Source line 185](../../standard_library/system.text/source/text.p#L185)
 
 ```openc
 export usize length(text value);
@@ -478,7 +728,7 @@ export usize length(text value);
 
 ### `scalar_at` (function)
 
-[Source line 27](../../standard_library/system.text/source/text.p#L27)
+[Source line 189](../../standard_library/system.text/source/text.p#L189)
 
 ```openc
 export status scalar_at(text value, usize index, out u32 scalar);
@@ -486,7 +736,7 @@ export status scalar_at(text value, usize index, out u32 scalar);
 
 ### `byte_length` (function)
 
-[Source line 31](../../standard_library/system.text/source/text.p#L31)
+[Source line 193](../../standard_library/system.text/source/text.p#L193)
 
 ```openc
 export usize byte_length(text value);
@@ -494,7 +744,7 @@ export usize byte_length(text value);
 
 ### `byte_at` (function)
 
-[Source line 35](../../standard_library/system.text/source/text.p#L35)
+[Source line 197](../../standard_library/system.text/source/text.p#L197)
 
 ```openc
 export status byte_at(text value, usize index, out u8 byte_value);
@@ -502,7 +752,7 @@ export status byte_at(text value, usize index, out u8 byte_value);
 
 ### `equal` (function)
 
-[Source line 39](../../standard_library/system.text/source/text.p#L39)
+[Source line 201](../../standard_library/system.text/source/text.p#L201)
 
 ```openc
 export bool equal(text left, text right);
@@ -510,7 +760,7 @@ export bool equal(text left, text right);
 
 ### `compare` (function)
 
-[Source line 43](../../standard_library/system.text/source/text.p#L43)
+[Source line 205](../../standard_library/system.text/source/text.p#L205)
 
 ```openc
 export i32 compare(text left, text right);

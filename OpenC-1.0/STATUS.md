@@ -1,5 +1,16 @@
 # OpenC canonical mainline status
 
+## Current development: SH-37
+
+`1.4.0-dev.SH37` develops Windows x64 language/compiler/library foundations,
+not GUI polish. See the [complete qualification contract](docs/SH37_QUALIFICATION.md)
+and [three maintained everyday programs](programs/README.md#sh-37-everyday-programs).
+Completion requires the recorded same-binary matrix, strict pinned bootstrap,
+native fixed point and complete executable under 12 MiB. No new release or
+GUI-transition qualification follows from these changes.
+
+## Historical published qualification
+
 Current published compiler/workbench: **[1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0), SH-29 complete**.
 It is the Windows x86-64 Hosted single-binary release; Core remains at language
 level 1.0. All ten SH-29 release gates passed on qualified source `3b1f3f4`,
@@ -13,7 +24,7 @@ Start with the [reference](docs/REFERENCE.md) and [capabilities](docs/CAPABILITI
 The qualified binary deliberately retains `--version` text `OpenC 1.1.0` and
 the old embedded 1.1.0 publication snapshot; use the release SHA-256 for identity.
 
-## Current source: SH-30
+## SH-30 documentation foundation
 
 The current source implements [SH-30](docs/SH30_QUALIFICATION.md): Full Reference
 first, Practical Guide, Foundations and Engineering Practices, sharing generated

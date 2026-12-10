@@ -41,16 +41,18 @@ unsafe bool native_runtime_call(ref IrContext context, ref NativeFunction functi
         if external_link.found {
             // Published modules call private runtime_* declarations. Dispatch
             // their declared ABI name, independent of the local identifier.
-            call_span = DCompilerCallSpan{found = true, source = context.source,
+            call_span = DCompilerCallSpan{found = true, source = d_symbol_source(context, detail_one),
                 start = external_link.start, length = external_link.length};
         }
     }
+    if !call_span.found { return false; }
     if first_party_bridge {
         if sh28_hosted_runtime(context, call_span, function, instruction, result) { return true; }
         text hosted_alias = sh28_hosted_alias_name(project_slice(call_span.source, call_span.start, call_span.length));
         if text.byte_length(hosted_alias) != 0 {
             call_span = DCompilerCallSpan{found = true, source = hosted_alias, start = 0, length = text.byte_length(hosted_alias)};
             detail_kind = 7;
+            if sh28_hosted_runtime(context, call_span, function, instruction, result) { return true; }
         }
         if sh28_windows_runtime(context, call_span, function, instruction, result) { return true; }
     }
@@ -532,6 +534,7 @@ unsafe bool native_runtime_call(ref IrContext context, ref NativeFunction functi
         usize type_id = native_value_read(function, function.value_types, value);
         bool reference = c_type_is_reference(context, type_id);
         if reference { type_id = read_record_field(context.type_data, type_id, 1); }
+        if print && read_record_field(context.type_data, type_id, 0) == 4 { return false; }
         if c_type_is_text(context, type_id) {
             if reference {
                 native_value_address(context, function, value, 11);

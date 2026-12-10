@@ -8,6 +8,10 @@ import system.text;
 // SH-28 evaluator API v1. The session owns all source, value and arena memory.
 // compile is effect-free; execute is permitted exactly once per successful compile.
 struct Sh28Session {
+    bool stream_output;
+    bool canonical_hosted_validated;
+    usize streamed_output_bytes;
+    usize streamed_error_bytes;
     DBuffer cell_source;
     ptr byte cell_fragments;
     usize cell_fragment_count;
@@ -98,6 +102,7 @@ unsafe void sh28_session_release_context(ref Sh28Session session) {
 unsafe Sh28Session sh28_session_create() {
     PackedBuffer empty = PackedBuffer{ length = 0, capacity = 0 };
     Sh28Session session = Sh28Session{
+        stream_output = false, canonical_hosted_validated = false, streamed_output_bytes = 0, streamed_error_bytes = 0,
         cell_source = d_buffer_create(65537), cell_fragments = memory.alloc(16384 * record_stride()), cell_fragment_count = 0,
         module_configuration = d_buffer_create(65536), module_project_path = "", module_source_path = "",
         declarations = d_buffer_create(65536), statements = d_buffer_create(65536),
@@ -204,11 +209,14 @@ unsafe void sh28_session_reset(ref Sh28Session session) {
     DBuffer errors = d_buffer_create(session.error_output.length + 1);
     d_put(errors, d_buffer_text(session.error_output));
     usize argument_first = session.argument_first;
+    bool stream_output = session.stream_output;
+    bool canonical_hosted_validated = session.canonical_hosted_validated;
     DBuffer configuration = d_buffer_create(session.module_configuration.length + 1);
     d_put(configuration, d_buffer_text(session.module_configuration));
     usize project_length = text.byte_length(session.module_project_path);
     sh28_session_destroy(session);
-    session = sh28_session_create(); session.argument_first = argument_first;
+    session = sh28_session_create(); session.argument_first = argument_first; session.stream_output = stream_output;
+    session.canonical_hosted_validated = canonical_hosted_validated;
     text saved_configuration = d_buffer_text(configuration);
     sh28_session_configure(session, project_slice(saved_configuration, 0, project_length), project_slice(saved_configuration, project_length, configuration.length - project_length));
     d_buffer_destroy(configuration);

@@ -25,7 +25,7 @@
       },
       "module": "system.file",
       "source_sha256": {
-        "system.file/source/file.p": "572210ebee0610831596934d55fde59b8ecbf02ee3e72d1a6205800f81f38d49"
+        "system.file/source/file.p": "5c80119382760380e750619bf50372574a8aba518f9f6371b2485d8b484668b9"
       },
       "target": "windows-x86_64"
     },
@@ -53,7 +53,7 @@
       },
       "module": "system.io",
       "source_sha256": {
-        "system.io/source/io.p": "134d96408bac60b39c4ac56ec0690b50f44c5c499fb72b04a5e7e038055ac419"
+        "system.io/source/io.p": "dd460553663e9feea5bc54dba0001842839b7298698b4f41bfa512505ebed40b"
       },
       "target": "windows-x86_64"
     },
@@ -81,7 +81,7 @@
       },
       "module": "system.memory",
       "source_sha256": {
-        "system.memory/source/memory.p": "1fc69c00a8a5ba10e42f8aace2539acd5aa34296943f5a661e8b765a44940433"
+        "system.memory/source/memory.p": "fb8ab0ce570696204ba2991d85352669551888bb6655adce4d94f15542f9a115"
       },
       "target": "windows-x86_64"
     },
@@ -137,7 +137,7 @@
       },
       "module": "system.process",
       "source_sha256": {
-        "system.process/source/process.p": "69f070a2478cac11f044d35a5bd0ffd08e1ad22cb5252ab959b2d1ca738a0b71"
+        "system.process/source/process.p": "eae457606c3709dc1b0547fb3a4b683da862daadec41e57ff42b38cd532ea20b"
       },
       "target": "windows-x86_64"
     },
@@ -165,7 +165,7 @@
       },
       "module": "system.text",
       "source_sha256": {
-        "system.text/source/text.p": "bb16d7baa1d01ca6396c93a8fdca7baf71d124499bba1a527eb7a4d457418ed7"
+        "system.text/source/text.p": "a402c7ab3d5f1c753f5ac53e3d840579d68b988b83f5532d6139cf24fb0f768a"
       },
       "target": "windows-x86_64"
     },
@@ -769,7 +769,7 @@
         "Capability": "Ahead-of-time native executable compilation"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 24
+      "source_line": 45
     },
     {
       "evidence_links": [
@@ -781,7 +781,7 @@
         "Capability": "Core types, control flow, functions, overloads, aggregates, text, collections"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 25
+      "source_line": 46
     },
     {
       "evidence_links": [
@@ -793,7 +793,7 @@
         "Capability": "Explicit status/out, ownership, borrowing, scope cleanup, unsafe boundaries"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 26
+      "source_line": 47
     },
     {
       "evidence_links": [
@@ -805,7 +805,7 @@
         "Capability": "Multi-source, multi-module projects"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 27
+      "source_line": 48
     },
     {
       "evidence_links": [
@@ -817,7 +817,7 @@
         "Capability": "Scripting, expression evaluation, persistent REPL"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 28
+      "source_line": 49
     },
     {
       "evidence_links": [],
@@ -827,7 +827,7 @@
         "Capability": "Terminal editor and graphical workbench"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 29
+      "source_line": 50
     },
     {
       "evidence_links": [],
@@ -837,7 +837,7 @@
         "Capability": "Console, script and window starter projects"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 30
+      "source_line": 51
     },
     {
       "evidence_links": [
@@ -849,7 +849,7 @@
         "Capability": "Check, format, project test/info, rule explanation, LSP"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 31
+      "source_line": 52
     },
     {
       "evidence_links": [
@@ -861,7 +861,7 @@
         "Capability": "Full offline reference, API/diagnostic lookup, search and example export/open"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 32
+      "source_line": 53
     },
     {
       "evidence_links": [],
@@ -871,7 +871,7 @@
         "Capability": "CRT-free backend and self-hosted compiler"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 33
+      "source_line": 54
     },
     {
       "evidence_links": [
@@ -884,7 +884,7 @@
         "Capability": "Windows ABI / external binary interfaces"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 34
+      "source_line": 55
     },
     {
       "evidence_links": [
@@ -896,7 +896,7 @@
         "Surface": "`system.io`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 40
+      "source_line": 61
     },
     {
       "evidence_links": [
@@ -908,7 +908,7 @@
         "Surface": "`system.file`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 41
+      "source_line": 62
     },
     {
       "evidence_links": [
@@ -920,7 +920,7 @@
         "Surface": "`system.memory`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 42
+      "source_line": 63
     },
     {
       "evidence_links": [
@@ -932,7 +932,7 @@
         "Surface": "`system.path`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 43
+      "source_line": 64
     },
     {
       "evidence_links": [
@@ -944,7 +944,7 @@
         "Surface": "`system.process`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 44
+      "source_line": 65
     },
     {
       "evidence_links": [
@@ -956,7 +956,7 @@
         "Surface": "`system.text`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 45
+      "source_line": 66
     },
     {
       "evidence_links": [],
@@ -966,7 +966,7 @@
         "Surface": "`windows.foundation`, `windows.window`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 46
+      "source_line": 67
     },
     {
       "evidence_links": [
@@ -978,7 +978,7 @@
         "Surface": "Other friendly `windows.*` modules"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 47
+      "source_line": 68
     },
     {
       "evidence_links": [],
@@ -988,7 +988,7 @@
         "Surface": "`windows.com`, `windows.winrt`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 48
+      "source_line": 69
     },
     {
       "evidence_links": [],
@@ -998,7 +998,7 @@
         "Surface": "`windows.raw.*`"
       },
       "qualification_scope": "authored capability claim; not per-source execution evidence",
-      "source_line": 49
+      "source_line": 70
     }
   ],
   "schema": "openc.sh29.capabilities.v1"

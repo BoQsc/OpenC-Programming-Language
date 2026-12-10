@@ -13,7 +13,10 @@ export resource File {
 }
 ```
 
-## Public functions (11)
+## Original Hosted functions (11)
+
+SH-37 adds seven functions, the `Directory` owner and `DirectoryEntry` metadata.
+Their complete source-derived contracts are in the SH-37 section below.
 
 Signatures below are the current source `export` declarations. Import with
 `import system.file;` and call through `file.…`.
@@ -588,3 +591,484 @@ io.print(input.open); io.println(""); // true
 ```
 
 [Module source](source/file.p) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
+
+<!-- SH37-CONTRACTS -->
+
+## SH-37 public APIs
+
+Generated from `docs/sh37/library_contracts.json`. These contracts describe
+source behavior; execution qualification is recorded separately.
+
+<a id="system.file.Directory"></a>
+
+## `system.file.Directory`
+
+```openc
+export resource Directory { own ptr byte data; usize handle; bool first; }
+```
+
+### Parameters
+
+This resource represents a live Windows directory enumeration acquired by open_directory.
+
+### Results and failures
+
+Successful acquisition publishes one owner. Close it once with close_directory. A failed acquisition publishes no owner. Do not copy, construct or mutate its provider state.
+
+### Ownership and encoding
+
+The resource owns a native enumeration handle and an allocated metadata buffer. Entry names are copied into immutable UTF-8 text independently of this buffer. Cleanup is non-failing for valid acquired owners.
+
+### Target and execution modes
+
+Windows x64 native and script modes access the real filesystem. Session reset closes normal scope owners; it does not roll back external changes.
+
+### Example
+
+```openc
+Directory directory; status opened = file.open_directory(".", out directory);
+if opened.ok { scope file.close_directory(directory); }
+```
+
+<a id="system.file.Directory.data"></a>
+
+## `system.file.Directory.data`
+
+```openc
+own ptr byte data;
+```
+
+### Parameters
+
+This is a stored field, not a callable operation.
+
+### Results and failures
+
+Owned provider metadata storage; not a user-accessible variable-length byte buffer.
+
+### Ownership and encoding
+
+The resource owns a native enumeration handle and an allocated metadata buffer. Entry names are copied into immutable UTF-8 text independently of this buffer. Cleanup is non-failing for valid acquired owners.
+
+### Target and execution modes
+
+Windows x64 native and script modes access the real filesystem. Session reset closes normal scope owners; it does not roll back external changes.
+
+### Example
+
+Use the public operations for this type; its fields are not an invitation to forge or mutate provider state.
+
+<a id="system.file.Directory.handle"></a>
+
+## `system.file.Directory.handle`
+
+```openc
+usize handle;
+```
+
+### Parameters
+
+This is a stored field, not a callable operation.
+
+### Results and failures
+
+Native enumeration identity. It is not a generally usable Windows handle and must not be changed.
+
+### Ownership and encoding
+
+The resource owns a native enumeration handle and an allocated metadata buffer. Entry names are copied into immutable UTF-8 text independently of this buffer. Cleanup is non-failing for valid acquired owners.
+
+### Target and execution modes
+
+Windows x64 native and script modes access the real filesystem. Session reset closes normal scope owners; it does not roll back external changes.
+
+### Example
+
+Use the public operations for this type; its fields are not an invitation to forge or mutate provider state.
+
+<a id="system.file.Directory.first"></a>
+
+## `system.file.Directory.first`
+
+```openc
+bool first;
+```
+
+### Parameters
+
+This is a stored field, not a callable operation.
+
+### Results and failures
+
+Internal pending-first-entry state. next_entry maintains it; callers must not modify it.
+
+### Ownership and encoding
+
+The resource owns a native enumeration handle and an allocated metadata buffer. Entry names are copied into immutable UTF-8 text independently of this buffer. Cleanup is non-failing for valid acquired owners.
+
+### Target and execution modes
+
+Windows x64 native and script modes access the real filesystem. Session reset closes normal scope owners; it does not roll back external changes.
+
+### Example
+
+Use the public operations for this type; its fields are not an invitation to forge or mutate provider state.
+
+<a id="system.file.DirectoryEntry"></a>
+
+## `system.file.DirectoryEntry`
+
+```openc
+export struct DirectoryEntry { text name; bool is_directory; bool is_symlink; u64 size; }
+```
+
+### Parameters
+
+A copyable metadata result published by next_entry or info.
+
+### Results and failures
+
+Contains a leaf name, directory/reparse-point classification and the unsigned file size. Directory sizes are not recursively computed. Metadata can become stale immediately after observation.
+
+### Ownership and encoding
+
+The name is independent immutable UTF-8 text under the Hosted producer lifetime. Copying an entry does not duplicate a native directory handle. is_symlink covers Windows reparse points, not only symbolic links.
+
+### Target and execution modes
+
+Windows x64 native and script use real filesystem metadata. Directory enumeration order is unspecified and reparse points are not automatically traversed.
+
+### Example
+
+```openc
+DirectoryEntry entry; status next = file.next_entry(directory, out entry);
+if next.ok { io.println(entry.name); }
+```
+
+<a id="system.file.DirectoryEntry.name"></a>
+
+## `system.file.DirectoryEntry.name`
+
+```openc
+text name;
+```
+
+### Parameters
+
+This is a stored field, not a callable operation.
+
+### Results and failures
+
+UTF-8 leaf name without a parent directory prefix.
+
+### Ownership and encoding
+
+The name is independent immutable UTF-8 text under the Hosted producer lifetime. Copying an entry does not duplicate a native directory handle. is_symlink covers Windows reparse points, not only symbolic links.
+
+### Target and execution modes
+
+Windows x64 native and script use real filesystem metadata. Directory enumeration order is unspecified and reparse points are not automatically traversed.
+
+### Example
+
+Use the public operations for this type; its fields are not an invitation to forge or mutate provider state.
+
+<a id="system.file.DirectoryEntry.is_directory"></a>
+
+## `system.file.DirectoryEntry.is_directory`
+
+```openc
+bool is_directory;
+```
+
+### Parameters
+
+This is a stored field, not a callable operation.
+
+### Results and failures
+
+True when the Windows directory attribute is set.
+
+### Ownership and encoding
+
+The name is independent immutable UTF-8 text under the Hosted producer lifetime. Copying an entry does not duplicate a native directory handle. is_symlink covers Windows reparse points, not only symbolic links.
+
+### Target and execution modes
+
+Windows x64 native and script use real filesystem metadata. Directory enumeration order is unspecified and reparse points are not automatically traversed.
+
+### Example
+
+Use the public operations for this type; its fields are not an invitation to forge or mutate provider state.
+
+<a id="system.file.DirectoryEntry.is_symlink"></a>
+
+## `system.file.DirectoryEntry.is_symlink`
+
+```openc
+bool is_symlink;
+```
+
+### Parameters
+
+This is a stored field, not a callable operation.
+
+### Results and failures
+
+True for any reparse point; callers can skip these to avoid traversal cycles.
+
+### Ownership and encoding
+
+The name is independent immutable UTF-8 text under the Hosted producer lifetime. Copying an entry does not duplicate a native directory handle. is_symlink covers Windows reparse points, not only symbolic links.
+
+### Target and execution modes
+
+Windows x64 native and script use real filesystem metadata. Directory enumeration order is unspecified and reparse points are not automatically traversed.
+
+### Example
+
+Use the public operations for this type; its fields are not an invitation to forge or mutate provider state.
+
+<a id="system.file.DirectoryEntry.size"></a>
+
+## `system.file.DirectoryEntry.size`
+
+```openc
+u64 size;
+```
+
+### Parameters
+
+This is a stored field, not a callable operation.
+
+### Results and failures
+
+Unsigned byte size from the observed metadata, not a recursive directory total.
+
+### Ownership and encoding
+
+The name is independent immutable UTF-8 text under the Hosted producer lifetime. Copying an entry does not duplicate a native directory handle. is_symlink covers Windows reparse points, not only symbolic links.
+
+### Target and execution modes
+
+Windows x64 native and script use real filesystem metadata. Directory enumeration order is unspecified and reparse points are not automatically traversed.
+
+### Example
+
+Use the public operations for this type; its fields are not an invitation to forge or mutate provider state.
+
+<a id="system.file.open-directory"></a>
+
+## `system.file.open-directory`
+
+```openc
+export status open_directory(text path, out Directory result);
+```
+
+### Parameters
+
+`path` names the directory; `result` must be uninitialized.
+
+### Results and failures
+
+Success acquires one enumeration owner. Empty, NUL-containing or wildcard paths fail with status 2. Verbatim/device prefixes containing a question mark are not accepted. Filesystem failures use 1000 + Windows error code, with 1001 as the bounded fallback. Acquisition does not create missing directories.
+
+### Ownership and encoding
+
+Borrows the UTF-8 path and strictly converts it to terminated UTF-16. Successful ownership requires close_directory exactly once. Failure publishes no owner.
+
+### Target and execution modes
+
+Windows x64 native and script modes access the actual filesystem and follow Windows path resolution. No sandbox or filesystem canonicalization guarantee is implied.
+
+### Example
+
+```openc
+Directory directory; status opened = file.open_directory("data", out directory);
+if opened.ok { scope file.close_directory(directory); }
+```
+
+<a id="system.file.next-entry"></a>
+
+## `system.file.next-entry`
+
+```openc
+export status next_entry(ref Directory directory, out DirectoryEntry result);
+```
+
+### Parameters
+
+`directory` is a live enumeration owner. `result` must be uninitialized.
+
+### Results and failures
+
+Status 0 publishes the next entry, skipping dot and dot-dot. Status 1 means end of enumeration. Other failures publish no entry and may advance the cursor. Ordering is unspecified.
+
+### Ownership and encoding
+
+Borrows and advances the owner. Result names are independent UTF-8 text and remain valid when the metadata buffer is reused. No handle ownership is transferred.
+
+### Target and execution modes
+
+Windows x64 native and script paths share the cursor implementation. Concurrent filesystem changes are not a snapshot transaction.
+
+### Example
+
+```openc
+DirectoryEntry entry; status next = file.next_entry(directory, out entry);
+if next.ok { io.println(entry.name); }
+```
+
+<a id="system.file.close-directory"></a>
+
+## `system.file.close-directory`
+
+```openc
+export void close_directory(own Directory directory);
+```
+
+### Parameters
+
+`directory` is the live enumeration owner to consume.
+
+### Results and failures
+
+Closes the enumeration and releases metadata storage. It returns no status and is cleanup-eligible for a valid acquired owner. It must not be called twice.
+
+### Ownership and encoding
+
+Consumes the resource and its owned storage. Previously copied entry-name text remains independent. No filesystem data is modified.
+
+### Target and execution modes
+
+Windows x64 native and script paths use the same domain cleanup contract; no GUI or external tool is involved.
+
+### Example
+
+```openc
+scope file.close_directory(directory);
+```
+
+<a id="system.file.info"></a>
+
+## `system.file.info`
+
+```openc
+export status info(text path, out DirectoryEntry result);
+```
+
+### Parameters
+
+`path` identifies an existing filesystem entry. `result` is uninitialized.
+
+### Results and failures
+
+Success publishes observed metadata. Empty/NUL/wildcard paths fail with status 2; no glob expansion is performed. Missing/inaccessible entries fail using the directory error domain (1000 + Windows error; 1001 bounded fallback). No file contents are opened for reading and no output is published on failure.
+
+### Ownership and encoding
+
+Borrows UTF-8 input, uses bounded temporary metadata/encoding storage, and returns independent UTF-8 name text. The observation does not pin the entry against later replacement.
+
+### Target and execution modes
+
+Windows x64 native and script use real Windows metadata. Reparse-point flags report an observation, not a security or canonical-path proof.
+
+### Example
+
+```openc
+DirectoryEntry entry; status found = file.info("input.txt", out entry);
+if found.ok { io.print(entry.size); }
+```
+
+<a id="system.file.create-directory"></a>
+
+## `system.file.create-directory`
+
+```openc
+export status create_directory(text path);
+```
+
+### Parameters
+
+`path` names one directory to create; parents must already exist.
+
+### Results and failures
+
+Success creates the directory. Existing, missing-parent, denied and invalid paths fail with no recursive creation. Filesystem failures use the directory error domain (1000 + Windows error; 1001 bounded fallback).
+
+### Ownership and encoding
+
+Borrows the UTF-8 path and releases temporary UTF-16 storage. It publishes no resource owner. External effects are not rolled back by script reset.
+
+### Target and execution modes
+
+Windows x64 native and script paths operate on the actual filesystem. This API is not recursive mkdir or an ACL/security-policy service.
+
+### Example
+
+```openc
+status created = file.create_directory("output");
+if !created.ok { io.error("Could not create directory\n"); }
+```
+
+<a id="system.file.remove"></a>
+
+## `system.file.remove`
+
+```openc
+export status remove(text path);
+```
+
+### Parameters
+
+`path` names a file or empty directory to remove.
+
+### Results and failures
+
+Success deletes the entry. Nonempty directories, missing entries, denied access and invalid paths fail. No recursive deletion is performed. Metadata observation and removal are not a race-free transaction.
+
+### Ownership and encoding
+
+Borrows UTF-8 path text and releases temporary encoding storage. No owner escapes and deletion cannot be undone by resetting a session.
+
+### Target and execution modes
+
+Windows x64 native and script paths perform real deletion with the caller's permissions. Callers must validate the intended target and handle races appropriate to their application.
+
+### Example
+
+```openc
+status removed = file.remove("temporary.txt");
+if !removed.ok { io.error("Could not remove file\n"); }
+```
+
+<a id="system.file.rename"></a>
+
+## `system.file.rename`
+
+```openc
+export status rename(text source, text destination, bool replace);
+```
+
+### Parameters
+
+`source` is the current path, `destination` the new path, and `replace` allows replacement when Windows supports it.
+
+### Results and failures
+
+Success performs the Windows rename operation. Missing/denied entries, incompatible destinations and unsupported moves fail. No copy fallback or cross-volume transaction is promised; replacement is destructive when requested.
+
+### Ownership and encoding
+
+Borrows both UTF-8 paths, strictly encodes them, and releases temporaries. It publishes no handle owner and does not roll back on script reset.
+
+### Target and execution modes
+
+Windows x64 native and script paths use MoveFileExW without invoking a shell or constructing a command line.
+
+### Example
+
+```openc
+status renamed = file.rename("draft.txt", "final.txt", false);
+if !renamed.ok { io.error("Could not rename file\n"); }
+```

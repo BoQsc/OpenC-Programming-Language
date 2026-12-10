@@ -86,6 +86,16 @@ unsafe bool acceptance_function_calls_unsafe(
     return false;
 }
 
+unsafe bool acceptance_block_has_loop_transfer(ref IrContext context, usize block) {
+    usize node = 0;
+    while node < context.syntax.length {
+        usize kind = read_record_field(context.syntax_data, node, 0);
+        if (kind == 20 || kind == 21) && semantic_node_contains(context.syntax_data, block, node) { return true; }
+        node = node + 1;
+    }
+    return false;
+}
+
 unsafe bool acceptance_out_assigned(
     ref IrContext context,
     usize function_node,
@@ -103,7 +113,17 @@ unsafe bool acceptance_out_assigned(
             );
             if left < context.syntax.length &&
                 ir_resolve_name(context, left) == parameter_symbol {
-                return true;
+                bool reaches_return = true;
+                usize block = flow_smallest_block_parent(context.syntax_data, context.syntax, node);
+                while block < context.syntax.length && block != function_node {
+                    usize block_end = read_record_field(context.syntax_data, block, 1) + read_record_field(context.syntax_data, block, 2);
+                    if before >= block_end && acceptance_definitely_returns(context, function_node, block) &&
+                        !acceptance_block_has_loop_transfer(context, block) { reaches_return = false; break; }
+                    usize parent = flow_smallest_block_parent(context.syntax_data, context.syntax, block);
+                    if parent == block { break; }
+                    block = parent;
+                }
+                if reaches_return { return true; }
             }
         }
         node = node + 1;

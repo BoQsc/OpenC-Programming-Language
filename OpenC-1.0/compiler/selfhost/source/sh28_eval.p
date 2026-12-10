@@ -16,6 +16,7 @@ unsafe text sh28_session_result(ref Sh28Session session) {
 unsafe i32 sh28_eval_command() {
     if process.argument_count() != 2 { io.error("usage: openc eval EXPRESSION\n"); return 2; }
     Sh28Session session = sh28_session_create();
+    session.stream_output = true;
     if !sh28_eval_text(session, process.argument(1)) {
         io.print(sh28_session_output(session)); io.error(sh28_session_error_output(session)); io.error(sh28_session_diagnostic(session)); io.error("\n"); sh28_session_destroy(session); return 1;
     }
@@ -29,6 +30,7 @@ unsafe i32 sh28_eval_command() {
 }
 unsafe i32 sh28_repl_command() {
     Sh28Session session = sh28_session_create();
+    session.stream_output = true;
     DBuffer cell = d_buffer_create(65536);
     bool terminal = sh28_platform_is_terminal();
     while true {

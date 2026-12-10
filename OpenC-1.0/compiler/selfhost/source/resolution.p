@@ -262,10 +262,11 @@ unsafe void resolution_collect_parsed_source_symbols(
                     type_data, types
                 );
             } else {
-                type_id = semantic_find_named(
+                type_id = semantic_find_visible_named(
                     project_source, project_root,
                     module_data, modules, source_data,
-                    type_data, types, source, name_start, name_length
+                    type_data, types, source_record, source,
+                    token_data, tokens, name_start, name_length
                 );
             }
             usize added = resolution_add_symbol(

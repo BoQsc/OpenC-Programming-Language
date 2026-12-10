@@ -53,6 +53,8 @@ def runtime_abi_inventory(modules, rows, bridge_paths):
             functions.setdefault((module, match[1]), []).append(source[match.end():at-1])
     bridge_source = '\n'.join(path.read_text(encoding='utf-8') for path in bridge_paths)
     supported = set(re.findall(r'\bname\s*==\s*"([^"]+)"', bridge_source))
+    native_registry = (ROOT/'compiler/selfhost/source/backend_native_scalar_emit_call.p').read_text(encoding='utf-8')
+    supported.update(re.findall(r'\bname\s*==\s*"([^"]+)"', native_registry))
     evidence = {alias: set() for alias in owners}
     direct_evidence = {alias: set() for alias in owners}
     for row in rows:
@@ -184,7 +186,11 @@ unsafe {status got=abi_probe("direct.txt",bytes.data,bytes.length); io.print(got
 memory.bytes_destroy(bytes);''','true\n',effects=effect)
     modules={m:(ROOT/f'standard_library/system.{m}/source/{m}.p').read_text(encoding='utf-8')
              for m in ('file','memory','path','process','text','io')}
-    return [('abi-'+alias,direct_abi_declaration(alias,modules),*probes[alias]) for alias in sorted(probes)]
+    add('oc_text_concat','io.println(abi_probe("A","🙂"));','A🙂\n')
+    add('oc_text_trim','io.println(abi_probe(" A🙂 "));','A🙂\n')
+    add('oc_text_slice','text value; status selected=abi_probe("A🙂B",1,2,out value); if !selected.ok {return;} io.println(value);','🙂\n')
+    from sh37_abi_cases import cases as windows_cases
+    return [('abi-'+alias,direct_abi_declaration(alias,modules),*probes[alias]) for alias in sorted(probes)] + windows_cases(modules)
 
 
 def cases():
@@ -420,9 +426,12 @@ def public_hosted_checks(compiler: Path, output: Path):
         vm_cwd = folder/"vm-effects"; vm_cwd.mkdir()
         native_cwd = folder/"native-effects"; native_cwd.mkdir()
         script = folder/"entry.p"
-        script.write_text(IMPORTS+declarations+"\nvoid hosted_case(){\n"+body+"\n}\nhosted_case();\n", encoding="utf-8")
+        direct_windows = name.startswith('abi-') and not name.startswith('abi-oc_')
+        function_prefix = 'unsafe ' if direct_windows else ''
+        script_call = 'unsafe { hosted_case(); }' if direct_windows else 'hosted_case();'
+        script.write_text(IMPORTS+declarations+"\n"+function_prefix+"void hosted_case(){\n"+body+"\n}\n"+script_call+"\n", encoding="utf-8")
         native = folder/"native.p"
-        native.write_text(IMPORTS+declarations+"\nvoid hosted_case(){\n"+body+"\n}\nunsafe i32 main(){hosted_case(); return 0;}\n", encoding="utf-8")
+        native.write_text(IMPORTS+declarations+"\n"+function_prefix+"void hosted_case(){\n"+body+"\n}\nunsafe i32 main(){hosted_case(); return 0;}\n", encoding="utf-8")
         manifest = folder/"openc.project.json"
         # Both modes read the supplied compiler's embedded library. Explicit
         # virtual modules make native Core execute the actual resource wrappers.
@@ -455,6 +464,14 @@ def public_hosted_checks(compiler: Path, output: Path):
         report["total"] = len(report["cases"])
         print(f"{name}: VM {'PASS' if vm_ok else 'FAIL'}, native {'PASS' if native_ok else 'FAIL'}",flush=True)
         (output/"result.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    from verify_sh37_libraries import verify as verify_extensions
+    extensions = verify_extensions(compiler, output/'sh37-public')
+    for name in sorted({row['name'] for row in extensions['cases']}):
+        observations = [row for row in extensions['cases'] if row['name'] == name]
+        report['cases'].append({'name': 'sh37-'+name,
+            'passed': len(observations) == 2 and all(row['status'] == 'PASS' for row in observations),
+            'native_oracle': True, 'public_calls': observations[0]['public_calls'],
+            'direct_runtime_aliases': [], 'evidence': observations})
     cross_cell=cross_cell_check(compiler,output);report["cases"].append(cross_cell)
     report["cross_cell_ownership_verified"]=cross_cell["passed"]
     report["passed"]=sum(row["passed"] for row in report["cases"]);report["total"]=len(report["cases"])
