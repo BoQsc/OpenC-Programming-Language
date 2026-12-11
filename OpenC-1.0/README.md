@@ -28,6 +28,19 @@ An experienced developer can use the reference directly without entering a
 beginner course. The [SH-29 documentation plan](docs/DEVELOPER_REFERENCE_PLAN.md)
 records that priority, the generation requirements and completion gates.
 
+## Current development: SH-38
+
+The current source develops friendly typed scripting and headless automation.
+Read the [complete API reference](docs/sh38/generated/API_REFERENCE.md) first,
+then the [scripting guide](docs/sh38/SCRIPTING.md) and its seven maintained
+programs. Short `print`, `input`, `read`, `write`, `open` and `download` calls
+use the same types and ownership rules as native programs; `text(...)` combines
+explicit primitive parts without implicit coercion or text `+`.
+
+The [SH-38 qualification contract](docs/SH38_QUALIFICATION.md) defines the
+same-binary compiler, library, script, native-program and active-network gates.
+Component passes do not qualify this working tree or update published assets.
+
 ## Current release
 
 [OpenC 1.2.0](https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)

@@ -20,26 +20,26 @@ from windows_process_measure import run_measured
 PROBE = r'''
 usize compiler_live_allocation_bytes() { return 0; }
 export unsafe usize cache_touch() {
-    ptr byte table = sh28_content_cache_acquire();
+    ptr byte table = sh38_content_cache_acquire();
     if table == null { return 0; }
     usize address = memory.load_usize(reinterpret(ptr byte, &table));
     if address % 8 != 0 { sh28_content_cache_release(); return 0; }
-    usize count = read_usize(table, 2032);
+    usize count = read_usize(table, 3056);
     if count == 0 {
         usize at = 0;
-        while at < 2048 {
+        while at < 3072 {
             if *(table + at) != cast(byte, 0) { sh28_content_cache_release(); return 0; }
             at = at + 1;
         }
     }
-    write_usize(table, 2032, count + 1);
+    write_usize(table, 3056, count + 1);
     sh28_content_cache_release();
     return address;
 }
 export unsafe usize cache_count() {
-    ptr byte table = sh28_content_cache_acquire();
+    ptr byte table = sh38_content_cache_acquire();
     if table == null { return 0; }
-    usize count = read_usize(table, 2032);
+    usize count = read_usize(table, 3056);
     sh28_content_cache_release();
     return count;
 }
@@ -53,14 +53,14 @@ export unsafe usize content_probe(usize id) {
 }
 export unsafe usize cache_fault_cycle() {
     if content_probe(0) == 0 { return 0; }
-    ptr byte table = sh28_content_cache_acquire();
+    ptr byte table = sh38_content_cache_acquire();
     usize expected = read_usize(table, 8);
     write_usize(table, 8, expected + 1);
     sh28_content_cache_release();
     text invalid;
     status corrupt = sh28_content_read(sh28_content_path(0), out invalid);
     // This reacquisition hangs if the failure path leaked the lock.
-    ptr byte restored = sh28_content_cache_acquire();
+    ptr byte restored = sh38_content_cache_acquire();
     write_usize(restored, 8, expected);
     sh28_content_cache_release();
     if corrupt.code != 3 { return 0; }
@@ -78,7 +78,7 @@ unsafe i32 main() {
         id = id + 1;
     }
     if cache_fault_cycle() == 0 { return 3; }
-    if cache_live_bytes() != 2048 + sh28_content_total_decoded_bytes() + sh28_content_count() { return 4; }
+    if cache_live_bytes() != 3072 + sh28_content_total_decoded_bytes() + sh28_content_count() { return 4; }
     io.println("SH28-CACHE PASS");
     return 0;
 }
@@ -181,7 +181,7 @@ def worker(dll: Path) -> dict:
         addresses = set().union(*pool.map(touch, range(16)))
     assert len(addresses) == 1 and 0 not in addresses and next(iter(addresses)) % 8 == 0
     assert native.cache_count() == 4096
-    assert native.cache_live_bytes() == 2048, "racing first calls allocated more than one table"
+    assert native.cache_live_bytes() == 3072, "racing first calls allocated more than one table"
     # Measure the actual frozen fixture, which may precede the live manifest.
     count = native.cache_resource_count()
     decoded_bytes = native.cache_resource_bytes()
@@ -204,7 +204,7 @@ def worker(dll: Path) -> dict:
         pointers = set().union(*(value[id] for value in values))
         assert len(pointers) == 1 and 0 not in pointers
     assert native.cache_fault_cycle() != 0
-    expected = 2048 + decoded_bytes + count
+    expected = 3072 + decoded_bytes + count
     assert native.cache_live_bytes() == expected
     assert native.cache_count() == 4096, "content publication overlapped test sentinel slot 127"
     return {"status": "PASS", "threads": 16, "first_call_increments": 4096,
@@ -250,7 +250,7 @@ def main() -> int:
     observed = run([sys.executable, str(Path(__file__).resolve()), "--worker", str(dll)], output, "concurrent-worker", 60)
     concurrency = json.loads(observed.stdout)
     # Exercise the restricted native module COFF linker with the new +96/+104
-    # relocations. All objects must share the one writable 128-byte data area.
+    # relocations. All objects must share the one writable runtime data area.
     linked = output / "coff-linked.exe"
     run([str(compiler), "artifact", f"--project={probe}", "--kind=module-coff-set",
          f"--output={output / 'cache-modules'}", f"--linked-exe={linked}"], output, "coff-build")
@@ -265,7 +265,7 @@ def main() -> int:
               "fixed_point_scope": "local_stages" if stages else "not_checked_by_this_invocation", "stages": stages,
               "compiler": str(compiler), "compiler_bytes": compiler.stat().st_size, "compiler_sha256": sha(compiler),
               "concurrency": concurrency, "pe_and_coff_copied_alone": True,
-              "data_slots": {"pointer": 96, "lock": 104, "section_bytes": 128}}
+              "data_slots": {"pointer": 96, "lock": 104, "core_prefix_bytes": 128, "table_bytes": 3072}}
     (output / "cache-result.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
     return 0

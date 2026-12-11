@@ -5,7 +5,7 @@ import system.file;
 
 // Native integration replaces these two compiler-owned hooks. Returning null
 // makes unsupported old compilers fail closed rather than leak decoded buffers.
-unsafe ptr byte sh28_content_cache_acquire() { return null; }
+unsafe ptr byte sh38_content_cache_acquire() { return null; }
 unsafe void sh28_content_cache_release() { }
 
 bool sh28_content_is_virtual(text value) {
@@ -147,12 +147,12 @@ unsafe status sh28_content_read(text logical_path, out text contents) {
     if !sh28_content_valid_path(logical_path) { return status{ code = 2 }; }
     usize id = sh28_content_find(logical_path);
     if id >= sh28_content_count() { return status{ code = 1 }; }
-    if sh28_content_count() > 128 || sh28_content_total_decoded_bytes() > 2097152 {
+    if sh28_content_count() > 192 || sh28_content_total_decoded_bytes() > 2097152 {
         return status{ code = 3 };
     }
     usize expected = sh28_content_decoded_bytes(id);
     if expected > 262144 { return status{ code = 3 }; }
-    ptr byte table = sh28_content_cache_acquire();
+    ptr byte table = sh38_content_cache_acquire();
     if table == null { return status{ code = 4 }; }
     ptr byte slot = table + id * 16;
     usize data = read_usize(slot, 0);

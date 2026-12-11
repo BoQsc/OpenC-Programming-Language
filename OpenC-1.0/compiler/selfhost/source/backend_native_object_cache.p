@@ -67,7 +67,7 @@ unsafe bool native_object_cache_valid(
                 target == cast(usize, 4294967293) {
                 // Exact shared checked-failure, target-fault and console sentinels.
             } else if target >= cast(usize, 3221225472) {
-                if target - cast(usize, 3221225472) >= 128 { return false; }
+                if target - cast(usize, 3221225472) >= 512 { return false; }
             } else if target >= cast(usize, 2147483648) {
                 if target - cast(usize, 2147483648) > constants { return false; }
             } else if target >= cast(usize, 1073741824) {

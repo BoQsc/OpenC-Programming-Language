@@ -90,6 +90,28 @@ text end; status eof = io.read_line(out end); io.print(eof.code); io.println("")
     ('line-limit', '''text line; status read = io.read_line(out line); io.print(read.code); io.println("");''', b'x' * 65537 + b'\n', b'2\n'),
     ('environment', '''text value; status found = process.environment("SH37_VALUE", out value); if !found.ok { return 1; } io.println(value);
 text absent; status missing = process.environment("SH37_MISSING_9779345", out absent); io.print(missing.code); io.println("");''', b'', 'value 世界🙂\n1\n'.encode()),
+    ('file-copy-atomic-path', '''status written=file.write_text("copy-source.txt","copy Україна 🙂"); if !written.ok {return 1;}
+status copied=file.copy("copy-source.txt","copy-target.txt",false,4096); if !copied.ok {return 2;}
+text first; status first_read=file.read_text("copy-target.txt",out first); if !first_read.ok {return 3;} io.println(first);
+status no_replace=file.copy("copy-source.txt","copy-target.txt",false,4096); io.print(!no_replace.ok); io.print(" ");
+text preserved; status preserved_read=file.read_text("copy-target.txt",out preserved); if !preserved_read.ok {return 4;} io.print(text.equal(preserved,"copy Україна 🙂")); io.println("");
+status limited=file.copy("copy-source.txt","copy-target.txt",true,1); io.print(!limited.ok); io.print(" ");
+text bounded; status bounded_read=file.read_text("copy-target.txt",out bounded); if !bounded_read.ok {return 5;} io.print(text.equal(bounded,"copy Україна 🙂")); io.println("");
+status same=file.copy("copy-source.txt","./copy-source.txt",true,4096); io.print(!same.ok); io.print(" ");
+text unchanged; status unchanged_read=file.read_text("copy-source.txt",out unchanged); if !unchanged_read.ok {return 6;} io.print(text.equal(unchanged,"copy Україна 🙂")); io.println("");
+status changed=file.write_text("copy-source.txt","replacement 世界🙂"); if !changed.ok {return 7;}
+status replaced=file.copy("copy-source.txt","copy-target.txt",true,4096); if !replaced.ok {return 8;}
+text last; status last_read=file.read_text("copy-target.txt",out last); if !last_read.ok {return 9;} io.println(last);''', b'',
+        'copy Україна 🙂\ntrue true\ntrue true\ntrue true\nreplacement 世界🙂\n'.encode()),
+    ('file-temporary-owned-roundtrip', '''text selected="";
+{
+file.File owner; text candidate; status created=file.temporary(".",out owner,out candidate); if !created.ok {return 1;}
+scope file.close(owner); status written=file.write_all(owner,"temporary 世界🙂"); if !written.ok {return 2;}
+status flushed=file.flush(owner); if !flushed.ok {return 3;} selected=candidate;
+}
+status moved=file.rename(selected,"temporary-result.txt",false); if !moved.ok {return 4;}
+text value; status loaded=file.read_text("temporary-result.txt",out value); if !loaded.ok {return 5;} io.println(value);''', b'',
+        'temporary 世界🙂\n'.encode()),
     ('filesystem', '''status created = file.create_directory("created 世界🙂"); if !created.ok { return 1; }
 status written = file.write_text("created 世界🙂/first.txt", "payload 世界🙂"); if !written.ok { return 2; }
 DirectoryEntry entry; status observed = file.info("created 世界🙂/first.txt", out entry); if !observed.ok { return 3; } io.println(entry.name); io.print(entry.size); io.println("");

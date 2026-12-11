@@ -72,7 +72,7 @@ unsafe void cli_json_text(ref DBuffer output, text value) {
 }
 
 text cli_version() {
-    return "1.4.0-dev.SH37";
+    return "1.4.0-dev.SH38";
 }
 
 void cli_print_help() {
@@ -89,6 +89,8 @@ void cli_print_help() {
     io.println("  openc new DIRECTORY [--template=console|window|script]");
     io.println("  openc build FILE.p [--output=PROGRAM.exe] [--timings=FILE.json]");
     io.println("  openc run FILE.p [-- ARGS...]");
+    io.println("  openc build --script FILE.p --output=PROGRAM.exe [--timings=FILE.json]");
+    io.println("  openc run --script FILE.p [-- ARGS...]");
     io.println("  openc check --project=PROJECT [--output=CHECK-RECORD.json]");
     io.println("  openc build --project=PROJECT --output=OUTPUT.exe [--timings=TIMINGS.json] [--no-cache]");
     io.println("  openc run --project=PROJECT [-- PROGRAM-ARGUMENTS...]");

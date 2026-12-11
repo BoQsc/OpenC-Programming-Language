@@ -84,12 +84,13 @@ unsafe usize semantic_resolve_type(
         if result == semantic_type_error() { return result; }
     }
     bool const_qualified = leading_const || constructor_const;
-    if constructor == 12 || constructor == 13 || constructor == 14 || constructor == 15 {
+    bool outer_constructor = constructor == 12 || constructor == 14 || constructor == 15;
+    if constructor == 13 {
         result = semantic_derived_type(
             type_data, types, constructor, result, 0,
             const_qualified, false
         );
-    } else if const_qualified {
+    } else if !outer_constructor && const_qualified {
         result = semantic_derived_type(
             type_data, types,
             read_record_field(type_data, result, 0), result, 0,
@@ -122,6 +123,12 @@ unsafe usize semantic_resolve_type(
                 type_data, types, 10, result, array_length, false, false
             );
         }
+    }
+    if outer_constructor {
+        result = semantic_derived_type(
+            type_data, types, constructor, result, 0,
+            const_qualified, false
+        );
     }
     return result;
 }

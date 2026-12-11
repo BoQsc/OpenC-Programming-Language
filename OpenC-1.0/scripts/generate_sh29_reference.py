@@ -340,6 +340,13 @@ def core_pages(b: Reference):
 
 
 def api_pages(b: Reference):
+    from generate_sh38_contracts import generate as generate_sh38
+    sh38_outputs = generate_sh38(b.src.root)
+    sh38_path = "docs/sh38/generated/API_CONTRACT_COVERAGE.json"
+    if b.src.raw(sh38_path) != sh38_outputs[sh38_path]:
+        raise ValueError("SH-38 API contracts are stale; refresh before embedding")
+    sh38_entries = json.loads(sh38_outputs[sh38_path])["entries"]
+    sh38_by_signature = {(row["module"], row["kind"], canonical(row["signature"])): row for row in sh38_entries}
     project = b.src.json("standard_library/openc.project.json")
     windows = b.src.text(WINDOWS); b.topic("api.windows", "Windows, COM, WinRT and raw API contracts", windows, WINDOWS)
     contracts = {}
@@ -347,6 +354,9 @@ def api_pages(b: Reference):
         for row in b.src.json(path)['entries']:
             if row['api_id'] in contracts: raise ValueError('duplicate contract record: '+row['api_id'])
             contracts[row['api_id']] = row
+    for row in sh38_entries:
+        if row['api_id'] in contracts: raise ValueError('duplicate SH-38 contract record: '+row['api_id'])
+        contracts[row['api_id']] = row
     entries, fields, contract_texts = [], 0, {}
     for module, files in sorted(project["modules"].items()):
         hosted = module.startswith("system.")
@@ -357,16 +367,27 @@ def api_pages(b: Reference):
         anchors = set(re.findall(r'<a\s+id=["\']([^"\']+)["\']', prose(contract)))
         b.alias(module, topic)
         if not hosted: b.alias("api." + module, topic)
+        module_declarations = []
         for relative in files:
             path = "standard_library/" + relative; source = b.src.text(path)
             ds, _, _ = declarations(source)
-            for d in ds:
-                api_id = module + "." + (d.name.replace("_", "-") if d.kind == "function" else d.name)
+            module_declarations.extend((path, declaration) for declaration in ds)
+        name_counts = Counter(declaration.name for _, declaration in module_declarations)
+        for path, d in module_declarations:
+                anchor = module + "." + (d.name.replace("_", "-") if d.kind == "function" else d.name)
+                api_id = anchor
                 if module == "system.io" and d.name == "print":
                     param = re.search(r"\bprint\((\w+)\s+", d.text)
                     if not param: raise ValueError("unrecognized print overload")
                     api_id += "-" + param[1]
-                if api_id not in anchors: raise ValueError("missing explanatory contract anchor: " + api_id)
+                    anchor = api_id
+                elif name_counts[d.name] > 1:
+                    api_id += "-" + sha(d.text.replace('\r\n', '\n').replace('\r', '\n').strip().encode())[:12]
+                sh38_contract = sh38_by_signature.get((module, d.kind, canonical(d.text)))
+                if sh38_contract:
+                    api_id = sh38_contract['api_id']
+                    anchor = sh38_contract['readme_anchor']
+                if anchor not in anchors: raise ValueError("missing explanatory contract anchor: " + anchor)
                 # Require the exact declaration spelling as tokens in the authored
                 # contract, not just an anchor or generated inventory mention.
                 normalized = canonical(d.text)
@@ -374,14 +395,16 @@ def api_pages(b: Reference):
                 contract_tokens = contract_texts[readme]
                 if d.kind == "function" and normalized not in contract_tokens:
                     raise ValueError("contract signature differs: " + api_id)
-                b.alias(api_id, topic)
+                b.alias(api_id, topic, anchor)
+                if anchor != api_id and anchor not in b.aliases:
+                    b.alias(anchor, topic, anchor)
                 if d.kind == 'function':
                     spelling = module+'.'+d.name
                     if spelling != api_id and spelling not in b.aliases:
                         b.alias(spelling,topic,api_id if d.name!='print' else '')
                 row = {"api_id": api_id, "source_declaration_id": "decl-" + sha((module+"\n"+normalized).encode())[:24],
                        "module": module, "kind": d.kind, "signature": d.text, "source": path, "line": d.line,
-                       "source_sha256": b.src.inputs[path]["sha256"], "readme": readme, "anchor": api_id,
+                       "source_sha256": b.src.inputs[path]["sha256"], "readme": readme, "anchor": anchor,
                        "topic_id": topic, "support": "source_declaration_and_authored_contract", "execution_verified": False}
                 entries.append(row)
                 if d.kind in {"struct", "resource"}:
@@ -398,6 +421,16 @@ def api_pages(b: Reference):
     if set(contracts)!={r['api_id'] for r in entries}: raise ValueError('contract inventory has missing/orphaned API or field records')
     for row in entries:
         contract = contracts[row['api_id']]
+        if contract.get('coverage_kind'):
+            for key in ('module','kind','source','source_sha256','readme'):
+                if contract.get(key)!=row[key]: raise ValueError('SH-38 contract/source mismatch: '+row['api_id']+' '+key)
+            if contract['readme_anchor'] != row['anchor'] or canonical(contract['signature']) != canonical(row['signature']):
+                raise ValueError('SH-38 signature/anchor drift: '+row['api_id'])
+            if sha(b.src.raw(row['readme'])) != contract['readme_sha256']:
+                raise ValueError('SH-38 authored prose drift: '+row['api_id'])
+            row.update(contract_sha256=contract['contract_sha256'], contract_sections=contract['documentation'],
+                       example_status='authored_contract_execution_separate')
+            continue
         for key in ('module','kind','source','source_sha256','readme','anchor'):
             if contract.get(key)!=row[key]: raise ValueError('contract/source mismatch: '+row['api_id']+' '+key)
         if canonical(contract['signature'])!=canonical(row['signature']): raise ValueError('contract signature mismatch: '+row['api_id'])
@@ -572,7 +605,9 @@ def generate(root: Path = ROOT) -> dict[str, bytes]:
         b.src.raw(path)
     core_pages(b); api_pages(b); command_pages(b); example_pages(b)
     pages = {"reference": ("Full reference", "docs/REFERENCE.md"),
+             "sh38-api": ("Scripting and automation API reference", "docs/sh38/generated/API_REFERENCE.md"),
              "practical-guide": ("Practical guide", "docs/PRACTICAL_GUIDE.md"),
+             "sh38-scripting": ("Practical scripting and automation", "docs/sh38/SCRIPTING.md"),
              "foundations": ("Language foundations", "docs/FOUNDATIONS.md"),
              "engineering-practices": ("Engineering practices", "docs/ENGINEERING_PRACTICES.md"),
              "gui-foundations": ("GUI foundations and measurement boundaries", "docs/GUI_FOUNDATIONS.md"),

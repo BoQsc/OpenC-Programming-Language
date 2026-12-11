@@ -65,6 +65,7 @@ unsafe usize acceptance_validate_index_ranges(ref IrContext context) {
                     );
                 }
             }
+            if base_type < context.types.length && read_record_field(context.type_data, base_type, 0) == 12 { base_type = ir_type_element(context, base_type); }
             usize base_kind = acceptance_kind(context, base_type);
             if base_kind == 0 && base_type < context.types.capacity {
                 base_kind = read_record_field(context.type_data, base_type, 0);

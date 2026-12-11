@@ -1,0 +1,18 @@
+{
+  "schema": "openc.sh38.network_load_profile.v1",
+  "status": "FROZEN",
+  "hardware": null,
+  "hardware_requirements": {"architecture": "AMD64", "minimum_logical_processors": 2, "minimum_memory_bytes": 8589934592, "minimum_windows_build": 17763},
+  "host_profile_schema": "openc.sh38.network_host_profile.v1",
+  "driver_source": "compiler/selfhost/verify_sh38_network.py",
+  "driver_sha256": "3c586e728a0f50daad92ab8bda316146edfc94a96f748c1036f546f39c1f6bb0",
+  "independent_of_openc": true,
+  "transport": "loopback HTTP/1.1",
+  "minimum_simultaneous_connections": 2000,
+  "minimum_completed_requests": 20000,
+  "minimum_duration_seconds": 30,
+  "maximum_p99_latency_ms": 1000,
+  "maximum_server_private_bytes": 268435456,
+  "required_scenarios": ["active-traffic", "slow-readers", "disconnects", "malformed-input", "cancellation", "bounded-memory", "clean-shutdown"],
+  "note": "Portable budgets and driver frozen in source; a host-specific bound profile is generated before any OpenC execution. Not load evidence."
+}

@@ -10,6 +10,8 @@ import system.text;
 struct Sh28Session {
     bool stream_output;
     bool canonical_hosted_validated;
+    bool prelude_required;
+    bool pending_prelude_required;
     usize streamed_output_bytes;
     usize streamed_error_bytes;
     DBuffer cell_source;
@@ -34,12 +36,14 @@ struct Sh28Session {
     usize value_high_water;
     ptr byte allocations;
     ptr byte allocation_views;
+    ptr byte allocation_sizes;
     usize allocation_count;
     usize allocation_bytes;
     usize argument_first;
     ptr byte hosted_files;
     usize hosted_file_count;
     ptr byte modules_state;
+    ptr byte function_cache;
     usize windows_get_last_error;
     usize windows_set_last_error;
     usize cell_start;
@@ -50,6 +54,7 @@ struct Sh28Session {
     usize steps;
     usize depth;
     ptr byte cleanups;
+    ptr byte cleanup_scopes;
     usize cleanup_count;
     bool ready;
     bool needs_more;
@@ -65,6 +70,7 @@ unsafe ptr byte sh28_allocate(ref Sh28Session session, usize count) {
     if result == null { session.valid = false; return null; }
     write_usize(session.allocations, session.allocation_count * size_of(usize), resolution_pointer_encode(result));
     write_usize(session.allocation_views, session.allocation_count * size_of(usize), resolution_pointer_encode(result));
+    write_usize(session.allocation_sizes, session.allocation_count * size_of(usize), count);
     session.allocation_count = session.allocation_count + 1;
     session.allocation_bytes = session.allocation_bytes + count;
     return result;
@@ -74,6 +80,7 @@ unsafe void sh28_session_release_context(ref Sh28Session session) {
     if !session.has_context {
         sh28_eval_modules_release(session.modules_state); session.modules_state = null; return;
     }
+    if sh38_vm_cache_matches(session.function_cache, session.context) { sh38_vm_cache_reset(session); }
     memory.free(session.context.native_layout_size_cache);
     memory.free(session.context.native_layout_alignment_cache);
     memory.free(session.context.native_layout_state_cache);
@@ -102,7 +109,8 @@ unsafe void sh28_session_release_context(ref Sh28Session session) {
 unsafe Sh28Session sh28_session_create() {
     PackedBuffer empty = PackedBuffer{ length = 0, capacity = 0 };
     Sh28Session session = Sh28Session{
-        stream_output = false, canonical_hosted_validated = false, streamed_output_bytes = 0, streamed_error_bytes = 0,
+        stream_output = false, canonical_hosted_validated = false, prelude_required = false, pending_prelude_required = false,
+        streamed_output_bytes = 0, streamed_error_bytes = 0,
         cell_source = d_buffer_create(65537), cell_fragments = memory.alloc(16384 * record_stride()), cell_fragment_count = 0,
         module_configuration = d_buffer_create(65536), module_project_path = "", module_source_path = "",
         declarations = d_buffer_create(65536), statements = d_buffer_create(65536),
@@ -110,37 +118,38 @@ unsafe Sh28Session sh28_session_create() {
         source = d_buffer_create(131584), output = d_buffer_create(1048576),
         diagnostic = d_buffer_create(4096), error_output = d_buffer_create(1048576), result = d_buffer_create(4096), exported_source = d_buffer_create(131584),
         values = memory.alloc(65536 * record_stride()), origins = memory.alloc(65536 * size_of(usize)), value_capacity = 65536, value_high_water = 1,
-        allocations = memory.alloc(8192 * size_of(usize)), allocation_views = memory.alloc(8192 * size_of(usize)), allocation_count = 0,
-        allocation_bytes = 0, hosted_files = memory.alloc(256 * size_of(usize)), hosted_file_count = 0, modules_state = null, windows_get_last_error = 0, windows_set_last_error = 0, argument_first = process.argument_count(),
+        allocations = memory.alloc(8192 * size_of(usize)), allocation_views = memory.alloc(8192 * size_of(usize)), allocation_sizes = memory.alloc(8192 * size_of(usize)), allocation_count = 0,
+        allocation_bytes = 0, hosted_files = memory.alloc(256 * size_of(usize)), hosted_file_count = 0, modules_state = null, function_cache = null, windows_get_last_error = 0, windows_set_last_error = 0, argument_first = process.argument_count(),
         cell_start = 0, committed_end = 0, expression_start = 0, result_value = 0, result_type = 0,
-        steps = 0, depth = 0, cleanups = memory.alloc(1024 * record_stride()), cleanup_count = 0, ready = false, needs_more = false, valid = true, has_context = false,
+        steps = 0, depth = 0, cleanups = memory.alloc(1024 * record_stride()), cleanup_scopes = memory.alloc(1024 * record_stride()), cleanup_count = 0, ready = false, needs_more = false, valid = true, has_context = false,
         context = backend_base_context("sh28.session", "", null, empty, null, null, empty, null, null, empty, 1)
     };
     session.valid = session.cell_source.data != null && session.cell_fragments != null && session.module_configuration.data != null && session.declarations.data != null && session.statements.data != null &&
         session.pending_declarations.data != null && session.pending_statements.data != null &&
         session.source.data != null && session.output.data != null && session.diagnostic.data != null &&
-        session.allocations != null && session.allocation_views != null && session.values != null && session.hosted_files != null && session.origins != null && session.cleanups != null && session.result.data != null && session.exported_source.data != null && session.error_output.data != null;
+        session.allocations != null && session.allocation_views != null && session.allocation_sizes != null && session.values != null && session.hosted_files != null && session.origins != null && session.cleanups != null && session.cleanup_scopes != null && session.result.data != null && session.exported_source.data != null && session.error_output.data != null;
     if session.valid && !sh28_eval_windows_prepare(session) { session.valid = false; }
     return session;
 }
 
 unsafe void sh28_session_destroy(ref Sh28Session session) {
     if session.has_context { sh28_session_cleanup(session, 0); }
+    sh38_vm_cache_reset(session);
     sh28_session_release_context(session);
     sh28_hosted_close_all(session); memory.free(session.hosted_files);
-    memory.free(session.cleanups); memory.free(session.cell_fragments); d_buffer_destroy(session.cell_source);
+    memory.free(session.cleanups); memory.free(session.cleanup_scopes); memory.free(session.cell_fragments); d_buffer_destroy(session.cell_source);
     usize index = session.allocation_count;
     while index != 0 {
         index = index - 1;
         memory.free(resolution_pointer_decode(read_usize(session.allocations, index * size_of(usize))));
     }
-    memory.free(session.allocations); memory.free(session.allocation_views);
+    memory.free(session.allocations); memory.free(session.allocation_views); memory.free(session.allocation_sizes);
     memory.free(session.values); memory.free(session.origins);
     d_buffer_destroy(session.error_output); d_buffer_destroy(session.exported_source); d_buffer_destroy(session.result); d_buffer_destroy(session.diagnostic); d_buffer_destroy(session.output);
     d_buffer_destroy(session.source); d_buffer_destroy(session.pending_statements);
     d_buffer_destroy(session.pending_declarations); d_buffer_destroy(session.statements);
     d_buffer_destroy(session.declarations); d_buffer_destroy(session.module_configuration);
-    session.valid = false; session.ready = false; session.allocation_count = 0;
+    session.valid = false; session.ready = false; session.allocation_count = 0; session.allocation_bytes = 0;
 }
 
 unsafe void sh28_error(ref Sh28Session session, text message) {

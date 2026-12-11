@@ -1,8 +1,23 @@
 # OpenC roadmap
 
+## SH-38: friendly scripting and automation
+
+The current milestone is [SH-38](docs/SH38_QUALIFICATION.md): one typed language
+for native programs, scripts and interactive cells; explicit `text(...)`
+construction and a short public scripting facade; bounded data, JSON, numeric,
+process, network, document and binary APIs; and seven maintained acceptance
+programs. The [proposal](proposals/0002-friendly-scripting/proposal.md) records
+the complete scope, limits and deliberate exclusions. The full reference stays
+first; the [scripting guide](docs/sh38/SCRIPTING.md) is the practical path.
+
+Completion requires all 62 retained SH-37 groups plus the SH-38 groups on one
+source-frozen executable, pinned twenty-generation bootstrap and fixed point,
+actual independently driven 2,000-connection HTTP load, and the complete binary
+under 12 MiB. Component passes are not completion. GUI polish is out of scope.
+
 ## SH-37: everyday language and libraries
 
-The next complete compiler/library milestone is [SH-37](docs/SH37_QUALIFICATION.md):
+The preceding compiler/library milestone is [SH-37](docs/SH37_QUALIFICATION.md):
 source-local imports and consistent type construction; public bounded input,
 numeric/text conversion, filesystem traversal and supervised process execution;
 three maintained CLI programs; generated/tested contracts; strict same-binary

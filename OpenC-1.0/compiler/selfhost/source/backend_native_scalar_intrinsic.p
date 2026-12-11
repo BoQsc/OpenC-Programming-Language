@@ -243,6 +243,18 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
     // Every compiler-only matcher, including the constant fallback, requires
     // a source span belonging to openc.selfhost.main.
     if !call_span.found { return false; }
+    if native_compiler_span_is(call_span, "sh38_ffi_cache") {
+        if d_operand_count(context, instruction) != 0 { function.code.ok = false; return true; }
+        native_data_address(function, 128, 0); native_store(function, result, 0); return true;
+    }
+    if native_compiler_span_is(call_span, "sh38_ffi_publish") {
+        if d_operand_count(context, instruction) != 2 { function.code.ok = false; return true; }
+        native_load(function, d_operand_value(context, instruction, 0), 10);
+        native_load(function, d_operand_value(context, instruction, 1), 11);
+        x64_mov_r64_imm64(function.code, 0, cast(u64, 0)); native_atomic_compare_exchange_r10_r11(function);
+        usize published = native_skip(function.code, 5); x64_mov_r64_r64(function.code, 0, 11); native_skip_end(function.code, published);
+        native_store(function, result, 0); return true;
+    }
     bool bulk_clear = native_compiler_span_is(call_span, "sh28_bulk_clear");
     if bulk_clear || native_compiler_span_is(call_span, "sh28_bulk_move") {
         usize expected = 3; if bulk_clear { expected = 2; }
@@ -299,6 +311,11 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
     if sh28_native_intrinsic(context, call_span, function, instruction, result) {
         return true;
     }
+    if native_compiler_span_is(call_span, "sh38_content_cache_acquire") {
+        if d_operand_count(context, instruction) != 0 { function.code.ok = false; return true; }
+        sh28_content_native_acquire(function, result); return true;
+    }
+    if native_compiler_span_is(call_span, "sh28_content_cache_acquire") { return false; }
     if sh28_content_native_intrinsic(context, call_span, function, instruction, result) {
         return true;
     }

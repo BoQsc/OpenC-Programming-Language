@@ -1,0 +1,18 @@
+{
+  "schema": "openc.accepted_change.v1",
+  "id": "OP-CHANGE-0002",
+  "proposal_id": "OP-PROP-0002",
+  "status": "integrated_pending_qualification",
+  "target_version": "1.4.0-dev.SH38",
+  "compatibility_class": "additive",
+  "affected_components": ["core", "hosted", "native", "tooling", "standard-library"],
+  "qualified": false,
+  "evidence_state": "INTEGRATED_NOT_QUALIFIED",
+  "active_core_rule_count": 466,
+  "core_grammar_production_count": 174,
+  "rewritten_core_rules": ["OPENC-LEX-TYPEQUALIFIER-001", "OPENC-CALL-COUNT-001", "OPENC-TEXT-CONVERT-001"],
+  "added_core_rules": [],
+  "retired_core_rules": [],
+  "added_grammar_productions": [],
+  "qualification_contract": "docs/SH38_QUALIFICATION.md"
+}

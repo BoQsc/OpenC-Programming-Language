@@ -218,6 +218,11 @@ def generate() -> tuple[str, dict]:
              "[system.memory](../../standard_library/system.memory/source/memory.p). They are outside this catalog. "
              "No intrinsic signatures or additional intrinsic names are guessed or synthesized; `memory.allocate` "
              "below is the separate, source-declared API.", "",
+             "SH-38's canonical `text(parts...)` is a language constructor, including Core, not a source function. "
+             "The source adapters for `system.script.print`, `println`, `write` and `append` also have compiler-supported "
+             "closed typed multipart families; their single-text source signatures below are not the complete frontend "
+             "call contract. See the [SH-38 constructor/family reference](../sh38/README.md) for arity, conversion, "
+             "result limits and ownership. No fictional variadic source declarations are inserted into this catalog.", "",
              "## Coverage", "",
              f"{len(modules)} modules; {len(inventory)} project source entries; {total} public declarations; "
              f"{members} aggregate fields/enum variants; {excluded} private external provider declarations excluded.", "",
@@ -245,6 +250,9 @@ def generate() -> tuple[str, dict]:
             if not exports: lines += ["No exported declarations.", ""]
             for d in exports:
                 kind = "external function" if d.external else d.kind
+                if module == "system.script" and d.name in {"print", "println", "write", "append"} and "ref const Bytes" not in d.text:
+                    lines += ["Source adapter declaration; the frontend additionally provides the closed multipart family "
+                              "documented in [system.script](../../standard_library/system.script/README.md).", ""]
                 lines += [f"### `{d.name}` ({kind})", "", f"[Source line {d.line}](../../{path}#L{d.line})", "",
                           fence(d.text), ""]
     text = "\n".join(lines).rstrip() + "\n"

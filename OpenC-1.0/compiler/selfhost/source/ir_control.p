@@ -156,6 +156,7 @@ unsafe void ir_lower_scope_statement(
     ref IrContext context,
     usize statement
 ) {
+    context.function_alloc_probe_state = 1;
     usize action = ir_root_expression(context, statement);
     ptr byte scope_values = memory.alloc(
         (context.syntax.length + 1) * size_of(usize)
@@ -247,4 +248,38 @@ unsafe void ir_lower_scope_statement(
         context, ir_op_scope_register(), statement,
         text_kind, text_one, text_two, operand_first, scope_count
     );
+}
+
+unsafe void ir_lower_scope_exit(ref IrContext context, usize block) {
+    if context.function_alloc_probe_state == 0 { return; }
+    if block >= context.syntax.length { return; }
+    usize start = read_record_field(context.syntax_data, block, 1);
+    usize length = read_record_field(context.syntax_data, block, 2);
+    usize instruction = 0;
+    bool registered = false;
+    while instruction < context.instructions.length {
+        if read_record_field(context.instruction_data, instruction, 2) == ir_op_scope_register() &&
+            read_record_field(context.instruction_detail, instruction, 0) != 8 {
+            usize position = resolution_span_start(read_record_field(context.instruction_data, instruction, 4));
+            if position >= start && position - start < length { registered = true; break; }
+        }
+        instruction = instruction + 1;
+    }
+    if registered {
+        ir_emit_void(context, ir_op_scope_register(), block, 8, block, 0, context.operands.length, 0);
+    }
+}
+
+unsafe void ir_lower_scope_control_exit(ref IrContext context, usize statement, bool continued) {
+    usize parent = ir_control_parent(context, statement);
+    while parent < context.syntax.length {
+        usize kind = read_record_field(context.syntax_data, parent, 0);
+        if kind == 15 || kind == 16 || (!continued && kind == 17) {
+            ir_lower_scope_exit(context, parent);
+            return;
+        }
+        usize enclosing = ir_control_parent(context, parent);
+        if enclosing == parent { return; }
+        parent = enclosing;
+    }
 }

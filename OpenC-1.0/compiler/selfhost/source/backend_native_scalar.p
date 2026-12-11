@@ -18,6 +18,7 @@ struct NativeFunction {
     ptr byte short_patches;
     usize branch_count;
     usize scope_count;
+    bool script_trace;
 }
 
 struct NativeCompilerConstant {

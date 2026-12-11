@@ -6,7 +6,7 @@ unsafe NativeFunction sh28_console_runtime() {
         first_value = 0, frame_size = 1032, indirect_return = false,
         value_types = null, value_uses = null, value_origins = null,
         address_values = null, value_slots = null, blocks = null,
-        branch_patches = null, short_patches = null, branch_count = 0, scope_count = 0
+        branch_patches = null, short_patches = null, branch_count = 0, scope_count = 0, script_trace = false
     };
     native_allocate_stack(function.code, 1032);
     x64_mov_memory_r64(function.code, 4, 160, 2);

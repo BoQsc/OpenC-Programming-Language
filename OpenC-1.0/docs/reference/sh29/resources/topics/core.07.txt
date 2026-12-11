@@ -14,6 +14,14 @@ Function arguments and binary operands are evaluated from left to right. Each op
 
 A call shall supply the required number of arguments.
 
+Ordinary function declarations retain their declared parameter count. A
+standard component may explicitly designate a closed typed construction
+family with published arity and part-type rules, as the Hosted script facade
+does. Such a family is bound to the selected standard declaration and contract,
+not an unresolved spelling or an arbitrary replacement module. This does not
+introduce user-defined variadic parameter syntax or implicit conversions in
+ordinary calls.
+
 [anchor:OPENC-CALL-TYPE-001]
 ### OPENC-CALL-TYPE-001 — Argument types match parameter modes
 

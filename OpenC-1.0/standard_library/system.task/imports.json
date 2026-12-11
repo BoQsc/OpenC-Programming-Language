@@ -1,0 +1,22 @@
+{
+  "target": "windows-x86_64",
+  "calling_convention": "Windows x64 scalar",
+  "buffers": "owned native memory; no managed-array marshalling",
+  "libraries": {
+    "kernel32.dll": {
+      "CloseHandle": 1, "GetLastError": 0, "CreatePipe": 4,
+      "SetHandleInformation": 3, "CreateNamedPipeW": 8, "ConnectNamedPipe": 2,
+      "CreateFileW": 7, "CreateEventW": 4, "ResetEvent": 1,
+      "GetOverlappedResult": 4, "CancelIoEx": 2, "WriteFile": 5,
+      "ReadFile": 5, "PeekNamedPipe": 6, "CreateJobObjectW": 2,
+      "SetInformationJobObject": 4, "AssignProcessToJobObject": 2,
+      "TerminateJobObject": 2, "TerminateProcess": 2, "CreateProcessW": 10,
+      "ResumeThread": 1, "WaitForSingleObject": 2, "GetExitCodeProcess": 2,
+      "GetTickCount64": 0, "GetCurrentProcessId": 0, "CompareStringOrdinal": 5
+    }
+  },
+  "verifier_only": {"kernel32.dll": {"GetProcessHandleCount": 2}},
+  "scheduling": "explicit bounded polling; no callbacks or worker threads",
+  "stdin": "one owned 16 KiB overlapped write; caller handles busy/backpressure",
+  "stdout_stderr": "independent bounded OS pipes, live peek/read, never captured whole"
+}

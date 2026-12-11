@@ -2,7 +2,7 @@
 import system.io;
 
 void sh29_print_reference_help() {
-    io.println("OpenC 1.4.0-dev.SH37 - compiler, scripting and editor");
+    io.println("OpenC 1.4.0-dev.SH38 - compiler, scripting and editor");
     io.println("");
     io.println("Usage: openc COMMAND [arguments]");
     io.println("No arguments: Explorer opens the editor; terminal or redirected streams show help.");
@@ -19,6 +19,7 @@ void sh29_print_reference_help() {
     io.println("  openc benchmark --project=PROJECT --output=REPORT.json [--runs=1..20]");
     io.println("  openc build --project=PROJECT --output=OUTPUT-EXE [--timings=TIMINGS.json] [--no-cache]");
     io.println("  openc build --project=PROJECT --output=OUTPUT.exe [--timings=TIMINGS.json] [--no-cache]");
+    io.println("  openc build --script FILE.p --output=PROGRAM.exe [--timings=FILE.json]");
     io.println("  openc build FILE.p [--output=PROGRAM.exe] [--timings=FILE.json]");
     io.println("  openc build FILE.p [--output=PROGRAM.exe] | run FILE.p [-- ARGS...]");
     io.println("  openc check --project=PROJECT [--output=CHECK-RECORD.json]");
@@ -56,6 +57,7 @@ void sh29_print_reference_help() {
     io.println("  openc release --root=ROOT --output=DIR");
     io.println("  openc repl                           persistent plain prompt");
     io.println("  openc run --project=PROJECT [-- PROGRAM-ARGUMENTS...]");
+    io.println("  openc run --script FILE.p [-- ARGS...]");
     io.println("  openc run FILE.p [-- ARGS...]");
     io.println("  openc script FILE [-- ARGS...]");
     io.println("  openc script FILE.p [-- ARGS...]       execute a script");

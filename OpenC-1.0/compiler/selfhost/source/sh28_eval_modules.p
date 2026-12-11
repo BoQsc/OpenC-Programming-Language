@@ -213,6 +213,8 @@ unsafe bool sh28_eval_modules_discover(ref Sh28Session session, ref Sh28EvalModu
     // Lengths are separate from the canonical retained-parse cache records.
     ptr byte lengths = memory.alloc(128 * 8);
     usize source_record = 0;
+    usize user_nodes = 0;
+    usize sdk_nodes = 0;
     bool valid = true;
     while source_record < sources.length && valid {
         usize module_index = 0;
@@ -254,8 +256,25 @@ unsafe bool sh28_eval_modules_discover(ref Sh28Session session, ref Sh28EvalModu
             valid = false; break;
         }
         resolution_cache_parsed_source(state.parsed, source_record, parsed);
-        if parsed.syntax.length > 16384 || state.node_count > 16384 - parsed.syntax.length {
-            sh28_eval_modules_error(session, "SH28-MODULE-LIMIT", "aggregate project exceeds 16384 AST nodes"); valid = false; break;
+        text module_name = project_slice(d_buffer_text(state.manifest), read_record_field(module_data, module_index, 0), read_record_field(module_data, module_index, 1));
+        bool sdk_source = false;
+        usize sdk_source_index = 0;
+        while sdk_source_index < sh28_content_module_source_count(module_name) && !sdk_source {
+            text expected;
+            status loaded = sh28_content_read(sh28_content_module_source_path(module_name, sdk_source_index), out expected);
+            if loaded.ok { sdk_source = expected == source; }
+            sdk_source_index = sdk_source_index + 1;
+        }
+        if sdk_source {
+            if parsed.syntax.length > 65536 || sdk_nodes > 65536 - parsed.syntax.length {
+                sh28_eval_modules_error(session, "SH28-MODULE-LIMIT", "embedded SDK exceeds 65536 AST nodes"); valid = false; break;
+            }
+            sdk_nodes = sdk_nodes + parsed.syntax.length;
+        } else {
+            if parsed.syntax.length > 16384 || user_nodes > 16384 - parsed.syntax.length {
+                sh28_eval_modules_error(session, "SH28-MODULE-LIMIT", "aggregate project exceeds 16384 AST nodes of user source"); valid = false; break;
+            }
+            user_nodes = user_nodes + parsed.syntax.length;
         }
         state.node_count = state.node_count + parsed.syntax.length;
         PackedBuffer imports = PackedBuffer{ length = 0, capacity = parsed.tokens.length + 1 };
@@ -277,12 +296,19 @@ unsafe bool sh28_eval_modules_discover(ref Sh28Session session, ref Sh28EvalModu
             if found < 0 {
                 text logical = sh28_content_module_path(name);
                 if text.byte_length(logical) != 0 {
-                    if modules.length == 64 || sources.length == 128 {
+                    usize embedded_count = sh28_content_module_source_count(name);
+                    if modules.length == 64 || embedded_count == 0 || sources.length > 128 - embedded_count {
                         sh28_eval_modules_error(session, "SH28-MODULE-LIMIT", "project exceeds 64 modules or 128 sources"); valid = false; break;
                     }
                     state.manifest.length = state.manifest.length - 2;
                     d_put(state.manifest, ","); cli_json_text(state.manifest, name); d_put(state.manifest, ":[");
-                    cli_json_text(state.manifest, logical); d_put(state.manifest, "]}}");
+                    usize embedded = 0;
+                    while embedded < embedded_count {
+                        if embedded != 0 { d_put(state.manifest, ","); }
+                        cli_json_text(state.manifest, sh28_content_module_source_path(name, embedded));
+                        embedded = embedded + 1;
+                    }
+                    d_put(state.manifest, "]}}");
                     if !state.manifest.ok || !project_parse_json(d_buffer_text(state.manifest), module_data, modules, source_data, sources) {
                         valid = false; break;
                     }
@@ -466,9 +492,13 @@ unsafe bool sh28_eval_modules_prepare(ref Sh28Session session, ref IrContext bas
 unsafe bool sh37_canonical_hosted_source(ref IrContext base, usize source_record) {
     usize module_index = semantic_source_module(base.module_data, base.modules, source_record);
     text module_name = project_slice(base.project_source, read_record_field(base.module_data, module_index, 0), read_record_field(base.module_data, module_index, 1));
-    if module_name != "system.io" && module_name != "system.file" && module_name != "system.memory" &&
-        module_name != "system.text" && module_name != "system.path" && module_name != "system.process" { return false; }
-    return project_source_record_path(base.project_source, base.project_root, base.source_data, source_record) == sh28_content_module_path(module_name);
+    usize index = 0;
+    text actual_path = project_source_record_path(base.project_source, base.project_root, base.source_data, source_record);
+    while index < sh28_content_module_source_count(module_name) {
+        if actual_path == sh28_content_module_source_path(module_name, index) { return true; }
+        index = index + 1;
+    }
+    return false;
 }
 
 unsafe bool sh37_canonical_hosted_graph(ref IrContext base, ref Sh28EvalModules state) {
@@ -476,10 +506,15 @@ unsafe bool sh37_canonical_hosted_graph(ref IrContext base, ref Sh28EvalModules 
     usize module_index = 0; bool found = false;
     while module_index < base.modules.length {
         text name = project_slice(base.project_source, read_record_field(base.module_data, module_index, 0), read_record_field(base.module_data, module_index, 1));
-        if name == "system.io" || name == "system.file" || name == "system.memory" || name == "system.text" || name == "system.path" || name == "system.process" {
-            if read_record_field(base.module_data, module_index, 3) != 1 { return false; }
+        usize expected = sh28_content_module_source_count(name);
+        if expected != 0 {
+            if read_record_field(base.module_data, module_index, 3) != expected { return false; }
             usize source_record = read_record_field(base.module_data, module_index, 2);
-            if source_record >= state.source_count || !sh37_canonical_hosted_source(base, source_record) { return false; }
+            usize offset = 0;
+            while offset < expected {
+                if source_record + offset >= state.source_count || !sh37_canonical_hosted_source(base, source_record + offset) { return false; }
+                offset = offset + 1;
+            }
             found = true;
         }
         module_index = module_index + 1;

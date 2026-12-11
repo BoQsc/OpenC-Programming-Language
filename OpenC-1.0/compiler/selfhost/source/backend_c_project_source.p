@@ -448,6 +448,8 @@ unsafe bool c_emit_source_record_mode(
         c_release_source_context(context, diagnostic_data);
         return true;
     }
+    bool script_trace = false;
+    if timings.emission_mode == 2 { script_trace = sh38_native_trace_enabled(context); }
     usize node = 0;
     while node < syntax.length {
         if read_record_field(syntax_data, node, 0) == 2 {
@@ -482,7 +484,7 @@ unsafe bool c_emit_source_record_mode(
             }
             c_lower_and_emit_function(
                 context, output, timings, source_record, node,
-                owner, entry_module
+                owner, entry_module, script_trace
             );
         }
         node = node + 1;

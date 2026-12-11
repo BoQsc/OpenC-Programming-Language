@@ -327,8 +327,23 @@ unsafe usize resolution_find_nonlocal_name(
             module_index, source_record, source, start, length
         );
         if top < symbols.length { return top; }
-        return resolution_find_imported_type(project_source, project_root, module_data, modules, source_data,
+        usize imported_type = resolution_find_imported_type(project_source, project_root, module_data, modules, source_data,
             symbol_data, detail_data, symbols, syntax_data, syntax, module_index, source_record, source, start, length);
+        if imported_type < symbols.length { return imported_type; }
+        if semantic_syntax_import(source, syntax_data, syntax, "system.script") {
+            usize prelude_module = 0;
+            while prelude_module < modules.length {
+                if project_module_is(project_source, module_data, prelude_module, "system.script") {
+                    usize prelude = resolution_find_top_unqualified(project_source, project_root, source_data,
+                        symbol_data, detail_data, symbols, prelude_module, source_record, source, start, length);
+                    if prelude < symbols.length && read_record_field(symbol_data, prelude, 0) == resolution_symbol_function() &&
+                        resolution_is_exported(project_source, project_root, source_data, symbol_data, prelude) { return prelude; }
+                    break;
+                }
+                prelude_module = prelude_module + 1;
+            }
+        }
+        return symbols.length;
     }
     return symbols.length;
 }

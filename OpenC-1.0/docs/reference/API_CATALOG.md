@@ -14,13 +14,15 @@ Generated raw metadata records (including descriptions of constants and class/fi
 
 Compiler intrinsics such as `memory.alloc` are not exported declarations in [system.memory](../../standard_library/system.memory/source/memory.p). They are outside this catalog. No intrinsic signatures or additional intrinsic names are guessed or synthesized; `memory.allocate` below is the separate, source-declared API.
 
+SH-38's canonical `text(parts...)` is a language constructor, including Core, not a source function. The source adapters for `system.script.print`, `println`, `write` and `append` also have compiler-supported closed typed multipart families; their single-text source signatures below are not the complete frontend call contract. See the [SH-38 constructor/family reference](../sh38/README.md) for arity, conversion, result limits and ownership. No fictional variadic source declarations are inserted into this catalog.
+
 ## Coverage
 
-27 modules; 27 project source entries; 221 public declarations; 61 aggregate fields/enum variants; 152 private external provider declarations excluded.
+36 modules; 39 project source entries; 384 public declarations; 180 aggregate fields/enum variants; 257 private external provider declarations excluded.
 
 | Surface | Modules | Functions | Resources | Structs | Enums | Constants |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hosted | 6 | 75 | 3 | 1 | 0 | 0 |
+| Hosted | 15 | 213 | 13 | 16 | 0 | 0 |
 | Friendly Windows | 12 | 64 | 13 | 3 | 0 | 0 |
 | COM / WinRT | 2 | 28 | 4 | 2 | 0 | 0 |
 | Generated raw | 7 | 28 | 0 | 0 | 0 | 0 |
@@ -29,12 +31,21 @@ Zero counts mean no such public declarations exist in these project sources; the
 
 | Module | Public declarations | Fields / variants | Source |
 | --- | ---: | ---: | --- |
-| `system.file` | 21 | 9 | [source](../../standard_library/system.file/source/file.p) |
+| `system.binary` | 19 | 33 | [source](../../standard_library/system.binary/source/binary.p) |
+| `system.data` | 45 | 18 | [source](../../standard_library/system.data/source/data.p) |
+| `system.document` | 26 | 28 | [source](../../standard_library/system.document/source/document.p), [source](../../standard_library/system.document/source/watch.p), [source](../../standard_library/system.document/source/json.p) |
+| `system.file` | 23 | 9 | [source](../../standard_library/system.file/source/file.p) |
+| `system.http` | 14 | 13 | [source](../../standard_library/system.http/source/http.p), [source](../../standard_library/system.http/source/server.p) |
 | `system.io` | 19 | 0 | [source](../../standard_library/system.io/source/io.p) |
 | `system.memory` | 8 | 2 | [source](../../standard_library/system.memory/source/memory.p) |
+| `system.net` | 10 | 17 | [source](../../standard_library/system.net/source/net.p) |
+| `system.numeric` | 2 | 0 | [source](../../standard_library/system.numeric/source/numeric.p) |
 | `system.path` | 3 | 0 | [source](../../standard_library/system.path/source/path.p) |
 | `system.process` | 9 | 0 | [source](../../standard_library/system.process/source/process.p) |
+| `system.script` | 17 | 0 | [source](../../standard_library/system.script/source/script.p) |
+| `system.task` | 9 | 7 | [source](../../standard_library/system.task/source/task.p) |
 | `system.text` | 19 | 0 | [source](../../standard_library/system.text/source/text.p) |
+| `system.utility` | 19 | 3 | [source](../../standard_library/system.utility/source/utility.p) |
 | `windows.com` | 20 | 7 | [source](../../standard_library/windows.com/source/com.p) |
 | `windows.console` | 2 | 0 | [source](../../standard_library/windows.console/source/console.p) |
 | `windows.file` | 18 | 8 | [source](../../standard_library/windows.file/source/file.p) |
@@ -57,13 +68,865 @@ Zero counts mean no such public declarations exist in these project sources; the
 | `windows.window` | 5 | 1 | [source](../../standard_library/windows.window/source/window.p) |
 | `windows.winrt` | 14 | 4 | [source](../../standard_library/windows.winrt/source/winrt.p) |
 
+## system.binary
+
+Source: [standard_library/system.binary/source/binary.p](../../standard_library/system.binary/source/binary.p).
+
+Source SHA-256: `3f4f2b74c9906ab1169961455b69229f98a1de2ba76645c10d8df73c48f71702`.
+
+19 public declarations; 4 private external provider declarations excluded.
+
+### `Header` (struct)
+
+[Source line 5](../../standard_library/system.binary/source/binary.p#L5)
+
+```openc
+export struct Header {
+    u32 format;
+    u16 machine;
+    usize sections;
+    u32 timestamp;
+    u16 characteristics;
+    u32 entry_rva;
+    u64 image_base;
+    usize section_table;
+    usize header_bytes;
+    u32 export_rva;
+    u32 export_bytes;
+    u32 import_rva;
+    u32 import_bytes;
+    usize import_libraries;
+    usize exports;
+}
+```
+
+### `Section` (struct)
+
+[Source line 23](../../standard_library/system.binary/source/binary.p#L23)
+
+```openc
+export struct Section {
+    text name;
+    u32 virtual_address;
+    u32 virtual_bytes;
+    usize file_offset;
+    usize file_bytes;
+    u32 characteristics;
+}
+```
+
+### `Import` (struct)
+
+[Source line 32](../../standard_library/system.binary/source/binary.p#L32)
+
+```openc
+export struct Import {
+    text library;
+    text name;
+    bool by_ordinal;
+    u16 ordinal;
+}
+```
+
+### `Export` (struct)
+
+[Source line 39](../../standard_library/system.binary/source/binary.p#L39)
+
+```openc
+export struct Export {
+    text name;
+    u32 ordinal;
+    u32 address;
+    bool present;
+    text forwarder;
+}
+```
+
+### `Image` (resource)
+
+[Source line 47](../../standard_library/system.binary/source/binary.p#L47)
+
+```openc
+export resource Image {
+    own ptr byte data;
+    usize length;
+    Header header;
+}
+```
+
+### `read_u8` (function)
+
+[Source line 69](../../standard_library/system.binary/source/binary.p#L69)
+
+```openc
+export status read_u8(ref const memory.Bytes bytes, usize offset, out u8 result);
+```
+
+### `read_u16` (function)
+
+[Source line 73](../../standard_library/system.binary/source/binary.p#L73)
+
+```openc
+export status read_u16(ref const memory.Bytes bytes, usize offset, bool big_endian, out u16 result);
+```
+
+### `read_u32` (function)
+
+[Source line 77](../../standard_library/system.binary/source/binary.p#L77)
+
+```openc
+export status read_u32(ref const memory.Bytes bytes, usize offset, bool big_endian, out u32 result);
+```
+
+### `read_u64` (function)
+
+[Source line 81](../../standard_library/system.binary/source/binary.p#L81)
+
+```openc
+export status read_u64(ref const memory.Bytes bytes, usize offset, bool big_endian, out u64 result);
+```
+
+### `copy` (function)
+
+[Source line 86](../../standard_library/system.binary/source/binary.p#L86)
+
+```openc
+export status copy(ref const memory.Bytes bytes, usize offset, usize count, out memory.Bytes result);
+```
+
+### `inspect` (function)
+
+[Source line 300](../../standard_library/system.binary/source/binary.p#L300)
+
+```openc
+export status inspect(ref const memory.Bytes bytes, out Image result);
+```
+
+### `load` (function)
+
+[Source line 318](../../standard_library/system.binary/source/binary.p#L318)
+
+```openc
+export status load(text path, out Image result);
+```
+
+### `close` (function)
+
+[Source line 344](../../standard_library/system.binary/source/binary.p#L344)
+
+```openc
+export void close(own Image image);
+```
+
+### `header` (function)
+
+[Source line 345](../../standard_library/system.binary/source/binary.p#L345)
+
+```openc
+export Header header(ref const Image image);
+```
+
+### `rva_offset` (function)
+
+[Source line 347](../../standard_library/system.binary/source/binary.p#L347)
+
+```openc
+export status rva_offset(ref const Image image, u32 address, usize count, out usize offset);
+```
+
+### `section` (function)
+
+[Source line 352](../../standard_library/system.binary/source/binary.p#L352)
+
+```openc
+export status section(ref const Image image, usize index, out Section result);
+```
+
+### `import_library` (function)
+
+[Source line 367](../../standard_library/system.binary/source/binary.p#L367)
+
+```openc
+export status import_library(ref const Image image, usize index, out text result);
+```
+
+### `import_symbol` (function)
+
+[Source line 375](../../standard_library/system.binary/source/binary.p#L375)
+
+```openc
+export status import_symbol(ref const Image image, usize library_index, usize index, out Import result);
+```
+
+### `export_symbol` (function)
+
+[Source line 396](../../standard_library/system.binary/source/binary.p#L396)
+
+```openc
+export status export_symbol(ref const Image image, usize index, out Export result);
+```
+
+
+## system.data
+
+Source: [standard_library/system.data/source/data.p](../../standard_library/system.data/source/data.p).
+
+Source SHA-256: `87b448852093b0f1422dee319bff52126b5b097db62d6f2c857d84bfd5c232dd`.
+
+45 public declarations; 0 private external provider declarations excluded.
+
+### `TextBuilder` (resource)
+
+[Source line 4](../../standard_library/system.data/source/data.p#L4)
+
+```openc
+export resource TextBuilder {
+    memory.Bytes buffer;
+    usize used;
+}
+```
+
+### `TextList` (resource)
+
+[Source line 9](../../standard_library/system.data/source/data.p#L9)
+
+```openc
+export resource TextList {
+    memory.Bytes buffer;
+    usize count;
+    usize used;
+    usize item_limit;
+    usize byte_limit;
+}
+```
+
+### `JsonDocument` (resource)
+
+[Source line 17](../../standard_library/system.data/source/data.p#L17)
+
+```openc
+export resource JsonDocument {
+    memory.Bytes buffer;
+    usize value_limit;
+    usize used;
+    usize count;
+    usize node_limit;
+    usize depth_limit;
+    u64 revision;
+}
+```
+
+### `JsonNode` (struct)
+
+[Source line 27](../../standard_library/system.data/source/data.p#L27)
+
+```openc
+export struct JsonNode {
+    ptr const byte owner;
+    u64 revision;
+    usize index;
+}
+```
+
+### `builder` (function)
+
+[Source line 94](../../standard_library/system.data/source/data.p#L94)
+
+```openc
+export status builder(usize byte_limit, out TextBuilder result);
+```
+
+### `builder_destroy` (function)
+
+[Source line 103](../../standard_library/system.data/source/data.p#L103)
+
+```openc
+export void builder_destroy(own TextBuilder value);
+```
+
+### `append` (function)
+
+[Source line 107](../../standard_library/system.data/source/data.p#L107)
+
+```openc
+export status append(ref TextBuilder target, text value);
+```
+
+### `finish` (function)
+
+[Source line 116](../../standard_library/system.data/source/data.p#L116)
+
+```openc
+export status finish(ref const TextBuilder value, out text result);
+```
+
+### `text_list` (function)
+
+[Source line 120](../../standard_library/system.data/source/data.p#L120)
+
+```openc
+export status text_list(usize item_limit, usize byte_limit, out TextList result);
+```
+
+### `list_destroy` (function)
+
+[Source line 129](../../standard_library/system.data/source/data.p#L129)
+
+```openc
+export void list_destroy(own TextList value);
+```
+
+### `list_append` (function)
+
+[Source line 133](../../standard_library/system.data/source/data.p#L133)
+
+```openc
+export status list_append(ref TextList target, text value);
+```
+
+### `list_count` (function)
+
+[Source line 145](../../standard_library/system.data/source/data.p#L145)
+
+```openc
+export usize list_count(ref const TextList value);
+```
+
+### `list_at` (function)
+
+[Source line 147](../../standard_library/system.data/source/data.p#L147)
+
+```openc
+export status list_at(ref const TextList value, usize index, out text result);
+```
+
+### `list_finish` (function)
+
+[Source line 154](../../standard_library/system.data/source/data.p#L154)
+
+```openc
+export status list_finish(ref const TextList value, text separator, usize byte_limit, out text result);
+```
+
+### `list_split` (function)
+
+[Source line 190](../../standard_library/system.data/source/data.p#L190)
+
+```openc
+export status list_split(text source, text delimiter, usize item_limit, usize byte_limit, out TextList result);
+```
+
+### `json_destroy` (function)
+
+[Source line 500](../../standard_library/system.data/source/data.p#L500)
+
+```openc
+export void json_destroy(own JsonDocument document);
+```
+
+### `json_parse` (function)
+
+[Source line 527](../../standard_library/system.data/source/data.p#L527)
+
+```openc
+export status json_parse(text source, usize byte_limit, usize node_limit, usize depth_limit, out JsonDocument result);
+```
+
+### `json_parse_bytes` (function)
+
+[Source line 536](../../standard_library/system.data/source/data.p#L536)
+
+```openc
+export status json_parse_bytes(ref const memory.Bytes source, usize byte_limit, usize node_limit, usize depth_limit, out JsonDocument result);
+```
+
+### `json_root` (function)
+
+[Source line 581](../../standard_library/system.data/source/data.p#L581)
+
+```openc
+export JsonNode json_root(ref const JsonDocument document);
+```
+
+### `json_revision` (function)
+
+[Source line 582](../../standard_library/system.data/source/data.p#L582)
+
+```openc
+export u64 json_revision(ref const JsonDocument document);
+```
+
+### `json_kind` (function)
+
+[Source line 584](../../standard_library/system.data/source/data.p#L584)
+
+```openc
+export status json_kind(ref const JsonDocument document, JsonNode node, out usize result);
+```
+
+### `json_count` (function)
+
+[Source line 591](../../standard_library/system.data/source/data.p#L591)
+
+```openc
+export status json_count(ref const JsonDocument document, JsonNode node, out usize result);
+```
+
+### `json_at` (function)
+
+[Source line 600](../../standard_library/system.data/source/data.p#L600)
+
+```openc
+export status json_at(ref const JsonDocument document, JsonNode node, usize index, out JsonNode result);
+```
+
+### `json_key` (function)
+
+[Source line 613](../../standard_library/system.data/source/data.p#L613)
+
+```openc
+export status json_key(ref const JsonDocument document, JsonNode node, out text result);
+```
+
+### `json_member` (function)
+
+[Source line 634](../../standard_library/system.data/source/data.p#L634)
+
+```openc
+export status json_member(ref const JsonDocument document, JsonNode node, text key, out JsonNode result);
+```
+
+### `json_string` (function)
+
+[Source line 650](../../standard_library/system.data/source/data.p#L650)
+
+```openc
+export status json_string(ref const JsonDocument document, JsonNode node, out text result);
+```
+
+### `json_number` (function)
+
+[Source line 657](../../standard_library/system.data/source/data.p#L657)
+
+```openc
+export status json_number(ref const JsonDocument document, JsonNode node, out text result);
+```
+
+### `json_boolean` (function)
+
+[Source line 664](../../standard_library/system.data/source/data.p#L664)
+
+```openc
+export status json_boolean(ref const JsonDocument document, JsonNode node, out bool result);
+```
+
+### `json_set_string` (function)
+
+[Source line 709](../../standard_library/system.data/source/data.p#L709)
+
+```openc
+export status json_set_string(ref JsonDocument document, JsonNode node, text value);
+```
+
+### `json_set_number` (function)
+
+[Source line 710](../../standard_library/system.data/source/data.p#L710)
+
+```openc
+export status json_set_number(ref JsonDocument document, JsonNode node, text lexeme);
+```
+
+### `json_set_boolean` (function)
+
+[Source line 711](../../standard_library/system.data/source/data.p#L711)
+
+```openc
+export status json_set_boolean(ref JsonDocument document, JsonNode node, bool value);
+```
+
+### `json_set_null` (function)
+
+[Source line 712](../../standard_library/system.data/source/data.p#L712)
+
+```openc
+export status json_set_null(ref JsonDocument document, JsonNode node);
+```
+
+### `json_array_append_string` (function)
+
+[Source line 771](../../standard_library/system.data/source/data.p#L771)
+
+```openc
+export status json_array_append_string(ref JsonDocument document, JsonNode node, text value);
+```
+
+### `json_array_append_number` (function)
+
+[Source line 772](../../standard_library/system.data/source/data.p#L772)
+
+```openc
+export status json_array_append_number(ref JsonDocument document, JsonNode node, text lexeme);
+```
+
+### `json_array_append_boolean` (function)
+
+[Source line 773](../../standard_library/system.data/source/data.p#L773)
+
+```openc
+export status json_array_append_boolean(ref JsonDocument document, JsonNode node, bool value);
+```
+
+### `json_array_append_null` (function)
+
+[Source line 774](../../standard_library/system.data/source/data.p#L774)
+
+```openc
+export status json_array_append_null(ref JsonDocument document, JsonNode node);
+```
+
+### `json_object_add_string` (function)
+
+[Source line 775](../../standard_library/system.data/source/data.p#L775)
+
+```openc
+export status json_object_add_string(ref JsonDocument document, JsonNode node, text key, text value);
+```
+
+### `json_object_add_number` (function)
+
+[Source line 776](../../standard_library/system.data/source/data.p#L776)
+
+```openc
+export status json_object_add_number(ref JsonDocument document, JsonNode node, text key, text lexeme);
+```
+
+### `json_object_add_boolean` (function)
+
+[Source line 777](../../standard_library/system.data/source/data.p#L777)
+
+```openc
+export status json_object_add_boolean(ref JsonDocument document, JsonNode node, text key, bool value);
+```
+
+### `json_object_add_null` (function)
+
+[Source line 778](../../standard_library/system.data/source/data.p#L778)
+
+```openc
+export status json_object_add_null(ref JsonDocument document, JsonNode node, text key);
+```
+
+### `json_serialize` (function)
+
+[Source line 855](../../standard_library/system.data/source/data.p#L855)
+
+```openc
+export status json_serialize(ref const JsonDocument document, usize byte_limit, out text result);
+```
+
+### `Duration` (struct)
+
+[Source line 865](../../standard_library/system.data/source/data.p#L865)
+
+```openc
+export struct Duration {
+    u64 nanoseconds;
+}
+```
+
+### `duration_milliseconds` (function)
+
+[Source line 869](../../standard_library/system.data/source/data.p#L869)
+
+```openc
+export status duration_milliseconds(u64 value, out Duration result);
+```
+
+### `duration_seconds` (function)
+
+[Source line 875](../../standard_library/system.data/source/data.p#L875)
+
+```openc
+export status duration_seconds(u64 value, out Duration result);
+```
+
+### `duration_add` (function)
+
+[Source line 881](../../standard_library/system.data/source/data.p#L881)
+
+```openc
+export status duration_add(Duration left, Duration right, out Duration result);
+```
+
+
+## system.document
+
+Source: [standard_library/system.document/source/document.p](../../standard_library/system.document/source/document.p).
+
+Source SHA-256: `b231dc17503f96c256b7dac9cea411b3bb13590628dd0286d54fc55533006bf1`.
+
+15 public declarations; 5 private external provider declarations excluded.
+
+### `Document` (resource)
+
+[Source line 5](../../standard_library/system.document/source/document.p#L5)
+
+```openc
+export resource Document {
+    own ptr byte data;
+    usize capacity;
+    usize length;
+    usize baseline_length;
+    usize history_length;
+    u64 revision;
+    bool transaction;
+    bool pending;
+    bool undo_ready;
+    bool redo_ready;
+    usize change_before;
+    usize change_after;
+    u32 change_kind;
+}
+```
+
+### `Change` (struct)
+
+[Source line 21](../../standard_library/system.document/source/document.p#L21)
+
+```openc
+export struct Change {
+    u64 revision;
+    usize before_bytes;
+    usize after_bytes;
+    u32 kind;
+}
+```
+
+### `create` (function)
+
+[Source line 53](../../standard_library/system.document/source/document.p#L53)
+
+```openc
+export status create(text initial, usize capacity, out Document result);
+```
+
+### `close` (function)
+
+[Source line 65](../../standard_library/system.document/source/document.p#L65)
+
+```openc
+export void close(own Document value);
+```
+
+### `revision` (function)
+
+[Source line 67](../../standard_library/system.document/source/document.p#L67)
+
+```openc
+export u64 revision(ref const Document value);
+```
+
+### `snapshot` (function)
+
+[Source line 69](../../standard_library/system.document/source/document.p#L69)
+
+```openc
+export status snapshot(ref const Document value, out text result);
+```
+
+### `begin` (function)
+
+[Source line 78](../../standard_library/system.document/source/document.p#L78)
+
+```openc
+export status begin(ref Document value, u64 expected);
+```
+
+### `edit` (function)
+
+[Source line 86](../../standard_library/system.document/source/document.p#L86)
+
+```openc
+export status edit(ref Document value, u64 expected, usize first, usize end, text replacement);
+```
+
+### `commit` (function)
+
+[Source line 110](../../standard_library/system.document/source/document.p#L110)
+
+```openc
+export status commit(ref Document value, u64 expected);
+```
+
+### `cancel` (function)
+
+[Source line 123](../../standard_library/system.document/source/document.p#L123)
+
+```openc
+export status cancel(ref Document value, u64 expected);
+```
+
+### `undo` (function)
+
+[Source line 149](../../standard_library/system.document/source/document.p#L149)
+
+```openc
+export status undo(ref Document value, u64 expected);
+```
+
+### `redo` (function)
+
+[Source line 150](../../standard_library/system.document/source/document.p#L150)
+
+```openc
+export status redo(ref Document value, u64 expected);
+```
+
+### `observe` (function)
+
+[Source line 152](../../standard_library/system.document/source/document.p#L152)
+
+```openc
+export status observe(ref const Document value, u64 since, out Change result);
+```
+
+### `save` (function)
+
+[Source line 166](../../standard_library/system.document/source/document.p#L166)
+
+```openc
+export status save(ref const Document value, u64 expected, text path, bool replace);
+```
+
+### `load` (function)
+
+[Source line 179](../../standard_library/system.document/source/document.p#L179)
+
+```openc
+export status load(text path, usize capacity, out Document result);
+```
+
+Source: [standard_library/system.document/source/watch.p](../../standard_library/system.document/source/watch.p).
+
+Source SHA-256: `7d49d60ba89fb6a15eb185ba970ab7dc720e3f6e6f8413bdae369c51e5d248e9`.
+
+9 public declarations; 11 private external provider declarations excluded.
+
+### `FileWatch` (resource)
+
+[Source line 5](../../standard_library/system.document/source/watch.p#L5)
+
+```openc
+export resource FileWatch {
+    own ptr byte data;
+    text path;
+    usize capacity;
+    usize length;
+    u64 revision;
+    bool present;
+    bool cancelled;
+}
+```
+
+### `FileChange` (struct)
+
+[Source line 15](../../standard_library/system.document/source/watch.p#L15)
+
+```openc
+export struct FileChange {
+    u64 revision;
+    u32 kind;
+    usize before_bytes;
+    usize after_bytes;
+}
+```
+
+### `watch` (function)
+
+[Source line 80](../../standard_library/system.document/source/watch.p#L80)
+
+```openc
+export status watch(text path, usize capacity, out FileWatch result);
+```
+
+### `watch_close` (function)
+
+[Source line 94](../../standard_library/system.document/source/watch.p#L94)
+
+```openc
+export void watch_close(own FileWatch value);
+```
+
+### `watch_revision` (function)
+
+[Source line 95](../../standard_library/system.document/source/watch.p#L95)
+
+```openc
+export u64 watch_revision(ref const FileWatch value);
+```
+
+### `watch_cancel` (function)
+
+[Source line 97](../../standard_library/system.document/source/watch.p#L97)
+
+```openc
+export status watch_cancel(ref FileWatch value);
+```
+
+### `watch_snapshot` (function)
+
+[Source line 102](../../standard_library/system.document/source/watch.p#L102)
+
+```openc
+export status watch_snapshot(ref const FileWatch value, out text result);
+```
+
+### `watch_poll` (function)
+
+[Source line 112](../../standard_library/system.document/source/watch.p#L112)
+
+```openc
+export status watch_poll(ref FileWatch value, out FileChange result);
+```
+
+### `save_checked` (function)
+
+[Source line 135](../../standard_library/system.document/source/watch.p#L135)
+
+```openc
+export status save_checked(ref const Document value, u64 expected, ref FileWatch observed, u64 expected_file);
+```
+
+Source: [standard_library/system.document/source/json.p](../../standard_library/system.document/source/json.p).
+
+Source SHA-256: `9e4c424f1cb92bd7357de512d30f6711c131432de0100557728cf9e7341c22c4`.
+
+2 public declarations; 0 private external provider declarations excluded.
+
+### `json_snapshot` (function)
+
+[Source line 4](../../standard_library/system.document/source/json.p#L4)
+
+```openc
+export status json_snapshot(ref const Document value, usize byte_limit, usize node_limit, usize depth_limit, out data.JsonDocument result);
+```
+
+### `json_apply` (function)
+
+[Source line 10](../../standard_library/system.document/source/json.p#L10)
+
+```openc
+export status json_apply(ref Document value, u64 expected, ref const data.JsonDocument json, usize byte_limit);
+```
+
+
 ## system.file
 
 Source: [standard_library/system.file/source/file.p](../../standard_library/system.file/source/file.p).
 
-Source SHA-256: `5c80119382760380e750619bf50372574a8aba518f9f6371b2485d8b484668b9`.
+Source SHA-256: `97980c50d1e78ea31d601b5bc82a51db74b6d502d58158b502b1d6d68a24c896`.
 
-21 public declarations; 20 private external provider declarations excluded.
+23 public declarations; 28 private external provider declarations excluded.
 
 ### `File` (resource)
 
@@ -251,6 +1114,166 @@ export status remove(text path);
 
 ```openc
 export status rename(text source, text destination, bool replace);
+```
+
+### `temporary` (function)
+
+[Source line 312](../../standard_library/system.file/source/file.p#L312)
+
+```openc
+export status temporary(text directory, out File result, out text path);
+```
+
+### `copy` (function)
+
+[Source line 392](../../standard_library/system.file/source/file.p#L392)
+
+```openc
+export status copy(text source, text destination, bool replace, usize byte_limit);
+```
+
+
+## system.http
+
+Source: [standard_library/system.http/source/http.p](../../standard_library/system.http/source/http.p).
+
+Source SHA-256: `27974448581f0a0e10cbc97f7490b6b811497930bfe7ee01edc2c217adf54a98`.
+
+8 public declarations; 22 private external provider declarations excluded.
+
+### `Options` (struct)
+
+[Source line 5](../../standard_library/system.http/source/http.p#L5)
+
+```openc
+export struct Options {
+    u32 timeout_ms;
+    usize byte_limit;
+    usize cancel_event;
+    bool allow_http;
+}
+```
+
+### `CancelSignal` (resource)
+
+[Source line 12](../../standard_library/system.http/source/http.p#L12)
+
+```openc
+export resource CancelSignal {
+    usize handle;
+}
+```
+
+### `defaults` (function)
+
+[Source line 45](../../standard_library/system.http/source/http.p#L45)
+
+```openc
+export Options defaults();
+```
+
+### `open_cancel_signal` (function)
+
+[Source line 47](../../standard_library/system.http/source/http.p#L47)
+
+```openc
+export status open_cancel_signal(text name, out CancelSignal result);
+```
+
+### `cancel_signal_handle` (function)
+
+[Source line 66](../../standard_library/system.http/source/http.p#L66)
+
+```openc
+export usize cancel_signal_handle(ref const CancelSignal value);
+```
+
+### `cancel_signal_destroy` (function)
+
+[Source line 68](../../standard_library/system.http/source/http.p#L68)
+
+```openc
+export void cancel_signal_destroy(own CancelSignal value);
+```
+
+### `get` (function)
+
+[Source line 172](../../standard_library/system.http/source/http.p#L172)
+
+```openc
+export status get(text url, Options options, out u32 response_code, out memory.Bytes response);
+```
+
+### `download` (function)
+
+[Source line 221](../../standard_library/system.http/source/http.p#L221)
+
+```openc
+export status download(text url, text destination, bool replace, Options options, out usize count);
+```
+
+Source: [standard_library/system.http/source/server.p](../../standard_library/system.http/source/server.p).
+
+Source SHA-256: `eac5b94418c31e1c7e6162e4d80a1d6fabb02cbc61b6c26d64107d4ccc03cfa9`.
+
+6 public declarations; 1 private external provider declarations excluded.
+
+### `Request` (struct)
+
+[Source line 5](../../standard_library/system.http/source/server.p#L5)
+
+```openc
+export struct Request {
+    u64 connection;
+    text method;
+    text target;
+    bool keep_alive;
+}
+```
+
+### `Event` (resource)
+
+[Source line 12](../../standard_library/system.http/source/server.p#L12)
+
+```openc
+export resource Event {
+    own ptr byte backing;
+    u32 kind;
+    Request request;
+    u32 error;
+}
+```
+
+### `event_destroy` (function)
+
+[Source line 21](../../standard_library/system.http/source/server.p#L21)
+
+```openc
+export void event_destroy(own Event event);
+```
+
+### `listen` (function)
+
+[Source line 23](../../standard_library/system.http/source/server.p#L23)
+
+```openc
+export status listen(u16 port, bool loopback_only, usize connections, u32 timeout_ms, out net.Server server);
+```
+
+### `poll` (function)
+
+[Source line 105](../../standard_library/system.http/source/server.p#L105)
+
+```openc
+export status poll(ref net.Server server, u32 wait_ms, out Event event);
+```
+
+### `respond` (function)
+
+[Source line 135](../../standard_library/system.http/source/server.p#L135)
+
+```openc
+export status respond(ref net.Server server, Request request, u32 code, text content_type, ref const memory.Bytes body, bool close_after);
 ```
 
 
@@ -491,6 +1514,139 @@ export void clear(ref Bytes bytes);
 ```
 
 
+## system.net
+
+Source: [standard_library/system.net/source/net.p](../../standard_library/system.net/source/net.p).
+
+Source SHA-256: `ab54045f5fa1a143523e24d700fb2fad694c846c5060fce4a5caf92a7cecb747`.
+
+10 public declarations; 19 private external provider declarations excluded.
+
+### `Server` (resource)
+
+[Source line 3](../../standard_library/system.net/source/net.p#L3)
+
+```openc
+export resource Server {
+    own ptr byte slots;
+    own ptr byte buffers;
+    usize completion;
+    usize listener;
+    usize capacity;
+    usize read_limit;
+    usize write_limit;
+    usize pending;
+    u32 timeout_ms;
+    u64 scanned;
+    usize sweep_index;
+    usize sweep_remaining;
+    bool active;
+}
+```
+
+### `Event` (struct)
+
+[Source line 19](../../standard_library/system.net/source/net.p#L19)
+
+```openc
+export struct Event {
+    u32 kind;
+    u64 connection;
+    usize available;
+    u32 error;
+}
+```
+
+### `cancel` (function)
+
+[Source line 103](../../standard_library/system.net/source/net.p#L103)
+
+```openc
+export status cancel(ref Server server, u64 connection);
+```
+
+### `close` (function)
+
+[Source line 114](../../standard_library/system.net/source/net.p#L114)
+
+```openc
+export void close(own Server server);
+```
+
+### `listen` (function)
+
+[Source line 137](../../standard_library/system.net/source/net.p#L137)
+
+```openc
+export status listen(u16 port, bool loopback_only, usize capacity, usize read_limit, usize write_limit, u32 timeout_ms, out Server server);
+```
+
+### `local_port` (function)
+
+[Source line 174](../../standard_library/system.net/source/net.p#L174)
+
+```openc
+export status local_port(ref Server server, out u16 port);
+```
+
+### `receive_more` (function)
+
+[Source line 183](../../standard_library/system.net/source/net.p#L183)
+
+```openc
+export status receive_more(ref Server server, u64 connection, bool reset);
+```
+
+### `read` (function)
+
+[Source line 190](../../standard_library/system.net/source/net.p#L190)
+
+```openc
+export status read(ref Server server, u64 connection, out memory.Bytes bytes);
+```
+
+### `send` (function)
+
+[Source line 200](../../standard_library/system.net/source/net.p#L200)
+
+```openc
+export status send(ref Server server, u64 connection, ref const memory.Bytes bytes, bool close_after);
+```
+
+### `poll` (function)
+
+[Source line 211](../../standard_library/system.net/source/net.p#L211)
+
+```openc
+export status poll(ref Server server, u32 wait_ms, out Event event);
+```
+
+
+## system.numeric
+
+Source: [standard_library/system.numeric/source/numeric.p](../../standard_library/system.numeric/source/numeric.p).
+
+Source SHA-256: `8155435100d4e8522203605ebf792d6958e2c868341347e55b0d2439793fbec7`.
+
+2 public declarations; 0 private external provider declarations excluded.
+
+### `parse_f64` (function)
+
+[Source line 208](../../standard_library/system.numeric/source/numeric.p#L208)
+
+```openc
+export status parse_f64(text value, out f64 result);
+```
+
+### `format_f64` (function)
+
+[Source line 309](../../standard_library/system.numeric/source/numeric.p#L309)
+
+```openc
+export status format_f64(f64 value, out text result);
+```
+
+
 ## system.path
 
 Source: [standard_library/system.path/source/path.p](../../standard_library/system.path/source/path.p).
@@ -528,7 +1684,7 @@ export text normalize(text value);
 
 Source: [standard_library/system.process/source/process.p](../../standard_library/system.process/source/process.p).
 
-Source SHA-256: `eae457606c3709dc1b0547fb3a4b683da862daadec41e57ff42b38cd532ea20b`.
+Source SHA-256: `f0bd7bc8f044fed48330c9df3fb660838658386400bed37bd124fc4a4c793492`.
 
 9 public declarations; 27 private external provider declarations excluded.
 
@@ -598,11 +1754,253 @@ export status environment(text name, out text value);
 
 ### `execute` (function)
 
-[Source line 205](../../standard_library/system.process/source/process.p#L205)
+[Source line 207](../../standard_library/system.process/source/process.p#L207)
 
 ```openc
 export status execute(text program, const text[] arguments, text directory, const text[] variables,
     u32 timeout_ms, usize output_limit, out i32 exit_code, out memory.Bytes output, out memory.Bytes errors);
+```
+
+
+## system.script
+
+Source: [standard_library/system.script/source/script.p](../../standard_library/system.script/source/script.p).
+
+Source SHA-256: `9946c333405a48111f3d8ec5e4a28fae19751a8bb55b0fe5e05d15dae12b272b`.
+
+17 public declarations; 1 private external provider declarations excluded.
+
+### `fail` (function)
+
+[Source line 10](../../standard_library/system.script/source/script.p#L10)
+
+```openc
+export void fail(text message);
+```
+
+Source adapter declaration; the frontend additionally provides the closed multipart family documented in [system.script](../../standard_library/system.script/README.md).
+
+### `print` (function)
+
+[Source line 15](../../standard_library/system.script/source/script.p#L15)
+
+```openc
+export void print(text value);
+```
+
+Source adapter declaration; the frontend additionally provides the closed multipart family documented in [system.script](../../standard_library/system.script/README.md).
+
+### `println` (function)
+
+[Source line 16](../../standard_library/system.script/source/script.p#L16)
+
+```openc
+export void println(text value);
+```
+
+### `input` (function)
+
+[Source line 18](../../standard_library/system.script/source/script.p#L18)
+
+```openc
+export text input(text prompt);
+```
+
+### `read` (function)
+
+[Source line 29](../../standard_library/system.script/source/script.p#L29)
+
+```openc
+export text read(text path);
+```
+
+### `open` (function)
+
+[Source line 37](../../standard_library/system.script/source/script.p#L37)
+
+```openc
+export File open(text path);
+```
+
+### `open` (function)
+
+[Source line 45](../../standard_library/system.script/source/script.p#L45)
+
+```openc
+export File open(text path, text mode);
+```
+
+Source adapter declaration; the frontend additionally provides the closed multipart family documented in [system.script](../../standard_library/system.script/README.md).
+
+### `write` (function)
+
+[Source line 70](../../standard_library/system.script/source/script.p#L70)
+
+```openc
+export void write(text path, text value);
+```
+
+### `write` (function)
+
+[Source line 75](../../standard_library/system.script/source/script.p#L75)
+
+```openc
+export void write(text path, ref const Bytes value);
+```
+
+Source adapter declaration; the frontend additionally provides the closed multipart family documented in [system.script](../../standard_library/system.script/README.md).
+
+### `append` (function)
+
+[Source line 82](../../standard_library/system.script/source/script.p#L82)
+
+```openc
+export void append(text path, text value);
+```
+
+### `argument` (function)
+
+[Source line 91](../../standard_library/system.script/source/script.p#L91)
+
+```openc
+export text argument(usize index);
+```
+
+### `argument_count` (function)
+
+[Source line 92](../../standard_library/system.script/source/script.p#L92)
+
+```openc
+export usize argument_count();
+```
+
+### `directory` (function)
+
+[Source line 93](../../standard_library/system.script/source/script.p#L93)
+
+```openc
+export text directory();
+```
+
+### `environment` (function)
+
+[Source line 95](../../standard_library/system.script/source/script.p#L95)
+
+```openc
+export text environment(text name);
+```
+
+### `download` (function)
+
+[Source line 119](../../standard_library/system.script/source/script.p#L119)
+
+```openc
+export Bytes download(text url);
+```
+
+### `download` (function)
+
+[Source line 133](../../standard_library/system.script/source/script.p#L133)
+
+```openc
+export void download(text url, text destination, bool replace);
+```
+
+### `download` (function)
+
+[Source line 140](../../standard_library/system.script/source/script.p#L140)
+
+```openc
+export void download(text url, text destination);
+```
+
+
+## system.task
+
+Source: [standard_library/system.task/source/task.p](../../standard_library/system.task/source/task.p).
+
+Source SHA-256: `9071bb12216cf80f49d57cddf3029b0e38c114bbd563b0c5d63306443b161403`.
+
+9 public declarations; 30 private external provider declarations excluded.
+
+### `Task` (resource)
+
+[Source line 4](../../standard_library/system.task/source/task.p#L4)
+
+```openc
+export resource Task { own ptr byte state; }
+```
+
+### `State` (struct)
+
+[Source line 6](../../standard_library/system.task/source/task.p#L6)
+
+```openc
+export struct State {
+    bool running;
+    bool finished;
+    bool input_ready;
+    bool stdout_closed;
+    bool stderr_closed;
+    i32 exit_code;
+}
+```
+
+### `start` (function)
+
+[Source line 234](../../standard_library/system.task/source/task.p#L234)
+
+```openc
+export status start(text program, const text[] arguments, text directory, const text[] variables,
+    u32 timeout_ms, usize output_limit, usize memory_limit, out Task result);
+```
+
+### `poll` (function)
+
+[Source line 299](../../standard_library/system.task/source/task.p#L299)
+
+```openc
+export status poll(ref Task value, u32 wait_ms, out State result);
+```
+
+### `read_chunk` (function)
+
+[Source line 321](../../standard_library/system.task/source/task.p#L321)
+
+```openc
+export status read_chunk(ref Task value, bool diagnostic, ref memory.Bytes buffer, out usize received);
+```
+
+### `write_chunk` (function)
+
+[Source line 342](../../standard_library/system.task/source/task.p#L342)
+
+```openc
+export status write_chunk(ref Task value, ref const memory.Bytes buffer, usize count);
+```
+
+### `end_input` (function)
+
+[Source line 365](../../standard_library/system.task/source/task.p#L365)
+
+```openc
+export status end_input(ref Task value);
+```
+
+### `cancel` (function)
+
+[Source line 375](../../standard_library/system.task/source/task.p#L375)
+
+```openc
+export status cancel(ref Task value);
+```
+
+### `close` (function)
+
+[Source line 381](../../standard_library/system.task/source/task.p#L381)
+
+```openc
+export void close(own Task value);
 ```
 
 
@@ -764,6 +2162,167 @@ export bool equal(text left, text right);
 
 ```openc
 export i32 compare(text left, text right);
+```
+
+
+## system.utility
+
+Source: [standard_library/system.utility/source/utility.p](../../standard_library/system.utility/source/utility.p).
+
+Source SHA-256: `c9dad69677069e0028a2817d47d08632cdac361ef7d6c39fdd9f5f5267f7e50a`.
+
+19 public declarations; 4 private external provider declarations excluded.
+
+### `Instant` (struct)
+
+[Source line 4](../../standard_library/system.utility/source/utility.p#L4)
+
+```openc
+export struct Instant { u64 milliseconds; }
+```
+
+### `Deadline` (struct)
+
+[Source line 5](../../standard_library/system.utility/source/utility.p#L5)
+
+```openc
+export struct Deadline { u64 monotonic_milliseconds; }
+```
+
+### `WallTime` (struct)
+
+[Source line 6](../../standard_library/system.utility/source/utility.p#L6)
+
+```openc
+export struct WallTime { i64 unix_milliseconds; }
+```
+
+### `byte_limit` (function)
+
+[Source line 13](../../standard_library/system.utility/source/utility.p#L13)
+
+```openc
+export usize byte_limit();
+```
+
+### `deadline_limit_ms` (function)
+
+[Source line 14](../../standard_library/system.utility/source/utility.p#L14)
+
+```openc
+export u64 deadline_limit_ms();
+```
+
+### `sleep_limit_ms` (function)
+
+[Source line 15](../../standard_library/system.utility/source/utility.p#L15)
+
+```openc
+export u64 sleep_limit_ms();
+```
+
+### `monotonic` (function)
+
+[Source line 21](../../standard_library/system.utility/source/utility.p#L21)
+
+```openc
+export Instant monotonic();
+```
+
+### `elapsed` (function)
+
+[Source line 23](../../standard_library/system.utility/source/utility.p#L23)
+
+```openc
+export status elapsed(Instant start, out u64 milliseconds);
+```
+
+### `deadline` (function)
+
+[Source line 28](../../standard_library/system.utility/source/utility.p#L28)
+
+```openc
+export status deadline(u64 milliseconds, out Deadline result);
+```
+
+### `remaining` (function)
+
+[Source line 36](../../standard_library/system.utility/source/utility.p#L36)
+
+```openc
+export u64 remaining(Deadline value);
+```
+
+### `expired` (function)
+
+[Source line 41](../../standard_library/system.utility/source/utility.p#L41)
+
+```openc
+export bool expired(Deadline value);
+```
+
+### `wall_time` (function)
+
+[Source line 43](../../standard_library/system.utility/source/utility.p#L43)
+
+```openc
+export status wall_time(out WallTime result);
+```
+
+### `sleep` (function)
+
+[Source line 52](../../standard_library/system.utility/source/utility.p#L52)
+
+```openc
+export status sleep(u64 milliseconds);
+```
+
+### `random_bytes` (function)
+
+[Source line 57](../../standard_library/system.utility/source/utility.p#L57)
+
+```openc
+export status random_bytes(usize count, out memory.Bytes result);
+```
+
+### `hex_encode` (function)
+
+[Source line 74](../../standard_library/system.utility/source/utility.p#L74)
+
+```openc
+export status hex_encode(ref const memory.Bytes value, out text result);
+```
+
+### `hex_decode` (function)
+
+[Source line 84](../../standard_library/system.utility/source/utility.p#L84)
+
+```openc
+export status hex_decode(text value, out memory.Bytes result);
+```
+
+### `base64_encode` (function)
+
+[Source line 108](../../standard_library/system.utility/source/utility.p#L108)
+
+```openc
+export status base64_encode(ref const memory.Bytes value, out text result);
+```
+
+### `base64_decode` (function)
+
+[Source line 125](../../standard_library/system.utility/source/utility.p#L125)
+
+```openc
+export status base64_decode(text value, out memory.Bytes result);
+```
+
+### `sha256` (function)
+
+[Source line 167](../../standard_library/system.utility/source/utility.p#L167)
+
+```openc
+export status sha256(ref const memory.Bytes value, out memory.Bytes result);
 ```
 
 

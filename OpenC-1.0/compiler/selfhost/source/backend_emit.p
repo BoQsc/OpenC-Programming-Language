@@ -694,6 +694,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
         process.monotonic_milliseconds() - phase_started;
     if errors.length + acceptance_errors != 0 {
         if errors.length != 0 {
+            sh38_native_flow_diagnostics(project_source, project_root, source_data, sources.length, error_data, errors);
             flow_emit_errors(module_data, modules, error_data, errors);
         }
         if acceptance_errors != 0 {

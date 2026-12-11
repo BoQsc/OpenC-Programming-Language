@@ -52,6 +52,12 @@ extra limit/measurement parameters are not public `run` overloads.
 This page describes the checked-in API and its contracts; it is not an
 execution-verification claim for every call or provider.
 
+Structured `execute` alternates stdout and stderr reads, with at most 64 KiB
+per stream per pass, and checks its cumulative deadline after each pair. It
+waits only when neither stream made progress. Active output is never throttled
+by an unconditional polling delay; the caller's deadline and output limits
+remain unchanged.
+
 <!-- SH29-HOSTED-CONTRACTS -->
 
 ## Direct API lookup

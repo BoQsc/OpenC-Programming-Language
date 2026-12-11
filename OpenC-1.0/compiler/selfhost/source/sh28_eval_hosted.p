@@ -167,7 +167,9 @@ unsafe bool sh28_hosted_call(ref Sh28Session session, ref IrContext context,
         if read_record_field(a, 0, 3) != 0 { write_record_field(sh28_deref(a), 0, 0, sh28_word(b)); }
         else { write_usize(resolution_pointer_decode(sh28_word(a)), 0, sh28_word(b)); } return true;
     }
-    d_put(session.diagnostic, "error[SH28-BRIDGE]: missing runtime bridge for "); d_put(session.diagnostic, name); return false;
+    d_put(session.diagnostic, "error[OPENC-CAPABILITY-UNAVAILABLE-001]: operation is unavailable in this execution context: ");
+    d_put(session.diagnostic, name);
+    d_put(session.diagnostic, "; check the public API contract, imports and supported execution modes"); return false;
 }
 
 // Native text comparison is lexicographic on UTF-8 bytes; valid UTF-8 preserves

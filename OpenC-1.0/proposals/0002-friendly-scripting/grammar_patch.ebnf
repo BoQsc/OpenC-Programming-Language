@@ -1,0 +1,6 @@
+(* No normative grammar production is added or replaced.
+   Explanatory factorization: predeclared text word followed by call_suffix.
+   The type-word exception is explicit in OPENC-LEX-TYPEQUALIFIER-001;
+   construction semantics are explicit in OPENC-TEXT-CONVERT-001.
+   Native script command arguments belong to Tooling section 10, not Core EBNF.
+   The current Core production inventory remains exactly 174. *)

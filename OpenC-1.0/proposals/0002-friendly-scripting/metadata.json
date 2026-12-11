@@ -1,0 +1,21 @@
+{
+  "schema": "openc.proposal.v1",
+  "id": "OP-PROP-0002",
+  "title": "Friendly scripting, automation and live execution foundations",
+  "status": "accepted",
+  "implementation_state": "integrated-pending-qualification",
+  "evidence_state": "INTEGRATED_NOT_QUALIFIED",
+  "qualified": false,
+  "target_version": "1.4.0-dev.SH38",
+  "change_id": "OP-CHANGE-0002",
+  "change_path": "changes/0002-friendly-scripting",
+  "milestone": "SH-38",
+  "compatibility_class": "additive_with_explicit_script_prelude_and_checked_failure_boundary",
+  "affected_components": ["core", "hosted", "native", "tooling", "standard-library"],
+  "grammar_productions": [],
+  "grammar_shape": "existing word plus call_suffix; explicit predeclared text type-word construction exception",
+  "active_core_rule_count": 466,
+  "core_grammar_production_count": 174,
+  "rule_ids": ["OPENC-LEX-TYPEQUALIFIER-001", "OPENC-CALL-COUNT-001", "OPENC-TEXT-CONVERT-001"],
+  "obligation_ids": ["SH38-TEXT", "SH38-PRELUDE", "SH38-FAILURE", "SH38-SESSION", "SH38-CAPABILITY", "SH38-IO", "SH38-ASYNC", "SH38-DOCUMENT", "SH38-BINARY"]
+}

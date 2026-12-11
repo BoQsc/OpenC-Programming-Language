@@ -16,7 +16,11 @@ without following a tutorial. Read the capability map [[capabilities]] for
 the difference between specified behavior, the supported Windows target,
 execution modes, and release boundaries.
 
-Current development: SH-37 compiler and public libraries. Run openc version
+Current development: SH-38 typed scripting and automation. Start with the
+complete API contracts [[sh38-api]], then the
+practical scripting guide [[sh38-scripting]]. The
+qualification contract (SH38_QUALIFICATION.md) distinguishes implemented
+source from same-binary evidence. Run openc version
 for the version, exact binary SHA-256 and executable path. The historical
 reference release is 1.2.0 (https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)
 (SH-29 complete); this is not a latest-release assertion. Core language level:

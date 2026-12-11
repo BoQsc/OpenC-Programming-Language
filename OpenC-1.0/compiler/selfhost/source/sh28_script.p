@@ -10,6 +10,7 @@ import system.text;
 // Declaration and expression productions are the Core parser's productions.
 unsafe bool sh28_script_parse(ref Sh28Session session, text cell, bool expression) {
     session.needs_more = false;
+    session.pending_prelude_required = false;
     session.cell_source.length = 0; session.cell_source.ok = true; session.cell_fragment_count = 0;
     if text.byte_length(cell) > 65536 { sh28_error(session, "error[SH28-LIMIT]: cell exceeds 64 KiB"); return false; }
     d_put(session.cell_source, cell);
@@ -26,6 +27,7 @@ unsafe bool sh28_script_parse(ref Sh28Session session, text cell, bool expressio
     ptr byte syntax_data = memory.alloc(syntax.capacity * record_stride()); scope memory.free(syntax_data);
     if token_data == null || diagnostic_data == null || syntax_data == null { sh28_error(session, "error[SH28-MEMORY]: parser allocation failed"); return false; }
     lex_source(cell, token_data, tokens, diagnostic_data, diagnostics);
+    session.pending_prelude_required = sh38_prelude_referenced(cell, token_data, tokens);
     ParserContext parser = ParserContext{
         source = cell, token_data = ir_pointer_alias(token_data), token_count = tokens.length,
         syntax_data = ir_pointer_alias(syntax_data), syntax_length = 0, syntax_capacity = syntax.capacity,
@@ -131,13 +133,16 @@ unsafe bool sh28_session_compile(ref Sh28Session session, text cell, bool expres
     IrContext previous = sh28_context_clone(session.context);
     bool previous_context = session.has_context;
     ptr byte previous_modules = session.modules_state;
+    ptr byte previous_cache = session.function_cache;
     usize previous_end = session.committed_end;
     DBuffer previous_source = d_buffer_create(session.source.length + 1);
     if previous_source.data == null { sh28_error(session, "error[SH28-MEMORY]: source allocation failed"); sh28_session_restore_windows_error(session.windows_set_last_error, last_error); return false; }
     d_put(previous_source, d_buffer_text(session.source));
-    session.has_context = false; session.modules_state = null;
+    session.has_context = false; session.modules_state = null; session.function_cache = null;
     session.source.length = 0;
-    d_put(session.source, "import system.io; import system.text; import system.memory; import system.path; import system.process; import system.file;\n");
+    bool prelude_available = sh38_script_prelude_available(session);
+    bool friendly_prelude = prelude_available && (session.prelude_required || session.pending_prelude_required);
+    sh38_script_header(session.source, friendly_prelude);
     usize pending_declaration_start = session.source.length + session.declarations.length;
     d_put(session.source, d_buffer_text(session.declarations));
     d_put(session.source, d_buffer_text(session.pending_declarations));
@@ -156,21 +161,24 @@ unsafe bool sh28_session_compile(ref Sh28Session session, text cell, bool expres
         fragment = fragment + 1;
     }
     if !session.source.ok || !sh28_compile_source(session) {
+        if !prelude_available { d_put(session.diagnostic, sh38_script_prelude_unavailable()); }
         sh28_session_release_context(session);
         session.source.length = 0; session.source.ok = true; d_put(session.source, d_buffer_text(previous_source)); d_buffer_destroy(previous_source);
-        session.context = previous; session.has_context = previous_context; session.modules_state = previous_modules; session.committed_end = previous_end;
+        session.context = previous; session.has_context = previous_context; session.modules_state = previous_modules; session.function_cache = previous_cache; session.committed_end = previous_end;
         sh28_session_restore_windows_error(session.windows_set_last_error, last_error); return false;
     }
     IrContext compiled = sh28_context_clone(session.context);
     ptr byte compiled_modules = session.modules_state;
+    ptr byte compiled_cache = session.function_cache;
     if previous_context && !sh28_session_remap(session, previous, compiled) {
         // Metadata remap is bounded by the owned value graph. A failed walk
         // invalidates execution rather than interpreting partial type IDs.
         session.valid = false; sh28_error(session, "error[SH28-MEMORY]: retained metadata remap failed");
     }
-    session.context = previous; session.has_context = previous_context; session.modules_state = previous_modules;
+    session.context = previous; session.has_context = previous_context; session.modules_state = previous_modules; session.function_cache = previous_cache;
     sh28_session_release_context(session); d_buffer_destroy(previous_source);
-    session.context = compiled; session.has_context = true; session.modules_state = compiled_modules;
+    session.context = compiled; session.has_context = true; session.modules_state = compiled_modules; session.function_cache = compiled_cache;
+    session.prelude_required = session.prelude_required || session.pending_prelude_required;
     session.committed_end = session.cell_start;
     session.ready = session.valid; sh28_session_restore_windows_error(session.windows_set_last_error, last_error); return session.valid;
 }

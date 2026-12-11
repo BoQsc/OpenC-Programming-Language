@@ -53,19 +53,23 @@ unsafe status sh28_hosted_read_path(ref Sh28Session session, text path, out ptr 
     output=data; output_length=length; return status{ code = 0 };
 }
 unsafe bool sh28_hosted_handle_close(ref Sh28Session session, usize opened_handle) {
+    if opened_handle == 0 || opened_handle == ~cast(usize, 0) { return false; }
+    Sh28EvalWindowsBinding binding = sh28_eval_windows_bind("kernel32.dll", "CloseHandle");
+    if binding.error != 0 { return false; }
+    usize result = sh28_eval_windows_call(binding.address, 1, opened_handle, 0, 0, 0, 0, 0, 0, 0);
+    usize error = sh28_eval_windows_error(session);
+    sh28_platform_library_close(binding.module);
+    sh28_eval_windows_set_error(session, error);
+    if result == 0 { return false; }
     usize index = 0;
     while index < session.hosted_file_count {
-        if read_usize(session.hosted_files, index * size_of(usize)) == opened_handle && opened_handle != 0 {
+        if read_usize(session.hosted_files, index * size_of(usize)) == opened_handle {
             write_usize(session.hosted_files, index * size_of(usize), 0);
-            Sh28EvalWindowsBinding binding = sh28_eval_windows_bind("kernel32.dll", "CloseHandle");
-            if binding.error != 0 { return false; }
-            usize result = sh28_eval_windows_call(binding.address, 1, opened_handle, 0, 0, 0, 0, 0, 0, 0);
-            usize error = sh28_eval_windows_error(session); sh28_platform_library_close(binding.module);
-            sh28_eval_windows_set_error(session, error); return result != 0;
+            break;
         }
         index = index + 1;
     }
-    return false;
+    return true;
 }
 unsafe void sh28_hosted_close_all(ref Sh28Session session) {
     usize index = 0;

@@ -17,6 +17,7 @@ STAGES = (
     "scripts/generate_sh37_contracts.py",
     "scripts/generate_sh37_cases.py",
     "scripts/generate_api_reference.py",
+    "scripts/generate_sh38_contracts.py",
     "scripts/generate_sh29_reference.py",
     "compiler/selfhost/sh28_generate_content.py",
 )
@@ -48,6 +49,11 @@ def main():
         if result.returncode:
             print("Reference registration stopped: " + relative, file=sys.stderr)
             return result.returncode
+    result = subprocess.run([sys.executable, "-B", str(ROOT / "compiler/selfhost/verify_sh28_source_inventory.py"),
+        "--root", str(ROOT), "--require-plan"], cwd=ROOT, check=False)
+    if result.returncode:
+        print("Reference source inventory is stale", file=sys.stderr)
+        return result.returncode
     print("Reference pipeline: " + ("CHECK PASS" if args.check else "REFRESHED"))
     return 0
 

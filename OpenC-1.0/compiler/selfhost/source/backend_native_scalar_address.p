@@ -37,6 +37,8 @@ unsafe void native_output_address(
 
 unsafe void native_sequence_length(ref IrContext context, ref NativeFunction function,
     usize value, usize type_id, usize reg) {
+    type_id = native_representation_type(context, type_id);
+    if c_type_is_pointer_like(context, type_id) { type_id = native_representation_type(context, read_record_field(context.type_data, type_id, 1)); }
     if read_record_field(context.type_data, type_id, 0) == 10 {
         x64_mov_r64_imm64(function.code, reg,
             cast(u64, read_record_field(context.type_data, type_id, 2)));
@@ -48,6 +50,8 @@ unsafe void native_sequence_length(ref IrContext context, ref NativeFunction fun
 
 unsafe void native_sequence_address(ref IrContext context, ref NativeFunction function,
     usize value, usize type_id, usize reg) {
+    type_id = native_representation_type(context, type_id);
+    if c_type_is_pointer_like(context, type_id) { type_id = native_representation_type(context, read_record_field(context.type_data, type_id, 1)); }
     native_value_address(context, function, value, reg);
     if read_record_field(context.type_data, type_id, 0) != 10 {
         x64_mov_r64_memory(function.code, reg, reg, 0);
@@ -59,6 +63,34 @@ unsafe void native_sequence_address(ref IrContext context, ref NativeFunction fu
 // load/store pairs for every eight-byte aggregate chunk.
 unsafe void native_copy_value(ref NativeFunction function, usize size) {
     usize index = 0;
+    if size >= 128 && size <= 2147483647 && function.frame_size >= 1320 {
+        index = size / 32 * 32;
+        x64_mov_memory_r64(function.code, 4, 1296, 1);
+        x64_mov_r64_imm64(function.code, 1, cast(u64, size / 32));
+        usize copy_loop = function.code.bytes.length;
+        x64_mov_r64_memory(function.code, 0, 11, 0);
+        x64_mov_memory_r64(function.code, 10, 0, 0);
+        x64_mov_r64_memory(function.code, 0, 11, 8);
+        x64_mov_memory_r64(function.code, 10, 8, 0);
+        x64_mov_r64_memory(function.code, 0, 11, 16);
+        x64_mov_memory_r64(function.code, 10, 16, 0);
+        x64_mov_r64_memory(function.code, 0, 11, 24);
+        x64_mov_memory_r64(function.code, 10, 24, 0);
+        x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);
+        x64_emit_memory_modrm(function.code, 11, 11, 32);
+        x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);
+        x64_emit_memory_modrm(function.code, 10, 10, 32);
+        x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 141);
+        x64_emit_u8(function.code, 73); x64_emit_u8(function.code, 255);
+        x64_emit_u8(function.code, 227); x64_emit_u8(function.code, 2);
+        usize copy_back = function.code.bytes.length + 2 - copy_loop;
+        x64_emit_u8(function.code, 235); x64_emit_u8(function.code, 256 - copy_back);
+        x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);
+        x64_emit_u8(function.code, 155); x64_emit_u32(function.code, 4294967296 - index);
+        x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);
+        x64_emit_u8(function.code, 146); x64_emit_u32(function.code, 4294967296 - index);
+        x64_mov_r64_memory(function.code, 1, 4, 1296);
+    }
     while index + 8 <= size {
         x64_mov_r64_memory(function.code, 0, 11, index);
         x64_mov_memory_r64(function.code, 10, index, 0);

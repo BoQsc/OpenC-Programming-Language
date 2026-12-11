@@ -15,14 +15,14 @@ from windows_process_measure import run_measured
 
 SOURCE = '''import system.io;
 import system.memory;
-unsafe ptr byte sh28_content_cache_acquire() { return null; }
+unsafe ptr byte sh38_content_cache_acquire() { return null; }
 unsafe void sh28_content_cache_release() { }
 unsafe i32 main() {
-    ptr byte table = sh28_content_cache_acquire();
+    ptr byte table = sh38_content_cache_acquire();
     if table == null { return 1; }
     memory.store_usize(table, 28);
     sh28_content_cache_release();
-    ptr byte again = sh28_content_cache_acquire();
+    ptr byte again = sh38_content_cache_acquire();
     usize stored = memory.load_usize(again);
     sh28_content_cache_release();
     if stored != 28 { return 2; }

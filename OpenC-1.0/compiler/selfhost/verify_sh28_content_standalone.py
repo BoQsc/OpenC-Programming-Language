@@ -24,6 +24,40 @@ from windows_process_measure import run_measured
 from sh28_offline import offline_copied_executable
 
 
+CAST_TARGET_SOURCE = '''import named.types;
+i32 main() {
+    u32 word = 2018915346;
+    u16 half = 4660;
+    u64 wide = 123456789012345;
+    types.Record record = types.Record{value = 77};
+    unsafe {
+        ptr byte word_data = reinterpret(ptr byte, &word);
+        ptr byte half_data = reinterpret(ptr byte, &half);
+        ptr byte record_data = reinterpret(ptr byte, &record);
+        if *reinterpret(ptr const u32, word_data) != word { return 1; }
+        if *reinterpret(ptr const u16, half_data) != half { return 2; }
+        if (*reinterpret(ptr const types.Record, record_data)).value != 77 { return 3; }
+        ptr u64 wide_data = &wide;
+        if *cast(ptr const u64, wide_data) != wide { return 4; }
+    }
+    return 0;
+}
+'''
+
+
+def cast_target_fixture(directory: Path, *, imported: bool = True) -> Path:
+    directory.mkdir()
+    source = CAST_TARGET_SOURCE if imported else CAST_TARGET_SOURCE.replace("import named.types;", "")
+    (directory / "main.p").write_text(source, encoding="utf-8")
+    (directory / "helper_a.p").write_text("i32 helper_a() { return 1; }\n", encoding="utf-8")
+    (directory / "helper_b.p").write_text("i32 helper_b() { return 2; }\n", encoding="utf-8")
+    (directory / "record.p").write_text("export struct Record { u32 value; }\n", encoding="utf-8")
+    project = directory / "openc.project.json"
+    project.write_text(json.dumps({"edition": "OpenC 1.0", "profile": "standard", "target": "windows-x86_64",
+        "modules": {"app.main": ["main.p", "helper_a.p", "helper_b.p"], "named.types": ["record.p"]}}, indent=2) + "\n", encoding="utf-8")
+    return project
+
+
 def imported_dlls(path: Path) -> list[str]:
     raw = path.read_bytes()
     pe = struct.unpack_from("<I", raw, 60)[0]
@@ -110,13 +144,33 @@ def verify(compiler: Path, output: Path, *, offline: bool = False) -> dict:
                 assert b"OpenC" in help_result.stdout
                 rule_index = json.loads((SELFHOST / "sh28_content_manifest.json").read_text())
                 rule_entry = next(e for e in rule_index["resources"] if e["path"].endswith("OpenC_Core_Rule_Index.json"))
-                # The canonical fixed public rule is obtained from the generator's
-                # allowlisted bytes, never copied to the isolated runtime directory.
-                from sh28_generate_content import resources
-                rules = json.loads(resources()[rule_entry["path"]][0])["rules"]
+                rule_bytes = (SELFHOST.parents[1] / rule_entry["origin"]).read_bytes()
+                assert len(rule_bytes) == rule_entry["decoded_bytes"]
+                assert hashlib.sha256(rule_bytes).hexdigest() == rule_entry["sha256"]
+                rules = json.loads(rule_bytes)["rules"]
 
                 binaries = []
                 dlls = {}
+                cast_project = cast_target_fixture(isolated / "cast targets")
+                cast_images = []
+                for chunks in (1, 2, 4):
+                    executable = isolated / ("cast-targets-" + str(chunks) + ".exe")
+                    timing = isolated / ("cast-targets-" + str(chunks) + ".json")
+                    command("artifact", "--kind=exe", "--source-chunks=" + str(chunks),
+                            "--project=" + str(cast_project), "--output=" + str(executable), "--timings=" + str(timing))
+                    selected_chunks = json.loads(timing.read_text())["parallel_source_chunks"]
+                    assert selected_chunks == (0 if chunks == 1 else chunks)
+                    cast_images.append(executable.read_bytes())
+                    binaries.append(("cast-targets-" + str(chunks), executable))
+                assert cast_images[0] == cast_images[1] == cast_images[2], "cast-target sequential/chunked PE bytes differ"
+                missing_import = cast_target_fixture(isolated / "cast targets missing import", imported=False)
+                rejected = isolated / "cast-targets-rejected.exe"
+                rejection = command("artifact", "--kind=exe", "--source-chunks=4", "--project=" + str(missing_import),
+                                    "--output=" + str(rejected), expected=1)
+                assert b"unknown_named_type" in rejection.stdout + rejection.stderr and not rejected.exists()
+                report["cast_target_admission"] = {"status": "PASS", "source_chunks": [1, 2, 4],
+                    "native_byte_exact": True, "source_local_import_rejection": True,
+                    "targets": ["ptr const u32", "ptr const u16", "ptr const u64", "ptr const named.types.Record"]}
                 for kind in ("console", "script", "window"):
                     destination = kind + " starter"
                     command("new", destination, "--template=" + kind)
@@ -177,7 +231,8 @@ def verify(compiler: Path, output: Path, *, offline: bool = False) -> dict:
                     target = independent / executable.name
                     shutil.copyfile(executable, target)
                     if kind != "window":
-                        result = subprocess.run([str(target)], cwd=independent, env=env, capture_output=True, timeout=20)
+                        result = subprocess.run([str(target)], cwd=independent, env=env, capture_output=True, timeout=20,
+                                                creationflags=subprocess.CREATE_NO_WINDOW)
                         assert result.returncode == (91 if kind == "override" else 0)
                         if kind == "console":
                             assert b"Hello from OpenC!" in result.stdout

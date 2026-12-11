@@ -202,6 +202,7 @@ unsafe void ir_lower_block(ref IrContext context, usize block) {
             ir_lower_switch(context, statement);
         } else if kind == 20 {
             if context.break_depth != 0 {
+                ir_lower_scope_control_exit(context, statement, false);
                 usize target = read_usize(
                     context.break_data,
                     (context.break_depth - 1) * size_of(usize)
@@ -215,6 +216,7 @@ unsafe void ir_lower_block(ref IrContext context, usize block) {
             }
         } else if kind == 21 {
             if context.continue_depth != 0 {
+                ir_lower_scope_control_exit(context, statement, true);
                 usize target = read_usize(
                     context.continue_data,
                     (context.continue_depth - 1) * size_of(usize)
@@ -241,4 +243,5 @@ unsafe void ir_lower_block(ref IrContext context, usize block) {
         previous_record = statement;
         first_statement = false;
     }
+    ir_lower_scope_exit(context, block);
 }

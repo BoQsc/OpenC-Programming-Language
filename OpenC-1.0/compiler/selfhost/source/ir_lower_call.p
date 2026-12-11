@@ -14,6 +14,8 @@ unsafe usize ir_lower_call_range(
     usize type_id
 ) {
     if kind == 38 {
+        usize script_operation = sh38_call_operation(context, node);
+        if script_operation != 0 { return sh38_lower_call(context, node, script_operation); }
         usize selected = ir_select_call(context, node);
         usize argument_count = read_record_field(context.syntax_data, node, 4);
         ptr byte argument_values = memory.alloc(

@@ -9,6 +9,7 @@ from generate_api_reference import declarations, mask
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = '<!-- SH37-CONTRACTS -->'
+BASELINE_MODULES = {'system.file', 'system.io', 'system.memory', 'system.path', 'system.process', 'system.text'}
 
 
 def sha(raw):
@@ -52,10 +53,12 @@ def generate(root=ROOT):
                 blocks.extend(['### ' + title, '', entry[key], ''])
         outputs[path] = '\n'.join(blocks).rstrip() + '\n'
     project = json.loads((root / 'standard_library/openc.project.json').read_text(encoding='utf-8'))
+    if not BASELINE_MODULES.issubset(project['modules']):
+        raise ValueError('Retained Hosted baseline module registration is incomplete')
     rows = []
     counts = {'functions': 0, 'resources': 0, 'structs': 0, 'fields': 0}
     for module, files in sorted(project['modules'].items()):
-        if not module.startswith('system.'):
+        if module not in BASELINE_MODULES:
             continue
         readme = 'standard_library/' + module + '/README.md'
         prose = outputs.get(readme, (root / readme).read_text(encoding='utf-8'))

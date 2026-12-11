@@ -7,6 +7,7 @@ unsafe bool backend_native_scalar_emit_call(
     usize opcode, usize result, usize type_id, NativeLayout result_layout
 ) {
     if opcode == ir_op_call() {
+        if sh38_native_call(context, function, instruction) { return true; }
         if native_compiler_intrinsic(
             context, function, instruction, result
         ) { return true; }
@@ -27,23 +28,27 @@ unsafe bool backend_native_scalar_emit_call(
         CExternalLinkSpan external_link = c_external_link_span(context, target);
         text external_name = "";
         bool kernel_call = false;
+        usize system_id = sh38_system_count();
         usize kernel_import = pe32_import_count();
         if external_link.found {
             text external_source = d_symbol_source(context, target);
             external_name = project_slice(external_source, external_link.start, external_link.length);
             usize arity = native_kernel32_arity(external_name);
-            kernel_call = arity != 255;
+            system_id = sh38_system_id(external_name);
+            if system_id < sh38_system_count() { Sh38SystemApi api = sh38_system_api(system_id); arity = api.arity; }
+            kernel_call = arity != 255 || system_id < sh38_system_count();
             if kernel_call {
-                if arity != count || hidden || (!native_scalar_type(context, type_id) && type_id != semantic_type_void()) { function.code.ok = false; return true; }
+                if arity != count || hidden || native_float_type(context, type_id) || (!native_scalar_type(context, type_id) && type_id != semantic_type_void()) { function.code.ok = false; return true; }
                 usize parameter_index = 0;
                 while parameter_index < count {
                     usize parameter = c_call_parameter(context, instruction, parameter_index);
-                    if parameter >= context.symbols.length || !native_scalar_type(context, read_record_field(context.symbol_data, parameter, 4)) { function.code.ok = false; return true; }
+                    if parameter >= context.symbols.length || native_float_type(context, read_record_field(context.symbol_data, parameter, 4)) || !native_scalar_type(context, read_record_field(context.symbol_data, parameter, 4)) { function.code.ok = false; return true; }
                     parameter_index = parameter_index + 1;
                 }
                 usize imported = 0;
                 while imported < pe32_import_count() { if pe32_import_name(imported) == external_name { kernel_import = imported; break; } imported = imported + 1; }
-                if kernel_import == pe32_import_count() {
+                if kernel_import == pe32_import_count() && system_id < sh38_system_count() { sh38_native_system_prepare(function, system_id); }
+                else if kernel_import == pe32_import_count() {
                     native_import(function, 6); x64_mov_memory_r64(function.code, 4, 624, 0);
                     native_windows_dynamic_prepare(function, "kernel32.dll", external_name);
                     x64_mov_r64_memory(function.code, 0, 4, 608); native_runtime_nonzero(function);
@@ -63,6 +68,7 @@ unsafe bool backend_native_scalar_emit_call(
             usize value = d_operand_value(context, instruction, argument);
             usize parameter = c_call_parameter(context, instruction, argument);
             bool address = false;
+            bool reference_address = false;
             bool slice_conversion = false;
             usize expected_type = semantic_type_error();
             usize parameter_mode = 0;
@@ -72,6 +78,7 @@ unsafe bool backend_native_scalar_emit_call(
                 usize expected = read_record_field(context.symbol_data, parameter, 4);
                 expected_type = native_representation_type(context, expected);
                 parameter_mode = mode;
+                reference_address = c_type_is_reference(context, expected) && !c_type_is_pointer_like(context, actual);
                 slice_conversion = read_record_field(context.type_data, actual, 0) == 10 &&
                     read_record_field(context.type_data, expected, 0) == 11;
                 address = mode == 1 && !c_type_is_reference(context, expected) &&
@@ -89,6 +96,8 @@ unsafe bool backend_native_scalar_emit_call(
                 x64_mov_memory_r64(function.code, 4, 264 + argument * 16, 0);
                 x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 141);
                 x64_emit_memory_modrm(function.code, 0, 4, 256 + argument * 16);
+            } else if reference_address {
+                native_value_address(context, function, value, 0);
             } else if address {
                 if native_value_read(function, function.address_values, value) != 0 {
                     native_load(function, value, 0);
@@ -113,6 +122,7 @@ unsafe bool backend_native_scalar_emit_call(
             x64_mov_memory_r64(function.code, 4, position * 8, 0);
             argument = argument + 1;
         }
+        sh38_native_trace_call(context, function, instruction);
         // Marshal all arguments before loading volatile ABI registers.
         x64_mov_r64_memory(function.code, 1, 4, 0);
         x64_mov_r64_memory(function.code, 2, 4, 8);
@@ -123,7 +133,9 @@ unsafe bool backend_native_scalar_emit_call(
             usize position = argument; if hidden { position = position + 1; }
             usize value = d_operand_value(context, instruction, argument);
             usize actual = native_value_read(function, function.value_types, value);
-            if position < 4 && native_float_type(context, actual) {
+            usize parameter = c_call_parameter(context, instruction, argument);
+            bool reference_parameter = parameter < context.symbols.length && c_type_is_reference(context, read_record_field(context.symbol_data, parameter, 4));
+            if position < 4 && !reference_parameter && native_float_type(context, actual) {
                 x64_mov_r64_memory(function.code, 0, 4, position * 8);
                 x64_movq_xmm_r64(function.code, position, 0);
             }
@@ -131,7 +143,9 @@ unsafe bool backend_native_scalar_emit_call(
         }
         if kernel_call {
             if kernel_import < pe32_import_count() { native_import(function, kernel_import); }
-            else {
+            else if system_id < sh38_system_count() {
+                x64_mov_r64_memory(function.code, 0, 4, 608); x64_call_r64(function.code, 0);
+            } else {
                 x64_mov_r64_memory(function.code, 0, 4, 608); x64_call_r64(function.code, 0);
                 x64_mov_memory_r64(function.code, 4, 624, 0); native_import(function, 6); x64_mov_memory_r64(function.code, 4, 632, 0);
                 native_windows_dynamic_close(function);
@@ -139,6 +153,7 @@ unsafe bool backend_native_scalar_emit_call(
                 x64_mov_r64_memory(function.code, 0, 4, 624);
             }
         } else { x64_call_symbol(function.code, target, 0); }
+        sh38_native_trace_return(function);
         if result != 0 && !hidden {
             if native_float_type(context, type_id) { x64_movq_r64_xmm(function.code, 0, 0); }
             native_store(function, result, 0);
@@ -146,6 +161,7 @@ unsafe bool backend_native_scalar_emit_call(
         return true;
     }
     if opcode == ir_op_scope_register() {
+        if native_scope_transition(context, function, instruction) { return true; }
         usize ordinal = native_scope_ordinal(context, instruction);
         if ordinal >= function.scope_count { function.code.ok = false; return true; }
         x64_mov_r64_imm64(function.code, 0, cast(u64, 1));
@@ -217,11 +233,16 @@ unsafe bool backend_native_scalar_emit_call(
 }
 
 usize native_kernel32_arity(text name) {
+    if name == "CreateFileW" { return 7; }
+    if name == "FlushFileBuffers" || name == "GetSystemTimeAsFileTime" || name == "Sleep" { return 1; }
+    if name == "GetCurrentProcessId" { return 0; }
+    if name == "CreateIoCompletionPort" { return 4; }
+    if name == "GetQueuedCompletionStatus" { return 5; }
     if name == "CompareStringOrdinal" { return 5; }
     if name == "GetStdHandle" || name == "FindClose" || name == "GetFileAttributesW" || name == "DeleteFileW" || name == "RemoveDirectoryW" || name == "SetLastError" || name == "CloseHandle" || name == "ResumeThread" || name == "ExitProcess" { return 1; }
     if name == "GetConsoleMode" || name == "FindFirstFileW" || name == "FindNextFileW" || name == "CreateDirectoryW" || name == "CreateJobObjectW" || name == "AssignProcessToJobObject" || name == "TerminateJobObject" || name == "TerminateProcess" || name == "WaitForSingleObject" || name == "GetExitCodeProcess" { return 2; }
     if name == "MoveFileExW" || name == "GetEnvironmentVariableW" || name == "SetHandleInformation" { return 3; }
-    if name == "CreatePipe" || name == "SetInformationJobObject" { return 4; }
+    if name == "CreatePipe" || name == "SetInformationJobObject" || name == "SetFilePointerEx" { return 4; }
     if name == "ReadFile" || name == "ReadConsoleW" || name == "WriteFile" { return 5; }
     if name == "MultiByteToWideChar" || name == "PeekNamedPipe" { return 6; }
     if name == "WideCharToMultiByte" { return 8; }

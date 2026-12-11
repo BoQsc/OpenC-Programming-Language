@@ -152,6 +152,9 @@ unsafe usize ir_node_type_uncached(
         return ir_node_type(context, left, expected);
     }
     if kind == 38 {
+        usize script_operation = sh38_call_operation(context, node);
+        if script_operation == 1 { return semantic_type_text(); }
+        if script_operation >= 2 && script_operation <= 6 { return semantic_type_void(); }
         usize selected = ir_select_call(context, node);
         if selected < context.symbols.length {
             return read_record_field(context.symbol_data, selected, 4);
@@ -164,8 +167,12 @@ unsafe usize ir_node_type_uncached(
             usize callee_length = read_record_field(
                 context.syntax_data, callee, 2
             );
-            if starts_with_ascii(context.source, callee_start, "io.") ||
-                starts_with_ascii(context.source, callee_start, "system.io.") ||
+            if span_equals_ascii(context.source, callee_start, callee_length, "io.print") ||
+                span_equals_ascii(context.source, callee_start, callee_length, "system.io.print") ||
+                span_equals_ascii(context.source, callee_start, callee_length, "io.println") ||
+                span_equals_ascii(context.source, callee_start, callee_length, "system.io.println") ||
+                span_equals_ascii(context.source, callee_start, callee_length, "io.error") ||
+                span_equals_ascii(context.source, callee_start, callee_length, "system.io.error") ||
                 span_equals_ascii(
                     context.source, callee_start, callee_length, "memory.free"
                 ) || span_equals_ascii(
@@ -445,6 +452,7 @@ unsafe usize ir_node_type_uncached(
         usize base_type = ir_node_type(
             context, root, semantic_type_error()
         );
+        if base_type < context.types.length && read_record_field(context.type_data, base_type, 0) == 12 { base_type = ir_type_element(context, base_type); }
         if kind == 40 &&
             (read_record_field(context.type_data, base_type, 0) == 10 ||
              read_record_field(context.type_data, base_type, 0) == 11) {

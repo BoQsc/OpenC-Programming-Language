@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse,hashlib,json,subprocess
 from pathlib import Path
+from verify_sh28_core_differential import expected_warnings_only
 
 CASES=[
  ("first-case",'i32 n=1;switch n{case 1{return 11;}default{return 22;}}return 33;',11,""),
@@ -25,18 +26,18 @@ def main():
  output=args.output.resolve();output.mkdir(parents=True,exist_ok=False);rows=[]
  for name,body,expected,printed in CASES:
   folder=output/name;folder.mkdir();path=folder/"main.p";source=PREFIX+'i32 main(){'+body+'}\n';path.write_text(source,encoding="utf-8");exe=folder/"program.exe"
-  build=subprocess.run([str(compiler),"build",str(path),"--output="+str(exe),"--no-cache"],capture_output=True,timeout=30)
-  row={"case":name,"source_sha256":hashlib.sha256(source.encode()).hexdigest(),"build_exit":build.returncode,"passed":False}
+  build=subprocess.run([str(compiler),"build",str(path),"--output="+str(exe),"--no-cache"],capture_output=True,timeout=30,creationflags=subprocess.CREATE_NO_WINDOW)
+  row={"case":name,"source_sha256":hashlib.sha256(source.encode()).hexdigest(),"build_exit":build.returncode,"build_stdout":build.stdout.decode(),"build_stderr":build.stderr.decode(),"passed":False}
   if build.returncode==0:
-   native=subprocess.run([str(exe)],cwd=folder,capture_output=True,timeout=10)
+   native=subprocess.run([str(exe)],cwd=folder,capture_output=True,timeout=10,creationflags=subprocess.CREATE_NO_WINDOW)
    script=folder/"script.p";script.write_text(source+'io.print("RESULT=");io.print(main());',encoding="utf-8")
-   vm=subprocess.run([str(compiler),"script",str(script)],cwd=folder,capture_output=True,timeout=10)
+   vm=subprocess.run([str(compiler),"script",str(script)],cwd=folder,capture_output=True,timeout=10,creationflags=subprocess.CREATE_NO_WINDOW)
    # Warnings are expected for source following an exhaustive return; they
    # cannot change exit status, program stdout or selected-case effects.
    row["native"]={"exit":native.returncode,"stdout":native.stdout.decode(),"stderr":native.stderr.decode()}
    row["vm"]={"exit":vm.returncode,"stdout":vm.stdout.decode(),"stderr":vm.stderr.decode()}
-   row["passed"]=native.returncode==expected and native.stdout==printed.encode() and not native.stderr and vm.returncode==0 and vm.stdout==("RESULT="+printed+str(expected)).encode() and all(not line or line.startswith("warning[OPENC-STMT-UNREACHABLE-001]") for line in vm.stderr.decode().splitlines())
-  else:row["build_stdout"]=build.stdout.decode();row["build_stderr"]=build.stderr.decode()
+   row["compiler_warnings_only"]={"native":expected_warnings_only(build.stderr,(b"OPENC-STMT-UNREACHABLE-001",)),"vm":expected_warnings_only(vm.stderr,(b"OPENC-STMT-UNREACHABLE-001",))}
+   row["passed"]=not build.stdout and all(row["compiler_warnings_only"].values()) and native.returncode==expected and native.stdout==printed.encode() and not native.stderr and vm.returncode==0 and vm.stdout==("RESULT="+printed+str(expected)).encode()
   rows.append(row);print("PASS" if row["passed"] else "FAIL",name,flush=True)
  unchanged=hashlib.sha256(compiler.read_bytes()).hexdigest()==identity
  passed=unchanged and all(x["passed"] for x in rows)

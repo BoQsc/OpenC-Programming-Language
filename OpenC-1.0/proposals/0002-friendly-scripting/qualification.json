@@ -1,0 +1,41 @@
+{
+  "schema": "openc.sh38.contract.v1",
+  "implementation_state": "integrated-pending-qualification",
+  "qualified": false,
+  "target": "windows-x86_64",
+  "hard_limit_bytes": 12582912,
+  "compiler_private_bytes": 268435456,
+  "compiler_working_set_bytes": 67108864,
+  "bootstrap_generations": 20,
+  "fixed_point_generations": [2, 20],
+  "retained_sh37_gate_count": 62,
+  "canonical_text_constructor": "text",
+  "maximum_text_parts": 256,
+  "maximum_text_result_bytes": 1048576,
+  "text_float_contract": "system.text.format_f64 display; round-trip numeric APIs are separate",
+  "script_facade": "system.script",
+  "native_script_arguments": ["build", "--script"],
+  "new_groups": [
+    {"name": "sh38-scripting", "script": "verify_sh38_scripting.py", "arguments": [], "coverage": ["text-parts", "primitive-formatting", "left-to-right-once", "prelude-lookup", "core-import", "native-script", "diagnostics", "compile-no-effects", "failure-cleanup", "input-limits", "persistent-no-replay", "file-facades"]},
+    {"name": "sh38-data", "script": "verify_sh38_data.py", "arguments": [], "coverage": ["text-builders", "text-splitting", "collections", "json", "limits-cleanup"]},
+    {"name": "sh38-utilities", "script": "verify_sh38_utilities.py", "arguments": [], "coverage": ["numeric-roundtrip", "hex-base64", "sha256", "clocks-deadlines", "time-deadlines", "encoding-checksums", "time-sleep", "random", "limits-cleanup"]},
+    {"name": "sh38-filesystem", "script": "verify_sh38_files.py", "arguments": [], "coverage": ["filesystem-copy", "temporary-files", "limits-cleanup"]},
+    {"name": "sh38-tasks", "script": "verify_sh38_tasks.py", "arguments": [], "coverage": ["process-streams", "pipelines", "timeouts-cancellation", "limits-cleanup"]},
+    {"name": "sh38-network", "script": "verify_sh38_network.py", "arguments": [], "coverage": ["https-validation", "redirect-policy", "download-publication", "timeouts-cancellation", "http1-server", "async-ownership", "backpressure", "shutdown", "active-2000-connections"]},
+    {"name": "sh38-documents", "script": "verify_sh38_documents.py", "arguments": [], "coverage": ["text-document", "json-document", "revisions", "unicode-ranges", "transactions", "undo", "notifications", "conflicts", "watch-cancellation"]},
+    {"name": "sh38-binary", "script": "verify_sh38_binary.py", "arguments": [], "coverage": ["byte-endian", "pe-headers", "coff-sections", "imports-exports", "malformed-ranges", "inert-inspection", "supervised-launch"]},
+    {"name": "sh38-programs-native", "script": "verify_sh38_programs.py", "arguments": [], "coverage": ["seven-programs", "native-script", "success-failure", "paths-files"]},
+    {"name": "sh38-programs-script", "script": "verify_sh38_programs.py", "arguments": ["--script"], "coverage": ["seven-programs", "script", "success-failure", "paths-files"]}
+  ],
+  "acceptance_programs": [
+    "SH38_INPUT_FILE",
+    "SH38_DATA_REPORT",
+    "SH38_DOWNLOADER",
+    "SH38_TASK_PIPELINE",
+    "SH38_LIVE_DOCUMENT",
+    "SH38_HTTP_SERVICE",
+    "SH38_BINARY_TOOL"
+  ],
+  "network_load_profile": "fixtures/network-load-profile.json",
+  "out_of_scope": ["GUI polish", "new target", "general async syntax", "public callbacks or closures", "rich Office engines", "arbitrary machine-code execution", "HTTP/2", "WebSockets", "server-side TLS"]
+}

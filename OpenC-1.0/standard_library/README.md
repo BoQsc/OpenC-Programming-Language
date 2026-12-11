@@ -1,9 +1,15 @@
 # OpenC standard library
 
-The six `system.*` modules below are authored in OpenC `.p` source. Their public
-surface currently contains **75 exported function declarations**, counting
+The six baseline `system.*` modules below are authored in OpenC `.p` source. Their public
+surface contains **75 exported function declarations**, counting
 `print` overloads separately, three resources (`File`, `Bytes`, `Directory`),
 one metadata struct (`DirectoryEntry`) and eleven public fields.
+
+SH-38 adds scripting, data/JSON, numeric, utility, live process, HTTP/network,
+document and binary modules. Use the generated
+[complete SH-38 API reference](../docs/sh38/generated/API_REFERENCE.md) for
+their source-bound signatures, fields, ownership and finite limits. Counts
+above describe the retained baseline only, not the enlarged library.
 
 Start with the [language and API reference](../docs/REFERENCE.md) and
 [capabilities and limits](../docs/CAPABILITIES.md). The

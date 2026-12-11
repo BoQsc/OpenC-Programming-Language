@@ -199,7 +199,7 @@ unsafe DBuffer native_build_coff_object_prepared(
     relocation_count = text_relocations + (function_count + 1) * 3;
     DBuffer text_data = d_buffer_create(code_size + 16);
     DBuffer rdata = d_buffer_create(constant_size + 4);
-    DBuffer data = d_buffer_create(128);
+    DBuffer data = d_buffer_create(512);
     DBuffer pdata = d_buffer_create((function_count + 1) * 12 + 4);
     DBuffer xdata = d_buffer_create(unwind_size + 4);
     bool text_relocation_overflow = text_relocations > 65535;
@@ -293,10 +293,10 @@ unsafe DBuffer native_build_coff_object_prepared(
                 target_symbol = 2;
                 addend = target - cast(usize, 3221225472);
                 // The restricted module link shares the one canonical
-                // 128-byte zero-initialized OpenC runtime data area. Reject
+                // Zero-initialized OpenC runtime data area. Reject
                 // pointers outside it rather than inventing module-local
                 // writable globals.
-                if module_set && addend >= 128 { objects.ok = false; }
+                if addend >= 512 { objects.ok = false; }
             } else if target >= cast(usize, 2147483648) {
                 target_symbol = 1;
                 addend = read_usize(
@@ -355,7 +355,7 @@ unsafe DBuffer native_build_coff_object_prepared(
     }
     pe32_pad_to(text_data, code_size);
     pe32_pad_to(rdata, constant_size);
-    pe32_pad_to(data, 128);
+    pe32_pad_to(data, 512);
     pe32_pad_to(xdata, unwind_size);
     usize headers_size = 220;
     usize text_raw = headers_size;

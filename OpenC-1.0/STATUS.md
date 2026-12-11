@@ -1,13 +1,17 @@
 # OpenC canonical mainline status
 
-## Current development: SH-37
+## Current development: SH-38
 
-`1.4.0-dev.SH37` develops Windows x64 language/compiler/library foundations,
-not GUI polish. See the [complete qualification contract](docs/SH37_QUALIFICATION.md)
-and [three maintained everyday programs](programs/README.md#sh-37-everyday-programs).
-Completion requires the recorded same-binary matrix, strict pinned bootstrap,
-native fixed point and complete executable under 12 MiB. No new release or
-GUI-transition qualification follows from these changes.
+`1.4.0-dev.SH38` develops friendly typed scripting and automation on Windows
+x64, not GUI polish. See the [complete qualification contract](docs/SH38_QUALIFICATION.md),
+[proposal](proposals/0002-friendly-scripting/proposal.md) and
+[seven maintained programs](docs/sh38/SCRIPTING.md#maintained-complete-programs).
+The implementation is integrated; a library or component pass is not its
+qualification certificate. Completion requires the recorded same-binary
+matrix, strict pinned bootstrap, native fixed point, independent live network
+load and complete executable under 12 MiB. No release or GUI-transition
+qualification follows from these changes. The retained SH-37 qualification is
+bound to its recorded source and binary, not inherited by this working tree.
 
 ## Historical published qualification
 

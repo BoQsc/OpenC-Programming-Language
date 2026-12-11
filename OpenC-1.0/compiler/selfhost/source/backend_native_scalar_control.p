@@ -43,7 +43,8 @@ unsafe void native_branch(
 unsafe usize native_scope_ordinal(ref IrContext context, usize instruction) {
     usize ordinal = 0; usize index = 0;
     while index < instruction {
-        if read_record_field(context.instruction_data, index, 2) == ir_op_scope_register() {
+        if read_record_field(context.instruction_data, index, 2) == ir_op_scope_register() &&
+            read_record_field(context.instruction_detail, index, 0) != 8 {
             ordinal = ordinal + 1;
         }
         index = index + 1;
@@ -123,7 +124,8 @@ unsafe void native_scope_cleanup(ref IrContext context, ref NativeFunction funct
     usize index = before_instruction;
     while index != 0 {
         index = index - 1;
-        if read_record_field(context.instruction_data, index, 2) == ir_op_scope_register() {
+        if read_record_field(context.instruction_data, index, 2) == ir_op_scope_register() &&
+            read_record_field(context.instruction_detail, index, 0) != 8 {
             usize ordinal = native_scope_ordinal(context, index);
             x64_mov_r64_memory(function.code, 0, 4, 1024 + ordinal * 8);
             x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
@@ -134,6 +136,33 @@ unsafe void native_scope_cleanup(ref IrContext context, ref NativeFunction funct
             native_skip_end(function.code, inactive);
         }
     }
+}
+
+unsafe bool native_scope_transition(ref IrContext context, ref NativeFunction function, usize instruction) {
+    if read_record_field(context.instruction_detail, instruction, 0) != 8 { return false; }
+    usize block = read_record_field(context.instruction_detail, instruction, 1);
+    if block >= context.syntax.length { function.code.ok = false; return true; }
+    usize start = read_record_field(context.syntax_data, block, 1);
+    usize length = read_record_field(context.syntax_data, block, 2);
+    usize index = context.instructions.length;
+    while index != 0 {
+        index = index - 1;
+        if read_record_field(context.instruction_data, index, 2) == ir_op_scope_register() &&
+            read_record_field(context.instruction_detail, index, 0) != 8 {
+            usize position = resolution_span_start(read_record_field(context.instruction_data, index, 4));
+            if position >= start && position - start < length {
+                usize ordinal = native_scope_ordinal(context, index);
+                x64_mov_r64_memory(function.code, 0, 4, 1024 + ordinal * 8);
+                x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
+                x64_emit_u8(function.code, 192); usize inactive = native_skip(function.code, 4);
+                x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
+                x64_mov_memory_r64(function.code, 4, 1024 + ordinal * 8, 0);
+                native_scope_call(context, function, index);
+                native_skip_end(function.code, inactive);
+            }
+        }
+    }
+    return true;
 }
 
 unsafe void native_checked_require(
@@ -155,6 +184,7 @@ unsafe void native_checked_cleanup_pad(
 ) {
     usize landing = function.code.bytes.length;
     native_scope_cleanup(context, function, context.instructions.length);
+    sh38_native_trace_cleanup(function);
     // Abandon this failed invocation and continue at its caller's cleanup
     // pad. No normal return, result store, or post-failure statement executes.
     x64_mov_r64_memory(function.code, 10, 4, function.frame_size);

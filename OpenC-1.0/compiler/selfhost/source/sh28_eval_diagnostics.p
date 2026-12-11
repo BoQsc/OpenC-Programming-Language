@@ -55,6 +55,11 @@ unsafe void sh28_eval_diagnostic_position(ref Sh28Session session, ref IrContext
         if loaded.ok { source = imported; }
     }
     SourcePosition position = position_at(source,start);
+    if source_record == 0 && mapped && text.byte_length(session.module_source_path) != 0 {
+        d_put(session.diagnostic, "\n"); d_put(session.diagnostic, session.module_source_path);
+        d_put(session.diagnostic, ":"); d_put_usize(session.diagnostic, position.line);
+        d_put(session.diagnostic, ":"); d_put_usize(session.diagnostic, position.column); d_put(session.diagnostic, ":");
+    }
     d_put(session.diagnostic," source="); d_put_usize(session.diagnostic,source_record);
     if source_record == 0 {
         if mapped { d_put(session.diagnostic," cell=true"); } else { d_put(session.diagnostic," generated=true"); }
@@ -66,6 +71,7 @@ unsafe void sh28_eval_diagnostic_position(ref Sh28Session session, ref IrContext
     if source_record != 0 {
         d_put(session.diagnostic," path="); d_put(session.diagnostic,project_source_record_path(context.project_source,context.project_root,context.source_data,source_record));
     }
+    sh38_diagnostic_excerpt(session.diagnostic, source, start, length);
 }
 
 // Append shared flow rule IDs and byte spans before the flow arena is freed.
@@ -97,9 +103,18 @@ unsafe void sh28_eval_acceptance_records(ref Sh28Session session, ref IrContext 
         text reason = text.from_utf8(resolution_pointer_decode(read_usize(records.data,at+40)),read_usize(records.data,at+48));
         if category == "flow-warning" {
             d_put(session.diagnostic,"\nwarning[");d_put(session.diagnostic,reason);d_put(session.diagnostic,"]");
+        } else if reason == "unknown_function" {
+            d_put(session.diagnostic, "\nerror[OPENC-NAME-UNKNOWN-001]: ");
+            d_put(session.diagnostic, acceptance_reason_message(reason));
+            text origin;
+            status loaded = project_read_source_record(context.project_source, context.project_root, context.source_data, source, out origin);
+            if loaded.ok { d_put(session.diagnostic, ": '"); d_put(session.diagnostic, project_slice(origin, start, length)); d_put(session.diagnostic, "'"); }
+            d_put(session.diagnostic, " ("); d_put(session.diagnostic, category);
+            d_put(session.diagnostic, "/"); d_put(session.diagnostic, reason); d_put(session.diagnostic, ")");
         } else {
             d_put(session.diagnostic,"\nerror[SH28-ACCEPTANCE]: category=");d_put(session.diagnostic,category);
             d_put(session.diagnostic," reason=");d_put(session.diagnostic,reason);
+            d_put(session.diagnostic, "\nhelp: "); d_put(session.diagnostic, acceptance_reason_message(reason));
         }
         sh28_eval_diagnostic_position(session,context,source,start,length);
         at = at + 56;

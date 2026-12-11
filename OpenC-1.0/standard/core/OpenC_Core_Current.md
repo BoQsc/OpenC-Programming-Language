@@ -478,6 +478,10 @@ A source declaration shall not introduce a local, parameter, field, function, ty
 
 A declared module name may contain a predeclared type word as one segment. In a qualified name followed by `.`, parser context treats that segment as module qualification. An unqualified predeclared type word remains a type spelling and is never an ordinary value binding. Other reserved words are not module segments.
 
+The predeclared `text` spelling followed by a call suffix denotes the explicit
+construction expression defined by `OPENC-TEXT-CONVERT-001`. This is a use of
+the type word, not a rebindable function or an ordinary value binding.
+
 
 ### OPENC-LEX-MAXIMAL-001 — Tokenization uses deterministic maximal munch
 
@@ -895,6 +899,14 @@ Function arguments and binary operands are evaluated from left to right. Each op
 ### OPENC-CALL-COUNT-001 — Argument count matches
 
 A call shall supply the required number of arguments.
+
+Ordinary function declarations retain their declared parameter count. A
+standard component may explicitly designate a closed typed construction
+family with published arity and part-type rules, as the Hosted script facade
+does. Such a family is bound to the selected standard declaration and contract,
+not an unresolved spelling or an arbitrary replacement module. This does not
+introduce user-defined variadic parameter syntax or implicit conversions in
+ordinary calls.
 
 ### OPENC-CALL-TYPE-001 — Argument types match parameter modes
 
@@ -1480,6 +1492,30 @@ For `text value`, `value.length` has type `usize` and reports the number of Unic
 ### OPENC-TEXT-CONVERT-001 — Text and bytes cross only through explicit encoding operations
 
 There is no implicit conversion between `text`, `byte`, `byte[N]`, or byte slices. Encoding and decoding are library operations that name an encoding and define invalid-input behavior.
+
+`text(expression, ...)` explicitly constructs one immutable text value. It
+accepts zero through 256 text, boolean or primitive numeric parts, including
+`byte` as a numeric value. Evaluate every part exactly once, left to right,
+before publication. Copy text parts without normalization or inserted
+separators; format integers as exact base-ten digits and booleans as `true`
+or `false`. Floating parts use the locale-independent display policy of the
+Hosted `system.text.format_f64` contract: at most seventeen significant digits,
+an exponent when needed, preserved negative zero, and `nan`, `inf`, `-inf`.
+This display policy is not a correctly rounded round-trip serialization claim.
+
+Zero parts produce empty text. The complete result is limited to 1 MiB of
+UTF-8; exceeding the declared part or result limits is diagnosed or raises
+structured checked failure without publishing a partial value. A primitive
+`byte` part formats its numeric value; this is not byte-sequence decoding.
+Arrays, slices, aggregates, resources, raw pointers and arbitrary user-defined
+stringification are not accepted. The result does not borrow mutable input or
+temporary formatting storage. This word-shaped construction uses the existing
+call-suffix expression shape; commas remain argument separators elsewhere.
+
+Construction does not add text `+`, implicit numeric/text assignment, ordinary
+call coercion, or automatic encoding conversion. It is available in Core code
+without an explicit library import; an implementation must supply the
+formatting provider rather than requiring a source-visible helper declaration.
 
 ### OPENC-SLICE-RANGE-EMPTY-001 — Empty ranges are valid
 

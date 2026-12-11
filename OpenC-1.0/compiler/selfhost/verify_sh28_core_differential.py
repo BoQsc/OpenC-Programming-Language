@@ -29,6 +29,15 @@ DATA = ROOT / "tests/sh28_core_differential"
 MAIN = re.compile(rb"\b(i32|void)\s+main\s*\(\s*\)\s*\{")
 DIAGNOSTIC = re.compile(rb"(?m)^error\[((?:SH28|OPENC)-[A-Z0-9-]+)\][^\r\n]*(?:\r?\n)?")
 WARNING = re.compile(rb"(?m)^warning\[(OPENC-[A-Z0-9-]+)\][^\r\n]*(?:\r?\n)?")
+SOURCE_EXCERPT = rb"  \| [^\r\n]*\r?\n  \| [ \t]*\^~*(?: phase=\d+)?(?:\r?\n|$)"
+SOURCE_POSITION = rb" byte=\d+ length=\d+ line=\d+ column=\d+"
+CELL_LOCATION = rb"[^\r\n]+:\d+:\d+: source=0 cell=true" + SOURCE_POSITION + rb"(?:\r?\n|$)"
+HELP_LOCATION = (rb"help: [^\r\n]* source=\d+(?: (?:cell|generated)=true)?" + SOURCE_POSITION +
+                 rb"(?: path=[^\r\n]+)?(?:\r?\n|$)|help: [^\r\n]*\r?\n" + CELL_LOCATION)
+CALL_LOCATION = (rb"called from source=\d+(?: (?:cell|generated)=true)?" + SOURCE_POSITION +
+                 rb"(?: path=[^\r\n]+)?(?:\r?\n|$)|called from\r?\n" + CELL_LOCATION)
+DIAGNOSTIC_HEADER = re.compile(rb"(?m)^(?:error\[(?:SH28|OPENC)-[A-Z0-9-]+\]|warning\[OPENC-[A-Z0-9-]+\])[^\r\n]*(?:\r?\n|$)")
+HEADER_LOCATION = re.compile(rb"\bsource=\d+(?: (?:cell|generated)=true)?" + SOURCE_POSITION)
 BUILD_ERRORS = (b"ACCEPTANCE_ERROR", b"SEMANTIC_ERROR", b"OPENC-BACKEND-SYNTAX", b"PARSE_ERROR", b"LEX_ERROR", b"ERROR ")
 DIAGNOSTIC_PHASES = {item["rule"]: item["phase"] for item in json.loads(
     (ROOT / "standard/core/metadata/OpenC_Core_Diagnostic_Catalog.json").read_text())["rules"]}
@@ -279,10 +288,23 @@ def locate_native_diagnostics(records, project_record, native_source, original_s
 def script_diagnostics(record):
     found = []
     phases = {1: "name", 2: "type", 3: "flow", 4: "ownership", 5: "borrow", 6: "unsafe"}
-    for match in DIAGNOSTIC.finditer(unraw(record, "stderr")):
+    wire = unraw(record, "stderr")
+    for match in DIAGNOSTIC.finditer(wire):
         rule = match[1].decode()
         parser_observation = rule == "SH28-MODULE-SYNTAX"
         details = match[0].decode("utf-8", "replace")
+        after = match.end()
+        help_location = re.compile(HELP_LOCATION).match(wire, after)
+        if help_location and rule == "SH28-ACCEPTANCE":
+            location = re.search(rb"source=\d+(?: (?:cell|generated)=true)?" + SOURCE_POSITION + rb"(?: path=[^\r\n]+)?", help_location[0])
+            if location:
+                details += " " + location[0].decode("utf-8", "replace")
+            after = help_location.end()
+        excerpt = re.compile(SOURCE_EXCERPT).match(wire, after)
+        if excerpt and not re.search(r"\bphase=\d+", details):
+            phase = re.search(rb"\^~* phase=(\d+)(?:\r?\n)?$", excerpt[0])
+            if phase:
+                details += " phase=" + phase[1].decode()
         if rule == "SH28-MODULE-SYNTAX":
             module_rule = re.search(r"\brule=(OPENC-[A-Z0-9-]+)", details)
             if not module_rule:
@@ -303,7 +325,15 @@ def script_diagnostics(record):
             else:
                 continue
         elif rule.startswith("OPENC-"):
-            item = {"rule": rule}
+            header = match[0].decode("utf-8", "replace").rstrip("\r\n")
+            position = re.search(r" source=\d+(?: (?:cell|generated)=true)? byte=", header)
+            carrier_text = header[:position.start()] if position else header
+            carrier = re.search(r" \(([A-Za-z][A-Za-z0-9_-]*)/([A-Za-z][A-Za-z0-9_-]*)\)$", carrier_text)
+            if rule == "OPENC-NAME-UNKNOWN-001" and carrier:
+                item = dict(kind="acceptance", category=carrier[1], reason=carrier[2],
+                            public_rule=rule, explicit_carrier=carrier[1] + "/" + carrier[2])
+            else:
+                item = {"rule": rule}
         else:
             continue
         item.update({key: int(value) for key, value in re.findall(
@@ -338,12 +368,67 @@ def apply_parser_phase_evidence(records, parser_records):
                 item["phase_basis"] = evidence["phase_basis"]
 
 
+def valid_warning_location(details):
+    location = re.search(rb"\bsource=([^\r\n]+?) byte=(\d+) length=(\d+)(?= |[\r\n]|$)", details)
+    if not location or not location[1].strip():
+        return False
+    try:
+        location[1].decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    start, length = int(location[2]), int(location[3])
+    if start + length > 18446744073709551615:
+        return False
+    remaining = details[location.end():]
+    if remaining.startswith((b" line=", b" column=")):
+        coordinates = re.match(rb" line=([1-9]\d*) column=([1-9]\d*)(?= |[\r\n]|$)", remaining)
+        if not coordinates:
+            return False
+    return True
+
+
 def program_stderr(data):
-    data = DIAGNOSTIC.sub(b"", data)
-    # The VM's diagnostic-buffer warning protocol prefixes its first record
-    # with a newline. Consume that framing only immediately before a warning.
-    data = re.sub(rb"\A\r?\n(?=warning\[OPENC-)", b"", data)
-    return WARNING.sub(b"", data)
+    result = []
+    cursor = 0
+    for header in DIAGNOSTIC_HEADER.finditer(data):
+        if header.start() < cursor:
+            continue
+        after = header.end()
+        located = HEADER_LOCATION.search(header[0]) is not None
+        continuation = re.compile(HELP_LOCATION).match(data, after) or re.compile(CELL_LOCATION).match(data, after)
+        if continuation:
+            after = continuation.end()
+            located = True
+        warning = header[0].startswith(b"warning[")
+        if warning:
+            located = valid_warning_location(header[0]) or bool(continuation and valid_warning_location(continuation[0]))
+            if not located:
+                continue
+        prefix = data[cursor:header.start()]
+        if warning and cursor == 0 and prefix in (b"\n", b"\r\n"):
+            prefix = b""
+        result.append(prefix)
+        cursor = after
+        if located:
+            excerpt = re.compile(SOURCE_EXCERPT).match(data, cursor)
+            if excerpt:
+                cursor = excerpt.end()
+        while True:
+            call = re.compile(CALL_LOCATION).match(data, cursor)
+            if not call:
+                break
+            cursor = call.end()
+            excerpt = re.compile(SOURCE_EXCERPT).match(data, cursor)
+            if excerpt:
+                cursor = excerpt.end()
+    result.append(data[cursor:])
+    return b"".join(result)
+
+
+def expected_warnings_only(data, allowed):
+    return (DIAGNOSTIC.search(data) is None and
+            all(match[1] in allowed for match in WARNING.finditer(data)) and
+            not program_stderr(data).strip(b"\r\n"))
 
 
 def warning_diagnostics(record, native_source, original_source, script_source):

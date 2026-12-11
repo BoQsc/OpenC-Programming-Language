@@ -56,6 +56,9 @@ unsafe usize acceptance_validate_context(
     ref IrContext context,
     ref BuildTimings timings
 ) {
+    if context.tooling_entry_symbol == 0 {
+        context.tooling_entry_symbol = sh38_script_tooling_entry(context);
+    }
     usize group_started = process.monotonic_milliseconds();
     acceptance_mask_external_declarations(context);
     timings.validation_acceptance_mask_ms =

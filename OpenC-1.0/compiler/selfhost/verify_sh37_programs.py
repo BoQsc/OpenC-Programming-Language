@@ -137,6 +137,9 @@ def verify(executable, output, disk_libraries=False, script_mode=False):
         case('runner-nonzero-child', [runner, '5000', work, child, 'exit', '7'], 7, stdout=b'', stderr=b'')
         case('runner-timeout', [runner, '50', work, child, 'hang'], 4, stdout=b'', stderr=b'Child timed out\n')
         case('runner-output-limit', [runner, '5000', work, child, 'flood'], 5, stdout=b'', stderr=b'Child output limit exceeded\n')
+        for repetition in range(1, 10):
+            case('runner-output-limit-repeat-' + str(repetition), [runner, '5000', work, child, 'flood'], 5,
+                 stdout=b'', stderr=b'Child output limit exceeded\n')
         case('runner-missing-program', [runner, '5000', work, work / 'missing.exe'], 3, stdout=b'')
         case('runner-missing-directory', [runner, '5000', work / 'missing', child], 3, stdout=b'')
         case('runner-invalid-timeout', [runner, '18446744073709551616', work, child], 2, stdout=b'')

@@ -514,6 +514,18 @@
     },
     {
       "source": "docs/REFERENCE.md",
+      "target": "sh38/generated/API_REFERENCE.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "sh38/SCRIPTING.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
+      "target": "SH38_QUALIFICATION.md"
+    },
+    {
+      "source": "docs/REFERENCE.md",
       "target": "../VERIFICATION_STATUS.md"
     },
     {
@@ -810,7 +822,39 @@
     },
     {
       "source": "docs/reference/API_CATALOG.md",
+      "target": "../sh38/README.md"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/json.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
       "target": "../../standard_library/system.file/source/file.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/server.p"
     },
     {
       "source": "docs/reference/API_CATALOG.md",
@@ -822,6 +866,14 @@
     },
     {
       "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.numeric/source/numeric.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
       "target": "../../standard_library/system.path/source/path.p"
     },
     {
@@ -830,7 +882,19 @@
     },
     {
       "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
       "target": "../../standard_library/system.text/source/text.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p"
     },
     {
       "source": "docs/reference/API_CATALOG.md",
@@ -915,6 +979,386 @@
     {
       "source": "docs/reference/API_CATALOG.md",
       "target": "../../standard_library/windows.winrt/source/winrt.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L5"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L23"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L32"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L39"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L47"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L69"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L73"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L77"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L81"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L86"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L300"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L318"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L344"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L345"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L347"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L352"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L367"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L375"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.binary/source/binary.p#L396"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L9"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L17"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L27"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L94"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L103"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L107"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L116"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L120"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L129"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L133"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L145"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L147"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L154"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L190"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L500"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L527"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L536"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L581"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L582"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L584"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L591"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L600"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L613"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L634"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L650"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L657"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L664"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L709"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L710"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L711"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L712"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L771"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L772"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L773"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L774"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L775"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L776"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L777"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L778"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L855"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L865"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L869"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L875"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.data/source/data.p#L881"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L5"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L21"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L53"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L65"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L67"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L69"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L78"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L86"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L110"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L123"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L149"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L150"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L152"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L166"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/document.p#L179"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L5"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L15"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L80"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L94"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L95"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L97"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L102"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L112"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/watch.p#L135"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/json.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/json.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.document/source/json.p#L10"
     },
     {
       "source": "docs/reference/API_CATALOG.md",
@@ -1003,6 +1447,78 @@
     {
       "source": "docs/reference/API_CATALOG.md",
       "target": "../../standard_library/system.file/source/file.p#L229"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L312"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.file/source/file.p#L392"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p#L5"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p#L12"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p#L45"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p#L47"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p#L66"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p#L68"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p#L172"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/http.p#L221"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/server.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/server.p#L5"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/server.p#L12"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/server.p#L21"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/server.p#L23"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/server.p#L105"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.http/source/server.p#L135"
     },
     {
       "source": "docs/reference/API_CATALOG.md",
@@ -1122,6 +1638,62 @@
     },
     {
       "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L3"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L19"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L103"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L114"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L137"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L174"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L183"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L190"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L200"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.net/source/net.p#L211"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.numeric/source/numeric.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.numeric/source/numeric.p#L208"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.numeric/source/numeric.p#L309"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
       "target": "../../standard_library/system.path/source/path.p"
     },
     {
@@ -1174,7 +1746,135 @@
     },
     {
       "source": "docs/reference/API_CATALOG.md",
-      "target": "../../standard_library/system.process/source/process.p#L205"
+      "target": "../../standard_library/system.process/source/process.p#L207"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L10"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L15"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L16"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L18"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L29"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L37"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L45"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L70"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L75"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L82"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L91"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L92"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L93"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L95"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L119"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L133"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.script/source/script.p#L140"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L6"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L234"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L299"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L321"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L342"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L365"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L375"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.task/source/task.p#L381"
     },
     {
       "source": "docs/reference/API_CATALOG.md",
@@ -1255,6 +1955,86 @@
     {
       "source": "docs/reference/API_CATALOG.md",
       "target": "../../standard_library/system.text/source/text.p#L205"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L4"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L5"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L6"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L13"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L14"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L15"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L21"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L23"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L28"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L36"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L41"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L43"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L52"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L57"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L74"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L84"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L108"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L125"
+    },
+    {
+      "source": "docs/reference/API_CATALOG.md",
+      "target": "../../standard_library/system.utility/source/utility.p#L167"
     },
     {
       "source": "docs/reference/API_CATALOG.md",
@@ -1910,6 +2690,14 @@
     },
     {
       "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../sh38/generated/API_REFERENCE.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
+      "target": "../sh38/SCRIPTING.md"
+    },
+    {
+      "source": "docs/reference/TOOL_REFERENCE.md",
       "target": "../../release/PUBLICATION_STATUS.md"
     },
     {
@@ -2021,6 +2809,1386 @@
       "target": "../arguments/README.md"
     },
     {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../REFERENCE.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "generated/API_REFERENCE.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../../programs/SH38_INPUT_FILE/README.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../../programs/SH38_DATA_REPORT/README.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../../programs/SH38_DOWNLOADER/README.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../../programs/SH38_TASK_PIPELINE/README.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../../programs/SH38_LIVE_DOCUMENT/README.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../../programs/SH38_HTTP_SERVICE/README.md"
+    },
+    {
+      "source": "docs/sh38/SCRIPTING.md",
+      "target": "../../programs/SH38_BINARY_TOOL/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../REFERENCE.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../SCRIPTING.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../library_contracts.json"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L5"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L23"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L32"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L39"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L47"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L69"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L73"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L77"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L81"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L86"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L300"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L318"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L344"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L345"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L347"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L352"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L367"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L375"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/source/binary.p#L396"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.binary/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L4"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L9"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L17"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L27"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L94"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L103"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L107"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L116"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L120"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L129"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L133"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L145"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L147"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L154"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L190"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L500"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L527"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L536"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L581"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L582"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L584"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L591"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L600"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L613"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L634"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L650"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L657"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L664"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L709"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L710"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L711"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L712"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L771"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L772"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L773"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L774"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L775"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L776"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L777"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L778"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L855"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L865"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L869"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L875"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/source/data.p#L881"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.data/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L5"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L21"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L53"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L65"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L67"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L69"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L78"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L86"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L110"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L123"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L149"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L150"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L152"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L166"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/document.p#L179"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L5"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L15"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L80"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L94"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L95"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L97"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L102"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L112"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/watch.p#L135"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/json.p#L4"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/source/json.p#L10"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.document/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/http.p#L5"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/http.p#L12"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/http.p#L45"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/http.p#L47"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/http.p#L66"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/http.p#L68"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/http.p#L172"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/http.p#L221"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/server.p#L5"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/server.p#L12"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/server.p#L21"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/server.p#L23"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/server.p#L105"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/source/server.p#L135"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.http/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L3"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L19"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L103"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L114"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L137"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L174"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L183"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L190"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L200"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/source/net.p#L211"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.net/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.numeric/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.numeric/source/numeric.p#L208"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.numeric/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.numeric/source/numeric.p#L309"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.numeric/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L10"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L15"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L16"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L18"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L29"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L37"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L45"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L70"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L75"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L82"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L91"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L92"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L93"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L95"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L119"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L133"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/source/script.p#L140"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.script/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L4"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L6"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L234"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L299"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L321"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L342"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L365"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L375"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/source/task.p#L381"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.task/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L4"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L5"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L6"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L13"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L14"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L15"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L21"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L23"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L28"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L36"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L41"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L43"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L52"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L57"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L74"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L84"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L108"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L125"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/source/utility.p#L167"
+    },
+    {
+      "source": "docs/sh38/generated/API_REFERENCE.md",
+      "target": "../../../standard_library/system.utility/README.md"
+    },
+    {
       "source": "release/PUBLICATION_STATUS.md",
       "target": "../docs/CAPABILITIES.md"
     },
@@ -2033,6 +4201,14 @@
       "target": "../../release/PUBLICATION_STATUS.md"
     },
     {
+      "source": "standard/hosted/OpenC_Hosted_Current.md",
+      "target": "../../docs/sh38/generated/API_REFERENCE.md"
+    },
+    {
+      "source": "standard/hosted/OpenC_Hosted_Current.md",
+      "target": "../../docs/SH38_QUALIFICATION.md"
+    },
+    {
       "source": "standard/native/OpenC_Native_Current.md",
       "target": "../../release/SH15_WINDOWS_X64_ABI_MACHINE_CODE_EVIDENCE.md"
     },
@@ -2043,6 +4219,14 @@
     {
       "source": "standard/native/OpenC_Native_Current.md",
       "target": "../../docs/CAPABILITIES.md"
+    },
+    {
+      "source": "standard/tooling/OpenC_Tooling_Current.md",
+      "target": "../../docs/SH38_QUALIFICATION.md"
+    },
+    {
+      "source": "standard_library/README.md",
+      "target": "../docs/sh38/generated/API_REFERENCE.md"
     },
     {
       "source": "standard_library/README.md",
@@ -3909,6 +6093,30 @@
       "target": "../docs/SH28_QUALIFICATION.md"
     },
     {
+      "source": "standard_library/system.binary/README.md",
+      "target": "../../programs/SH38_BINARY_TOOL/README.md"
+    },
+    {
+      "source": "standard_library/system.binary/README.md",
+      "target": "../../compiler/selfhost/verify_sh38_binary.py"
+    },
+    {
+      "source": "standard_library/system.data/README.md",
+      "target": "source/data.p"
+    },
+    {
+      "source": "standard_library/system.data/README.md",
+      "target": "../../programs/SH38_DATA_REPORT/README.md"
+    },
+    {
+      "source": "standard_library/system.document/README.md",
+      "target": "../../programs/SH38_LIVE_DOCUMENT/README.md"
+    },
+    {
+      "source": "standard_library/system.document/README.md",
+      "target": "../../compiler/selfhost/verify_sh38_documents.py"
+    },
+    {
       "source": "standard_library/system.file/README.md",
       "target": "source/file.p"
     },
@@ -4045,6 +6253,10 @@
       "target": "../../standard/hosted/OpenC_Hosted_Current.md"
     },
     {
+      "source": "standard_library/system.http/README.md",
+      "target": "imports.json"
+    },
+    {
       "source": "standard_library/system.io/README.md",
       "target": "source/io.p"
     },
@@ -4267,6 +6479,10 @@
     {
       "source": "standard_library/system.memory/README.md",
       "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.net/README.md",
+      "target": "../system.http/README.md"
     },
     {
       "source": "standard_library/system.path/README.md",
@@ -4387,6 +6603,18 @@
     {
       "source": "standard_library/system.process/README.md",
       "target": "../../standard/hosted/OpenC_Hosted_Current.md"
+    },
+    {
+      "source": "standard_library/system.script/README.md",
+      "target": "../../docs/REFERENCE.md"
+    },
+    {
+      "source": "standard_library/system.script/README.md",
+      "target": "../../docs/sh38/README.md"
+    },
+    {
+      "source": "standard_library/system.script/README.md",
+      "target": "../../docs/sh38/SCRIPTING.md"
     },
     {
       "source": "standard_library/system.text/README.md",

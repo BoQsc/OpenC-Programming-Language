@@ -151,7 +151,7 @@ unsafe bool sh28_compile_source(ref Sh28Session session) {
     errors = errors + name_errors;
     ir_initialize_local_values(context);
     if errors != 0 {
-        session.context = context; sh28_error(session, "error[SH28-CHECK]: shared type/ownership checks rejected cell");
+        session.context = context; sh28_error(session, "error[SH28-CHECK]: source contains errors; no user code was executed");
         d_put(session.diagnostic, " (acceptance="); d_put_usize(session.diagnostic, acceptance_errors);
         d_put(session.diagnostic, ", flow="); d_put_usize(session.diagnostic, flow_errors.length);
         if first_flow_rule != 0 { d_put(session.diagnostic, " "); d_put(session.diagnostic, flow_rule_text(first_flow_rule)); }
@@ -173,6 +173,10 @@ unsafe bool sh28_compile_source(ref Sh28Session session) {
     if owner == 0 { sh28_error(session, "error[SH28-ENTRY]: missing script entry"); return false; }
     ir_lower_function(context, node, owner - 1);
     sh28_compact_semantics(context);
+    session.context = context;
+    if !sh38_preflight(session, context) {
+        context.acceptance_diagnostic_sink = null; session.context = context; return false;
+    }
     context.acceptance_diagnostic_sink = null;
     session.context = context;
     return context.types.capacity != 0;

@@ -21,6 +21,8 @@ Original Hosted functions (11)
 
 SH-37 adds seven functions, the Directory owner and DirectoryEntry metadata.
 Their complete source-derived contracts are in the SH-37 section below.
+SH-38 adds checked temporary and streaming copy; their authored contracts
+are in docs/sh37/library_contracts.json alongside the existing module APIs.
 
 Signatures below are the current source export declarations. Import with
 import system.file; and call through file.….
@@ -595,11 +597,152 @@ io.print(input.open); io.println(""); // true
 
 Module source (source/file.p) · Hosted contract [[hosted]]
 
+Exclusive temporary files and bounded copies
+
+
+export status temporary(text directory, out File result, out text path);
+export status copy(text source, text destination, bool replace, usize byte_limit);
+
+
+temporary creates and opens a new readable/writable file in an existing
+directory. It uses CREATE_NEW, never a check-then-create or reopen sequence,
+and retries at most 32 colliding names. The .openc-temp- name contains a
+process ID, tick value and attempt number; it is unique on acquisition, not a
+secret or cryptographically random token. While the owner is open, Windows
+sharing is disabled. Success publishes one File owner and independent UTF-8
+path text. Close the owner exactly once with file.close; closing does not
+remove the file. Check file.flush before closing when write completion matters,
+then explicitly file.remove(path) when the file is no longer needed.
+
+
+File output; text path;
+status created = file.temporary(".", out output, out path);
+if !created.ok { return 1; }
+status written = file.write_all(output, "temporary contents");
+status completed = file.flush(output);
+file.close(output);
+status removed = file.remove(path);
+if !written.ok || !completed.ok || !removed.ok { return 1; }
+
+
+copy streams bytes through one 32 KiB data buffer into a new exclusive
+.openc-copy- staging file beside the destination. It handles partial writes,
+checks flush and close, then publishes with a same-directory atomic rename.
+replace == false never overwrites an existing destination; it relies on the
+rename operation, not a prior existence check. replace == true permits
+replacement. Before creating a stage, it opens any existing destination for
+attributes and compares its volume serial and file index with the source.
+The same file, including an existing hard-link alias, is rejected with status 2.
+Only missing-destination errors permit the copy to continue; other destination
+open or identity-query errors fail. The source remains open without write/delete
+sharing through publication. This copies contents, not source metadata.
+
+The limit counts bytes, not characters: an empty source succeeds with limit 0;
+a source exceeding the limit fails without publishing the staged content.
+There is no whole-file allocation, shell, external copy program or cross-volume
+fallback. Ordinary failure paths close handles and remove the unpublished
+stage; cleanup cannot promise deletion if the OS subsequently denies it.
+Process termination, power loss and hostile concurrent directory changes are
+not rollback or durability guarantees. The identity check is an observation,
+not a lock against another process replacing the destination afterward; callers
+must enforce their own concurrent-replacement policy.
+
+
+status copied = file.copy("input.bin", "output.bin", false, 1048576);
+if !copied.ok { return 1; }
+
+
+Both functions return status 0 on success. Status 2 rejects invalid/bounded
+paths or a copy exceeding byte_limit; allocation and encoding failures
+propagate their own statuses. OS errors use 1000 + Windows error, with 1001
+as the bounded fallback. Exhausting temporary-name retries reports a collision
+failure. Failed temporary acquisition publishes neither output; callers must
+check .ok before reading either one.
+
+Paths use UTF-8 converted strictly to terminated UTF-16. Empty paths, embedded
+NUL, wildcard/invalid filename characters, drive-relative paths and alternate
+data-stream colons are rejected. Each input and generated path is limited to
+16,000 UTF-8 bytes; Windows may impose a lower effective limit. The directory
+and destination parent must already exist. Native and script modes access the
+real Windows filesystem, with relative paths resolved against the process
+working directory and ordinary reparse-point resolution. These APIs are not a
+sandbox or a canonical-path security check. Script reset does not undo external
+filesystem effects. Execution qualification is recorded separately from these
+source contracts.
+
 
 SH-37 public APIs
 
 Generated from docs/sh37/library_contracts.json. These contracts describe
 source behavior; execution qualification is recorded separately.
+
+[anchor:system.file.temporary]
+
+system.file.temporary
+
+
+export status temporary(text directory, out File result, out text path);
+
+
+Parameters
+
+directory names an existing directory. result and path must be uninitialized outputs. Input and generated paths are each bounded to 16,000 UTF-8 bytes; empty/NUL/wildcard/invalid-character paths, drive-relative paths and alternate-stream colons are rejected.
+
+Results and failures
+
+Status 0 atomically creates a new readable/writable file with CREATE_NEW and publishes both outputs. At most 32 colliding names are tried; there is no existence check or reopen. Status 2 rejects path bounds/syntax. OS errors use 1000 + Windows error with 1001 bounded fallback; allocation/encoding failures propagate. Failure publishes no owner or path. The directory is not created.
+
+Ownership and encoding
+
+Success transfers one File owner requiring close exactly once; close does not delete the file. Check flush before close for write completion, then remove the path explicitly when finished. Windows sharing is disabled while open. The independent UTF-8 path contains process/tick/attempt components, not a cryptographically secret name; strict UTF-16 conversion storage is released internally.
+
+Target and execution modes
+
+Windows x64 native and script modes share source acquisition and ordinary File operations. Relative directories use the process working directory, reparse points follow Windows resolution, and session limits still apply. This is not a sandbox or crash rollback guarantee; script reset does not undo file creation.
+
+Example
+
+
+File output; text path;
+status created = file.temporary(".", out output, out path);
+if !created.ok { return 1; }
+status written = file.write_all(output, "temporary contents");
+status completed = file.flush(output);
+file.close(output);
+status removed = file.remove(path);
+if !written.ok || !completed.ok || !removed.ok { return 1; }
+
+
+[anchor:system.file.copy]
+
+system.file.copy
+
+
+export status copy(text source, text destination, bool replace, usize byte_limit);
+
+
+Parameters
+
+source names an existing readable file, destination names the output in an existing parent directory, replace permits atomic replacement, and byte_limit bounds source content bytes. Input/generated paths are bounded to 16,000 UTF-8 bytes with the same syntax restrictions as temporary.
+
+Results and failures
+
+Status 0 publishes the copied contents through an exclusive sibling stage, checked flush/close and atomic rename. With replace false an existing destination is never overwritten. Status 2 rejects path syntax/bounds, content beyond byte_limit, or an existing destination with the same volume serial and file index as the source, including hard-link aliases; limit 0 accepts only an empty source. Identity is checked before staging. Missing-destination errors 2/3 permit continuation; other destination-open or identity-query errors fail. OS errors use 1000 + Windows error with 1001 bounded fallback, and allocation/encoding failures propagate. The source remains open without write/delete sharing. Pre-publication failure leaves the destination unmodified by this operation.
+
+Ownership and encoding
+
+Borrows paths and publishes no owner. Uses one 32 KiB data buffer and 104 bytes of aligned identity metadata, handles partial writes and closes internal handles on ordinary failure/success. Unpublished stages are deleted on cleanup unless Windows denies deletion. UTF-8 paths are strictly converted to UTF-16; bytes are copied without decoding or source-metadata preservation. No whole-file allocation, shell or external runtime is used.
+
+Target and execution modes
+
+Windows x64 native and script modes perform real filesystem I/O. Relative paths use the process working directory and reparse points follow Windows resolution. Identity observation does not lock the destination against subsequent replacement by another process; callers must enforce their concurrent-replacement policy. The sibling stage avoids cross-volume publication; there is no cross-volume fallback, security sandbox, crash rollback or power-loss durability guarantee. Session resource limits remain unchanged.
+
+Example
+
+
+status copied = file.copy("input.bin", "output.bin", false, 1048576);
+if !copied.ok { return 1; }
+
 
 [anchor:system.file.Directory]
 

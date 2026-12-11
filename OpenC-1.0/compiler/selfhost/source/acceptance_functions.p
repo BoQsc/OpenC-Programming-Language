@@ -31,7 +31,8 @@ unsafe usize acceptance_validate_function(
     );
     // Script top-level execution is not a callable safe wrapper. Its explicit
     // unsafe regions still pass through the ordinary lexical flow checks.
-    bool tooling_entry = context.tooling_entry_symbol == function_symbol + 1 && context.source_record == 0;
+    bool tooling_entry = context.tooling_entry_symbol == function_symbol + 1 &&
+        read_record_field(context.symbol_data, function_symbol, 1) == context.source_record;
     if !function_unsafe && !tooling_entry && !acceptance_function_has_guard(
         context, function_node
     ) && acceptance_function_calls_unsafe(context, function_node) {

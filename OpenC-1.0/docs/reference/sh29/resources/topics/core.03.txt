@@ -19,6 +19,10 @@ A source declaration shall not introduce a local, parameter, field, function, ty
 
 A declared module name may contain a predeclared type word as one segment. In a qualified name followed by ., parser context treats that segment as module qualification. An unqualified predeclared type word remains a type spelling and is never an ordinary value binding. Other reserved words are not module segments.
 
+The predeclared text spelling followed by a call suffix denotes the explicit
+construction expression defined by OPENC-TEXT-CONVERT-001. This is a use of
+the type word, not a rebindable function or an ordinary value binding.
+
 
 [anchor:OPENC-LEX-MAXIMAL-001]
 ### OPENC-LEX-MAXIMAL-001 — Tokenization uses deterministic maximal munch

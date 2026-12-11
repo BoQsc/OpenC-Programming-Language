@@ -266,7 +266,11 @@ unsafe void sh28_format_float(ref DBuffer output, f64 value) {
     if value > 1.7976931348623157e308 { d_put(output, "inf"); return; }
     if value < -1.7976931348623157e308 { d_put(output, "-inf"); return; }
     if value < 0.0 { d_put(output, "-"); value = -value; }
-    if value == 0.0 { d_put(output, "0.0"); return; }
+    if value == 0.0 {
+        u64 bits = reinterpret(u64, value);
+        if bits >> 63 != 0 { d_put(output, "-0.0"); } else { d_put(output, "0.0"); }
+        return;
+    }
     i64 exponent = 0;
     while value >= 10.0 { value = value / 10.0; exponent = exponent + 1; }
     while value < 1.0 { value = value * 10.0; exponent = exponent - 1; }

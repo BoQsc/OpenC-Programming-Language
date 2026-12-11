@@ -1,6 +1,6 @@
 """Rebuild SH-28 from the tracked seed through a minimal, pinned SH-27 bridge.
 
-All 230 bridge units come from the pinned SH-27 commit. Three pinned units receive
+All 230 bridge units come from the pinned SH-27 commit. Four pinned units receive
 explicit, count-asserted compaction/owner-arena/worker/cache-bound edits. No
 current IrContext fields, cleanup migration or SH-28 hooks enter the bridge.
 An explicitly non-product compiler-core stage then builds current compiler code
@@ -30,6 +30,7 @@ PINNED_PATCH_INPUTS = {
     "source/backend_emit.p": "dd1141957fe08b3fadb1ec0aad1ab882a69e481a030ac359590038fc1d9f803f",
     "source/backend_buffer.p": "a778c65c8a6dd842a89dc29628364cfce107593995aae64714f50a6d9479fc2d",
     "source/backend_native_image.p": "43ec8a9f80fb217b196414e3b1198851855ca931207aa5a8f135867473e3945b",
+    "source/backend_native_scalar_address.p": "70921e44890a5a4d8035629100fe265a2c90a10d4b7d0e0d5c097ede288a29bc",
 }
 MIB = 1024 * 1024
 
@@ -37,6 +38,35 @@ MIB = 1024 * 1024
 # backend sources. Future current-context fields and helper migrations cannot
 # silently leak into the old bridge. Every replacement has one expected match.
 TRANSITION_EDITS = {
+    "source/backend_native_scalar_address.p": [(
+        "compact-wide-copy-preserve-registers-flags-and-unwind",
+        "unsafe void native_copy_value(ref NativeFunction function, usize size) {\n"
+        "    usize index = 0;\n",
+        "unsafe void native_copy_value(ref NativeFunction function, usize size) {\n"
+        "    usize index = 0;\n"
+        "    if size >= 128 && size <= 2147483647 && function.frame_size >= 1320 {\n"
+        "        index = size / 8 * 8;\n"
+        "        x64_mov_memory_r64(function.code, 4, 1296, 1);\n"
+        "        x64_mov_r64_imm64(function.code, 1, cast(u64, size / 8));\n"
+        "        usize copy_loop = function.code.bytes.length;\n"
+        "        x64_mov_r64_memory(function.code, 0, 11, 0);\n"
+        "        x64_mov_memory_r64(function.code, 10, 0, 0);\n"
+        "        x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);\n"
+        "        x64_emit_memory_modrm(function.code, 11, 11, 8);\n"
+        "        x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);\n"
+        "        x64_emit_memory_modrm(function.code, 10, 10, 8);\n"
+        "        x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 141);\n"
+        "        x64_emit_u8(function.code, 73); x64_emit_u8(function.code, 255);\n"
+        "        x64_emit_u8(function.code, 227); x64_emit_u8(function.code, 2);\n"
+        "        usize copy_back = function.code.bytes.length + 2 - copy_loop;\n"
+        "        x64_emit_u8(function.code, 235); x64_emit_u8(function.code, 256 - copy_back);\n"
+        "        x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);\n"
+        "        x64_emit_u8(function.code, 155); x64_emit_u32(function.code, 4294967296 - index);\n"
+        "        x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);\n"
+        "        x64_emit_u8(function.code, 146); x64_emit_u32(function.code, 4294967296 - index);\n"
+        "        x64_mov_r64_memory(function.code, 1, 4, 1296);\n"
+        "    }\n"),
+    ],
     "source/backend_native_image.p": [(
         "release-consumed-executable-objects-before-image",
         '    Pe32Section text_section = native_section(".text", code.bytes.length, layout.text_rva, 1024, pe32_section_code());',
@@ -206,8 +236,10 @@ def compiler_core_bridge(root: Path, compiler: Path, output: Path) -> dict:
             declarations = re.findall(rb'(?m)^(text|usize) (sh28_content_\w+)\(([^)]*)\) \{', original)
             expected = {'sh28_content_count', 'sh28_content_total_decoded_bytes', 'sh28_content_bundle_hash',
                         'sh28_content_path', 'sh28_content_decoded_bytes', 'sh28_content_sha256',
-                        'sh28_content_packed_bytes', 'sh28_content_packed', 'sh28_content_module_path'}
-            if {name.decode() for _, name, _ in declarations} != expected or len(declarations) != 9:
+                        'sh28_content_packed_bytes', 'sh28_content_packed', 'sh28_content_module_path',
+                        'sh28_content_module_count', 'sh28_content_module_name',
+                        'sh28_content_module_source_count', 'sh28_content_module_source_path'}
+            if {name.decode() for _, name, _ in declarations} != expected or len(declarations) != len(expected):
                 raise ValueError('unexpected generated resource index shape')
             path.write_bytes(b''.join(kind+b' '+name+b'('+parameters+b') { return '+(b'""' if kind == b'text' else b'0')+b'; }\n'
                                       for kind, name, parameters in declarations))

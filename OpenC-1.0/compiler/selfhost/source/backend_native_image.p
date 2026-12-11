@@ -275,7 +275,7 @@ unsafe status native_write_image_options(
                 destination = 512;
             }
             else if target >= cast(usize, 3221225472) {
-                if target - cast(usize, 3221225472) >= 128 { linked = false; break; }
+                if target - cast(usize, 3221225472) >= 512 { linked = false; break; }
                 destination = layout.data_rva - layout.text_rva +
                     target - cast(usize, 3221225472);
             }
@@ -294,6 +294,9 @@ unsafe status native_write_image_options(
                 destination = read_usize(addresses, target * size_of(usize));
             }
             if destination == 0 || offset + 4 > size {
+                if destination == 0 && target < context.symbols.length {
+                    sh38_native_unresolved_target(context, target);
+                }
                 DBuffer detail = d_buffer_create(8192);
                 d_put(detail, "error[OPENC-NATIVE-LINK-DETAIL]: source-symbol="); d_put_usize(detail, symbol);
                 text failed_source = d_symbol_source(context, symbol);
@@ -319,7 +322,7 @@ unsafe status native_write_image_options(
     objects = DBuffer{data = null, length = 0, capacity = 0, ok = true};
     Pe32Section text_section = native_section(".text", code.bytes.length, layout.text_rva, 1024, pe32_section_code());
     Pe32Section rdata_section = native_section(".rdata", 1536 + constant_size, layout.rdata_rva, text_section.raw_pointer + text_section.raw_size, pe32_section_read_only_data());
-    Pe32Section data_section = native_section(".data", 128, layout.data_rva, rdata_section.raw_pointer + rdata_section.raw_size, pe32_section_read_write_data());
+    Pe32Section data_section = native_section(".data", 512, layout.data_rva, rdata_section.raw_pointer + rdata_section.raw_size, pe32_section_read_write_data());
     Pe32Section pdata_section = native_section(".pdata", pdata.length, layout.pdata_rva, data_section.raw_pointer + data_section.raw_size, pe32_section_read_only_data());
     Pe32Section xdata_section = native_section(".xdata", xdata.length, layout.xdata_rva, pdata_section.raw_pointer + pdata_section.raw_size, pe32_section_read_only_data());
     Pe32Section tls_section = native_section(".tls", 8, layout.tls_rva, xdata_section.raw_pointer + xdata_section.raw_size, pe32_section_read_write_data());
@@ -358,6 +361,7 @@ unsafe status native_write_image_options(
     );
     DBuffer rdata = pe32_build_rdata(layout);
     DBuffer data = pe32_build_data(layout);
+    pe32_pad_to(data, 512);
     DBuffer tls = pe32_build_tls();
     DBuffer reloc = pe32_build_relocations(layout);
     DBuffer image = d_buffer_create(raw_end);

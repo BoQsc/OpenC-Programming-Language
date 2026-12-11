@@ -187,7 +187,7 @@ unsafe CoffLinkObject coff_link_parse(ref DBuffer object) {
     );
     if !result.code.ok || !result.constants.ok || !result.data.ok ||
         !result.unwind_index.ok || !result.unwind_data.ok ||
-        result.code.size < 40 || result.data.size != 128 ||
+        result.code.size < 40 || (result.data.size != 128 && result.data.size != 512) ||
         result.constants.count != 0 || result.data.count != 0 ||
         result.unwind_data.count != 0 ||
         result.constants.reloc != 0 || result.data.reloc != 0 ||
@@ -671,7 +671,7 @@ unsafe CoffLinkValue coff_link_target(
         return target;
     }
     if symbol_index == 2 {
-        // Every restricted object carries the same checked all-zero 128-byte
+        // Every restricted object carries the same checked all-zero
         // runtime template; all of its data relocations address the one
         // writable PE section, never an object-private copy.
         target.value = layout.data_rva;
@@ -775,7 +775,7 @@ unsafe bool coff_link_text_relocations(
                 code.data, code.length, text_base + offset, valid
             );
             if !valid || addend > 2147483647 { return false; }
-            if symbol == 2 && addend >= 128 { return false; }
+            if symbol == 2 && addend >= parsed.data.size { return false; }
             if (symbol == 5 || symbol == 6 || symbol == 7) && addend != 0 { return false; }
             usize source_rva = layout.text_rva + text_base + offset;
             i64 delta = cast(i64, target.value) + cast(i64, addend) -
@@ -966,7 +966,7 @@ unsafe status coff_link_emit_pe(
         pe32_section_read_only_data()
     );
     Pe32Section data_section = native_section(
-        ".data", 128, layout.data_rva,
+        ".data", 512, layout.data_rva,
         rdata_section.raw_pointer + rdata_section.raw_size,
         pe32_section_read_write_data()
     );
@@ -1007,6 +1007,7 @@ unsafe status coff_link_emit_pe(
     pe32_patch_u32(headers, 168, layout.text_rva + entry_offset);
     DBuffer rdata = pe32_build_rdata(layout);
     DBuffer data = pe32_build_data(layout);
+    pe32_pad_to(data, 512);
     DBuffer tls = pe32_build_tls();
     DBuffer reloc = pe32_build_relocations(layout);
     usize raw_end = reloc_section.raw_pointer +
@@ -1085,10 +1086,15 @@ unsafe status coff_link_bundle_with_entry(
     // The restricted COFF path shares the same checked-failure dispatcher as
     // direct native images. Object-local INT3 placeholders are not cleanup.
     usize checked_start = x64_align_up(code.length, 16);
+    usize entry_start = checked_start + 512;
     if ok {
-        ok = coff_link_bundle_reserve(code, checked_start - code.length + 512);
-        if ok { pe32_pad_to(code, checked_start + 512); }
+        ok = coff_link_bundle_reserve(code, checked_start - code.length + 576);
+        if ok { pe32_pad_to(code, entry_start + 64); }
     }
+    usize entry_pdata = pdata.length;
+    pe32_put_u32(pdata, 0); pe32_put_u32(pdata, 0); pe32_put_u32(pdata, 0);
+    pe32_pad_to(xdata, x64_align_up(xdata.length, 4)); usize entry_unwind = xdata.length;
+    pe32_put_u32(xdata, 66561); pe32_put_u32(xdata, 16900);
     Pe32RuntimeLayout layout = coff_link_layout(
         code, constants, pdata, xdata
     );
@@ -1115,10 +1121,30 @@ unsafe status coff_link_bundle_with_entry(
     }
     if ok && entry_offset < code.length &&
         counts.objects <= 64 && counts.functions <= 4096 {
+        Pe32RuntimeLayout entry_layout = layout; entry_layout.text_rva = layout.text_rva + entry_start;
+        X64Code entry_code = x64_code_create(64, 1);
+        x64_sub_rsp(entry_code, 40); x64_emit_u8(entry_code, 232);
+        i64 delta = cast(i64, entry_offset) - cast(i64, entry_start + entry_code.bytes.length + 4);
+        u32 displacement = 0;
+        if delta < 0 { displacement = cast(u32, cast(u64, 4294967296) - cast(u64, 0 - delta)); }
+        else { displacement = cast(u32, delta); }
+        x64_emit_u32(entry_code, displacement); x64_mov_r64_r64(entry_code, 1, 0);
+        pe32_runtime_call_import(entry_code, entry_layout, 2); x64_emit_u8(entry_code, 204);
+        if !entry_code.ok || entry_code.bytes.length > 64 { ok = false; }
+        if ok {
+            text.copy_utf8_unchecked(code.data + entry_start, d_buffer_text(entry_code.bytes));
+            pe32_patch_u32(pdata, entry_pdata, layout.text_rva + entry_start);
+            pe32_patch_u32(pdata, entry_pdata + 4, layout.text_rva + entry_start + entry_code.bytes.length);
+            pe32_patch_u32(pdata, entry_pdata + 8, layout.xdata_rva + entry_unwind);
+            ok = pdata.ok;
+        }
+        x64_code_destroy(entry_code);
+        if ok {
         result = coff_link_emit_pe(
             code, constants, pdata, xdata, layout,
-            entry_offset, output_path
+            entry_start, output_path
         );
+        }
         if !result.ok {
             io.error("error[OPENC-COFF-LINK-PE]: image write failed\n");
         }

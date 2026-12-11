@@ -163,3 +163,41 @@ The first-party source implementations live under `standard_library/` and
 `runtime/`. The D implementation builds and passes the Windows x86-64 Hosted
 tests, runtime fixtures, and maintained-program gate. Other target providers
 remain experimental until their own target execution is recorded.
+
+## 11. SH-38 scripting and automation contracts
+
+The first-party Windows x64 environment extends the minimum modules above with
+`system.script`, `system.data`, `system.numeric`, `system.utility`, `system.task`,
+`system.http`, `system.net`, `system.document` and `system.binary`. Their
+source-bound [complete API contracts](../../docs/sh38/generated/API_REFERENCE.md)
+define exact exports, fields, ownership, encodings, statuses and finite limits.
+Public source declarations are not evidence that an unqualified binary has
+passed execution tests. Qualification belongs to the exact source and binary
+record specified by [SH-38](../../docs/SH38_QUALIFICATION.md).
+
+`system.script` supplies the friendly input/open/read/write/append/download
+facade. Core code opts in by importing it. Scripts select it as an ordinary
+declaration-backed lookup fallback after explicit declarations/imports. The
+closed `print`/`println` families accept zero through 256 parts using Core's
+explicit construction policy. `write`/`append` accept one text path and zero
+through 256 parts; the independent owned-byte write overload stays typed.
+Argument evaluation completes before output begins. `println` adds one LF;
+no operation inserts spaces implicitly. An empty write replaces with empty
+content; an empty append adds no bytes. These compiler-supported families are
+distinct from their single-text source adapters and are not general varargs.
+
+Convenience operational failure enters a declared checked-failure boundary:
+perform registered no-fail cleanup in LIFO order, publish no failed owner/out
+value, report the operation and source, and terminate nonzero. This is not a
+catchable hidden exception, raw process exit over owners, or ignored status.
+The ordinary checked status/out libraries remain available for recovery.
+
+Live process operations own buffers and descendants until terminal completion
+or explicit cancellation/close. HTTP server completions carry checked operation
+identity and bounded queue/backpressure contracts. HTTPS uses the system TLS
+provider without disabling certificate validation. Client blocking/cancellation
+boundaries remain explicit; HTTP/2, WebSockets and server TLS are not implied.
+Headless text/JSON documents expose revisions, checked edits, transactions,
+snapshots, bounded observations and explicit save/conflict policies. Inspection
+of PE/COFF data never executes it; supervised executable launch is separate and
+is not an operating-system security sandbox.

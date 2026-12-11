@@ -213,6 +213,11 @@ unsafe usize acceptance_validate_calls(ref IrContext context) {
             );
         }
         if read_record_field(context.syntax_data, call, 0) == 38 {
+            if sh38_call_operation(context, call) != 0 {
+                errors = errors + sh38_validate_call(context, call);
+                call_index = call_index + 1;
+                continue;
+            }
             usize argument_count = read_record_field(
                 context.syntax_data, call, 4
             );
@@ -223,6 +228,10 @@ unsafe usize acceptance_validate_calls(ref IrContext context) {
                 if callee < context.syntax.length { declaration = ir_resolve_name(context, callee); }
                 if declaration < context.symbols.length && read_record_field(context.symbol_data, declaration, 0) == resolution_symbol_function() {
                     acceptance_report_node(context, "calls", "overload_selection", call);
+                    errors = errors + 1;
+                } else if declaration >= context.symbols.length &&
+                    ir_node_type(context, call, semantic_type_error()) == semantic_type_error() {
+                    acceptance_report_node(context, "calls", "unknown_function", callee);
                     errors = errors + 1;
                 }
             }

@@ -83,7 +83,7 @@ unsafe bool native_try_integer_immediate(
 
 unsafe void native_emit_function(
     ref IrContext context, ref DBuffer output, ref BuildTimings timings,
-    usize symbol, usize entry_module, usize first
+    usize symbol, usize entry_module, usize first, bool script_trace
 ) {
     if !output.ok { return; }
     // These are compiler-engineering budgets, not language limits. They stop a
@@ -169,7 +169,7 @@ unsafe void native_emit_function(
         usize opcode = read_record_field(
             context.instruction_data, index, 2
         );
-        if opcode == ir_op_scope_register() {
+        if opcode == ir_op_scope_register() && read_record_field(context.instruction_detail, index, 0) != 8 {
             scope_count = scope_count + 1;
         }
         if opcode == ir_op_call() {
@@ -212,6 +212,9 @@ unsafe void native_emit_function(
     code_capacity = code_capacity + argument_snapshot_calls * 2048;
     relocation_capacity = relocation_capacity + argument_snapshot_calls * 128;
     usize constant_capacity = context.source.length * 2 + 256;
+    if function_has_call {
+        constant_capacity = constant_capacity + sh38_native_constant_budget(context, script_trace);
+    }
     constant_capacity = constant_capacity + argument_snapshot_calls * 512;
     // A call-free function cannot enter a runtime intrinsic emitter.  Its
     // constant section contains only decoded source literals, whose encoded
@@ -271,7 +274,7 @@ unsafe void native_emit_function(
         branch_patches = memory.alloc((context.instructions.length * 2 + 1) * record_stride()),
         short_patches = memory.alloc((context.next_value - first + 1) * size_of(usize)),
         branch_count = 0,
-        scope_count = scope_count
+        scope_count = scope_count, script_trace = script_trace
     };
     index = 0;
     while index < value_capacity {
@@ -297,6 +300,7 @@ unsafe void native_emit_function(
         index = index + 1;
     }
     if function.indirect_return { x64_mov_memory_r64(function.code, 4, 240, 1); }
+    sh38_native_trace_initialize(function);
     if scope_count > 32 { function.code.ok = false; }
     index = 0;
     while index < scope_count && function.code.ok {

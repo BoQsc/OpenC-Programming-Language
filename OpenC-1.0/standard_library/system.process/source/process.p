@@ -162,6 +162,8 @@ status execution_capture(ref memory.Bytes application, ref memory.Bytes command,
     execution_close_owner(output_owner); execution_close_owner(errors_owner);
     usize stdout_count = 0; usize stderr_count = 0; u64 started = execution_ticks(); bool exited = false; u32 code = 0;
     while true {
+        usize previous_stdout = stdout_count;
+        usize previous_stderr = stderr_count;
         bool output_closed; status output_read_status = execution_drain(output_read, output, stdout_count, out output_closed);
         if !output_read_status.ok { return output_read_status; }
         bool errors_closed; status errors_read_status = execution_drain(errors_read, errors, stderr_count, out errors_closed);
@@ -173,7 +175,7 @@ status execution_capture(ref memory.Bytes application, ref memory.Bytes command,
         }
         if exited && output_closed && errors_closed { break; }
         if execution_ticks() - started >= cast(u64, timeout_ms) { return status{code = 4}; }
-        if !exited { execution_wait(child, 5); }
+        if !exited && stdout_count == previous_stdout && stderr_count == previous_stderr { execution_wait(child, 5); }
     }
     exit_code = reinterpret(i32, code); output_used = stdout_count; errors_used = stderr_count; return status{code = 0};
     }

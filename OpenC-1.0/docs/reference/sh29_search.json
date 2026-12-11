@@ -3,7 +3,7 @@
   "pages": [
     {
       "id": "reference",
-      "sha256": "1e48d9919762b142289fb9c009fa611f6c688db8fc5d8c4e067ddea141e75f94",
+      "sha256": "456add7433c90e038b61782fe7a69f3c033c415838d4ad588627021f63ffee04",
       "title": "Full reference",
       "virtual_path": "@openc/docs/topics/reference.txt"
     },
@@ -45,7 +45,7 @@
     },
     {
       "id": "core.03",
-      "sha256": "913cd52ce83fe626b9545655398fba31302aef66da9be41408dd47a8476640cd",
+      "sha256": "679237c83dcebefb6591ed7c29f15c70259817b15c97131717d455b280960ffc",
       "title": "3. Lexical grammar",
       "virtual_path": "@openc/docs/topics/core.03.txt"
     },
@@ -69,7 +69,7 @@
     },
     {
       "id": "core.07",
-      "sha256": "a4c0899b44fe90a0bfa5b01ce363f3d210b1816c74fe8b4722873c7220ae0ee2",
+      "sha256": "b89d8b93e05be1a49a31f3f458ae7d7b301d0f5f075f4259954390d0bbbc189a",
       "title": "7. Expressions and conversions",
       "virtual_path": "@openc/docs/topics/core.07.txt"
     },
@@ -93,7 +93,7 @@
     },
     {
       "id": "core.11",
-      "sha256": "c51dd4d813235d604b0e5e66874460f4df5c4f2abb643a9d94842c08bc4e3313",
+      "sha256": "2e4f7d95c792e21d13f01741f38a399cb3de5d87e968e01926729ebc3d2a8410",
       "title": "11. Arrays, slices, bytes, and text",
       "virtual_path": "@openc/docs/topics/core.11.txt"
     },
@@ -201,15 +201,39 @@
     },
     {
       "id": "api-catalog",
-      "sha256": "1131adc170765a4dbbe0d29ece329ca042f9eb5ae47368c0d4a495006b68f21c",
+      "sha256": "24a916a69d9e1b3ac6b1061b62817daacc77fbe4b7c76b351af44a71ca970206",
       "title": "Public declaration inventory",
       "virtual_path": "@openc/docs/topics/api-catalog.txt"
     },
     {
+      "id": "api.system.binary",
+      "sha256": "495c5b61a4b26b1c7b34c777cf6d72ae48a541141f60128e1b6b993e3ddee2c9",
+      "title": "system.binary API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.binary.txt"
+    },
+    {
+      "id": "api.system.data",
+      "sha256": "22faa208aaf1b35a84fecf7d60ae21ce382de22de57940d1d15f943ac3761ed7",
+      "title": "system.data API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.data.txt"
+    },
+    {
+      "id": "api.system.document",
+      "sha256": "282065c43d89412b6f4b0dcf5533facfec9d873a833d26084151df4d8682f2af",
+      "title": "system.document API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.document.txt"
+    },
+    {
       "id": "api.system.file",
-      "sha256": "4a0ce9fff3f36edb2f0c791412de7fde626aff76c4fb052d49a1de371506f1c3",
+      "sha256": "98a1f4a2fe2800586d0e8ea1b800f311f96ea1b6a1176edad68f9708cfa2616c",
       "title": "system.file API contracts",
       "virtual_path": "@openc/docs/topics/api.system.file.txt"
+    },
+    {
+      "id": "api.system.http",
+      "sha256": "71e5d18059585d5dbf29fcc6a63f5adbb5550727fe7d5d8198a2f7d12bd7de9f",
+      "title": "system.http API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.http.txt"
     },
     {
       "id": "api.system.io",
@@ -224,6 +248,18 @@
       "virtual_path": "@openc/docs/topics/api.system.memory.txt"
     },
     {
+      "id": "api.system.net",
+      "sha256": "5ece0f3ff2d8942804cfc39b50d10bbb377ed8bb20a10dcf2ae6d103dd0760b5",
+      "title": "system.net API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.net.txt"
+    },
+    {
+      "id": "api.system.numeric",
+      "sha256": "f723fa82f0da0844b8454dba100bdad2f5a7f0102fce335dc01924bb80c1aee1",
+      "title": "system.numeric API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.numeric.txt"
+    },
+    {
       "id": "api.system.path",
       "sha256": "e98dc913df78a9f0154f70f51ea509fa363e53de0ae01f4cf50c5ee59b1d0369",
       "title": "system.path API contracts",
@@ -231,15 +267,33 @@
     },
     {
       "id": "api.system.process",
-      "sha256": "7d36ce61783cb0733c4f482b26bcfd8e8721231d5df51f124dd0fae105813d23",
+      "sha256": "2e05c7c8008f47f2d59509f1448e2b73e60e7ff59b2fd8ff6ffa9c768f9ed3fb",
       "title": "system.process API contracts",
       "virtual_path": "@openc/docs/topics/api.system.process.txt"
+    },
+    {
+      "id": "api.system.script",
+      "sha256": "5573859aab456f05e38d9c04c57f949d431330bc264b83b48537a4dbf7cb9624",
+      "title": "system.script API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.script.txt"
+    },
+    {
+      "id": "api.system.task",
+      "sha256": "cfb309397799880bdeb6c6d775a49cacf6c14d2fed5208af0f60cad4cf0ddc81",
+      "title": "system.task API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.task.txt"
     },
     {
       "id": "api.system.text",
       "sha256": "2a97f68f5ede84cf631b6206fb07f58fde8005a7271214382b0813a28b901117",
       "title": "system.text API contracts",
       "virtual_path": "@openc/docs/topics/api.system.text.txt"
+    },
+    {
+      "id": "api.system.utility",
+      "sha256": "897c235a255dc69ff9eb23b1ef318b6f33f2c6ccccd6e9c5de3d915d47e3bdd4",
+      "title": "system.utility API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.utility.txt"
     },
     {
       "id": "api.windows",
@@ -249,13 +303,13 @@
     },
     {
       "id": "hosted",
-      "sha256": "c4f64f48abb8362f09e5d2459ded870bdab173fb680908d20e1ce22873f78bdb",
+      "sha256": "462398350647471b7967be6e4cd675184cfdd3aa6cecf7c7b9ff98479b0ff1ad",
       "title": "Hosted specification",
       "virtual_path": "@openc/docs/topics/hosted.txt"
     },
     {
       "id": "library",
-      "sha256": "f2c3e0ca496b591f3d6e9ce38ace1a1236dd42f1bd6784996fb2c44b0218d077",
+      "sha256": "837afcbc65f1f4b61aa795461a1305709118e62c6bca2fa9069844326918ab5a",
       "title": "Library contracts and boundaries",
       "virtual_path": "@openc/docs/topics/library.txt"
     },
@@ -279,13 +333,13 @@
     },
     {
       "id": "tooling",
-      "sha256": "92f33db398a84e7ead3087ceacb837b4b0fbe4b23fc5d6689af9072f6e828759",
+      "sha256": "ee7a3f83cb0abde66e7fc91fb3609ddd5dac5a184bc124b9a63c650a63266ba4",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },
     {
       "id": "tooling-spec",
-      "sha256": "6a8709a70c2687d0a455849ad04a58dc93646903f82837714e7a14993d6fbbf4",
+      "sha256": "4c33583ceabb20c33090f450970df10f439e9d5451a4d40875435273657a8e37",
       "title": "Tooling specification",
       "virtual_path": "@openc/docs/topics/tooling-spec.txt"
     },
@@ -402,6 +456,18 @@
       "sha256": "3216291696fcae74f7e8a0e1d516971a07fad767abaf43dfd90d3e89529f59da",
       "title": "Publication and preview status",
       "virtual_path": "@openc/docs/topics/publication.txt"
+    },
+    {
+      "id": "sh38-api",
+      "sha256": "c8e7e9dca221bd1804a16f188503259b100ef500963abb650f6b7332e30b6aab",
+      "title": "Scripting and automation API reference",
+      "virtual_path": "@openc/docs/topics/sh38-api.txt"
+    },
+    {
+      "id": "sh38-scripting",
+      "sha256": "47c05d852801b99133468583ef341d24177af8f430200d53d2e7e07ad02284c8",
+      "title": "Practical scripting and automation",
+      "virtual_path": "@openc/docs/topics/sh38-scripting.txt"
     }
   ],
   "schema": "openc.sh29.search.v1"

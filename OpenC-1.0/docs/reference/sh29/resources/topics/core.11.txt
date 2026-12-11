@@ -84,6 +84,30 @@ text[index] and numeric text ranges are not Core Candidate 2 operations. Their u
 
 There is no implicit conversion between text, byte, byte[N], or byte slices. Encoding and decoding are library operations that name an encoding and define invalid-input behavior.
 
+text(expression, ...) explicitly constructs one immutable text value. It
+accepts zero through 256 text, boolean or primitive numeric parts, including
+byte as a numeric value. Evaluate every part exactly once, left to right,
+before publication. Copy text parts without normalization or inserted
+separators; format integers as exact base-ten digits and booleans as true
+or false. Floating parts use the locale-independent display policy of the
+Hosted system.text.format_f64 contract: at most seventeen significant digits,
+an exponent when needed, preserved negative zero, and nan, inf, -inf.
+This display policy is not a correctly rounded round-trip serialization claim.
+
+Zero parts produce empty text. The complete result is limited to 1 MiB of
+UTF-8; exceeding the declared part or result limits is diagnosed or raises
+structured checked failure without publishing a partial value. A primitive
+byte part formats its numeric value; this is not byte-sequence decoding.
+Arrays, slices, aggregates, resources, raw pointers and arbitrary user-defined
+stringification are not accepted. The result does not borrow mutable input or
+temporary formatting storage. This word-shaped construction uses the existing
+call-suffix expression shape; commas remain argument separators elsewhere.
+
+Construction does not add text +, implicit numeric/text assignment, ordinary
+call coercion, or automatic encoding conversion. It is available in Core code
+without an explicit library import; an implementation must supply the
+formatting provider rather than requiring a source-visible helper declaration.
+
 [anchor:OPENC-SLICE-RANGE-EMPTY-001]
 ### OPENC-SLICE-RANGE-EMPTY-001 — Empty ranges are valid
 

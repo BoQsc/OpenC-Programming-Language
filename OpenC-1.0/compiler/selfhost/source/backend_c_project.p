@@ -156,7 +156,8 @@ unsafe void c_lower_and_emit_function(
     usize source_record,
     usize node,
     usize owner,
-    usize entry_module
+    usize entry_module,
+    bool script_trace
 ) {
     context.profile_statement_candidates = 0;
     context.profile_parent_candidates = 0;
@@ -178,7 +179,7 @@ unsafe void c_lower_and_emit_function(
         native_audit_function(context, output, owner - 1, timings.functions);
     } else if timings.emission_mode == 2 {
         native_emit_function(context, output, timings, owner - 1, entry_module,
-            first_value);
+            first_value, script_trace);
     } else {
         c_emit_function(context, output, owner - 1, entry_module);
     }

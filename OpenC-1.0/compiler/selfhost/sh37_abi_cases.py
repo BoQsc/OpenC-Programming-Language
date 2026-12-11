@@ -44,6 +44,32 @@ def cases(modules):
 if !converted.ok {return;} scope memory.bytes_destroy(encoded);
 unsafe {io.print(abi_probe('''+arguments+')'+condition+'); io.println("");}')
     close = 'external(c,"CloseHandle") unsafe i32 close_probe(usize handle);\n'
+    add('CreateFileW', close+'''memory.Bytes encoded; status converted=text.encode_utf16("abi-created.txt",true,out encoded);
+if !converted.ok {return;} scope memory.bytes_destroy(encoded);
+usize handle=abi_probe(encoded.data,1073741824,7,null,1,128,0); if handle==~cast(usize,0) || handle==0 {return;}
+io.print(close_probe(handle)!=0); io.println("");''', effects={'abi-created.txt':b''})
+    add('FlushFileBuffers', '''file.File owner; status opened=file.open_write("abi-flush.txt",true,out owner); if !opened.ok {return;}
+scope file.close(owner); status written=file.write_all(owner,"flushed 世界🙂"); if !written.ok {return;}
+usize handle=memory.load_usize(reinterpret(ptr byte,&owner.handle)); io.print(abi_probe(handle)!=0); io.println("");''',
+        effects={'abi-flush.txt':'flushed 世界🙂'.encode()})
+    add('GetCurrentProcessId', 'u32 first=abi_probe(); io.print(first!=0 && abi_probe()==first); io.println("");')
+    add('GetFileInformationByHandle', '''external(c,"GetLastError") unsafe u32 information_error();
+external(c,"oc_memory_allocate") own ptr byte information_allocate(usize count,usize alignment);
+ptr byte allocation=information_allocate(104,8); if allocation==null {return;}
+memory.Bytes information=memory.Bytes{own data=allocation,length=104}; scope memory.bytes_destroy(information);
+usize address=memory.load_usize(reinterpret(ptr byte,&information.data)); if address%8!=0 {return;}
+if abi_probe(0,information.data)!=0 || information_error()!=6 {return;}
+status written=file.write_text("abi-identity.txt","identity"); if !written.ok {return;}
+file.File owner; status opened=file.open_read("abi-identity.txt",out owner); if !opened.ok {return;} scope file.close(owner);
+usize handle=memory.load_usize(reinterpret(ptr byte,&owner.handle));
+if abi_probe(handle,information.data)==0 || abi_probe(handle,information.data+52)==0 {return;}
+bool same=*reinterpret(ptr const u32,information.data+28)==*reinterpret(ptr const u32,information.data+80) &&
+*reinterpret(ptr const u32,information.data+44)==*reinterpret(ptr const u32,information.data+96) &&
+*reinterpret(ptr const u32,information.data+48)==*reinterpret(ptr const u32,information.data+100);
+bool size=*reinterpret(ptr const u32,information.data+32)==0 && *reinterpret(ptr const u32,information.data+36)==8;
+bool linked=*reinterpret(ptr const u32,information.data+40)>=1;
+if abi_probe(0,information.data)!=0 || information_error()!=6 {return;}
+io.print(same && size && linked); io.println("");''', effects={'abi-identity.txt':b'identity'})
     add('FindNextFileW', '''external(c,"FindFirstFileW") unsafe usize first_probe(ptr const byte path,ptr byte buffer);
 external(c,"FindClose") unsafe i32 close_search(usize handle);
 status written=file.write_text("abi-entry.txt","x"); if !written.ok {return;}

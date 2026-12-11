@@ -18,7 +18,8 @@ unsafe bool backend_native_scalar_emit_composite(
     if opcode == ir_op_slice_create() {
         if d_operand_count(context, instruction) != 3 { function.code.ok = false; return true; }
         usize base = d_operand_value(context, instruction, 0);
-        usize base_type = native_value_read(function, function.value_types, base);
+        usize base_type = native_representation_type(context, native_value_read(function, function.value_types, base));
+        if c_type_is_pointer_like(context, base_type) { base_type = native_representation_type(context, read_record_field(context.type_data, base_type, 1)); }
         usize base_kind = read_record_field(context.type_data, base_type, 0);
         if base_kind != 10 && base_kind != 11 { function.code.ok = false; return true; }
         if base_kind == 10 {

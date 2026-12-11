@@ -40,8 +40,9 @@ def verify_bundle() -> dict:
         decoded = bundle.decompress(packed, entry["decoded_bytes"])
         assert decoded == raw and bundle.sha(decoded) == entry["sha256"]
     rng = random.Random(28)
-    vectors = [b"", b"a", b"a" * 262144, bytes(range(256)) * 300,
+    vectors = [b"", b"a", b"abcXabcY", b"a" * 262144, bytes(range(256)) * 300,
                b"repeated words and spaces \n" * 1024]
+    assert len(bundle.compress(b"abcXabcY")) == 9, "zero-gain references split literal runs"
     for _ in range(120):
         size = rng.randrange(8192)
         alphabet = rng.choice((2, 8, 64, 256))

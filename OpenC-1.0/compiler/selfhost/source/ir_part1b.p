@@ -566,6 +566,12 @@ unsafe usize ir_find_nonlocal_name(
             context, context.module_index, start, length
         );
         if top < context.symbols.length { return top; }
+        if semantic_syntax_import(context.source, context.syntax_data, context.syntax, "system.script") {
+            return resolution_find_nonlocal_name(context.project_source, context.project_root,
+                context.module_data, context.modules, context.source_data, context.symbol_data, context.detail_data,
+                context.symbols, context.module_index, context.source_record, context.syntax_data, context.syntax,
+                context.source, start, length, first_length);
+        }
         return resolution_find_imported_type(context.project_source, context.project_root, context.module_data, context.modules,
             context.source_data, context.symbol_data, context.detail_data, context.symbols, context.syntax_data, context.syntax,
             context.module_index, context.source_record, context.source, start, length);

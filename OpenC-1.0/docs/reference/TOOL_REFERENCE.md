@@ -1,5 +1,21 @@
 # OpenC tool reference
 
+## SH-38 native scripting
+
+`openc script task.p -- ARGUMENTS` executes a fresh typed script. To create a
+standalone executable from that same top-level source, use
+`openc build --script task.p --output=task.exe`; `openc run --script task.p -- ARGUMENTS`
+builds and runs it with the caller's working directory and arguments. Building
+never runs user statements. Ordinary `build FILE.p` still requires a `main`
+entry; the explicit `--script` switch does not redefine ordinary native code.
+
+The public scripting prelude exposes short typed I/O actions and `text(...)`
+provides explicit ordered text construction. Read the
+[complete API reference](../sh38/generated/API_REFERENCE.md) before the
+[practical scripting guide](../sh38/SCRIPTING.md). The checked libraries remain
+available for recovery and resource cleanup stays explicit. A GUI-subsystem
+compiler still requires explicit waiting where documented by the shell.
+
 This is the practical reference for the checked-in Windows x86-64 compiler and
 workbench. Core language authority remains 1.0; compiler/tool versions are
 separate. [Publication status](../../release/PUBLICATION_STATUS.md) identifies

@@ -1,0 +1,18 @@
+{
+  "target": "windows-x86_64",
+  "calling_convention": "Windows x64 scalar",
+  "buffers": "owned native Bytes; no managed-array marshalling",
+  "libraries": {
+    "winhttp.dll": {"WinHttpOpen": 5, "WinHttpCrackUrl": 4, "WinHttpConnect": 4, "WinHttpOpenRequest": 7, "WinHttpSetTimeouts": 5, "WinHttpSetOption": 4, "WinHttpSendRequest": 7, "WinHttpReceiveResponse": 2, "WinHttpQueryHeaders": 6, "WinHttpReadData": 4, "WinHttpCloseHandle": 1},
+    "ws2_32.dll": {"WSAStartup": 2, "WSACleanup": 0, "WSASocketW": 6, "bind": 3, "listen": 2, "setsockopt": 5, "getsockname": 3, "closesocket": 1, "WSAGetLastError": 0, "WSARecv": 7, "WSASend": 7},
+    "mswsock.dll": {"AcceptEx": 8},
+    "bcrypt.dll": {"BCryptGenRandom": 4},
+    "kernel32.dll": {"CreateIoCompletionPort": 4, "GetQueuedCompletionStatus": 5, "GetTickCount64": 0, "GetLastError": 0, "WaitForSingleObject": 2, "CloseHandle": 1, "GetCurrentProcessId": 0, "CreateFileW": 7, "WriteFile": 5, "FlushFileBuffers": 1, "DeleteFileW": 1, "MoveFileExW": 3, "GetSystemTimeAsFileTime": 1, "Sleep": 1, "SetFilePointerEx": 4, "OpenEventW": 3}
+  },
+  "verifier_only": {"kernel32.dll": {"CreateEventW": 4, "GetProcessHandleCount": 2}},
+  "task_support": {"kernel32.dll": {"CreateNamedPipeW": 8, "ConnectNamedPipe": 2, "ResetEvent": 1, "GetOverlappedResult": 4, "CancelIoEx": 2}},
+  "document_support": {"kernel32.dll": {"SetEndOfFile": 1}},
+  "compiler_private_resolvers": {"kernel32.dll": {"SetLastError": 1, "GetModuleHandleExW": 3, "LoadLibraryExW": 3, "GetProcAddress": 2, "FreeLibrary": 1}},
+  "client_policy": {"tls": "TLS1.2 with OS certificate/hostname validation", "redirects": "never", "cookies": false, "automatic_authentication": false, "cancellation": "cooperative borrowed event", "phase_timeout_max_ms": 1000},
+  "server_policy": {"model": "IOCP plus AcceptEx/WSARecv/WSASend", "http": "1.1 GET/HEAD, no request body/pipelining", "callbacks": false, "tls_server": false}
+}

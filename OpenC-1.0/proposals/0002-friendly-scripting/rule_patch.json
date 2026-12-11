@@ -1,0 +1,10 @@
+{
+  "schema": "openc.rule.patch.v1",
+  "add": [],
+  "retire": [],
+  "rewrite": [
+    {"id": "OPENC-LEX-TYPEQUALIFIER-001", "component": "core", "authority": "standard/core/OpenC_Core_Current.md", "text": "The predeclared text spelling followed by a call suffix denotes the explicit construction expression under OPENC-TEXT-CONVERT-001, not a rebindable function or ordinary value binding."},
+    {"id": "OPENC-CALL-COUNT-001", "component": "core", "authority": "standard/core/OpenC_Core_Current.md", "text": "Ordinary functions retain declared arity. A standard component may designate a closed typed construction family bound to the selected standard declaration and contract, not unresolved spelling or arbitrary module replacement; no user variadic syntax or ordinary implicit coercions are introduced."},
+    {"id": "OPENC-TEXT-CONVERT-001", "component": "core", "authority": "standard/core/OpenC_Core_Current.md", "text": "Explicit text construction accepts 0 through 256 text, boolean or primitive numeric parts, including byte as a numeric value; evaluates once left-to-right; inserts no separators; publishes an immutable result of at most 1 MiB UTF-8. Floating parts follow the defined at-most-17-significant-digit display contract, preserving negative zero and special values. Unsupported types and implicit coercions remain invalid. Core supplies the provider without a hidden required import."}
+  ]
+}

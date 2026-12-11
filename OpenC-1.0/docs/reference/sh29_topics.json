@@ -3,14 +3,14 @@
     {
       "anchor": "OPENC-ARITH-MINUS-001",
       "byte_length": 147,
-      "byte_offset": 1582,
+      "byte_offset": 2053,
       "id": "OPENC-ARITH-MINUS-001",
       "topic_id": "core.07"
     },
     {
       "anchor": "OPENC-ARITH-TYPE-001",
       "byte_length": 212,
-      "byte_offset": 1370,
+      "byte_offset": 1841,
       "id": "OPENC-ARITH-TYPE-001",
       "topic_id": "core.07"
     },
@@ -66,14 +66,14 @@
     {
       "anchor": "OPENC-ASSIGN-CONVERT-001",
       "byte_length": 218,
-      "byte_offset": 2350,
+      "byte_offset": 2821,
       "id": "OPENC-ASSIGN-CONVERT-001",
       "topic_id": "core.07"
     },
     {
       "anchor": "OPENC-ASSIGN-TARGET-001",
       "byte_length": 196,
-      "byte_offset": 2154,
+      "byte_offset": 2625,
       "id": "OPENC-ASSIGN-TARGET-001",
       "topic_id": "core.07"
     },
@@ -87,7 +87,7 @@
     {
       "anchor": "OPENC-BOOL-SHORT-001",
       "byte_length": 240,
-      "byte_offset": 1914,
+      "byte_offset": 2385,
       "id": "OPENC-BOOL-SHORT-001",
       "topic_id": "core.07"
     },
@@ -129,13 +129,13 @@
     {
       "anchor": "OPENC-BYTE-DISTINCT-001",
       "byte_length": 306,
-      "byte_offset": 6029,
+      "byte_offset": 7612,
       "id": "OPENC-BYTE-DISTINCT-001",
       "topic_id": "core.11"
     },
     {
       "anchor": "OPENC-CALL-COUNT-001",
-      "byte_length": 138,
+      "byte_length": 609,
       "byte_offset": 450,
       "id": "OPENC-CALL-COUNT-001",
       "topic_id": "core.07"
@@ -143,14 +143,14 @@
     {
       "anchor": "OPENC-CALL-TYPE-001",
       "byte_length": 214,
-      "byte_offset": 588,
+      "byte_offset": 1059,
       "id": "OPENC-CALL-TYPE-001",
       "topic_id": "core.07"
     },
     {
       "anchor": "OPENC-CAST-EXACT-001",
       "byte_length": 308,
-      "byte_offset": 4332,
+      "byte_offset": 4803,
       "id": "OPENC-CAST-EXACT-001",
       "topic_id": "core.07"
     },
@@ -570,7 +570,7 @@
     {
       "anchor": "OPENC-EQUALITY-RESOURCE-001",
       "byte_length": 185,
-      "byte_offset": 1729,
+      "byte_offset": 2200,
       "id": "OPENC-EQUALITY-RESOURCE-001",
       "topic_id": "core.07"
     },
@@ -1025,7 +1025,7 @@
     {
       "anchor": "OPENC-INDEX-SAFE-001",
       "byte_length": 158,
-      "byte_offset": 989,
+      "byte_offset": 1460,
       "id": "OPENC-INDEX-SAFE-001",
       "topic_id": "core.07"
     },
@@ -1074,13 +1074,13 @@
     {
       "anchor": "OPENC-LEX-MAXIMAL-001",
       "byte_length": 515,
-      "byte_offset": 1472,
+      "byte_offset": 1697,
       "id": "OPENC-LEX-MAXIMAL-001",
       "topic_id": "core.03"
     },
     {
       "anchor": "OPENC-LEX-TYPEQUALIFIER-001",
-      "byte_length": 448,
+      "byte_length": 673,
       "byte_offset": 1024,
       "id": "OPENC-LEX-TYPEQUALIFIER-001",
       "topic_id": "core.03"
@@ -1095,7 +1095,7 @@
     {
       "anchor": "OPENC-LEX-WORDCLASS-001",
       "byte_length": 708,
-      "byte_offset": 1987,
+      "byte_offset": 2212,
       "id": "OPENC-LEX-WORDCLASS-001",
       "topic_id": "core.03"
     },
@@ -1123,49 +1123,49 @@
     {
       "anchor": "OPENC-LITERAL-FLOATDEFAULT-001",
       "byte_length": 350,
-      "byte_offset": 4033,
+      "byte_offset": 4258,
       "id": "OPENC-LITERAL-FLOATDEFAULT-001",
       "topic_id": "core.03"
     },
     {
       "anchor": "OPENC-LITERAL-INTEGER-001",
       "byte_length": 236,
-      "byte_offset": 2695,
+      "byte_offset": 2920,
       "id": "OPENC-LITERAL-INTEGER-001",
       "topic_id": "core.03"
     },
     {
       "anchor": "OPENC-LITERAL-NOSUFFIX-001",
       "byte_length": 299,
-      "byte_offset": 4383,
+      "byte_offset": 4608,
       "id": "OPENC-LITERAL-NOSUFFIX-001",
       "topic_id": "core.03"
     },
     {
       "anchor": "OPENC-LITERAL-RANGE-001",
       "byte_length": 237,
-      "byte_offset": 2931,
+      "byte_offset": 3156,
       "id": "OPENC-LITERAL-RANGE-001",
       "topic_id": "core.03"
     },
     {
       "anchor": "OPENC-LITERAL-SEPARATOR-001",
       "byte_length": 382,
-      "byte_offset": 3651,
+      "byte_offset": 3876,
       "id": "OPENC-LITERAL-SEPARATOR-001",
       "topic_id": "core.03"
     },
     {
       "anchor": "OPENC-LITERAL-TEXT-001",
       "byte_length": 483,
-      "byte_offset": 3168,
+      "byte_offset": 3393,
       "id": "OPENC-LITERAL-TEXT-001",
       "topic_id": "core.03"
     },
     {
       "anchor": "OPENC-LITERAL-UNICODE-001",
       "byte_length": 296,
-      "byte_offset": 4682,
+      "byte_offset": 4907,
       "id": "OPENC-LITERAL-UNICODE-001",
       "topic_id": "core.03"
     },
@@ -1179,7 +1179,7 @@
     {
       "anchor": "OPENC-MEMBER-UNKNOWN-001",
       "byte_length": 187,
-      "byte_offset": 802,
+      "byte_offset": 1273,
       "id": "OPENC-MEMBER-UNKNOWN-001",
       "topic_id": "core.07"
     },
@@ -1914,14 +1914,14 @@
     {
       "anchor": "OPENC-PTR-ADDRESS-001",
       "byte_length": 622,
-      "byte_offset": 2568,
+      "byte_offset": 3039,
       "id": "OPENC-PTR-ADDRESS-001",
       "topic_id": "core.07"
     },
     {
       "anchor": "OPENC-PTR-ADDRESSABLE-001",
       "byte_length": 543,
-      "byte_offset": 3190,
+      "byte_offset": 3661,
       "id": "OPENC-PTR-ADDRESSABLE-001",
       "topic_id": "core.07"
     },
@@ -1935,7 +1935,7 @@
     {
       "anchor": "OPENC-PTR-ARITH-001",
       "byte_length": 185,
-      "byte_offset": 3877,
+      "byte_offset": 4348,
       "id": "OPENC-PTR-ARITH-001",
       "topic_id": "core.07"
     },
@@ -1970,7 +1970,7 @@
     {
       "anchor": "OPENC-PTR-COMPARE-001",
       "byte_length": 454,
-      "byte_offset": 4640,
+      "byte_offset": 5111,
       "id": "OPENC-PTR-COMPARE-001",
       "topic_id": "core.07"
     },
@@ -1998,7 +1998,7 @@
     {
       "anchor": "OPENC-PTR-DEREF-001",
       "byte_length": 144,
-      "byte_offset": 3733,
+      "byte_offset": 4204,
       "id": "OPENC-PTR-DEREF-001",
       "topic_id": "core.07"
     },
@@ -2040,7 +2040,7 @@
     {
       "anchor": "OPENC-PTR-NULL-001",
       "byte_length": 270,
-      "byte_offset": 4062,
+      "byte_offset": 4533,
       "id": "OPENC-PTR-NULL-001",
       "topic_id": "core.07"
     },
@@ -2467,21 +2467,21 @@
     {
       "anchor": "OPENC-SLICE-COPY-001",
       "byte_length": 349,
-      "byte_offset": 6335,
+      "byte_offset": 7918,
       "id": "OPENC-SLICE-COPY-001",
       "topic_id": "core.11"
     },
     {
       "anchor": "OPENC-SLICE-DISJOINT-001",
       "byte_length": 252,
-      "byte_offset": 5163,
+      "byte_offset": 6746,
       "id": "OPENC-SLICE-DISJOINT-001",
       "topic_id": "core.11"
     },
     {
       "anchor": "OPENC-SLICE-ESCAPE-001",
       "byte_length": 300,
-      "byte_offset": 6684,
+      "byte_offset": 8267,
       "id": "OPENC-SLICE-ESCAPE-001",
       "topic_id": "core.11"
     },
@@ -2516,21 +2516,21 @@
     {
       "anchor": "OPENC-SLICE-RANGE-CHECK-001",
       "byte_length": 223,
-      "byte_offset": 1147,
+      "byte_offset": 1618,
       "id": "OPENC-SLICE-RANGE-CHECK-001",
       "topic_id": "core.07"
     },
     {
       "anchor": "OPENC-SLICE-RANGE-DEFAULT-001",
       "byte_length": 324,
-      "byte_offset": 4839,
+      "byte_offset": 6422,
       "id": "OPENC-SLICE-RANGE-DEFAULT-001",
       "topic_id": "core.11"
     },
     {
       "anchor": "OPENC-SLICE-RANGE-EMPTY-001",
       "byte_length": 274,
-      "byte_offset": 4565,
+      "byte_offset": 6148,
       "id": "OPENC-SLICE-RANGE-EMPTY-001",
       "topic_id": "core.11"
     },
@@ -3012,7 +3012,7 @@
     },
     {
       "anchor": "OPENC-TEXT-CONVERT-001",
-      "byte_length": 307,
+      "byte_length": 1890,
       "byte_offset": 4258,
       "id": "OPENC-TEXT-CONVERT-001",
       "topic_id": "core.11"
@@ -3020,14 +3020,14 @@
     {
       "anchor": "OPENC-TEXT-COPY-001",
       "byte_length": 289,
-      "byte_offset": 5740,
+      "byte_offset": 7323,
       "id": "OPENC-TEXT-COPY-001",
       "topic_id": "core.11"
     },
     {
       "anchor": "OPENC-TEXT-EQUALITY-001",
       "byte_length": 325,
-      "byte_offset": 5415,
+      "byte_offset": 6998,
       "id": "OPENC-TEXT-EQUALITY-001",
       "topic_id": "core.11"
     },
@@ -3410,8 +3410,1583 @@
       "topic_id": "api.windows"
     },
     {
+      "anchor": "system.binary",
+      "byte_length": 22533,
+      "byte_offset": 0,
+      "id": "system.binary",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Export",
+      "byte_length": 314,
+      "byte_offset": 15865,
+      "id": "system.binary.Export",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Export.address",
+      "byte_length": 257,
+      "byte_offset": 16685,
+      "id": "system.binary.Export.address",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Export.forwarder",
+      "byte_length": 264,
+      "byte_offset": 17200,
+      "id": "system.binary.Export.forwarder",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Export.name",
+      "byte_length": 249,
+      "byte_offset": 16179,
+      "id": "system.binary.Export.name",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Export.ordinal",
+      "byte_length": 257,
+      "byte_offset": 16428,
+      "id": "system.binary.Export.ordinal",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Export.present",
+      "byte_length": 258,
+      "byte_offset": 16942,
+      "id": "system.binary.Export.present",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header",
+      "byte_length": 543,
+      "byte_offset": 7975,
+      "id": "system.binary.Header",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.characteristics",
+      "byte_length": 281,
+      "byte_offset": 9554,
+      "id": "system.binary.Header.characteristics",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.entry_rva",
+      "byte_length": 263,
+      "byte_offset": 9835,
+      "id": "system.binary.Header.entry_rva",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.export_bytes",
+      "byte_length": 272,
+      "byte_offset": 11181,
+      "id": "system.binary.Header.export_bytes",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.export_rva",
+      "byte_length": 266,
+      "byte_offset": 10915,
+      "id": "system.binary.Header.export_rva",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.exports",
+      "byte_length": 259,
+      "byte_offset": 12277,
+      "id": "system.binary.Header.exports",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.format",
+      "byte_length": 254,
+      "byte_offset": 8518,
+      "id": "system.binary.Header.format",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.header_bytes",
+      "byte_length": 274,
+      "byte_offset": 10641,
+      "id": "system.binary.Header.header_bytes",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.image_base",
+      "byte_length": 266,
+      "byte_offset": 10098,
+      "id": "system.binary.Header.image_base",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.import_bytes",
+      "byte_length": 272,
+      "byte_offset": 11719,
+      "id": "system.binary.Header.import_bytes",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.import_libraries",
+      "byte_length": 286,
+      "byte_offset": 11991,
+      "id": "system.binary.Header.import_libraries",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.import_rva",
+      "byte_length": 266,
+      "byte_offset": 11453,
+      "id": "system.binary.Header.import_rva",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.machine",
+      "byte_length": 257,
+      "byte_offset": 8772,
+      "id": "system.binary.Header.machine",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.section_table",
+      "byte_length": 277,
+      "byte_offset": 10364,
+      "id": "system.binary.Header.section_table",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.sections",
+      "byte_length": 262,
+      "byte_offset": 9029,
+      "id": "system.binary.Header.sections",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Header.timestamp",
+      "byte_length": 263,
+      "byte_offset": 9291,
+      "id": "system.binary.Header.timestamp",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Image",
+      "byte_length": 286,
+      "byte_offset": 17464,
+      "id": "system.binary.Image",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Image.data",
+      "byte_length": 255,
+      "byte_offset": 17750,
+      "id": "system.binary.Image.data",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Image.header",
+      "byte_length": 255,
+      "byte_offset": 18259,
+      "id": "system.binary.Image.header",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Image.length",
+      "byte_length": 254,
+      "byte_offset": 18005,
+      "id": "system.binary.Image.length",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Import",
+      "byte_length": 298,
+      "byte_offset": 14536,
+      "id": "system.binary.Import",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Import.by_ordinal",
+      "byte_length": 267,
+      "byte_offset": 15341,
+      "id": "system.binary.Import.by_ordinal",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Import.library",
+      "byte_length": 258,
+      "byte_offset": 14834,
+      "id": "system.binary.Import.library",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Import.name",
+      "byte_length": 249,
+      "byte_offset": 15092,
+      "id": "system.binary.Import.name",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Import.ordinal",
+      "byte_length": 257,
+      "byte_offset": 15608,
+      "id": "system.binary.Import.ordinal",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Section",
+      "byte_length": 363,
+      "byte_offset": 12536,
+      "id": "system.binary.Section",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Section.characteristics",
+      "byte_length": 283,
+      "byte_offset": 14253,
+      "id": "system.binary.Section.characteristics",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Section.file_bytes",
+      "byte_length": 270,
+      "byte_offset": 13983,
+      "id": "system.binary.Section.file_bytes",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Section.file_offset",
+      "byte_length": 273,
+      "byte_offset": 13710,
+      "id": "system.binary.Section.file_offset",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Section.name",
+      "byte_length": 251,
+      "byte_offset": 12899,
+      "id": "system.binary.Section.name",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Section.virtual_address",
+      "byte_length": 283,
+      "byte_offset": 13150,
+      "id": "system.binary.Section.virtual_address",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.Section.virtual_bytes",
+      "byte_length": 277,
+      "byte_offset": 13433,
+      "id": "system.binary.Section.virtual_bytes",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.close",
+      "byte_length": 236,
+      "byte_offset": 20543,
+      "id": "system.binary.close",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.copy",
+      "byte_length": 300,
+      "byte_offset": 19721,
+      "id": "system.binary.copy",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.export-symbol",
+      "byte_length": 299,
+      "byte_offset": 22234,
+      "id": "system.binary.export-symbol",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.export-symbol",
+      "byte_length": 299,
+      "byte_offset": 22234,
+      "id": "system.binary.export_symbol",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.header",
+      "byte_length": 247,
+      "byte_offset": 20779,
+      "id": "system.binary.header",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.import-library",
+      "byte_length": 301,
+      "byte_offset": 21612,
+      "id": "system.binary.import-library",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.import-symbol",
+      "byte_length": 321,
+      "byte_offset": 21913,
+      "id": "system.binary.import-symbol",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.import-library",
+      "byte_length": 301,
+      "byte_offset": 21612,
+      "id": "system.binary.import_library",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.import-symbol",
+      "byte_length": 321,
+      "byte_offset": 21913,
+      "id": "system.binary.import_symbol",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.inspect",
+      "byte_length": 275,
+      "byte_offset": 20021,
+      "id": "system.binary.inspect",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.load",
+      "byte_length": 247,
+      "byte_offset": 20296,
+      "id": "system.binary.load",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.read-u16",
+      "byte_length": 307,
+      "byte_offset": 18800,
+      "id": "system.binary.read-u16",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.read-u32",
+      "byte_length": 307,
+      "byte_offset": 19107,
+      "id": "system.binary.read-u32",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.read-u64",
+      "byte_length": 307,
+      "byte_offset": 19414,
+      "id": "system.binary.read-u64",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.read-u8",
+      "byte_length": 286,
+      "byte_offset": 18514,
+      "id": "system.binary.read-u8",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.read-u16",
+      "byte_length": 307,
+      "byte_offset": 18800,
+      "id": "system.binary.read_u16",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.read-u32",
+      "byte_length": 307,
+      "byte_offset": 19107,
+      "id": "system.binary.read_u32",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.read-u64",
+      "byte_length": 307,
+      "byte_offset": 19414,
+      "id": "system.binary.read_u64",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.read-u8",
+      "byte_length": 286,
+      "byte_offset": 18514,
+      "id": "system.binary.read_u8",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.rva-offset",
+      "byte_length": 303,
+      "byte_offset": 21026,
+      "id": "system.binary.rva-offset",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.rva-offset",
+      "byte_length": 303,
+      "byte_offset": 21026,
+      "id": "system.binary.rva_offset",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.binary.section",
+      "byte_length": 283,
+      "byte_offset": 21329,
+      "id": "system.binary.section",
+      "topic_id": "api.system.binary"
+    },
+    {
+      "anchor": "system.data",
+      "byte_length": 35126,
+      "byte_offset": 0,
+      "id": "system.data",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.Duration",
+      "byte_length": 250,
+      "byte_offset": 33739,
+      "id": "system.data.Duration",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.Duration.nanoseconds",
+      "byte_length": 269,
+      "byte_offset": 33989,
+      "id": "system.data.Duration.nanoseconds",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonDocument",
+      "byte_length": 387,
+      "byte_offset": 19360,
+      "id": "system.data.JsonDocument",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonDocument.buffer",
+      "byte_length": 271,
+      "byte_offset": 19747,
+      "id": "system.data.JsonDocument.buffer",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonDocument.count",
+      "byte_length": 261,
+      "byte_offset": 20555,
+      "id": "system.data.JsonDocument.count",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonDocument.depth_limit",
+      "byte_length": 279,
+      "byte_offset": 21092,
+      "id": "system.data.JsonDocument.depth_limit",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonDocument.node_limit",
+      "byte_length": 276,
+      "byte_offset": 20816,
+      "id": "system.data.JsonDocument.node_limit",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonDocument.revision",
+      "byte_length": 268,
+      "byte_offset": 21371,
+      "id": "system.data.JsonDocument.revision",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonDocument.used",
+      "byte_length": 258,
+      "byte_offset": 20297,
+      "id": "system.data.JsonDocument.used",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonDocument.value_limit",
+      "byte_length": 279,
+      "byte_offset": 20018,
+      "id": "system.data.JsonDocument.value_limit",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonNode",
+      "byte_length": 290,
+      "byte_offset": 21639,
+      "id": "system.data.JsonNode",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonNode.index",
+      "byte_length": 253,
+      "byte_offset": 22451,
+      "id": "system.data.JsonNode.index",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonNode.owner",
+      "byte_length": 262,
+      "byte_offset": 21929,
+      "id": "system.data.JsonNode.owner",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.JsonNode.revision",
+      "byte_length": 260,
+      "byte_offset": 22191,
+      "id": "system.data.JsonNode.revision",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextBuilder",
+      "byte_length": 281,
+      "byte_offset": 16919,
+      "id": "system.data.TextBuilder",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextBuilder.buffer",
+      "byte_length": 269,
+      "byte_offset": 17200,
+      "id": "system.data.TextBuilder.buffer",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextBuilder.used",
+      "byte_length": 256,
+      "byte_offset": 17469,
+      "id": "system.data.TextBuilder.used",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextList",
+      "byte_length": 333,
+      "byte_offset": 17725,
+      "id": "system.data.TextList",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextList.buffer",
+      "byte_length": 263,
+      "byte_offset": 18058,
+      "id": "system.data.TextList.buffer",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextList.byte_limit",
+      "byte_length": 268,
+      "byte_offset": 19092,
+      "id": "system.data.TextList.byte_limit",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextList.count",
+      "byte_length": 253,
+      "byte_offset": 18321,
+      "id": "system.data.TextList.count",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextList.item_limit",
+      "byte_length": 268,
+      "byte_offset": 18824,
+      "id": "system.data.TextList.item_limit",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.TextList.used",
+      "byte_length": 250,
+      "byte_offset": 18574,
+      "id": "system.data.TextList.used",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.append",
+      "byte_length": 256,
+      "byte_offset": 23237,
+      "id": "system.data.append",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.builder",
+      "byte_length": 265,
+      "byte_offset": 22704,
+      "id": "system.data.builder",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.builder-destroy",
+      "byte_length": 268,
+      "byte_offset": 22969,
+      "id": "system.data.builder-destroy",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.builder-destroy",
+      "byte_length": 268,
+      "byte_offset": 22969,
+      "id": "system.data.builder_destroy",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.duration-add",
+      "byte_length": 289,
+      "byte_offset": 34837,
+      "id": "system.data.duration-add",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.duration-milliseconds",
+      "byte_length": 297,
+      "byte_offset": 34258,
+      "id": "system.data.duration-milliseconds",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.duration-seconds",
+      "byte_length": 282,
+      "byte_offset": 34555,
+      "id": "system.data.duration-seconds",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.duration-add",
+      "byte_length": 289,
+      "byte_offset": 34837,
+      "id": "system.data.duration_add",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.duration-milliseconds",
+      "byte_length": 297,
+      "byte_offset": 34258,
+      "id": "system.data.duration_milliseconds",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.duration-seconds",
+      "byte_length": 282,
+      "byte_offset": 34555,
+      "id": "system.data.duration_seconds",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.finish",
+      "byte_length": 266,
+      "byte_offset": 23493,
+      "id": "system.data.finish",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-array-append-boolean",
+      "byte_length": 331,
+      "byte_offset": 31472,
+      "id": "system.data.json-array-append-boolean",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-array-append-null",
+      "byte_length": 310,
+      "byte_offset": 31803,
+      "id": "system.data.json-array-append-null",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-array-append-number",
+      "byte_length": 329,
+      "byte_offset": 31143,
+      "id": "system.data.json-array-append-number",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-array-append-string",
+      "byte_length": 328,
+      "byte_offset": 30815,
+      "id": "system.data.json-array-append-string",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-at",
+      "byte_length": 305,
+      "byte_offset": 27812,
+      "id": "system.data.json-at",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-boolean",
+      "byte_length": 303,
+      "byte_offset": 29322,
+      "id": "system.data.json-boolean",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-count",
+      "byte_length": 298,
+      "byte_offset": 27514,
+      "id": "system.data.json-count",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-destroy",
+      "byte_length": 263,
+      "byte_offset": 25735,
+      "id": "system.data.json-destroy",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-key",
+      "byte_length": 291,
+      "byte_offset": 28117,
+      "id": "system.data.json-key",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-kind",
+      "byte_length": 295,
+      "byte_offset": 27219,
+      "id": "system.data.json-kind",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-member",
+      "byte_length": 314,
+      "byte_offset": 28408,
+      "id": "system.data.json-member",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-number",
+      "byte_length": 300,
+      "byte_offset": 29022,
+      "id": "system.data.json-number",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-object-add-boolean",
+      "byte_length": 335,
+      "byte_offset": 32778,
+      "id": "system.data.json-object-add-boolean",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-object-add-null",
+      "byte_length": 314,
+      "byte_offset": 33113,
+      "id": "system.data.json-object-add-null",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-object-add-number",
+      "byte_length": 333,
+      "byte_offset": 32445,
+      "id": "system.data.json-object-add-number",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-object-add-string",
+      "byte_length": 332,
+      "byte_offset": 32113,
+      "id": "system.data.json-object-add-string",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-parse",
+      "byte_length": 325,
+      "byte_offset": 25998,
+      "id": "system.data.json-parse",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-parse-bytes",
+      "byte_length": 361,
+      "byte_offset": 26323,
+      "id": "system.data.json-parse-bytes",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-revision",
+      "byte_length": 271,
+      "byte_offset": 26948,
+      "id": "system.data.json-revision",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-root",
+      "byte_length": 264,
+      "byte_offset": 26684,
+      "id": "system.data.json-root",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-serialize",
+      "byte_length": 312,
+      "byte_offset": 33427,
+      "id": "system.data.json-serialize",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-set-boolean",
+      "byte_length": 304,
+      "byte_offset": 30228,
+      "id": "system.data.json-set-boolean",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-set-null",
+      "byte_length": 283,
+      "byte_offset": 30532,
+      "id": "system.data.json-set-null",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-set-number",
+      "byte_length": 302,
+      "byte_offset": 29926,
+      "id": "system.data.json-set-number",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-set-string",
+      "byte_length": 301,
+      "byte_offset": 29625,
+      "id": "system.data.json-set-string",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-string",
+      "byte_length": 300,
+      "byte_offset": 28722,
+      "id": "system.data.json-string",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-array-append-boolean",
+      "byte_length": 331,
+      "byte_offset": 31472,
+      "id": "system.data.json_array_append_boolean",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-array-append-null",
+      "byte_length": 310,
+      "byte_offset": 31803,
+      "id": "system.data.json_array_append_null",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-array-append-number",
+      "byte_length": 329,
+      "byte_offset": 31143,
+      "id": "system.data.json_array_append_number",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-array-append-string",
+      "byte_length": 328,
+      "byte_offset": 30815,
+      "id": "system.data.json_array_append_string",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-at",
+      "byte_length": 305,
+      "byte_offset": 27812,
+      "id": "system.data.json_at",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-boolean",
+      "byte_length": 303,
+      "byte_offset": 29322,
+      "id": "system.data.json_boolean",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-count",
+      "byte_length": 298,
+      "byte_offset": 27514,
+      "id": "system.data.json_count",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-destroy",
+      "byte_length": 263,
+      "byte_offset": 25735,
+      "id": "system.data.json_destroy",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-key",
+      "byte_length": 291,
+      "byte_offset": 28117,
+      "id": "system.data.json_key",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-kind",
+      "byte_length": 295,
+      "byte_offset": 27219,
+      "id": "system.data.json_kind",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-member",
+      "byte_length": 314,
+      "byte_offset": 28408,
+      "id": "system.data.json_member",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-number",
+      "byte_length": 300,
+      "byte_offset": 29022,
+      "id": "system.data.json_number",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-object-add-boolean",
+      "byte_length": 335,
+      "byte_offset": 32778,
+      "id": "system.data.json_object_add_boolean",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-object-add-null",
+      "byte_length": 314,
+      "byte_offset": 33113,
+      "id": "system.data.json_object_add_null",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-object-add-number",
+      "byte_length": 333,
+      "byte_offset": 32445,
+      "id": "system.data.json_object_add_number",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-object-add-string",
+      "byte_length": 332,
+      "byte_offset": 32113,
+      "id": "system.data.json_object_add_string",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-parse",
+      "byte_length": 325,
+      "byte_offset": 25998,
+      "id": "system.data.json_parse",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-parse-bytes",
+      "byte_length": 361,
+      "byte_offset": 26323,
+      "id": "system.data.json_parse_bytes",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-revision",
+      "byte_length": 271,
+      "byte_offset": 26948,
+      "id": "system.data.json_revision",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-root",
+      "byte_length": 264,
+      "byte_offset": 26684,
+      "id": "system.data.json_root",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-serialize",
+      "byte_length": 312,
+      "byte_offset": 33427,
+      "id": "system.data.json_serialize",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-set-boolean",
+      "byte_length": 304,
+      "byte_offset": 30228,
+      "id": "system.data.json_set_boolean",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-set-null",
+      "byte_length": 283,
+      "byte_offset": 30532,
+      "id": "system.data.json_set_null",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-set-number",
+      "byte_length": 302,
+      "byte_offset": 29926,
+      "id": "system.data.json_set_number",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-set-string",
+      "byte_length": 301,
+      "byte_offset": 29625,
+      "id": "system.data.json_set_string",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.json-string",
+      "byte_length": 300,
+      "byte_offset": 28722,
+      "id": "system.data.json_string",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-append",
+      "byte_length": 268,
+      "byte_offset": 24301,
+      "id": "system.data.list-append",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-at",
+      "byte_length": 279,
+      "byte_offset": 24826,
+      "id": "system.data.list-at",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-count",
+      "byte_length": 257,
+      "byte_offset": 24569,
+      "id": "system.data.list-count",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-destroy",
+      "byte_length": 256,
+      "byte_offset": 24045,
+      "id": "system.data.list-destroy",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-finish",
+      "byte_length": 312,
+      "byte_offset": 25105,
+      "id": "system.data.list-finish",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-split",
+      "byte_length": 318,
+      "byte_offset": 25417,
+      "id": "system.data.list-split",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-append",
+      "byte_length": 268,
+      "byte_offset": 24301,
+      "id": "system.data.list_append",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-at",
+      "byte_length": 279,
+      "byte_offset": 24826,
+      "id": "system.data.list_at",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-count",
+      "byte_length": 257,
+      "byte_offset": 24569,
+      "id": "system.data.list_count",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-destroy",
+      "byte_length": 256,
+      "byte_offset": 24045,
+      "id": "system.data.list_destroy",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-finish",
+      "byte_length": 312,
+      "byte_offset": 25105,
+      "id": "system.data.list_finish",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.list-split",
+      "byte_length": 318,
+      "byte_offset": 25417,
+      "id": "system.data.list_split",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.text-list",
+      "byte_length": 286,
+      "byte_offset": 23759,
+      "id": "system.data.text-list",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.data.text-list",
+      "byte_length": 286,
+      "byte_offset": 23759,
+      "id": "system.data.text_list",
+      "topic_id": "api.system.data"
+    },
+    {
+      "anchor": "system.document",
+      "byte_length": 27703,
+      "byte_offset": 0,
+      "id": "system.document",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Change",
+      "byte_length": 310,
+      "byte_offset": 16485,
+      "id": "system.document.Change",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Change.after_bytes",
+      "byte_length": 275,
+      "byte_offset": 17337,
+      "id": "system.document.Change.after_bytes",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Change.before_bytes",
+      "byte_length": 278,
+      "byte_offset": 17059,
+      "id": "system.document.Change.before_bytes",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Change.kind",
+      "byte_length": 252,
+      "byte_offset": 17612,
+      "id": "system.document.Change.kind",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Change.revision",
+      "byte_length": 264,
+      "byte_offset": 16795,
+      "id": "system.document.Change.revision",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document",
+      "byte_length": 523,
+      "byte_offset": 12378,
+      "id": "system.document.Document",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.baseline_length",
+      "byte_length": 291,
+      "byte_offset": 13700,
+      "id": "system.document.Document.baseline_length",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.capacity",
+      "byte_length": 270,
+      "byte_offset": 13166,
+      "id": "system.document.Document.capacity",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.change_after",
+      "byte_length": 282,
+      "byte_offset": 15926,
+      "id": "system.document.Document.change_after",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.change_before",
+      "byte_length": 285,
+      "byte_offset": 15641,
+      "id": "system.document.Document.change_before",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.change_kind",
+      "byte_length": 277,
+      "byte_offset": 16208,
+      "id": "system.document.Document.change_kind",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.data",
+      "byte_length": 265,
+      "byte_offset": 12901,
+      "id": "system.document.Document.data",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.history_length",
+      "byte_length": 288,
+      "byte_offset": 13991,
+      "id": "system.document.Document.history_length",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.length",
+      "byte_length": 264,
+      "byte_offset": 13436,
+      "id": "system.document.Document.length",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.pending",
+      "byte_length": 266,
+      "byte_offset": 14825,
+      "id": "system.document.Document.pending",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.redo_ready",
+      "byte_length": 275,
+      "byte_offset": 15366,
+      "id": "system.document.Document.redo_ready",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.revision",
+      "byte_length": 268,
+      "byte_offset": 14279,
+      "id": "system.document.Document.revision",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.transaction",
+      "byte_length": 278,
+      "byte_offset": 14547,
+      "id": "system.document.Document.transaction",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.Document.undo_ready",
+      "byte_length": 275,
+      "byte_offset": 15091,
+      "id": "system.document.Document.undo_ready",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileChange",
+      "byte_length": 322,
+      "byte_offset": 23607,
+      "id": "system.document.FileChange",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileChange.after_bytes",
+      "byte_length": 283,
+      "byte_offset": 24747,
+      "id": "system.document.FileChange.after_bytes",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileChange.before_bytes",
+      "byte_length": 286,
+      "byte_offset": 24461,
+      "id": "system.document.FileChange.before_bytes",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileChange.kind",
+      "byte_length": 260,
+      "byte_offset": 24201,
+      "id": "system.document.FileChange.kind",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileChange.revision",
+      "byte_length": 272,
+      "byte_offset": 23929,
+      "id": "system.document.FileChange.revision",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileWatch",
+      "byte_length": 374,
+      "byte_offset": 21357,
+      "id": "system.document.FileWatch",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileWatch.cancelled",
+      "byte_length": 274,
+      "byte_offset": 23333,
+      "id": "system.document.FileWatch.cancelled",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileWatch.capacity",
+      "byte_length": 272,
+      "byte_offset": 22257,
+      "id": "system.document.FileWatch.capacity",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileWatch.data",
+      "byte_length": 267,
+      "byte_offset": 21731,
+      "id": "system.document.FileWatch.data",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileWatch.length",
+      "byte_length": 266,
+      "byte_offset": 22529,
+      "id": "system.document.FileWatch.length",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileWatch.path",
+      "byte_length": 259,
+      "byte_offset": 21998,
+      "id": "system.document.FileWatch.path",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileWatch.present",
+      "byte_length": 268,
+      "byte_offset": 23065,
+      "id": "system.document.FileWatch.present",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.FileWatch.revision",
+      "byte_length": 270,
+      "byte_offset": 22795,
+      "id": "system.document.FileWatch.revision",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.begin",
+      "byte_length": 259,
+      "byte_offset": 18920,
+      "id": "system.document.begin",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.cancel",
+      "byte_length": 262,
+      "byte_offset": 19739,
+      "id": "system.document.cancel",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.close",
+      "byte_length": 243,
+      "byte_offset": 18143,
+      "id": "system.document.close",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.commit",
+      "byte_length": 262,
+      "byte_offset": 19477,
+      "id": "system.document.commit",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.create",
+      "byte_length": 279,
+      "byte_offset": 17864,
+      "id": "system.document.create",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.edit",
+      "byte_length": 298,
+      "byte_offset": 19179,
+      "id": "system.document.edit",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.json-apply",
+      "byte_length": 325,
+      "byte_offset": 27378,
+      "id": "system.document.json-apply",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.json-snapshot",
+      "byte_length": 360,
+      "byte_offset": 27018,
+      "id": "system.document.json-snapshot",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.json-apply",
+      "byte_length": 325,
+      "byte_offset": 27378,
+      "id": "system.document.json_apply",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.json-snapshot",
+      "byte_length": 360,
+      "byte_offset": 27018,
+      "id": "system.document.json_snapshot",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.load",
+      "byte_length": 270,
+      "byte_offset": 21087,
+      "id": "system.document.load",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.observe",
+      "byte_length": 287,
+      "byte_offset": 20513,
+      "id": "system.document.observe",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.redo",
+      "byte_length": 256,
+      "byte_offset": 20257,
+      "id": "system.document.redo",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.revision",
+      "byte_length": 257,
+      "byte_offset": 18386,
+      "id": "system.document.revision",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.save",
+      "byte_length": 287,
+      "byte_offset": 20800,
+      "id": "system.document.save",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.save-checked",
+      "byte_length": 329,
+      "byte_offset": 26689,
+      "id": "system.document.save-checked",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.save-checked",
+      "byte_length": 329,
+      "byte_offset": 26689,
+      "id": "system.document.save_checked",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.snapshot",
+      "byte_length": 277,
+      "byte_offset": 18643,
+      "id": "system.document.snapshot",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.undo",
+      "byte_length": 256,
+      "byte_offset": 20001,
+      "id": "system.document.undo",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch",
+      "byte_length": 274,
+      "byte_offset": 25030,
+      "id": "system.document.watch",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-cancel",
+      "byte_length": 267,
+      "byte_offset": 25842,
+      "id": "system.document.watch-cancel",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-close",
+      "byte_length": 262,
+      "byte_offset": 25304,
+      "id": "system.document.watch-close",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-poll",
+      "byte_length": 284,
+      "byte_offset": 26405,
+      "id": "system.document.watch-poll",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-revision",
+      "byte_length": 276,
+      "byte_offset": 25566,
+      "id": "system.document.watch-revision",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-snapshot",
+      "byte_length": 296,
+      "byte_offset": 26109,
+      "id": "system.document.watch-snapshot",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-cancel",
+      "byte_length": 267,
+      "byte_offset": 25842,
+      "id": "system.document.watch_cancel",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-close",
+      "byte_length": 262,
+      "byte_offset": 25304,
+      "id": "system.document.watch_close",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-poll",
+      "byte_length": 284,
+      "byte_offset": 26405,
+      "id": "system.document.watch_poll",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-revision",
+      "byte_length": 276,
+      "byte_offset": 25566,
+      "id": "system.document.watch_revision",
+      "topic_id": "api.system.document"
+    },
+    {
+      "anchor": "system.document.watch-snapshot",
+      "byte_length": 296,
+      "byte_offset": 26109,
+      "id": "system.document.watch_snapshot",
+      "topic_id": "api.system.document"
+    },
+    {
       "anchor": "system.file",
-      "byte_length": 36567,
+      "byte_length": 44934,
       "byte_offset": 0,
       "id": "system.file",
       "topic_id": "api.system.file"
@@ -3419,303 +4994,541 @@
     {
       "anchor": "system.file.Directory",
       "byte_length": 988,
-      "byte_offset": 22703,
+      "byte_offset": 31070,
       "id": "system.file.Directory",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.Directory.data",
       "byte_length": 785,
-      "byte_offset": 23691,
+      "byte_offset": 32058,
       "id": "system.file.Directory.data",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.Directory.first",
       "byte_length": 785,
-      "byte_offset": 25274,
+      "byte_offset": 33641,
       "id": "system.file.Directory.first",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.Directory.handle",
       "byte_length": 798,
-      "byte_offset": 24476,
+      "byte_offset": 32843,
       "id": "system.file.Directory.handle",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.DirectoryEntry",
       "byte_length": 992,
-      "byte_offset": 26059,
+      "byte_offset": 34426,
       "id": "system.file.DirectoryEntry",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.DirectoryEntry.is_directory",
       "byte_length": 788,
-      "byte_offset": 27816,
+      "byte_offset": 36183,
       "id": "system.file.DirectoryEntry.is_directory",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.DirectoryEntry.is_symlink",
       "byte_length": 810,
-      "byte_offset": 28604,
+      "byte_offset": 36971,
       "id": "system.file.DirectoryEntry.is_symlink",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.DirectoryEntry.name",
       "byte_length": 765,
-      "byte_offset": 27051,
+      "byte_offset": 35418,
       "id": "system.file.DirectoryEntry.name",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.DirectoryEntry.size",
       "byte_length": 793,
-      "byte_offset": 29414,
+      "byte_offset": 37781,
       "id": "system.file.DirectoryEntry.size",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.File",
       "byte_length": 1339,
-      "byte_offset": 18767,
+      "byte_offset": 18917,
       "id": "system.file.File",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.File.handle",
       "byte_length": 1279,
-      "byte_offset": 20106,
+      "byte_offset": 20256,
       "id": "system.file.File.handle",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.File.open",
-      "byte_length": 1318,
-      "byte_offset": 21385,
+      "byte_length": 5274,
+      "byte_offset": 21535,
       "id": "system.file.File.open",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.close",
       "byte_length": 1121,
-      "byte_offset": 17646,
+      "byte_offset": 17796,
       "id": "system.file.close",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.close-directory",
       "byte_length": 716,
-      "byte_offset": 32157,
+      "byte_offset": 40524,
       "id": "system.file.close-directory",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.close-directory",
       "byte_length": 716,
-      "byte_offset": 32157,
+      "byte_offset": 40524,
       "id": "system.file.close_directory",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.copy",
+      "byte_length": 2347,
+      "byte_offset": 28723,
+      "id": "system.file.copy",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.create-directory",
       "byte_length": 890,
-      "byte_offset": 33887,
+      "byte_offset": 42254,
       "id": "system.file.create-directory",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.create-directory",
       "byte_length": 890,
-      "byte_offset": 33887,
+      "byte_offset": 42254,
       "id": "system.file.create_directory",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.flush",
       "byte_length": 1034,
-      "byte_offset": 16612,
+      "byte_offset": 16762,
       "id": "system.file.flush",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.info",
       "byte_length": 1014,
-      "byte_offset": 32873,
+      "byte_offset": 41240,
       "id": "system.file.info",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.next-entry",
       "byte_length": 896,
-      "byte_offset": 31261,
+      "byte_offset": 39628,
       "id": "system.file.next-entry",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.next-entry",
       "byte_length": 896,
-      "byte_offset": 31261,
+      "byte_offset": 39628,
       "id": "system.file.next_entry",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-directory",
       "byte_length": 1054,
-      "byte_offset": 30207,
+      "byte_offset": 38574,
       "id": "system.file.open-directory",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-read",
       "byte_length": 1228,
-      "byte_offset": 4517,
+      "byte_offset": 4667,
       "id": "system.file.open-read",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-write",
       "byte_length": 1408,
-      "byte_offset": 5745,
+      "byte_offset": 5895,
       "id": "system.file.open-write",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-directory",
       "byte_length": 1054,
-      "byte_offset": 30207,
+      "byte_offset": 38574,
       "id": "system.file.open_directory",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-read",
       "byte_length": 1228,
-      "byte_offset": 4517,
+      "byte_offset": 4667,
       "id": "system.file.open_read",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.open-write",
       "byte_length": 1408,
-      "byte_offset": 5745,
+      "byte_offset": 5895,
       "id": "system.file.open_write",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-all",
       "byte_length": 1462,
-      "byte_offset": 7153,
+      "byte_offset": 7303,
       "id": "system.file.read-all",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-bytes",
       "byte_length": 1139,
-      "byte_offset": 13807,
+      "byte_offset": 13957,
       "id": "system.file.read-bytes",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-bytes-raw",
       "byte_length": 1666,
-      "byte_offset": 14946,
+      "byte_offset": 15096,
       "id": "system.file.read-bytes-raw",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-text",
       "byte_length": 1318,
-      "byte_offset": 9883,
+      "byte_offset": 10033,
       "id": "system.file.read-text",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-all",
       "byte_length": 1462,
-      "byte_offset": 7153,
+      "byte_offset": 7303,
       "id": "system.file.read_all",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-bytes",
       "byte_length": 1139,
-      "byte_offset": 13807,
+      "byte_offset": 13957,
       "id": "system.file.read_bytes",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-bytes-raw",
       "byte_length": 1666,
-      "byte_offset": 14946,
+      "byte_offset": 15096,
       "id": "system.file.read_bytes_raw",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.read-text",
       "byte_length": 1318,
-      "byte_offset": 9883,
+      "byte_offset": 10033,
       "id": "system.file.read_text",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.remove",
       "byte_length": 862,
-      "byte_offset": 34777,
+      "byte_offset": 43144,
       "id": "system.file.remove",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.rename",
       "byte_length": 928,
-      "byte_offset": 35639,
+      "byte_offset": 44006,
       "id": "system.file.rename",
+      "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.file.temporary",
+      "byte_length": 1914,
+      "byte_offset": 26809,
+      "id": "system.file.temporary",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-all",
       "byte_length": 1268,
-      "byte_offset": 8615,
+      "byte_offset": 8765,
       "id": "system.file.write-all",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-bytes",
       "byte_length": 1473,
-      "byte_offset": 12334,
+      "byte_offset": 12484,
       "id": "system.file.write-bytes",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-text",
       "byte_length": 1133,
-      "byte_offset": 11201,
+      "byte_offset": 11351,
       "id": "system.file.write-text",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-all",
       "byte_length": 1268,
-      "byte_offset": 8615,
+      "byte_offset": 8765,
       "id": "system.file.write_all",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-bytes",
       "byte_length": 1473,
-      "byte_offset": 12334,
+      "byte_offset": 12484,
       "id": "system.file.write_bytes",
       "topic_id": "api.system.file"
     },
     {
       "anchor": "system.file.write-text",
       "byte_length": 1133,
-      "byte_offset": 11201,
+      "byte_offset": 11351,
       "id": "system.file.write_text",
       "topic_id": "api.system.file"
+    },
+    {
+      "anchor": "system.http",
+      "byte_length": 24226,
+      "byte_offset": 0,
+      "id": "system.http",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.CancelSignal",
+      "byte_length": 261,
+      "byte_offset": 18207,
+      "id": "system.http.CancelSignal",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.CancelSignal.handle",
+      "byte_length": 264,
+      "byte_offset": 18468,
+      "id": "system.http.CancelSignal.handle",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Event",
+      "byte_length": 298,
+      "byte_offset": 21757,
+      "id": "system.http.Event",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Event.backing",
+      "byte_length": 260,
+      "byte_offset": 22055,
+      "id": "system.http.Event.backing",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Event.error",
+      "byte_length": 245,
+      "byte_offset": 22812,
+      "id": "system.http.Event.error",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Event.kind",
+      "byte_length": 242,
+      "byte_offset": 22315,
+      "id": "system.http.Event.kind",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Event.request",
+      "byte_length": 255,
+      "byte_offset": 22557,
+      "id": "system.http.Event.request",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Options",
+      "byte_length": 313,
+      "byte_offset": 16827,
+      "id": "system.http.Options",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Options.allow_http",
+      "byte_length": 265,
+      "byte_offset": 17942,
+      "id": "system.http.Options.allow_http",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Options.byte_limit",
+      "byte_length": 266,
+      "byte_offset": 17404,
+      "id": "system.http.Options.byte_limit",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Options.cancel_event",
+      "byte_length": 272,
+      "byte_offset": 17670,
+      "id": "system.http.Options.cancel_event",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Options.timeout_ms",
+      "byte_length": 264,
+      "byte_offset": 17140,
+      "id": "system.http.Options.timeout_ms",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Request",
+      "byte_length": 301,
+      "byte_offset": 20421,
+      "id": "system.http.Request",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Request.connection",
+      "byte_length": 264,
+      "byte_offset": 20722,
+      "id": "system.http.Request.connection",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Request.keep_alive",
+      "byte_length": 265,
+      "byte_offset": 21492,
+      "id": "system.http.Request.keep_alive",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Request.method",
+      "byte_length": 253,
+      "byte_offset": 20986,
+      "id": "system.http.Request.method",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.Request.target",
+      "byte_length": 253,
+      "byte_offset": 21239,
+      "id": "system.http.Request.target",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.cancel-signal-destroy",
+      "byte_length": 287,
+      "byte_offset": 19544,
+      "id": "system.http.cancel-signal-destroy",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.cancel-signal-handle",
+      "byte_length": 291,
+      "byte_offset": 19253,
+      "id": "system.http.cancel-signal-handle",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.cancel-signal-destroy",
+      "byte_length": 287,
+      "byte_offset": 19544,
+      "id": "system.http.cancel_signal_destroy",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.cancel-signal-handle",
+      "byte_length": 291,
+      "byte_offset": 19253,
+      "id": "system.http.cancel_signal_handle",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.defaults",
+      "byte_length": 229,
+      "byte_offset": 18732,
+      "id": "system.http.defaults",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.download",
+      "byte_length": 302,
+      "byte_offset": 20119,
+      "id": "system.http.download",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.event-destroy",
+      "byte_length": 256,
+      "byte_offset": 23057,
+      "id": "system.http.event-destroy",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.event-destroy",
+      "byte_length": 256,
+      "byte_offset": 23057,
+      "id": "system.http.event_destroy",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.get",
+      "byte_length": 288,
+      "byte_offset": 19831,
+      "id": "system.http.get",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.listen",
+      "byte_length": 308,
+      "byte_offset": 23313,
+      "id": "system.http.listen",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.open-cancel-signal",
+      "byte_length": 292,
+      "byte_offset": 18961,
+      "id": "system.http.open-cancel-signal",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.open-cancel-signal",
+      "byte_length": 292,
+      "byte_offset": 18961,
+      "id": "system.http.open_cancel_signal",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.poll",
+      "byte_length": 267,
+      "byte_offset": 23621,
+      "id": "system.http.poll",
+      "topic_id": "api.system.http"
+    },
+    {
+      "anchor": "system.http.respond",
+      "byte_length": 338,
+      "byte_offset": 23888,
+      "id": "system.http.respond",
+      "topic_id": "api.system.http"
     },
     {
       "anchor": "system.io",
@@ -3984,6 +5797,251 @@
       "topic_id": "api.system.memory"
     },
     {
+      "anchor": "system.net",
+      "byte_length": 11530,
+      "byte_offset": 0,
+      "id": "system.net",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Event",
+      "byte_length": 288,
+      "byte_offset": 8051,
+      "id": "system.net.Event",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Event.available",
+      "byte_length": 257,
+      "byte_offset": 8837,
+      "id": "system.net.Event.available",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Event.connection",
+      "byte_length": 258,
+      "byte_offset": 8579,
+      "id": "system.net.Event.connection",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Event.error",
+      "byte_length": 243,
+      "byte_offset": 9094,
+      "id": "system.net.Event.error",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Event.kind",
+      "byte_length": 240,
+      "byte_offset": 8339,
+      "id": "system.net.Event.kind",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server",
+      "byte_length": 503,
+      "byte_offset": 4178,
+      "id": "system.net.Server",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.active",
+      "byte_length": 249,
+      "byte_offset": 7802,
+      "id": "system.net.Server.active",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.buffers",
+      "byte_length": 260,
+      "byte_offset": 4935,
+      "id": "system.net.Server.buffers",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.capacity",
+      "byte_length": 256,
+      "byte_offset": 5713,
+      "id": "system.net.Server.capacity",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.completion",
+      "byte_length": 262,
+      "byte_offset": 5195,
+      "id": "system.net.Server.completion",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.listener",
+      "byte_length": 256,
+      "byte_offset": 5457,
+      "id": "system.net.Server.listener",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.pending",
+      "byte_length": 253,
+      "byte_offset": 6496,
+      "id": "system.net.Server.pending",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.read_limit",
+      "byte_length": 262,
+      "byte_offset": 5969,
+      "id": "system.net.Server.read_limit",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.scanned",
+      "byte_length": 251,
+      "byte_offset": 7009,
+      "id": "system.net.Server.scanned",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.slots",
+      "byte_length": 254,
+      "byte_offset": 4681,
+      "id": "system.net.Server.slots",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.sweep_index",
+      "byte_length": 265,
+      "byte_offset": 7260,
+      "id": "system.net.Server.sweep_index",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.sweep_remaining",
+      "byte_length": 277,
+      "byte_offset": 7525,
+      "id": "system.net.Server.sweep_remaining",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.timeout_ms",
+      "byte_length": 260,
+      "byte_offset": 6749,
+      "id": "system.net.Server.timeout_ms",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.Server.write_limit",
+      "byte_length": 265,
+      "byte_offset": 6231,
+      "id": "system.net.Server.write_limit",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.cancel",
+      "byte_length": 253,
+      "byte_offset": 9337,
+      "id": "system.net.cancel",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.close",
+      "byte_length": 232,
+      "byte_offset": 9590,
+      "id": "system.net.close",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.listen",
+      "byte_length": 336,
+      "byte_offset": 9822,
+      "id": "system.net.listen",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.local-port",
+      "byte_length": 263,
+      "byte_offset": 10158,
+      "id": "system.net.local-port",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.local-port",
+      "byte_length": 263,
+      "byte_offset": 10158,
+      "id": "system.net.local_port",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.poll",
+      "byte_length": 260,
+      "byte_offset": 11270,
+      "id": "system.net.poll",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.read",
+      "byte_length": 271,
+      "byte_offset": 10704,
+      "id": "system.net.read",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.receive-more",
+      "byte_length": 283,
+      "byte_offset": 10421,
+      "id": "system.net.receive-more",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.receive-more",
+      "byte_length": 283,
+      "byte_offset": 10421,
+      "id": "system.net.receive_more",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.net.send",
+      "byte_length": 295,
+      "byte_offset": 10975,
+      "id": "system.net.send",
+      "topic_id": "api.system.net"
+    },
+    {
+      "anchor": "system.numeric",
+      "byte_length": 6352,
+      "byte_offset": 0,
+      "id": "system.numeric",
+      "topic_id": "api.system.numeric"
+    },
+    {
+      "anchor": "system.numeric.format-f64",
+      "byte_length": 265,
+      "byte_offset": 6087,
+      "id": "system.numeric.format-f64",
+      "topic_id": "api.system.numeric"
+    },
+    {
+      "anchor": "system.numeric.format-f64",
+      "byte_length": 265,
+      "byte_offset": 6087,
+      "id": "system.numeric.format_f64",
+      "topic_id": "api.system.numeric"
+    },
+    {
+      "anchor": "system.numeric.parse-f64",
+      "byte_length": 263,
+      "byte_offset": 5824,
+      "id": "system.numeric.parse-f64",
+      "topic_id": "api.system.numeric"
+    },
+    {
+      "anchor": "system.numeric.parse-f64",
+      "byte_length": 263,
+      "byte_offset": 5824,
+      "id": "system.numeric.parse_f64",
+      "topic_id": "api.system.numeric"
+    },
+    {
       "anchor": "system.path",
       "byte_length": 6802,
       "byte_offset": 0,
@@ -4020,7 +6078,7 @@
     },
     {
       "anchor": "system.process",
-      "byte_length": 14770,
+      "byte_length": 15094,
       "byte_offset": 0,
       "id": "system.process",
       "topic_id": "api.system.process"
@@ -4028,93 +6086,387 @@
     {
       "anchor": "system.process.argument",
       "byte_length": 1099,
-      "byte_offset": 4362,
+      "byte_offset": 4686,
       "id": "system.process.argument",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.argument-count",
       "byte_length": 969,
-      "byte_offset": 3393,
+      "byte_offset": 3717,
       "id": "system.process.argument-count",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.argument-count",
       "byte_length": 969,
-      "byte_offset": 3393,
+      "byte_offset": 3717,
       "id": "system.process.argument_count",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.current-directory",
       "byte_length": 992,
-      "byte_offset": 5461,
+      "byte_offset": 5785,
       "id": "system.process.current-directory",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.current-directory",
       "byte_length": 992,
-      "byte_offset": 5461,
+      "byte_offset": 5785,
       "id": "system.process.current_directory",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.environment",
       "byte_length": 986,
-      "byte_offset": 11313,
+      "byte_offset": 11637,
       "id": "system.process.environment",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.executable-directory",
       "byte_length": 1012,
-      "byte_offset": 6453,
+      "byte_offset": 6777,
       "id": "system.process.executable-directory",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.executable-path",
       "byte_length": 983,
-      "byte_offset": 7465,
+      "byte_offset": 7789,
       "id": "system.process.executable-path",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.executable-directory",
       "byte_length": 1012,
-      "byte_offset": 6453,
+      "byte_offset": 6777,
       "id": "system.process.executable_directory",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.executable-path",
       "byte_length": 983,
-      "byte_offset": 7465,
+      "byte_offset": 7789,
       "id": "system.process.executable_path",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.execute",
       "byte_length": 2471,
-      "byte_offset": 12299,
+      "byte_offset": 12623,
       "id": "system.process.execute",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.exit",
       "byte_length": 1013,
-      "byte_offset": 10300,
+      "byte_offset": 10624,
       "id": "system.process.exit",
       "topic_id": "api.system.process"
     },
     {
       "anchor": "system.process.run",
       "byte_length": 1852,
-      "byte_offset": 8448,
+      "byte_offset": 8772,
       "id": "system.process.run",
       "topic_id": "api.system.process"
+    },
+    {
+      "anchor": "system.script",
+      "byte_length": 10825,
+      "byte_offset": 0,
+      "id": "system.script",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.append",
+      "byte_length": 245,
+      "byte_offset": 9257,
+      "id": "system.script.append",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.argument",
+      "byte_length": 241,
+      "byte_offset": 9502,
+      "id": "system.script.argument",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.argument-count",
+      "byte_length": 249,
+      "byte_offset": 9743,
+      "id": "system.script.argument-count",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.argument-count",
+      "byte_length": 249,
+      "byte_offset": 9743,
+      "id": "system.script.argument_count",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.directory",
+      "byte_length": 233,
+      "byte_offset": 9992,
+      "id": "system.script.directory",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.download",
+      "byte_length": 352,
+      "byte_offset": 10473,
+      "id": "system.script.download",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.download",
+      "byte_length": 352,
+      "byte_offset": 10473,
+      "id": "system.script.download-319e69e2ae8e",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.download",
+      "byte_length": 352,
+      "byte_offset": 10473,
+      "id": "system.script.download-91d5b2809fe3",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.download",
+      "byte_length": 352,
+      "byte_offset": 10473,
+      "id": "system.script.download-dcb870dbc252",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.environment",
+      "byte_length": 248,
+      "byte_offset": 10225,
+      "id": "system.script.environment",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.fail",
+      "byte_length": 230,
+      "byte_offset": 7538,
+      "id": "system.script.fail",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.input",
+      "byte_length": 232,
+      "byte_offset": 8236,
+      "id": "system.script.input",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.open",
+      "byte_length": 267,
+      "byte_offset": 8695,
+      "id": "system.script.open",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.open",
+      "byte_length": 267,
+      "byte_offset": 8695,
+      "id": "system.script.open-7ef13df4f8fb",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.open",
+      "byte_length": 267,
+      "byte_offset": 8695,
+      "id": "system.script.open-9b4b592ac88a",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.print",
+      "byte_length": 231,
+      "byte_offset": 7768,
+      "id": "system.script.print",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.println",
+      "byte_length": 237,
+      "byte_offset": 7999,
+      "id": "system.script.println",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.read",
+      "byte_length": 227,
+      "byte_offset": 8468,
+      "id": "system.script.read",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.write",
+      "byte_length": 295,
+      "byte_offset": 8962,
+      "id": "system.script.write",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.write",
+      "byte_length": 295,
+      "byte_offset": 8962,
+      "id": "system.script.write-10acfd7bd938",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.script.write",
+      "byte_length": 295,
+      "byte_offset": 8962,
+      "id": "system.script.write-80da0da43ab6",
+      "topic_id": "api.system.script"
+    },
+    {
+      "anchor": "system.task",
+      "byte_length": 13753,
+      "byte_offset": 0,
+      "id": "system.task",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.State",
+      "byte_length": 346,
+      "byte_offset": 9890,
+      "id": "system.task.State",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.State.exit_code",
+      "byte_length": 257,
+      "byte_offset": 11547,
+      "id": "system.task.State.exit_code",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.State.finished",
+      "byte_length": 255,
+      "byte_offset": 10488,
+      "id": "system.task.State.finished",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.State.input_ready",
+      "byte_length": 264,
+      "byte_offset": 10743,
+      "id": "system.task.State.input_ready",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.State.running",
+      "byte_length": 252,
+      "byte_offset": 10236,
+      "id": "system.task.State.running",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.State.stderr_closed",
+      "byte_length": 270,
+      "byte_offset": 11277,
+      "id": "system.task.State.stderr_closed",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.State.stdout_closed",
+      "byte_length": 270,
+      "byte_offset": 11007,
+      "id": "system.task.State.stdout_closed",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.Task",
+      "byte_length": 239,
+      "byte_offset": 9399,
+      "id": "system.task.Task",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.Task.state",
+      "byte_length": 252,
+      "byte_offset": 9638,
+      "id": "system.task.Task.state",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.cancel",
+      "byte_length": 236,
+      "byte_offset": 13287,
+      "id": "system.task.cancel",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.close",
+      "byte_length": 230,
+      "byte_offset": 13523,
+      "id": "system.task.close",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.end-input",
+      "byte_length": 245,
+      "byte_offset": 13042,
+      "id": "system.task.end-input",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.end-input",
+      "byte_length": 245,
+      "byte_offset": 13042,
+      "id": "system.task.end_input",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.poll",
+      "byte_length": 261,
+      "byte_offset": 12176,
+      "id": "system.task.poll",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.read-chunk",
+      "byte_length": 310,
+      "byte_offset": 12437,
+      "id": "system.task.read-chunk",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.read-chunk",
+      "byte_length": 310,
+      "byte_offset": 12437,
+      "id": "system.task.read_chunk",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.start",
+      "byte_length": 372,
+      "byte_offset": 11804,
+      "id": "system.task.start",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.write-chunk",
+      "byte_length": 295,
+      "byte_offset": 12747,
+      "id": "system.task.write-chunk",
+      "topic_id": "api.system.task"
+    },
+    {
+      "anchor": "system.task.write-chunk",
+      "byte_length": 295,
+      "byte_offset": 12747,
+      "id": "system.task.write_chunk",
+      "topic_id": "api.system.task"
     },
     {
       "anchor": "system.text",
@@ -4339,6 +6691,230 @@
       "byte_offset": 14483,
       "id": "system.text.trim",
       "topic_id": "api.system.text"
+    },
+    {
+      "anchor": "system.utility",
+      "byte_length": 12549,
+      "byte_offset": 0,
+      "id": "system.utility",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.Deadline",
+      "byte_length": 263,
+      "byte_offset": 7218,
+      "id": "system.utility.Deadline",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.Deadline.monotonic_milliseconds",
+      "byte_length": 308,
+      "byte_offset": 7481,
+      "id": "system.utility.Deadline.monotonic_milliseconds",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.Instant",
+      "byte_length": 250,
+      "byte_offset": 6692,
+      "id": "system.utility.Instant",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.Instant.milliseconds",
+      "byte_length": 276,
+      "byte_offset": 6942,
+      "id": "system.utility.Instant.milliseconds",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.WallTime",
+      "byte_length": 258,
+      "byte_offset": 7789,
+      "id": "system.utility.WallTime",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.WallTime.unix_milliseconds",
+      "byte_length": 293,
+      "byte_offset": 8047,
+      "id": "system.utility.WallTime.unix_milliseconds",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.base64-decode",
+      "byte_length": 284,
+      "byte_offset": 11985,
+      "id": "system.utility.base64-decode",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.base64-encode",
+      "byte_length": 294,
+      "byte_offset": 11691,
+      "id": "system.utility.base64-encode",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.base64-decode",
+      "byte_length": 284,
+      "byte_offset": 11985,
+      "id": "system.utility.base64_decode",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.base64-encode",
+      "byte_length": 294,
+      "byte_offset": 11691,
+      "id": "system.utility.base64_encode",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.byte-limit",
+      "byte_length": 239,
+      "byte_offset": 8340,
+      "id": "system.utility.byte-limit",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.byte-limit",
+      "byte_length": 239,
+      "byte_offset": 8340,
+      "id": "system.utility.byte_limit",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.deadline",
+      "byte_length": 271,
+      "byte_offset": 9590,
+      "id": "system.utility.deadline",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.deadline-limit-ms",
+      "byte_length": 258,
+      "byte_offset": 8579,
+      "id": "system.utility.deadline-limit-ms",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.deadline-limit-ms",
+      "byte_length": 258,
+      "byte_offset": 8579,
+      "id": "system.utility.deadline_limit_ms",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.elapsed",
+      "byte_length": 266,
+      "byte_offset": 9324,
+      "id": "system.utility.elapsed",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.expired",
+      "byte_length": 243,
+      "byte_offset": 10109,
+      "id": "system.utility.expired",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.hex-decode",
+      "byte_length": 275,
+      "byte_offset": 11416,
+      "id": "system.utility.hex-decode",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.hex-encode",
+      "byte_length": 285,
+      "byte_offset": 11131,
+      "id": "system.utility.hex-encode",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.hex-decode",
+      "byte_length": 275,
+      "byte_offset": 11416,
+      "id": "system.utility.hex_decode",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.hex-encode",
+      "byte_length": 285,
+      "byte_offset": 11131,
+      "id": "system.utility.hex_encode",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.monotonic",
+      "byte_length": 238,
+      "byte_offset": 9086,
+      "id": "system.utility.monotonic",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.random-bytes",
+      "byte_length": 282,
+      "byte_offset": 10849,
+      "id": "system.utility.random-bytes",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.random-bytes",
+      "byte_length": 282,
+      "byte_offset": 10849,
+      "id": "system.utility.random_bytes",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.remaining",
+      "byte_length": 248,
+      "byte_offset": 9861,
+      "id": "system.utility.remaining",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.sha256",
+      "byte_length": 280,
+      "byte_offset": 12269,
+      "id": "system.utility.sha256",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.sleep",
+      "byte_length": 241,
+      "byte_offset": 10608,
+      "id": "system.utility.sleep",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.sleep-limit-ms",
+      "byte_length": 249,
+      "byte_offset": 8837,
+      "id": "system.utility.sleep-limit-ms",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.sleep-limit-ms",
+      "byte_length": 249,
+      "byte_offset": 8837,
+      "id": "system.utility.sleep_limit_ms",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.wall-time",
+      "byte_length": 256,
+      "byte_offset": 10352,
+      "id": "system.utility.wall-time",
+      "topic_id": "api.system.utility"
+    },
+    {
+      "anchor": "system.utility.wall-time",
+      "byte_length": 256,
+      "byte_offset": 10352,
+      "id": "system.utility.wall_time",
+      "topic_id": "api.system.utility"
     },
     {
       "anchor": "windows.com",
@@ -6430,34 +9006,94 @@
   "schema": "openc.sh29.topics.v1",
   "topics": [
     {
-      "decoded_bytes": 47730,
+      "decoded_bytes": 82283,
       "id": "api-catalog",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/reference/API_CATALOG.md",
-          "sha256": "c3a4911be736816087ff705608324322971643fbe8cb83b62a02eb0daeb88fc1"
+          "sha256": "0c25fd07675be717f51d494a4add7ad16ebb22793fcd7fc5bd7138ec054b87f8"
         }
       ],
-      "sha256": "1131adc170765a4dbbe0d29ece329ca042f9eb5ae47368c0d4a495006b68f21c",
+      "sha256": "24a916a69d9e1b3ac6b1061b62817daacc77fbe4b7c76b351af44a71ca970206",
       "title": "Public declaration inventory",
       "virtual_path": "@openc/docs/topics/api-catalog.txt"
     },
     {
-      "decoded_bytes": 36567,
+      "decoded_bytes": 22533,
+      "id": "api.system.binary",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.binary/README.md",
+          "sha256": "4c93242f377a3865f3169ce71feba0eb5e2a0e4e169c1aea4ac102bb9f12be9a"
+        }
+      ],
+      "sha256": "495c5b61a4b26b1c7b34c777cf6d72ae48a541141f60128e1b6b993e3ddee2c9",
+      "title": "system.binary API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.binary.txt"
+    },
+    {
+      "decoded_bytes": 35126,
+      "id": "api.system.data",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.data/README.md",
+          "sha256": "e82b468425c121d8d8ad2c4461a247f1abc9d64e43f3d7afbcb3616e56db608b"
+        }
+      ],
+      "sha256": "22faa208aaf1b35a84fecf7d60ae21ce382de22de57940d1d15f943ac3761ed7",
+      "title": "system.data API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.data.txt"
+    },
+    {
+      "decoded_bytes": 27703,
+      "id": "api.system.document",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.document/README.md",
+          "sha256": "6b52a37bf8e6e1950ee269d6b42c11422d7217692bef7ca9f1683adf5fd34664"
+        }
+      ],
+      "sha256": "282065c43d89412b6f4b0dcf5533facfec9d873a833d26084151df4d8682f2af",
+      "title": "system.document API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.document.txt"
+    },
+    {
+      "decoded_bytes": 44934,
       "id": "api.system.file",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "standard_library/system.file/README.md",
-          "sha256": "b867fd88fc4a0377fad61837126b5841e3464041b6ba88b76c031363d07d598e"
+          "sha256": "39f70031ce44bdb12aee5967f80d2bfdbba5967027994fa4aec84bda2a871cd8"
         }
       ],
-      "sha256": "4a0ce9fff3f36edb2f0c791412de7fde626aff76c4fb052d49a1de371506f1c3",
+      "sha256": "98a1f4a2fe2800586d0e8ea1b800f311f96ea1b6a1176edad68f9708cfa2616c",
       "title": "system.file API contracts",
       "virtual_path": "@openc/docs/topics/api.system.file.txt"
+    },
+    {
+      "decoded_bytes": 24226,
+      "id": "api.system.http",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.http/README.md",
+          "sha256": "ac799d4ae9635f7a22f44a5c2e574ff99b29294ba5b41ed2bb689f8d046b6626"
+        }
+      ],
+      "sha256": "71e5d18059585d5dbf29fcc6a63f5adbb5550727fe7d5d8198a2f7d12bd7de9f",
+      "title": "system.http API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.http.txt"
     },
     {
       "decoded_bytes": 22233,
@@ -6490,6 +9126,36 @@
       "virtual_path": "@openc/docs/topics/api.system.memory.txt"
     },
     {
+      "decoded_bytes": 11530,
+      "id": "api.system.net",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.net/README.md",
+          "sha256": "427f3a49ecaab47982740d470aca59dc426ba9932778fe27a72b1920e52732a3"
+        }
+      ],
+      "sha256": "5ece0f3ff2d8942804cfc39b50d10bbb377ed8bb20a10dcf2ae6d103dd0760b5",
+      "title": "system.net API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.net.txt"
+    },
+    {
+      "decoded_bytes": 6352,
+      "id": "api.system.numeric",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.numeric/README.md",
+          "sha256": "c304cb0360ffb48229c31995a44d14579f6242bc3dd4d6cf0380eac699cfc3fb"
+        }
+      ],
+      "sha256": "f723fa82f0da0844b8454dba100bdad2f5a7f0102fce335dc01924bb80c1aee1",
+      "title": "system.numeric API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.numeric.txt"
+    },
+    {
       "decoded_bytes": 6802,
       "id": "api.system.path",
       "kind": "topic",
@@ -6505,19 +9171,49 @@
       "virtual_path": "@openc/docs/topics/api.system.path.txt"
     },
     {
-      "decoded_bytes": 14770,
+      "decoded_bytes": 15094,
       "id": "api.system.process",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "standard_library/system.process/README.md",
-          "sha256": "77cc15bc865f58f7b4258c593a4e59ee1fa48045eaa7fe5086f53ad9ac713f07"
+          "sha256": "d9ccdc5297379480e19bee5a169b504a50d719ecc7784a01692bf274d1521043"
         }
       ],
-      "sha256": "7d36ce61783cb0733c4f482b26bcfd8e8721231d5df51f124dd0fae105813d23",
+      "sha256": "2e05c7c8008f47f2d59509f1448e2b73e60e7ff59b2fd8ff6ffa9c768f9ed3fb",
       "title": "system.process API contracts",
       "virtual_path": "@openc/docs/topics/api.system.process.txt"
+    },
+    {
+      "decoded_bytes": 10825,
+      "id": "api.system.script",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.script/README.md",
+          "sha256": "1ef427c9617fd8c8f1b748eb095b659a18de5ac0163e3a88d1d62cb2e06cfb8f"
+        }
+      ],
+      "sha256": "5573859aab456f05e38d9c04c57f949d431330bc264b83b48537a4dbf7cb9624",
+      "title": "system.script API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.script.txt"
+    },
+    {
+      "decoded_bytes": 13753,
+      "id": "api.system.task",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.task/README.md",
+          "sha256": "6221928e6adcd4d95557d0ac1f20468f5cf4299d684b40f989e33be7d9760b47"
+        }
+      ],
+      "sha256": "cfb309397799880bdeb6c6d775a49cacf6c14d2fed5208af0f60cad4cf0ddc81",
+      "title": "system.task API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.task.txt"
     },
     {
       "decoded_bytes": 22042,
@@ -6533,6 +9229,21 @@
       "sha256": "2a97f68f5ede84cf631b6206fb07f58fde8005a7271214382b0813a28b901117",
       "title": "system.text API contracts",
       "virtual_path": "@openc/docs/topics/api.system.text.txt"
+    },
+    {
+      "decoded_bytes": 12549,
+      "id": "api.system.utility",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "standard_library/system.utility/README.md",
+          "sha256": "67370cad98cb17fad467e666db54cec3ef161c2706d55efd32c26b27f4d074ff"
+        }
+      ],
+      "sha256": "897c235a255dc69ff9eb23b1ef318b6f33f2c6ccccd6e9c5de3d915d47e3bdd4",
+      "title": "system.utility API contracts",
+      "virtual_path": "@openc/docs/topics/api.system.utility.txt"
     },
     {
       "decoded_bytes": 164756,
@@ -6572,7 +9283,7 @@
         {
           "anchor": "1-conformance-terms-and-safety-outcomes",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "46544aa49212b16fcc2082804918c7f5ba4ebbfda0412b052d2a3e8ea9f44a6d",
@@ -6587,7 +9298,7 @@
         {
           "anchor": "2-source-translation-and-build-context",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "b11c6d833fed18989fd4e7427cc2e009dc9a070e8861f09ad77d7d40841c4c8a",
@@ -6595,17 +9306,17 @@
       "virtual_path": "@openc/docs/topics/core.02.txt"
     },
     {
-      "decoded_bytes": 4978,
+      "decoded_bytes": 5203,
       "id": "core.03",
       "kind": "topic",
       "origins": [
         {
           "anchor": "3-lexical-grammar",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
-      "sha256": "913cd52ce83fe626b9545655398fba31302aef66da9be41408dd47a8476640cd",
+      "sha256": "679237c83dcebefb6591ed7c29f15c70259817b15c97131717d455b280960ffc",
       "title": "3. Lexical grammar",
       "virtual_path": "@openc/docs/topics/core.03.txt"
     },
@@ -6617,7 +9328,7 @@
         {
           "anchor": "4-modules-imports-and-visibility",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "dc80f6f489ae8b63279cd2fa29fa1f501b0de1f8b40c790707dc53ae1484abc3",
@@ -6632,7 +9343,7 @@
         {
           "anchor": "5-type-system",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "6c0beb54d7b906943285707ee87186c9ce77a869d2bdda8519d8ba34f35cf095",
@@ -6647,7 +9358,7 @@
         {
           "anchor": "6-declarations-constants-initialization-and-scope",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "d5fd3059345ca33e559e5a6677e5981b43755d4f9e3da54440df01998a48b0d9",
@@ -6655,17 +9366,17 @@
       "virtual_path": "@openc/docs/topics/core.06.txt"
     },
     {
-      "decoded_bytes": 5094,
+      "decoded_bytes": 5565,
       "id": "core.07",
       "kind": "topic",
       "origins": [
         {
           "anchor": "7-expressions-and-conversions",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
-      "sha256": "a4c0899b44fe90a0bfa5b01ce363f3d210b1816c74fe8b4722873c7220ae0ee2",
+      "sha256": "b89d8b93e05be1a49a31f3f458ae7d7b301d0f5f075f4259954390d0bbbc189a",
       "title": "7. Expressions and conversions",
       "virtual_path": "@openc/docs/topics/core.07.txt"
     },
@@ -6677,7 +9388,7 @@
         {
           "anchor": "8-statements-and-control-flow",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "e7aef2f96ef8df42415ff1a1194db5f13e6fb7ebc9fbb781d9baab803fa58f93",
@@ -6692,7 +9403,7 @@
         {
           "anchor": "9-functions-and-overload-resolution",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "ca774ba73d34b342aee56c25ddcb8cb568f148e4e27c6272150942be0ed464fb",
@@ -6707,7 +9418,7 @@
         {
           "anchor": "10-structs-enums-and-resources",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "d543507597a77d242671ef09d03f877085be0accf68d9b6e187d00c395865047",
@@ -6715,17 +9426,17 @@
       "virtual_path": "@openc/docs/topics/core.10.txt"
     },
     {
-      "decoded_bytes": 6984,
+      "decoded_bytes": 8567,
       "id": "core.11",
       "kind": "topic",
       "origins": [
         {
           "anchor": "11-arrays-slices-bytes-and-text",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
-      "sha256": "c51dd4d813235d604b0e5e66874460f4df5c4f2abb643a9d94842c08bc4e3313",
+      "sha256": "2e4f7d95c792e21d13f01741f38a399cb3de5d87e968e01926729ebc3d2a8410",
       "title": "11. Arrays, slices, bytes, and text",
       "virtual_path": "@openc/docs/topics/core.11.txt"
     },
@@ -6737,7 +9448,7 @@
         {
           "anchor": "12-optional-values-status-and-recoverable-failure",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "d75d35d471d1b552fafd992c187b307d73ef31f007bb1f5817ffa5b88e488c15",
@@ -6752,7 +9463,7 @@
         {
           "anchor": "13-ownership-borrowing-and-lifetimes",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "b2e7f06cd34fc911dfefa1e8781f9def60d90f70184b51202e44373b8919a155",
@@ -6767,7 +9478,7 @@
         {
           "anchor": "14-typed-storage-raw-pointers-and-memory",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "419a1ce0e4d3a885189e449e04401b23caf58c3b8d1cbfd6bdb64e65c145f25b",
@@ -6782,7 +9493,7 @@
         {
           "anchor": "15-unsafe-code-and-safe-wrapper-obligations",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "36d921112e803dea80a9e097d40b017d43b1e8b48175a50fbe4a5ec82f43f5ae",
@@ -6797,7 +9508,7 @@
         {
           "anchor": "16-diagnostics-rule-identity-and-validation",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "5375fd2fbcf4457c1ac9c0662d61dc82784ad618e3e06d2dca016a666629f7d9",
@@ -6812,7 +9523,7 @@
         {
           "anchor": "17-deterministic-evaluation-and-sequencing",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "3cf41990562bca7ac975140171c92f3c14a6ffcf06a93e6d9bf50b20ce3b1a51",
@@ -6827,7 +9538,7 @@
         {
           "anchor": "18-flow-sensitive-state-analysis",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "493244eae00c973908b27478ff8ec10dc5331f5ba54175fd9a3a03976458f9f2",
@@ -6842,7 +9553,7 @@
         {
           "anchor": "19-exact-numeric-execution",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "1a63535a5a4309aa5d2ae4c65dc839a3b1fb8d5107fec298b8c77fbcdc321a23",
@@ -6857,7 +9568,7 @@
         {
           "anchor": "20-scope-actions-cleanup-and-termination",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "d6682410029563c6c63af1a2cf7022203f3e1d395913c51f9e66868993254ede",
@@ -6872,7 +9583,7 @@
         {
           "anchor": "21-target-model-and-portability",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "8f9022926e95481a04e9eb99ebb28618f83c64a0233ae65020c6eb1710b79d39",
@@ -6887,7 +9598,7 @@
         {
           "anchor": "openc-core-10--language-reference",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "1d8a4b214a2b0d801221616c0063d2920b25ef862f98327840e5fb5735556953",
@@ -6902,7 +9613,7 @@
         {
           "anchor": "appendix-a-operator-precedence",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "b17422f8380474085f4926cf70c53fe6fb0196e1410a74a11f81719698817304",
@@ -6917,7 +9628,7 @@
         {
           "anchor": "appendix-b-candidate-completeness-and-review-boundary",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "3e42cbdbe98d1cbb1bd1f65515363bfa54c36795966d5fa136017974c7112d05",
@@ -6932,7 +9643,7 @@
         {
           "anchor": "normative-grammar",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "1ca84c0269be6b996edf42c9765079e11b2646e76b4df7322c4cdef46af46f95",
@@ -6947,7 +9658,7 @@
         {
           "anchor": "terms",
           "path": "standard/core/OpenC_Core_Current.md",
-          "sha256": "b4913032051dbe2b82eedbf4a3830d2134e307efe302312dacf19ca83d5cd19d"
+          "sha256": "572ec8519ce0ca8979d5a33e00bd1600261ff07393d06e41854c0041311fc1aa"
         }
       ],
       "sha256": "ef9039ab34e8d74e8d2f913b09ec90e6987f3d2f5b339493860db846a7703652",
@@ -7270,32 +9981,32 @@
       "virtual_path": "@openc/docs/topics/gui-foundations.txt"
     },
     {
-      "decoded_bytes": 6873,
+      "decoded_bytes": 9289,
       "id": "hosted",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "standard/hosted/OpenC_Hosted_Current.md",
-          "sha256": "f61769399e0ae993cafbe034a97624229d3ec0ca2b8413ac8af22e05d4f6046d"
+          "sha256": "b3eaf06e99918c415f8a13fe087e69037d5b40dcfca05e5ea6319fa7261d64de"
         }
       ],
-      "sha256": "c4f64f48abb8362f09e5d2459ded870bdab173fb680908d20e1ce22873f78bdb",
+      "sha256": "462398350647471b7967be6e4cd675184cfdd3aa6cecf7c7b9ff98479b0ff1ad",
       "title": "Hosted specification",
       "virtual_path": "@openc/docs/topics/hosted.txt"
     },
     {
-      "decoded_bytes": 10100,
+      "decoded_bytes": 10416,
       "id": "library",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "standard_library/README.md",
-          "sha256": "a9115a97bef1682d0ca3778ce41149530a1618d6b1a9ac0970a65b6bf4758280"
+          "sha256": "73718c78ab12bb156a60d13a7d881d04072a6c0908b406248f2194ad435bef3f"
         }
       ],
-      "sha256": "f2c3e0ca496b591f3d6e9ce38ace1a1236dd42f1bd6784996fb2c44b0218d077",
+      "sha256": "837afcbc65f1f4b61aa795461a1305709118e62c6bca2fa9069844326918ab5a",
       "title": "Library contracts and boundaries",
       "virtual_path": "@openc/docs/topics/library.txt"
     },
@@ -7345,17 +10056,17 @@
       "virtual_path": "@openc/docs/topics/publication.txt"
     },
     {
-      "decoded_bytes": 8854,
+      "decoded_bytes": 9073,
       "id": "reference",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/REFERENCE.md",
-          "sha256": "4ae7de3917c8545deb42946fa959da33715af634ff2d8dff5d132d8a9ae75e8d"
+          "sha256": "dd78d8590daaeaaaa9d2d450989cfd10ca3c994ac3c1809623b3f33552eef106"
         }
       ],
-      "sha256": "1e48d9919762b142289fb9c009fa611f6c688db8fc5d8c4e067ddea141e75f94",
+      "sha256": "456add7433c90e038b61782fe7a69f3c033c415838d4ad588627021f63ffee04",
       "title": "Full reference",
       "virtual_path": "@openc/docs/topics/reference.txt"
     },
@@ -7375,32 +10086,62 @@
       "virtual_path": "@openc/docs/topics/security.txt"
     },
     {
-      "decoded_bytes": 47726,
+      "decoded_bytes": 37688,
+      "id": "sh38-api",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh38/generated/API_REFERENCE.md",
+          "sha256": "e4f72f6a443f9c310d691f5278a7a7196d4c3090c72291ac25ce8c71be2ab128"
+        }
+      ],
+      "sha256": "c8e7e9dca221bd1804a16f188503259b100ef500963abb650f6b7332e30b6aab",
+      "title": "Scripting and automation API reference",
+      "virtual_path": "@openc/docs/topics/sh38-api.txt"
+    },
+    {
+      "decoded_bytes": 3457,
+      "id": "sh38-scripting",
+      "kind": "topic",
+      "origins": [
+        {
+          "anchor": "",
+          "path": "docs/sh38/SCRIPTING.md",
+          "sha256": "1a46db37b4de48a6206ac8af6cb424d959f6e29fd6370bb15be10dd6c44e028e"
+        }
+      ],
+      "sha256": "47c05d852801b99133468583ef341d24177af8f430200d53d2e7e07ad02284c8",
+      "title": "Practical scripting and automation",
+      "virtual_path": "@openc/docs/topics/sh38-scripting.txt"
+    },
+    {
+      "decoded_bytes": 48599,
       "id": "tooling",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "docs/reference/TOOL_REFERENCE.md",
-          "sha256": "cdedcfcc34830256f6fcf57844e1c4cd68d59a40bd0f82dbeb6ae1776e061a50"
+          "sha256": "b836e191dedba0967f8d92061762ffeda852280ff003ccff2775544180a72d68"
         }
       ],
-      "sha256": "92f33db398a84e7ead3087ceacb837b4b0fbe4b23fc5d6689af9072f6e828759",
+      "sha256": "ee7a3f83cb0abde66e7fc91fb3609ddd5dac5a184bc124b9a63c650a63266ba4",
       "title": "Compiler and workbench command reference",
       "virtual_path": "@openc/docs/topics/tooling.txt"
     },
     {
-      "decoded_bytes": 3979,
+      "decoded_bytes": 5682,
       "id": "tooling-spec",
       "kind": "topic",
       "origins": [
         {
           "anchor": "",
           "path": "standard/tooling/OpenC_Tooling_Current.md",
-          "sha256": "047957ea4b9d6afc71c68c37be846571b67aca6ef012adfbf8673906cba269bd"
+          "sha256": "4d42ab8dea67d9369ecc6826332d73fd3751a397847860147bd2d401fd420206"
         }
       ],
-      "sha256": "6a8709a70c2687d0a455849ad04a58dc93646903f82837714e7a14993d6fbbf4",
+      "sha256": "4c33583ceabb20c33090f450970df10f439e9d5451a4d40875435273657a8e37",
       "title": "Tooling specification",
       "virtual_path": "@openc/docs/topics/tooling-spec.txt"
     },

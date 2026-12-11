@@ -33,7 +33,18 @@ unsafe bool sh28_eval_ir(ref Sh28Session session, ref IrContext context, usize s
         if count > 0 { left = sh28_value(session, d_operand_value(context, instruction, 0)); }
         if count > 1 { right = sh28_value(session, d_operand_value(context, instruction, 1)); }
         if result != 0 { write_usize(session.origins, result * size_of(usize), 0); }
-        if result != 0 && !(opcode == ir_op_local_alloc() && c_local_parameter(context, instruction) < context.symbols.length) { sh28_zero(destination, type_id); }
+        if result != 0 && !(opcode == ir_op_local_alloc() && c_local_parameter(context, instruction) < context.symbols.length) {
+            bool managed = opcode == ir_op_load() || opcode == ir_op_local_alloc() || opcode == ir_op_array_create() ||
+                opcode == ir_op_aggregate_create() || opcode == ir_op_optional_some() || opcode == ir_op_aggregate_field() ||
+                opcode == ir_op_unary() || opcode == ir_op_call();
+            usize managed_type = native_representation_type(context, type_id);
+            usize managed_kind = read_record_field(context.type_data, managed_type, 0);
+            managed = managed && (managed_kind == 10 || managed_kind == 14 || (managed_kind == 9 && !native_scalar_type(context, managed_type)));
+            usize previous_type = read_record_field(destination, 0, 2);
+            if !managed || previous_type >= context.types.length || read_record_field(destination, 0, 3) != 0 ||
+                native_representation_type(context, previous_type) != native_representation_type(context, type_id) { sh28_zero(destination, type_id); }
+            else { write_record_field(destination, 0, 2, type_id); }
+        }
         bool ok = true;
         if opcode == ir_op_nop() || opcode == ir_op_local_alloc() || opcode == ir_op_optional_none() { }
         else if opcode == ir_op_const_integer() || opcode == ir_op_const_bool() || opcode == ir_op_const_float() || opcode == ir_op_const_text() {
@@ -81,7 +92,12 @@ unsafe bool sh28_eval_ir(ref Sh28Session session, ref IrContext context, usize s
                 usize target_type = read_record_field(target, 0, 2); usize key = read_record_field(target, 0, 4);
                 usize target_kind = read_record_field(context.type_data, target_type, 0);
                 usize right_kind = read_record_field(context.type_data, read_record_field(right, 0, 2), 0);
-                if target_kind == 11 && right_kind == 10 {
+                if target_kind == 14 {
+                    ptr byte optional_source = sh28_deref(right);
+                    usize optional_source_type = native_representation_type(context, read_record_field(optional_source, 0, 2));
+                    if read_record_field(context.type_data, optional_source_type, 0) == 14 { sh28_clone_value(session, context, target, optional_source, 0); }
+                    else { ok = sh28_set_optional_value(session, context, target, optional_source); }
+                } else if target_kind == 11 && right_kind == 10 {
                     ptr byte backing = right;
                     usize origin = read_usize(session.origins, d_operand_value(context, instruction, 1) * size_of(usize));
                     if origin != 0 { backing = resolution_pointer_decode(origin); }
@@ -140,14 +156,22 @@ unsafe bool sh28_eval_ir(ref Sh28Session session, ref IrContext context, usize s
             usize target = read_record_field(context.operand_data, d_operand_first(context, instruction) + argument, 2);
             pc = sh28_block_first(context, target);
         } else if opcode == ir_op_call() {
-            if native_call_name_is(context, instruction, "saturating_add") || native_call_name_is(context, instruction, "saturating_sub") || native_call_name_is(context, instruction, "saturating_mul") {
+            if read_record_field(context.instruction_detail, instruction, 0) == 9 {
+                ok = sh38_eval_call(session, context, instruction, destination);
+            } else if native_call_name_is(context, instruction, "saturating_add") || native_call_name_is(context, instruction, "saturating_sub") || native_call_name_is(context, instruction, "saturating_mul") {
                 ok = sh28_eval_saturating(session, context, instruction, destination);
             } else if read_record_field(context.instruction_detail, instruction, 0) == 3 {
                 ok = sh28_call_function(session, context, instruction, destination);
             } else { ok = sh28_hosted_call(session, context, instruction, destination); }
         }
         else if opcode == ir_op_scope_register() { ok = sh28_register_cleanup(session, context, instruction); }
-        else if opcode == ir_op_return() { sh28_copy(returned, left); return true; }
+        else if opcode == ir_op_return() {
+            usize declared_result = native_representation_type(context, context.function_result);
+            usize source_type = native_representation_type(context, read_record_field(left, 0, 2));
+            ptr byte source = left;
+            if read_record_field(context.type_data, declared_result, 0) != 12 && read_record_field(context.type_data, source_type, 0) != 13 { source = sh28_deref(left); }
+            sh28_clone_value(session, context, returned, source, 0); write_record_field(returned, 0, 2, context.function_result); return session.valid;
+        }
         else if opcode == ir_op_return_void() { return true; }
         else if opcode == ir_op_local_update_immediate() {
             usize operation = read_record_field(context.instruction_detail, instruction, 1);
@@ -173,6 +197,9 @@ unsafe bool sh28_eval_ir(ref Sh28Session session, ref IrContext context, usize s
                 d_put(session.diagnostic, "error[SH28-RUNTIME]: operation failed: ");
                 d_put(session.diagnostic, ir_opcode_text(opcode));
                 sh28_eval_diagnostic_position(session,context,context.source_record,position,resolution_span_length(span));
+            } else if opcode == ir_op_call() && read_record_field(context.instruction_detail, instruction, 0) == 3 {
+                d_put(session.diagnostic, "\ncalled from");
+                sh28_eval_diagnostic_position(session, context, context.source_record, position, resolution_span_length(span));
             }
             return false;
         }

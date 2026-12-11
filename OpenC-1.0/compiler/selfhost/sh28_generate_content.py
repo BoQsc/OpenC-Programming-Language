@@ -3,7 +3,9 @@
 
 Codec lzss-128-v1: 0..127 => token+1 literal bytes; 128..255 =>
 (token&127)+3 bytes copied from a following little-endian u16 distance.
-Greedy longest match; most recent match wins ties; at most 64 candidates.
+Greedy longest match of at least four bytes; most recent match wins ties;
+at most 256 candidates. Three-byte references can split literal runs without
+saving payload bytes, so the encoder leaves those bytes in the literal run.
 No timestamps, absolute paths, platform compression libraries or random seeds.
 """
 from __future__ import annotations
@@ -19,12 +21,15 @@ ROOT = Path(__file__).resolve().parents[2]
 SELFHOST = Path(__file__).resolve().parent
 MAX_RESOURCE = 262144
 MAX_DECODED = 2097152
-MAX_PACKED = 524288
-MAX_RESOURCES = 128
-HOSTED = ("file", "io", "memory", "path", "process", "text")
+MAX_PACKED = 655360
+MAX_RESOURCES = 192
+HOSTED = ("file", "io", "memory", "path", "process", "text", "script", "data", "document", "binary", "numeric", "utility", "http", "net", "task")
+HOSTED_SOURCES = {name: (name + ".p",) for name in HOSTED}
+HOSTED_SOURCES["http"] = ("http.p", "server.p")
+HOSTED_SOURCES["document"] = ("document.p", "watch.p", "json.p")
 WINDOWS = ("foundation", "window")
 FILE_INPUTS = tuple(
-    f"standard_library/system.{name}/source/{name}.p" for name in HOSTED
+    f"standard_library/system.{name}/source/{source}" for name in HOSTED for source in HOSTED_SOURCES[name]
 ) + tuple(
     f"standard_library/windows.{name}/source/{name}.p" for name in WINDOWS
 ) + (
@@ -80,10 +85,15 @@ Evaluate or execute
   openc script task.p -- arg1 arg2
   openc build hello.p --output=hello.exe
   openc run hello.p -- arg1 arg2
+  openc build --script task.p --output=task.exe
+  openc run --script task.p -- arg1 arg2
 
 eval prints the expression's value. Scripts accept imports, declarations and
-ordered top-level statements. Source-file build/run expects a complete native
-program with a main entry. Generated native programs run without openc.exe.
+ordered top-level statements. The scripting prelude provides print, println,
+input, read, write, append, open and download; text(...) explicitly constructs
+text from ordered primitive parts without separators. Ordinary source-file
+build/run expects a main entry; --script compiles ordered top-level statements.
+Generated native programs run without openc.exe.
 File builds also accept --timings=FILE.json and --no-cache; omitting --output
 uses the source path with an .exe extension. Script/program arguments follow --.
 
@@ -221,7 +231,7 @@ i32 main() {
 
 def project_template(kind: str) -> str:
     modules = {"starter.main": ["main.p"]}
-    modules.update({f"system.{name}": [f"@openc/standard_library/system.{name}/source/{name}.p"] for name in HOSTED})
+    modules.update({f"system.{name}": [f"@openc/standard_library/system.{name}/source/{source}" for source in HOSTED_SOURCES[name]] for name in HOSTED})
     if kind == "window":
         modules.update({
             f"windows.{name}": [
@@ -267,7 +277,7 @@ def resources(root: Path = ROOT) -> dict[str, tuple[bytes, str]]:
 
 
 def compress(raw: bytes) -> bytes:
-    positions: dict[bytes, deque[int]] = defaultdict(lambda: deque(maxlen=64))
+    positions: dict[bytes, deque[int]] = defaultdict(lambda: deque(maxlen=256))
     packed = bytearray()
     literals = bytearray()
 
@@ -293,8 +303,8 @@ def compress(raw: bytes) -> bytes:
                     best, distance = length, delta
                     if best == 130:
                         break
-        used = best if best >= 3 else 1
-        if best >= 3:
+        used = best if best >= 4 else 1
+        if best >= 4:
             flush()
             packed.extend((128 + best - 3, distance & 255, distance >> 8))
         else:
@@ -391,6 +401,24 @@ def generate(root: Path = ROOT) -> dict[str, bytes]:
     for prefix, modules in (("system", HOSTED), ("windows", WINDOWS)):
         for name in modules:
             index.append(f'    if module == "{prefix}.{name}" {{ return "@openc/standard_library/{prefix}.{name}/source/{name}.p"; }}\n')
+    index.append('    return "";\n}\n')
+    all_modules = tuple("system." + name for name in HOSTED) + tuple("windows." + name for name in WINDOWS)
+    index.append(f"usize sh28_content_module_count() {{ return {len(all_modules)}; }}\n")
+    index.append("text sh28_content_module_name(usize index) {\n")
+    for position, name in enumerate(all_modules):
+        index.append(f'    if index == {position} {{ return "{name}"; }}\n')
+    index.append('    return "";\n}\n')
+    index.append("usize sh28_content_module_source_count(text module) {\n")
+    for name in HOSTED:
+        index.append(f'    if module == "system.{name}" {{ return {len(HOSTED_SOURCES[name])}; }}\n')
+    for name in WINDOWS:
+        index.append(f'    if module == "windows.{name}" {{ return 1; }}\n')
+    index.append('    return 0;\n}\n')
+    index.append("text sh28_content_module_source_path(text module, usize index) {\n")
+    index.append('    if index == 0 { return sh28_content_module_path(module); }\n')
+    for name in HOSTED:
+        for position, source in enumerate(HOSTED_SOURCES[name][1:], 1):
+            index.append(f'    if module == "system.{name}" && index == {position} {{ return "@openc/standard_library/system.{name}/source/{source}"; }}\n')
     index.append('    return "";\n}\n')
     outputs["source/sh28_content_index.p"] = "".join(index).encode()
     # One resource per file keeps parser/cache units bounded and avoids raw duplication.

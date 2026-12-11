@@ -23,9 +23,124 @@
           "execution_qualification": "not_established_for_this_source_revision"
         }
       },
+      "module": "system.binary",
+      "source_sha256": {
+        "system.binary/source/binary.p": "3f4f2b74c9906ab1169961455b69229f98a1de2ba76645c10d8df73c48f71702"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.data",
+      "source_sha256": {
+        "system.data/source/data.p": "87b448852093b0f1422dee319bff52126b5b097db62d6f2c857d84bfd5c232dd"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.document",
+      "source_sha256": {
+        "system.document/source/document.p": "b231dc17503f96c256b7dac9cea411b3bb13590628dd0286d54fc55533006bf1",
+        "system.document/source/json.p": "9e4c424f1cb92bd7357de512d30f6711c131432de0100557728cf9e7341c22c4",
+        "system.document/source/watch.p": "7d49d60ba89fb6a15eb185ba970ab7dc720e3f6e6f8413bdae369c51e5d248e9"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
       "module": "system.file",
       "source_sha256": {
-        "system.file/source/file.p": "5c80119382760380e750619bf50372574a8aba518f9f6371b2485d8b484668b9"
+        "system.file/source/file.p": "97980c50d1e78ea31d601b5bc82a51db74b6d502d58158b502b1d6d68a24c896"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.http",
+      "source_sha256": {
+        "system.http/source/http.p": "27974448581f0a0e10cbc97f7490b6b811497930bfe7ee01edc2c217adf54a98",
+        "system.http/source/server.p": "eac5b94418c31e1c7e6162e4d80a1d6fabb02cbc61b6c26d64107d4ccc03cfa9"
       },
       "target": "windows-x86_64"
     },
@@ -107,6 +222,62 @@
           "execution_qualification": "not_established_for_this_source_revision"
         }
       },
+      "module": "system.net",
+      "source_sha256": {
+        "system.net/source/net.p": "ab54045f5fa1a143523e24d700fb2fad694c846c5060fce4a5caf92a7cecb747"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.numeric",
+      "source_sha256": {
+        "system.numeric/source/numeric.p": "8155435100d4e8522203605ebf792d6958e2c868341347e55b0d2439793fbec7"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
       "module": "system.path",
       "source_sha256": {
         "system.path/source/path.p": "801455cccc6f9f68c658a9c3b0fb83f2e7125e98fc80959f71da66483985335c"
@@ -137,7 +308,63 @@
       },
       "module": "system.process",
       "source_sha256": {
-        "system.process/source/process.p": "eae457606c3709dc1b0547fb3a4b683da862daadec41e57ff42b38cd532ea20b"
+        "system.process/source/process.p": "f0bd7bc8f044fed48330c9df3fb660838658386400bed37bd124fc4a4c793492"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.script",
+      "source_sha256": {
+        "system.script/source/script.p": "9946c333405a48111f3d8ec5e4a28fae19751a8bb55b0fe5e05d15dae12b272b"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.task",
+      "source_sha256": {
+        "system.task/source/task.p": "9071bb12216cf80f49d57cddf3029b0e38c114bbd563b0c5d63306443b161403"
       },
       "target": "windows-x86_64"
     },
@@ -166,6 +393,34 @@
       "module": "system.text",
       "source_sha256": {
         "system.text/source/text.p": "a402c7ab3d5f1c753f5ac53e3d840579d68b988b83f5532d6139cf24fb0f768a"
+      },
+      "target": "windows-x86_64"
+    },
+    {
+      "bundle_authority": "compiler/selfhost/sh28_generate_content.py",
+      "bundle_membership": "embedded_source",
+      "declaration_is_execution_evidence": false,
+      "modes": {
+        "eval": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "native": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "repl": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        },
+        "script": {
+          "evidence": null,
+          "execution_qualification": "not_established_for_this_source_revision"
+        }
+      },
+      "module": "system.utility",
+      "source_sha256": {
+        "system.utility/source/utility.p": "c9dad69677069e0028a2817d47d08632cdac361ef7d6c39fdd9f5f5267f7e50a"
       },
       "target": "windows-x86_64"
     },

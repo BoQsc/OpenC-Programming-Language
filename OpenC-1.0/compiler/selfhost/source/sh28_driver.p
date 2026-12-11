@@ -15,6 +15,8 @@ unsafe void sh28_cli_host(ref Sh28Host host) {
     sh28_host_bind(host, 75, "kernel32.dll", "DeleteFileW");
     sh28_host_bind(host, 76, "kernel32.dll", "RemoveDirectoryW");
     sh28_host_bind(host, 77, "kernel32.dll", "WaitForSingleObject");
+    sh28_host_bind(host, 78, "kernel32.dll", "SetFileAttributesW");
+    sh28_host_bind(host, 79, "kernel32.dll", "MoveFileExW");
 }
 
 unsafe void sh28_cli_remove(ref Sh28Host host, text name, bool directory) {
@@ -70,7 +72,16 @@ unsafe i32 sh28_cli_launch(ref Sh28Host host, text executable, usize argument_st
     ptr byte limits = memory.alloc(144); if limits == null { return 1; }
     scope memory.free(limits); sh28_u32(limits, 16, 8192);
     if sh28_os(host, 21, job, 9, sh28_address(limits), 144, 0, 0) == 0 { return 1; }
-    usize created = sh28_os12(host, 13, 0, sh28_address(wide.data), 0, 0, 1, 4, 0, 0,
+    usize launch_flags = 4;
+    bool console_stream = false;
+    usize stream_index = 0;
+    while stream_index < 3 {
+        usize stream_handle = sh28_os(host, 1, ~cast(usize, 9 + stream_index), 0, 0, 0, 0, 0);
+        if sh28_os(host, 2, stream_handle, sh28_address(host.scratch), 0, 0, 0, 0) != 0 { console_stream = true; }
+        stream_index = stream_index + 1;
+    }
+    if !console_stream { launch_flags = launch_flags + 134217728; }
+    usize created = sh28_os12(host, 13, 0, sh28_address(wide.data), 0, 0, 1, launch_flags, 0, 0,
         sh28_address(startup), sh28_address(information), 0, 0);
     if created == 0 { io.error("error: compiled program could not be launched\n"); return 1; }
     usize child = memory.load_usize(information); usize thread = memory.load_usize(information + 8);
@@ -78,7 +89,7 @@ unsafe i32 sh28_cli_launch(ref Sh28Host host, text executable, usize argument_st
     if sh28_os(host, 22, job, child, 0, 0, 0, 0) == 0 {
         sh28_os(host, 57, child, 1, 0, 0, 0, 0); return 1;
     }
-    sh28_os(host, 24, thread, 0, 0, 0, 0, 0);
+    if sh28_os(host, 24, thread, 0, 0, 0, 0, 0) != 1 { io.error("error: compiled program could not be resumed\n"); return 1; }
     if sh28_os(host, 77, child, 4294967295, 0, 0, 0, 0) != 0 { return 1; }
     if sh28_os(host, 25, child, sh28_address(host.scratch), 0, 0, 0, 0) == 0 { return 1; }
     return cast(i32, sh28_read32(host.scratch, 0));
@@ -118,19 +129,11 @@ unsafe i32 sh28_file_command(bool run) {
     // subsequent diagnostics or source identity comparisons.
     sh28_eval_modules_json_path(manifest, source);
     d_put(manifest, "]");
-    usize library = 0;
-    while library < 6 {
-        text module = "system.file";
-        if library == 1 { module = "system.io"; }
-        else if library == 2 { module = "system.memory"; }
-        else if library == 3 { module = "system.path"; }
-        else if library == 4 { module = "system.process"; }
-        else if library == 5 { module = "system.text"; }
-        d_put(manifest, ","); cli_json_text(manifest, module); d_put(manifest, ":[");
-        cli_json_text(manifest, sh28_content_module_path(module)); d_put(manifest, "]");
-        library = library + 1;
+    d_put(manifest, "}}");
+    if !sh38_native_sdk_closure(manifest) {
+        sh28_cli_remove(host, temporary, true);
+        io.error("error[OPENC-SCRIPT-MODULE-LIMIT]: native dependency manifest exceeds its bounded capacity\n"); return 1;
     }
-    d_put(manifest, ",\"windows.foundation\":[\"@openc/standard_library/windows.foundation/source/foundation.p\"],\"windows.window\":[\"@openc/standard_library/windows.window/source/window.p\"]}}");
     status written = file.write_text(project, d_buffer_text(manifest));
     i32 result = 1;
     if written.ok && manifest.ok { result = build_default_windows_options(project, program, timings, false); }

@@ -236,3 +236,183 @@ export status rename(text source, text destination, bool replace) {
     u32 flags = 0; if replace { flags = 1; }
     unsafe { if path_rename(from.data, to.data, flags) != 0 { return status{code = 0}; } return directory_failure(directory_error()); }
 }
+
+external(c, "CreateFileW") unsafe usize transfer_open(ptr const byte name, u32 access, u32 sharing, ptr byte security, u32 disposition, u32 flags, usize template_handle);
+external(c, "ReadFile") unsafe i32 transfer_read(usize handle, ptr byte data, u32 capacity, ptr u32 received, ptr byte overlapped);
+external(c, "WriteFile") unsafe i32 transfer_write(usize handle, ptr const byte data, u32 count, ptr u32 written, ptr byte overlapped);
+external(c, "FlushFileBuffers") unsafe i32 transfer_flush(usize handle);
+external(c, "CloseHandle") unsafe i32 transfer_close(usize handle);
+external(c, "GetCurrentProcessId") unsafe u32 transfer_process();
+external(c, "GetTickCount64") unsafe u64 transfer_ticks();
+external(c, "GetFileInformationByHandle") unsafe i32 transfer_information(usize handle, ptr byte information);
+
+bool transfer_path_valid(text value) {
+    usize length = text.byte_length(value);
+    if length == 0 || length > 16000 { return false; }
+    usize cursor = 0;
+    while cursor < length {
+        u8 character; status read = text.byte_at(value, cursor, out character); if !read.ok { return false; }
+        if character == 0 || character == 42 || character == 63 || character == 34 || character == 60 || character == 62 || character == 124 { return false; }
+        if character == 58 {
+            if cursor != 1 || length < 3 { return false; }
+            u8 next; status found = text.byte_at(value, 2, out next); if !found.ok { return false; }
+            if next != 47 && next != 92 { return false; }
+        }
+        cursor = cursor + 1;
+    }
+    return true;
+}
+
+status transfer_parent(text value, out text result) {
+    usize length = text.byte_length(value);
+    usize count = 0; usize cursor = 0;
+    while cursor < length {
+        u8 character; status read = text.byte_at(value, cursor, out character); if !read.ok { return read; }
+        if character == 47 || character == 92 { count = cursor + 1; }
+        cursor = cursor + 1;
+    }
+    if count == length { return status{code = 2}; }
+    if count == 0 { result = "."; return status{code = 0}; }
+    memory.Bytes prefix; status allocated = memory.allocate(count, out prefix); if !allocated.ok { return allocated; }
+    scope memory.bytes_destroy(prefix);
+    unsafe { text.copy_utf8_slice_unchecked(prefix.data, value, 0, count); }
+    return text.decode_utf8(prefix, out result);
+}
+
+status transfer_acquire(text directory, text prefix, out usize handle, out text path, out memory.Bytes encoded_path) {
+    if !transfer_path_valid(directory) { return status{code = 2}; }
+    u32 identity; u64 ticks; unsafe { identity = transfer_process(); ticks = transfer_ticks(); }
+    text process_digits; status process_encoded = text.format_u64(cast(u64, identity), out process_digits); if !process_encoded.ok { return process_encoded; }
+    text time_digits; status time_encoded = text.format_u64(ticks, out time_digits); if !time_encoded.ok { return time_encoded; }
+    u8 last; status read = text.byte_at(directory, text.byte_length(directory) - 1, out last); if !read.ok { return read; }
+    text parent = directory; if last != 47 && last != 92 { parent = text.concat(directory, "/"); }
+    text base = text.concat(text.concat(parent, prefix), text.concat(process_digits, text.concat("-", time_digits)));
+    usize attempt = 0;
+    while attempt < 32 {
+        text suffix; status formatted = text.format_u64(cast(u64, attempt), out suffix); if !formatted.ok { return formatted; }
+        text candidate = text.concat(base, text.concat("-", text.concat(suffix, ".tmp")));
+        if text.byte_length(candidate) > 16000 { return status{code = 2}; }
+        memory.Bytes wide; status converted = text.encode_utf16(candidate, true, out wide); if !converted.ok { return converted; }
+        usize opened; unsafe { opened = transfer_open(wide.data, 3221225472, 0, null, 1, 256, 0); }
+        if opened == ~cast(usize, 0) {
+            u32 error; unsafe { error = directory_error(); }
+            memory.bytes_destroy(wide);
+            if error == 80 || error == 183 { attempt = attempt + 1; continue; }
+            return directory_failure(error);
+        }
+        handle = opened; path = candidate; encoded_path = wide; return status{code = 0};
+    }
+    return directory_failure(80);
+}
+
+void transfer_unpublished(ptr byte published, usize handle) {
+    if published != null { unsafe { if memory.load_usize(published) == 0 { transfer_close(handle); } } }
+}
+
+export status temporary(text directory, out File result, out text path) {
+    memory.Bytes published; status allocated = memory.allocate(8, out published); if !allocated.ok { return allocated; }
+    scope memory.bytes_destroy(published); memory.clear(published);
+    usize handle; text selected; memory.Bytes wide;
+    status created = transfer_acquire(directory, ".openc-temp-", out handle, out selected, out wide); if !created.ok { return created; }
+    scope memory.bytes_destroy(wide); scope transfer_unpublished(published.data, handle);
+    ptr byte native_handle = null;
+    unsafe { *reinterpret(ptr usize, &native_handle) = handle; }
+    result = File{handle = native_handle, open = true}; path = selected;
+    unsafe { memory.store_usize(published.data, 1); }
+    return status{code = 0};
+}
+
+void transfer_source_close(ptr byte state) {
+    if state != null { unsafe { usize handle = memory.load_usize(state); if handle != 0 { transfer_close(handle); memory.store_usize(state, 0); } } }
+}
+
+void transfer_stage_close(ptr byte state, own memory.Bytes path) {
+    if state != null {
+        unsafe {
+            usize handle = memory.load_usize(state + 8); if handle != 0 { transfer_close(handle); memory.store_usize(state + 8, 0); }
+            if memory.load_usize(state + 16) == 0 { path_delete_file(path.data); }
+        }
+    }
+    memory.bytes_destroy(path);
+}
+
+void transfer_handle_close(usize handle) {
+    if handle != 0 && handle != ~cast(usize, 0) { unsafe { transfer_close(handle); } }
+}
+
+void transfer_information_destroy(own ptr byte information) {
+    directory_release(information);
+}
+
+status transfer_distinct(usize source, ptr const byte destination) {
+    usize target; unsafe { target = transfer_open(destination, 128, 7, null, 3, 128, 0); }
+    if target == ~cast(usize, 0) {
+        u32 error; unsafe { error = directory_error(); }
+        if error == 2 || error == 3 { return status{code = 0}; }
+        return directory_failure(error);
+    }
+    scope transfer_handle_close(target);
+    ptr byte information = directory_allocate(104, 8);
+    scope transfer_information_destroy(information);
+    unsafe {
+        if transfer_information(source, information) == 0 { return directory_failure(directory_error()); }
+        if transfer_information(target, information + 52) == 0 { return directory_failure(directory_error()); }
+        if *reinterpret(ptr u32, information + 28) == *reinterpret(ptr u32, information + 80) &&
+            *reinterpret(ptr u32, information + 44) == *reinterpret(ptr u32, information + 96) &&
+            *reinterpret(ptr u32, information + 48) == *reinterpret(ptr u32, information + 100) { return status{code = 2}; }
+    }
+    return status{code = 0};
+}
+
+status transfer_stream(ptr byte state, usize byte_limit) {
+    memory.Bytes buffer; status allocated = memory.allocate(32768, out buffer); if !allocated.ok { return allocated; }
+    scope memory.bytes_destroy(buffer); usize total = 0;
+    unsafe {
+        usize input = memory.load_usize(state); usize output = memory.load_usize(state + 8);
+        while true {
+            u32 received = 0;
+            if transfer_read(input, buffer.data, 32768, &received, null) == 0 { return directory_failure(directory_error()); }
+            if received > 32768 { return status{code = 1001}; }
+            if cast(usize, received) > byte_limit - total { return status{code = 2}; }
+            if received == 0 { break; }
+            total = total + cast(usize, received); u32 cursor = 0;
+            while cursor < received {
+                u32 written = 0;
+                if transfer_write(output, buffer.data + cast(usize, cursor), received - cursor, &written, null) == 0 { return directory_failure(directory_error()); }
+                if written == 0 || written > received - cursor { return status{code = 1001}; }
+                cursor = cursor + written;
+            }
+        }
+        if transfer_flush(output) == 0 { return directory_failure(directory_error()); }
+        if transfer_close(output) == 0 { return directory_failure(directory_error()); }
+        memory.store_usize(state + 8, 0); return status{code = 0};
+    }
+}
+
+export status copy(text source, text destination, bool replace, usize byte_limit) {
+    if !transfer_path_valid(source) || !transfer_path_valid(destination) { return status{code = 2}; }
+    text parent; status selected_parent = transfer_parent(destination, out parent); if !selected_parent.ok { return selected_parent; }
+    memory.Bytes from; status source_encoded = text.encode_utf16(source, true, out from); if !source_encoded.ok { return source_encoded; }
+    scope memory.bytes_destroy(from);
+    memory.Bytes to; status destination_encoded = text.encode_utf16(destination, true, out to); if !destination_encoded.ok { return destination_encoded; }
+    scope memory.bytes_destroy(to);
+    memory.Bytes state; status allocated = memory.allocate(24, out state); if !allocated.ok { return allocated; }
+    scope memory.bytes_destroy(state); memory.clear(state); scope transfer_source_close(state.data);
+    unsafe {
+        usize input = transfer_open(from.data, 2147483648, 1, null, 3, 128, 0);
+        if input == ~cast(usize, 0) { return directory_failure(directory_error()); }
+        memory.store_usize(state.data, input);
+        status distinct = transfer_distinct(input, to.data); if !distinct.ok { return distinct; }
+    }
+    usize stage; text stage_name; memory.Bytes stage_path;
+    status acquired = transfer_acquire(parent, ".openc-copy-", out stage, out stage_name, out stage_path); if !acquired.ok { return acquired; }
+    unsafe { memory.store_usize(state.data + 8, stage); }
+    scope transfer_stage_close(state.data, stage_path);
+    status copied = transfer_stream(state.data, byte_limit); if !copied.ok { return copied; }
+    u32 flags = 8; if replace { flags = flags | 1; }
+    unsafe {
+        if path_rename(stage_path.data, to.data, flags) == 0 { return directory_failure(directory_error()); }
+        memory.store_usize(state.data + 16, 1);
+    }
+    return status{code = 0};
+}

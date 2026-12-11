@@ -156,6 +156,9 @@ def main() -> int:
             invalid_relocation = bytearray(payload)
             struct.pack_into("<I", invalid_relocation, 16 + 24 + code + unwind, code - 3)
             forge("invalid-relocation", invalid_relocation)
+            invalid_runtime_data = bytearray(payload)
+            struct.pack_into("<I", invalid_runtime_data, 16 + 24 + code + unwind + 4, 0xC0000000 + 512)
+            forge("invalid-runtime-data-relocation", invalid_runtime_data)
             forge("truncated", payload[:-1])
             bundle_path.write_bytes(original_bundle)
             with bundle_path.open('r+b') as stream:

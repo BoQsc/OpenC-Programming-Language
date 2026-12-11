@@ -5,6 +5,79 @@ import system.path;
 import system.process;
 import system.text;
 
+unsafe ptr byte sh28_owned_metadata(ref Sh28Session session, ptr byte fields, usize count) {
+    if fields == null || count > 16777216 / record_stride() - 1 { return null; }
+    usize address = resolution_pointer_encode(fields);
+    usize required = (count + 1) * record_stride();
+    usize index = session.allocation_count;
+    while index > 0 {
+        index = index - 1;
+        if read_usize(session.allocation_views, index * size_of(usize)) == address {
+            usize base = read_usize(session.allocations, index * size_of(usize));
+            usize size = read_usize(session.allocation_sizes, index * size_of(usize));
+            if address < base || address - base > size || required > size - (address - base) { return null; }
+            ptr byte metadata = fields + count * record_stride();
+            if read_record_field(metadata, 0, 0) != 1397240632 || read_record_field(metadata, 0, 2) != count { return null; }
+            return metadata;
+        }
+    }
+    return null;
+}
+
+unsafe ptr byte sh28_owned_storage(ref Sh28Session session, ptr byte owner, ptr byte previous, ptr byte source, usize count) {
+    if previous != source {
+        ptr byte previous_metadata = sh28_owned_metadata(session, previous, count);
+        if previous_metadata != null && read_record_field(previous_metadata, 0, 1) == resolution_pointer_encode(owner) { return previous; }
+    }
+    if count > 16777216 / record_stride() - 1 { session.valid = false; return null; }
+    ptr byte fields = sh28_allocate(session, (count + 1) * record_stride()); if fields == null { return null; }
+    ptr byte metadata = fields + count * record_stride();
+    write_record_field(metadata, 0, 0, 1397240632);
+    write_record_field(metadata, 0, 1, resolution_pointer_encode(owner));
+    write_record_field(metadata, 0, 2, count);
+    return fields;
+}
+
+unsafe void sh28_release_owned_value(ref Sh28Session session, ref IrContext context, ptr byte value, usize depth) {
+    if depth > 32 || read_record_field(value, 0, 3) != 0 { return; }
+    usize declared = read_record_field(value, 0, 2);
+    if declared >= context.types.length { return; }
+    usize type_id = native_representation_type(context, declared);
+    usize kind = read_record_field(context.type_data, type_id, 0);
+    usize count = read_record_field(value, 0, 1); ptr byte fields = resolution_pointer_decode(read_record_field(value, 0, 0));
+    if kind == 14 { count = 1; fields = resolution_pointer_decode(read_record_field(value, 0, 1)); }
+    else if kind != 10 && kind != 9 { return; }
+    if kind == 9 {
+        usize symbol = c_named_type_symbol(context, type_id);
+        if symbol >= context.symbols.length || read_record_field(context.symbol_data, symbol, 0) == resolution_symbol_enum() { return; }
+    }
+    ptr byte metadata = sh28_owned_metadata(session, fields, count);
+    if metadata == null || read_record_field(metadata, 0, 1) != resolution_pointer_encode(value) { return; }
+    usize index = 0;
+    while index < count { sh28_release_owned_value(session, context, fields + index * record_stride(), depth + 1); index = index + 1; }
+    if !sh28_release_allocation(session, resolution_pointer_encode(fields)) { session.valid = false; return; }
+    usize identity = read_record_field(value, 0, 4); sh28_zero(value, declared); write_record_field(value, 0, 4, identity);
+}
+
+unsafe ptr byte sh28_previous_fields(ref IrContext context, ptr byte destination, usize type_id, usize count, bool optional_value) {
+    usize previous_type = read_record_field(destination, 0, 2);
+    if previous_type >= context.types.length || read_record_field(destination, 0, 3) != 0 || native_representation_type(context, previous_type) != type_id { return null; }
+    if optional_value { return resolution_pointer_decode(read_record_field(destination, 0, 1)); }
+    if read_record_field(destination, 0, 1) != count { return null; }
+    return resolution_pointer_decode(read_record_field(destination, 0, 0));
+}
+
+unsafe bool sh28_set_optional_value(ref Sh28Session session, ref IrContext context, ptr byte destination, ptr byte source) {
+    usize type_id = native_representation_type(context, read_record_field(destination, 0, 2));
+    ptr byte previous = sh28_previous_fields(context, destination, type_id, 1, true);
+    ptr byte payload = sh28_owned_storage(session, destination, previous, null, 1);
+    if payload == null { return false; }
+    sh28_clone_value(session, context, payload, source, 0);
+    write_record_field(destination, 0, 0, 1);
+    write_record_field(destination, 0, 1, resolution_pointer_encode(payload));
+    return session.valid;
+}
+
 unsafe bool sh28_eval_composite(ref Sh28Session session, ref IrContext context,
     usize instruction, ptr byte destination, ptr byte left, ptr byte right) {
     usize opcode = read_record_field(context.instruction_data, instruction, 2);
@@ -26,16 +99,15 @@ unsafe bool sh28_eval_composite(ref Sh28Session session, ref IrContext context,
         return true;
     }
     if opcode == ir_op_optional_some() {
-        ptr byte payload = sh28_allocate(session, record_stride()); if payload == null { return false; }
-        sh28_copy(payload, left); write_record_field(destination, 0, 0, 1);
-        write_record_field(destination, 0, 1, resolution_pointer_encode(payload)); return true;
+        return sh28_set_optional_value(session, context, destination, left);
     }
     if opcode == ir_op_array_create() || opcode == ir_op_aggregate_create() {
-        ptr byte fields = sh28_allocate(session, (count + 1) * record_stride()); if fields == null { return false; }
+        ptr byte previous = sh28_previous_fields(context, destination, type_id, count, false);
+        ptr byte fields = sh28_owned_storage(session, destination, previous, null, count); if fields == null { return false; }
         usize index = 0;
         while index < count {
             ptr byte item = fields + index * record_stride();
-            sh28_copy(item, sh28_value(session, d_operand_value(context, instruction, index)));
+            sh28_clone_value(session, context, item, sh28_value(session, d_operand_value(context, instruction, index)), 0);
             if opcode == ir_op_aggregate_create() {
                 DBuffer name = d_buffer_create(256);
                 d_put_operand_immediate(context, name, instruction, index);
@@ -99,7 +171,7 @@ unsafe bool sh28_eval_composite(ref Sh28Session session, ref IrContext context,
             if d_instruction_address_field(context, instruction) {
                 write_record_field(destination, 0, 0, resolution_pointer_encode(item));
                 write_record_field(destination, 0, 3, resolution_pointer_encode(item));
-            } else { sh28_copy(destination, item); }
+            } else { sh28_clone_value(session, context, destination, item, 0); }
             return true;
         }
         if kind == 9 {
@@ -148,25 +220,31 @@ unsafe ptr byte sh28_find_field(ref IrContext context, ptr byte source, text nam
     return null;
 }
 unsafe void sh28_clone_value(ref Sh28Session session, ref IrContext context, ptr byte destination, ptr byte source, usize depth) {
-    sh28_copy(destination, source);
+    if destination == source { return; }
     if depth > 32 { session.valid = false; return; }
-    if read_record_field(source, 0, 3) != 0 { return; }
+    if read_record_field(source, 0, 3) != 0 { sh28_copy(destination, source); return; }
     usize type_id = native_representation_type(context,read_record_field(source, 0, 2));
     usize kind = read_record_field(context.type_data, type_id, 0);
     if kind == 10 || kind == 9 {
         if kind == 9 {
             usize symbol = c_named_type_symbol(context, type_id);
-            if symbol >= context.symbols.length || read_record_field(context.symbol_data, symbol, 0) == resolution_symbol_enum() { return; }
+            if symbol >= context.symbols.length || read_record_field(context.symbol_data, symbol, 0) == resolution_symbol_enum() { sh28_copy(destination, source); return; }
         }
         usize count = read_record_field(source, 0, 1);
-        ptr byte fields = sh28_allocate(session, (count + 1) * record_stride()); if fields == null { return; }
         ptr byte original = resolution_pointer_decode(sh28_word(source));
+        ptr byte previous = sh28_previous_fields(context, destination, type_id, count, false);
+        ptr byte fields = sh28_owned_storage(session, destination, previous, original, count); if fields == null { return; }
+        sh28_copy(destination, source);
         usize index = 0;
         while index < count { sh28_clone_value(session, context, fields + index * record_stride(), original + index * record_stride(), depth + 1); index = index + 1; }
         write_record_field(destination, 0, 0, resolution_pointer_encode(fields));
-    } else if kind == 14 && sh28_word(source) != 0 {
-        ptr byte payload = sh28_allocate(session, record_stride()); if payload == null { return; }
+    } else if kind == 14 {
+        if sh28_word(source) == 0 { sh28_release_owned_value(session, context, destination, 0); sh28_copy(destination, source); write_record_field(destination, 0, 1, 0); return; }
+        ptr byte original = resolution_pointer_decode(read_record_field(source, 0, 1));
+        ptr byte previous = sh28_previous_fields(context, destination, type_id, 1, true);
+        ptr byte payload = sh28_owned_storage(session, destination, previous, original, 1); if payload == null { return; }
+        sh28_copy(destination, source);
         sh28_clone_value(session, context, payload, resolution_pointer_decode(read_record_field(source, 0, 1)), depth + 1);
         write_record_field(destination, 0, 1, resolution_pointer_encode(payload));
-    }
+    } else { sh28_copy(destination, source); }
 }

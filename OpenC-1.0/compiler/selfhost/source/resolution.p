@@ -244,6 +244,30 @@ unsafe void resolution_collect_parsed_source_symbols(
     usize record = 0;
     while record < syntax.length {
         usize syntax_kind = read_record_field(syntax_data, record, 0);
+        if syntax_kind == 42 || syntax_kind == 43 || syntax_kind == 46 || syntax_kind == 47 {
+            usize target_node = syntax.length;
+            usize target_start = source_length;
+            usize expression_start = read_record_field(syntax_data, record, 1);
+            usize expression_end = expression_start + read_record_field(syntax_data, record, 2);
+            usize candidate = record;
+            while candidate > 0 {
+                candidate = candidate - 1;
+                usize candidate_start = read_record_field(syntax_data, candidate, 1);
+                if candidate_start < expression_start { break; }
+                if read_record_field(syntax_data, candidate, 0) == 26 && candidate_start < target_start &&
+                    candidate_start + read_record_field(syntax_data, candidate, 2) <= expression_end {
+                    target_node = candidate;
+                    target_start = candidate_start;
+                }
+            }
+            if target_node < syntax.length {
+                semantic_resolve_type(
+                    project_source, project_root, module_data, modules, source_data,
+                    source_record, source, token_data, tokens, type_data, types,
+                    target_start, read_record_field(syntax_data, target_node, 2)
+                );
+            }
+        }
         if (syntax_kind == 2 || syntax_kind == 3 || syntax_kind == 4 ||
             syntax_kind == 5 || syntax_kind == 7) {
             usize symbol_kind = resolution_symbol_function();

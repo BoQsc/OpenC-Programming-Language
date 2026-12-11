@@ -1,0 +1,2722 @@
+{
+  "schema": "openc.sh38.library_contracts.v1",
+  "evidence_state": "AUTHORED_NOT_QUALIFIED",
+  "reading_order": [
+    "docs/REFERENCE.md",
+    "docs/sh38/generated/API_REFERENCE.md",
+    "docs/sh38/SCRIPTING.md"
+  ],
+  "modules": {
+    "system.binary": {
+      "readme": "standard_library/system.binary/README.md",
+      "sources": [
+        "standard_library/system.binary/source/binary.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.binary.Header",
+          "kind": "struct",
+          "name": "Header",
+          "signature": "export struct Header {\n    u32 format;\n    u16 machine;\n    usize sections;\n    u32 timestamp;\n    u16 characteristics;\n    u32 entry_rva;\n    u64 image_base;\n    usize section_table;\n    usize header_bytes;\n    u32 export_rva;\n    u32 export_bytes;\n    u32 import_rva;\n    u32 import_bytes;\n    usize import_libraries;\n    usize exports;\n}",
+          "signature_sha256": "a6f9043e0957d47c041934f2024028c68a9512d96ebad85acabd9762aacaf90c",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": [
+            {
+              "name": "format",
+              "signature": "u32 format;",
+              "signature_sha256": "e3ed2215be40de4b86d11deef65119d2477d188fbd11929b31f0a24291b0a11c"
+            },
+            {
+              "name": "machine",
+              "signature": "u16 machine;",
+              "signature_sha256": "d506d9d5cc03be53ab87cb2538add6c8168edf67d0ab8d241da64ad5e565cfa0"
+            },
+            {
+              "name": "sections",
+              "signature": "usize sections;",
+              "signature_sha256": "80c4360daf019ea3d8d3743c80d5e8a45af7c1cbf936de8ec9eec6271296b7a2"
+            },
+            {
+              "name": "timestamp",
+              "signature": "u32 timestamp;",
+              "signature_sha256": "6f480b078b4f848c679c175372ae17b0183559c7ab1770f7d80be23103f994a8"
+            },
+            {
+              "name": "characteristics",
+              "signature": "u16 characteristics;",
+              "signature_sha256": "adb1ffe68b91e28e067c21a7c521fe2cd16529c8f53891f417eade019336677a"
+            },
+            {
+              "name": "entry_rva",
+              "signature": "u32 entry_rva;",
+              "signature_sha256": "42401d5c586fe6e5b16ad7540f20a1c59e9c6dfdca1be2beb7d014ddd70e2183"
+            },
+            {
+              "name": "image_base",
+              "signature": "u64 image_base;",
+              "signature_sha256": "805e441af9939d4e022e9c57b3dc4fcafdbf9c210a88faff70bf021dce7245be"
+            },
+            {
+              "name": "section_table",
+              "signature": "usize section_table;",
+              "signature_sha256": "56f15c16b032950bcdfb5cf01efdc09b78912f0829290a01ea33daf5128c77b4"
+            },
+            {
+              "name": "header_bytes",
+              "signature": "usize header_bytes;",
+              "signature_sha256": "abbc50e1324357ae720daf0d4cf93421dab579189ba1ee778ddbbcb53eaee6a7"
+            },
+            {
+              "name": "export_rva",
+              "signature": "u32 export_rva;",
+              "signature_sha256": "bfa65ff7bae232690c453c6b1f4d9c9a633d906c83841f7778d5dcf30cb62a24"
+            },
+            {
+              "name": "export_bytes",
+              "signature": "u32 export_bytes;",
+              "signature_sha256": "451ccdaf81a70ad210a834d84381269e076fe8b87ede21f69616dc084fe4b549"
+            },
+            {
+              "name": "import_rva",
+              "signature": "u32 import_rva;",
+              "signature_sha256": "3d867e86e55cb1473de7946d060e89b249dd95f69d7252d523807fcbba1d7608"
+            },
+            {
+              "name": "import_bytes",
+              "signature": "u32 import_bytes;",
+              "signature_sha256": "bd32df0d09d8237bb07c21b14e8aebc8fa32a33ab9ac86bbce46b8da1c0d8918"
+            },
+            {
+              "name": "import_libraries",
+              "signature": "usize import_libraries;",
+              "signature_sha256": "46ab71c1c8a4da4a6731842bb50add819d206bc660a07585b625dc8319b90245"
+            },
+            {
+              "name": "exports",
+              "signature": "usize exports;",
+              "signature_sha256": "61f63bba8c22afea61c93ef0d3c2b5b4a6896cfb9d45195dec5411db6b525e70"
+            }
+          ]
+        },
+        {
+          "api_id": "system.binary.Section",
+          "kind": "struct",
+          "name": "Section",
+          "signature": "export struct Section {\n    text name;\n    u32 virtual_address;\n    u32 virtual_bytes;\n    usize file_offset;\n    usize file_bytes;\n    u32 characteristics;\n}",
+          "signature_sha256": "d75a85de1aa5f022827eca4ddb0f495781208a3e64fb904b2a36b6c3e0321063",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": [
+            {
+              "name": "name",
+              "signature": "text name;",
+              "signature_sha256": "adeae8f6d793a9661a3f17339f4ba3f176d342eccc33fba3444f48c249175486"
+            },
+            {
+              "name": "virtual_address",
+              "signature": "u32 virtual_address;",
+              "signature_sha256": "82fe25127ba7d44ab69d33cd7b2857709764246e4b251cb93d0d79644c829681"
+            },
+            {
+              "name": "virtual_bytes",
+              "signature": "u32 virtual_bytes;",
+              "signature_sha256": "36594874cf86a689b820ec11e8281e075503d03a25aabf4ec67b4345d879787d"
+            },
+            {
+              "name": "file_offset",
+              "signature": "usize file_offset;",
+              "signature_sha256": "2ca55bea804eb2ddc15fe0e1dae35ba123d1cb503edfe962fdc1feb0f06cda30"
+            },
+            {
+              "name": "file_bytes",
+              "signature": "usize file_bytes;",
+              "signature_sha256": "df00fd4f2d70c6638094a05e0df0edcc95d93fc8d3ce4f7a89060d86c955a721"
+            },
+            {
+              "name": "characteristics",
+              "signature": "u32 characteristics;",
+              "signature_sha256": "ffccf16498b6eea508fe41904cb303e891d2a05427c1851be12ac76ca6c67fdc"
+            }
+          ]
+        },
+        {
+          "api_id": "system.binary.Import",
+          "kind": "struct",
+          "name": "Import",
+          "signature": "export struct Import {\n    text library;\n    text name;\n    bool by_ordinal;\n    u16 ordinal;\n}",
+          "signature_sha256": "70ba54a21300ee407f90ad756f9d40d72a4cd96de122c50d5b9b59ef1a28b178",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": [
+            {
+              "name": "library",
+              "signature": "text library;",
+              "signature_sha256": "380052df751928e6fcd5162afbc214cec08fb54727f965d292b0bc28c34ab166"
+            },
+            {
+              "name": "name",
+              "signature": "text name;",
+              "signature_sha256": "adeae8f6d793a9661a3f17339f4ba3f176d342eccc33fba3444f48c249175486"
+            },
+            {
+              "name": "by_ordinal",
+              "signature": "bool by_ordinal;",
+              "signature_sha256": "f9c46958fb7efbbc6b83ef5b68b1ad6ea653a948227c0b84ee3d9d327d38fcc6"
+            },
+            {
+              "name": "ordinal",
+              "signature": "u16 ordinal;",
+              "signature_sha256": "0d25d845ac828621d9bf3d4aa02847551151f97eea88f1645c4ffe80dabda66f"
+            }
+          ]
+        },
+        {
+          "api_id": "system.binary.Export",
+          "kind": "struct",
+          "name": "Export",
+          "signature": "export struct Export {\n    text name;\n    u32 ordinal;\n    u32 address;\n    bool present;\n    text forwarder;\n}",
+          "signature_sha256": "3e547f6f1e5207dec14cab572708668b5f0bdf4eaefc2ef5bd9fdbcd6e275ae8",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": [
+            {
+              "name": "name",
+              "signature": "text name;",
+              "signature_sha256": "adeae8f6d793a9661a3f17339f4ba3f176d342eccc33fba3444f48c249175486"
+            },
+            {
+              "name": "ordinal",
+              "signature": "u32 ordinal;",
+              "signature_sha256": "c5e01b5abb9c6d3b89fb6c137db26beff723cf6922aecf0797f0db93422671f4"
+            },
+            {
+              "name": "address",
+              "signature": "u32 address;",
+              "signature_sha256": "b10fecbf60fb2349f5e3a3e34ccb2d4ff251c62a75127f417d51470f24f81560"
+            },
+            {
+              "name": "present",
+              "signature": "bool present;",
+              "signature_sha256": "4a4d7d7107f8ae416a19506e800a52abc0d485ece541ab58613c5a9700373ddd"
+            },
+            {
+              "name": "forwarder",
+              "signature": "text forwarder;",
+              "signature_sha256": "0e2f4a9d8c0a30a9ecabaa08541304e972c1c6be35d4534031c2e7a3d30b23c4"
+            }
+          ]
+        },
+        {
+          "api_id": "system.binary.Image",
+          "kind": "resource",
+          "name": "Image",
+          "signature": "export resource Image {\n    own ptr byte data;\n    usize length;\n    Header header;\n}",
+          "signature_sha256": "3f1877a578c1f3ba3eec3ea92fe0c847b233089ebd1020fae11b574c651a260d",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": [
+            {
+              "name": "data",
+              "signature": "own ptr byte data;",
+              "signature_sha256": "a329fed5413cbe4fdc106bb129b70b5527b783762b08ed5c8c81788636c1d095"
+            },
+            {
+              "name": "length",
+              "signature": "usize length;",
+              "signature_sha256": "aad38dfffdce64886ea4f064b2caba86e79f84bd269fc01293e5fe0f7d1cac55"
+            },
+            {
+              "name": "header",
+              "signature": "Header header;",
+              "signature_sha256": "4d4546ca4d79bda560e8f3724313bace79555cabd2f8040a4768a0fcf341411e"
+            }
+          ]
+        },
+        {
+          "api_id": "system.binary.read_u8",
+          "kind": "function",
+          "name": "read_u8",
+          "signature": "export status read_u8(ref const memory.Bytes bytes, usize offset, out u8 result);",
+          "signature_sha256": "7fa61afdbb7c3c4064b2800fc845756b13ac6b06ebfb5467743492e957a56242",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.read_u16",
+          "kind": "function",
+          "name": "read_u16",
+          "signature": "export status read_u16(ref const memory.Bytes bytes, usize offset, bool big_endian, out u16 result);",
+          "signature_sha256": "7be495e8953cf6311ed54ef68fa80714ec127589b2a6b40f53e94e276e42b026",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.read_u32",
+          "kind": "function",
+          "name": "read_u32",
+          "signature": "export status read_u32(ref const memory.Bytes bytes, usize offset, bool big_endian, out u32 result);",
+          "signature_sha256": "85cd8b3261024dda59d3d954805efe69014058e6de4781fc5c0d3abb6f1bc7cc",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.read_u64",
+          "kind": "function",
+          "name": "read_u64",
+          "signature": "export status read_u64(ref const memory.Bytes bytes, usize offset, bool big_endian, out u64 result);",
+          "signature_sha256": "25d1be36c234c4e466fa203f0ffc6d3cffab0b46df1b8e722552d3026c2956c4",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.copy",
+          "kind": "function",
+          "name": "copy",
+          "signature": "export status copy(ref const memory.Bytes bytes, usize offset, usize count, out memory.Bytes result);",
+          "signature_sha256": "fcd7e8da2ed632afefe10456bfaaca62786444dfae77d1120418516a6d314446",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.inspect",
+          "kind": "function",
+          "name": "inspect",
+          "signature": "export status inspect(ref const memory.Bytes bytes, out Image result);",
+          "signature_sha256": "285b5d91321915bd649d9fd2f9ba2ebda4a35150783e7c62112a5f57357137c6",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.load",
+          "kind": "function",
+          "name": "load",
+          "signature": "export status load(text path, out Image result);",
+          "signature_sha256": "005317a0f28a770c71003eb08c0b4eeddfe21a1d1cf5847f849e88e7f234d1e3",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.close",
+          "kind": "function",
+          "name": "close",
+          "signature": "export void close(own Image image);",
+          "signature_sha256": "12a6d8a03eb4373627d092291b7d51c507d13795ca089c906d7e23cad8ecb1ab",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.header",
+          "kind": "function",
+          "name": "header",
+          "signature": "export Header header(ref const Image image);",
+          "signature_sha256": "7645713e8779e974f831ffee77c93b1fbf44bc441986c1693a5f39cd4eea746f",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.rva_offset",
+          "kind": "function",
+          "name": "rva_offset",
+          "signature": "export status rva_offset(ref const Image image, u32 address, usize count, out usize offset);",
+          "signature_sha256": "fcc229bd8b398e8e6309516ed0b6aa0de123ab2a544e13318512f2890506045b",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.section",
+          "kind": "function",
+          "name": "section",
+          "signature": "export status section(ref const Image image, usize index, out Section result);",
+          "signature_sha256": "dc9aea97a746dc0349ddc94b3ff884ada8ce3c42df6b319178a42580f73a8bc0",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.import_library",
+          "kind": "function",
+          "name": "import_library",
+          "signature": "export status import_library(ref const Image image, usize index, out text result);",
+          "signature_sha256": "59ba1dd74e34e32db1e76740d687681b2226937be648861a1399886fd59346ef",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.import_symbol",
+          "kind": "function",
+          "name": "import_symbol",
+          "signature": "export status import_symbol(ref const Image image, usize library_index, usize index, out Import result);",
+          "signature_sha256": "0d10e9134172998f7a4bb9a397a57b19340c48a8d3ba2edd509dc7d3deaccdbf",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.binary.export_symbol",
+          "kind": "function",
+          "name": "export_symbol",
+          "signature": "export status export_symbol(ref const Image image, usize index, out Export result);",
+          "signature_sha256": "f444d9c148e6824aa61f0af4968d38039c49c6dd4aa79f86765018efc33d028c",
+          "documentation": [
+            "Public interface",
+            "Metadata",
+            "Hostile-input limits and rejection"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    "system.data": {
+      "readme": "standard_library/system.data/README.md",
+      "sources": [
+        "standard_library/system.data/source/data.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.data.TextBuilder",
+          "kind": "resource",
+          "name": "TextBuilder",
+          "signature": "export resource TextBuilder {\n    memory.Bytes buffer;\n    usize used;\n}",
+          "signature_sha256": "df3569fbab1e6253cc6abc5075da3731f3d2d6c7219e4dbe6dc6222572a82f1b",
+          "documentation": [
+            "TextBuilder"
+          ],
+          "fields": [
+            {
+              "name": "buffer",
+              "signature": "memory.Bytes buffer;",
+              "signature_sha256": "77cec1be2edb49fba0bfd430c7f2312de8846323706f2dcd1289121f70b51853"
+            },
+            {
+              "name": "used",
+              "signature": "usize used;",
+              "signature_sha256": "b7e2d470cbcc07ce0a7a5729dfcf57b3fbed2de69cb3301281147d1c6317b1b4"
+            }
+          ]
+        },
+        {
+          "api_id": "system.data.TextList",
+          "kind": "resource",
+          "name": "TextList",
+          "signature": "export resource TextList {\n    memory.Bytes buffer;\n    usize count;\n    usize used;\n    usize item_limit;\n    usize byte_limit;\n}",
+          "signature_sha256": "49af6465d61017c26de395865a3f4b368f80fd4dd671f0a7bed107a91404d25a",
+          "documentation": [
+            "TextList"
+          ],
+          "fields": [
+            {
+              "name": "buffer",
+              "signature": "memory.Bytes buffer;",
+              "signature_sha256": "77cec1be2edb49fba0bfd430c7f2312de8846323706f2dcd1289121f70b51853"
+            },
+            {
+              "name": "count",
+              "signature": "usize count;",
+              "signature_sha256": "67b212be643560544c6aa4c1e9ef77f3cd74062cfb5afaed5c50b9cc893d5ff6"
+            },
+            {
+              "name": "used",
+              "signature": "usize used;",
+              "signature_sha256": "b7e2d470cbcc07ce0a7a5729dfcf57b3fbed2de69cb3301281147d1c6317b1b4"
+            },
+            {
+              "name": "item_limit",
+              "signature": "usize item_limit;",
+              "signature_sha256": "8ce78b77d806f532a8814056043927d620bfb2789d51f3a155c48e5e9f1091ed"
+            },
+            {
+              "name": "byte_limit",
+              "signature": "usize byte_limit;",
+              "signature_sha256": "4902c20976ad82e7c797468b5f240dc3ff3b3b439c7052265980b18fb12ba368"
+            }
+          ]
+        },
+        {
+          "api_id": "system.data.JsonDocument",
+          "kind": "resource",
+          "name": "JsonDocument",
+          "signature": "export resource JsonDocument {\n    memory.Bytes buffer;\n    usize value_limit;\n    usize used;\n    usize count;\n    usize node_limit;\n    usize depth_limit;\n    u64 revision;\n}",
+          "signature_sha256": "92799a7cc0ba61a2a925ba6987f4165a89b0b8727c24c8b0f17c567e64c328e6",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": [
+            {
+              "name": "buffer",
+              "signature": "memory.Bytes buffer;",
+              "signature_sha256": "77cec1be2edb49fba0bfd430c7f2312de8846323706f2dcd1289121f70b51853"
+            },
+            {
+              "name": "value_limit",
+              "signature": "usize value_limit;",
+              "signature_sha256": "4160fccd15985aeec3de95f8f4f7e54c294840d0b80c0ef74beadd0a9fa61d28"
+            },
+            {
+              "name": "used",
+              "signature": "usize used;",
+              "signature_sha256": "b7e2d470cbcc07ce0a7a5729dfcf57b3fbed2de69cb3301281147d1c6317b1b4"
+            },
+            {
+              "name": "count",
+              "signature": "usize count;",
+              "signature_sha256": "67b212be643560544c6aa4c1e9ef77f3cd74062cfb5afaed5c50b9cc893d5ff6"
+            },
+            {
+              "name": "node_limit",
+              "signature": "usize node_limit;",
+              "signature_sha256": "12a5ade9ec519de6553a6ad715f25e88c5e64e942c44d480ebc5002f2227875e"
+            },
+            {
+              "name": "depth_limit",
+              "signature": "usize depth_limit;",
+              "signature_sha256": "011b07fa596e2ce8fb45e91930e874451c269da3996d94834811ed0d12f56978"
+            },
+            {
+              "name": "revision",
+              "signature": "u64 revision;",
+              "signature_sha256": "007acef732788c05351a62d6c81add31a431b058c09559aa5e1e12fed51f73ba"
+            }
+          ]
+        },
+        {
+          "api_id": "system.data.JsonNode",
+          "kind": "struct",
+          "name": "JsonNode",
+          "signature": "export struct JsonNode {\n    ptr const byte owner;\n    u64 revision;\n    usize index;\n}",
+          "signature_sha256": "e0aeb8054e7a153c2f607257da4bdea6e7b1620b7a17b575393d8158b593d811",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": [
+            {
+              "name": "owner",
+              "signature": "ptr const byte owner;",
+              "signature_sha256": "981b45429a59c3dd5068c1bccfb0c26c34f75c91915c0dfa5ebf712b9b3ad3f1"
+            },
+            {
+              "name": "revision",
+              "signature": "u64 revision;",
+              "signature_sha256": "007acef732788c05351a62d6c81add31a431b058c09559aa5e1e12fed51f73ba"
+            },
+            {
+              "name": "index",
+              "signature": "usize index;",
+              "signature_sha256": "17b92767a818b07dcc38698e590c9eb3a21be87e5d3655a22704532f17c21fb1"
+            }
+          ]
+        },
+        {
+          "api_id": "system.data.builder",
+          "kind": "function",
+          "name": "builder",
+          "signature": "export status builder(usize byte_limit, out TextBuilder result);",
+          "signature_sha256": "5fbd28b13afeb513e2c44290282076ad99d65fba0de3a59c48c93beb68fb97fd",
+          "documentation": [
+            "TextBuilder"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.builder_destroy",
+          "kind": "function",
+          "name": "builder_destroy",
+          "signature": "export void builder_destroy(own TextBuilder value);",
+          "signature_sha256": "e289fc3e660c2c8c702444cad685552515aa10b095255e9adb38c591e67e7049",
+          "documentation": [
+            "TextBuilder"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.append",
+          "kind": "function",
+          "name": "append",
+          "signature": "export status append(ref TextBuilder target, text value);",
+          "signature_sha256": "ad94a96e2e02ca83792d1e7dc547054b9f5f3e5140894922edec2ef6a78f3b2d",
+          "documentation": [
+            "TextBuilder"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.finish",
+          "kind": "function",
+          "name": "finish",
+          "signature": "export status finish(ref const TextBuilder value, out text result);",
+          "signature_sha256": "202c082805bde51819882e592175fe250735fafd569d1dc407433a9896913c8e",
+          "documentation": [
+            "TextBuilder"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.text_list",
+          "kind": "function",
+          "name": "text_list",
+          "signature": "export status text_list(usize item_limit, usize byte_limit, out TextList result);",
+          "signature_sha256": "e16de0c984f942c0a098e3891dfc81442c5986438985fcbe06b4475c0ef4cd08",
+          "documentation": [
+            "TextList"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.list_destroy",
+          "kind": "function",
+          "name": "list_destroy",
+          "signature": "export void list_destroy(own TextList value);",
+          "signature_sha256": "701ae6521aa1bd0315d71948e56392de3eb3a39119f0864d6eb7220f0a37360d",
+          "documentation": [
+            "TextList"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.list_append",
+          "kind": "function",
+          "name": "list_append",
+          "signature": "export status list_append(ref TextList target, text value);",
+          "signature_sha256": "e232924b469728216efa3ea5652111329884b733c5236824d9bf3eb47d84dc6e",
+          "documentation": [
+            "TextList"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.list_count",
+          "kind": "function",
+          "name": "list_count",
+          "signature": "export usize list_count(ref const TextList value);",
+          "signature_sha256": "84c4dcf108ddb844b8a3eb3364c8a309a8bcfd60b826906cbbda89033810b794",
+          "documentation": [
+            "TextList"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.list_at",
+          "kind": "function",
+          "name": "list_at",
+          "signature": "export status list_at(ref const TextList value, usize index, out text result);",
+          "signature_sha256": "00c804896eaab69aecd632b7f9c0b8cfa27783da45a4af3b4e616e74c35b88f7",
+          "documentation": [
+            "TextList"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.list_finish",
+          "kind": "function",
+          "name": "list_finish",
+          "signature": "export status list_finish(ref const TextList value, text separator, usize byte_limit, out text result);",
+          "signature_sha256": "e55a22e907326745662c4780b429be0f09600a53a0d61b795eddde5eb25c9a00",
+          "documentation": [
+            "TextList"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.list_split",
+          "kind": "function",
+          "name": "list_split",
+          "signature": "export status list_split(text source, text delimiter, usize item_limit, usize byte_limit, out TextList result);",
+          "signature_sha256": "663c964b8c1ddd098a3be3577baaca8dde979d4bf1287d28205ddea3ed44af5c",
+          "documentation": [
+            "TextList"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_destroy",
+          "kind": "function",
+          "name": "json_destroy",
+          "signature": "export void json_destroy(own JsonDocument document);",
+          "signature_sha256": "daf12f982e0cdcdb266701ee04d9d79544590c1577d87a8c6d78ea56682068d3",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_parse",
+          "kind": "function",
+          "name": "json_parse",
+          "signature": "export status json_parse(text source, usize byte_limit, usize node_limit, usize depth_limit, out JsonDocument result);",
+          "signature_sha256": "8ecd23d17d8c3bfdcea90b7a3f61999db125409775798ee065f6113bf38b95a6",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_parse_bytes",
+          "kind": "function",
+          "name": "json_parse_bytes",
+          "signature": "export status json_parse_bytes(ref const memory.Bytes source, usize byte_limit, usize node_limit, usize depth_limit, out JsonDocument result);",
+          "signature_sha256": "27af7ab0e9f0417a38ca51f5875a6fbdd77fb89c5204afc96c189c8fa41b8979",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_root",
+          "kind": "function",
+          "name": "json_root",
+          "signature": "export JsonNode json_root(ref const JsonDocument document);",
+          "signature_sha256": "c4951cbf6ce9c1fad5a8f4e61770fa6ae06fd8a17bb5a4888274538e63c5fb14",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_revision",
+          "kind": "function",
+          "name": "json_revision",
+          "signature": "export u64 json_revision(ref const JsonDocument document);",
+          "signature_sha256": "d9863a1d79c4a0209aaac4043a49d8f5213b1b1ac6dfa487c34c765c7f40d6ad",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_kind",
+          "kind": "function",
+          "name": "json_kind",
+          "signature": "export status json_kind(ref const JsonDocument document, JsonNode node, out usize result);",
+          "signature_sha256": "e1f42211d636bb6392c591f90f1380db0f6e34711f877fcb7498b0c3d7c0d454",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_count",
+          "kind": "function",
+          "name": "json_count",
+          "signature": "export status json_count(ref const JsonDocument document, JsonNode node, out usize result);",
+          "signature_sha256": "6a2d89730511318ec0a2b6f9557c374134d1920f8e76bd98346453a5edf9ef0f",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_at",
+          "kind": "function",
+          "name": "json_at",
+          "signature": "export status json_at(ref const JsonDocument document, JsonNode node, usize index, out JsonNode result);",
+          "signature_sha256": "c7041c91e533250919a74c9f6c3fbfee709031486bdd7aa9d12c2d2777188f98",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_key",
+          "kind": "function",
+          "name": "json_key",
+          "signature": "export status json_key(ref const JsonDocument document, JsonNode node, out text result);",
+          "signature_sha256": "43a5a8c59338a587dd5a1172599d31f9349fad5521fe24eb84c615b73000f6b9",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_member",
+          "kind": "function",
+          "name": "json_member",
+          "signature": "export status json_member(ref const JsonDocument document, JsonNode node, text key, out JsonNode result);",
+          "signature_sha256": "05bba5102f4b4851fd2933a612fd6a9ccafcc33c17a395504539debdb9772cd7",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_string",
+          "kind": "function",
+          "name": "json_string",
+          "signature": "export status json_string(ref const JsonDocument document, JsonNode node, out text result);",
+          "signature_sha256": "f0f9ecad2ec6839f6469ae76a28893fd2e60552a5aaca84b7f94543b06383776",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_number",
+          "kind": "function",
+          "name": "json_number",
+          "signature": "export status json_number(ref const JsonDocument document, JsonNode node, out text result);",
+          "signature_sha256": "44eaa506fc0a9e6351f0309d56f92149e4e7d9d6c5a2fe8a223d315653a0ee92",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_boolean",
+          "kind": "function",
+          "name": "json_boolean",
+          "signature": "export status json_boolean(ref const JsonDocument document, JsonNode node, out bool result);",
+          "signature_sha256": "ffe54fdc20caac83d419a5d898c291997da8defc055825a6ce61b2b0d9a1d143",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_set_string",
+          "kind": "function",
+          "name": "json_set_string",
+          "signature": "export status json_set_string(ref JsonDocument document, JsonNode node, text value);",
+          "signature_sha256": "bc168e8477ff60f0a1fbb2ce97c83dcba037ebbcd72149465b1aa5f9a5243491",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_set_number",
+          "kind": "function",
+          "name": "json_set_number",
+          "signature": "export status json_set_number(ref JsonDocument document, JsonNode node, text lexeme);",
+          "signature_sha256": "f5ddc6b4cae4b3a916df72e1e7f57d1c118ec8c8fb428c83a8fead760108efde",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_set_boolean",
+          "kind": "function",
+          "name": "json_set_boolean",
+          "signature": "export status json_set_boolean(ref JsonDocument document, JsonNode node, bool value);",
+          "signature_sha256": "5929e50fd2addeb301c37bd0a78db4862a16ccd7b9adc536eae388973d6ffdcf",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_set_null",
+          "kind": "function",
+          "name": "json_set_null",
+          "signature": "export status json_set_null(ref JsonDocument document, JsonNode node);",
+          "signature_sha256": "2213b4d0330748cf1001662b447db3039cdcf405bfe12238407fcbf0781c0a5c",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_array_append_string",
+          "kind": "function",
+          "name": "json_array_append_string",
+          "signature": "export status json_array_append_string(ref JsonDocument document, JsonNode node, text value);",
+          "signature_sha256": "b986806eafc39618a98eea151e46ecec3e960cb34965b3a182a8a5c899cb4f54",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_array_append_number",
+          "kind": "function",
+          "name": "json_array_append_number",
+          "signature": "export status json_array_append_number(ref JsonDocument document, JsonNode node, text lexeme);",
+          "signature_sha256": "b7cf46c458f1007c7854a48937acf0a9cc7e9ec1ff53ee18dea9092cbc853f18",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_array_append_boolean",
+          "kind": "function",
+          "name": "json_array_append_boolean",
+          "signature": "export status json_array_append_boolean(ref JsonDocument document, JsonNode node, bool value);",
+          "signature_sha256": "76e0f25f643604606f22d98f57ceeaaf9259193f6ac1a4738c99f3cec7f4f042",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_array_append_null",
+          "kind": "function",
+          "name": "json_array_append_null",
+          "signature": "export status json_array_append_null(ref JsonDocument document, JsonNode node);",
+          "signature_sha256": "8b1933415d7795478fb1ebcdcb0e83288a51ea7d84269c25e4b980a9af4be6c9",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_object_add_string",
+          "kind": "function",
+          "name": "json_object_add_string",
+          "signature": "export status json_object_add_string(ref JsonDocument document, JsonNode node, text key, text value);",
+          "signature_sha256": "3ee95376fe44a63f31ae3fff4a0c00ef364c3015ef8b10bd27f2ca7a48dad7e6",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_object_add_number",
+          "kind": "function",
+          "name": "json_object_add_number",
+          "signature": "export status json_object_add_number(ref JsonDocument document, JsonNode node, text key, text lexeme);",
+          "signature_sha256": "7173383103a7a18350aeb7ed296cd92a16147a769b699c84a4259fcfdb9e9a61",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_object_add_boolean",
+          "kind": "function",
+          "name": "json_object_add_boolean",
+          "signature": "export status json_object_add_boolean(ref JsonDocument document, JsonNode node, text key, bool value);",
+          "signature_sha256": "0f79b283225879e2945b7beab0e068cdb4e7e6e9efac140650b6c4b9b08fb65b",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_object_add_null",
+          "kind": "function",
+          "name": "json_object_add_null",
+          "signature": "export status json_object_add_null(ref JsonDocument document, JsonNode node, text key);",
+          "signature_sha256": "f24d8d23fa6338ebaa29b4c7988f66432e796164ce95c2021b6ed64079bed5cb",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.json_serialize",
+          "kind": "function",
+          "name": "json_serialize",
+          "signature": "export status json_serialize(ref const JsonDocument document, usize byte_limit, out text result);",
+          "signature_sha256": "2394ab4d0a0e0e232f73d17790656ef5334a1924e16ba86613af7856e18e2e35",
+          "documentation": [
+            "Strict owned JSON"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.Duration",
+          "kind": "struct",
+          "name": "Duration",
+          "signature": "export struct Duration {\n    u64 nanoseconds;\n}",
+          "signature_sha256": "f9d9fccd7288c502e2a391348de425e5638d646cf490ad3b8a969034b1a11ad9",
+          "documentation": [
+            "Pure duration values"
+          ],
+          "fields": [
+            {
+              "name": "nanoseconds",
+              "signature": "u64 nanoseconds;",
+              "signature_sha256": "b4487bdd42044f4416a2b6602f0fb1133203be14f5c4eb5810c687990abb4f0f"
+            }
+          ]
+        },
+        {
+          "api_id": "system.data.duration_milliseconds",
+          "kind": "function",
+          "name": "duration_milliseconds",
+          "signature": "export status duration_milliseconds(u64 value, out Duration result);",
+          "signature_sha256": "91372d242708bc5e88067320ef5be8f32090583ed598af42f58110b56e9c473a",
+          "documentation": [
+            "Pure duration values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.duration_seconds",
+          "kind": "function",
+          "name": "duration_seconds",
+          "signature": "export status duration_seconds(u64 value, out Duration result);",
+          "signature_sha256": "6931ecb5636541c29301a6722c133ecf450ea2d826b465b7786da0c6720a6da7",
+          "documentation": [
+            "Pure duration values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.data.duration_add",
+          "kind": "function",
+          "name": "duration_add",
+          "signature": "export status duration_add(Duration left, Duration right, out Duration result);",
+          "signature_sha256": "62cb3ec1edab717e1f9968e5e7d42229c351c188b5c1a859da1d0032d4f6d148",
+          "documentation": [
+            "Pure duration values"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    "system.document": {
+      "readme": "standard_library/system.document/README.md",
+      "sources": [
+        "standard_library/system.document/source/document.p",
+        "standard_library/system.document/source/watch.p",
+        "standard_library/system.document/source/json.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.document.Document",
+          "kind": "resource",
+          "name": "Document",
+          "signature": "export resource Document {\n    own ptr byte data;\n    usize capacity;\n    usize length;\n    usize baseline_length;\n    usize history_length;\n    u64 revision;\n    bool transaction;\n    bool pending;\n    bool undo_ready;\n    bool redo_ready;\n    usize change_before;\n    usize change_after;\n    u32 change_kind;\n}",
+          "signature_sha256": "dfc6c7f3aa0a998e767399bef261c230a655f71c320b68c81e0086b7232962b4",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": [
+            {
+              "name": "data",
+              "signature": "own ptr byte data;",
+              "signature_sha256": "a329fed5413cbe4fdc106bb129b70b5527b783762b08ed5c8c81788636c1d095"
+            },
+            {
+              "name": "capacity",
+              "signature": "usize capacity;",
+              "signature_sha256": "4eb1e9e46a38b5391a88d6728fe466f1e081d77e61f21b0b9bb038ae954b6de0"
+            },
+            {
+              "name": "length",
+              "signature": "usize length;",
+              "signature_sha256": "aad38dfffdce64886ea4f064b2caba86e79f84bd269fc01293e5fe0f7d1cac55"
+            },
+            {
+              "name": "baseline_length",
+              "signature": "usize baseline_length;",
+              "signature_sha256": "91ba8f50bc5357c9a72d6e784a565c417e01d6bf9ed8c300325ae1a72fe66de3"
+            },
+            {
+              "name": "history_length",
+              "signature": "usize history_length;",
+              "signature_sha256": "b6a6472da0c69ebf578ba236f9496536e8bef9b56a6830d58fe1b589ef42f0d0"
+            },
+            {
+              "name": "revision",
+              "signature": "u64 revision;",
+              "signature_sha256": "007acef732788c05351a62d6c81add31a431b058c09559aa5e1e12fed51f73ba"
+            },
+            {
+              "name": "transaction",
+              "signature": "bool transaction;",
+              "signature_sha256": "a346da59b5a52fa02ec1aff7a8e2759e4f8035a4154511297d76d3a024931806"
+            },
+            {
+              "name": "pending",
+              "signature": "bool pending;",
+              "signature_sha256": "8b5f0dc43013b13ac32b65294c5a00398208a15d637089de33778d979899f5af"
+            },
+            {
+              "name": "undo_ready",
+              "signature": "bool undo_ready;",
+              "signature_sha256": "e0aa9da12121c28d40f35b2676c6d693c12e9e70e8858d93b387ad5bd760f4d0"
+            },
+            {
+              "name": "redo_ready",
+              "signature": "bool redo_ready;",
+              "signature_sha256": "e441a74e286298728490b72ae6d64933aca168f66a15a4e8f2df9a73ff37de99"
+            },
+            {
+              "name": "change_before",
+              "signature": "usize change_before;",
+              "signature_sha256": "9b42198593d731d81177d3d7fbddf22316d2c364137f2872d177ad0fa4d80a62"
+            },
+            {
+              "name": "change_after",
+              "signature": "usize change_after;",
+              "signature_sha256": "a51a50cdc2fa1e41ce8e15f62cc17fd610d1d030ba79ffd10b1e6a8ad32ea1b7"
+            },
+            {
+              "name": "change_kind",
+              "signature": "u32 change_kind;",
+              "signature_sha256": "737e421b0db56d75782a69ef2724171860323d3b7a9a963a6c9745b488ef37cd"
+            }
+          ]
+        },
+        {
+          "api_id": "system.document.Change",
+          "kind": "struct",
+          "name": "Change",
+          "signature": "export struct Change {\n    u64 revision;\n    usize before_bytes;\n    usize after_bytes;\n    u32 kind;\n}",
+          "signature_sha256": "d54f0b278a6be04d96dfe763a8692952759d62e67636e384232c261c31c1bc3d",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": [
+            {
+              "name": "revision",
+              "signature": "u64 revision;",
+              "signature_sha256": "007acef732788c05351a62d6c81add31a431b058c09559aa5e1e12fed51f73ba"
+            },
+            {
+              "name": "before_bytes",
+              "signature": "usize before_bytes;",
+              "signature_sha256": "d274d9623f11e59b85e50672b9ac792d330b14ef080c43a2b4c8c4c5531996bc"
+            },
+            {
+              "name": "after_bytes",
+              "signature": "usize after_bytes;",
+              "signature_sha256": "b13ac808eba9c1b23c579404a4ff4d778ea3dfafef5f17b0b6aa33601979073d"
+            },
+            {
+              "name": "kind",
+              "signature": "u32 kind;",
+              "signature_sha256": "61e08c7b759c5a11bfce30a519c26c5b52119a7d433bd40789dff78b07d3dfca"
+            }
+          ]
+        },
+        {
+          "api_id": "system.document.create",
+          "kind": "function",
+          "name": "create",
+          "signature": "export status create(text initial, usize capacity, out Document result);",
+          "signature_sha256": "fbd45b9bc9836da2f757a0b501effeb21de204a6d10de27aed4fe35bab2315ac",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.close",
+          "kind": "function",
+          "name": "close",
+          "signature": "export void close(own Document value);",
+          "signature_sha256": "55df129166cabf85b7a880712ab1349655018c99249cbec5b70e1bf9534a88f7",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.revision",
+          "kind": "function",
+          "name": "revision",
+          "signature": "export u64 revision(ref const Document value);",
+          "signature_sha256": "3c8d44f80e2f00667559a8eafca13767034aa218fa157514be17559844b3457b",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.snapshot",
+          "kind": "function",
+          "name": "snapshot",
+          "signature": "export status snapshot(ref const Document value, out text result);",
+          "signature_sha256": "a5baeb0f3652d75be8c25f26baa5cb1ef13c3d278aa0bbb66e4182ab703ee087",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.begin",
+          "kind": "function",
+          "name": "begin",
+          "signature": "export status begin(ref Document value, u64 expected);",
+          "signature_sha256": "9563f9ea88a3e3e8a88686d8d440da18a1756a37f621e9536f0b7c51789e635f",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.edit",
+          "kind": "function",
+          "name": "edit",
+          "signature": "export status edit(ref Document value, u64 expected, usize first, usize end, text replacement);",
+          "signature_sha256": "d5f99ef1cda6d83ad06cbfb658757172d3ed27da111dd9c30b15952ee707d459",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.commit",
+          "kind": "function",
+          "name": "commit",
+          "signature": "export status commit(ref Document value, u64 expected);",
+          "signature_sha256": "00b5cb46ed92edf9b4c0edd2ae4a2ef966b565a5761df7de9af09620236f79bb",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.cancel",
+          "kind": "function",
+          "name": "cancel",
+          "signature": "export status cancel(ref Document value, u64 expected);",
+          "signature_sha256": "c0290913976aec8a1009ccfa7ddf1c18e257963172830417fd3c51206678fbf8",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.undo",
+          "kind": "function",
+          "name": "undo",
+          "signature": "export status undo(ref Document value, u64 expected);",
+          "signature_sha256": "17f1a1ace449aaf3abcaa1675656304748399dfc75ef056d0b6cc56c05364c91",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.redo",
+          "kind": "function",
+          "name": "redo",
+          "signature": "export status redo(ref Document value, u64 expected);",
+          "signature_sha256": "11c8dcee941aadae902339ad8069b04da8774a5df7fb0185acef9a8a6b8f7876",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.observe",
+          "kind": "function",
+          "name": "observe",
+          "signature": "export status observe(ref const Document value, u64 since, out Change result);",
+          "signature_sha256": "8ad4df3fb4f353e21963f9cf866a5cedba8b71c287be58cf425a72f2d552aa10",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.save",
+          "kind": "function",
+          "name": "save",
+          "signature": "export status save(ref const Document value, u64 expected, text path, bool replace);",
+          "signature_sha256": "37343053950a128b2632030d4adecf73149e524c70c3445021a7dab8f23d6bf8",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Save policy"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.load",
+          "kind": "function",
+          "name": "load",
+          "signature": "export status load(text path, usize capacity, out Document result);",
+          "signature_sha256": "71c5daaf37738d1a0e35237abb80265db1e66a97df0219c192da04838f81c24b",
+          "documentation": [
+            "Public interface",
+            "Lifetime and bounds",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.FileWatch",
+          "kind": "resource",
+          "name": "FileWatch",
+          "signature": "export resource FileWatch {\n    own ptr byte data;\n    text path;\n    usize capacity;\n    usize length;\n    u64 revision;\n    bool present;\n    bool cancelled;\n}",
+          "signature_sha256": "8a39225838791ee1c5cc96f5e05ecd8cd6c0de56067bbb95570d142530012073",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": [
+            {
+              "name": "data",
+              "signature": "own ptr byte data;",
+              "signature_sha256": "a329fed5413cbe4fdc106bb129b70b5527b783762b08ed5c8c81788636c1d095"
+            },
+            {
+              "name": "path",
+              "signature": "text path;",
+              "signature_sha256": "c06b0eabbaf8f2dfe90506c7565dad5c156713aee7ec7227a502443e5e36c2a2"
+            },
+            {
+              "name": "capacity",
+              "signature": "usize capacity;",
+              "signature_sha256": "4eb1e9e46a38b5391a88d6728fe466f1e081d77e61f21b0b9bb038ae954b6de0"
+            },
+            {
+              "name": "length",
+              "signature": "usize length;",
+              "signature_sha256": "aad38dfffdce64886ea4f064b2caba86e79f84bd269fc01293e5fe0f7d1cac55"
+            },
+            {
+              "name": "revision",
+              "signature": "u64 revision;",
+              "signature_sha256": "007acef732788c05351a62d6c81add31a431b058c09559aa5e1e12fed51f73ba"
+            },
+            {
+              "name": "present",
+              "signature": "bool present;",
+              "signature_sha256": "4a4d7d7107f8ae416a19506e800a52abc0d485ece541ab58613c5a9700373ddd"
+            },
+            {
+              "name": "cancelled",
+              "signature": "bool cancelled;",
+              "signature_sha256": "3473ad49ed77bed37db113a49104a3bc1e205b2056cda4820834dc07d8f29c5c"
+            }
+          ]
+        },
+        {
+          "api_id": "system.document.FileChange",
+          "kind": "struct",
+          "name": "FileChange",
+          "signature": "export struct FileChange {\n    u64 revision;\n    u32 kind;\n    usize before_bytes;\n    usize after_bytes;\n}",
+          "signature_sha256": "f4ee65d887240915cf0af087bc6da1627a971fe0282d2afb021c4a5d88618215",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": [
+            {
+              "name": "revision",
+              "signature": "u64 revision;",
+              "signature_sha256": "007acef732788c05351a62d6c81add31a431b058c09559aa5e1e12fed51f73ba"
+            },
+            {
+              "name": "kind",
+              "signature": "u32 kind;",
+              "signature_sha256": "61e08c7b759c5a11bfce30a519c26c5b52119a7d433bd40789dff78b07d3dfca"
+            },
+            {
+              "name": "before_bytes",
+              "signature": "usize before_bytes;",
+              "signature_sha256": "d274d9623f11e59b85e50672b9ac792d330b14ef080c43a2b4c8c4c5531996bc"
+            },
+            {
+              "name": "after_bytes",
+              "signature": "usize after_bytes;",
+              "signature_sha256": "b13ac808eba9c1b23c579404a4ff4d778ea3dfafef5f17b0b6aa33601979073d"
+            }
+          ]
+        },
+        {
+          "api_id": "system.document.watch",
+          "kind": "function",
+          "name": "watch",
+          "signature": "export status watch(text path, usize capacity, out FileWatch result);",
+          "signature_sha256": "8c290ab5aaefa6ddfb8a6104bd841fb15fc8764ba8f18b2bc33dcfed097db6b5",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.watch_close",
+          "kind": "function",
+          "name": "watch_close",
+          "signature": "export void watch_close(own FileWatch value);",
+          "signature_sha256": "81a08c387ecece36bc5bf63dcfe9e5a3ee599295cdbb313564a7757e7cb20305",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.watch_revision",
+          "kind": "function",
+          "name": "watch_revision",
+          "signature": "export u64 watch_revision(ref const FileWatch value);",
+          "signature_sha256": "bff8779e777a173f3c2b230918e28352e09a55913f0082d7fedc21bebc0def89",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.watch_cancel",
+          "kind": "function",
+          "name": "watch_cancel",
+          "signature": "export status watch_cancel(ref FileWatch value);",
+          "signature_sha256": "9093d507a0eee23a7cf3aa92626f84f7c1765fe00159444ebdcc2b1101cff604",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.watch_snapshot",
+          "kind": "function",
+          "name": "watch_snapshot",
+          "signature": "export status watch_snapshot(ref const FileWatch value, out text result);",
+          "signature_sha256": "0a24660ada15d98615e4cdc40e4fa4856fd1538bb8f5706adaaa298131c3a00f",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.watch_poll",
+          "kind": "function",
+          "name": "watch_poll",
+          "signature": "export status watch_poll(ref FileWatch value, out FileChange result);",
+          "signature_sha256": "82fdd8fedd1246a13228e79d453f4b321175930ae2de938f5dcec3f10f23aebc",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.save_checked",
+          "kind": "function",
+          "name": "save_checked",
+          "signature": "export status save_checked(ref const Document value, u64 expected, ref FileWatch observed, u64 expected_file);",
+          "signature_sha256": "4cefc59d14249ff67bea2201b9392af651a318cf15497e3e6c895408e5e65a96",
+          "documentation": [
+            "Public interface",
+            "External observation and checked saves",
+            "Status values"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.json_snapshot",
+          "kind": "function",
+          "name": "json_snapshot",
+          "signature": "export status json_snapshot(ref const Document value, usize byte_limit, usize node_limit, usize depth_limit, out data.JsonDocument result);",
+          "signature_sha256": "fe90a8bfa6008b3bd65c615daed87534280fd78fb329dbd8c5600ad631dbeff3",
+          "documentation": [
+            "Public interface",
+            "JSON adapter"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.document.json_apply",
+          "kind": "function",
+          "name": "json_apply",
+          "signature": "export status json_apply(ref Document value, u64 expected, ref const data.JsonDocument json, usize byte_limit);",
+          "signature_sha256": "f9f0ee31668c774ae32036b7df1de447365b3129da25cb4fa2060332a3d57a6c",
+          "documentation": [
+            "Public interface",
+            "JSON adapter"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    "system.http": {
+      "readme": "standard_library/system.http/README.md",
+      "sources": [
+        "standard_library/system.http/source/http.p",
+        "standard_library/system.http/source/server.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.http.Options",
+          "kind": "struct",
+          "name": "Options",
+          "signature": "export struct Options {\n    u32 timeout_ms;\n    usize byte_limit;\n    usize cancel_event;\n    bool allow_http;\n}",
+          "signature_sha256": "35d0b3ca7587a4a59faad250123d890936435a91a3c267e6f282766956797895",
+          "documentation": [
+            "Client"
+          ],
+          "fields": [
+            {
+              "name": "timeout_ms",
+              "signature": "u32 timeout_ms;",
+              "signature_sha256": "262dd82fdc363497d692409a6aa3c91448ad879ef33b6c3df2785848c1943ebe"
+            },
+            {
+              "name": "byte_limit",
+              "signature": "usize byte_limit;",
+              "signature_sha256": "4902c20976ad82e7c797468b5f240dc3ff3b3b439c7052265980b18fb12ba368"
+            },
+            {
+              "name": "cancel_event",
+              "signature": "usize cancel_event;",
+              "signature_sha256": "dedd2a8d767e1b4718872258aa233c7d99cdaf05aa5b263f19b0ef33c28cddbc"
+            },
+            {
+              "name": "allow_http",
+              "signature": "bool allow_http;",
+              "signature_sha256": "f8edb642139ee8fde4351f193c607537a1af5164231a8e47d9f809fc0e65838c"
+            }
+          ]
+        },
+        {
+          "api_id": "system.http.CancelSignal",
+          "kind": "resource",
+          "name": "CancelSignal",
+          "signature": "export resource CancelSignal {\n    usize handle;\n}",
+          "signature_sha256": "fdb4eaa6fddb89e74667578ceeae06dab90e595249eb16294838e75f0851d442",
+          "documentation": [
+            "Client"
+          ],
+          "fields": [
+            {
+              "name": "handle",
+              "signature": "usize handle;",
+              "signature_sha256": "fde35910ca39d59893e912ec92ba0e134b7b02b776614558be4ccc53f86bc62f"
+            }
+          ]
+        },
+        {
+          "api_id": "system.http.defaults",
+          "kind": "function",
+          "name": "defaults",
+          "signature": "export Options defaults();",
+          "signature_sha256": "51a6f0813709098f3df3568c8e3e69a4a1aff482da943176bc9e9cdaf3cd9d12",
+          "documentation": [
+            "Client"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.open_cancel_signal",
+          "kind": "function",
+          "name": "open_cancel_signal",
+          "signature": "export status open_cancel_signal(text name, out CancelSignal result);",
+          "signature_sha256": "1ac132cab88e348c3afd91ccda8a1162701eded25ce66d96d3a7f11ab16a038e",
+          "documentation": [
+            "Client"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.cancel_signal_handle",
+          "kind": "function",
+          "name": "cancel_signal_handle",
+          "signature": "export usize cancel_signal_handle(ref const CancelSignal value);",
+          "signature_sha256": "5ec00d51e3d7548f60f40ae1d398c7fdd2716ac5cb0d0e3d11706dbc533b8ec7",
+          "documentation": [
+            "Client"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.cancel_signal_destroy",
+          "kind": "function",
+          "name": "cancel_signal_destroy",
+          "signature": "export void cancel_signal_destroy(own CancelSignal value);",
+          "signature_sha256": "d67a381b077bf962caed39d0690224c101734ed5f40372c27d620efd6a49549b",
+          "documentation": [
+            "Client"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.get",
+          "kind": "function",
+          "name": "get",
+          "signature": "export status get(text url, Options options, out u32 response_code, out memory.Bytes response);",
+          "signature_sha256": "051d24da9f8a01b278712005e4d00cd6b19dad810053c8d3cee14855c9fb7da2",
+          "documentation": [
+            "Client"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.download",
+          "kind": "function",
+          "name": "download",
+          "signature": "export status download(text url, text destination, bool replace, Options options, out usize count);",
+          "signature_sha256": "ea73c54f51b9988e339fac37ca9f8cf2b4e5e80aa68fc344ad985fa78c211b2c",
+          "documentation": [
+            "Client"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.Request",
+          "kind": "struct",
+          "name": "Request",
+          "signature": "export struct Request {\n    u64 connection;\n    text method;\n    text target;\n    bool keep_alive;\n}",
+          "signature_sha256": "44e37abeab8326521e9a04bb11d4ee5970a8258bfdab90ab77b18d7fecdfd22e",
+          "documentation": [
+            "HTTP/1.1 server"
+          ],
+          "fields": [
+            {
+              "name": "connection",
+              "signature": "u64 connection;",
+              "signature_sha256": "4a59dc4c6aa3df15b8d9322232e1c49f0efcfed0ac35742ef9e8135d35878e71"
+            },
+            {
+              "name": "method",
+              "signature": "text method;",
+              "signature_sha256": "fd4c04225d635e5964543410b5631c1c69a15b3548399d3ec6997c4f5a5855be"
+            },
+            {
+              "name": "target",
+              "signature": "text target;",
+              "signature_sha256": "531e969eee13f138c2710244effa7c14ceed52193d5773e6644abfaa44ae2857"
+            },
+            {
+              "name": "keep_alive",
+              "signature": "bool keep_alive;",
+              "signature_sha256": "a29fa173b11c658809c92210fe51eaf0d0d61f31ea179f377b146bdfaf8446a8"
+            }
+          ]
+        },
+        {
+          "api_id": "system.http.Event",
+          "kind": "resource",
+          "name": "Event",
+          "signature": "export resource Event {\n    own ptr byte backing;\n    u32 kind;\n    Request request;\n    u32 error;\n}",
+          "signature_sha256": "855a08388cc406a2f4d7f7c6e6f534cc33a7a4bde932f112b98d835697f1f78d",
+          "documentation": [
+            "HTTP/1.1 server"
+          ],
+          "fields": [
+            {
+              "name": "backing",
+              "signature": "own ptr byte backing;",
+              "signature_sha256": "44254be8754ea79c207e934bbbb17075291fe65ed786e2fe01cc4aab94586af9"
+            },
+            {
+              "name": "kind",
+              "signature": "u32 kind;",
+              "signature_sha256": "61e08c7b759c5a11bfce30a519c26c5b52119a7d433bd40789dff78b07d3dfca"
+            },
+            {
+              "name": "request",
+              "signature": "Request request;",
+              "signature_sha256": "70dcb196f731e3a3dfd92d5e1d1dd94e2cfa0bff9e50859ab00825229dd4691f"
+            },
+            {
+              "name": "error",
+              "signature": "u32 error;",
+              "signature_sha256": "b8182df529d507ec07c814b52ff888bf3fee9faf8e61e07ef390d5530dd31d0a"
+            }
+          ]
+        },
+        {
+          "api_id": "system.http.event_destroy",
+          "kind": "function",
+          "name": "event_destroy",
+          "signature": "export void event_destroy(own Event event);",
+          "signature_sha256": "5b4815f25d91459b6c91b9ec1b7aedb2331d6f05ccf6c4ba57b839df456e3b22",
+          "documentation": [
+            "HTTP/1.1 server"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.listen",
+          "kind": "function",
+          "name": "listen",
+          "signature": "export status listen(u16 port, bool loopback_only, usize connections, u32 timeout_ms, out net.Server server);",
+          "signature_sha256": "42cbc79f3844da3f5a1b993ba1ab1fd49d10d913dd9b5da4ff235a94f397e1ef",
+          "documentation": [
+            "HTTP/1.1 server"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.poll",
+          "kind": "function",
+          "name": "poll",
+          "signature": "export status poll(ref net.Server server, u32 wait_ms, out Event event);",
+          "signature_sha256": "7a982be8c6bf1f5078c9920b09d61496eca88c38b23764c84a751de99fff2d97",
+          "documentation": [
+            "HTTP/1.1 server"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.http.respond",
+          "kind": "function",
+          "name": "respond",
+          "signature": "export status respond(ref net.Server server, Request request, u32 code, text content_type, ref const memory.Bytes body, bool close_after);",
+          "signature_sha256": "b205586bb9ffd854d3f7b33e6614d440e0466ed6e1185fe0787b3a692bd2500c",
+          "documentation": [
+            "HTTP/1.1 server"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    "system.net": {
+      "readme": "standard_library/system.net/README.md",
+      "sources": [
+        "standard_library/system.net/source/net.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.net.Server",
+          "kind": "resource",
+          "name": "Server",
+          "signature": "export resource Server {\n    own ptr byte slots;\n    own ptr byte buffers;\n    usize completion;\n    usize listener;\n    usize capacity;\n    usize read_limit;\n    usize write_limit;\n    usize pending;\n    u32 timeout_ms;\n    u64 scanned;\n    usize sweep_index;\n    usize sweep_remaining;\n    bool active;\n}",
+          "signature_sha256": "509f9cdd0fa8f9cc0174eb9834b2f277f9f62aeb45fe70462b0675cf586dfe91",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": [
+            {
+              "name": "slots",
+              "signature": "own ptr byte slots;",
+              "signature_sha256": "42189a6b5fe27347f5a40acdf3b229ed47961b22fa46abfc51f35c1cd6fa98ff"
+            },
+            {
+              "name": "buffers",
+              "signature": "own ptr byte buffers;",
+              "signature_sha256": "5bde5c1a7d1e5d5f1f11c74c43674a7c325b973d1dbfe6eb0ba702e82c4aaadc"
+            },
+            {
+              "name": "completion",
+              "signature": "usize completion;",
+              "signature_sha256": "8ff5345a15dbb46b466b0eca596bb3253c025bb1fca1c9339598a277da05baef"
+            },
+            {
+              "name": "listener",
+              "signature": "usize listener;",
+              "signature_sha256": "9e0b5231e2bb8fde2686cc1276f586f15f9e841ecf241121550ac6cb28275207"
+            },
+            {
+              "name": "capacity",
+              "signature": "usize capacity;",
+              "signature_sha256": "4eb1e9e46a38b5391a88d6728fe466f1e081d77e61f21b0b9bb038ae954b6de0"
+            },
+            {
+              "name": "read_limit",
+              "signature": "usize read_limit;",
+              "signature_sha256": "356a54cae2ad3aad9d5bd5e24261621a9b4a94c875f0f6ffe36ead9f369e1372"
+            },
+            {
+              "name": "write_limit",
+              "signature": "usize write_limit;",
+              "signature_sha256": "a2bab79a766480c26895a7eb85eedeb0ab3e8e67f00d674c6fde7193adbf73ba"
+            },
+            {
+              "name": "pending",
+              "signature": "usize pending;",
+              "signature_sha256": "5a9da1de250eb6093f955aaaea4a4a38fbf8b645d4554d90be4dbd3576829875"
+            },
+            {
+              "name": "timeout_ms",
+              "signature": "u32 timeout_ms;",
+              "signature_sha256": "262dd82fdc363497d692409a6aa3c91448ad879ef33b6c3df2785848c1943ebe"
+            },
+            {
+              "name": "scanned",
+              "signature": "u64 scanned;",
+              "signature_sha256": "3a8982df425ac7d851aabe762c1160f686be0fb907759fe43369138750c4c6a9"
+            },
+            {
+              "name": "sweep_index",
+              "signature": "usize sweep_index;",
+              "signature_sha256": "5de6f63a0619c216edac885e061a40cea52b327033dbc6d16d87ee880932cef9"
+            },
+            {
+              "name": "sweep_remaining",
+              "signature": "usize sweep_remaining;",
+              "signature_sha256": "572022d61514b6afd412d4efdc7ef9cd384518cd27c82f0c4fdfedd7cc8aeb03"
+            },
+            {
+              "name": "active",
+              "signature": "bool active;",
+              "signature_sha256": "201641c31f22bc78d10b52a62ad4b38793858c21758a85e57aef798cf6fe54e8"
+            }
+          ]
+        },
+        {
+          "api_id": "system.net.Event",
+          "kind": "struct",
+          "name": "Event",
+          "signature": "export struct Event {\n    u32 kind;\n    u64 connection;\n    usize available;\n    u32 error;\n}",
+          "signature_sha256": "4d602ffc9aff4d75ea69c33e43532c13dc2724845b188a6a1ddb58acaeb7b66d",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": [
+            {
+              "name": "kind",
+              "signature": "u32 kind;",
+              "signature_sha256": "61e08c7b759c5a11bfce30a519c26c5b52119a7d433bd40789dff78b07d3dfca"
+            },
+            {
+              "name": "connection",
+              "signature": "u64 connection;",
+              "signature_sha256": "4a59dc4c6aa3df15b8d9322232e1c49f0efcfed0ac35742ef9e8135d35878e71"
+            },
+            {
+              "name": "available",
+              "signature": "usize available;",
+              "signature_sha256": "c760f30df429b650ab1235cf1d566ea8d83443d6018cfd2392221a41abd096b4"
+            },
+            {
+              "name": "error",
+              "signature": "u32 error;",
+              "signature_sha256": "b8182df529d507ec07c814b52ff888bf3fee9faf8e61e07ef390d5530dd31d0a"
+            }
+          ]
+        },
+        {
+          "api_id": "system.net.cancel",
+          "kind": "function",
+          "name": "cancel",
+          "signature": "export status cancel(ref Server server, u64 connection);",
+          "signature_sha256": "ea880789b03d2ca90d4ba13f5468cdf1501a7383e21e8e914a7476054246802d",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.net.close",
+          "kind": "function",
+          "name": "close",
+          "signature": "export void close(own Server server);",
+          "signature_sha256": "3b872e1371b0e2742f598f365181ea460cce956c778d81a3e4a58fcbc664eab2",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.net.listen",
+          "kind": "function",
+          "name": "listen",
+          "signature": "export status listen(u16 port, bool loopback_only, usize capacity, usize read_limit, usize write_limit, u32 timeout_ms, out Server server);",
+          "signature_sha256": "d33515ab77a2a4cc218c8064983d63ec1ceefd742c587d3f936c03ba07c110eb",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.net.local_port",
+          "kind": "function",
+          "name": "local_port",
+          "signature": "export status local_port(ref Server server, out u16 port);",
+          "signature_sha256": "0d77e7bee8501ee84f8b567d0cdb21c9da1dc1568f6a9652ddaeb16e12712d15",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.net.receive_more",
+          "kind": "function",
+          "name": "receive_more",
+          "signature": "export status receive_more(ref Server server, u64 connection, bool reset);",
+          "signature_sha256": "eb7e253e7e333d83f86cd323c43f81a67c5526246b4d77a8c9ba6a7c346234de",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.net.read",
+          "kind": "function",
+          "name": "read",
+          "signature": "export status read(ref Server server, u64 connection, out memory.Bytes bytes);",
+          "signature_sha256": "1efdab256bd1348dcb83b79f38f7c9ff37b6248f23e961ff62eabf4c298db178",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.net.send",
+          "kind": "function",
+          "name": "send",
+          "signature": "export status send(ref Server server, u64 connection, ref const memory.Bytes bytes, bool close_after);",
+          "signature_sha256": "b50b797956a50e2a117747bb83119cc27e9176902f8cc87010ba81a8bd88e88e",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.net.poll",
+          "kind": "function",
+          "name": "poll",
+          "signature": "export status poll(ref Server server, u32 wait_ms, out Event event);",
+          "signature_sha256": "8765cfcbe60e62fc2661b0fd541a2bafb32c7b2dc91d003de95dc80b4d57e04d",
+          "documentation": [
+            "system.net"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    "system.numeric": {
+      "readme": "standard_library/system.numeric/README.md",
+      "sources": [
+        "standard_library/system.numeric/source/numeric.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.numeric.parse_f64",
+          "kind": "function",
+          "name": "parse_f64",
+          "signature": "export status parse_f64(text value, out f64 result);",
+          "signature_sha256": "0db1cc06b190eb178b34a1879b31cae4a9681b874094b904e460dba9027a82b0",
+          "documentation": [
+            "Public API",
+            "Parsing"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.numeric.format_f64",
+          "kind": "function",
+          "name": "format_f64",
+          "signature": "export status format_f64(f64 value, out text result);",
+          "signature_sha256": "d31acc73d7841d12d8f525289ec8a65f338487ebb1d75bf11004a234a1cb4ae2",
+          "documentation": [
+            "Public API",
+            "Serialization"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    "system.script": {
+      "readme": "standard_library/system.script/README.md",
+      "sources": [
+        "standard_library/system.script/source/script.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.script.fail",
+          "kind": "function",
+          "name": "fail",
+          "signature": "export void fail(text message);",
+          "signature_sha256": "d3317183058c73aa8971c792e35ebd51b3612f84b592ad73e2c6a0023d5cebd7",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.print",
+          "kind": "function",
+          "name": "print",
+          "signature": "export void print(text value);",
+          "signature_sha256": "ebff1a44af4d71b616540cca47125c7cc6ef7683d5fb37ea78cc3dd204f5df4c",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.println",
+          "kind": "function",
+          "name": "println",
+          "signature": "export void println(text value);",
+          "signature_sha256": "eab621befd368e6c2a83d9f313b795ee5416d87900cccbb790a3933aa24ac9e2",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.input",
+          "kind": "function",
+          "name": "input",
+          "signature": "export text input(text prompt);",
+          "signature_sha256": "65d5d814d126fcf8ac8b9cd056c6cd8aee84a58f7a4b9ba8312f5b0670f1052d",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.read",
+          "kind": "function",
+          "name": "read",
+          "signature": "export text read(text path);",
+          "signature_sha256": "6e795a1c1bd3f6f4dfdb095e4470a96daa3b341c6ee525c08d49ec2e4393379d",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.open-9b4b592ac88a",
+          "kind": "function",
+          "name": "open",
+          "signature": "export File open(text path);",
+          "signature_sha256": "9b4b592ac88ac4171974d6e46194f14b4a19aed1ecafda76e06acca44e1621b4",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.open-7ef13df4f8fb",
+          "kind": "function",
+          "name": "open",
+          "signature": "export File open(text path, text mode);",
+          "signature_sha256": "7ef13df4f8fbdc0a4451ecbfe37775463dd159932d1eeddf94e7d5b876d73129",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.write-10acfd7bd938",
+          "kind": "function",
+          "name": "write",
+          "signature": "export void write(text path, text value);",
+          "signature_sha256": "10acfd7bd938e24f9d0ef66f96f4434934c73af63d9634418c2dd4afba5c7d55",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.write-80da0da43ab6",
+          "kind": "function",
+          "name": "write",
+          "signature": "export void write(text path, ref const Bytes value);",
+          "signature_sha256": "80da0da43ab6630dccb4cddd7914c2ba23d9e98b486abd3170ea5471a95b769f",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.append",
+          "kind": "function",
+          "name": "append",
+          "signature": "export void append(text path, text value);",
+          "signature_sha256": "46cec657ab4329aa9d61493435145097dfdb7caa44ce602f40cb28fd401c5804",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.argument",
+          "kind": "function",
+          "name": "argument",
+          "signature": "export text argument(usize index);",
+          "signature_sha256": "0a0d7bc96cce16a657ff903c122c5a035890df902160ce6f78eb2eca61e63184",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.argument_count",
+          "kind": "function",
+          "name": "argument_count",
+          "signature": "export usize argument_count();",
+          "signature_sha256": "cd8deebe7791d6a4f55d13d5c37848c0877f5dae4cc434097df317ab6068c711",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.directory",
+          "kind": "function",
+          "name": "directory",
+          "signature": "export text directory();",
+          "signature_sha256": "a3aaa1dc15370c0594234bb130cce647c896c6beaac89dc497653f6fe276730a",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.environment",
+          "kind": "function",
+          "name": "environment",
+          "signature": "export text environment(text name);",
+          "signature_sha256": "e10ffdcbd1c50588b149de2e8a422d3d5675c732c2968f6fde69ad95079d15eb",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.download-319e69e2ae8e",
+          "kind": "function",
+          "name": "download",
+          "signature": "export Bytes download(text url);",
+          "signature_sha256": "319e69e2ae8e3f2611bbcef71bcc7a6395aeeae650df63dfea33a4d32c12003a",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.download-dcb870dbc252",
+          "kind": "function",
+          "name": "download",
+          "signature": "export void download(text url, text destination, bool replace);",
+          "signature_sha256": "dcb870dbc2521819477502157f09f2001d1f93b6291b0b7733f1e417bc7f5483",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.script.download-91d5b2809fe3",
+          "kind": "function",
+          "name": "download",
+          "signature": "export void download(text url, text destination);",
+          "signature_sha256": "91d5b2809fe30ee0be6118f53b603f7ab826a1e1846584a8b11de5a5ff5003b3",
+          "documentation": [
+            "Public declarations",
+            "Failures and cleanup"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    "system.task": {
+      "readme": "standard_library/system.task/README.md",
+      "sources": [
+        "standard_library/system.task/source/task.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.task.Task",
+          "kind": "resource",
+          "name": "Task",
+          "signature": "export resource Task { own ptr byte state; }",
+          "signature_sha256": "0459dff296edf0ae4fd5d5528adf96a6f2f6e0de7c9db70f32e53101a3ab5758",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": [
+            {
+              "name": "state",
+              "signature": "own ptr byte state;",
+              "signature_sha256": "835a335abdb774c4b7ae96731a04530268ea88b389579b4de82de5be55d5180c"
+            }
+          ]
+        },
+        {
+          "api_id": "system.task.State",
+          "kind": "struct",
+          "name": "State",
+          "signature": "export struct State {\n    bool running;\n    bool finished;\n    bool input_ready;\n    bool stdout_closed;\n    bool stderr_closed;\n    i32 exit_code;\n}",
+          "signature_sha256": "781fabf6409f6d216fb1725fd000845319d6b7d17e18404bd81ec77c7040878e",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": [
+            {
+              "name": "running",
+              "signature": "bool running;",
+              "signature_sha256": "929e85f22a93498e47b535617784c32771d85eade711f82d62ac51fd18258248"
+            },
+            {
+              "name": "finished",
+              "signature": "bool finished;",
+              "signature_sha256": "37a9e49c3ce6840882d27b83d617cdad52a70a32024e0c681517f09c5770b227"
+            },
+            {
+              "name": "input_ready",
+              "signature": "bool input_ready;",
+              "signature_sha256": "90cbf263b7a5fa8ec4b716e6671e87033cea9bfa605fe69c3392db9865dd9c94"
+            },
+            {
+              "name": "stdout_closed",
+              "signature": "bool stdout_closed;",
+              "signature_sha256": "24749ad9709a08bd4a0761ddc5bba2353a72d898f8c24d038320304e891e6ead"
+            },
+            {
+              "name": "stderr_closed",
+              "signature": "bool stderr_closed;",
+              "signature_sha256": "2eb80b0708d362bf8112ccd209b73a26c1029679c763d8c9dea2b23ef75811a4"
+            },
+            {
+              "name": "exit_code",
+              "signature": "i32 exit_code;",
+              "signature_sha256": "7bc9817801e12ebcf605ab2eb863de6973221b4f91eaf9359aea805029ed92ce"
+            }
+          ]
+        },
+        {
+          "api_id": "system.task.start",
+          "kind": "function",
+          "name": "start",
+          "signature": "export status start(text program, const text[] arguments, text directory, const text[] variables,\n    u32 timeout_ms, usize output_limit, usize memory_limit, out Task result);",
+          "signature_sha256": "9f63737b00f4d27b388232c1e716ef3eec81018cbd4f22bed891114d55d3c6ba",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.task.poll",
+          "kind": "function",
+          "name": "poll",
+          "signature": "export status poll(ref Task value, u32 wait_ms, out State result);",
+          "signature_sha256": "31ae7c5adae03bcf1dcee69328f077b4306affe531dd2e3535c6ba26f1adc0d4",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.task.read_chunk",
+          "kind": "function",
+          "name": "read_chunk",
+          "signature": "export status read_chunk(ref Task value, bool diagnostic, ref memory.Bytes buffer, out usize received);",
+          "signature_sha256": "0948879584892c9c38803a93f65795f606884444c5295a647905d90e1af605b7",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.task.write_chunk",
+          "kind": "function",
+          "name": "write_chunk",
+          "signature": "export status write_chunk(ref Task value, ref const memory.Bytes buffer, usize count);",
+          "signature_sha256": "c008f2e36df9af8fd132bb7d50468ae00cf2a4c7afdba1b519baad09e9b1f69e",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.task.end_input",
+          "kind": "function",
+          "name": "end_input",
+          "signature": "export status end_input(ref Task value);",
+          "signature_sha256": "f8ec6c7baae4dc61ede761236294175eed8db1632232945abfbb3e8489ab365b",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.task.cancel",
+          "kind": "function",
+          "name": "cancel",
+          "signature": "export status cancel(ref Task value);",
+          "signature_sha256": "71f5347c1a3dcba7d98552b66dcdfb71dc2b3ca0a34e46e6532442b320f14b6a",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.task.close",
+          "kind": "function",
+          "name": "close",
+          "signature": "export void close(own Task value);",
+          "signature_sha256": "13f2d4de0f00e64c2293f28828060088efb6329db41901074c042b5ae3e115d7",
+          "documentation": [
+            "Public API",
+            "Launch contract",
+            "Scheduling and backpressure"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    "system.utility": {
+      "readme": "standard_library/system.utility/README.md",
+      "sources": [
+        "standard_library/system.utility/source/utility.p"
+      ],
+      "target": "windows-x86_64",
+      "execution_claim": "REQUIRES_SAME_BINARY_QUALIFICATION",
+      "declarations": [
+        {
+          "api_id": "system.utility.Instant",
+          "kind": "struct",
+          "name": "Instant",
+          "signature": "export struct Instant { u64 milliseconds; }",
+          "signature_sha256": "0cf725451a88c24f5a21866fcec71436779225ef41c394741b8a9ab6ad29f841",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": [
+            {
+              "name": "milliseconds",
+              "signature": "u64 milliseconds;",
+              "signature_sha256": "9c250c0b8fec6a224e360dcaedfb79592f53a78a13d7440f7b32c19f33931859"
+            }
+          ]
+        },
+        {
+          "api_id": "system.utility.Deadline",
+          "kind": "struct",
+          "name": "Deadline",
+          "signature": "export struct Deadline { u64 monotonic_milliseconds; }",
+          "signature_sha256": "aed3e0c8f11c8c9a47155f68013c0919e38c719e6d8e46bae7aa60edd228526f",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": [
+            {
+              "name": "monotonic_milliseconds",
+              "signature": "u64 monotonic_milliseconds;",
+              "signature_sha256": "8321c0a521e25e9ae433c096cc0fed940e597c304c31c289b995009fcd06b484"
+            }
+          ]
+        },
+        {
+          "api_id": "system.utility.WallTime",
+          "kind": "struct",
+          "name": "WallTime",
+          "signature": "export struct WallTime { i64 unix_milliseconds; }",
+          "signature_sha256": "d6656518f55fe52e0fefdb7fac804ccf7e43e87cc760f9b48f1627214b5e76cf",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": [
+            {
+              "name": "unix_milliseconds",
+              "signature": "i64 unix_milliseconds;",
+              "signature_sha256": "0e0d65fdddb9e8c75429465ed2d6393201c2d393f16b96929da3c820d81975fb"
+            }
+          ]
+        },
+        {
+          "api_id": "system.utility.byte_limit",
+          "kind": "function",
+          "name": "byte_limit",
+          "signature": "export usize byte_limit();",
+          "signature_sha256": "5e337e6755bdf72810c9866a27a8ea36c5f333979cac00f365195d45f95dbdcc",
+          "documentation": [
+            "Encodings and digest"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.deadline_limit_ms",
+          "kind": "function",
+          "name": "deadline_limit_ms",
+          "signature": "export u64 deadline_limit_ms();",
+          "signature_sha256": "5618b2550ae8526b810a717e83f6f2824e8d919ee9693757f7e64a512ebdb229",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.sleep_limit_ms",
+          "kind": "function",
+          "name": "sleep_limit_ms",
+          "signature": "export u64 sleep_limit_ms();",
+          "signature_sha256": "e83c43f1fa6621edc6bc98cf31133e186fc4876f945f857f08c7d1432c18722a",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.monotonic",
+          "kind": "function",
+          "name": "monotonic",
+          "signature": "export Instant monotonic();",
+          "signature_sha256": "1112401ad7f3d9356e433aaf522aee2ddb8d4ecf272cc8aefc17c6a9db1125a6",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.elapsed",
+          "kind": "function",
+          "name": "elapsed",
+          "signature": "export status elapsed(Instant start, out u64 milliseconds);",
+          "signature_sha256": "ae3c4b4c4a52017f2bfc3f695141c3702cb51968901794d72cdcf434dbec47d1",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.deadline",
+          "kind": "function",
+          "name": "deadline",
+          "signature": "export status deadline(u64 milliseconds, out Deadline result);",
+          "signature_sha256": "91e29ab5a5d85d2f9685c5530e1bbeeba03f9edccf1ced89af7738386e9d5e8f",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.remaining",
+          "kind": "function",
+          "name": "remaining",
+          "signature": "export u64 remaining(Deadline value);",
+          "signature_sha256": "3d587dedf0695af27219c669c60e2acb9d1d2978b6e71fc15a2ca2bd025ef49b",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.expired",
+          "kind": "function",
+          "name": "expired",
+          "signature": "export bool expired(Deadline value);",
+          "signature_sha256": "f462f7164ed82e6a557fd63c922516a872051f310b807a8a78c9c0141259339d",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.wall_time",
+          "kind": "function",
+          "name": "wall_time",
+          "signature": "export status wall_time(out WallTime result);",
+          "signature_sha256": "e440d054fe44e15755afad92c3eef1b9096c72fc2f9d755dabb435d221a3c834",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.sleep",
+          "kind": "function",
+          "name": "sleep",
+          "signature": "export status sleep(u64 milliseconds);",
+          "signature_sha256": "e333f8ad120018c306b6e50a437bd031f3ac77906ac2fa48e55e8f7b3478e55b",
+          "documentation": [
+            "Clock types and duration bounds"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.random_bytes",
+          "kind": "function",
+          "name": "random_bytes",
+          "signature": "export status random_bytes(usize count, out memory.Bytes result);",
+          "signature_sha256": "1b3649e1ddc8a8ae40bac06679fc5b1bb021fca2433b01699b91ab64a33ca789",
+          "documentation": [
+            "Encodings and digest"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.hex_encode",
+          "kind": "function",
+          "name": "hex_encode",
+          "signature": "export status hex_encode(ref const memory.Bytes value, out text result);",
+          "signature_sha256": "96d21ede912020324c422caa420b1c3745b3d4366240f653a042b8c0348b56ee",
+          "documentation": [
+            "Encodings and digest"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.hex_decode",
+          "kind": "function",
+          "name": "hex_decode",
+          "signature": "export status hex_decode(text value, out memory.Bytes result);",
+          "signature_sha256": "ca808b5a05aba05e244de2dd739ae773bd89fdd3183b2f640d0c7676039d8d7f",
+          "documentation": [
+            "Encodings and digest"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.base64_encode",
+          "kind": "function",
+          "name": "base64_encode",
+          "signature": "export status base64_encode(ref const memory.Bytes value, out text result);",
+          "signature_sha256": "b1ec57b4cd1a158f24054bbfe3d1306f395dbda192160f20009cd811e6d61802",
+          "documentation": [
+            "Encodings and digest"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.base64_decode",
+          "kind": "function",
+          "name": "base64_decode",
+          "signature": "export status base64_decode(text value, out memory.Bytes result);",
+          "signature_sha256": "aebf733c129f5df99cf14561394e66db7663c7d24487b145dc75116f9fd9ee4e",
+          "documentation": [
+            "Encodings and digest"
+          ],
+          "fields": []
+        },
+        {
+          "api_id": "system.utility.sha256",
+          "kind": "function",
+          "name": "sha256",
+          "signature": "export status sha256(ref const memory.Bytes value, out memory.Bytes result);",
+          "signature_sha256": "4dcf3cfadb4d1a8d853548129c2d3711687e191b93c01d5e9c7a5461627dc645",
+          "documentation": [
+            "Encodings and digest"
+          ],
+          "fields": []
+        }
+      ]
+    }
+  },
+  "compiler_families": [
+    {
+      "name": "text",
+      "source_export": false,
+      "kind": "language-constructor",
+      "source_adapter": null,
+      "profiles": [
+        "Core with explicit imports",
+        "native-script",
+        "CLI-script",
+        "interactive"
+      ],
+      "minimum_arguments": 0,
+      "path_arguments": 0,
+      "maximum_arguments": 256,
+      "maximum_parts": 256,
+      "maximum_result_bytes": 1048576,
+      "documentation": [
+        "Text construction and multi-part output"
+      ]
+    },
+    {
+      "name": "print",
+      "source_export": false,
+      "kind": "frontend-closed-family",
+      "source_adapter": "system.script.print",
+      "profiles": [
+        "Core with explicit imports",
+        "native-script",
+        "CLI-script",
+        "interactive"
+      ],
+      "minimum_arguments": 0,
+      "path_arguments": 0,
+      "maximum_arguments": 256,
+      "maximum_parts": 256,
+      "maximum_result_bytes": 1048576,
+      "documentation": [
+        "Text construction and multi-part output"
+      ]
+    },
+    {
+      "name": "println",
+      "source_export": false,
+      "kind": "frontend-closed-family",
+      "source_adapter": "system.script.println",
+      "profiles": [
+        "Core with explicit imports",
+        "native-script",
+        "CLI-script",
+        "interactive"
+      ],
+      "minimum_arguments": 0,
+      "path_arguments": 0,
+      "maximum_arguments": 256,
+      "maximum_parts": 256,
+      "maximum_result_bytes": 1048576,
+      "documentation": [
+        "Text construction and multi-part output"
+      ]
+    },
+    {
+      "name": "write",
+      "source_export": false,
+      "kind": "frontend-closed-family",
+      "source_adapter": "system.script.write",
+      "profiles": [
+        "Core with explicit imports",
+        "native-script",
+        "CLI-script",
+        "interactive"
+      ],
+      "minimum_arguments": 1,
+      "path_arguments": 1,
+      "maximum_arguments": 257,
+      "maximum_parts": 256,
+      "maximum_result_bytes": 1048576,
+      "documentation": [
+        "Text construction and multi-part output"
+      ]
+    },
+    {
+      "name": "append",
+      "source_export": false,
+      "kind": "frontend-closed-family",
+      "source_adapter": "system.script.append",
+      "profiles": [
+        "Core with explicit imports",
+        "native-script",
+        "CLI-script",
+        "interactive"
+      ],
+      "minimum_arguments": 1,
+      "path_arguments": 1,
+      "maximum_arguments": 257,
+      "maximum_parts": 256,
+      "maximum_result_bytes": 1048576,
+      "documentation": [
+        "Text construction and multi-part output"
+      ]
+    }
+  ]
+}

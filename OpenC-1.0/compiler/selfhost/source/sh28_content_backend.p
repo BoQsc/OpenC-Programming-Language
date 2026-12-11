@@ -1,7 +1,7 @@
 import system.text;
 
 // SH-28 extends the canonical runtime data area from 96 to 128 bytes.
-// +96 is the process-owned 2048-byte table pointer; +104 is an aligned
+// +96 is the process-owned 3072-byte table pointer; +104 is an aligned
 // qword lock (0 free, 1 held). +112 is optional Shell32 ownership/release
 // state; +120 caches the immutable USER32 context resolver. Slots 0..95 retain their SH-27 meanings
 // in native images and module COFF links.
@@ -35,7 +35,7 @@ unsafe void sh28_content_native_acquire(ref NativeFunction function, usize resul
     // The existing tracked allocator uses HEAP_ZERO_MEMORY and returns a
     // 16-byte aligned payload. Initialization happens under the same lock as
     // later content publication, so only one table is allocated per image.
-    x64_mov_r64_imm64(function.code, 8, cast(u64, 2048));
+    x64_mov_r64_imm64(function.code, 8, cast(u64, 3072));
     native_heap_allocate_named_r8(function,
         "fatal[OPENC-NATIVE-ALLOC-BUDGET]: SH28 content cache allocation failed\n");
     native_data_address(function, 96, 10);
@@ -50,7 +50,7 @@ unsafe bool sh28_content_native_intrinsic(
     ref IrContext context, ref DCompilerCallSpan call_span,
     ref NativeFunction function, usize instruction, usize result
 ) {
-    bool acquire = native_compiler_span_is(call_span, "sh28_content_cache_acquire");
+    bool acquire = native_compiler_span_is(call_span, "sh38_content_cache_acquire");
     bool release = native_compiler_span_is(call_span, "sh28_content_cache_release");
     if !acquire && !release { return false; }
     if d_operand_count(context, instruction) != 0 {

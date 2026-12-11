@@ -22,12 +22,41 @@ IMPORTS = "".join(f"import system.{name};\n" for name in
                   ("file", "memory", "path", "process", "text", "io"))
 
 
-def runtime_abi_inventory(modules, rows, bridge_paths):
+def approved_system32_catalog(registry_path=None, expected_source_sha256=None):
+    registry_path = registry_path or ROOT / 'compiler/selfhost/source/sh38_system.p'
+    payload = registry_path.read_bytes()
+    digest = hashlib.sha256(payload).hexdigest()
+    if expected_source_sha256 is not None and (re.fullmatch(r'[0-9a-f]{64}', expected_source_sha256) is None or digest != expected_source_sha256):
+        raise ValueError('Approved System32 catalog source SHA differs from the frozen observation')
+    registry = payload.decode('utf-8')
+    count_match = re.search(r'\bsh38_system_count\s*\(\s*\)\s*\{\s*return\s+(\d+)\s*;', registry)
+    rows = re.findall(r'if\s+index\s*==\s*(\d+)\s*\{\s*return\s+Sh38SystemApi\s*\{\s*library\s*=\s*"([^"]+)"\s*,\s*name\s*=\s*"([^"]+)"\s*,\s*arity\s*=\s*(-?\d+)\s*\}', registry)
+    if count_match is None:
+        raise ValueError('Approved System32 catalog count is missing')
+    count = int(count_match[1])
+    if count < 1 or [int(row[0]) for row in rows] != list(range(count)):
+        raise ValueError('Approved System32 catalog is incomplete or has invalid IDs')
+    if 144 + count * 8 > 512:
+        raise ValueError('Approved System32 catalog exceeds the runtime cache')
+    if any(not 0 <= int(row[3]) <= 8 for row in rows):
+        raise ValueError('Approved System32 catalog exceeds the eight-argument scalar thunk')
+    entries = {name: {'id': int(index), 'library': library, 'arity': int(arity)}
+               for index, library, name, arity in rows}
+    if len(entries) != count:
+        raise ValueError('Approved System32 catalog has duplicate names')
+    metadata = {'source': str(registry_path.resolve()), 'sha256': digest, 'count': count,
+                'cache_api_base': 144, 'cache_end': 144 + count * 8,
+                'runtime_data_bytes': 512, 'maximum_scalar_arity': 8}
+    return entries, metadata
+
+
+def runtime_abi_inventory(modules, rows, bridge_paths, expected_catalog_sha256=None):
     """Require dedicated paired ABI probes and record wrapper reachability.
 
     This inventories the full ABI required by the selected public import graph.
     A source mention alone cannot certify an alias: a passing Native/VM case
-    must explicitly call that external alias. No DLL fallback counts as a bridge.
+    must explicitly call that external alias. Only explicit bridges and the
+    shared approved System32 catalog qualify; arbitrary DLL fallback does not.
     """
     declarations = {}; functions = {}; owners = {}
     for module, source in modules.items():
@@ -55,6 +84,8 @@ def runtime_abi_inventory(modules, rows, bridge_paths):
     supported = set(re.findall(r'\bname\s*==\s*"([^"]+)"', bridge_source))
     native_registry = (ROOT/'compiler/selfhost/source/backend_native_scalar_emit_call.p').read_text(encoding='utf-8')
     supported.update(re.findall(r'\bname\s*==\s*"([^"]+)"', native_registry))
+    approved, approved_metadata = approved_system32_catalog(expected_source_sha256=expected_catalog_sha256)
+    supported.update(approved)
     evidence = {alias: set() for alias in owners}
     direct_evidence = {alias: set() for alias in owners}
     for row in rows:
@@ -76,6 +107,8 @@ def runtime_abi_inventory(modules, rows, bridge_paths):
             'evidence_basis': 'dedicated direct external(c) calls with independent Native/VM output and effect assertions; wrapper reachability recorded separately',
             'required': required, 'count': len(required),
             'direct_paired_alias_count': sum(bool(value) for value in direct_evidence.values()),
+            'approved_system32_catalog': approved_metadata,
+            'approved_system32_aliases': {alias: approved[alias] for alias in required if alias in approved},
             'unsupported': sorted(set(required) - supported),
             'unexercised': [alias for alias in required if not direct_evidence[alias]],
             'aliases': {alias: {'module': owners[alias], 'explicit_bridge': alias in supported,
@@ -398,6 +431,7 @@ def public_hosted_checks(compiler: Path, output: Path):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     artifact = compiler.read_bytes()
+    _approved, initial_catalog = approved_system32_catalog()
     report = {"schema":"openc.sh28.hosted.public-parity.v1", "status":"FAIL",
               "compiler":{"path":str(compiler), "bytes":len(artifact), "sha256":hashlib.sha256(artifact).hexdigest()},
               "scope":"the compiler's embedded public modules for both native and VM; paired outputs and effects",
@@ -413,6 +447,7 @@ def public_hosted_checks(compiler: Path, output: Path):
             "function_signatures":len(re.findall(r"\bexport\s+(?:unsafe\s+)?\w+\s+\w+\s*\(",content.decode("utf-8"))),
             "runtime_c_aliases":sorted(re.findall(r'external\(c,\s*"([^"]+)"',content.decode("utf-8")))}
     report["public_modules"] = public_sources
+    report['approved_system32_catalog_source_sha256'] = initial_catalog['sha256']
     report["public_function_signature_count"]=sum(value["function_signatures"] for value in public_sources.values())
     report["abi_surface_inventory"]={
         "required_hosted_c_aliases":sorted(alias for value in public_sources.values() for alias in value["runtime_c_aliases"]),
@@ -481,7 +516,8 @@ def public_hosted_checks(compiler: Path, output: Path):
     report["coverage_gaps"].extend(report["uncovered_public_exports"])
     abi = runtime_abi_inventory(
         {module: (ROOT/f"standard_library/system.{module}/source/{module}.p").read_text(encoding="utf-8") for module in public_sources},
-        report["cases"], list((ROOT/"compiler/selfhost/source").glob("sh28_eval_hosted*.p")))
+        report["cases"], list((ROOT/"compiler/selfhost/source").glob("sh28_eval_hosted*.p")),
+        expected_catalog_sha256=initial_catalog['sha256'])
     report["abi_surface_inventory"]["runtime_alias_coverage"] = abi
     report["coverage_gaps"].extend("unsupported-abi:"+name for name in abi["unsupported"])
     report["coverage_gaps"].extend("unexercised-abi:"+name for name in abi["unexercised"])
