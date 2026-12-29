@@ -1,0 +1,2140 @@
+{
+  "schema": "openc.sh39.evidence_index.v1",
+  "purpose": "Byte-copy and location index only; native reports decide qualification",
+  "compiler_sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+  "records": [
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage1/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage10/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage11/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage12/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage13/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage14/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage15/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage16/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage17/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage18/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage19/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage2/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage3/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage4/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage5/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage6/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage7/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage8/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage9/openc.exe",
+      "stored": ".github/bootstrap/openc-sh39-bootstrap.exe",
+      "bytes": 12548608,
+      "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+      "kind": "byte-identical-generation-alias"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\qualification\\content-copy-alone\\content-copy-alone\\offline\\create\\report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/administrator/create.json",
+      "bytes": 17553,
+      "sha256": "98e1d364601f3a7649d88b506d327211740a16d569d2c06943616f4e891bac30",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\qualification\\content-copy-alone\\content-copy-alone\\offline\\remove\\report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/administrator/remove.json",
+      "bytes": 5232,
+      "sha256": "131b03d868f8cd8a6b5ca7ce8731b75907c45effbdc5b837ae371d7e51546a31",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\qualification\\content-copy-alone\\content-copy-alone\\offline\\verify\\report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/administrator/verify.json",
+      "bytes": 16605,
+      "sha256": "fde123154c328a390eaba49b4cf60b6a1490613e7e8176702e73d85180417125",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\bootstrap\\bootstrap.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap.json",
+      "bytes": 32237,
+      "sha256": "a485a220996f3a4e449e8c8f56f4b906f5505e1c05a40106e6cd3e3c11bcb913",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage1/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage1.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage10/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage10.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage11/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage11.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage12/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage12.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage13/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage13.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage14/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage14.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage15/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage15.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage16/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage16.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage17/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage17.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage18/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage18.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage19/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage19.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage2/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage2.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage20.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage3/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage3.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage4/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage4.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage5/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage5.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage6/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage6.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage7/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage7.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage8/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage8.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage9/openc.exe.build.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/bootstrap/stage9.build.json",
+      "bytes": 273,
+      "sha256": "ca33d1ff91604c25b98f7b9aa3bbbd11381ea841a885e14c68c191ae6238cba3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\controller-prerequisite.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/controller-prerequisite.json",
+      "bytes": 1397,
+      "sha256": "b2a4e372254c0a7a720d3a664dc0872abb83f62d8fd9d8c0a80cf1b1b455ed88",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/abi-x64/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/abi-x64/component.json",
+      "bytes": 506,
+      "sha256": "68273fa92ff84598e046c122506eb61502b4895d8e402e41c1424bfeda931642",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/abi-x64.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/abi-x64/execution.json",
+      "bytes": 871,
+      "sha256": "c9a672ac5bdc568f6109f35276e972858eba2106d08a54abc65bd6f04baf6e9d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/abi-x64/abi-x64/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/abi-x64/report.json",
+      "bytes": 7697,
+      "sha256": "8f170135d93a65b6f57399407c10ce2f74c9c028e991168ad714b252981d348c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/argument-snapshot/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/argument-snapshot/component.json",
+      "bytes": 536,
+      "sha256": "f921eb8fd5dea94afaf4051081f499f3cfba5adb318a3c5c767e59ee44e969ac",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/argument-snapshot.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/argument-snapshot/execution.json",
+      "bytes": 871,
+      "sha256": "fec8734159025d19fdecc6d9873a5dce0507289b2cf0d857b56867ab0fdd582a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/argument-snapshot/argument-snapshot/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/argument-snapshot/report.json",
+      "bytes": 109800,
+      "sha256": "8eeaf81b965765f6b9eab95759d209db0191932b40865abb1f4f4a84518b29cc",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/array-initializers/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/array-initializers/component.json",
+      "bytes": 539,
+      "sha256": "58081df16b3245c5ba59ad53473d87504e6a52126a8e43ceba767a3589a8689b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/array-initializers.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/array-initializers/execution.json",
+      "bytes": 871,
+      "sha256": "b182fd99642526c6146247496dfc52fbbd15d1270dc5d7a0dc63ac6c41d0eb48",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/array-initializers/array-initializers/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/array-initializers/report.json",
+      "bytes": 73192,
+      "sha256": "4819f94b9e79862ac3c813cbe5319d0aaedf085c10b1a0c80f2e23970a7e8d25",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/com-winrt-audit/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/com-winrt-audit/component.json",
+      "bytes": 2834,
+      "sha256": "85cabc59727f5f5265dc6e94e8ec58142fb22d427c7e772ed280a06d5f03b5db",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/com-winrt-audit.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/com-winrt-audit/execution.json",
+      "bytes": 871,
+      "sha256": "d3bca03026bd30fee0b66b805222a4bd77cd16c3f4fce62f2e25104aa102691b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/com-winrt-audit/com-winrt-audit/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/com-winrt-audit/report.json",
+      "bytes": 1658,
+      "sha256": "23811eda1399bb8713a18a6959b45b483549bf0b52db5c1d99d6dc445f302773",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/compound-assignments/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/compound-assignments/component.json",
+      "bytes": 545,
+      "sha256": "4e5826d2dd7f440b03d11dedfa3aa5e2a013b7e48657d4c764a1ec3a3542d3e8",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/compound-assignments.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/compound-assignments/execution.json",
+      "bytes": 6898,
+      "sha256": "fb0d162781953a65d1ee53d95c4b234389da38ea2f75226d48184c410d930f51",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/compound-assignments/compound-assignments/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/compound-assignments/report.json",
+      "bytes": 202042,
+      "sha256": "a66156827c080772bb5a582e43f55731260935ef8084f6abac7c2bd488d71042",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/content-cache-coff/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/content-cache-coff/component.json",
+      "bytes": 539,
+      "sha256": "104fd79af69a7b7016611801d2fa29336408a0f7460da15b91dc527a8fee1caa",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/content-cache-coff.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/content-cache-coff/execution.json",
+      "bytes": 871,
+      "sha256": "6d7deaa7396010ea9c667854d9ce52b6f4b8dd04a8a8f8ea16534b57997e7b3a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/content-cache-coff/content-cache-coff/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/content-cache-coff/report.json",
+      "bytes": 9688,
+      "sha256": "6c0e0d6da74cafdf99620a7a9fc8602a24f89b3b6b8ba6f0f92c8d074ec0a5c7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/content-copy-alone/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/content-copy-alone/component.json",
+      "bytes": 539,
+      "sha256": "fee66d48751c07d17acb164eb9e00b594646d3f50f5c9667d741d5fc5a9ea610",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/content-copy-alone.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/content-copy-alone/execution.json",
+      "bytes": 872,
+      "sha256": "09f94cc5c29cc2de46370ec6cb8f04ff79eb8d08f3ce53e0774909d3743758be",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/content-copy-alone/content-copy-alone/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/content-copy-alone/report.json",
+      "bytes": 224282,
+      "sha256": "e46cc87be04ca888b972f8e4945ec003f24c0f1e82899cdcb53671dba022f99c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/core-differential/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/core-differential/component.json",
+      "bytes": 536,
+      "sha256": "0c0eee27c1acccc2c56a4f5d3c88359c63600f0b2f3fb65d25b8646028cabb21",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/core-differential.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/core-differential/execution.json",
+      "bytes": 72374,
+      "sha256": "30c72e53c670e4a0b02b6e16235a45913b3a00872a6e890279f6885b45862a46",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/core-differential/core-differential/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/core-differential/report.json",
+      "bytes": 2492711,
+      "sha256": "a38ab063527afe8486d8f25a38051eadf8191c5cb731e9a2eaf53c1eaaa21d7c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/embedded-content/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/embedded-content/component.json",
+      "bytes": 533,
+      "sha256": "fe6074d1cf5ffac997d196a92040cfd65e4fa9121c1dc610e8eff0cb008ccf3c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/embedded-content.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/embedded-content/execution.json",
+      "bytes": 871,
+      "sha256": "7d9095d981303e9827e91a27ddffae05c5753f3ee7cf5e61323bcc6fff50095f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/embedded-content/embedded-content/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/embedded-content/report.json",
+      "bytes": 73318,
+      "sha256": "39870ea5b3f31a718dd1f014c3c8b0db7eb295430a017ed83f683895d7cdd8aa",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/generated-reference/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/generated-reference/component.json",
+      "bytes": 542,
+      "sha256": "aeecc14640386b45264ed9dd726e40e39d165dd04583b18ac2da01be6a19c7c5",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/generated-reference.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/generated-reference/execution.json",
+      "bytes": 874,
+      "sha256": "4aacbd51fa05dd61d260a266818669e6393bc3303f8621badda80d8c434a15a4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/generated-reference/generated-reference/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/generated-reference/report.json",
+      "bytes": 7763,
+      "sha256": "1f0516e6703ed41c452e200b0bda8e892c390f1be6e8c19cd87658a1b00e38b9",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/hosted-differential/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/hosted-differential/component.json",
+      "bytes": 542,
+      "sha256": "a92b9932b6cab6eac51fa70561c9af923e5e290a09da46e4d4dbc86d294e086e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/hosted-differential.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/hosted-differential/execution.json",
+      "bytes": 16525,
+      "sha256": "d784e364cd6c7998ff67c040a575a1ca24fd17b50a4b68b283d14a82312cf458",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/hosted-differential/hosted-differential/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/hosted-differential/report.json",
+      "bytes": 628381,
+      "sha256": "2070dbbb191d65a314c82b726a5d3e84723f8af8797e542c7867946933bc04e7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/indexed-bindings/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/indexed-bindings/component.json",
+      "bytes": 533,
+      "sha256": "21a0b2c1f925e27fc237f35e5235ade6b655caa77645b9de0508d696404ad8d7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/indexed-bindings.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/indexed-bindings/execution.json",
+      "bytes": 873,
+      "sha256": "3d57dc0b5d7768183c278ee30de998d193acb333f0fdfdba308508b91ce9efa7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/indexed-bindings/indexed-bindings/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/indexed-bindings/report.json",
+      "bytes": 53199,
+      "sha256": "a06c669aeff173385505d0c4946def270bff95ac1c5027163b05728716f1f799",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/initialization/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/initialization/component.json",
+      "bytes": 527,
+      "sha256": "75cb7d06f3446782927cbda13b0bda6a0f06c4b82db6a99a73d453ec10a0728e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/initialization.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/initialization/execution.json",
+      "bytes": 2218,
+      "sha256": "0617efec0db53991591d5679bc237580bf99e9a612a905c4a42e4bddc5526ab5",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/initialization/initialization/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/initialization/report.json",
+      "bytes": 50002,
+      "sha256": "38f92c60fa10d8aaa68cbadf2abedacc077884d548b0c71eb4c09fcd3d0c35b2",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/integer-boundaries/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/integer-boundaries/component.json",
+      "bytes": 539,
+      "sha256": "94c9ff3cc9cd8b1006cc070ea113f3d3b50d43ee9394d0a06d54d6dc197de65f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/integer-boundaries.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/integer-boundaries/execution.json",
+      "bytes": 874,
+      "sha256": "565665b30348a309ce1706443385e46a990543895e57748745ad76841abc9216",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/integer-boundaries/integer-boundaries/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/integer-boundaries/report.json",
+      "bytes": 807299,
+      "sha256": "663fc206ca4f5290dc64328625bdc8ab8443fae3e8df451712b1d413e9d49c60",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-cleanup-coff/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-cleanup-coff/component.json",
+      "bytes": 542,
+      "sha256": "fe26a78c1ce3013bb67f32c31a3c074a68613e7ba04ae9fa2b1c031118478678",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-cleanup-coff.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-cleanup-coff/execution.json",
+      "bytes": 10548,
+      "sha256": "ae7e07f78b32904530169d1b6edd7454bac3eedd279d2c9ddf6e40a43334527b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-cleanup-coff/native-cleanup-coff/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-cleanup-coff/report.json",
+      "bytes": 309595,
+      "sha256": "feaac3412dcd0b314ef763485e4da44f1e2d776882aaa22282cd33e9e0f6c770",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-cleanup/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-cleanup/component.json",
+      "bytes": 527,
+      "sha256": "38506dd0d8675b8757bbdf5b22900da45b5bc7c1404f2a5099f85900a57b463f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-cleanup.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-cleanup/execution.json",
+      "bytes": 9603,
+      "sha256": "402b6b058777e28485e6db3323e16982ced522280ab9cfce26783e9b99aa016a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-cleanup/native-cleanup/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-cleanup/report.json",
+      "bytes": 288757,
+      "sha256": "9d75c1faf1a01120ac418301d9deafe03bdd927ca6f738f29e3889a399f2d1b1",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-conformance/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-conformance/component.json",
+      "bytes": 1353,
+      "sha256": "d87e3653d7132795543f6169b8419e535d861d7ab31007639f3aa340f02a1931",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-conformance.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-conformance/execution.json",
+      "bytes": 871,
+      "sha256": "6c1b7947f73962ba323fe64eb7a8d243dc11e951b37f50ba319619c5fdb7432c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-conformance/native-conformance/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-conformance/report.json",
+      "bytes": 64389,
+      "sha256": "ed354a924182a8a318dbab5e48f1d69525313c4288657a922c1fa15aea93c0ff",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-outputs/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-outputs/component.json",
+      "bytes": 527,
+      "sha256": "2a4489fe9528a2d93eb74292f0388428983f18eb324320de06bb0b8382437392",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-outputs.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-outputs/execution.json",
+      "bytes": 2388,
+      "sha256": "3aa271d4d30b4437d80e72acfb26145bbd4f80bd6a12b635e622339d254357ff",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-outputs/native-outputs/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-outputs/report.json",
+      "bytes": 29466,
+      "sha256": "48950971c297ac2cde4c3abbbc5836c6db272647196a45fc12f0d5ffe8380471",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-retention/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-retention/component.json",
+      "bytes": 533,
+      "sha256": "1cd7f502507752dadfaf43095ed4b2ba75d82b4f8eedca4138c7d4066d4671cf",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-retention.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-retention/execution.json",
+      "bytes": 1470,
+      "sha256": "5bd22550adafe3c9b22398d3650e33757722fb4f4524f9cef123c2aaa1db1406",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-retention/native-retention/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-retention/report.json",
+      "bytes": 802779,
+      "sha256": "671032f21b2c0c1df9614aa3149a4c31f58c0a9dfbf8edbdd11d031bfc81de2a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-scalars/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-scalars/component.json",
+      "bytes": 527,
+      "sha256": "a1a738292266a2507979697632ae552e0c93361b4787f62c6a3d8e1641e33bd2",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-scalars.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-scalars/execution.json",
+      "bytes": 872,
+      "sha256": "67d2a22c4dd53b364bb378065baebd64368257d3a79501ede7e577f7528570f9",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-scalars/native-scalars/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-scalars/report.json",
+      "bytes": 161426,
+      "sha256": "0c6a5005539f1feb1b3046410ff1fdab8c6a848ef500d62fc93a02306b0a50c8",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-semantics/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-semantics/component.json",
+      "bytes": 533,
+      "sha256": "f587f8a6ada24cda439d5f874183065e06559a9b2b4fe25157bf10c323d8f66c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-semantics.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-semantics/execution.json",
+      "bytes": 7561,
+      "sha256": "5d43142b8c101b13eec8ef623656d7920504d3338edae9760c246eb3792a5d54",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-semantics/native-semantics/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-semantics/report.json",
+      "bytes": 95776,
+      "sha256": "eef65f7c69427f3535b803e63adb15c830e4fcb2150bf167d907a7e8b20d8700",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-worker-pool/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-worker-pool/component.json",
+      "bytes": 539,
+      "sha256": "d4874193d2dc0fa300757c837a32a886c6b37ebf5023438062e2d5d595db5f9b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-worker-pool.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-worker-pool/execution.json",
+      "bytes": 872,
+      "sha256": "464b6c6f87ac9d59200f197ef44eb3963709beca24ba57c0ff88b59da2dff090",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/native-worker-pool/native-worker-pool/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/native-worker-pool/report.json",
+      "bytes": 444952,
+      "sha256": "cee57eba110195460f9c5cf630ea4e7f8842864776e5f82df90e6ec23a848aff",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/out-forward/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/out-forward/component.json",
+      "bytes": 518,
+      "sha256": "621900bedb8fe9f9aa503f9933a1b77a98adb6e0faaf8f435bfd1bfad12b0af1",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/out-forward.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/out-forward/execution.json",
+      "bytes": 2177,
+      "sha256": "ec7470a346fa0c95af533dc042d9f4fc5004377589713d2f56cbe812c7e3ff4f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/out-forward/out-forward/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/out-forward/report.json",
+      "bytes": 17699,
+      "sha256": "503ab05cb73ddca5dddc1105161b005c11247df60514196ffdbf76c993f1e929",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/pe-coff-audit/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/pe-coff-audit/component.json",
+      "bytes": 2992,
+      "sha256": "ba5b47a75bf79b1bd9c5cc08d594e88733d9bf0d1d25a0db845a29902ddf38d4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/pe-coff-audit.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/pe-coff-audit/execution.json",
+      "bytes": 871,
+      "sha256": "928f01ec7641310534250cf9892c1e6fd13de8c9ababe9b062bf762d26cb91a4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/pe-coff-audit/pe-coff-audit/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/pe-coff-audit/report.json",
+      "bytes": 2160,
+      "sha256": "2aff446bb5f5e17802cf359ef6404e4acf2c2f0d89086e8e26340626abd1639e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/pe-runtime/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/pe-runtime/component.json",
+      "bytes": 515,
+      "sha256": "bb392e6b0c74c8c0631f66eac8dc084770b0c10870e5ac3819c9f76be2bfd28d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/pe-runtime.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/pe-runtime/execution.json",
+      "bytes": 871,
+      "sha256": "bf5e0c385a6321b6194e01887f6a87b81f3a9a04075ca1a906806f841b3a6a9c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/pe-runtime/pe-runtime/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/pe-runtime/report.json",
+      "bytes": 12664,
+      "sha256": "47fa260dbcaf445f9822d9a554dc753503888a32bf7672481adb6a2d3f61dc4b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reachability/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reachability/component.json",
+      "bytes": 521,
+      "sha256": "3ade71d8c73e2e1f79408f9c26670a0f9d701616a66ee75ba132dbbe24a6ee37",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reachability.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reachability/execution.json",
+      "bytes": 5113,
+      "sha256": "3cccb9617aebfef3338fc185d923d279653b7c9c795f97233c67263c2b37430c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reachability/reachability/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reachability/report.json",
+      "bytes": 124171,
+      "sha256": "2d309f8c841c5623b80e9f04043a3446cb12e521b5e34d1433e6a75f075448f6",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/ref-values/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/ref-values/component.json",
+      "bytes": 515,
+      "sha256": "852572672b432103b7a6c2a3f32efd639568d54dba6e2f49d7cd73422411c739",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/ref-values.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/ref-values/execution.json",
+      "bytes": 6813,
+      "sha256": "af493709d831d2a82fd23647835a691ff11bea6c3231d51fa49ec0f4e2bed6f0",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/ref-values/ref-values/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/ref-values/report.json",
+      "bytes": 206201,
+      "sha256": "d226297f6ef51f51c32317c6f8f219424e512eaef06b6821464e5a959f90f1de",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reference-examples/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reference-examples/component.json",
+      "bytes": 539,
+      "sha256": "07b75ff758cc3c6a5accc9055cc1f1c4796acdc8b4b77b9db10c786da1bd3534",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reference-examples.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reference-examples/execution.json",
+      "bytes": 871,
+      "sha256": "fa9c7372d6130a55d1a3a58b6d7293fb9774da40d14306bd11efd7ba97ea40c4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reference-examples/reference-examples/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reference-examples/report.json",
+      "bytes": 185115,
+      "sha256": "ed77e30ba5278d229578fa80e618fb1e29b73d44a6e9cc01aca4fbd0aa0c5c5e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reproducible-packages/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reproducible-packages/component.json",
+      "bytes": 548,
+      "sha256": "48440b3789610243e5815091ef22900bf2a25aae98c9e1f6ac23bd9e428e998b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reproducible-packages.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reproducible-packages/execution.json",
+      "bytes": 873,
+      "sha256": "d666db98e9687e1793cc8665163343ff22747783f784a3419e088ec2fc853c26",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/reproducible-packages/reproducible-packages/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/reproducible-packages/report.json",
+      "bytes": 1474846,
+      "sha256": "b0e674489530fbf6b41e71d2489d06a1ef5cf164d837d91d754d7341acf8ecb4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/resource-fields/component.json",
+      "bytes": 530,
+      "sha256": "3ecf2fb1e38063b95db9c3c7697898329521d05469ff024cef5aaa4c4936c479",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/resource-fields/execution.json",
+      "bytes": 6832,
+      "sha256": "bcc6a43a8b12862d0f6aa3b3fdc7de70f840f0fde39c481f1682c50234f3fabc",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/resource-fields/report.json",
+      "bytes": 83086,
+      "sha256": "47c529171d9a8fd2d63fac4fa4dee035c9a2d59f19d368a3620a9825dd4ee0fd",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/script-cli/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/script-cli/component.json",
+      "bytes": 515,
+      "sha256": "fa415111bb2ae93537a29a13e8a23409b2c7a4ee9255b6c3e98f27148e16ddb2",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/script-cli.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/script-cli/execution.json",
+      "bytes": 3824,
+      "sha256": "003985d59d482e31bc92a1e3758826df2b915c7573d16180265fb25bfbb41081",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/script-cli/script-cli/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/script-cli/report.json",
+      "bytes": 25886,
+      "sha256": "4c6860d48ab2d97a6cbb8bdfdbed464fb6fb7da5e39c08d6947b5a292681469e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-binary/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-binary/component.json",
+      "bytes": 518,
+      "sha256": "833be0eb6e2baba7d84cd0d55f8569f3132d448d3b5646f7c1f350db21feaac0",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-binary.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-binary/execution.json",
+      "bytes": 873,
+      "sha256": "803db41ff634c7b12cbf39918cf0973fa7685d43ae618bd6c4018a96b693f9a0",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-binary/sh38-binary/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-binary/report.json",
+      "bytes": 69340,
+      "sha256": "e3640f6c3494b4601f044e0d1139267c5fbb7262a5eacb5ca7884116bdab335d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-data/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-data/component.json",
+      "bytes": 512,
+      "sha256": "da01d51f43b2f6ede38352d6a7334ec631c4c56fc71418b74461902582178d10",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-data.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-data/execution.json",
+      "bytes": 874,
+      "sha256": "9dcff96706bee65914f7ca7df27e0c1819af990e9df0d6ab0218c6b1fbad331f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-data/sh38-data/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-data/report.json",
+      "bytes": 328403,
+      "sha256": "eca8e42de2741739ce80ff3199c1a65a6e3d8f356053acf8e9ecb626228399c7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-documents/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-documents/component.json",
+      "bytes": 527,
+      "sha256": "2c25ca1d49e8228995995b518a2ec5fb6f18d6298dfda515af29641536bfdca2",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-documents.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-documents/execution.json",
+      "bytes": 873,
+      "sha256": "830cf177dbc47a4c902faa7a5e2bb97983ac334546740d7aef17eb8368a292dc",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-documents/sh38-documents/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-documents/report.json",
+      "bytes": 114570,
+      "sha256": "84f72a44d0358ffd68c5caf6d11a84884ec953df543c4f38cbc026d6492940e5",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-filesystem/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-filesystem/component.json",
+      "bytes": 530,
+      "sha256": "a885ca67ed0ed3f652deaa6f865ecb86331bec5c5a8c2c23af57ec9a43b9613a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-filesystem.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-filesystem/execution.json",
+      "bytes": 6783,
+      "sha256": "9181c7829729b15e755eaa7d40bf28ff4694a06ac29cbd281abf90742f524d1f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-filesystem/sh38-filesystem/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-filesystem/report.json",
+      "bytes": 219189,
+      "sha256": "b62b5f72f0d12d4840c20a11b459414533bd0db6b2a20d43610c517b793f1ca4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-network/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-network/component.json",
+      "bytes": 521,
+      "sha256": "ad2212cad5bd25fb5183cbfd5fef4efe1e7e736e20e3a5863b524b53a5e2dcb8",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-network.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-network/execution.json",
+      "bytes": 874,
+      "sha256": "474dd7bf9270c593a92d8d4631fb0055242ff386e370b58c66063ffc0cc0d8be",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-network/sh38-network/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-network/report.json",
+      "bytes": 73248,
+      "sha256": "76ad4df6d18dd8ef4ea605a1097a3dfcfa0fec69d5fd52d1c757a4adfcaa41ca",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-programs-native/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-programs-native/component.json",
+      "bytes": 545,
+      "sha256": "949dcf9af8a7142d73fe4c33f9c201c18183ff8e92f7bcdd58a112f4ac5907f1",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-programs-native.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-programs-native/execution.json",
+      "bytes": 873,
+      "sha256": "4482e29a27607e0b7aef98cc3dbd3a7361ac4d62616461468f25ce7218a93530",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-programs-native/sh38-programs-native/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-programs-native/report.json",
+      "bytes": 115752,
+      "sha256": "aa01b9d7a3ebf8203470b5d33d6bfe04421fa1e55ad49f25de649be189c56fd4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-programs-script/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-programs-script/component.json",
+      "bytes": 545,
+      "sha256": "9ba388fae14c1cffd309e5c5b03bb28ce8ada163ed4c65c506f5920c5062ff0d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-programs-script.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-programs-script/execution.json",
+      "bytes": 873,
+      "sha256": "ca62a4ecf0eb9ee30043800b0a47a636492c82fbc429a55a5e14c3108f22ebde",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-programs-script/sh38-programs-script/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-programs-script/report.json",
+      "bytes": 111122,
+      "sha256": "a2c262f5d681e9e1a8100535aaeecf25ccb5e554c06819bdfa6bc06f3dd71f36",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-scripting/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-scripting/component.json",
+      "bytes": 527,
+      "sha256": "07affb6da60e1607f067c44938bc8f2b489c82358c131913a7d0125a7a91e92e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-scripting.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-scripting/execution.json",
+      "bytes": 26303,
+      "sha256": "5d6c294d3d00bc9233ff97fb6867fbe1d71b9546c0177209e60cef45f51178b7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-scripting/sh38-scripting/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-scripting/report.json",
+      "bytes": 227419,
+      "sha256": "a538333fb2acc7fe1e3b69f5cdcdb3585233bd8ac19637d8366de2a08d680122",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-tasks/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-tasks/component.json",
+      "bytes": 515,
+      "sha256": "ab74d66a89d422577fc969e5405fece3af52ada9903129cc49ae9b1018fffbe1",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-tasks.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-tasks/execution.json",
+      "bytes": 874,
+      "sha256": "792446127454b96c5e0f8fe8da43c6fc7b0851e254da996345af16af9f629f18",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-tasks/sh38-tasks/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-tasks/report.json",
+      "bytes": 97415,
+      "sha256": "2dda1652d3681903b5e96fc50ca3d34d12c379b9f5656c966fcdfc45af9da1f4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-utilities/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-utilities/component.json",
+      "bytes": 527,
+      "sha256": "6d6e53296f2b7c6ffef7d2653f6478aa0f569e3b10440d90a954c51dcee9b0d7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-utilities.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-utilities/execution.json",
+      "bytes": 873,
+      "sha256": "ad87c035c8d78dfee674ab3b0a288d9b2ed08536bcc8101f3c5d5e7df46ea3a6",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-utilities/sh38-utilities/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-utilities/report.json",
+      "bytes": 575419,
+      "sha256": "5dc7ca2bc72995bcbe8ca9d716fc57cbe96e1a8fe0f3225c0f08a3e8da8debed",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-assets-codec/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-assets-codec/component.json",
+      "bytes": 536,
+      "sha256": "b51f51fe83111717113f63ad175f8d00147eb8b8ef0e71a3c183d394b8e5a38d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-assets-codec.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-assets-codec/execution.json",
+      "bytes": 873,
+      "sha256": "2020cd5550d319d3e07729077a92f272970a4a7bd31e64434ced07ce8e8c01c5",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-assets-codec/sh39-assets-codec/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-assets-codec/report.json",
+      "bytes": 18775,
+      "sha256": "20a17f6d7c7a92d62c36975dfe80d25ac514124e7103901d08a54470ccd03371",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-ci-controller/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-ci-controller/component.json",
+      "bytes": 539,
+      "sha256": "5092c173440a58a80f1074b188f71dde55e876f4c1d4b3fdb3e0e871c4d2dae8",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-ci-controller.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-ci-controller/execution.json",
+      "bytes": 80429,
+      "sha256": "a6f518dbba288183b7f840525cf747ca1f195308982c80f7d5200b703a0b84df",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-ci-controller/sh39-ci-controller/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-ci-controller/report.json",
+      "bytes": 62323,
+      "sha256": "cae6beaeb27bd69403cc8bc341df8cbc854fc492a164a18a5e803de8c296a732",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-compiler-runtime/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-compiler-runtime/component.json",
+      "bytes": 548,
+      "sha256": "fb8b343b537bb8b9320df86a5466671765584ec23da249d8d06284a7b0c0dfbe",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-compiler-runtime.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-compiler-runtime/execution.json",
+      "bytes": 3501,
+      "sha256": "12158a4f4e48f67b170c2c298f99878a9d77ef1bf2485cfb273e0881782c5396",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-compiler-runtime/sh39-compiler-runtime/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-compiler-runtime/report.json",
+      "bytes": 50195,
+      "sha256": "728d123ff7a4814a06b741642bc6cf5d1b23819a6c73e39ae645c4ae9c030603",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-dependency-closure/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-dependency-closure/component.json",
+      "bytes": 554,
+      "sha256": "396a56b978c6dbd15d6237f3a6b05acb711e5b2f5197c62c918776bffd999a38",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-dependency-closure.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-dependency-closure/execution.json",
+      "bytes": 871,
+      "sha256": "34155ba5a9736e48cf95ca9b7703480c51ef65b2c599af75cb8624df559c2578",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-dependency-closure/sh39-dependency-closure/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-dependency-closure/report.json",
+      "bytes": 55968,
+      "sha256": "2e10c4306bb8ff434cfc0873706c5a8dcdb9830752958c765e70174e833b098c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-filesystem/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-filesystem/component.json",
+      "bytes": 530,
+      "sha256": "4b43f41afe7c904d97f6b5066aefa109496648da0f387ea6615de8c88cd6e5f9",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-filesystem.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-filesystem/execution.json",
+      "bytes": 1569,
+      "sha256": "ea3ff5a7092b3d906f71ba45907e0313472011ae9a7cd0e31726de8e48ad8823",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-filesystem/sh39-filesystem/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-filesystem/report.json",
+      "bytes": 19767,
+      "sha256": "afce0e740947351e85f57514b9467a80495dcd701591bba2fef12bbf5a700102",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-foreign-runtime-unavailable/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-foreign-runtime-unavailable/component.json",
+      "bytes": 581,
+      "sha256": "7e0a8be52db2ec1ed3eafa852ac4fab7babe2ae2b90a338b49b4ac042adb5b77",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-foreign-runtime-unavailable.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-foreign-runtime-unavailable/execution.json",
+      "bytes": 872,
+      "sha256": "092352891fc011629dd0d13f1f433ceff4bc2ec98c51b88b7bda52ac37a249c7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-foreign-runtime-unavailable/sh39-foreign-runtime-unavailable/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-foreign-runtime-unavailable/report.json",
+      "bytes": 26406,
+      "sha256": "38aa67c53cfa751937ba94945a9ae640b063635efdfc0626dda69e46542ba14b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-generator-freshness/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-generator-freshness/component.json",
+      "bytes": 557,
+      "sha256": "5a50181c5694aba3d24b9119d3938e6d1f1a490c58a5b5fac96bcd1d0e12751d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-generator-freshness.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-generator-freshness/execution.json",
+      "bytes": 874,
+      "sha256": "3063455427417edc7c7cc0b2f88bf4f7ff535c264b961b9a30df8f5c756e0a8f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-generator-freshness/sh39-generator-freshness/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-generator-freshness/report.json",
+      "bytes": 23012,
+      "sha256": "b7b2fe71193bcc8f1b7cd875ee5662dcea03fd51eba466a942c07fd29413d35e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-host-archive/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-host-archive/component.json",
+      "bytes": 536,
+      "sha256": "3f025e2d6fc3a37505ce2e0ad0d532fed0ef35458fee5b598a7dbe34ba4b6d13",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-host-archive.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-host-archive/execution.json",
+      "bytes": 872,
+      "sha256": "6efaff2f218aa1ade1d956f4e831bfa58ccdaf71c8320ec5b577e9b813f7037b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-host-archive/sh39-host-archive/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-host-archive/report.json",
+      "bytes": 46127,
+      "sha256": "2444d3e0d57514de6f407de9a179ed87c03a5608870719eee65ac4dcf81d51bd",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-ownership-regressions/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-ownership-regressions/component.json",
+      "bytes": 563,
+      "sha256": "ba2f1c44f28df32b5fb32cead2fc1547ab86ad6dfef7e1a47bb4e9a4faaa344e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-ownership-regressions.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-ownership-regressions/execution.json",
+      "bytes": 871,
+      "sha256": "0fbd6f06cb28576a0448cec1d30ac40ec22916e1b46cfb7817e781b216b6e264",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-ownership-regressions/sh39-ownership-regressions/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-ownership-regressions/report.json",
+      "bytes": 14423,
+      "sha256": "6fadc7e36c2b488410703e41eeb23c5bf53d5ad3c16413d938e4b6a5f5c99ac0",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-sdk-collections-json-hash/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-sdk-collections-json-hash/component.json",
+      "bytes": 575,
+      "sha256": "922b68279204b4cd34a64d339d6bdfb2c72b20acab6c17825ef7a5a56ebdc968",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-sdk-collections-json-hash.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-sdk-collections-json-hash/execution.json",
+      "bytes": 871,
+      "sha256": "941b8f2412b22c518c818b3725855ff156c48ec0383448e0e7c6fe53445b5956",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-sdk-collections-json-hash/sh39-sdk-collections-json-hash/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-sdk-collections-json-hash/report.json",
+      "bytes": 10899,
+      "sha256": "2b71d6c96291015ad8fa0e329130e7e524636d01ca5885028edcea3c3fe46a41",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-source-registration/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-source-registration/component.json",
+      "bytes": 557,
+      "sha256": "2a04ab17a693367ddecc74060c73a6e34564b159baa73f4f26b6ef803191297a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-source-registration.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-source-registration/execution.json",
+      "bytes": 874,
+      "sha256": "01218a2ce5fad76edfa9ed83ced8db3883c912912dfc1d6540aeb5a663099b2f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh39-source-registration/sh39-source-registration/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh39-source-registration/report.json",
+      "bytes": 9819,
+      "sha256": "5668c58de52c8c4b7105e5460c4bd8a2030093c8db5b0677e431092219fc4f6b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/slice-ranges/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/slice-ranges/component.json",
+      "bytes": 521,
+      "sha256": "0e3bbe87927cd6afaf88f46189b7d9d658ec25bf2e81599cf052b80e24cd96a8",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/slice-ranges.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/slice-ranges/execution.json",
+      "bytes": 2598,
+      "sha256": "bfce69b9965c1d44f01c3b1ed3d4fe9e97ac94ed5501fc91f6c8e6e950695997",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/slice-ranges/slice-ranges/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/slice-ranges/report.json",
+      "bytes": 58196,
+      "sha256": "f448705a44b5578059bbd99ff4250e81a129841576f36e563a5ed12f3a5cae7f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/source-inventory/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/source-inventory/component.json",
+      "bytes": 533,
+      "sha256": "a0473d8277dc8d32156edf0d00323729a5afe10adc20f9a4735fd5483de49c1d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/source-inventory.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/source-inventory/execution.json",
+      "bytes": 871,
+      "sha256": "7a2c1d8744c224ae3e295203beb213cdbf9d781456ff04040be9e5193f422949",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/source-inventory/source-inventory/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/source-inventory/report.json",
+      "bytes": 1473382,
+      "sha256": "cf672283871d524b983955f34391ac28e6de5bb196aa7a4d7c0749fba0956df3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/statement-handoff/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/statement-handoff/component.json",
+      "bytes": 536,
+      "sha256": "28fe76931083e538bd23da16b94360aedf6d1588fb21a51d4f12fe07caaffdfe",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/statement-handoff.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/statement-handoff/execution.json",
+      "bytes": 874,
+      "sha256": "50fd41a32346d785547eb1d51837321fa0455bb73b2000164daf1a8b09ac3170",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/statement-handoff/statement-handoff/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/statement-handoff/report.json",
+      "bytes": 422756,
+      "sha256": "a8f2127fde571818340d9911cb4261a23bc2b0ed3793c2c38202409f6b40a76c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/switch/component.json",
+      "bytes": 503,
+      "sha256": "6c15808e79e07e026faa2d1228fa29d863edd4a3b1910bb1be5f38fef032bfb7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/switch/execution.json",
+      "bytes": 1879,
+      "sha256": "a7785e4e2bc307f29c8473e9985cdacea3fcd5040d99fa9d13e331735ea7553e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/switch/report.json",
+      "bytes": 52508,
+      "sha256": "a38d42c5bfe1402c9d166513f68479ae71c142bd244a9ad66a39a515204cca45",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_cache_file_hash/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_cache_file_hash/component.json",
+      "bytes": 545,
+      "sha256": "0a60e36db8ead472bdcac9091383c2968ac2fa8302c185ae978afb6ff3cbb049",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_cache_file_hash.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_cache_file_hash/execution.json",
+      "bytes": 874,
+      "sha256": "667e884d02b86a47eed8f299f92403d6d075c79ac0f09c4953b5b97a74ff2b38",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_cache_file_hash/test_cache_file_hash/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_cache_file_hash/report.json",
+      "bytes": 44496,
+      "sha256": "b57106e423ad7453eb3c3f94946f825b00efcbb6fba84da73bdf260c2b2eee3c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_bounded_reader/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_bounded_reader/component.json",
+      "bytes": 557,
+      "sha256": "3d0604a785edbf0f853278473c74e7df5cb2ed2eb0beff4f35d60aff793e31f5",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_bounded_reader.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_bounded_reader/execution.json",
+      "bytes": 871,
+      "sha256": "ed2ac4b4e1b83d1d5e440eb664d5f2bf666ebeae4f46a4cfa31b2ed942be5908",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_bounded_reader/test_coff_bounded_reader/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_bounded_reader/report.json",
+      "bytes": 7954,
+      "sha256": "74a296fa80d483d5fcb78fdf4edf3d17480bb06aecd027cecf72dba2024853d3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_hash_fallback/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_hash_fallback/component.json",
+      "bytes": 554,
+      "sha256": "51c91a53c3c14585c3ceb3be5e8f7bdba3b3120372c07429250ccc3d2eace9d7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_hash_fallback.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_hash_fallback/execution.json",
+      "bytes": 874,
+      "sha256": "7226837d7455f6203d27ce76b133ff3eb2de8d84f45dd3e248dcc7bbfd0e89c5",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_hash_fallback/test_coff_hash_fallback/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_hash_fallback/report.json",
+      "bytes": 16648,
+      "sha256": "71c0d21a3b323205a210628de38f3deb288eb3e2457cda3d83c406923e43d64b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_relocation_targets/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_relocation_targets/component.json",
+      "bytes": 569,
+      "sha256": "957781b71162f76b4eb18bd58a8cf3e2e1eff6c222a7d69edf29501b7351ee73",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_relocation_targets.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_relocation_targets/execution.json",
+      "bytes": 872,
+      "sha256": "958e3a5723dc8c8795a43efd8b07600eacaf429fb3584890e455ffe6a16950c0",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_coff_relocation_targets/test_coff_relocation_targets/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_coff_relocation_targets/report.json",
+      "bytes": 24500,
+      "sha256": "1dbe008b5f51b7724dcc0a1cec068369878d9f086d18562fc2d4c89ef8b9783a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_frontend_publication/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_frontend_publication/component.json",
+      "bytes": 560,
+      "sha256": "4a6df9496bc59910ef188ab3f549b91823d3ce2f125819cf77a9c2d9c3974b84",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_frontend_publication.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_frontend_publication/execution.json",
+      "bytes": 875,
+      "sha256": "b7a037114dddf17a2fabac560901162a2d5aebe1c3f22878f11cf1bcf43d9d7e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_frontend_publication/test_frontend_publication/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_frontend_publication/report.json",
+      "bytes": 83816,
+      "sha256": "9981e473bb9c7f1af9a3089a2dc842ae42ce92411c88d5d6d7ce0b6548139265",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_module_coff_set/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_module_coff_set/component.json",
+      "bytes": 545,
+      "sha256": "06d6cf474b84a7a18c724847cc72dadb04fc9e84ece1749c6dcff0e0e256770b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_module_coff_set.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_module_coff_set/execution.json",
+      "bytes": 873,
+      "sha256": "1fb146f6102976672ef619947624e43cf861d384ba31afd3de2598f92307a1fa",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_module_coff_set/test_module_coff_set/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_module_coff_set/report.json",
+      "bytes": 43032,
+      "sha256": "91aee1af8e9cb66d1e3f39a6a9b56dc8f080c75906e5d36582b7e671a9705551",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_frontend_edges/component.json",
+      "bytes": 563,
+      "sha256": "66aa7630c98c7245e1a734898334cc4af761f16689129eb89b1b52dd567ae781",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_frontend_edges/execution.json",
+      "bytes": 871,
+      "sha256": "d7fd17b4f82c8bb238f1bf1c88d9c183a64de1e2b070ee3268feccd6db51100c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_frontend_edges/report.json",
+      "bytes": 167889,
+      "sha256": "beecfb7e04cd491705ab700b1e52915a14c2958b304f3788c63b48fe42b6d91b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_object_cache_retry/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_object_cache_retry/component.json",
+      "bytes": 575,
+      "sha256": "9ca93c6d3e0163ca70ec481d9cfecf1bfae2d8f90715f1ec0338b2162f3f810f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_object_cache_retry.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_object_cache_retry/execution.json",
+      "bytes": 874,
+      "sha256": "ab9a753049cb775adeb8b56b19d0a7eeee871c20453352c04386bbb5e353478e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_object_cache_retry/test_native_object_cache_retry/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_object_cache_retry/report.json",
+      "bytes": 13537,
+      "sha256": "8555b9aa0d39be30c497a4be408081d132701d0ced762ba9a16b611d4581929c",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_object_cache/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_object_cache/component.json",
+      "bytes": 557,
+      "sha256": "16ed16856230cf46a1a54b1fe43f74391d5ffdabcc2fdba1c22dd5f45f673347",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_object_cache.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_object_cache/execution.json",
+      "bytes": 875,
+      "sha256": "061c1529b006d0121e94e5d353573c00aab276129df12dd9e94e00f6ba056da0",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_object_cache/test_native_object_cache/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/test_native_object_cache/report.json",
+      "bytes": 282909,
+      "sha256": "9093e46ef9e3b834c00ac9768176d43250dbb608873c058dacf6af69a4d6746d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/verify_sh27_hash_context/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/verify_sh27_hash_context/component.json",
+      "bytes": 557,
+      "sha256": "7dd6607819b79cbbfdbb192669d268c68dc5e69b5bf01be4e91fbca4511a6b53",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/verify_sh27_hash_context.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/verify_sh27_hash_context/execution.json",
+      "bytes": 871,
+      "sha256": "40b748c2e69df71f4d792af2ebf08871e3cb6812900f64fc07716183d37174a7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/verify_sh27_hash_context/verify_sh27_hash_context/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/verify_sh27_hash_context/report.json",
+      "bytes": 9043,
+      "sha256": "7e6dd923d938089533a11dbe11d85e95041683ac6d5d02f1b1f9d325c0b5e1de",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/windows-backend/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/windows-backend/component.json",
+      "bytes": 530,
+      "sha256": "1120df2a6e12b24d3f3c115fe703b552614dbfe93be519cd2d7f0ede2a983649",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/windows-backend.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/windows-backend/execution.json",
+      "bytes": 871,
+      "sha256": "7d2b5ec613a27a81ce60da696804c80c2bfdf0b5315ce84bf67bc7037c24cb60",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/windows-backend/windows-backend/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/windows-backend/report.json",
+      "bytes": 109334,
+      "sha256": "c07d4cdb18fb18906d54a29efc30592ac69ed2c876237dc070bf992b61ebe8f9",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/windows-modules/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/windows-modules/component.json",
+      "bytes": 530,
+      "sha256": "d0f9cbe0f9f8a35aef36686c39191049370e3256bb381baf43f9090421973a21",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/windows-modules.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/windows-modules/execution.json",
+      "bytes": 871,
+      "sha256": "4af12620f529d5b8177ac2d9bdcf1f9856cf33757840fca6a60004a452b94456",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/windows-modules/windows-modules/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/windows-modules/report.json",
+      "bytes": 13525,
+      "sha256": "ac1e71cc2fca5c25cce471ea39cb83ea59432e8e64530f313707ec1675f94884",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/winmd/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/winmd/component.json",
+      "bytes": 500,
+      "sha256": "328998ba1b68b6db369a28502af9ee319b3df3c6e55edc3edf7ffc45db9b78eb",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/winmd.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/winmd/execution.json",
+      "bytes": 871,
+      "sha256": "944db0c0079d65c539021b429d42f9b7a055ffe41e6a365ef96f47f800eb26a6",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/winmd/winmd/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/winmd/report.json",
+      "bytes": 7227,
+      "sha256": "826ffeaf4e857969dca59d9333e2f5afc16e75abaf400730bf3fdc27a2ef5f60",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/worker-resources/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/worker-resources/component.json",
+      "bytes": 533,
+      "sha256": "672441fb6a717153434096e344196aad4a2ab63d294537754235d08ac0e757fe",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/worker-resources.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/worker-resources/execution.json",
+      "bytes": 873,
+      "sha256": "5ab2e9b41605eb339ee8c688597684bde8772817c217009907073e2940ae0d74",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/worker-resources/worker-resources/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/worker-resources/report.json",
+      "bytes": 520292,
+      "sha256": "f8ad34152432f6bff13c06fe65ed099b24d9f88deed7d3f8ae9b45b076332e87",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/worker/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/worker/component.json",
+      "bytes": 503,
+      "sha256": "3e66f57cbd78ecaa31df1bbed8d973989da75223ca715b3db2ab87ceec1d1eea",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/worker.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/worker/execution.json",
+      "bytes": 2226,
+      "sha256": "c6b2789a74e8cabbcffb2618a744d82384a57a7a359db2d29854a7f09faf7bd0",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/worker/worker/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/worker/report.json",
+      "bytes": 15348,
+      "sha256": "0c144d12abf059cc82a89e84cc39228447692d56368546c8ab077514c5d7ba49",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\git-prerequisite.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/git-prerequisite.json",
+      "bytes": 1089,
+      "sha256": "640b986379155d2650ad9e6204b30040df32f78e98280556b6bddd74d4365588",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/input/openc.project.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/input-project.json",
+      "bytes": 51611,
+      "sha256": "f4cfe1e624163387fd66311633e9525d279daab4373ee1d57b79f274f33b0b2b",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\qualification\\qualification.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/qualification.json",
+      "bytes": 112072,
+      "sha256": "00da0d48cfddbb58cc746026e3a1fe90cb67b5ce77d2ce31f66fa9aa136c8697",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q47-freeze\\source-freeze.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/source-freeze.json",
+      "bytes": 1672148,
+      "sha256": "44aa04e090bd1b57364216f3754a95fca89ca70da0398ccdd4618b85c50ead77",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\workflow.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/workflow.json",
+      "bytes": 5765,
+      "sha256": "9c0f60ec5a62adab6293a77194d88bb1288624e83197d36b4d574047d8642455",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/evaluator/evaluator/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/evaluator/report.json",
+      "bytes": 401843,
+      "sha256": "828cbb908dd97792fc71d8a058fb2aff0a6a53fc7d0b7e64d0d4eed186dacac5",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/evaluator/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/evaluator/component.json",
+      "bytes": 512,
+      "sha256": "8bc1359f9656451173cb1c8e255388d014958819c4d77e3d7287f5e516b48bf3",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/evaluator.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/evaluator/execution.json",
+      "bytes": 19398,
+      "sha256": "52f5e90bd9e323545f6174850d11de9497f19567e1e15465e36fa3778d1167fd",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/module-graph-windows/module-graph-windows/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/module-graph-windows/report.json",
+      "bytes": 829938,
+      "sha256": "b14dc6a96ee98b05724c2260ba6edd8b8afcabd23b92d70ca48a87a138516fbb",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/module-graph-windows/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/module-graph-windows/component.json",
+      "bytes": 545,
+      "sha256": "d4bc6a3c4edf1eb05356ac2fba40e5a3adec030f5f493aee9afc19af9279b34f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/module-graph-windows.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/module-graph-windows/execution.json",
+      "bytes": 19430,
+      "sha256": "2bbcb0f6235b6c9b6529e05de7b551066474863f5b326e6308f5392c1abab892",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/cli-regression/cli-regression/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/cli-regression/report.json",
+      "bytes": 55306,
+      "sha256": "7abcc93f611a8e73a639e1b3ad105d87c0b35aec49ea166e92807da5f6d965ae",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/cli-regression/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/cli-regression/component.json",
+      "bytes": 527,
+      "sha256": "ba2fe37d89af11193ed090b42a2cc309de8ec64c6ea171966786a27ebc9d1899",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/cli-regression.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/cli-regression/execution.json",
+      "bytes": 2260,
+      "sha256": "ab58758a1f491249021cfeabe2d5b3fe5ebb6d74a0c649653d68d8604e855cb4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/project-regression/project-regression/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/project-regression/report.json",
+      "bytes": 86489,
+      "sha256": "73b6d805873ca7a8444c93fbeeb1fbe59a321fe0da5f85591df490541c058279",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/project-regression/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/project-regression/component.json",
+      "bytes": 539,
+      "sha256": "91b42c4ee483e3788eca0b9a519205ab4b37bcf9e32a91eb6758f556b7234e36",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/project-regression.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/project-regression/execution.json",
+      "bytes": 3334,
+      "sha256": "cefa5585bd2737d5bd51293f210ddfbaaad8eadae43b3e09d0143b63e1df9096",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/lsp/lsp/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/lsp/report.json",
+      "bytes": 188537,
+      "sha256": "29a7835279b5a54907ca551368653fd48d73c97a12e89a69dac9faf4f3f0e6cd",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/lsp/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/lsp/component.json",
+      "bytes": 494,
+      "sha256": "dadc395ca327faec28a01456413bd10b470e4f7fb1050b9c6c30f4da01fd213a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/lsp.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/lsp/execution.json",
+      "bytes": 3452,
+      "sha256": "cc7c0e58917e8f9013ec252697411212ecac0d9537dee2a2defc96ddca170424",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/semantic-lsp/semantic-lsp/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/semantic-lsp/report.json",
+      "bytes": 646386,
+      "sha256": "52ffd8936de6de5c813b30cf9d6a32851fb149726232a90df27ae4fc572f57ed",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/semantic-lsp/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/semantic-lsp/component.json",
+      "bytes": 521,
+      "sha256": "f8ee2d7156c2dcea5df4078b806d11587a15d3d80f145a8575f1af85b524a00a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/semantic-lsp.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/semantic-lsp/execution.json",
+      "bytes": 3921,
+      "sha256": "282817cce8db7eba07bde19f76dff0ca8c9045216f95b37d13ff0829023b9629",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-language/sh37-language/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-language/report.json",
+      "bytes": 389056,
+      "sha256": "58af88e4073d53601e559bb5503ad033cd5d23b822aab72547f6c581fa4b098a",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-language/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-language/component.json",
+      "bytes": 524,
+      "sha256": "82afa392e626558647c0c8ce0655a39dbc47b014bb8ec0b7552a1a670983a98e",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-language.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-language/execution.json",
+      "bytes": 871,
+      "sha256": "2d357c10b64b2d23536e0d0c52d9d44c485341934f16309856ca824b74bf42f4",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-libraries/sh37-libraries/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-libraries/report.json",
+      "bytes": 122806,
+      "sha256": "3fdc1c816afaf58bfac39cb6fcf7bb80a68b43142df507e1979c8c9b91a23132",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-libraries/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-libraries/component.json",
+      "bytes": 527,
+      "sha256": "ca069fae668f2993cbca3ee3273da1352e9182eeac321978dcf6a7e4ce91b5d6",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-libraries.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-libraries/execution.json",
+      "bytes": 5699,
+      "sha256": "d2ea2efc9077cc18c805b69cde08b9c5be7c04f7d0543f6a6a66d885f9bdcb24",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-console/sh37-console/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-console/report.json",
+      "bytes": 6583,
+      "sha256": "8a77b7f731110cc0f624358eea490b9ef09a9e80ea01e24818cfcd6b538a8b34",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-console/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-console/component.json",
+      "bytes": 521,
+      "sha256": "b8d3f504e1a8ec4612f5fd00c341eaad0925d674fe0880e9aeae0423be4cfb01",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-console.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-console/execution.json",
+      "bytes": 871,
+      "sha256": "db01b84dc1602a199c35db91f92e301ff9d5bcca687d88a22313bad537b2c6dd",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-programs-native/sh37-programs-native/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-programs-native/report.json",
+      "bytes": 42279,
+      "sha256": "c5ddb49f52a4b929c5babfae1d1ed8ab7e19bd02f36d45e6ecdcaf02a37360c2",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-programs-native/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-programs-native/component.json",
+      "bytes": 545,
+      "sha256": "8ace7c7d54388d30a3d3e943e6724771bad0bff89fcab04c44946160d2f44c6d",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-programs-native.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-programs-native/execution.json",
+      "bytes": 871,
+      "sha256": "a127e63265c39141d3e4540dec6935e7a2392988297f2a7fc6bb527b299c5a18",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-programs-script/sh37-programs-script/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-programs-script/report.json",
+      "bytes": 41591,
+      "sha256": "366fffb5be3e32726b973ebfd954ea4d2b019b1411ce6a22f412d50aabeb364f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-programs-script/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-programs-script/component.json",
+      "bytes": 545,
+      "sha256": "7686eaf1ec1869f1b3f0ee919b8148585ba8cf7f26da13d57589bca13c03f161",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-programs-script.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-programs-script/execution.json",
+      "bytes": 873,
+      "sha256": "65a89e1ad8d3c87a1a1dafcff5c824bdc7fb6e5836ff594f6a3da87b1f7d2706",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-generator-tests/sh37-generator-tests/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-generator-tests/report.json",
+      "bytes": 134550,
+      "sha256": "1f4a41aacb33b37d51daa41fc9d7cdc200ad21149490d64fcf6dff95635764fb",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-generator-tests/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-generator-tests/component.json",
+      "bytes": 545,
+      "sha256": "1a2194a90c0bba308ce2eb12016cd9cbc068dc66907c44717e5681de588d8dd7",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh37-generator-tests.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh37-generator-tests/execution.json",
+      "bytes": 1782,
+      "sha256": "37f85b672180e6b3bba3b9254404b0a215224720dd3c3a5e84c0117b549f5f2f",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-contract-tests/sh38-contract-tests/report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-contract-tests/report.json",
+      "bytes": 34801,
+      "sha256": "8eb65bc5bcf3587c8ec88fbe6ae4321356180502dd215c6646e5c61f1d06f9b8",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-contract-tests/component.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-contract-tests/component.json",
+      "bytes": 542,
+      "sha256": "7b0c4eb7689cd6f08ba7298aae878aeecf4d9bbcd49afc1dd0656d50000ed9f2",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/sh38-contract-tests.execution.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/gates/sh38-contract-tests/execution.json",
+      "bytes": 12144,
+      "sha256": "64f10ab293bb7dfdba46a729f1f25edf9b007b9573d6d3fce4f690637c2e5000",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\qualification\\fast-lane-0\\report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/fast-lanes/0.json",
+      "bytes": 5945,
+      "sha256": "d76ce9e1232354185482228562ac33614e76a9ee42c2a5d113865af450b8c4e5",
+      "kind": "byte-exact-copy"
+    },
+    {
+      "source": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\build-output\\q48\\qualification\\fast-lane-1\\report.json",
+      "stored": "qualification/sh39/bdcb20e2ec6e5361/fast-lanes/1.json",
+      "bytes": 5268,
+      "sha256": "af418e2f0e23c1fd9017749999601177bf149528d75c5d167dd85f6630f95e26",
+      "kind": "byte-exact-copy"
+    }
+  ],
+  "summary": {
+    "records": 304,
+    "copied_files": 284,
+    "copied_bytes": 20066379
+  }
+}

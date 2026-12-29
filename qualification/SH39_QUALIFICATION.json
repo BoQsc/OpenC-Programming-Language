@@ -1,0 +1,105 @@
+{
+  "schema": "openc.sh39.product_qualification.v1",
+  "status": "PASS",
+  "recorded_on": "2026-12-29",
+  "scope": "Current maintained language, compiler, libraries and first-party tooling; complete required SH-39 matrix",
+  "source": {
+    "commit": "7ce84df7abdf8af05acc36ab21f3df307d28b67e",
+    "previous_commit": "2c1f168ceb5ad53b30c60711978407ce1a1d72bf",
+    "frozen_input_count": 8907,
+    "source_freeze_sha256": "44aa04e090bd1b57364216f3754a95fca89ca70da0398ccdd4618b85c50ead77",
+    "report": "qualification/sh39/bdcb20e2ec6e5361/source-freeze.json",
+    "frozen_input_exclusions_relaxed": false
+  },
+  "compiler": {
+    "path": ".github/bootstrap/openc-sh39-bootstrap.exe",
+    "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+    "bytes": 12548608,
+    "size_goal_bytes": 12582912,
+    "size_goal_met": true,
+    "below_goal_bytes": 34304,
+    "revision_warning_bytes": 20971520,
+    "architecture_revision_required": false,
+    "self_contained_first_party_implementations": true
+  },
+  "bootstrap": {
+    "status": "PASS",
+    "actual_generations": 20,
+    "byte_exact_fixed_point_2_through_20": true,
+    "all_twenty_images_byte_identical": true,
+    "report": "qualification/sh39/bdcb20e2ec6e5361/bootstrap.json",
+    "report_sha256": "a485a220996f3a4e449e8c8f56f4b906f5505e1c05a40106e6cd3e3c11bcb913"
+  },
+  "matrix": {
+    "status": "PASS",
+    "required_gates": 87,
+    "passed_gates": 87,
+    "failed_gates": 0,
+    "unsupported_first_party_ports": 0,
+    "unverified_first_party_ports": 0,
+    "same_binary_orchestration": true,
+    "cohort": "q48",
+    "earlier_component_rows_imported": false,
+    "report": "qualification/sh39/bdcb20e2ec6e5361/qualification.json",
+    "report_sha256": "00da0d48cfddbb58cc746026e3a1fe90cb67b5ce77d2ce31f66fa9aa136c8697"
+  },
+  "workflow": {
+    "status": "PASS",
+    "report": "qualification/sh39/bdcb20e2ec6e5361/workflow.json",
+    "report_sha256": "9c0f60ec5a62adab6293a77194d88bb1288624e83197d36b4d574047d8642455",
+    "controller_launch_preflight": "qualification/sh39/bdcb20e2ec6e5361/controller-prerequisite.json",
+    "controller_launch_preflight_sha256": "b2a4e372254c0a7a720d3a664dc0872abb83f62d8fd9d8c0a80cf1b1b455ed88",
+    "qualification_time_limit_ms": 18000000,
+    "qualification_elapsed_ms": 10817031,
+    "root_private_limit_bytes": 268435456,
+    "job_private_limit_bytes": 805306368,
+    "root_working_set_limit_bytes": 67108864,
+    "peak_root_private_bytes": 28499968,
+    "peak_job_private_bytes": 642531328,
+    "peak_root_working_set_bytes": 20045824,
+    "compiler_cap_waiver": false,
+    "timed_out": false,
+    "supervision_complete": true
+  },
+  "administrator_audit": {
+    "gate": "content-copy-alone",
+    "status": "PASS",
+    "create": "qualification/sh39/bdcb20e2ec6e5361/administrator/create.json",
+    "verify": "qualification/sh39/bdcb20e2ec6e5361/administrator/verify.json",
+    "remove": "qualification/sh39/bdcb20e2ec6e5361/administrator/remove.json",
+    "removal_status": "PASS"
+  },
+  "assessment": {
+    "policy": "openc.sh39.assessment_policy.v2",
+    "comparative_thresholds_advisory": true,
+    "missing_evidence_advisory": false,
+    "absolute_resource_limits_advisory": false,
+    "retention_workloads_passed": 5,
+    "retention_historical_timing_targets_met": 5,
+    "retention_advisory_timing_warnings": 0,
+    "historical_certificates_rewritten": false
+  },
+  "migration_scope": {
+    "original_inventory_sources": 310,
+    "maintained_native_replacements": 173,
+    "explicit_historical_retirements": 72,
+    "deferred_dormant_research_sources": 38,
+    "unchanged_historical_bootstrap_sources": 27,
+    "complete_legacy_cli_compatibility_claimed": false,
+    "git_required_for_compilation": false,
+    "independent_git_scope": "Repository/release object and revision checks only",
+    "foreign_first_party_runtime_or_helper_payload_required": false
+  },
+  "evidence": {
+    "index": "qualification/sh39/bdcb20e2ec6e5361/evidence-index.json",
+    "index_sha256": "b4134ee2187a95d57c7334be3a97b3e2c9e986e364948e176dd2c21a578b7ca8",
+    "byte_exact_copied_files": 284,
+    "byte_exact_copied_bytes": 20066379,
+    "identical_generation_aliases": 20,
+    "native_reports_rewritten": false,
+    "bookkeeping_index_is_not_a_verifier": true
+  },
+  "gui_requalified": false,
+  "stable_release_qualification_claimed": false,
+  "release_published": false
+}

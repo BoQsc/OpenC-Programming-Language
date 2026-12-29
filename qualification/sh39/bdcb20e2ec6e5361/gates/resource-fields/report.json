@@ -1,0 +1,719 @@
+{"schema":"openc.sh39.lifetime_gate.v1","gate":"resource-fields","implementation_language":"OpenC","python_invoked":false,"selection":"","reused_legacy_report":false,"overall_sh39_qualified":false,"compiler_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","compiler_bytes":12548608,"verifier_input_limit_bytes":33554432,"target_bytes":12582912,"revision_warning_bytes":20971520,"within_target":true,"revision_required":false,"golden_sha256":"e07261afdb0e1135cfa15313856d2c465b4773a0a855f5bbe33fb9b847a886a7","expected_cases":42,"expected_observations":42,"admission":{"known_gate":true,"golden_schema":true,"golden_bound":true,"compiler_identity":true,"fresh_output":true,"sources_bound":true},"cases":[{"name":"std-memory-destructor-shape","assertion":"value","native_source_sha256":"c99df14727fc38b4382b71496c3dde0af378c3fae79d1779bf66685b148f0a17","native_render_sha256":"b37c089cb403da8f42f41a3c656f53866a1e38167ace4ba354d7fb61af4d2821","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/std-memory-destructor-shape/openc.project.json\"","command_sha256":"09cc6698a5798e31652e822c9eab4ce5a6866de34c5b3aac92c12d1e5a14426c","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":15,"peak_private_bytes":5287936,"peak_job_private_bytes":9342976,"peak_working_set_bytes":9306112,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"sibling-resource-slots","assertion":"value","native_source_sha256":"b79761ae5dadd19ea4b3e7a2105e7372d22ae1f095ced39c718e5d833755a8e5","native_render_sha256":"7f11da0e55c8c9ec06bd61dc639dba3b6177e01e7255075ef7efdf3e206879cf","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/sibling-resource-slots/openc.project.json\"","command_sha256":"40dd78eb2786573baa0856dd593bb236b88dd0bccd18ebf418c6b4d8e31b7f14","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":32,"peak_private_bytes":1470464,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9334784,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"nested-distinct-paths","assertion":"value","native_source_sha256":"16c29e9e7d3acd9a5a6a7ba87d3abd303879d73101ed58ed3d0382989f3394d4","native_render_sha256":"b8fc088fda66f865d9e2f034610205810eee3cabbd4772598339759e6f7347e8","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/nested-distinct-paths/openc.project.json\"","command_sha256":"b6bf857347f17211bd12f5c5eb646d2b159b732ab698fbfd91c7f6619ecd16ac","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":15,"peak_private_bytes":1466368,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9338880,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"second-own-argument","assertion":"value","native_source_sha256":"140667e5fb93d52ea5a168ff0c5c9f3ecf21dd27104dfb6eea89d0d576ff1077","native_render_sha256":"943e207bde827964c32d5f3f470b19fe6e22bebf5a503491e301f228bf4826f7","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/second-own-argument/openc.project.json\"","command_sha256":"70d411bef9ffdf2fdd056b2bf3df67e6fd526095746067a2375a9f488c5ed272","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":15,"peak_private_bytes":1466368,"peak_job_private_bytes":9351168,"peak_working_set_bytes":9330688,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"two-own-arguments","assertion":"value","native_source_sha256":"c8263c05d862b0e45790d7e452a1ef0cf9fb91f83a9006f430f94eb0b090ef51","native_render_sha256":"7d13ec2f833705c2e81488ca1ec22bba9ed58fcc13a61a96d6d7460e6e02a113","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/two-own-arguments/openc.project.json\"","command_sha256":"1ad4d87330cebe0c6ed2cabdac55baa15e6ddd23c9fc31f96a892727b8c246b2","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":16,"peak_private_bytes":1466368,"peak_job_private_bytes":9351168,"peak_working_set_bytes":9330688,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"whole-forward","assertion":"value","native_source_sha256":"9b506605595c209d754276d8a2bb73a6ec88cc895915b85df48de612ea8b924e","native_render_sha256":"a8ffaf4611f253e8c5b86f2ecd70c14c1cc3607c4b50b36dedd584cc78074f4d","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-forward/openc.project.json\"","command_sha256":"9c281e2416eb2b961f185f51bb0a4c01f95c47c55e9c00c358a25481cea785b8","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":15,"peak_private_bytes":1773568,"peak_job_private_bytes":9342976,"peak_working_set_bytes":9318400,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"plain-field-after-dismantle","assertion":"value","native_source_sha256":"58797ab0ca501045e67a7dbfb74aa7b872d6d3becdb133a2f1fc98aca13b863f","native_render_sha256":"b0a65cf63a265c4469f79f59536165853041dc40d456db35ed87a15ec9cde1a8","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/plain-field-after-dismantle/openc.project.json\"","command_sha256":"93352c29d90037b114af8c7af582a30b6073f3063d50f07f04028dfa704989c6","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":16,"peak_private_bytes":5005312,"peak_job_private_bytes":9375744,"peak_working_set_bytes":9363456,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"if-else-exactly-once","assertion":"value","native_source_sha256":"52f13bbe7858c6ee34de9fd5035526a91f8f2bea9d73b85d99a0e5167265c269","native_render_sha256":"4f320d59ddebb9b931b350d5592469c857c9b6c7c8baf6f24652358685362f2d","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/if-else-exactly-once/openc.project.json\"","command_sha256":"f7e85cf188484abe4a9641793a326a277634f83da1ce45e4e5f944f7f02b1893","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":15,"peak_private_bytes":1470464,"peak_job_private_bytes":9363456,"peak_working_set_bytes":9367552,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"branch-returns-exactly-once","assertion":"value","native_source_sha256":"6d8299a2a010e920c6d49f6cfde6f47c3cfc33b2ec4679f042e20ccd7505bb52","native_render_sha256":"f6b0064ce11a25deef2212f7178a3b0bd33225068139817cd88b1bdf30781143","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/branch-returns-exactly-once/openc.project.json\"","command_sha256":"34b7274148defc0087132ab74deb657c06b1fc2b48d7f151ea07335e0770f2a6","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":16,"peak_private_bytes":3858432,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9379840,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"nested-block-transfers","assertion":"value","native_source_sha256":"a2edfad9e5fa2e1929c20e5ad635be56770dae735275faebfcedca777bb44e91","native_render_sha256":"6af5b33e0bf601ac61cb5c199fadffda282a99f74203ec6ae0f50ee53400566a","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/nested-block-transfers/openc.project.json\"","command_sha256":"0834798a42a75d90408eb0969c5eff4c38fecc070827ef09126b507302ada6e1","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":16,"peak_private_bytes":1478656,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9347072,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"own-token-with-comments","assertion":"value","native_source_sha256":"8768f6d02aad51733259619874bd66300ae6e5c476de6e243151dc82ef5f7cc8","native_render_sha256":"cd7a988c668e1791ca68e484770a1f02ed9f0a396ded0ab47c6385d6f9f21330","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-token-with-comments/openc.project.json\"","command_sha256":"e11d0eef971a7946f7bfc2c94463321bd94c38233207c3dcc9e9d372e71672e1","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":16,"peak_private_bytes":5267456,"peak_job_private_bytes":9347072,"peak_working_set_bytes":9326592,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"two-independent-owners","assertion":"value","native_source_sha256":"4ab7765fde2e38f4f28d4585ff6ccb601cccdf723fb0828d18dc4fb520f46a8c","native_render_sha256":"9931b4b98c5dc9c85ce1d2f9ea8bf4f0509152859627d752fee684179c39e9ae","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/two-independent-owners/openc.project.json\"","command_sha256":"a86074bd671229728b9b5f640b0c9c37b06f7898ec04b465a904d4e07c110c5d","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":15,"peak_private_bytes":1478656,"peak_job_private_bytes":9363456,"peak_working_set_bytes":9342976,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"irrelevant-calls-around-transfer","assertion":"value","native_source_sha256":"b81d130fd86a23fd8d445175bf6a5dc4b7f7102755d8ef2c582ab4a30a76d560","native_render_sha256":"7705a49775d9cf32e0f3e0ed9cd2f53c1a4a944edeb098495bf7708ccf720058","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/irrelevant-calls-around-transfer/openc.project.json\"","command_sha256":"654137164795f48a8f372132e730dc93d575d1a502748cbf9d30bc3f140671a2","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":16,"peak_private_bytes":5943296,"peak_job_private_bytes":9351168,"peak_working_set_bytes":9338880,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"overload-retains-own-mode","assertion":"value","native_source_sha256":"18ac6bb1221bb55b9b503046068555506df4cbb2958a7808cf70e268ee7be139","native_render_sha256":"c2eb908f4fc8f09d145293809b50b73d45c54d5ec20a6548c930f02d5a43d549","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/overload-retains-own-mode/openc.project.json\"","command_sha256":"a3119e5dedc3f71d05a571d7b943dccc24d2648cb7844de4a7e7e6ec356a7c71","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":31,"peak_private_bytes":1470464,"peak_job_private_bytes":9383936,"peak_working_set_bytes":9359360,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"own-pointer-direct-transfer","assertion":"value","native_source_sha256":"a43904a8288bf07b317904b5610d9a647ff002a05407043c1d87dd641320c2ce","native_render_sha256":"905bccfb59f9bbaf0f79f12e9299f7c792c16a9526d6df7cb61e2117c8d4003e","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-pointer-direct-transfer/openc.project.json\"","command_sha256":"0f5baae85dc7b81d244b5e2aee205bd4b7694b8cda678583d65077cc5aa2b057","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":15,"peak_private_bytes":5095424,"peak_job_private_bytes":9347072,"peak_working_set_bytes":9302016,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"ordinary-local-no-disassembly","assertion":"rejection","native_source_sha256":"7537312a75f7251d81da865bde17aeb75d4ec5029d3de20e88162ebc7a534147","native_render_sha256":"d1f03835153ad1fbed455b94f0d5ccf8b9b9e52e213e868485eb632dd6fada55","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/ordinary-local-no-disassembly/openc.project.json\"","command_sha256":"155153ada0e976c9b440e921cc129c8b5046ee5a8215d2d0673e33484f87ac73","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":32,"peak_private_bytes":1470464,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9338880,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 514 7\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/ordinary-local-no-disassembly/main.p:14:36: value is used after ownership transfer\u000a  | void bad(){Pair p=make_pair();take(p.first);take_pair(p);}\u000a  |                                    ^~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"borrowed-parameter-no-disassembly","assertion":"rejection","native_source_sha256":"0fd15d86c16fb8d3c38425b07ae0de23264f69334b2c9d6cd2c5c2ef960305d0","native_render_sha256":"9f955c4975a71011f1059d29a7e8298e0ab27540a95ca35e879f5a3eaefb5708","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/borrowed-parameter-no-disassembly/openc.project.json\"","command_sha256":"3da2b017bb2e2b229791b35ebce21001ec44539b284515b2722c0dc88b04f446","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":5955584,"peak_job_private_bytes":9342976,"peak_working_set_bytes":9322496,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 505 7\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/borrowed-parameter-no-disassembly/main.p:14:27: value is used after ownership transfer\u000a  | void bad(ref Pair p){take(p.first);}\u000a  |                           ^~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"unmarked-parameter-no-disassembly","assertion":"rejection","native_source_sha256":"a8b2b9efc319211c336623009383c2e805065c99e0d408d884a7c3835cca8c0b","native_render_sha256":"e1632e64b2360f4c758d95243fcfb4003f712e2a266148d9ae22942fe415203f","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/unmarked-parameter-no-disassembly/openc.project.json\"","command_sha256":"d0e71025e4c72f69438fedc7bfdf056d694a3c989d25bb2c381148555781d1f6","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":32,"peak_private_bytes":1466368,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9330688,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 501 7\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 515 8\u000aERROR 2 ownership OPENC-OWN-EXIT-001 0 0 488 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/unmarked-parameter-no-disassembly/main.p:14:23: value is used after ownership transfer\u000a  | void bad(Pair p){take(p.first);take(p.second);}\u000a  |                       ^~~~~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/unmarked-parameter-no-disassembly/main.p:14:37: value is used after ownership transfer\u000a  | void bad(Pair p){take(p.first);take(p.second);}\u000a  |                                     ^~~~~~~~\u000aerror[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/unmarked-parameter-no-disassembly/main.p:14:10: owned value is still live at function exit; transfer or destroy it\u000a  | void bad(Pair p){take(p.first);take(p.second);}\u000a  |          ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"cleanup-reserved-no-disassembly","assertion":"rejection","native_source_sha256":"afc1ee9812ec29af8ccaa1f83f9a59aa2daa5bde0d21149703cf3bae976fb50e","native_render_sha256":"97bcfd4230dcc0decf59cdcaa56d4d7f1e703ec2baa2ce8b94881e995f6211c2","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/cleanup-reserved-no-disassembly/openc.project.json\"","command_sha256":"5856c85b8868e435287ec899d1266ab158af5ef2e0c855481cb67a7ea30fbbb2","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":8650752,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9355264,"stdout":"ERROR 0 ownership OPENC-OWN-EXIT-001 0 0 499 35\u000a","stderr":"error[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/cleanup-reserved-no-disassembly/main.p:14:21: owned value is still live at function exit; transfer or destroy it\u000a  | void bad(own Pair p){scope take_pair(p);take(p.first);}\u000a  |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"nonown-pointer-is-view","assertion":"rejection","native_source_sha256":"1c748258ae59d6fd6b47090a1aa6151120c285d94686b4dfdbf977e437947869","native_render_sha256":"65584ce2f7dc4d70e00767e593a7d93be1e932e92027dbd8a50296ccd915035f","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/nonown-pointer-is-view/openc.project.json\"","command_sha256":"1351b2ace754e51649e7b8881f0a8cc3be1bd2f8fbf799aa442be1c422cfba73","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":31,"peak_private_bytes":1466368,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9326592,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 537 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/nonown-pointer-is-view/main.p:14:59: value is used after ownership transfer\u000a  | resource View{ptr byte data;}void bad(own View v){release(v.data);}\u000a  |                                                           ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"duplicate-sibling-slot","assertion":"rejection","native_source_sha256":"7bcb8e817af8c9b057febbeb66a3d1f1bfe34fb0c4408adadcbc353040a2d8cd","native_render_sha256":"2fdb0a4d6f9c82b6be909fa701ba6d55d397c552275fc9ab073f54fce6c260e2","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/duplicate-sibling-slot/openc.project.json\"","command_sha256":"4059042da270a0f0d8ac36f5da955d215e111c46b3cae7288b568b83f2f2096e","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":16,"peak_private_bytes":5238784,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9347072,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 519 7\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 519 7\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/duplicate-sibling-slot/main.p:14:41: value is used after ownership transfer\u000a  | void bad(own Pair p){take(p.first);take(p.first);take(p.second);}\u000a  |                                         ^~~~~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/duplicate-sibling-slot/main.p:14:41: value is used after ownership transfer\u000a  | void bad(own Pair p){take(p.first);take(p.first);take(p.second);}\u000a  |                                         ^~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"duplicate-own-arguments","assertion":"rejection","native_source_sha256":"0120543e9b31c6139676f7352cb2c4d51e872bc192ec35fe9b2b7e4069b78e8d","native_render_sha256":"fa74a9086533dc8d4ae3260e158adf34972bb250b5275920c60a8f69f9869e1d","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/duplicate-own-arguments/openc.project.json\"","command_sha256":"6533e933c51d5712568c74d035e4f96837df85679072edb023c8cd608932b1a3","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":1470464,"peak_job_private_bytes":9363456,"peak_working_set_bytes":9347072,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 517 7\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/duplicate-own-arguments/main.p:14:39: value is used after ownership transfer\u000a  | void bad(own Pair p){take_two(p.first,p.first);take(p.second);}\u000a  |                                       ^~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"duplicate-nested-slot","assertion":"rejection","native_source_sha256":"0985920903e24b29600479734af405ff8b632c39d1280aba127193729354c478","native_render_sha256":"3cbce2a756be2e3bcf2fa810677895c9038fda1c24be9bb0bfa1dd93321dd0ee","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/duplicate-nested-slot/openc.project.json\"","command_sha256":"379244a17d1b0088c85f59dcfdbd0d3a858719e02dd830b42f7430719bc4a223","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":32,"peak_private_bytes":1470464,"peak_job_private_bytes":9367552,"peak_working_set_bytes":9347072,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 531 11\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 531 11\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/duplicate-nested-slot/main.p:14:53: value is used after ownership transfer\u000a  | void bad(own Nested n){release(n.left.data);release(n.left.data);release(n.right.data);}\u000a  |                                                     ^~~~~~~~~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/duplicate-nested-slot/main.p:14:53: value is used after ownership transfer\u000a  | void bad(own Nested n){release(n.left.data);release(n.left.data);release(n.right.data);}\u000a  |                                                     ^~~~~~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"parent-then-child","assertion":"rejection","native_source_sha256":"a55f52885b6870912461fd8537fbfa98733468e5617a63d59ace19149d0b38bf","native_render_sha256":"a29c78d4a38f9380c93f8356bd537f308765cbc5b2db369982d8b44d739ac013","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/parent-then-child/openc.project.json\"","command_sha256":"008fc82a11ec9c85dd442eac59fcad9eb06a45a82a99b3290e29d1ee27d8d3e8","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":5095424,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9355264,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 529 11\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 529 11\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/parent-then-child/main.p:14:51: value is used after ownership transfer\u000a  | void bad(own Nested n){take_bytes(n.left);release(n.left.data);take_bytes(n.right);}\u000a  |                                                   ^~~~~~~~~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/parent-then-child/main.p:14:51: value is used after ownership transfer\u000a  | void bad(own Nested n){take_bytes(n.left);release(n.left.data);take_bytes(n.right);}\u000a  |                                                   ^~~~~~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"child-then-parent","assertion":"rejection","native_source_sha256":"f8f2b99a268298c87ad7613792679eaae5a5c5e279ae02d430115b3882c37bf4","native_render_sha256":"6257e0d09df801a901431405a044bd85bcff79709625511c9422c533a1654bdc","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/child-then-parent/openc.project.json\"","command_sha256":"9910fe84ca7063dd6075e8e948e9c9bc5b4fe24e03a1540883f9229a4f588758","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":1474560,"peak_job_private_bytes":9367552,"peak_working_set_bytes":9359360,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 534 6\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 534 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/child-then-parent/main.p:14:56: value is used after ownership transfer\u000a  | void bad(own Nested n){release(n.left.data);take_bytes(n.left);take_bytes(n.right);}\u000a  |                                                        ^~~~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/child-then-parent/main.p:14:56: value is used after ownership transfer\u000a  | void bad(own Nested n){release(n.left.data);take_bytes(n.left);take_bytes(n.right);}\u000a  |                                                        ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"whole-borrow-after-dismantle","assertion":"rejection","native_source_sha256":"e341b79e3f9f654bb479919d03dee47f8150478de88e1bcde441dac1951ab7ca","native_render_sha256":"679ca6b5198f1e173f2e7f25058946cfceef1ef7e1b5f31a1a1f41bbdcb5952a","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-borrow-after-dismantle/openc.project.json\"","command_sha256":"a45b54d826de4ca9259d32f9575c69aec2673908559de171298dab5fdff0afa5","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":16,"peak_private_bytes":5275648,"peak_job_private_bytes":9347072,"peak_working_set_bytes":9342976,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 522 1\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-borrow-after-dismantle/main.p:14:44: value is used after ownership transfer\u000a  | void bad(own Pair p){take(p.first);observe(p);take(p.second);}\u000a  |                                            ^\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"whole-transfer-after-dismantle","assertion":"rejection","native_source_sha256":"30580af98fc94c309aa5d874ac6193be2b1511fd671a8294110d5aaa0b173fbe","native_render_sha256":"a2ae4dc7643825dae118a7c9e49c77b78370df4b7107dfd42d8c1bb09af32bd0","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-transfer-after-dismantle/openc.project.json\"","command_sha256":"369c94990d17becd83e9018a43c7d828808a2e60d505ea2d5791f5bacb41b467","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":16,"peak_private_bytes":1470464,"peak_job_private_bytes":9347072,"peak_working_set_bytes":9334784,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 524 1\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 524 1\u000aERROR 2 ownership OPENC-OWN-EXIT-001 0 0 499 29\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-transfer-after-dismantle/main.p:14:46: value is used after ownership transfer\u000a  | void bad(own Pair p){take(p.first);take_pair(p);}\u000a  |                                              ^\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-transfer-after-dismantle/main.p:14:46: value is used after ownership transfer\u000a  | void bad(own Pair p){take(p.first);take_pair(p);}\u000a  |                                              ^\u000aerror[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-transfer-after-dismantle/main.p:14:21: owned value is still live at function exit; transfer or destroy it\u000a  | void bad(own Pair p){take(p.first);take_pair(p);}\u000a  |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"whole-return-after-dismantle","assertion":"rejection","native_source_sha256":"e1d232663a7fc3b66fd6303fef823c0aa89bfe4e57d9141cb4ea42a99a608126","native_render_sha256":"b3fcfe4372dfa92c76725f4fd42aab6002bbd8d9ba9c31171b3b7a4263c78191","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-return-after-dismantle/openc.project.json\"","command_sha256":"011f2743efdbefef24d11947af6a22c44e34001ea9ccb33cfe7b77c42849bc06","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":16,"peak_private_bytes":9310208,"peak_job_private_bytes":9351168,"peak_working_set_bytes":9342976,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 521 1\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 521 1\u000aERROR 2 ownership OPENC-OWN-EXIT-001 0 0 514 9\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-return-after-dismantle/main.p:14:43: value is used after ownership transfer\u000a  | Pair bad(own Pair p){take(p.first);return p;}\u000a  |                                           ^\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-return-after-dismantle/main.p:14:43: value is used after ownership transfer\u000a  | Pair bad(own Pair p){take(p.first);return p;}\u000a  |                                           ^\u000aerror[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/whole-return-after-dismantle/main.p:14:36: owned value is still live at function exit; transfer or destroy it\u000a  | Pair bad(own Pair p){take(p.first);return p;}\u000a  |                                    ^~~~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"live-sibling-at-return","assertion":"rejection","native_source_sha256":"d9e283ee2c65bb107b2eb2024c1138330f6111ed51b952594c9eae451f2c4048","native_render_sha256":"4db29f57c8c000647f957f00e0179e862e50786922e433144f327e8c90c5af63","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/live-sibling-at-return/openc.project.json\"","command_sha256":"c6912a1c49ddf60ae115d1c6a028b2254349e715723b81e18ab786ee291fa1ad","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":31,"peak_private_bytes":1470464,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9351168,"stdout":"ERROR 0 ownership OPENC-OWN-EXIT-001 0 0 514 7\u000a","stderr":"error[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/live-sibling-at-return/main.p:14:36: owned value is still live at function exit; transfer or destroy it\u000a  | void bad(own Pair p){take(p.first);return;}\u000a  |                                    ^~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"live-nested-at-return","assertion":"rejection","native_source_sha256":"35c5c4133bba8c8ab49bf964c890da30cbaad04d34b99472beced532e55996e7","native_render_sha256":"fda5fee425cc564cf64a70daa60b432148959635d3718e83ad41186b1e1fa2e3","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/live-nested-at-return/openc.project.json\"","command_sha256":"33f07b6d2238d93f35164b9fb8fe4a61b9361c999499495934ae725feff2c8bf","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":31,"peak_private_bytes":1466368,"peak_job_private_bytes":9347072,"peak_working_set_bytes":9342976,"stdout":"ERROR 0 ownership OPENC-OWN-EXIT-001 0 0 501 23\u000a","stderr":"error[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/live-nested-at-return/main.p:14:23: owned value is still live at function exit; transfer or destroy it\u000a  | void bad(own Nested n){release(n.left.data);}\u000a  |                       ^~~~~~~~~~~~~~~~~~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"conditional-missing-transfer","assertion":"rejection","native_source_sha256":"4509cd4102334726557bfafa621d4ad25a63b667672c0fa8a96b5a318701f754","native_render_sha256":"8a24b388f952d12125ab2de18c40cad62b0e8a43be50d33ae55f6d04ae167d62","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/conditional-missing-transfer/openc.project.json\"","command_sha256":"13e73db8cb61c31de984675bd59145d6f0a713a906f46635b9aec4c4c61abf29","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":32,"peak_private_bytes":5058560,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9379840,"stdout":"ERROR 0 ownership OPENC-OWN-EXIT-001 0 0 510 27\u000a","stderr":"error[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/conditional-missing-transfer/main.p:14:32: owned value is still live at function exit; transfer or destroy it\u000a  | void bad(own Bytes b,bool flag){if flag{release(b.data);}}\u000a  |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"early-return-live-slot","assertion":"rejection","native_source_sha256":"7ebf8ac42457012fc24d3f6ad6cad0a83e57696f6146bcaeb2dd2eb33c56196d","native_render_sha256":"10117db22b9bb7f3bb8e7a516b0cf8ba890af5cce289afb04e7d6cbe8db752f5","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/early-return-live-slot/openc.project.json\"","command_sha256":"26cb8a3d6b9c8e0d920e8ca69e6221321758d219f9c03bdbf466bca1d46d2cbb","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":5279744,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9379840,"stdout":"ERROR 0 ownership OPENC-OWN-EXIT-001 0 0 519 7\u000a","stderr":"error[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/early-return-live-slot/main.p:14:41: owned value is still live at function exit; transfer or destroy it\u000a  | void bad(own Bytes b,bool flag){if flag{return;}release(b.data);}\u000a  |                                         ^~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"read-transferred-pointer","assertion":"rejection","native_source_sha256":"ce6a910d6cf2aa0396e54a23253c45da4581e6144a607d4f03c106d2572d2a83","native_render_sha256":"cc06853b432461774292f59229ee5ff7f9fc072f5be19f00cb0a641171458098","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/read-transferred-pointer/openc.project.json\"","command_sha256":"b961959f02c1dafe5bff119ee9f123e8ac3e26f204f9f7bb69b2089ba21ce6c0","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":32,"peak_private_bytes":1470464,"peak_job_private_bytes":9351168,"peak_working_set_bytes":9338880,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 522 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/read-transferred-pointer/main.p:14:44: value is used after ownership transfer\u000a  | void bad(own Bytes b){release(b.data);peek(b.data);}\u000a  |                                            ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"field-replacement","assertion":"rejection","native_source_sha256":"7f4d153e0adca9cd3b6a36ce02c1957ed07067ed2451bc053443b91ef34c5f44","native_render_sha256":"bd90fb64b965e0940dfab1d3ba671b98fdecd692a79e4b5e43b5ada64bb4baee","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/field-replacement/openc.project.json\"","command_sha256":"6fec2780ebe401337b37fb3ba9f31fe2f5f8295728299cedfbf9c2f92b58eb12","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":5214208,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9347072,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 501 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/field-replacement/main.p:14:23: value is used after ownership transfer\u000a  | void bad(own Bytes b){b.data=null;release(b.data);}\u000a  |                       ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"own-in-comment-is-not-authority","assertion":"rejection","native_source_sha256":"5b7a91afda4d2b572b0a22f183f44d0e15cf6244ed913e191e94017b52f8ab7d","native_render_sha256":"f58ee57d05ce7eed15dc9f993bcecb36a72d8e408c046f016bbe6e3872bfda1b","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-comment-is-not-authority/openc.project.json\"","command_sha256":"4e7bb9539c02d91445a6b246c34ce0aa3b180c2754b726c472bdee43f0f4c268","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":5287936,"peak_job_private_bytes":9363456,"peak_working_set_bytes":9322496,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 511 7\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 525 8\u000aERROR 2 ownership OPENC-OWN-EXIT-001 0 0 498 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-comment-is-not-authority/main.p:14:33: value is used after ownership transfer\u000a  | void bad(/* own */ Pair p){take(p.first);take(p.second);}\u000a  |                                 ^~~~~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-comment-is-not-authority/main.p:14:47: value is used after ownership transfer\u000a  | void bad(/* own */ Pair p){take(p.first);take(p.second);}\u000a  |                                               ^~~~~~~~\u000aerror[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-comment-is-not-authority/main.p:14:20: owned value is still live at function exit; transfer or destroy it\u000a  | void bad(/* own */ Pair p){take(p.first);take(p.second);}\u000a  |                    ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"own-in-type-name-is-not-authority","assertion":"rejection","native_source_sha256":"6cf64c191322dfa68b23583573744c8b1f3c4387d699a50f6302c34103faa68e","native_render_sha256":"8196531b74689540ab89d3b8f6de3216f2982d2e2aaab0c5f18c618c56010ec9","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-type-name-is-not-authority/openc.project.json\"","command_sha256":"8eb2b3c2f3ce8c9ae4d0c1dd44909dea6dc492854a2d18f12631d80a9c2fad1e","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":32,"peak_private_bytes":5947392,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9326592,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 545 7\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 559 8\u000aERROR 2 ownership OPENC-OWN-EXIT-001 0 0 529 9\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-type-name-is-not-authority/main.p:14:67: value is used after ownership transfer\u000a  | resource ownable{Part first;Part second;}void bad(ownable p){take(p.first);take(p.second);}\u000a  |                                                                   ^~~~~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-type-name-is-not-authority/main.p:14:81: value is used after ownership transfer\u000a  | resource ownable{Part first;Part second;}void bad(ownable p){take(p.first);take(p.second);}\u000a  |                                                                                 ^~~~~~~~\u000aerror[OPENC-OWN-EXIT-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-type-name-is-not-authority/main.p:14:51: owned value is still live at function exit; transfer or destroy it\u000a  | resource ownable{Part first;Part second;}void bad(ownable p){take(p.first);take(p.second);}\u000a  |                                                   ^~~~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"own-in-field-comment-is-not-slot","assertion":"rejection","native_source_sha256":"e666616d8017a3c245b27c957468f002f3c3efb565a644c7f6575f3e046ff1f5","native_render_sha256":"b17589f81b57be3190622c389e0c01522d8f3b80c7f6857dbdc721494029946b","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-field-comment-is-not-slot/openc.project.json\"","command_sha256":"b68c947904c50b1afc8f6ebbc017b7269db23b1d0f1a29f9b913ef46c6cfaf3d","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":31,"peak_private_bytes":5062656,"peak_job_private_bytes":9363456,"peak_working_set_bytes":9330688,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 547 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-in-field-comment-is-not-slot/main.p:14:69: value is used after ownership transfer\u000a  | resource View{ptr byte /* own */ data;}void bad(own View v){release(v.data);}\u000a  |                                                                     ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"own-pointer-direct-double-transfer","assertion":"rejection","native_source_sha256":"0c758c1ec6717881e189a13533e5e65b12290bfc5b55fce7e3c693a672fc87f3","native_render_sha256":"e8e3d75b32d344de9babee472d0ecfe0826ebad149ee59bc13cbf122f4e6ea5c","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-pointer-direct-double-transfer/openc.project.json\"","command_sha256":"e0cf77bfd86d36dc15864f90875ea944dc3eefccf8002016386a9ffed91ead27","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":15,"peak_private_bytes":6176768,"peak_job_private_bytes":9363456,"peak_working_set_bytes":9322496,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 529 4\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 529 4\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-pointer-direct-double-transfer/main.p:14:51: value is used after ownership transfer\u000a  | void bad(own ptr byte data){release(data);release(data);}\u000a  |                                                   ^~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/own-pointer-direct-double-transfer/main.p:14:51: value is used after ownership transfer\u000a  | void bad(own ptr byte data){release(data);release(data);}\u000a  |                                                   ^~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"borrowed-second-owner","assertion":"rejection","native_source_sha256":"2427162587062ded75a7bc28b98a2b87fbe74349b01b24f35e3bc8b028104a0b","native_render_sha256":"169224172d423beb73b39ad3ae12e5d8c301fe59aa812aecf23a05aee5aa67b0","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/borrowed-second-owner/openc.project.json\"","command_sha256":"f5d179b7cdd215b393449d5524d5bb7c8da6e655c91f391c0bf9cab049de654d","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":31,"peak_private_bytes":1470464,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9351168,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 537 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/borrowed-second-owner/main.p:14:59: value is used after ownership transfer\u000a  | void bad(own Bytes a,ref Bytes b){release(a.data);release(b.data);}\u000a  |                                                           ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"ordinary-struct-field-stays-checked","assertion":"rejection","native_source_sha256":"855afb28533fd5e80b7a6b694568d52e935a80fcd47bd8690364a09541fa6373","native_render_sha256":"bddd4695d515a1b489d72f000afc7e81563b518bb687ea4ba4e70b2604f51925","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/ordinary-struct-field-stays-checked/openc.project.json\"","command_sha256":"e572873bc801ba3110cc02afeb95436045b320739fe1a0ebfb64703e4d3c51ab","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":16,"peak_private_bytes":5206016,"peak_job_private_bytes":9359360,"peak_working_set_bytes":9359360,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 563 6\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/ordinary-struct-field-stays-checked/main.p:14:85: value is used after ownership transfer\u000a  | struct View{ptr byte data;}void bad(own Bytes b,ref View v){release(b.data);release(v.data);}\u000a  |                                                                                     ^~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"overload-double-transfer","assertion":"rejection","native_source_sha256":"26b07d740028e17fc8cda8284cf58b4a18612b85360dbf0a74f9137ae42c0ae3","native_render_sha256":"1e1f508edbbb2c726c9123340c687442a60e5ddd86007bde73ce46e389183ff5","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/overload-double-transfer/openc.project.json\"","command_sha256":"be93eec320d8bab67f468ecb48b76c4e59074def2150250080f4eec00372fbd6","ready":true,"expected":{
+        "exit_policy": "nonzero",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "ERROR ",
+          "ACCEPTANCE_ERROR",
+          "SEMANTIC_ERROR",
+          "OPENC-BACKEND-SYNTAX"
+        ],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":1,"elapsed_ms":31,"peak_private_bytes":6148096,"peak_job_private_bytes":9355264,"peak_working_set_bytes":9351168,"stdout":"ERROR 0 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 574 7\u000aERROR 1 ownership OPENC-OWN-USE-AFTER-MOVE-001 0 0 574 7\u000a","stderr":"error[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/overload-double-transfer/main.p:14:96: value is used after ownership transfer\u000a  | void choose(i32 value);void choose(own Part value);void bad(own Pair p){choose(p.first);choose(p.first);choose(p.second);}\u000a  |                                                                                                ^~~~~~~\u000aerror[OPENC-OWN-USE-AFTER-MOVE-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/overload-double-transfer/main.p:14:96: value is used after ownership transfer\u000a  | void choose(i32 value);void choose(own Part value);void bad(own Pair p){choose(p.first);choose(p.first);choose(p.second);}\u000a  |                                                                                                ^~~~~~~\u000a"},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"actual-system-memory-module","assertion":"value","native_source_sha256":"18449e25192def25030753e33e17237347a643679efcda9e20b69dcc25bbdf74","native_render_sha256":"a12b27e4fc0de6b1bc8e953a6f43e9e74b5dfe31c24d118f5628fe8d9e2c8c9a","native":{"operation":"check","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" --native-check \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/resource-fields/resource-fields/actual-system-memory-module/openc.project.json\"","command_sha256":"d42e191138cf3b9eff8c3eb0062b2a36ff901a3835cad7a55c75a00c3a4faa0b","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "combined",
+        "timeout_ms": 20000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":32,"peak_private_bytes":8757248,"peak_job_private_bytes":9809920,"peak_working_set_bytes":9887744,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"}],"cases_total":42,"cases_passed":42,"observations":42,"observations_completed":42,"partial":false,"source_bindings_sha256":"236a0d3df59cbbef77ab51dff05b6fe89a5b0d9a72982ffe8f42ff246272bec7","source_and_compiler_unchanged":true,"status":"PASS"}

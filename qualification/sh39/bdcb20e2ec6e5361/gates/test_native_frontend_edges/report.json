@@ -1,0 +1,3081 @@
+{"schema":"openc.sh39.compiler_cache_gate.v1","implementation_language":"OpenC","legacy_python_invoked":false,"partial":false,"gate":"test_native_frontend_edges","status":"PASS","compiler_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","source_project":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/input/openc.project.json","legacy_authority_sha256":"595497f53411cd7b127946b94ddb5cbb1eefd5132d7d281f349c670340e03274","assertions":65,"failures":0,"commands":26,"observations":[{"assertion":"complete compiler identity and SH39 size policy","passed":true,"compiler_bytes":12548608,"compiler_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","verifier_input_limit_bytes":33554432,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false},{"assertion":"retained legacy authority bound as data only, never executed","path":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/compiler/selfhost/test_native_frontend_edges.py","sha256":"595497f53411cd7b127946b94ddb5cbb1eefd5132d7d281f349c670340e03274","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=cached-exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cold-cached.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cold-cached.json\" \"--cache-prefix=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cache/objects\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":400577,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":14430208,"peak_job_private_bytes":15814656,"peak_working_set_bytes":23625728,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a205041535320286361636865642d657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (cached-exe)\n","stderr_utf8":""}},{"build":"cold-cached","passed":true,"accepted":true,"image_published":true,"sha256":"e5f7cd3a32609aacdcc89b542f6f756c4c29074ab01fc110373a8d0cd59cf5a2","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": true, "object_enabled": true},
+  "module_selection": {"sources_lowered": 0, "sources_validation_only": 0},
+  "frontend_cache": {"predeclare_hits": 0, "resolution_hits": 0, "publish_failures": 0, "prepare_parallel": true,"identity_parallel":true},
+  "object_cache": {"hits": 0, "misses": 4, "publish_failures": 0, "prepare_parallel": true, "publish_parallel": true, "validation_skipped": false, "flow_sources_skipped": 0, "acceptance_sources_skipped": 0},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 31,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4087549,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4087549,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 31,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 31,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 3632,
+    "code_used_bytes": 617,
+    "relocation_reserved_records": 57,
+    "relocation_used_records": 25,
+    "constant_reserved_bytes": 1181,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 4,
+    "instructions": 34,
+    "output_bytes": 949
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 36,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cold-fresh.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cold-fresh.json\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":196191,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":10539008,"peak_job_private_bytes":14811136,"peak_working_set_bytes":11194368,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a20504153532028657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (exe)\n","stderr_utf8":""}},{"build":"cold-fresh","passed":true,"accepted":true,"image_published":true,"sha256":"e5f7cd3a32609aacdcc89b542f6f756c4c29074ab01fc110373a8d0cd59cf5a2","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": false, "object_enabled": false},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 16,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4085638,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4085638,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 16,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 16,
+    "c_emit_ms": 48
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 16,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [16, 16, 16, 16],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 1,
+      "wall_ms": 16,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 16,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 3632,
+    "code_used_bytes": 617,
+    "relocation_reserved_records": 57,
+    "relocation_used_records": 25,
+    "constant_reserved_bytes": 1181,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 4,
+    "instructions": 34,
+    "output_bytes": 949
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 36,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 16,
+    "source_record": 3,
+    "syntax_node": 7,
+    "symbol": 8,
+    "name_start": 31,
+    "name_length": 4,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 22,
+    "syntax_candidates": 35,
+    "symbol_candidates": 2
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cold-cached.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":22,"elapsed_ticks":377415,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":1482752,"peak_job_private_bytes":8081408,"peak_working_set_bytes":3497984,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cold-fresh.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":22,"elapsed_ticks":382580,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":1441792,"peak_job_private_bytes":8114176,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"assertion":"complete retained frontend cold/warm/body/span/layout replay: exact image equality, two runtime exits and cache counters","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=cached-exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/warm-cached.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/warm-cached.json\" \"--cache-prefix=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cache/objects\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":338761,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":12242944,"peak_job_private_bytes":13877248,"peak_working_set_bytes":21618688,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a205041535320286361636865642d657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (cached-exe)\n","stderr_utf8":""}},{"build":"warm-cached","passed":true,"accepted":true,"image_published":true,"sha256":"e5f7cd3a32609aacdcc89b542f6f756c4c29074ab01fc110373a8d0cd59cf5a2","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": true, "object_enabled": true},
+  "module_selection": {"sources_lowered": 0, "sources_validation_only": 0},
+  "frontend_cache": {"predeclare_hits": 4, "resolution_hits": 4, "publish_failures": 0, "prepare_parallel": false,"identity_parallel":false},
+  "object_cache": {"hits": 4, "misses": 0, "publish_failures": 0, "prepare_parallel": false, "publish_parallel": false, "validation_skipped": false, "flow_sources_skipped": 4, "acceptance_sources_skipped": 4},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4081693,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 0,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 0,
+    "path_cache_hits": 0,
+    "path_cache_misses": 0
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 16,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 0,
+    "code_used_bytes": 0,
+    "relocation_reserved_records": 0,
+    "relocation_used_records": 0,
+    "constant_reserved_bytes": 0,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 0,
+    "functions": 0,
+    "instructions": 0,
+    "output_bytes": 0
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/warm-fresh.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/warm-fresh.json\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":208321,"ticks_per_second":10000000,"elapsed_ms":15,"sampled_peak_private_bytes":13299712,"peak_job_private_bytes":15171584,"peak_working_set_bytes":11296768,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a20504153532028657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (exe)\n","stderr_utf8":""}},{"build":"warm-fresh","passed":true,"accepted":true,"image_published":true,"sha256":"e5f7cd3a32609aacdcc89b542f6f756c4c29074ab01fc110373a8d0cd59cf5a2","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": false, "object_enabled": false},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4085638,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4085638,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 0,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 3632,
+    "code_used_bytes": 617,
+    "relocation_reserved_records": 57,
+    "relocation_used_records": 25,
+    "constant_reserved_bytes": 1181,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 4,
+    "instructions": 34,
+    "output_bytes": 949
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 36,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/warm-cached.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":22,"elapsed_ticks":404927,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":1490944,"peak_job_private_bytes":8118272,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/warm-fresh.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":22,"elapsed_ticks":393670,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":1445888,"peak_job_private_bytes":8118272,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"assertion":"complete retained frontend cold/warm/body/span/layout replay: exact image equality, two runtime exits and cache counters","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=cached-exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/body-cached.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/body-cached.json\" \"--cache-prefix=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cache/objects\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":430423,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":9498624,"peak_job_private_bytes":14675968,"peak_working_set_bytes":21614592,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a205041535320286361636865642d657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (cached-exe)\n","stderr_utf8":""}},{"build":"body-cached","passed":true,"accepted":true,"image_published":true,"sha256":"07b8da29967144a2430597ff3f3cee7ddc0f0599d074880271a759a9c60d5350","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": true, "object_enabled": true},
+  "module_selection": {"sources_lowered": 0, "sources_validation_only": 0},
+  "frontend_cache": {"predeclare_hits": 3, "resolution_hits": 3, "publish_failures": 0, "prepare_parallel": true,"identity_parallel":false},
+  "object_cache": {"hits": 3, "misses": 1, "publish_failures": 0, "prepare_parallel": false, "publish_parallel": true, "validation_skipped": false, "flow_sources_skipped": 3, "acceptance_sources_skipped": 3},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4083493,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4083493,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 16,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 832,
+    "code_used_bytes": 77,
+    "relocation_reserved_records": 13,
+    "relocation_used_records": 3,
+    "constant_reserved_bytes": 256,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 19,
+    "functions": 1,
+    "instructions": 5,
+    "output_bytes": 133
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 2,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/body-fresh.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/body-fresh.json\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":277010,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":13398016,"peak_job_private_bytes":15077376,"peak_working_set_bytes":11182080,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a20504153532028657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (exe)\n","stderr_utf8":""}},{"build":"body-fresh","passed":true,"accepted":true,"image_published":true,"sha256":"07b8da29967144a2430597ff3f3cee7ddc0f0599d074880271a759a9c60d5350","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": false, "object_enabled": false},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4085638,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4085638,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 0,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 3632,
+    "code_used_bytes": 617,
+    "relocation_reserved_records": 57,
+    "relocation_used_records": 25,
+    "constant_reserved_bytes": 1181,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 4,
+    "instructions": 34,
+    "output_bytes": 949
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 36,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/body-cached.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":23,"elapsed_ticks":434024,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":1445888,"peak_job_private_bytes":8122368,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/body-fresh.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":23,"elapsed_ticks":377632,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":1470464,"peak_job_private_bytes":8118272,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"assertion":"complete retained frontend cold/warm/body/span/layout replay: exact image equality, two runtime exits and cache counters","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=cached-exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/shifted-named-span-cached.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/shifted-named-span-cached.json\" \"--cache-prefix=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cache/objects\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":340381,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":10387456,"peak_job_private_bytes":14671872,"peak_working_set_bytes":21630976,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a205041535320286361636865642d657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (cached-exe)\n","stderr_utf8":""}},{"build":"shifted-named-span-cached","passed":true,"accepted":true,"image_published":true,"sha256":"e5f7cd3a32609aacdcc89b542f6f756c4c29074ab01fc110373a8d0cd59cf5a2","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 403,
+  "cache_modes": {"frontend_enabled": true, "object_enabled": true},
+  "module_selection": {"sources_lowered": 0, "sources_validation_only": 0},
+  "frontend_cache": {"predeclare_hits": 0, "resolution_hits": 0, "publish_failures": 0, "prepare_parallel": true,"identity_parallel":false},
+  "object_cache": {"hits": 3, "misses": 1, "publish_failures": 0, "prepare_parallel": false, "publish_parallel": true, "validation_skipped": false, "flow_sources_skipped": 3, "acceptance_sources_skipped": 3},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 15,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4090757,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4090757,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 15,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 832,
+    "code_used_bytes": 77,
+    "relocation_reserved_records": 13,
+    "relocation_used_records": 3,
+    "constant_reserved_bytes": 256,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 19,
+    "functions": 1,
+    "instructions": 5,
+    "output_bytes": 133
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 2,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/shifted-named-span-fresh.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/shifted-named-span-fresh.json\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":182481,"ticks_per_second":10000000,"elapsed_ms":32,"sampled_peak_private_bytes":2768896,"peak_job_private_bytes":15118336,"peak_working_set_bytes":11104256,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a20504153532028657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (exe)\n","stderr_utf8":""}},{"build":"shifted-named-span-fresh","passed":true,"accepted":true,"image_published":true,"sha256":"e5f7cd3a32609aacdcc89b542f6f756c4c29074ab01fc110373a8d0cd59cf5a2","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 403,
+  "cache_modes": {"frontend_enabled": false, "object_enabled": false},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4085764,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4085764,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 0,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 3632,
+    "code_used_bytes": 617,
+    "relocation_reserved_records": 57,
+    "relocation_used_records": 25,
+    "constant_reserved_bytes": 1181,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 4,
+    "instructions": 34,
+    "output_bytes": 949
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 36,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/shifted-named-span-cached.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":22,"elapsed_ticks":540279,"ticks_per_second":10000000,"elapsed_ms":62,"sampled_peak_private_bytes":1482752,"peak_job_private_bytes":8126464,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/shifted-named-span-fresh.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":22,"elapsed_ticks":498330,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":1503232,"peak_job_private_bytes":8126464,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"assertion":"complete retained frontend cold/warm/body/span/layout replay: exact image equality, two runtime exits and cache counters","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=cached-exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/field-layout-cached.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/field-layout-cached.json\" \"--cache-prefix=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cache/objects\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":359141,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":9502720,"peak_job_private_bytes":15040512,"peak_working_set_bytes":21610496,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a205041535320286361636865642d657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (cached-exe)\n","stderr_utf8":""}},{"build":"field-layout-cached","passed":true,"accepted":true,"image_published":true,"sha256":"ad5c2cf54a6ddc5691cba1d3de4e6a313450c2eac67b6ef7739ad5154e1a2e41","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": true, "object_enabled": true},
+  "module_selection": {"sources_lowered": 0, "sources_validation_only": 0},
+  "frontend_cache": {"predeclare_hits": 0, "resolution_hits": 0, "publish_failures": 0, "prepare_parallel": true,"identity_parallel":false},
+  "object_cache": {"hits": 0, "misses": 4, "publish_failures": 0, "prepare_parallel": false, "publish_parallel": true, "validation_skipped": false, "flow_sources_skipped": 0, "acceptance_sources_skipped": 0},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4090629,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4090629,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 15,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 3632,
+    "code_used_bytes": 664,
+    "relocation_reserved_records": 57,
+    "relocation_used_records": 25,
+    "constant_reserved_bytes": 1181,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 4,
+    "instructions": 34,
+    "output_bytes": 996
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 36,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/field-layout-fresh.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/field-layout-fresh.json\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":0,"elapsed_ticks":167251,"ticks_per_second":10000000,"elapsed_ms":15,"sampled_peak_private_bytes":1470464,"peak_job_private_bytes":14770176,"peak_working_set_bytes":11182080,"stdout_hex":"4f70656e432057696e646f77732061727469666163743a20504153532028657865290a","stderr_hex":"","stdout_utf8":"OpenC Windows artifact: PASS (exe)\n","stderr_utf8":""}},{"build":"field-layout-fresh","passed":true,"accepted":true,"image_published":true,"sha256":"ad5c2cf54a6ddc5691cba1d3de4e6a313450c2eac67b6ef7739ad5154e1a2e41","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "PASS",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": false, "object_enabled": false},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4085654,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4085654,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 0,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 3632,
+    "code_used_bytes": 664,
+    "relocation_reserved_records": 57,
+    "relocation_used_records": 25,
+    "constant_reserved_bytes": 1181,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 4,
+    "instructions": 34,
+    "output_bytes": 996
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 36,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/field-layout-cached.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":34,"elapsed_ticks":518013,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":1449984,"peak_job_private_bytes":8105984,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/field-layout-fresh.exe\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":134217728,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":134217728,"job_private_limit_bytes":134217728,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":34,"elapsed_ticks":445698,"ticks_per_second":10000000,"elapsed_ms":32,"sampled_peak_private_bytes":1449984,"peak_job_private_bytes":8097792,"peak_working_set_bytes":3502080,"stdout_hex":"","stderr_hex":"","stdout_utf8":"","stderr_utf8":""}},{"assertion":"only accepted executable runs: exact exit/stdout/empty stderr with retained 128MiB private and 64MiB working-set guards","passed":true},{"assertion":"complete retained frontend cold/warm/body/span/layout replay: exact image equality, two runtime exits and cache counters","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=cached-exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-provider-rename-cached.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-provider-rename-cached.json\" \"--cache-prefix=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cache/objects\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":1,"elapsed_ticks":441657,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":10498048,"peak_job_private_bytes":13443072,"peak_working_set_bytes":21659648,"stdout_hex":"414343455054414e43455f44455441494c2062696e617279206e756d657269635f7479706520332038322033380a414343455054414e43455f4552524f522062696e617279203320310a414343455054414e43455f44455441494c2063616c6c7320756e6b6e6f776e5f66756e6374696f6e2033203130352031320a414343455054414e43455f4552524f522063616c6c73203320310a53454d414e5449435f4552524f5220320a4f70656e432057696e646f77732061727469666163743a204641494c20286361636865642d657865290a","stderr_hex":"6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a35363a206f70657261746f7220726571756972657320636f6d70617469626c65206e756d65726963206f706572616e642074797065733b207573652074657874282e2e2e2920666f72206578706c69636974207465787420636f6e737472756374696f6e202862696e6172792f6e756d657269635f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d4e414d452d554e4b4e4f574e2d3030315d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a37393a20756e6b6e6f776e2066756e6374696f6e3b20636865636b20697473207370656c6c696e672c20736f757263652d6c6f63616c20696d706f72747320616e64207468652061637469766520736372697074696e67207072656c7564653a2027616c7068612e68656c70657227202863616c6c732f756e6b6e6f776e5f66756e6374696f6e290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e0a","stdout_utf8":"ACCEPTANCE_DETAIL binary numeric_type 3 82 38\nACCEPTANCE_ERROR binary 3 1\nACCEPTANCE_DETAIL calls unknown_function 3 105 12\nACCEPTANCE_ERROR calls 3 1\nSEMANTIC_ERROR 2\nOpenC Windows artifact: FAIL (cached-exe)\n","stderr_utf8":"error[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:56: operator requires compatible numeric operand types; use text(...) for explicit text construction (binary/numeric_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nerror[OPENC-NAME-UNKNOWN-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:79: unknown function; check its spelling, source-local imports and the active scripting prelude: 'alpha.helper' (calls/unknown_function)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                                               ^~~~~~~~~~~~\n"}},{"build":"rejected-provider-rename-cached","passed":true,"accepted":false,"image_published":false,"sha256":"","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "FAIL",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": true, "object_enabled": true},
+  "module_selection": {"sources_lowered": 0, "sources_validation_only": 0},
+  "frontend_cache": {"predeclare_hits": 3, "resolution_hits": 3, "publish_failures": 0, "prepare_parallel": false,"identity_parallel":false},
+  "object_cache": {"hits": 0, "misses": 4, "publish_failures": 0, "prepare_parallel": false, "publish_parallel": false, "validation_skipped": false, "flow_sources_skipped": 0, "acceptance_sources_skipped": 0},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4083580,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4083580,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 31,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 1840,
+    "code_used_bytes": 223,
+    "relocation_reserved_records": 29,
+    "relocation_used_records": 6,
+    "constant_reserved_bytes": 513,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 3,
+    "instructions": 14,
+    "output_bytes": 0
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 14,
+    "syntax_candidates": 0,
+    "symbol_candidates": 4
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-provider-rename-fresh.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-provider-rename-fresh.json\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":1,"elapsed_ticks":236285,"ticks_per_second":10000000,"elapsed_ms":16,"sampled_peak_private_bytes":1466368,"peak_job_private_bytes":13381632,"peak_working_set_bytes":10964992,"stdout_hex":"414343455054414e43455f44455441494c2062696e617279206e756d657269635f7479706520332038322033380a414343455054414e43455f4552524f522062696e617279203320310a414343455054414e43455f44455441494c2063616c6c7320756e6b6e6f776e5f66756e6374696f6e2033203130352031320a414343455054414e43455f4552524f522063616c6c73203320310a53454d414e5449435f4552524f5220320a4f70656e432057696e646f77732061727469666163743a204641494c2028657865290a","stderr_hex":"6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a35363a206f70657261746f7220726571756972657320636f6d70617469626c65206e756d65726963206f706572616e642074797065733b207573652074657874282e2e2e2920666f72206578706c69636974207465787420636f6e737472756374696f6e202862696e6172792f6e756d657269635f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d4e414d452d554e4b4e4f574e2d3030315d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a37393a20756e6b6e6f776e2066756e6374696f6e3b20636865636b20697473207370656c6c696e672c20736f757263652d6c6f63616c20696d706f72747320616e64207468652061637469766520736372697074696e67207072656c7564653a2027616c7068612e68656c70657227202863616c6c732f756e6b6e6f776e5f66756e6374696f6e290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e0a","stdout_utf8":"ACCEPTANCE_DETAIL binary numeric_type 3 82 38\nACCEPTANCE_ERROR binary 3 1\nACCEPTANCE_DETAIL calls unknown_function 3 105 12\nACCEPTANCE_ERROR calls 3 1\nSEMANTIC_ERROR 2\nOpenC Windows artifact: FAIL (exe)\n","stderr_utf8":"error[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:56: operator requires compatible numeric operand types; use text(...) for explicit text construction (binary/numeric_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nerror[OPENC-NAME-UNKNOWN-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:79: unknown function; check its spelling, source-local imports and the active scripting prelude: 'alpha.helper' (calls/unknown_function)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                                               ^~~~~~~~~~~~\n"}},{"build":"rejected-provider-rename-fresh","passed":true,"accepted":false,"image_published":false,"sha256":"","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "FAIL",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": false, "object_enabled": false},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4085678,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4085678,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 0,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 1840,
+    "code_used_bytes": 223,
+    "relocation_reserved_records": 29,
+    "relocation_used_records": 6,
+    "constant_reserved_bytes": 513,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 3,
+    "instructions": 14,
+    "output_bytes": 0
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 14,
+    "syntax_candidates": 0,
+    "symbol_candidates": 4
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"assertion":"retained benign provider/type/import rejection: exact cached/fresh diagnostics and exit, no executable publication, complete cache inventory unchanged; never executed","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=cached-exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-type-rename-cached.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-type-rename-cached.json\" \"--cache-prefix=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cache/objects\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":1,"elapsed_ticks":461869,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":10391552,"peak_job_private_bytes":13381632,"peak_working_set_bytes":21659648,"stdout_hex":"414343455054414e43455f44455441494c20747970655f7265667320756e6b6e6f776e5f6e616d65645f747970652031203720340a414343455054414e43455f4552524f5220747970655f72656673203120310a414343455054414e43455f44455441494c20747970655f7265667320756e6b6e6f776e5f6e616d65645f7479706520332034302031300a414343455054414e43455f44455441494c20747970655f7265667320756e6b6e6f776e5f6e616d65645f747970652033203135362031300a414343455054414e43455f44455441494c20747970655f7265667320756e6b6e6f776e5f6e616d65645f747970652033203139302031300a414343455054414e43455f4552524f5220747970655f72656673203320330a414343455054414e43455f44455441494c2062696e617279206e756d657269635f7479706520332038322032300a414343455054414e43455f4552524f522062696e617279203320310a53454d414e5449435f4552524f5220350a4f70656e432057696e646f77732061727469666163743a204641494c20286361636865642d657865290a","stderr_hex":"6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f622e703a313a383a207479706520697320756e6b6e6f776e2c20707269766174652c206e6f7420696d706f727465642c206f7220616d626967756f75733b20696d706f72742074686520646566696e696e67206d6f64756c6520616e64207175616c69667920636f6c6c6964696e672074797065206e616d65732028747970655f726566732f756e6b6e6f776e5f6e616d65645f74797065290a20207c206578706f72742050616972206d616b655f7061697228693332207829207b2072657475726e20506169727b2078203d20782c2079203d2078202b2031207d3b207d0a20207c20202020202020205e7e7e7e0a6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a31343a207479706520697320756e6b6e6f776e2c20707269766174652c206e6f7420696d706f727465642c206f7220616d626967756f75733b20696d706f72742074686520646566696e696e67206d6f64756c6520616e64207175616c69667920636f6c6c6964696e672074797065206e616d65732028747970655f726566732f756e6b6e6f776e5f6e616d65645f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c20202020202020202020202020205e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a3133303a207479706520697320756e6b6e6f776e2c20707269766174652c206e6f7420696d706f727465642c206f7220616d626967756f75733b20696d706f72742074686520646566696e696e67206d6f64756c6520616e64207175616c69667920636f6c6c6964696e672074797065206e616d65732028747970655f726566732f756e6b6e6f776e5f6e616d65645f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a3136343a207479706520697320756e6b6e6f776e2c20707269766174652c206e6f7420696d706f727465642c206f7220616d626967756f75733b20696d706f72742074686520646566696e696e67206d6f64756c6520616e64207175616c69667920636f6c6c6964696e672074797065206e616d65732028747970655f726566732f756e6b6e6f776e5f6e616d65645f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a35363a206f70657261746f7220726571756972657320636f6d70617469626c65206e756d65726963206f706572616e642074797065733b207573652074657874282e2e2e2920666f72206578706c69636974207465787420636f6e737472756374696f6e202862696e6172792f6e756d657269635f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e0a","stdout_utf8":"ACCEPTANCE_DETAIL type_refs unknown_named_type 1 7 4\nACCEPTANCE_ERROR type_refs 1 1\nACCEPTANCE_DETAIL type_refs unknown_named_type 3 40 10\nACCEPTANCE_DETAIL type_refs unknown_named_type 3 156 10\nACCEPTANCE_DETAIL type_refs unknown_named_type 3 190 10\nACCEPTANCE_ERROR type_refs 3 3\nACCEPTANCE_DETAIL binary numeric_type 3 82 20\nACCEPTANCE_ERROR binary 3 1\nSEMANTIC_ERROR 5\nOpenC Windows artifact: FAIL (cached-exe)\n","stderr_utf8":"error[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/b.p:1:8: type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names (type_refs/unknown_named_type)\n  | export Pair make_pair(i32 x) { return Pair{ x = x, y = x + 1 }; }\n  |        ^~~~\nerror[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:14: type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names (type_refs/unknown_named_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |              ^~~~~~~~~~\nerror[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:130: type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names (type_refs/unknown_named_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                                                                                                  ^~~~~~~~~~\nerror[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:164: type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names (type_refs/unknown_named_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                                                                                                                                    ^~~~~~~~~~\nerror[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:56: operator requires compatible numeric operand types; use text(...) for explicit text construction (binary/numeric_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                        ^~~~~~~~~~~~~~~~~~~~\n"}},{"build":"rejected-type-rename-cached","passed":true,"accepted":false,"image_published":false,"sha256":"","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "FAIL",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": true, "object_enabled": true},
+  "module_selection": {"sources_lowered": 0, "sources_validation_only": 0},
+  "frontend_cache": {"predeclare_hits": 0, "resolution_hits": 0, "publish_failures": 0, "prepare_parallel": false,"identity_parallel":false},
+  "object_cache": {"hits": 0, "misses": 4, "publish_failures": 0, "prepare_parallel": false, "publish_parallel": false, "validation_skipped": false, "flow_sources_skipped": 0, "acceptance_sources_skipped": 0},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4090692,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4090692,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 16,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 880,
+    "code_used_bytes": 83,
+    "relocation_reserved_records": 14,
+    "relocation_used_records": 3,
+    "constant_reserved_bytes": 257,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 2,
+    "instructions": 7,
+    "output_bytes": 0
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 3,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-type-rename-fresh.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-type-rename-fresh.json\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":1,"elapsed_ticks":262004,"ticks_per_second":10000000,"elapsed_ms":31,"sampled_peak_private_bytes":5005312,"peak_job_private_bytes":13336576,"peak_working_set_bytes":10788864,"stdout_hex":"414343455054414e43455f44455441494c20747970655f7265667320756e6b6e6f776e5f6e616d65645f747970652031203720340a414343455054414e43455f4552524f5220747970655f72656673203120310a414343455054414e43455f44455441494c20747970655f7265667320756e6b6e6f776e5f6e616d65645f7479706520332034302031300a414343455054414e43455f44455441494c20747970655f7265667320756e6b6e6f776e5f6e616d65645f747970652033203135362031300a414343455054414e43455f44455441494c20747970655f7265667320756e6b6e6f776e5f6e616d65645f747970652033203139302031300a414343455054414e43455f4552524f5220747970655f72656673203320330a414343455054414e43455f44455441494c2062696e617279206e756d657269635f7479706520332038322032300a414343455054414e43455f4552524f522062696e617279203320310a53454d414e5449435f4552524f5220350a4f70656e432057696e646f77732061727469666163743a204641494c2028657865290a","stderr_hex":"6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f622e703a313a383a207479706520697320756e6b6e6f776e2c20707269766174652c206e6f7420696d706f727465642c206f7220616d626967756f75733b20696d706f72742074686520646566696e696e67206d6f64756c6520616e64207175616c69667920636f6c6c6964696e672074797065206e616d65732028747970655f726566732f756e6b6e6f776e5f6e616d65645f74797065290a20207c206578706f72742050616972206d616b655f7061697228693332207829207b2072657475726e20506169727b2078203d20782c2079203d2078202b2031207d3b207d0a20207c20202020202020205e7e7e7e0a6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a31343a207479706520697320756e6b6e6f776e2c20707269766174652c206e6f7420696d706f727465642c206f7220616d626967756f75733b20696d706f72742074686520646566696e696e67206d6f64756c6520616e64207175616c69667920636f6c6c6964696e672074797065206e616d65732028747970655f726566732f756e6b6e6f776e5f6e616d65645f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c20202020202020202020202020205e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a3133303a207479706520697320756e6b6e6f776e2c20707269766174652c206e6f7420696d706f727465642c206f7220616d626967756f75733b20696d706f72742074686520646566696e696e67206d6f64756c6520616e64207175616c69667920636f6c6c6964696e672074797065206e616d65732028747970655f726566732f756e6b6e6f776e5f6e616d65645f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a3136343a207479706520697320756e6b6e6f776e2c20707269766174652c206e6f7420696d706f727465642c206f7220616d626967756f75733b20696d706f72742074686520646566696e696e67206d6f64756c6520616e64207175616c69667920636f6c6c6964696e672074797065206e616d65732028747970655f726566732f756e6b6e6f776e5f6e616d65645f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f642e703a323a35363a206f70657261746f7220726571756972657320636f6d70617469626c65206e756d65726963206f706572616e642074797065733b207573652074657874282e2e2e2920666f72206578706c69636974207465787420636f6e737472756374696f6e202862696e6172792f6e756d657269635f74797065290a20207c20693332206d61696e2829207b20616c7068612e506169722070203d20616c7068612e6d616b655f706169722833293b2072657475726e2063617374286933322c20702e7829202b20702e79202b20616c7068612e68656c706572283129202b20626574612e73706172652829202b2063617374286933322c2073697a655f6f6628616c7068612e506169722929202b2063617374286933322c20616c69676e5f6f6628616c7068612e5061697229293b207d0a20207c20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e0a","stdout_utf8":"ACCEPTANCE_DETAIL type_refs unknown_named_type 1 7 4\nACCEPTANCE_ERROR type_refs 1 1\nACCEPTANCE_DETAIL type_refs unknown_named_type 3 40 10\nACCEPTANCE_DETAIL type_refs unknown_named_type 3 156 10\nACCEPTANCE_DETAIL type_refs unknown_named_type 3 190 10\nACCEPTANCE_ERROR type_refs 3 3\nACCEPTANCE_DETAIL binary numeric_type 3 82 20\nACCEPTANCE_ERROR binary 3 1\nSEMANTIC_ERROR 5\nOpenC Windows artifact: FAIL (exe)\n","stderr_utf8":"error[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/b.p:1:8: type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names (type_refs/unknown_named_type)\n  | export Pair make_pair(i32 x) { return Pair{ x = x, y = x + 1 }; }\n  |        ^~~~\nerror[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:14: type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names (type_refs/unknown_named_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |              ^~~~~~~~~~\nerror[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:130: type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names (type_refs/unknown_named_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                                                                                                  ^~~~~~~~~~\nerror[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:164: type is unknown, private, not imported, or ambiguous; import the defining module and qualify colliding type names (type_refs/unknown_named_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                                                                                                                                    ^~~~~~~~~~\nerror[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/d.p:2:56: operator requires compatible numeric operand types; use text(...) for explicit text construction (binary/numeric_type)\n  | i32 main() { alpha.Pair p = alpha.make_pair(3); return cast(i32, p.x) + p.y + alpha.helper(1) + beta.spare() + cast(i32, size_of(alpha.Pair)) + cast(i32, align_of(alpha.Pair)); }\n  |                                                        ^~~~~~~~~~~~~~~~~~~~\n"}},{"build":"rejected-type-rename-fresh","passed":true,"accepted":false,"image_published":false,"sha256":"","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "FAIL",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 385,
+  "cache_modes": {"frontend_enabled": false, "object_enabled": false},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4085670,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4085670,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 0,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 880,
+    "code_used_bytes": 83,
+    "relocation_reserved_records": 14,
+    "relocation_used_records": 3,
+    "constant_reserved_bytes": 257,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 86,
+    "functions": 2,
+    "instructions": 7,
+    "output_bytes": 0
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 3,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"assertion":"retained benign provider/type/import rejection: exact cached/fresh diagnostics and exit, no executable publication, complete cache inventory unchanged; never executed","passed":true},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=cached-exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-import-use-cached.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-import-use-cached.json\" \"--cache-prefix=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/cache/objects\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":1,"elapsed_ticks":403467,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":10403840,"peak_job_private_bytes":13361152,"peak_working_set_bytes":21655552,"stdout_hex":"414343455054414e43455f44455441494c2066756e6374696f6e732072657475726e5f7479706520302034332032340a414343455054414e43455f4552524f522066756e6374696f6e73203020310a414343455054414e43455f44455441494c2063616c6c7320756e6b6e6f776e5f66756e6374696f6e20302035302031330a414343455054414e43455f4552524f522063616c6c73203020310a53454d414e5449435f4552524f5220320a4f70656e432057696e646f77732061727469666163743a204641494c20286361636865642d657865290a","stderr_hex":"6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f612e703a323a32383a2072657475726e2065787072657373696f6e20646f6573206e6f74206d61746368207468652066756e6374696f6e20726573756c7420747970653b20636865636b206e616d65732c20696d706f72747320616e6420636f6e76657273696f6e73202866756e6374696f6e732f72657475726e5f74797065290a20207c206578706f7274206933322068656c70657228693332207829207b2072657475726e206d697373696e672e76616c75652878293b207d0a20207c202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d4e414d452d554e4b4e4f574e2d3030315d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f612e703a323a33353a20756e6b6e6f776e2066756e6374696f6e3b20636865636b20697473207370656c6c696e672c20736f757263652d6c6f63616c20696d706f72747320616e64207468652061637469766520736372697074696e67207072656c7564653a20276d697373696e672e76616c756527202863616c6c732f756e6b6e6f776e5f66756e6374696f6e290a20207c206578706f7274206933322068656c70657228693332207829207b2072657475726e206d697373696e672e76616c75652878293b207d0a20207c20202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e7e0a","stdout_utf8":"ACCEPTANCE_DETAIL functions return_type 0 43 24\nACCEPTANCE_ERROR functions 0 1\nACCEPTANCE_DETAIL calls unknown_function 0 50 13\nACCEPTANCE_ERROR calls 0 1\nSEMANTIC_ERROR 2\nOpenC Windows artifact: FAIL (cached-exe)\n","stderr_utf8":"error[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/a.p:2:28: return expression does not match the function result type; check names, imports and conversions (functions/return_type)\n  | export i32 helper(i32 x) { return missing.value(x); }\n  |                            ^~~~~~~~~~~~~~~~~~~~~~~~\nerror[OPENC-NAME-UNKNOWN-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/a.p:2:35: unknown function; check its spelling, source-local imports and the active scripting prelude: 'missing.value' (calls/unknown_function)\n  | export i32 helper(i32 x) { return missing.value(x); }\n  |                                   ^~~~~~~~~~~~~\n"}},{"build":"rejected-import-use-cached","passed":true,"accepted":false,"image_published":false,"sha256":"","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "FAIL",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 412,
+  "cache_modes": {"frontend_enabled": true, "object_enabled": true},
+  "module_selection": {"sources_lowered": 0, "sources_validation_only": 0},
+  "frontend_cache": {"predeclare_hits": 0, "resolution_hits": 0, "publish_failures": 0, "prepare_parallel": false,"identity_parallel":false},
+  "object_cache": {"hits": 0, "misses": 4, "publish_failures": 0, "prepare_parallel": false, "publish_parallel": false, "validation_skipped": false, "flow_sources_skipped": 0, "acceptance_sources_skipped": 0},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 16,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4091184,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4091184,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 16,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 2800,
+    "code_used_bytes": 540,
+    "relocation_reserved_records": 44,
+    "relocation_used_records": 22,
+    "constant_reserved_bytes": 925,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 88,
+    "functions": 3,
+    "instructions": 29,
+    "output_bytes": 0
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 34,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" artifact --source-chunks=4 \"--kind=exe\" \"--project=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/edges.project.json\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-import-use-fresh.exe\" \"--timings=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/rejected-import-use-fresh.json\"","working_directory":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges","passed":true,"requested_private_limit_bytes":268435456,"preexecution_limit_policy_exact":true,"measurement":{"launched":true,"supervision_complete":true,"guarded_before_execution":true,"private_limit_bytes":268435456,"job_private_limit_bytes":268435456,"working_set_limit_bytes":67108864,"sample_interval_ms":5,"root_only_process_limit":false,"isolated":false,"launch_error":0,"private_limit_enforcement":"hard-inherited-process-before-resume","job_limit_enforcement":"hard-job-before-resume","timed_out":false,"memory_limit_exceeded":false,"output_limit_exceeded":false,"exit_code":1,"elapsed_ticks":356883,"ticks_per_second":10000000,"elapsed_ms":47,"sampled_peak_private_bytes":10530816,"peak_job_private_bytes":13479936,"peak_working_set_bytes":11190272,"stdout_hex":"414343455054414e43455f44455441494c2066756e6374696f6e732072657475726e5f7479706520302034332032340a414343455054414e43455f4552524f522066756e6374696f6e73203020310a414343455054414e43455f44455441494c2063616c6c7320756e6b6e6f776e5f66756e6374696f6e20302035302031330a414343455054414e43455f4552524f522063616c6c73203020310a53454d414e5449435f4552524f5220320a4f70656e432057696e646f77732061727469666163743a204641494c2028657865290a","stderr_hex":"6572726f725b4f50454e432d414343455054414e43455d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f612e703a323a32383a2072657475726e2065787072657373696f6e20646f6573206e6f74206d61746368207468652066756e6374696f6e20726573756c7420747970653b20636865636b206e616d65732c20696d706f72747320616e6420636f6e76657273696f6e73202866756e6374696f6e732f72657475726e5f74797065290a20207c206578706f7274206933322068656c70657228693332207829207b2072657475726e206d697373696e672e76616c75652878293b207d0a20207c202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e0a6572726f725b4f50454e432d4e414d452d554e4b4e4f574e2d3030315d20433a2f55736572732f77696e646f777331302f446f63756d656e74732f4f70656e432050726f6772616d6d696e67204c616e67756167652f4f70656e432d312e302f6275696c642d6f75747075742f7134382f7175616c696669636174696f6e2f746573745f6e61746976655f66726f6e74656e645f65646765732f746573745f6e61746976655f66726f6e74656e645f65646765732f612e703a323a33353a20756e6b6e6f776e2066756e6374696f6e3b20636865636b20697473207370656c6c696e672c20736f757263652d6c6f63616c20696d706f72747320616e64207468652061637469766520736372697074696e67207072656c7564653a20276d697373696e672e76616c756527202863616c6c732f756e6b6e6f776e5f66756e6374696f6e290a20207c206578706f7274206933322068656c70657228693332207829207b2072657475726e206d697373696e672e76616c75652878293b207d0a20207c20202020202020202020202020202020202020202020202020202020202020202020205e7e7e7e7e7e7e7e7e7e7e7e7e0a","stdout_utf8":"ACCEPTANCE_DETAIL functions return_type 0 43 24\nACCEPTANCE_ERROR functions 0 1\nACCEPTANCE_DETAIL calls unknown_function 0 50 13\nACCEPTANCE_ERROR calls 0 1\nSEMANTIC_ERROR 2\nOpenC Windows artifact: FAIL (exe)\n","stderr_utf8":"error[OPENC-ACCEPTANCE] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/a.p:2:28: return expression does not match the function result type; check names, imports and conversions (functions/return_type)\n  | export i32 helper(i32 x) { return missing.value(x); }\n  |                            ^~~~~~~~~~~~~~~~~~~~~~~~\nerror[OPENC-NAME-UNKNOWN-001] C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/test_native_frontend_edges/test_native_frontend_edges/a.p:2:35: unknown function; check its spelling, source-local imports and the active scripting prelude: 'missing.value' (calls/unknown_function)\n  | export i32 helper(i32 x) { return missing.value(x); }\n  |                                   ^~~~~~~~~~~~~\n"}},{"build":"rejected-import-use-fresh","passed":true,"accepted":false,"image_published":false,"sha256":"","timings":{
+  "schema": "openc.native_build_timings.v1",
+  "status": "FAIL",
+  "clock": "windows-monotonic-milliseconds",
+  "throughput_trace_schema": "openc.throughput_trace.v1",
+  "source_files": 4,
+  "source_bytes": 412,
+  "cache_modes": {"frontend_enabled": false, "object_enabled": false},
+  "parallel_source_chunks": 4,
+  "parallel_flow_workers": 0,
+  "flow_threads_launched": false,
+  "source_chunks_policy": "explicit_or_default",
+  "phase_accounting": "wall_elapsed_with_acceptance_in_lowering",
+  "phases_ms": {
+    "project_load": 0,
+    "declarations": 0,
+    "resolution": 0,
+    "validation": 0,
+    "lowering_and_c_emission": 0,
+    "tinycc": 0
+  },
+  "declaration_profile": {
+    "enabled": false,
+    "parse_retained_ms": 0,
+    "source_reread_ms": 0,
+    "predeclare_ms": 0,
+    "source_read_ms": 0,
+    "lex_ms": 0,
+    "parse_ms": 0,
+    "compact_ms": 0
+  },
+  "native_memory": {
+    "validation_initial_live_bytes": 4086135,
+    "diagnostic_reserved_bytes": 339968,
+    "diagnostic_committed_bytes": 4096,
+    "validation_peak_live_bytes": 4086135,
+    "validation_peak_source_record": 0,
+    "file_cache_hits": 0,
+    "file_cache_misses": 4,
+    "path_cache_hits": 0,
+    "path_cache_misses": 4
+  },
+  "validation_profile": {
+    "acceptance_time_basis": "summed_worker_elapsed",
+    "flow_group_time_basis": "wall_elapsed",
+    "flow_ms": 0,
+    "flow_groups_ms": {
+      "parse": 0,
+      "initialization": 0,
+      "status_out": 0,
+      "ownership": 0,
+      "borrows": 0,
+      "cleanup": 0,
+      "pointer_facts": 0,
+      "unsafe_function": 0,
+      "pointer_arithmetic": 0,
+      "scope_actions": 0,
+      "unsafe_calls": 0
+    },
+    "acceptance_ms": 0,
+    "acceptance_groups_ms": {
+      "external_mask": 0,
+      "types_fields_locals": 0,
+      "expressions": 0,
+      "expression_details": {
+        "assignments": 0
+      },
+      "functions_scopes_enums": 0,
+      "calls": 0,
+      "call_details": {
+        "overload_precheck": 0,
+        "slice_aliases": 0,
+        "call_rules": 0
+      },
+      "storage_imports_optional": 0,
+      "pointers": 0
+    },
+    "candidate_totals": {
+      "statement_candidates": 0,
+      "parent_candidates": 0,
+      "expression_positions": 0,
+      "syntax_candidates": 0,
+      "symbol_candidates": 0
+    },
+    "slowest_sources": [
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0},
+      {"source_record": 0, "milliseconds": 0}
+    ]
+  },
+  "type_query_profile": {
+    "enabled": false,
+    "validation_queries": 0,
+    "validation_cache_hits": 0,
+    "validation_uncached": 0,
+    "validation_distinct_uncached": 0,
+    "validation_repeated_uncached": 0,
+    "validation_failures": 0,
+    "validation_uncached_by_kind": {
+      "name": 0,
+      "literal": 0,
+      "unary": 0,
+      "binary": 0,
+      "assignment": 0,
+      "call": 0,
+      "other": 0
+    },
+    "assignment_queries": 0,
+    "assignment_cache_hits": 0,
+    "assignment_uncached": 0,
+    "assignment_distinct_uncached": 0,
+    "assignment_repeated_uncached": 0
+  },
+  "total_ms": 0,
+  "compiler_owned": {
+    "lex_parse_ms": 0,
+    "index_ms": 0,
+    "index_parts_ms": {
+      "nodes": 0,
+      "parents": 0,
+      "statements": 0,
+      "function_positions": 0
+    },
+    "ir_lower_ms": 0,
+    "c_emit_ms": 0
+  },
+  "native_parallel_profile": {
+    "launch_completed": true,
+    "workers_wall_ms": 0,
+    "merge_wall_ms": 0,
+    "chunk_walls_ms": [0, 0, 0, 0],
+    "critical_chunk": {
+      "first_source": 0,
+      "end_source_exclusive": 0,
+      "wall_ms": 0,
+      "lex_parse_ms": 0,
+      "index_ms": 0,
+      "acceptance_ms": 0,
+      "expression_ms": 0,
+      "assignment_ms": 0,
+      "calls_ms": 0,
+      "ir_lower_ms": 0,
+      "native_emit_ms": 0,
+      "type_queries": 0,
+      "type_cache_hits": 0,
+      "type_uncached": 0,
+      "type_failures": 0,
+      "assignment_type_queries": 0,
+      "assignment_type_cache_hits": 0,
+      "assignment_type_uncached": 0
+    }
+  },
+  "native_emission_capacity": {
+    "code_reserved_bytes": 2800,
+    "code_used_bytes": 540,
+    "relocation_reserved_records": 44,
+    "relocation_used_records": 22,
+    "constant_reserved_bytes": 925,
+    "constant_used_bytes": 0
+  },
+  "work": {
+    "syntax_nodes": 88,
+    "functions": 3,
+    "instructions": 29,
+    "output_bytes": 0
+  },
+  "candidate_totals": {
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 34,
+    "syntax_candidates": 35,
+    "symbol_candidates": 6
+  },
+  "slowest_function": {
+    "milliseconds": 0,
+    "source_record": 0,
+    "syntax_node": 0,
+    "symbol": 0,
+    "name_start": 0,
+    "name_length": 0,
+    "statement_candidates": 0,
+    "parent_candidates": 0,
+    "expression_positions": 0,
+    "syntax_candidates": 0,
+    "symbol_candidates": 0
+  },
+  "next_slowest_functions": [
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0},
+    {"milliseconds": 0, "source_record": 0, "syntax_node": 0, "symbol": 0, "name_start": 0, "name_length": 0}
+  ]
+}
+},{"assertion":"retained benign provider/type/import rejection: exact cached/fresh diagnostics and exit, no executable publication, complete cache inventory unchanged; never executed","passed":true},{"assertion":"all eight retained frontend edge scenarios completed","passed":true},{"assertion":"retained legacy authority bound as data only, never executed","path":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/compiler/selfhost/test_native_frontend_edges.py","sha256":"595497f53411cd7b127946b94ddb5cbb1eefd5132d7d281f349c670340e03274","passed":true},{"assertion":"complete compiler SHA-256 unchanged throughout native compiler/cache gate","passed":true}]}

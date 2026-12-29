@@ -1,0 +1,11 @@
+{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}

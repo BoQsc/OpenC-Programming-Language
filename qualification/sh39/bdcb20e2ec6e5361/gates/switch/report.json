@@ -1,0 +1,553 @@
+{"schema":"openc.sh39.semantic_gate.v1","gate":"switch","implementation_language":"OpenC","python_invoked":false,"execution":"native-and-typed-IR-VM","selection":"","reused_legacy_report":false,"overall_sh39_qualified":false,"compiler_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","compiler_bytes":12548608,"verifier_input_limit_bytes":33554432,"target_bytes":12582912,"revision_warning_bytes":20971520,"within_target":true,"revision_required":false,"golden":"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/tests/sh39/semantic-gates/switch/author.golden.json","golden_sha256":"5536390f87e4a47ae88b5a1235aa2848977336864f30b02e32bdc738f1190d6f","authority":"compiler/selfhost/verify_sh28_switch.py","authority_sha256":"66726d529cf338426cd9c0e876ee97938abf640317bd7dc2fce3c2873630adc0","expected_cases":12,"expected_observations":24,"admission":{"known_gate":true,"golden_schema":true,"golden_bound":true,"compiler_identity":true,"fresh_output":true,"sources_bound":true},"cases":[{"name":"first-case","assertion":"value","native_source_sha256":"230bcc903d432e7d2e69753d69be1617a25737f40bf4d6d1764968a8b9c7825d","native_render_sha256":"5e473f3fac1e49a5f32bb1bc72a02ac65b4d743b4b19db5ad0ff28c11ff40004","vm_source_sha256":"ecd865b267ffe51273035a321f666e8bdbb5075c4381eded09adfe256d182f12","vm_render_sha256":"feec562b7810f5b4a8da29378bc63e65d59920d05407071d9bfb9e8feb48e8ea","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-case/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-case/program.exe\" --no-cache","command_sha256":"5de43fbc8e96b93e9e1e455054d8a1ca94ae1eac72ceaecfbfaba58e5cc52a31","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":157,"peak_private_bytes":14118912,"peak_job_private_bytes":16654336,"peak_working_set_bytes":16138240,"stdout":"","stderr":"warning[OPENC-STMT-UNREACHABLE-001] source=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-case/main.p byte=129 length=10\u000a"},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-case/script.p\"","command_sha256":"af0e5b4ea866d1571bedce31bbc8a71d322a4f8802b786401cd891e3436b0cb1","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=11",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1312,"peak_private_bytes":26644480,"peak_job_private_bytes":26873856,"peak_working_set_bytes":20049920,"stdout":"RESULT=11","stderr":"\u000awarning[OPENC-STMT-UNREACHABLE-001]\u000aC:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-case/script.p:2:67: source=0 cell=true byte=129 length=10 line=2 column=67\u000a  | i32 main(){i32 n=1;switch n{case 1{return 11;}default{return 22;}}return 33;}\u000a  |                                                                   ^~~~~~~~~~\u000a"},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-case/program.exe\"","command_sha256":"5910b58e3367357ec744451af25827b28475cf1cf3a8d2e9df4cb7e9c30fdc77","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          11
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":11,"elapsed_ms":47,"peak_private_bytes":1449984,"peak_job_private_bytes":8126464,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"default-no-match","assertion":"value","native_source_sha256":"be5f9fd47f6ec3c73ff913959d6df8af372e2ffcb20448a3894fd5a53b956765","native_render_sha256":"0a3bcb985621bcab0cfdba8adf2114f4fbc8484211edbb8568a6e79aa975a88f","vm_source_sha256":"0bd7d06df5253d0fe1cc33600980a6363f44f05dcd85d9a5e66c7146651fd8ca","vm_render_sha256":"853cd0d820150c8b7051bb5f97c1408edd408d246182942562aa3a81d34c9e4e","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-no-match/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-no-match/program.exe\" --no-cache","command_sha256":"9e70786adbd9d6eeea7a62c24ae2f4e6044506bf98a3f15915eee9ab86132438","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":141,"peak_private_bytes":14331904,"peak_job_private_bytes":16674816,"peak_working_set_bytes":16158720,"stdout":"","stderr":"warning[OPENC-STMT-UNREACHABLE-001] source=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-no-match/main.p byte=129 length=10\u000a"},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-no-match/script.p\"","command_sha256":"19ea135f2e37e9f2719eede04a2039e7c2113bd993db341cc4f97f2be1910fa1","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=22",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1031,"peak_private_bytes":26931200,"peak_job_private_bytes":27119616,"peak_working_set_bytes":20004864,"stdout":"RESULT=22","stderr":"\u000awarning[OPENC-STMT-UNREACHABLE-001]\u000aC:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-no-match/script.p:2:67: source=0 cell=true byte=129 length=10 line=2 column=67\u000a  | i32 main(){i32 n=2;switch n{case 1{return 11;}default{return 22;}}return 33;}\u000a  |                                                                   ^~~~~~~~~~\u000a"},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-no-match/program.exe\"","command_sha256":"92435fd5a206ccf0689ba5efb1020554f985e5308538d3c15939f4927da8960a","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          22
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":22,"elapsed_ms":47,"peak_private_bytes":1445888,"peak_job_private_bytes":8105984,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"middle-default-match","assertion":"value","native_source_sha256":"9e6045595cd05d5f119b12671029218d3d7cecd6f7539dd6dafcf73bd8f0ed74","native_render_sha256":"950be61173356b432ad752d53bd16955d64ae17d3fb09af0422fd8191e0cf8da","vm_source_sha256":"fe3df9e6b4806dba7226df6532112ef0ca15a1a475b478941dd8ae5fcb53293b","vm_render_sha256":"8e65994c63b400ab54d5737359ccddeecf15618a7406e601dd2e7ba9b00a1cb5","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/middle-default-match/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/middle-default-match/program.exe\" --no-cache","command_sha256":"a8439b1f611ecec7398fb8b96cc43444388fc8bfa844342c7fe27b57f83109ac","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":156,"peak_private_bytes":15269888,"peak_job_private_bytes":16650240,"peak_working_set_bytes":16183296,"stdout":"","stderr":"warning[OPENC-STMT-UNREACHABLE-001] source=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/middle-default-match/main.p byte=147 length=10\u000a"},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/middle-default-match/script.p\"","command_sha256":"5b73d035c9064b597e69fa439cc5d12a72a287cfaad90c7af901b19cd014e474","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=33",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1203,"peak_private_bytes":26841088,"peak_job_private_bytes":26939392,"peak_working_set_bytes":20189184,"stdout":"RESULT=33","stderr":"\u000awarning[OPENC-STMT-UNREACHABLE-001]\u000aC:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/middle-default-match/script.p:2:85: source=0 cell=true byte=147 length=10 line=2 column=85\u000a  | i32 main(){i32 n=2;switch n{case 1{return 11;}default{return 22;}case 2{return 33;}}return 44;}\u000a  |                                                                                     ^~~~~~~~~~\u000a"},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/middle-default-match/program.exe\"","command_sha256":"db7614c0cf813660bbfc1f86d1752f78fe0abb239ea329c61e70aaa49054669a","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          33
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":33,"elapsed_ms":47,"peak_private_bytes":1441792,"peak_job_private_bytes":8122368,"peak_working_set_bytes":3497984,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"first-default-match","assertion":"value","native_source_sha256":"4953200b728f993bc5c9ef040b3fcfc983a96b6aea30a240ec6ad56b2db71bbc","native_render_sha256":"34f585e19314c9163b1e483d3a569abed9d175ce74a8119a800ec93406652227","vm_source_sha256":"1b1fd0b399d536729c7ade50212b0208f63af746d7e8bd9e1212f04703fd7394","vm_render_sha256":"81df9fdb5d98b6d02e9a3f7b41b54b6553c0a108b35f96a2ef277232ccd1f836","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-default-match/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-default-match/program.exe\" --no-cache","command_sha256":"6d53c70bc52b2bd9f994d7b6f4754277acad94331d9152fe9919bd816b840b70","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":125,"peak_private_bytes":15257600,"peak_job_private_bytes":16650240,"peak_working_set_bytes":16179200,"stdout":"","stderr":"warning[OPENC-STMT-UNREACHABLE-001] source=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-default-match/main.p byte=129 length=10\u000a"},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-default-match/script.p\"","command_sha256":"3f95f8ad1ca7ae1bafbc5163f6d1ff39a4e64b58c17c4c59ed77dc2a8cfb5072","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=33",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1031,"peak_private_bytes":26808320,"peak_job_private_bytes":26886144,"peak_working_set_bytes":20008960,"stdout":"RESULT=33","stderr":"\u000awarning[OPENC-STMT-UNREACHABLE-001]\u000aC:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-default-match/script.p:2:67: source=0 cell=true byte=129 length=10 line=2 column=67\u000a  | i32 main(){i32 n=2;switch n{default{return 22;}case 2{return 33;}}return 44;}\u000a  |                                                                   ^~~~~~~~~~\u000a"},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/first-default-match/program.exe\"","command_sha256":"b73d5f4a1bd431cf8a3f2f61894ab5546ef3f5296907b0eeb3463b6dcf409113","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          33
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":33,"elapsed_ms":47,"peak_private_bytes":1445888,"peak_job_private_bytes":8097792,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"last-case","assertion":"value","native_source_sha256":"547d463c7dfa62c12d81c94797d7607b5a8c3821bfb4f4f0927eccf0c745a3c5","native_render_sha256":"fb75f4bd34fd3fd60d5846784fc952a40d39eb822634ddb3edba6de6363dec9c","vm_source_sha256":"70172301f4a6a64947ad9fbf105d0b958f765984db1d454221edec5c8cbf228a","vm_render_sha256":"ab7bf8470d19861262de595eec4bb13a3fb144af77532cba34d5330615a502ef","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/last-case/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/last-case/program.exe\" --no-cache","command_sha256":"2310f70a4f216fd2fa310ec11153fbccd23ef61e8c8e6f4985e49a67c288e631","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":203,"peak_private_bytes":15417344,"peak_job_private_bytes":16687104,"peak_working_set_bytes":16134144,"stdout":"","stderr":"warning[OPENC-STMT-UNREACHABLE-001] source=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/last-case/main.p byte=147 length=10\u000a"},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/last-case/script.p\"","command_sha256":"9bd951d2cb10e302de4dc01c7b932c25efb681a8883e0aac0c272087adab3de1","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=33",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1172,"peak_private_bytes":26583040,"peak_job_private_bytes":26943488,"peak_working_set_bytes":20029440,"stdout":"RESULT=33","stderr":"\u000awarning[OPENC-STMT-UNREACHABLE-001]\u000aC:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/last-case/script.p:2:85: source=0 cell=true byte=147 length=10 line=2 column=85\u000a  | i32 main(){i32 n=3;switch n{case 1{return 11;}case 3{return 33;}default{return 22;}}return 44;}\u000a  |                                                                                     ^~~~~~~~~~\u000a"},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/last-case/program.exe\"","command_sha256":"0439908450808a641d3990213885588143ff4c64b6b666cbbd280c0ec8926f26","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          33
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":33,"elapsed_ms":47,"peak_private_bytes":1449984,"peak_job_private_bytes":8126464,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"no-match-no-default","assertion":"value","native_source_sha256":"27eff0d049459d231ac960aa23b4435f187c35c531c75510e39cb9ea4c4cea7a","native_render_sha256":"227385e687d12a5d2c5ff78d0ddd84692a0b8cb75b0f2168fa5c89923cf9fc0a","vm_source_sha256":"87f62a9fed0d9230c6bb509a896514ca97b3d51d1302d8546fc34ce472d509ab","vm_render_sha256":"7d69f6e113e686fe831ee3fce74cff8ec00d33feecb7389460be2818e0ff4396","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/no-match-no-default/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/no-match-no-default/program.exe\" --no-cache","command_sha256":"d2aa82e88f6f8378898a17a204752ef9c64b79439abbc044a2e6238c52da1e30","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":125,"peak_private_bytes":16576512,"peak_job_private_bytes":16642048,"peak_working_set_bytes":16175104,"stdout":"","stderr":""},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/no-match-no-default/script.p\"","command_sha256":"c7dd74e125c96142c9002744e5f85f2171037355c28c444a3370f336c3dc8a8e","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=44",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1000,"peak_private_bytes":26816512,"peak_job_private_bytes":26873856,"peak_working_set_bytes":20082688,"stdout":"RESULT=44","stderr":""},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/no-match-no-default/program.exe\"","command_sha256":"3391262c5b0b4458516eb83f6a3335444f5b5360c0f895342dc82a7d1530111c","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          44
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":44,"elapsed_ms":31,"peak_private_bytes":1445888,"peak_job_private_bytes":8114176,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"default-only","assertion":"value","native_source_sha256":"20314cb8b0e8e523c1a37ff2129edf33fd4ccb6a18c525f53b82aa64069b8f48","native_render_sha256":"202ffa42c783dfad4f7ec953b32e58eef03b8df0977301f2c65d1ab9e6122dd7","vm_source_sha256":"20d2eb3ee94be11d685188940c0c3f16405cb0e4e36e9a939fb4e7d70d395d5d","vm_render_sha256":"19ea4598f7553ce680dae8f2fb9bb7d69a3e7b94abdbc36b2f46dcbce0723b84","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-only/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-only/program.exe\" --no-cache","command_sha256":"11d8d1ad76dbd047ef954ec697167b02728bb4e448ddb7deb74e62c06f75c680","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":110,"peak_private_bytes":15417344,"peak_job_private_bytes":16678912,"peak_working_set_bytes":16121856,"stdout":"","stderr":"warning[OPENC-STMT-UNREACHABLE-001] source=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-only/main.p byte=103 length=10\u000a"},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-only/script.p\"","command_sha256":"971757720b99f47bd5c5895e2d4bbf71fe9f5b5084613344df3ed4b5d9afae94","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=22",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1047,"peak_private_bytes":26763264,"peak_job_private_bytes":27029504,"peak_working_set_bytes":20045824,"stdout":"RESULT=22","stderr":"\u000awarning[OPENC-STMT-UNREACHABLE-001]\u000aC:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-only/script.p:2:41: source=0 cell=true byte=103 length=10 line=2 column=41\u000a  | i32 main(){switch 3{default{return 22;}}return 44;}\u000a  |                                         ^~~~~~~~~~\u000a"},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/default-only/program.exe\"","command_sha256":"3a9240c62c6584601d0dbb2da6d64fa56e07df5f548f985f495e972e581e89ed","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          22
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":22,"elapsed_ms":32,"peak_private_bytes":1449984,"peak_job_private_bytes":8122368,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"subject-once","assertion":"value","native_source_sha256":"cfd4636fe0c53b2f713469cd3ab5839c5dd03fe777c2c693723ef6f4554442ea","native_render_sha256":"238157bab390bdbc7af73b429532beeb0441509301723c99034dd2399d74d203","vm_source_sha256":"e2340a17c21171b8050af08a9e252032c04f7042a308966cce72a89865a728c1","vm_render_sha256":"00a3c0dd4c431ede73e5ebad4461259af147770b1f9aed8b6857677195d67e33","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/subject-once/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/subject-once/program.exe\" --no-cache","command_sha256":"84ebd32c729cb0c64b7a8171f9680cc97a56755a459e61bdb30f1614f0902c60","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":110,"peak_private_bytes":14274560,"peak_job_private_bytes":16670720,"peak_working_set_bytes":16166912,"stdout":"","stderr":"warning[OPENC-STMT-UNREACHABLE-001] source=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/subject-once/main.p byte=129 length=10\u000a"},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/subject-once/script.p\"","command_sha256":"adbb20ee8061c8aa098615368a82279f50d2ffd518d315abf03ec9a47eb5c322","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=subject;33",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1000,"peak_private_bytes":26779648,"peak_job_private_bytes":26845184,"peak_working_set_bytes":20033536,"stdout":"RESULT=subject;33","stderr":"\u000awarning[OPENC-STMT-UNREACHABLE-001]\u000aC:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/subject-once/script.p:2:67: source=0 cell=true byte=129 length=10 line=2 column=67\u000a  | i32 main(){switch subject(){case 2{return 33;}default{return 22;}}return 44;}\u000a  |                                                                   ^~~~~~~~~~\u000a"},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/subject-once/program.exe\"","command_sha256":"34e3ffb05b3c208b53302613ca1dc452b65d9321e09a333a2f61ff307e2a9c1f","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          33
+        ],
+        "stdout_policy": "exact",
+        "stdout": "subject;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":33,"elapsed_ms":63,"peak_private_bytes":1523712,"peak_job_private_bytes":8093696,"peak_working_set_bytes":3584000,"stdout":"subject;","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"no-fallthrough","assertion":"value","native_source_sha256":"1f8a63b52149a242908829f289ae74638ef634968a43132c516daec336c05028","native_render_sha256":"befac05905425a95a4c450f766f0f7e3ac4a1335f0ddbac4c1392af883741919","vm_source_sha256":"67dacceb1aa96c06edab2545b2449ca9c7263ff8c62d390911a06b3338173ff8","vm_render_sha256":"dc1a6fc734413b67ebc1abbd99c5ce4a0d4a473011cd03235e81e816a1a1d6ac","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/no-fallthrough/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/no-fallthrough/program.exe\" --no-cache","command_sha256":"16cde31262ea612eaea0349bc4c7e4a847885bd90c6434bb887115fe10478347","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":172,"peak_private_bytes":15896576,"peak_job_private_bytes":16646144,"peak_working_set_bytes":16166912,"stdout":"","stderr":""},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/no-fallthrough/script.p\"","command_sha256":"9cc366f1bfba0600400ad51fae4611afc45166a5dd01c635ef89bacbb9bbf333","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=11",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1062,"peak_private_bytes":27164672,"peak_job_private_bytes":27230208,"peak_working_set_bytes":20033536,"stdout":"RESULT=11","stderr":""},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/no-fallthrough/program.exe\"","command_sha256":"7035df20dcf4bee0042398a8f02feca33acc35770fbf81211a4c09e933cd525d","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          11
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":11,"elapsed_ms":31,"peak_private_bytes":1449984,"peak_job_private_bytes":8077312,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"nested-break","assertion":"value","native_source_sha256":"74b3201d587149803d99eb58c2fb4cc11a4ec5d59a6a67b83f87f40c6f4249f5","native_render_sha256":"fa6fc8d379b31e51934413c043ac1059a34ceda81b4c223bfac6edf67202e63e","vm_source_sha256":"d62c75fa8de25bb30b8745c20e6a20f5bde02b2de2162cba9dedaa9e258c378a","vm_render_sha256":"6d816996584a3778c49447d1faf470bad2ecf8693c94f3cb27a2d4ba3c9c3630","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/nested-break/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/nested-break/program.exe\" --no-cache","command_sha256":"f9d750091be746adfb00652118730fe5a6cf1425a2c7d56237266d3a12b46995","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":109,"peak_private_bytes":14151680,"peak_job_private_bytes":16646144,"peak_working_set_bytes":16142336,"stdout":"","stderr":""},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/nested-break/script.p\"","command_sha256":"89e1318e1a8bbb5b43c1b50958160a90a01ee1fb63b0c112512ec2a3cecb5804","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=12",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":953,"peak_private_bytes":26771456,"peak_job_private_bytes":26927104,"peak_working_set_bytes":20066304,"stdout":"RESULT=12","stderr":""},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/nested-break/program.exe\"","command_sha256":"0c035fe8e22159e266e7ceeca709ddd807d2c67f4975acf763fef2e9d1e82525","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          12
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":12,"elapsed_ms":47,"peak_private_bytes":1470464,"peak_job_private_bytes":8122368,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"loop-continue","assertion":"value","native_source_sha256":"ae2e4fb8048f02573dfab3bfce7c2039a870b6af62b4f61ffc43a1264ec08cda","native_render_sha256":"08d32add1620f352455bd935ae5b0e1968c942101888713a87965460fb1b540b","vm_source_sha256":"ebf72bf1b24b4d3476701dd77c94ceba2ab9a964bf6f6b1d9afe513618085984","vm_render_sha256":"50da5ecdeed033c4e2d2acc2e8da703fb76ada501953ae6a929b4b299ad6f0cd","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/loop-continue/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/loop-continue/program.exe\" --no-cache","command_sha256":"30b40733528b5dac61c992fa313f90e782aa80325ad911ebfaffb8cc531ebfa3","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":125,"peak_private_bytes":11407360,"peak_job_private_bytes":16699392,"peak_working_set_bytes":16175104,"stdout":"","stderr":""},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/loop-continue/script.p\"","command_sha256":"5581b9c9c4344d6315be944f25e66f3d34483f382f4aeb0b9f673ae233015218","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=22",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1312,"peak_private_bytes":26873856,"peak_job_private_bytes":27013120,"peak_working_set_bytes":20070400,"stdout":"RESULT=22","stderr":""},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/loop-continue/program.exe\"","command_sha256":"d4592b2e52ef8527688dcc9f350994cd2365f7ce36935196367201dcbfaa62ca","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          22
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":22,"elapsed_ms":47,"peak_private_bytes":1449984,"peak_job_private_bytes":8097792,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"},{"name":"loop-break-vs-switch","assertion":"value","native_source_sha256":"bef61eedc8e141cd60e6117c829441f60cc7f812e649eb579d82e55929239c20","native_render_sha256":"d97aee3cb27f76a69c18df20a99b69eef0d982c4729192e0a119f446df570081","vm_source_sha256":"571a6cfb09c0ee715f38ea62d8dfc63a5be450af7d5ff8574d870cc29b4786be","vm_render_sha256":"4b13aaca41681349e15092f236b587c8d8d8e04e5cc85f464fb3f233004b8f2d","build":{"operation":"build","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" build \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/loop-break-vs-switch/main.p\" \"--output=C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/loop-break-vs-switch/program.exe\" --no-cache","command_sha256":"19099e3bfa3c8af8631fb47cc5994ef397f4c8031eed997db5f62c25acce9e2a","ready":true,"expected":{
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":156,"peak_private_bytes":15286272,"peak_job_private_bytes":16658432,"peak_working_set_bytes":16125952,"stdout":"","stderr":""},"status":"PASS"},"vm":{"operation":"vm","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/bootstrap/stage20/openc.exe\" script \"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/loop-break-vs-switch/script.p\"","command_sha256":"552a0befaa73100d58050ce1e411fbeb1c3dcdf1158362c34054d18ff41b3210","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=32",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":1437,"peak_private_bytes":26849280,"peak_job_private_bytes":27099136,"peak_working_set_bytes":20070400,"stdout":"RESULT=32","stderr":""},"status":"PASS"},"native":{"operation":"native","command":"\"C:/Users/windows10/Documents/OpenC Programming Language/OpenC-1.0/build-output/q48/qualification/switch/switch/loop-break-vs-switch/program.exe\"","command_sha256":"3079280166758af3db9f7c093d15ee07fb500e3568615616dd5b381a08a0487c","ready":true,"expected":{
+        "exit_policy": "one-of",
+        "exit_codes": [
+          32
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },"measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":32,"elapsed_ms":94,"peak_private_bytes":1441792,"peak_job_private_bytes":8110080,"peak_working_set_bytes":3502080,"stdout":"","stderr":""},"status":"PASS"},"source_unchanged":true,"status":"PASS"}],"cases_total":12,"cases_passed":12,"observations":24,"observations_completed":24,"partial":false,"source_bindings_sha256":"79aa227f847e6a3743da9f2573e8b991c17ddcebdd236f6fc19fcce9051f50c7","source_and_compiler_unchanged":true,"status":"PASS"}
