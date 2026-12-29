@@ -1,0 +1,84 @@
+{
+  "schema": "openc.sh39.library_fixture_inputs.v1",
+  "scope": "test-subject-data-not-tool-implementation",
+  "prefix": "import system.io;\nimport system.file;\nimport system.memory;\nimport system.process;\nimport system.text;\n",
+  "environment": "import system.io;\nimport system.file;\nimport system.memory;\nimport system.process;\nimport system.text;\ni32 main() {\ntext first; status found_first = process.environment(\"SH37_世界\", out first); if !found_first.ok { return 1; } io.println(first);\ntext second; status found_second = process.environment(\"SH37_Z\", out second); if !found_second.ok { return 2; } io.println(second);\ntext third; status found_third = process.environment(\"SH37_A\", out third); if !found_third.ok { return 3; } io.println(third);\nreturn 0;\n}\n",
+  "cases": [
+    {
+      "name": "process-path-scratch",
+      "body": "text cwd = process.current_directory(); text executable = process.executable_path(); text directory = process.executable_directory(); usize index = 0;\nwhile index < 512 { if process.current_directory() != cwd || process.executable_path() != executable || process.executable_directory() != directory { return 1; } index = index + 1; }\nio.println(\"paths-ok\");"
+    },
+    {
+      "name": "process-exit",
+      "body": "io.println(\"exit\"); process.exit(0);"
+    },
+    {
+      "name": "chunk-input",
+      "body": "Bytes buffer; status allocated = memory.allocate(16, out buffer); if !allocated.ok { return 1; } scope memory.bytes_destroy(buffer);\nusize count; status read = io.read_chunk(buffer, out count); if !read.ok { return 2; }\nstatus written = io.write_chunk(buffer, count, false); if !written.ok { return 3; }"
+    },
+    {
+      "name": "execution-environment",
+      "body": "text program; status located = process.environment(\"SH37_HELPER\", out program); if !located.ok { return 1; }\ntext[1] arguments = {\"\"};\ntext[3] variables = {\"SH37_Z=last\", \"SH37_世界=🙂\", \"sh37_a=first\"};\ni32 code; Bytes output; Bytes errors;\nstatus executed = process.execute(program, arguments[0..0], \"\", variables, 5000, 4096, out code, out output, out errors);\nif !executed.ok { io.print(executed.code); return 2; } scope memory.bytes_destroy(output); scope memory.bytes_destroy(errors);\nif code != 0 || errors.length != 0 { return 3; }\ntext value; status decoded = text.decode_utf8(output, out value); if !decoded.ok { return 4; } io.print(value);\ntext[2] duplicate = {\"Name=one\", \"nAME=two\"};\ni32 unavailable; Bytes absent_output; Bytes absent_errors;\nstatus rejected = process.execute(program, arguments, \"\", duplicate, 5000, 4096, out unavailable, out absent_output, out absent_errors);\nif rejected.ok { scope memory.bytes_destroy(absent_output); scope memory.bytes_destroy(absent_errors); return 6; }\nio.print(rejected.code); io.println(\"\");"
+    },
+    {
+      "name": "directory-invalid-path",
+      "body": "DirectoryEntry entry; status found = file.info(\"*.p\", out entry); io.print(found.code); io.println(\"\");\nDirectory directory; status opened = file.open_directory(\"\", out directory); if opened.ok { scope file.close_directory(directory); return 6; } io.print(opened.code); io.println(\"\");"
+    },
+    {
+      "name": "utf16-errors",
+      "body": "Bytes bytes; status allocated = memory.allocate(2, out bytes); if !allocated.ok { return 1; } scope memory.bytes_destroy(bytes);\nstatus first = memory.set_byte(bytes, 0, 0); status second = memory.set_byte(bytes, 1, 216); if !first.ok || !second.ok { return 2; }\ntext malformed; status rejected = text.decode_utf16(bytes, false, out malformed); io.print(rejected.code); io.println(\"\");\nbytes.length = 1; text odd; status odd_length = text.decode_utf16(bytes, false, out odd); io.print(odd_length.code); io.println(\"\");"
+    },
+    {
+      "name": "float-specials",
+      "body": "unsafe {\ntext nan; status nan_formatted = text.format_f64(reinterpret(f64, cast(u64, 9221120237041090560)), out nan); if !nan_formatted.ok { return 1; } io.println(nan);\ntext infinity; status infinity_formatted = text.format_f64(reinterpret(f64, cast(u64, 9218868437227405312)), out infinity); if !infinity_formatted.ok { return 2; } io.println(infinity);\ntext negative; status negative_formatted = text.format_f64(-reinterpret(f64, cast(u64, 9218868437227405312)), out negative); if !negative_formatted.ok { return 3; } io.println(negative);\n}"
+    },
+    {
+      "name": "integers",
+      "body": "u64 maximum; status unsigned_read = text.parse_u64(\"18446744073709551615\", out maximum);\nif !unsigned_read.ok { return 1; }\ntext unsigned_text; status unsigned_formatted = text.format_u64(maximum, out unsigned_text);\nif !unsigned_formatted.ok { return 2; } io.println(unsigned_text);\ni64 minimum; status signed_read = text.parse_i64(\"-9223372036854775808\", out minimum);\nif !signed_read.ok { return 3; }\ntext signed_text; status signed_formatted = text.format_i64(minimum, out signed_text);\nif !signed_formatted.ok { return 4; } io.println(signed_text);\nu64 overflow; status rejected = text.parse_u64(\"18446744073709551616\", out overflow); io.print(rejected.code); io.println(\"\");\ni64 underflow; status rejected_signed = text.parse_i64(\"-9223372036854775809\", out underflow); io.print(rejected_signed.code); io.println(\"\");\nu64 invalid; status rejected_syntax = text.parse_u64(\"12x\", out invalid); io.print(rejected_syntax.code); io.println(\"\");"
+    },
+    {
+      "name": "float-display",
+      "body": "io.print(1.25); io.println(\"\"); io.print(cast(f32, 1.25)); io.println(\"\");\ntext negative_zero; status formatted = text.format_f64(-0.0, out negative_zero);\nif !formatted.ok { return 1; } io.println(negative_zero);"
+    },
+    {
+      "name": "unicode-text",
+      "body": "io.println(text.trim(\"  世界🙂  \"));\nio.println(text.concat(\"世界\", \"🙂\"));\ntext part; status selected = text.slice(\"A🙂B\", 1, 2, out part); if !selected.ok { return 1; } io.println(part);\nusize offset; status found = text.find(\"A🙂B\", \"B\", 0, out offset); if !found.ok { return 2; } io.print(offset); io.println(\"\");\nusize absent; status missing = text.find(\"hello\", \"z\", 0, out absent); io.print(missing.code); io.println(\"\");\nBytes wide; status encoded = text.encode_utf16(\"A🙂世界\", true, out wide); if !encoded.ok { return 3; } scope memory.bytes_destroy(wide);\ntext decoded; status converted = text.decode_utf16(wide, true, out decoded); if !converted.ok { return 4; } io.println(decoded);"
+    },
+    {
+      "name": "bytes",
+      "body": "Bytes buffer; status allocated = memory.allocate(2, out buffer); if !allocated.ok { return 1; } scope memory.bytes_destroy(buffer);\nstatus stored = memory.set_byte(buffer, 1, 65); if !stored.ok { return 2; }\nu8 value; status read = memory.byte_at(buffer, 1, out value); if !read.ok { return 3; } io.print(value); io.println(\"\");\nstatus rejected = memory.set_byte(buffer, 2, 66); io.print(rejected.code); io.println(\"\");\nu8 unavailable; status missing = memory.byte_at(buffer, 2, out unavailable); io.print(missing.code); io.println(\"\");"
+    },
+    {
+      "name": "line-input",
+      "body": "io.print(\"prompt>\");\ntext first; status read_first = io.read_line(out first); if !read_first.ok { return 1; } io.println(first);\ntext second; status read_second = io.read_line(out second); if !read_second.ok { return 2; } io.println(second);\ntext third; status read_third = io.read_line(out third); if !read_third.ok { return 3; } io.println(third);\ntext end; status eof = io.read_line(out end); io.print(eof.code); io.println(\"\");"
+    },
+    {
+      "name": "invalid-input",
+      "body": "text line; status read = io.read_line(out line); io.print(read.code); io.println(\"\");"
+    },
+    {
+      "name": "empty-input",
+      "body": "text line; status read = io.read_line(out line); io.print(read.code); io.println(\"\");"
+    },
+    {
+      "name": "line-limit",
+      "body": "text line; status read = io.read_line(out line); io.print(read.code); io.println(\"\");"
+    },
+    {
+      "name": "environment",
+      "body": "text value; status found = process.environment(\"SH37_VALUE\", out value); if !found.ok { return 1; } io.println(value);\ntext absent; status missing = process.environment(\"SH37_MISSING_9779345\", out absent); io.print(missing.code); io.println(\"\");"
+    },
+    {
+      "name": "file-copy-atomic-path",
+      "body": "status written=file.write_text(\"copy-source.txt\",\"copy Україна 🙂\"); if !written.ok {return 1;}\nstatus copied=file.copy(\"copy-source.txt\",\"copy-target.txt\",false,4096); if !copied.ok {return 2;}\ntext first; status first_read=file.read_text(\"copy-target.txt\",out first); if !first_read.ok {return 3;} io.println(first);\nstatus no_replace=file.copy(\"copy-source.txt\",\"copy-target.txt\",false,4096); io.print(!no_replace.ok); io.print(\" \");\ntext preserved; status preserved_read=file.read_text(\"copy-target.txt\",out preserved); if !preserved_read.ok {return 4;} io.print(text.equal(preserved,\"copy Україна 🙂\")); io.println(\"\");\nstatus limited=file.copy(\"copy-source.txt\",\"copy-target.txt\",true,1); io.print(!limited.ok); io.print(\" \");\ntext bounded; status bounded_read=file.read_text(\"copy-target.txt\",out bounded); if !bounded_read.ok {return 5;} io.print(text.equal(bounded,\"copy Україна 🙂\")); io.println(\"\");\nstatus same=file.copy(\"copy-source.txt\",\"./copy-source.txt\",true,4096); io.print(!same.ok); io.print(\" \");\ntext unchanged; status unchanged_read=file.read_text(\"copy-source.txt\",out unchanged); if !unchanged_read.ok {return 6;} io.print(text.equal(unchanged,\"copy Україна 🙂\")); io.println(\"\");\nstatus changed=file.write_text(\"copy-source.txt\",\"replacement 世界🙂\"); if !changed.ok {return 7;}\nstatus replaced=file.copy(\"copy-source.txt\",\"copy-target.txt\",true,4096); if !replaced.ok {return 8;}\ntext last; status last_read=file.read_text(\"copy-target.txt\",out last); if !last_read.ok {return 9;} io.println(last);"
+    },
+    {
+      "name": "file-temporary-owned-roundtrip",
+      "body": "text selected=\"\";\n{\nfile.File owner; text candidate; status created=file.temporary(\".\",out owner,out candidate); if !created.ok {return 1;}\nscope file.close(owner); status written=file.write_all(owner,\"temporary 世界🙂\"); if !written.ok {return 2;}\nstatus flushed=file.flush(owner); if !flushed.ok {return 3;} selected=candidate;\n}\nstatus moved=file.rename(selected,\"temporary-result.txt\",false); if !moved.ok {return 4;}\ntext value; status loaded=file.read_text(\"temporary-result.txt\",out value); if !loaded.ok {return 5;} io.println(value);"
+    },
+    {
+      "name": "filesystem",
+      "body": "status created = file.create_directory(\"created 世界🙂\"); if !created.ok { return 1; }\nstatus written = file.write_text(\"created 世界🙂/first.txt\", \"payload 世界🙂\"); if !written.ok { return 2; }\nDirectoryEntry entry; status observed = file.info(\"created 世界🙂/first.txt\", out entry); if !observed.ok { return 3; } io.println(entry.name); io.print(entry.size); io.println(\"\");\nstatus moved = file.rename(\"created 世界🙂/first.txt\", \"created 世界🙂/second.txt\", false); if !moved.ok { return 4; }\nDirectory directory; status opened = file.open_directory(\"created 世界🙂\", out directory); if !opened.ok { return 5; }\nDirectoryEntry child; status next = file.next_entry(directory, out child); if !next.ok { file.close_directory(directory); return 6; } io.println(child.name);\nDirectoryEntry end; status finished = file.next_entry(directory, out end); io.print(finished.code); io.println(\"\"); file.close_directory(directory);\nstatus removed = file.remove(\"created 世界🙂/second.txt\"); if !removed.ok { return 7; }\nstatus directory_removed = file.remove(\"created 世界🙂\"); if !directory_removed.ok { return 8; }\nDirectoryEntry missing; status absent = file.info(\"created 世界🙂/second.txt\", out missing); if absent.ok { return 9; } io.println(\"missing rejected\");"
+    }
+  ]
+}

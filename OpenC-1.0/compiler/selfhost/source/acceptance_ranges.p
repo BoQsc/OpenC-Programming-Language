@@ -235,6 +235,20 @@ unsafe usize acceptance_validate_calls(ref IrContext context) {
                     errors = errors + 1;
                 }
             }
+            if target >= context.symbols.length &&
+                (acceptance_call_named(context, call, "process.exit") || acceptance_call_named(context, call, "system.process.exit")) &&
+                ir_resolve_name(context, read_record_field(context.syntax_data, call, 3)) >= context.symbols.length {
+                if argument_count != 1 { acceptance_report_node(context, "calls", "arity", call); errors = errors + 1; }
+                else {
+                    usize exit_value = ir_call_argument_node(context, call, 0);
+                    if exit_value >= context.syntax.length || read_record_field(context.syntax_data, exit_value, 0) == 51 ||
+                        !acceptance_can_initialize(context, exit_value, ir_node_type(context, exit_value, semantic_type_error()), semantic_builtin_type("i32", 0, 3)) {
+                        acceptance_report_node(context, "calls", "argument_type", call); errors = errors + 1;
+                    }
+                }
+                call_index = call_index + 1;
+                continue;
+            }
             if target < context.symbols.length && read_record_field(
                 context.detail_data, target, 0
             ) != context.module_index && !acceptance_symbol_exported(

@@ -17,7 +17,7 @@ unsafe X64Code x64_code_create_bounded(
         relocations = relocations,
         byte_limit = byte_limit,
         relocation_limit = relocation_limit,
-        ok = true
+        ok = true, frame_slot_limit = 0
     };
 }
 
@@ -240,18 +240,24 @@ unsafe void x64_emit_memory_modrm(
         code.ok = false;
         return;
     }
+    bool negative_frame = false; usize magnitude = 0;
+    if base_register == 4 && displacement >= 128 && displacement < code.frame_slot_limit {
+        base_register = 5; usize bias = x64_frame_slot_bias();
+        if displacement < bias { magnitude = bias - displacement; displacement = 4294967296 - magnitude; negative_frame = true; }
+        else { displacement = displacement - bias; }
+    }
     usize base = base_register & 7;
     usize mode = 0;
     if displacement == 0 && base != 5 {
         mode = 0;
-    } else if displacement <= 127 {
+    } else if displacement <= 127 || (negative_frame && magnitude <= 128) {
         mode = 1;
     } else {
         mode = 2;
     }
     x64_emit_u8(code, mode * 64 + (register_field & 7) * 8 + base);
     if base == 4 { x64_emit_u8(code, 36); }
-    if mode == 1 { x64_emit_u8(code, displacement); }
+    if mode == 1 { x64_emit_u8(code, displacement & 255); }
     if mode == 2 || (mode == 0 && base == 5) {
         x64_emit_u32(code, displacement);
     }
@@ -277,6 +283,8 @@ unsafe void x64_mov_r64_r64(
     usize destination,
     usize source
 ) {
+    if destination > 15 || source > 15 { code.ok = false; return; }
+    if destination == source { return; }
     x64_emit_rex(code, true, source, 0, destination);
     x64_emit_u8(code, 137);
     x64_emit_register_modrm(code, source, destination);
@@ -319,9 +327,22 @@ unsafe void x64_mov_r64_imm64(
         x64_emit_u32(code, cast(usize, value));
         return;
     }
+    if value >= ~cast(u64, 2147483647) {
+        x64_emit_rex(code, true, 0, 0, destination);
+        x64_emit_u8(code, 199);
+        x64_emit_register_modrm(code, 0, destination);
+        x64_emit_u32(code, cast(usize, value & cast(u64, 4294967295)));
+        return;
+    }
     x64_emit_rex(code, true, 0, 0, destination);
     x64_emit_u8(code, 184 + (destination & 7));
     x64_emit_u64(code, value);
+}
+
+unsafe void x64_zero_r64(ref X64Code code, usize destination) {
+    if destination > 15 { code.ok = false; return; }
+    if destination >= 8 { x64_emit_u8(code, 69); }
+    x64_emit_u8(code, 49); x64_emit_register_modrm(code, destination, destination);
 }
 
 unsafe void x64_mov_r64_symbol(
@@ -399,6 +420,67 @@ unsafe void x64_alu_r64_imm8(
     x64_emit_u8(code, 131);
     x64_emit_register_modrm(code, operation, destination);
     x64_emit_u8(code, immediate);
+}
+
+unsafe void x64_alu_r64_imm32(
+    ref X64Code code, usize operation, usize destination, usize immediate
+) {
+    if operation > 7 || destination > 15 || immediate > 2147483647 {
+        code.ok = false; return;
+    }
+    if immediate <= 127 {
+        x64_alu_r64_imm8(code, operation, destination, immediate); return;
+    }
+    x64_emit_rex(code, true, 0, 0, destination);
+    if destination == 0 { x64_emit_u8(code, 5 + operation * 8); }
+    else {
+        x64_emit_u8(code, 129);
+        x64_emit_register_modrm(code, operation, destination);
+    }
+    x64_emit_u32(code, immediate);
+}
+
+unsafe void x64_imul_r64_imm32(
+    ref X64Code code, usize destination, usize source, usize immediate
+) {
+    if destination > 15 || source > 15 || immediate > 2147483647 {
+        code.ok = false; return;
+    }
+    x64_emit_rex(code, true, destination, 0, source);
+    usize opcode = 105;
+    if immediate <= 127 { opcode = 107; }
+    x64_emit_u8(code, opcode);
+    x64_emit_register_modrm(code, destination, source);
+    if immediate <= 127 { x64_emit_u8(code, immediate); }
+    else { x64_emit_u32(code, immediate); }
+}
+
+unsafe void x64_extend_r64_r64(
+    ref X64Code code, usize bits, bool signed_value,
+    usize destination, usize source
+) {
+    if destination > 15 || source > 15 ||
+        (bits != 8 && bits != 16 && bits != 32) {
+        code.ok = false; return;
+    }
+    if bits == 32 && !signed_value {
+        x64_emit_rex(code, false, source, 0, destination);
+        x64_emit_u8(code, 137);
+        x64_emit_register_modrm(code, source, destination);
+        return;
+    }
+    if bits == 8 && !signed_value && destination < 8 &&
+        source >= 4 && source < 8 { x64_emit_u8(code, 64); }
+    x64_emit_rex(code, signed_value, destination, 0, source);
+    if bits == 32 { x64_emit_u8(code, 99); }
+    else {
+        x64_emit_u8(code, 15);
+        usize opcode = 182;
+        if signed_value { opcode = 190; }
+        if bits == 16 { opcode = opcode + 1; }
+        x64_emit_u8(code, opcode);
+    }
+    x64_emit_register_modrm(code, destination, source);
 }
 
 unsafe void x64_add_r64_imm8(
@@ -621,9 +703,11 @@ unsafe void x64_shift_r64_imm8(
         code.ok = false; return;
     }
     x64_emit_rex(code, true, 0, 0, destination);
-    x64_emit_u8(code, 193);
+    usize opcode = 193;
+    if immediate == 1 { opcode = 209; }
+    x64_emit_u8(code, opcode);
     x64_emit_register_modrm(code, operation, destination);
-    x64_emit_u8(code, immediate);
+    if immediate != 1 { x64_emit_u8(code, immediate); }
 }
 
 unsafe void x64_movq_r64_xmm(
@@ -703,3 +787,6 @@ unsafe void x64_put_hex(ref DBuffer output, ref DBuffer bytes) {
 unsafe void x64_copy_bytes(ref DBuffer output, ref DBuffer bytes) {
     d_put_raw(output, bytes.data, bytes.length);
 }
+
+
+usize x64_frame_slot_bias() { return 1664; }

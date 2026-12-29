@@ -1,0 +1,1 @@
+struct P { i32 x; } i32 main() { optional P p = P{ x = 7 }; optional P q = p; if q.present { return q.value.x - 7; } return 1; }

@@ -5,18 +5,38 @@ import system.path;
 import system.process;
 import system.text;
 
-unsafe void native_compiler_record_address(ref IrContext context,
+unsafe NativeCompilerConstant native_compiler_immediate(ref NativeFunction function, usize value) {
+    if function.constant_flags != null && value >= function.first_value && *(function.constant_flags + value - function.first_value) == cast(byte, 1) {
+        return NativeCompilerConstant{found = true, value = native_value_read(function, function.constant_values, value)};
+    }
+    return NativeCompilerConstant{found = false, value = 0};
+}
+
+unsafe usize native_compiler_memory_address(ref IrContext context, ref NativeFunction function, usize instruction) {
+    native_load(function, d_operand_value(context, instruction, 0), 11);
+    NativeCompilerConstant offset = native_compiler_immediate(function, d_operand_value(context, instruction, 1));
+    if offset.found && offset.value <= 2147483647 { return offset.value; }
+    native_load(function, d_operand_value(context, instruction, 1), 0);
+    x64_add_r64_r64(function.code, 11, 0); return 0;
+}
+
+unsafe usize native_compiler_record_address(ref IrContext context,
     ref NativeFunction function, usize instruction) {
     native_load(function, d_operand_value(context, instruction, 0), 11);
-    native_load(function, d_operand_value(context, instruction, 1), 0);
-    x64_mov_r64_imm64(function.code, 10, cast(u64, 40));
-    x64_emit_rex(function.code, true, 0, 0, 10);
-    x64_emit_u8(function.code, 15); x64_emit_u8(function.code, 175);
-    x64_emit_register_modrm(function.code, 0, 10);
-    x64_add_r64_r64(function.code, 11, 0);
+    NativeCompilerConstant record = native_compiler_immediate(function, d_operand_value(context, instruction, 1));
+    usize displacement = 0;
+    if record.found && record.value <= 53687091 { displacement = record.value * 40; }
+    else {
+        native_load(function, d_operand_value(context, instruction, 1), 0);
+        x64_imul_r64_imm32(function.code, 0, 0, 40); x64_add_r64_r64(function.code, 11, 0);
+    }
+    NativeCompilerConstant field = native_compiler_immediate(function, d_operand_value(context, instruction, 2));
+    if field.found && field.value <= (2147483647 - displacement) / 8 { return displacement + field.value * 8; }
+    if displacement != 0 { x64_alu_r64_imm32(function.code, 0, 11, displacement); }
     native_load(function, d_operand_value(context, instruction, 2), 0);
     x64_shift_r64_imm8(function.code, 4, 0, 3);
     x64_add_r64_r64(function.code, 11, 0);
+    return 0;
 }
 
 unsafe void native_compiler_text_match(ref IrContext context,
@@ -30,15 +50,20 @@ unsafe void native_compiler_text_match(ref IrContext context,
     native_load(function, expected, 11);
     x64_mov_r64_memory(function.code, 9, 4,
         native_slot(function, expected) + 8);
-    usize bad_length = 0;
     if exact_length {
-        native_load(function, d_operand_value(context, instruction, 2), 0);
-        x64_cmp_r64_r64(function.code, 0, 9);
-        bad_length = native_skip(function.code, 5);
-    }
+        native_load(function, d_operand_value(context, instruction, 2), 2);
+    } else { x64_mov_r64_r64(function.code, 2, 9); }
     native_load(function, d_operand_value(context, instruction, 1), 0);
     x64_mov_r64_memory(function.code, 8, 4,
         native_slot(function, source) + 8);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 11));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+    native_store(function, result, 0);
+}
+
+unsafe void native_compiler_text_match_inline(ref NativeFunction function) {
+    x64_cmp_r64_r64(function.code, 2, 9);
+    usize bad_length = native_skip(function.code, 5);
     x64_cmp_r64_r64(function.code, 0, 8);
     usize bad_start = native_skip(function.code, 7);
     x64_binary_r64_r64(function.code, 41, 8, 0);
@@ -82,12 +107,11 @@ unsafe void native_compiler_text_match(ref IrContext context,
     native_skip_end(function.code, equal);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 1));
     usize completed = native_jump(function.code);
-    if exact_length { native_skip_end(function.code, bad_length); }
+    native_skip_end(function.code, bad_length);
     native_skip_end(function.code, bad_start);
     native_skip_end(function.code, bad_count);
     native_skip_end(function.code, bad_word);
     native_skip_end(function.code, bad_byte);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
     native_skip_end(function.code, completed);
-    native_store(function, result, 0);
 }

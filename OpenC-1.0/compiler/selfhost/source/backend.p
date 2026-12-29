@@ -127,6 +127,8 @@ struct BuildTimings {
     usize total_syntax_candidates;
     usize total_symbol_candidates;
     usize validation_initial_live_bytes;
+    usize diagnostic_reserved_bytes;
+    usize diagnostic_committed_bytes;
     usize validation_peak_live_bytes;
     usize validation_peak_source_record;
     usize validation_file_cache_hits;
@@ -188,6 +190,7 @@ struct BuildTimings {
     usize validation_expression_positions;
     usize validation_syntax_candidates;
     usize validation_symbol_candidates;
+    usize native_stream_limit;
 }
 
 BuildTimings build_timings_empty() {
@@ -313,6 +316,8 @@ BuildTimings build_timings_empty() {
         total_syntax_candidates = 0,
         total_symbol_candidates = 0,
         validation_initial_live_bytes = 0,
+        diagnostic_reserved_bytes = 0,
+        diagnostic_committed_bytes = 0,
         validation_peak_live_bytes = 0,
         validation_peak_source_record = 0,
         validation_file_cache_hits = 0,
@@ -373,7 +378,8 @@ BuildTimings build_timings_empty() {
         validation_parent_candidates = 0,
         validation_expression_positions = 0,
         validation_syntax_candidates = 0,
-        validation_symbol_candidates = 0
+        validation_symbol_candidates = 0,
+        native_stream_limit = 0
     };
 }
 

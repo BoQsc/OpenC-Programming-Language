@@ -32,7 +32,7 @@ copy the entire document per keystroke; native EDIT manages its own text storage
 The native EDIT control manages editing and scrolling. Fonts/colors are Windows defaults.
 
 The canonical host is `docs/sh29_examples/gui-foundations/host.p.in`; the lesson
-configuration is `catalog.json` beside it. `scripts/generate_gui_foundations.py`
+configuration is `catalog.json` beside it. `openc tool reference --phase=foundations`
 generates this self-contained source and README. Edit the canonical inputs, not
 generated copies. Generation is not execution evidence. The verifier records the
 exact compiler/source hashes, behavior, CPU time, memory and USER/GDI counts.

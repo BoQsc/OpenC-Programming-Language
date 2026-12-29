@@ -1,0 +1,3 @@
+import system.io;
+unsafe void observe(ptr i32 p){io.print(*p);} unsafe i32 main(){unsafe {i32 value=9; ptr i32 p=&value; scope observe(p); value>>=32; io.print("BAD");}return 0;}
+

@@ -1,10 +1,14 @@
 # `system.path`
 
-Provides lexical path operations without reading the filesystem.
+Provides lexical path operations and an explicit Windows native-path adapter.
+
+SH-39 adds checked `parts` and `PathParts` (`directory`, `filename`, `stem`,
+`extension`). See the [foundation contracts and native test
+evidence](../../docs/sh39/filesystem.md#generator-text-and-path-primitives).
 
 [OpenC source](source/path.p) · [Library index](../README.md) · [Full reference](../../docs/REFERENCE.md) · [Capabilities](../../docs/CAPABILITIES.md) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
 
-## Public functions (3)
+## Public functions (5)
 
 Signatures below are the current source `export` declarations. Import with
 `import system.path;` and call through `path.…`.
@@ -14,8 +18,27 @@ Signatures below are the current source `export` declarations. Import with
 | `export status join(text left, text right, out memory.Bytes bytes)` | Join path components into a new owned UTF-8 byte buffer. |
 | `export bool is_absolute(text value)` | Test lexical rooted/absolute syntax for the target. |
 | `export text normalize(text value)` | Normalize Windows path components lexically; return text. |
+| `export status native(text value, out memory.Bytes result)` | Resolve supported Windows paths into owned, NUL-terminated extended UTF-16 for filesystem APIs. |
+| `export status parts(text value, out PathParts result)` | Split a checked lexical path into directory, filename, stem and extension. |
 
 ## Contracts and boundaries
+
+`native` is the Windows filesystem adapter, not a general string encoder or a
+command-line converter. Absolute drive and UNC paths, explicit extended drive
+and UNC paths, ordinary current-directory-relative paths and current-drive-rooted
+paths are supported. It normalizes dot components before adding `\\?\` or
+`\\?\UNC\`, converts separators and encodes UTF-16. Empty input, embedded NUL,
+unsupported device namespaces, drive-relative `C:relative` syntax, invalid UTF-8
+and results exceeding 32,767 UTF-16 units including the terminator fail with
+nonzero status. Use an absolute drive path instead of drive-relative syntax.
+Check status before accessing the output and release it with
+`memory.bytes_destroy`. Relative resolution reads the process current directory;
+none of these operations proves existence, resolves links or changes Windows
+registry settings.
+
+`system.file` uses this adapter for long filesystem paths. Its normal short-path
+behavior remains unchanged. It does not apply extended-path syntax to executable
+arguments, window titles, environment variable names or other non-path strings.
 
 `join` returns a new owned `memory.Bytes` buffer, not `text`. Check its status
 and release the buffer with `memory.bytes_destroy`. An absolute right operand

@@ -121,7 +121,8 @@ unsafe void flow_validate_source(
     ptr byte parsed_source_cache,
     ptr byte error_data,
     ref PackedBuffer errors,
-    ref BuildTimings timings
+    ref BuildTimings timings,
+    usize persistent_entry_symbol
 ) {
     usize source_started = process.monotonic_milliseconds();
     text source;
@@ -425,7 +426,7 @@ unsafe void flow_validate_source(
                     project_source, project_root,
                     module_data, modules, source_data,
                     type_data, symbol_data, detail_data, symbols,
-                    syntax_data, syntax, module_index, source_record,
+                    token_data, tokens, syntax_data, syntax, module_index, source_record,
                     function_node, function_owner,
                     source_symbol_first, source_symbol_end,
                     source, error_data, errors
@@ -471,7 +472,7 @@ unsafe void flow_validate_source(
                         module_index, source_record, function_node,
                         function_owner, source_symbol_first, source_symbol_end,
                         ownership_relevant_data, source,
-                        error_data, errors
+                        error_data, errors, persistent_entry_symbol != 0 && function_owner == persistent_entry_symbol
                     );
                 }
                 timings.validation_flow_ownership_ms =

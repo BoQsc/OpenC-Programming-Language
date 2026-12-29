@@ -1,0 +1,1 @@
+import system.memory; unsafe i32 main() { ptr byte p = memory.alloc(268435457); memory.free(p); return 0; }

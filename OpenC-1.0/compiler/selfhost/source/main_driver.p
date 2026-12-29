@@ -299,6 +299,7 @@ unsafe i32 main() {
     usize arguments = process.argument_count();
     text primary_argument = "";
     if arguments != 0 { primary_argument = process.argument(0); }
+    if primary_argument == "tool" { return sh39_tool_command(); }
     if primary_argument == "docs" { return sh29_docs_command(); }
     if primary_argument == "--sh28-session-worker" { return sh28_session_worker_command(); }
     if primary_argument == "eval" { return sh28_eval_command(); }

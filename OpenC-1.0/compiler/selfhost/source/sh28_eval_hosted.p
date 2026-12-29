@@ -134,6 +134,17 @@ unsafe bool sh28_hosted_call(ref Sh28Session session, ref IrContext context,
     if name == "path.join" { sh28_set_text(session, destination, path.join(sh28_text(a), sh28_text(b))); return true; }
     if name == "path.directory" { sh28_set_text(session, destination, path.directory(sh28_text(a))); return true; }
     if name == "process.argument_count" { write_record_field(destination, 0, 0, process.argument_count() - session.argument_first); return true; }
+    if name == "process.exit" {
+        if count != 1 { sh28_error(session, "error[OPENC-CALL-ARITY]: process.exit requires one i32 exit code"); return false; }
+        if !session.stream_output { sh28_error(session, "error[SH37-MODE]: process.exit requires a native program or CLI session"); return false; }
+        if !session.output.ok || !session.error_output.ok || session.output.length > 1048576 - session.streamed_output_bytes || session.error_output.length > 1048576 - session.streamed_error_bytes { return false; }
+        io.print(d_buffer_text(session.output)); io.error(d_buffer_text(session.error_output));
+        usize kernel; status opened = sh28_platform_library_open("kernel32.dll", out kernel); if !opened.ok { sh28_error(session, "error[OPENC-PROCESS-EXIT]: operating-system process termination is unavailable"); return false; }
+        usize address; status resolved = sh28_platform_symbol(kernel, "ExitProcess", out address);
+        if !resolved.ok { sh28_platform_library_close(kernel); sh28_error(session, "error[OPENC-PROCESS-EXIT]: operating-system process termination is unavailable"); return false; }
+        usize[1] arguments = {sh28_word(a) & 4294967295}; sh28_platform_call(address, reinterpret(ptr byte, &arguments), 1); sh28_platform_library_close(kernel);
+        sh28_error(session, "error[OPENC-PROCESS-EXIT]: operating-system process termination returned unexpectedly"); return false;
+    }
     if name == "process.argument" {
         usize index = sh28_word(a); if index >= process.argument_count() - session.argument_first { return false; }
         sh28_set_text(session, destination, process.argument(session.argument_first + index)); return true;

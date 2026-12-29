@@ -1,0 +1,22 @@
+{
+  "schema": "openc.sh39.test_fixture_migration.v1",
+  "state": "AUTHORED_NOT_QUALIFIED",
+  "prior_sources": [
+    {
+      "path": "compiler/selfhost/source/sh39_content_gate_fixtures.p",
+      "sha256": "076bcc8f733ec6b0f52e1fa3314b9c2bba0002387a221706a6255cd60b606bad",
+      "bytes": 11679
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_windows_backend_gate_fixtures.p",
+      "sha256": "d861bf722b28edf8995834484c650c687ec03357c8f480de2abe44c5c27cf687",
+      "bytes": 6382
+    }
+  ],
+  "data": "tests/sh39/content-gates/cases.author.json",
+  "sha256": "98503edca00d87cc67106fff4fae0253d5bb92437ebc1bc681a23ced25c1d88b",
+  "test_subjects": 5,
+  "scope": "Compiled acceptance subjects exercise fresh-image resource embedding/cache behavior, pointer casts and Windows FFI. Parent-side orchestration, bounded execution, canonical byte/hash comparisons, assertions and reporting remain embedded native OpenC.",
+  "verifier_implementation_externalized": false,
+  "historical_certificates_modified": false
+}

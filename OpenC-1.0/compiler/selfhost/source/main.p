@@ -43,6 +43,8 @@ usize record_stride() {
 // native backend recognizes this compiler-private hook and reads its own live
 // payload counter, allowing validation to fail before process memory runs away.
 usize compiler_live_allocation_bytes() { return 0; }
+unsafe usize compiler_native_allocation_size(ptr byte allocation) { return 0; }
+unsafe bool compiler_native_commit_allocation_shrink(ptr byte allocation, usize capacity) { return false; }
 usize compiler_file_cache_hits() { return 0; }
 usize compiler_file_cache_misses() { return 0; }
 usize compiler_path_cache_hits() { return 0; }
@@ -222,12 +224,20 @@ unsafe void record_token(
     usize length
 ) {
     usize record = tokens.length;
-    write_record_field(data, record, 0, cast(usize, kind));
-    write_record_field(data, record, 1, start);
-    write_record_field(data, record, 2, length);
-    write_record_field(data, record, 3, 0);
-    write_record_field(data, record, 4, 0);
+    if data != null && record < tokens.capacity {
+        write_record_field(data, record, 0, cast(usize, kind));
+        write_record_field(data, record, 1, start);
+        write_record_field(data, record, 2, length);
+        write_record_field(data, record, 3, 0);
+        write_record_field(data, record, 4, 0);
+    }
     tokens.length = tokens.length + 1;
+}
+
+unsafe usize lexer_token_capacity(text source) {
+    PackedBuffer counted = PackedBuffer{length = 0, capacity = 0};
+    PackedBuffer diagnostics = PackedBuffer{length = 0, capacity = 0};
+    lex_source(source, null, counted, null, diagnostics); return counted.length;
 }
 
 unsafe void report_error(
@@ -238,10 +248,12 @@ unsafe void report_error(
     usize length
 ) {
     usize record = diagnostics.length;
-    write_record_field(data, record, 0, rule);
-    write_record_field(data, record, 1, start);
-    write_record_field(data, record, 2, length);
-    write_record_field(data, record, 3, 0);
-    write_record_field(data, record, 4, 0);
+    if data != null && record < diagnostics.capacity {
+        write_record_field(data, record, 0, rule);
+        write_record_field(data, record, 1, start);
+        write_record_field(data, record, 2, length);
+        write_record_field(data, record, 3, 0);
+        write_record_field(data, record, 4, 0);
+    }
     diagnostics.length = diagnostics.length + 1;
 }

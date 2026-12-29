@@ -1,0 +1,1 @@
+struct Inner { u8 tag; i32 value; } struct Outer { u8 first; Inner inner; u16 last; } i32 main() { Outer x = Outer{ first = 1, inner = Inner{ tag = 2, value = -3 }, last = 65535 }; Outer y = x; y.inner.value = 4; if x.inner.value != -3 || y.last != 65535 { return 1; } return y.inner.value - 4; }

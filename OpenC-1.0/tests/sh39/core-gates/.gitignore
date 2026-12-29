@@ -1,0 +1,14 @@
+.local-*
+observed-*/
+ports4-*/
+ports5-*/
+*-measurement.json
+*.guard.json
+*.exe
+*.exe.*
+inspect.stdout
+inspect.stderr
+handoff-private-check.json
+ports4-check.json
+ports5-grouped-check.json
+ports4-private-producer.project.json

@@ -87,6 +87,7 @@ unsafe i32 c_emit_project(
     bool semantic_cache_ready
 ) {
     usize selected_module = base.modules.length;
+    bool trace_memory = backend_memory_trace_enabled();
     module_cache.native_objects =
         artifact_options.kind == native_artifact_cached_executable();
     if !semantic_cache_ready &&
@@ -170,6 +171,11 @@ unsafe i32 c_emit_project(
         }
     }
     usize initial_output_capacity = output_capacity * 2 + 1048576;
+    timings.native_stream_limit = 0;
+    if timings.emission_mode == 2 {
+        timings.native_stream_limit = initial_output_capacity;
+        if initial_output_capacity > 1048576 { initial_output_capacity = 1048576; }
+    }
     if timings.emission_mode == 2 &&
         (artifact_options.source_chunks == 2 || artifact_options.source_chunks == 4) &&
         c_project_source_count(base) >= artifact_options.source_chunks { initial_output_capacity = 1; }
@@ -264,6 +270,7 @@ unsafe i32 c_emit_project(
     base.symbol_export_cache = ir_pointer_alias(symbol_export_cache);
     ir_initialize_symbol_indexes(base, parameter_last);
     memory.free(parameter_last);
+    if trace_memory { backend_memory_trace_checkpoint("lowering-indexes", base.symbols.length, base.types.length); }
     if validate_acceptance {
         usize global_started = process.monotonic_milliseconds();
         usize found = acceptance_validate_module_cycles(
@@ -435,8 +442,7 @@ unsafe i32 c_emit_project(
     d_put(output, "    return result;\n}\n");
     }
     if timings.validation_acceptance_errors != 0 {
-        io.print("SEMANTIC_ERROR ");
-        io.println(timings.validation_acceptance_errors);
+        if acceptance_private_records() { io.print("SEMANTIC_ERROR "); io.println(timings.validation_acceptance_errors); }
         memory.free(enum_item_value);
         memory.free(field_next);
         memory.free(aggregate_field_first);
@@ -470,7 +476,25 @@ unsafe i32 c_emit_project(
         return 1;
     }
     timings.output_bytes = output.length;
+    if trace_memory { backend_memory_trace_checkpoint("lowering-complete", output.length, output.capacity); }
+    if timings.emission_mode == 2 {
+        memory.free(function_local_range_end);
+        function_local_range_end = null;
+        base.function_local_range_end = null;
+        memory.free(function_local_range_first);
+        function_local_range_first = null;
+        base.function_local_range_first = null;
+        memory.free(function_bucket_next);
+        function_bucket_next = null;
+        base.function_bucket_next = null;
+        memory.free(function_bucket_heads);
+        function_bucket_heads = null;
+        base.function_bucket_heads = null;
+        base.function_bucket_capacity = 0;
+    }
+    if timings.emission_mode == 2 && timings.source_bytes >= 1048576 { backend_prepare_large_compilation_memory(); }
     status written = status{ code = 1 };
+    if trace_memory { backend_memory_trace_checkpoint("serialization-start", output.length, output.capacity); }
     if timings.emission_mode == 2 {
         if artifact_options.kind == native_artifact_cached_executable() &&
             module_cache.enabled {
@@ -520,9 +544,11 @@ unsafe i32 c_emit_project(
                 base, artifact_options.dll_name, output_source
             );
         } else {
-            written = native_write_image_options(
-                base, output, output_source, artifact_options
-            );
+            if artifact_options.kind == native_artifact_executable() && artifact_options.cache_prefix == "" && artifact_options.cache_write_event == 0 {
+                written = native_write_image_options_consuming(base, output, output_source, artifact_options);
+            } else {
+                written = native_write_image_options(base, output, output_source, artifact_options);
+            }
         }
     } else {
         written = file.write_text(output_source, d_buffer_text(output));
@@ -540,7 +566,7 @@ unsafe i32 c_emit_project(
     memory.free(function_bucket_next);
     memory.free(function_bucket_heads);
     if !written.ok {
-        io.println("OPENC-C-BACKEND-WRITE-FAILED");
+        if acceptance_private_records() { io.println("OPENC-C-BACKEND-WRITE-FAILED"); }
         return 1;
     }
     return 0;

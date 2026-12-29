@@ -1,0 +1,1 @@
+void assign(out i32 value) { value = 37; } i32 main() { i32 x; assign(out x); return x - 37; }

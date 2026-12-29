@@ -174,6 +174,15 @@ unsafe void native_process_current_directory(ref NativeFunction function,
 }
 
 unsafe void native_command_arguments(ref NativeFunction function) {
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 13));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+    x64_mov_r64_memory(function.code, 11, 0, 0);
+    x64_mov_memory_r64(function.code, 4, 496, 11);
+    x64_mov_r64_memory(function.code, 11, 0, 8);
+    x64_mov_memory_r64(function.code, 4, 504, 11);
+}
+
+unsafe void native_command_arguments_inline(ref NativeFunction function) {
     // .data+16 holds an immutable {argc, argv} snapshot for this image.
     // TLS uses +8, +24 is the image anchor, and heap counters start at +32.
     // Recognized executable winners publish one Shell32 reference at +112.
@@ -313,9 +322,18 @@ unsafe void native_process_argument(ref NativeFunction function, usize value,
 }
 
 unsafe void native_utf8_path(ref NativeFunction function, usize value) {
-    native_load(function, value, 0); x64_mov_memory_r64(function.code, 4, 480, 0);
-    x64_mov_r64_memory(function.code, 0, 4, native_slot(function, value) + 8);
-    x64_mov_memory_r64(function.code, 4, 488, 0);
+    native_load(function, value, 2); x64_mov_memory_r64(function.code, 4, 480, 2);
+    x64_mov_r64_memory(function.code, 8, 4, native_slot(function, value) + 8);
+    x64_mov_memory_r64(function.code, 4, 488, 8);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 16));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+    x64_mov_memory_r64(function.code, 4, 504, 0);
+    x64_mov_memory_r64(function.code, 4, 496, 2);
+}
+
+unsafe void native_utf8_path_inline(ref NativeFunction function) {
+    x64_mov_memory_r64(function.code, 4, 480, 2);
+    x64_mov_memory_r64(function.code, 4, 488, 8);
     x64_mov_r64_imm64(function.code, 1, cast(u64, 65001));
     x64_mov_r64_imm64(function.code, 2, cast(u64, 8));
     x64_mov_r64_memory(function.code, 8, 4, 480);
@@ -340,6 +358,8 @@ unsafe void native_utf8_path(ref NativeFunction function, usize value) {
     x64_mov_r64_memory(function.code, 10, 4, 496); x64_add_r64_r64(function.code, 10, 10);
     x64_add_r64_r64(function.code, 11, 10);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0)); x64_mov_memory_r64(function.code, 11, 0, 0);
+    x64_mov_r64_memory(function.code, 0, 4, 504);
+    x64_mov_r64_memory(function.code, 2, 4, 496);
 }
 
 

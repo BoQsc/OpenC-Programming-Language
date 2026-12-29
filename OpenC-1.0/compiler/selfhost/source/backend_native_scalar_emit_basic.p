@@ -8,13 +8,7 @@ unsafe bool backend_native_scalar_emit_basic(
 ) {
     if opcode == ir_op_nop() {
         if result != 0 && result_layout.size != 0 {
-            x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
-            usize zero_offset = 0;
-            while zero_offset < result_layout.size {
-                x64_mov_memory_r64(function.code, 4,
-                    native_slot(function, result) + zero_offset, 0);
-                zero_offset = zero_offset + 8;
-            }
+            native_zero_slot(function, result, result_layout.size);
         }
         return true;
     }
@@ -24,23 +18,8 @@ unsafe bool backend_native_scalar_emit_basic(
         return true;
     }
     if opcode == ir_op_const_text() {
-        usize literal_length = read_record_field(
-            context.instruction_detail, instruction, 2);
-        DBuffer literal = d_buffer_create(literal_length + 16);
-        d_put_instruction_text(context, literal, instruction);
-        usize start = function.constants.length;
-        if !native_decode_text(function.constants, d_buffer_text(literal)) {
-            function.code.ok = false;
-        }
-        d_buffer_destroy(literal);
-        usize length = function.constants.length - start;
-        d_put_byte(function.constants, 0);
-        x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 141);
-        x64_emit_u8(function.code, 5);
-        usize patch = function.code.bytes.length;
-        x64_emit_u32(function.code, 0);
-        x64_add_relocation(function.code, patch, x64_relocation_relative32(),
-            cast(usize, 2147483648) + start, 0, 4);
+        usize length = 0;
+        if !native_emit_literal_address(context, function, instruction, length) { function.code.ok = false; return true; }
         native_store(function, result, 0);
         x64_mov_r64_imm64(function.code, 0, cast(u64, length));
         x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 0);
@@ -82,6 +61,9 @@ unsafe bool backend_native_scalar_emit_basic(
                 value = parsed.value;
             }
         }
+        if function.constant_flags != null && *(function.constant_flags + result - function.first_value) != cast(byte, 0) {
+            native_value_write(function, function.constant_values, result, cast(usize, value)); return true;
+        }
         x64_mov_r64_imm64(function.code, 0, value);
         native_store(function, result, 0); return true;
     }
@@ -94,10 +76,14 @@ unsafe bool backend_native_scalar_emit_basic(
                 index = index + 1;
             }
             if function.indirect_return { index = index + 1; }
-            x64_mov_r64_memory(function.code, 0, 4, function.frame_size + 8 + index * 8);
             usize parameter_mode = read_record_field(
                 context.detail_data, parameter, 3
             );
+            if native_slot(function, result) == function.frame_size + 8 + index * 8 {
+                if parameter_mode == 1 && !c_type_is_reference(context, type_id) { native_value_write(function, function.address_values, result, 1); }
+                return true;
+            }
+            x64_mov_r64_memory(function.code, 0, 4, function.frame_size + 8 + index * 8);
             if parameter_mode == 1 &&
                 !c_type_is_reference(context, type_id) {
                 native_store(function, result, 0);
@@ -130,6 +116,15 @@ unsafe bool backend_native_scalar_emit_basic(
         usize copy_type = native_value_read(function, function.value_types, source);
         usize destination_type_for_copy = native_value_read(
             function, function.value_types, destination);
+        if opcode == ir_op_store() && d_operand_immediate_is(context, instruction, 0, "bind") {
+            native_load(function, source, 0); native_store(function, destination, 0); return true;
+        }
+        if opcode == ir_op_store() && copy_type == destination_type_for_copy &&
+            read_record_field(context.type_data, copy_type, 0) != 12 &&
+            !d_operand_immediate_is(context, instruction, 0, "deref") && !d_operand_immediate_is(context, instruction, 0, "bind") &&
+            (function.constant_flags == null || *(function.constant_flags + source - function.first_value) == cast(byte, 0)) &&
+            native_value_read(function, function.address_values, source) == 0 && native_value_read(function, function.address_values, destination) == 0 &&
+            native_slot(function, source) == native_slot(function, destination) { return true; }
         if opcode == ir_op_store() && read_record_field(context.type_data, copy_type, 0) == 10 &&
             read_record_field(context.type_data, destination_type_for_copy, 0) == 11 {
             usize origin = native_value_read(function, function.value_origins, source);

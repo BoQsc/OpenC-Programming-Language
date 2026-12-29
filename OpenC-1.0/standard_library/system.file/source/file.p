@@ -1,5 +1,6 @@
 import system.memory;
 import system.text;
+import system.path;
 
 export resource File {
     ptr byte handle;
@@ -22,12 +23,34 @@ external(c, "oc_file_read_bytes_raw") unsafe status runtime_read_bytes_raw(
     text path, out ptr byte data, out usize length
 );
 
+external(c, "WideCharToMultiByte") unsafe i32 filesystem_utf8(u32 page, u32 flags, ptr const byte input, i32 units, ptr byte output, i32 capacity, ptr byte replacement, ptr i32 replaced);
+
+status windows_path(text filename, out memory.Bytes encoded) {
+    if text.byte_length(filename) < 248 { return text.encode_utf16(filename, true, out encoded); }
+    return path.native(filename, out encoded);
+}
+
+status windows_name(text filename, out memory.Bytes encoded) {
+    memory.Bytes wide; status prepared = path.native(filename, out wide);
+    if !prepared.ok { return prepared; } scope memory.bytes_destroy(wide);
+    i32 count; unsafe { count = filesystem_utf8(65001, 128, wide.data, cast(i32, wide.length / 2 - 1), null, 0, null, null); }
+    if count <= 0 { return status{code = 3}; }
+    memory.Bytes narrow; status allocated = memory.allocate(cast(usize, count), out narrow); if !allocated.ok { return allocated; }
+    i32 written; unsafe { written = filesystem_utf8(65001, 128, wide.data, cast(i32, wide.length / 2 - 1), narrow.data, count, null, null); }
+    if written != count { memory.bytes_destroy(narrow); return status{code = 3}; }
+    encoded = narrow; return status{code = 0};
+}
+
 export status open_read(text path, out File file) {
-    return runtime_open_read(path, out file);
+    if text.byte_length(path) < 248 { return runtime_open_read(path, out file); }
+    memory.Bytes name; status prepared = windows_name(path, out name); if !prepared.ok { return prepared; }
+    scope memory.bytes_destroy(name); return runtime_open_read(text.from_utf8(name.data, name.length), out file);
 }
 
 export status open_write(text path, bool truncate, out File file) {
-    return runtime_open_write(path, truncate, out file);
+    if text.byte_length(path) < 248 { return runtime_open_write(path, truncate, out file); }
+    memory.Bytes name; status prepared = windows_name(path, out name); if !prepared.ok { return prepared; }
+    scope memory.bytes_destroy(name); return runtime_open_write(text.from_utf8(name.data, name.length), truncate, out file);
 }
 
 export status read_all(ref File file, out memory.Bytes bytes) {
@@ -75,11 +98,15 @@ export unsafe status write_bytes(
     ptr const byte data,
     usize length
 ) {
-    return runtime_write_bytes(path, data, length);
+    if text.byte_length(path) < 248 { return runtime_write_bytes(path, data, length); }
+    memory.Bytes name; status prepared = windows_name(path, out name); if !prepared.ok { return prepared; }
+    scope memory.bytes_destroy(name); return runtime_write_bytes(text.from_utf8(name.data, name.length), data, length);
 }
 
 export status read_bytes(text path, out memory.Bytes bytes) {
-    return runtime_read_bytes(path, out bytes);
+    if text.byte_length(path) < 248 { return runtime_read_bytes(path, out bytes); }
+    memory.Bytes name; status prepared = windows_name(path, out name); if !prepared.ok { return prepared; }
+    scope memory.bytes_destroy(name); return runtime_read_bytes(text.from_utf8(name.data, name.length), out bytes);
 }
 
 export unsafe status read_bytes_raw(
@@ -87,7 +114,9 @@ export unsafe status read_bytes_raw(
     out ptr byte data,
     out usize length
 ) {
-    return runtime_read_bytes_raw(path, out data, out length);
+    if text.byte_length(path) < 248 { return runtime_read_bytes_raw(path, out data, out length); }
+    memory.Bytes name; status prepared = windows_name(path, out name); if !prepared.ok { return prepared; }
+    scope memory.bytes_destroy(name); return runtime_read_bytes_raw(text.from_utf8(name.data, name.length), out data, out length);
 }
 
 export status flush(ref File file) {
@@ -137,7 +166,7 @@ status directory_path(text path, out memory.Bytes encoded) {
         if character == 0 || character == 42 || character == 63 { return status{code = 2}; }
         cursor = cursor + 1;
     }
-    return text.encode_utf16(path, true, out encoded);
+    return windows_path(path, out encoded);
 }
 
 export status open_directory(text path, out Directory result) {
@@ -145,7 +174,7 @@ export status open_directory(text path, out Directory result) {
     if !base_encoded.ok { return base_encoded; }
     scope memory.bytes_destroy(base);
     text pattern = text.concat(path, "/*");
-    memory.Bytes encoded; status converted = text.encode_utf16(pattern, true, out encoded);
+    memory.Bytes encoded; status converted = windows_path(pattern, out encoded);
     if !converted.ok { return converted; }
     scope memory.bytes_destroy(encoded);
     ptr byte data = directory_allocate(592, 8);
@@ -292,7 +321,7 @@ status transfer_acquire(text directory, text prefix, out usize handle, out text 
         text suffix; status formatted = text.format_u64(cast(u64, attempt), out suffix); if !formatted.ok { return formatted; }
         text candidate = text.concat(base, text.concat("-", text.concat(suffix, ".tmp")));
         if text.byte_length(candidate) > 16000 { return status{code = 2}; }
-        memory.Bytes wide; status converted = text.encode_utf16(candidate, true, out wide); if !converted.ok { return converted; }
+        memory.Bytes wide; status converted = windows_path(candidate, out wide); if !converted.ok { return converted; }
         usize opened; unsafe { opened = transfer_open(wide.data, 3221225472, 0, null, 1, 256, 0); }
         if opened == ~cast(usize, 0) {
             u32 error; unsafe { error = directory_error(); }
@@ -392,9 +421,9 @@ status transfer_stream(ptr byte state, usize byte_limit) {
 export status copy(text source, text destination, bool replace, usize byte_limit) {
     if !transfer_path_valid(source) || !transfer_path_valid(destination) { return status{code = 2}; }
     text parent; status selected_parent = transfer_parent(destination, out parent); if !selected_parent.ok { return selected_parent; }
-    memory.Bytes from; status source_encoded = text.encode_utf16(source, true, out from); if !source_encoded.ok { return source_encoded; }
+    memory.Bytes from; status source_encoded = windows_path(source, out from); if !source_encoded.ok { return source_encoded; }
     scope memory.bytes_destroy(from);
-    memory.Bytes to; status destination_encoded = text.encode_utf16(destination, true, out to); if !destination_encoded.ok { return destination_encoded; }
+    memory.Bytes to; status destination_encoded = windows_path(destination, out to); if !destination_encoded.ok { return destination_encoded; }
     scope memory.bytes_destroy(to);
     memory.Bytes state; status allocated = memory.allocate(24, out state); if !allocated.ok { return allocated; }
     scope memory.bytes_destroy(state); memory.clear(state); scope transfer_source_close(state.data);

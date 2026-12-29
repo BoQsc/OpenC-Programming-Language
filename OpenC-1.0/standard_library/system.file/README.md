@@ -2,6 +2,19 @@
 
 Owns file handles and provides whole-file text and binary operations.
 
+SH-39 adds bounded chunk read/write and seek, incremental UTF-8 `Lines`,
+recursive non-link-following `Walk`/glob, explicit-parent temporary directories,
+and guarded tree creation/removal. See the [foundation contracts and native
+test evidence](../../docs/sh39/filesystem.md); this is not SH-39 completion.
+
+The legacy [`source/file.p`](source/file.p) retains its original APIs and exact
+baseline bytes. The SH-39 APIs additionally require
+[`source/stream_fs.p`](source/stream_fs.p),
+[`source/tree_fs.p`](source/tree_fs.p), and
+[`source/walk_fs.p`](source/walk_fs.p) in the same `system.file` module.
+Explicit projects using those additions must list all four sources; the SDK
+project and embedded-resource registration are parent-owned integration work.
+
 [OpenC source](source/file.p) · [Library index](../README.md) · [Full reference](../../docs/REFERENCE.md) · [Capabilities](../../docs/CAPABILITIES.md) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
 
 ## Public resource

@@ -1,0 +1,1 @@
+import system.io; resource R { i32 id; } void finish(own R r) { if r.id == 7 { io.print("owned"); } } i32 main() { R r = R{ id = 7 }; scope finish(r); return 0; }

@@ -1,0 +1,1591 @@
+{
+  "schema": "openc.sh39.release_policy_tests.v1",
+  "scope": "release-policy-component-no-network-or-publication",
+  "case_count": 44,
+  "original_test_families": 19,
+  "rows": [
+    {
+      "name": "candidate-validation-does-not-publish",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": true
+    },
+    {
+      "name": "candidate-cannot-authorize-publish",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": true,
+      "expected": false
+    },
+    {
+      "name": "authorized-policy-validation-no-network",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "AUTHORIZED",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        },
+        "authorized_by": "OpenC project owner",
+        "authorized_utc": "2026-11-02T20:41:04Z",
+        "candidate_artifact": {
+          "id": 4,
+          "run_id": 42,
+          "attempt": 1,
+          "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_manifest_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": true,
+      "expected": true
+    },
+    {
+      "name": "old-tag-rejected",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.0",
+        "tag": "v1.0.0",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": false
+    },
+    {
+      "name": "post-certificate-code-change-rejected",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "OpenC-1.0/compiler/selfhost/source/ir.p\n",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": false
+    },
+    {
+      "name": "compiler-prose-change-allowed",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "OpenC-1.0/compiler/selfhost/README.md\n",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": true
+    },
+    {
+      "name": "audit-plan-pin-change-allowed",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "OpenC-1.0/tests/SH21_NATIVE_REPOSITORY_AUDIT_PLAN.tsv\n",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": true
+    },
+    {
+      "name": "declared-schema-extension-allowed",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "OpenC-1.0/schemas/RELEASE_RECORD.schema.json\n",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": true
+    },
+    {
+      "name": "unrelated-schema-change-rejected",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "OpenC-1.0/schemas/RELEASE_RECORD.schema.json\n",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "tampered"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": false
+    },
+    {
+      "name": "wrong-compiler-pin",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": false
+    },
+    {
+      "name": "wrong-corpus-pin",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": false
+    },
+    {
+      "name": "wrong-bootstrap-pin",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": false
+    },
+    {
+      "name": "bad-source-commit",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "CANDIDATE_RELEASE_READY",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "bad",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": false,
+      "expected": false
+    },
+    {
+      "name": "bad-approval-owner",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "AUTHORIZED",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        },
+        "authorized_by": "not owner",
+        "authorized_utc": "2026-11-02T20:41:04Z",
+        "candidate_artifact": {
+          "id": 4,
+          "run_id": 42,
+          "attempt": 1,
+          "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_manifest_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": true,
+      "expected": false
+    },
+    {
+      "name": "bad-approval-timestamp",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "AUTHORIZED",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        },
+        "authorized_by": "OpenC project owner",
+        "authorized_utc": "2026-11-02",
+        "candidate_artifact": {
+          "id": 4,
+          "run_id": 42,
+          "attempt": 1,
+          "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_manifest_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": true,
+      "expected": false
+    },
+    {
+      "name": "boolean-artifact-id-rejected",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "AUTHORIZED",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        },
+        "authorized_by": "OpenC project owner",
+        "authorized_utc": "2026-11-02T20:41:04Z",
+        "candidate_artifact": {
+          "id": true,
+          "run_id": 42,
+          "attempt": 1,
+          "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_manifest_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": true,
+      "expected": false
+    },
+    {
+      "name": "zero-artifact-attempt-rejected",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "AUTHORIZED",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        },
+        "authorized_by": "OpenC project owner",
+        "authorized_utc": "2026-11-02T20:41:04Z",
+        "candidate_artifact": {
+          "id": 4,
+          "run_id": 42,
+          "attempt": 0,
+          "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_manifest_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": true,
+      "expected": false
+    },
+    {
+      "name": "invalid-payload-digest-rejected",
+      "kind": "intent-v2",
+      "context": {
+        "version": "1.0.1",
+        "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "master_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "corpus_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "changes": "",
+        "prior_schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        },
+        "schema": {
+          "properties": {
+            "gates": {
+              "items": {
+                "properties": {
+                  "id": {
+                    "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                  }
+                }
+              }
+            }
+          },
+          "unrelated": "preserved"
+        }
+      },
+      "intent": {
+        "schema": "openc.github_release_intent.v2",
+        "version": "1.0.1",
+        "tag": "v1.0.1",
+        "status": "AUTHORIZED",
+        "release_scope": "windows_x86_64_hosted",
+        "expected_compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "qualification": ".github/release-evidence/v1.0.1/qualification.json",
+        "bootstrap": {
+          "path": ".github/bootstrap/openc-stage0.exe",
+          "sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087"
+        },
+        "authorized_by": "OpenC project owner",
+        "authorized_utc": "2026-11-02T20:41:04Z",
+        "candidate_artifact": {
+          "id": 4,
+          "run_id": 42,
+          "attempt": 1,
+          "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "payload_manifest_sha256": "bad"
+        }
+      },
+      "qualification": {
+        "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "compiler_source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "corpus_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "function_scale_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "file_scale_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "publish": true,
+      "expected": false
+    },
+    {
+      "name": "source-bridge-clean",
+      "kind": "source",
+      "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "changes": "",
+      "expected": true
+    },
+    {
+      "name": "source-bridge-functional-change",
+      "kind": "source",
+      "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "changes": "OpenC-1.0/compiler/selfhost/source/backend.p",
+      "expected": false
+    },
+    {
+      "name": "source-bridge-invalid-source",
+      "kind": "source",
+      "base": "bad",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "changes": "",
+      "expected": false
+    },
+    {
+      "name": "source-bridge-toolchain-pin-change",
+      "kind": "source",
+      "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "changes": ".github/production-toolchain-pins.json",
+      "expected": false
+    },
+    {
+      "name": "source-bridge-release-prose",
+      "kind": "source",
+      "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "changes": ".github/release-notes/v1.0.1.md",
+      "expected": true
+    },
+    {
+      "name": "published-tag-lookup",
+      "kind": "lookup",
+      "lookup": {
+        "id": 4,
+        "tag_name": "v1.0.1",
+        "draft": false
+      },
+      "listing": [],
+      "expected": true,
+      "id": 4
+    },
+    {
+      "name": "draft-fallback-after-404",
+      "kind": "lookup",
+      "lookup": null,
+      "listing": [
+        {
+          "id": 3,
+          "tag_name": "v1.0.0"
+        },
+        {
+          "id": 8,
+          "tag_name": "v1.0.1",
+          "draft": true
+        }
+      ],
+      "expected": true,
+      "id": 8
+    },
+    {
+      "name": "ambiguous-draft-rejected",
+      "kind": "lookup",
+      "lookup": null,
+      "listing": [
+        {
+          "id": 8,
+          "tag_name": "v1.0.1"
+        },
+        {
+          "id": 9,
+          "tag_name": "v1.0.1"
+        }
+      ],
+      "expected": false,
+      "id": 0
+    },
+    {
+      "name": "no-existing-release",
+      "kind": "lookup",
+      "lookup": null,
+      "listing": [
+        {
+          "id": 3,
+          "tag_name": "v1.0.0"
+        }
+      ],
+      "expected": true,
+      "id": 0
+    },
+    {
+      "name": "wrong-tag-response-rejected",
+      "kind": "lookup",
+      "lookup": {
+        "id": 4,
+        "tag_name": "v1.0.0"
+      },
+      "listing": [],
+      "expected": false,
+      "id": 0
+    },
+    {
+      "name": "boolean-release-id-rejected",
+      "kind": "lookup",
+      "lookup": {
+        "id": true,
+        "tag_name": "v1.0.1"
+      },
+      "listing": [],
+      "expected": false,
+      "id": 0
+    },
+    {
+      "name": "zero-release-id-rejected",
+      "kind": "lookup",
+      "lookup": {
+        "id": 0,
+        "tag_name": "v1.0.1"
+      },
+      "listing": [],
+      "expected": false,
+      "id": 0
+    },
+    {
+      "name": "schema-only-gate-extension",
+      "kind": "schema",
+      "previous": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9])$"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "preserved"
+      },
+      "current": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "preserved"
+      },
+      "expected": true
+    },
+    {
+      "name": "schema-unrelated-field-change",
+      "kind": "schema",
+      "previous": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9])$"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "preserved"
+      },
+      "current": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "tampered"
+      },
+      "expected": false
+    },
+    {
+      "name": "schema-wrong-baseline",
+      "kind": "schema",
+      "previous": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": ".*"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "preserved"
+      },
+      "current": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "preserved"
+      },
+      "expected": false
+    },
+    {
+      "name": "schema-extra-field",
+      "kind": "schema",
+      "previous": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9])$"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "preserved"
+      },
+      "current": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "preserved",
+        "extra": true
+      },
+      "expected": false
+    },
+    {
+      "name": "schema-object-order-insensitive",
+      "kind": "schema",
+      "previous": {
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9])$"
+                }
+              }
+            }
+          }
+        },
+        "unrelated": "preserved"
+      },
+      "current": {
+        "unrelated": "preserved",
+        "properties": {
+          "gates": {
+            "items": {
+              "properties": {
+                "id": {
+                  "pattern": "^G([1-9]|1[0-9]|2[0-9])$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "expected": true
+    },
+    {
+      "name": "gate-id-G1",
+      "kind": "gate-id",
+      "token": "G1",
+      "expected": true
+    },
+    {
+      "name": "gate-id-G19",
+      "kind": "gate-id",
+      "token": "G19",
+      "expected": true
+    },
+    {
+      "name": "gate-id-G29",
+      "kind": "gate-id",
+      "token": "G29",
+      "expected": true
+    },
+    {
+      "name": "gate-id-G0",
+      "kind": "gate-id",
+      "token": "G0",
+      "expected": false
+    },
+    {
+      "name": "gate-id-G30",
+      "kind": "gate-id",
+      "token": "G30",
+      "expected": false
+    },
+    {
+      "name": "gate-id-G01",
+      "kind": "gate-id",
+      "token": "G01",
+      "expected": false
+    },
+    {
+      "name": "gate-id-G-1",
+      "kind": "gate-id",
+      "token": "G-1",
+      "expected": false
+    },
+    {
+      "name": "gate-id-g1",
+      "kind": "gate-id",
+      "token": "g1",
+      "expected": false
+    },
+    {
+      "name": "gate-id-G1x",
+      "kind": "gate-id",
+      "token": "G1x",
+      "expected": false
+    }
+  ]
+}

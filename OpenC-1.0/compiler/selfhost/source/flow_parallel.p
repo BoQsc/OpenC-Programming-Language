@@ -39,13 +39,11 @@ struct FlowParallelState {
 unsafe FlowParallelChunk flow_parallel_chunk(
     usize first, usize end, usize error_capacity
 ) {
-    usize bytes = error_capacity * record_stride();
-    ptr byte private_errors = memory.alloc(bytes);
     BuildTimings initial_timings = build_timings_empty();
     return FlowParallelChunk{
         first = first,
         end = end,
-        error_data = ir_pointer_alias(private_errors),
+        error_data = null,
         errors = PackedBuffer{ length = 0, capacity = error_capacity },
         timings = initial_timings,
         result = -1
@@ -91,7 +89,7 @@ unsafe i32 flow_parallel_chunk_run(
             state.symbols, state.project_has_pointer_symbol,
             state.project_has_unsafe_function,
             state.parsed_source_cache,
-            chunk.error_data, chunk.errors, chunk.timings
+            chunk.error_data, chunk.errors, chunk.timings, 0
         );
         write_usize(
             state.validation_source_ms,
@@ -187,6 +185,7 @@ unsafe bool flow_parallel_append_chunk(
     ref BuildTimings timings, ref FlowParallelChunk chunk
 ) {
     if errors.length + chunk.errors.length > errors.capacity { return false; }
+    if chunk.errors.length != 0 && !diagnostic_buffer_require(error_data, errors.length + chunk.errors.length) { return false; }
     usize record = 0;
     while record < chunk.errors.length {
         usize field = 0;
@@ -278,10 +277,12 @@ unsafe bool flow_validate_project_parallel(
     state.symbols.length = symbols.length;
     state.symbols.capacity = symbols.capacity;
     i32 launch_result = 3;
-    if worker_count == 2 {
-        launch_result = flow_parallel_jobs_two(&state);
-    } else {
-        launch_result = flow_parallel_jobs(&state);
+    if !backend_flow_threads_disabled() {
+        if worker_count == 2 {
+            launch_result = flow_parallel_jobs_two(&state);
+        } else {
+            launch_result = flow_parallel_jobs(&state);
+        }
     }
     timings.flow_threads_launched = launch_result == 0;
     if state.chunk_one.result == -1 {
@@ -299,7 +300,17 @@ unsafe bool flow_validate_project_parallel(
     bool passed = (launch_result == 0 || launch_result == 3) &&
         state.chunk_one.result == 0 && state.chunk_two.result == 0 &&
         state.chunk_three.result == 0 && state.chunk_four.result == 0;
-    if passed {
+    bool needs_records = state.chunk_one.errors.length != 0 || state.chunk_two.errors.length != 0 ||
+        state.chunk_three.errors.length != 0 || state.chunk_four.errors.length != 0;
+    if passed && needs_records {
+        FlowParallelChunk replay = flow_parallel_empty_chunk(source_count);
+        replay.first = 0; replay.end = source_count;
+        replay.error_data = ir_pointer_alias(error_data);
+        replay.errors.length = errors.length; replay.errors.capacity = errors.capacity;
+        passed = flow_parallel_chunk_run(replay, state) == 0;
+        errors.length = replay.errors.length;
+        if passed { flow_parallel_merge_timings(timings, replay.timings); }
+    } else if passed {
         passed = flow_parallel_append_chunk(
             error_data, errors, timings, state.chunk_one
         ) && flow_parallel_append_chunk(

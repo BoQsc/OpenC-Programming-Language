@@ -1,15 +1,25 @@
 # OpenC canonical mainline status
 
-## Current development: SH-38
+## Current implementation: SH-39
 
-`1.4.0-dev.SH38` develops friendly typed scripting and automation on Windows
+SH-39 implements [self-contained OpenC automation](docs/sh39/PLAN.md).
+First-party workflow logic must run in OpenC without Python, PowerShell or
+batch implementations, with all required tools embedded in the single EXE.
+The size goal remains 12 MiB; 20 MiB triggers a revision warning and size
+architecture review rather than becoming the new goal. Qualification is
+pending; no SH-39 completion or publication is claimed.
+
+## Preceding milestone: SH-38
+
+`1.4.0-dev.SH38` implements friendly typed scripting and automation on Windows
 x64, not GUI polish. See the [complete qualification contract](docs/SH38_QUALIFICATION.md),
 [proposal](proposals/0002-friendly-scripting/proposal.md) and
 [seven maintained programs](docs/sh38/SCRIPTING.md#maintained-complete-programs).
-The implementation is integrated; a library or component pass is not its
-qualification certificate. Completion requires the recorded same-binary
-matrix, strict pinned bootstrap, native fixed point, independent live network
-load and complete executable under 12 MiB. No release or GUI-transition
+The full local SH-38 matrix passed all 73 gates on the 11,504,128-byte binary
+`96f9983e266ad16ef5ba70aac8de1b1c2785aa9f50c56bb90bd70912b4a2e5e7`.
+The verified sources were committed as `2c1f168`; its commit message records
+the source fingerprint and qualification-report digest. The pinned bootstrap
+passed twenty generations, with generations 2–20 byte-identical. No release or GUI-transition
 qualification follows from these changes. The retained SH-37 qualification is
 bound to its recorded source and binary, not inherited by this working tree.
 

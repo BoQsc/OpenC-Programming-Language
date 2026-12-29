@@ -1,0 +1,1 @@
+status fail() { return status{ code = 1, message = "native message" }; } i32 main() { status s = fail(); if s.message != "native message" { return 1; } return s.code - 1; }

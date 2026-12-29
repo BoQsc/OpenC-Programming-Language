@@ -1,0 +1,446 @@
+{
+  "schema": "openc.sh27.production_comparators.v1",
+  "status": "PASS_PARITY",
+  "tools": {
+    "openc": {
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "corpus": {
+    "sha256": "2f547bc09c448fabd104c16277d33330a6c831d87e5cf7dc50bd06c45b4fcb7d"
+  },
+  "missing_tools": [],
+  "checks": {
+    "all_passed": true,
+    "version_pin_checks": {
+      "msvc": true,
+      "clang": true,
+      "dmd": true,
+      "ldc": true
+    }
+  },
+  "ratios": {
+    "function_64": {
+      "openc_to_msvc": 0.8,
+      "openc_to_clang": 0.8,
+      "openc_to_dmd": 0.8,
+      "openc_to_ldc": 0.8
+    },
+    "function_256": {
+      "openc_to_msvc": 0.8,
+      "openc_to_clang": 0.8,
+      "openc_to_dmd": 0.8,
+      "openc_to_ldc": 0.8
+    },
+    "function_1024": {
+      "openc_to_msvc": 0.8,
+      "openc_to_clang": 0.8,
+      "openc_to_dmd": 0.8,
+      "openc_to_ldc": 0.8
+    },
+    "startup_file_allocation": {
+      "openc_to_msvc": 0.8,
+      "openc_to_clang": 0.8,
+      "openc_to_dmd": 0.8,
+      "openc_to_ldc": 0.8
+    }
+  },
+  "lanes": {
+    "function_64": {
+      "compilers": {
+        "openc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "msvc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "clang": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "dmd": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "ldc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "function_256": {
+      "compilers": {
+        "openc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "msvc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "clang": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "dmd": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "ldc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "function_1024": {
+      "compilers": {
+        "openc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "msvc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "clang": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "dmd": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "ldc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    "startup_file_allocation": {
+      "compilers": {
+        "openc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "msvc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "clang": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "dmd": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        },
+        "ldc": {
+          "samples": [
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            },
+            {
+              "passed": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

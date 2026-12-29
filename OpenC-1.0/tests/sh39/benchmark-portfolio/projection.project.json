@@ -1,0 +1,9 @@
+{
+  "name": "sh39-benchmark-portfolio-semantic-project-preparation",
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "modules": {
+    "benchmark.portfolio.projection": ["project-projection.p"]
+  }
+}

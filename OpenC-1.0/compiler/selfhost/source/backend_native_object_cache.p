@@ -163,6 +163,24 @@ unsafe bool native_object_cache_read_hit(
 
 // Native workers merge contiguous source ranges in source order. Index that
 // stream once instead of scanning every record twice for each partition.
+unsafe bool native_object_cache_finish_entry(ref ModuleCacheState cache,
+    ref DBuffer bundle, usize partition, usize object_start) {
+    usize slot = 16 + partition * 136;
+    if object_start > bundle.length || slot > bundle.length || bundle.length - slot < 136 ||
+        partition * 64 > cache.keys.length || cache.keys.length - partition * 64 < 64 { return false; }
+    DBuffer digest = d_buffer_create(65);
+    bool ok = digest.data != null;
+    if ok { module_cache_digest(bundle.data + object_start, bundle.length - object_start, digest); }
+    ok = ok && digest.ok && digest.length == 64;
+    if ok {
+        text.copy_utf8_unchecked(bundle.data + slot, text.from_utf8(cache.keys.data + partition * 64, 64));
+        text.copy_utf8_unchecked(bundle.data + slot + 64, d_buffer_text(digest));
+        pe32_patch_u32(bundle, slot + 128, object_start);
+        pe32_patch_u32(bundle, slot + 132, bundle.length - object_start);
+    }
+    d_buffer_destroy(digest); return ok && bundle.ok;
+}
+
 unsafe bool native_object_cache_index_fresh(
     ref IrContext context, ref DBuffer objects,
     usize partitions, ptr byte starts
@@ -212,6 +230,7 @@ struct NativeCachePublication {
     ptr byte encoded_owner;
     bool published;
     usize write_event;
+    usize bundle_event;
     status written;
 }
 
@@ -232,32 +251,34 @@ unsafe void native_object_cache_publish_pool(
     ref DBuffer encoded = *(reinterpret(ptr DBuffer, publication.encoded_owner));
     d_buffer_destroy(encoded);
     encoded = DBuffer{data = null, length = 0, capacity = 0, ok = true};
-    if publication.write_event != 0 { native_cache_signal_write_event(publication.write_event); }
+    if publication.bundle_event != 0 { native_cache_signal_write_event(publication.bundle_event); }
 }
 
 unsafe void native_object_cache_link_main(ref NativeCachePublication publication) {
     ref IrContext context = *(reinterpret(ptr IrContext, publication.context));
     ref DBuffer objects = *(reinterpret(ptr DBuffer, publication.objects));
     ref NativeArtifactOptions options = *(reinterpret(ptr NativeArtifactOptions, publication.options));
-    publication.written = native_write_image_options(
+    publication.written = native_write_image_options_consuming(
         context, objects, publication.output_path, options);
 }
 
 unsafe void native_object_cache_frontend_pool(
     ptr byte instance, ref NativeCachePublication publication, ptr byte work
 ) {
+    if publication.bundle_event != 0 { native_cache_wait_for_write(publication.bundle_event); }
     ref IrContext context = *(reinterpret(ptr IrContext, publication.context));
     ref NativeArtifactOptions options = *(reinterpret(ptr NativeArtifactOptions, publication.options));
-    if options.frontend_state == null { return; }
-    ref NativeFrontendState frontend = *(reinterpret(ptr NativeFrontendState, options.frontend_state));
-    PackedBuffer semantic_types = context.types;
-    if options.cache_type_count == 0 || options.cache_type_count > semantic_types.length { return; }
-    semantic_types.length = options.cache_type_count;
-    frontend.prepare_parallel = true;
+    if options.frontend_state != null && options.cache_type_count != 0 && options.cache_type_count <= context.types.length {
+        ref NativeFrontendState frontend = *(reinterpret(ptr NativeFrontendState, options.frontend_state));
+        PackedBuffer semantic_types = context.types;
+        semantic_types.length = options.cache_type_count;
+        frontend.prepare_parallel = true;
     // Only the frozen semantic prefix belongs in the frontend snapshot.
     // Linking may use derived closed types, never mutate that prefix.
-    native_frontend_prepare_publish(frontend, options.cache_prefix,
-        context.type_data, semantic_types, context.symbol_data, context.detail_data, context.symbols);
+        native_frontend_prepare_publish(frontend, options.cache_prefix,
+            context.type_data, semantic_types, context.symbol_data, context.detail_data, context.symbols);
+    }
+    if publication.write_event != 0 { native_cache_signal_write_event(publication.write_event); }
 }
 
 unsafe status native_object_cache_write_image(
@@ -330,8 +351,16 @@ unsafe status native_object_cache_write_image(
         d_buffer_destroy(merged);
         return status{code = 1};
     }
+    bool mixed = has_hits && has_misses;
+    ptr byte merged_starts = null;
+    if mixed { merged_starts = memory.alloc((partitions + 1) * size_of(usize)); }
+    scope memory.free(merged_starts);
+    if mixed && merged_starts == null {
+        options.cache_retry_required = true;
+        d_buffer_destroy(merged); return status{code = 1};
+    }
     DBuffer next = d_buffer_create(1);
-    if has_misses {
+    if has_misses && !mixed {
         d_buffer_destroy(next);
         next = d_buffer_create(bundle_bytes);
         if next.data == null {
@@ -349,46 +378,65 @@ unsafe status native_object_cache_write_image(
         usize first = source_count * partition / partitions;
         usize end = source_count * (partition + 1) / partitions;
         usize object_start = next.length;
+        if mixed { write_usize(merged_starts, partition * size_of(usize), merged.length); }
         if read_usize(cache.offsets, partition * size_of(usize)) != 0 {
             if ok {
                 usize length = read_usize(cache.stable_offsets, partition * size_of(usize));
                 usize offset = read_usize(cache.offsets, partition * size_of(usize)) - 1;
                 native_copy_range(merged, cache.saved, offset + 16, length - 16);
-                if has_misses { native_copy_range(next, cache.saved, offset, length); }
+                if has_misses && !mixed { native_copy_range(next, cache.saved, offset, length); }
                 ok = merged.ok;
             }
         } else {
             usize start = read_usize(starts, partition * size_of(usize));
             usize selected_bytes = read_usize(starts, (partition + 1) * size_of(usize)) - start;
-            pe32_put_u32(next, 1330529103); pe32_put_u32(next, 1);
-            pe32_put_u32(next, first); pe32_put_u32(next, end);
-            native_copy_range(next, objects, start, selected_bytes);
+            if !mixed {
+                pe32_put_u32(next, 1330529103); pe32_put_u32(next, 1);
+                pe32_put_u32(next, first); pe32_put_u32(next, end);
+                native_copy_range(next, objects, start, selected_bytes);
+            }
             if has_hits { native_copy_range(merged, objects, start, selected_bytes); }
             ok = next.ok && merged.ok;
         }
-        if ok && has_misses {
-            usize slot = 16 + partition * 136;
-            DBuffer digest = d_buffer_create(65);
-            ok = digest.data != null;
-            if ok { module_cache_digest(next.data + object_start, next.length - object_start, digest); }
-            ok = ok && digest.ok && digest.length == 64;
+        if ok && has_misses && !mixed {
+            ok = native_object_cache_finish_entry(cache, next, partition, object_start);
             if !ok { options.cache_retry_required = true; }
-            if ok {
-                text.copy_utf8_unchecked(next.data + slot,
-                    text.from_utf8(cache.keys.data + partition * 64, 64));
-                text.copy_utf8_unchecked(next.data + slot + 64, d_buffer_text(digest));
-                pe32_patch_u32(next, slot + 128, object_start);
-                pe32_patch_u32(next, slot + 132, next.length - object_start);
-            }
-            d_buffer_destroy(digest);
         }
         partition = partition + 1;
     }
+    if mixed { write_usize(merged_starts, partitions * size_of(usize), merged.length); }
     // All borrowed extents have been copied. Neither publication nor PE
     // linking needs the saved bundle to remain resident beside those copies.
     if cache.saved.data != null {
         d_buffer_destroy(cache.saved);
         cache.saved = DBuffer{data = null, length = 0, capacity = 0, ok = true};
+    }
+    if mixed && ok {
+        d_buffer_destroy(objects);
+        objects = DBuffer{data = null, length = 0, capacity = 0, ok = true};
+        d_buffer_destroy(next); next = d_buffer_create(bundle_bytes);
+        ok = next.data != null && merged.length == merged_bytes;
+        if ok {
+            pe32_put_u32(next, 1112425295); pe32_put_u32(next, 1);
+            pe32_put_u32(next, partitions); pe32_put_u32(next, source_count);
+            next.length = 16 + partitions * 136;
+        }
+        partition = 0;
+        while partition < partitions && ok {
+            usize start = read_usize(merged_starts, partition * size_of(usize));
+            usize end = read_usize(merged_starts, (partition + 1) * size_of(usize));
+            usize object_start = next.length;
+            if start > end || end > merged.length { ok = false; }
+            if ok {
+                pe32_put_u32(next, 1330529103); pe32_put_u32(next, 1);
+                pe32_put_u32(next, source_count * partition / partitions);
+                pe32_put_u32(next, source_count * (partition + 1) / partitions);
+                native_copy_range(next, merged, start, end - start);
+                ok = next.ok && native_object_cache_finish_entry(cache, next, partition, object_start);
+            }
+            partition = partition + 1;
+        }
+        if !ok { options.cache_retry_required = true; }
     }
     status written = status{code = 1};
     if ok {
@@ -403,16 +451,18 @@ unsafe status native_object_cache_write_image(
                 if has_hits { image_objects = reinterpret(ptr byte, &merged); }
                 bool backpressure = bundle_bytes > 4194304;
                 usize write_event = 0;
+                usize bundle_event = 0;
                 if backpressure { write_event = native_cache_create_write_event(); }
+                if write_event != 0 { bundle_event = native_cache_create_write_event(); }
                 NativeCachePublication publication = NativeCachePublication{
                     context = reinterpret(ptr byte, &context), objects = image_objects,
                     options = reinterpret(ptr byte, &options), output_path = output_path,
                     cache_path = d_buffer_text(path), data = next.data, length = next.length,
                     encoded_owner = reinterpret(ptr byte, &next),
-                    published = false, write_event = write_event, written = status{code = 1}};
+                    published = false, write_event = write_event, bundle_event = bundle_event, written = status{code = 1}};
                 options.cache_write_event = publication.write_event;
                 i32 launch = 3;
-                if !backpressure || publication.write_event != 0 { launch = native_object_cache_publish_link_jobs(&publication); }
+                if !backpressure || (publication.write_event != 0 && publication.bundle_event != 0) { launch = native_object_cache_publish_link_jobs(&publication); }
                 if launch != 0 {
                     publication.published = module_cache_publish(
                         publication.cache_path, publication.data, publication.length);
@@ -420,11 +470,13 @@ unsafe status native_object_cache_write_image(
                     // throughout linking once its write has finished.
                     d_buffer_destroy(next);
                     next = DBuffer{data = null, length = 0, capacity = 0, ok = true};
+                    if publication.bundle_event != 0 { native_cache_signal_write_event(publication.bundle_event); }
                     if publication.write_event != 0 { native_cache_signal_write_event(publication.write_event); }
                     native_object_cache_link_main(publication);
                 } else { timings.object_cache_publish_parallel = true; }
                 options.cache_write_event = 0;
                 if publication.write_event != 0 { native_cache_close_write_event(publication.write_event); }
+                if publication.bundle_event != 0 { native_cache_close_write_event(publication.bundle_event); }
                 published = publication.published;
                 written = publication.written;
                 linked = true;
@@ -441,9 +493,9 @@ unsafe status native_object_cache_write_image(
         next = DBuffer{data = null, length = 0, capacity = 0, ok = true};
         if !linked && has_hits {
             if merged.length == merged_bytes {
-                written = native_write_image_options(context, merged, output_path, options);
+                written = native_write_image_options_consuming(context, merged, output_path, options);
             } else { options.cache_retry_required = true; }
-        } else if !linked { written = native_write_image_options(context, objects, output_path, options); }
+        } else if !linked { written = native_write_image_options_consuming(context, objects, output_path, options); }
     }
     d_buffer_destroy(next);
     d_buffer_destroy(merged);

@@ -22,6 +22,9 @@ unsafe bool cli_zip_add_data(
     }
     d_put(full_name, entry_name);
     usize name_length = full_name.length;
+    usize name_flags = 0; usize name_cursor = 0;
+    while name_cursor < name_length { if cast(u8, *(full_name.data + name_cursor)) >= 128 { name_flags = 2048; } name_cursor = name_cursor + 1; }
+    if !sh28_utf8_valid(d_buffer_text(full_name)) { writer.ok = false; d_buffer_destroy(full_name); return false; }
     if !full_name.ok || name_length > 65535 {
         d_buffer_destroy(full_name);
         writer.ok = false;
@@ -32,7 +35,7 @@ unsafe bool cli_zip_add_data(
     DBuffer local = d_buffer_create(30 + name_length);
     cli_zip_put_u32(local, 67324752);
     cli_zip_put_u16(local, 20);
-    cli_zip_put_u16(local, 0);
+    cli_zip_put_u16(local, name_flags);
     cli_zip_put_u16(local, 0);
     cli_zip_put_u16(local, 0);
     cli_zip_put_u16(local, 33);
@@ -49,7 +52,7 @@ unsafe bool cli_zip_add_data(
     cli_zip_put_u32(writer.central, 33639248);
     cli_zip_put_u16(writer.central, 788);
     cli_zip_put_u16(writer.central, 20);
-    cli_zip_put_u16(writer.central, 0);
+    cli_zip_put_u16(writer.central, name_flags);
     cli_zip_put_u16(writer.central, 0);
     cli_zip_put_u16(writer.central, 0);
     cli_zip_put_u16(writer.central, 33);

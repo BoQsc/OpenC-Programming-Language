@@ -4,8 +4,8 @@ import system.text;
 unsafe bool sh28_console_runtime_valid(ref NativeFunction runtime) {
     if !runtime.code.ok || !runtime.code.bytes.ok || !runtime.constants.ok ||
         runtime.frame_size != 1032 || runtime.code.bytes.length < 8 ||
-        runtime.code.bytes.length > 4096 || runtime.constants.length > 512 ||
-        runtime.code.relocations.length > 128 { return false; }
+        runtime.code.bytes.length > sh28_console_code_limit() || runtime.constants.length > 2048 ||
+        runtime.code.relocations.length > 256 { return false; }
     usize index = 0;
     while index < runtime.code.relocations.length {
         usize offset = read_record_field(runtime.code.relocation_data, index, 0);
@@ -14,7 +14,9 @@ unsafe bool sh28_console_runtime_valid(ref NativeFunction runtime) {
             read_record_field(runtime.code.relocation_data, index, 1) != x64_relocation_relative32() ||
             read_record_field(runtime.code.relocation_data, index, 3) != 0 ||
             read_record_field(runtime.code.relocation_data, index, 4) != 4 { return false; }
-        if target == cast(usize, 4294967295) {
+        if target == cast(usize, 4294967295) || target == cast(usize, 4294967293) {
+        } else if target >= cast(usize, 3221225472) {
+            if target - cast(usize, 3221225472) >= 512 { return false; }
         } else if target >= cast(usize, 2147483648) {
             if target - cast(usize, 2147483648) >= runtime.constants.length { return false; }
         } else if target >= cast(usize, 1073741824) {
@@ -34,7 +36,11 @@ unsafe bool sh28_console_patch_pe(ref NativeFunction runtime, ref X64Code code,
         usize target = read_record_field(runtime.code.relocation_data, index, 2);
         usize destination = checked_start;
         if target != cast(usize, 4294967295) {
-            if target >= cast(usize, 2147483648) {
+            if target == cast(usize, 4294967293) {
+                destination = start;
+            } else if target >= cast(usize, 3221225472) {
+                destination = layout.data_rva - layout.text_rva + target - cast(usize, 3221225472);
+            } else if target >= cast(usize, 2147483648) {
                 destination = layout.rdata_rva - layout.text_rva + 1536 + target - cast(usize, 2147483648);
             } else {
                 destination = pe32_import_iat_rva(layout, target - cast(usize, 1073741824)) - layout.text_rva;

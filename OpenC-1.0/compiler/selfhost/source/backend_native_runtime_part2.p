@@ -10,21 +10,35 @@ unsafe void native_file_write(ref IrContext context, ref NativeFunction function
     bool exclusive) {
     native_utf8_path(function, d_operand_value(context, instruction, 0));
     usize input = d_operand_value(context, instruction, 1);
-    native_load(function, input, 0); x64_mov_memory_r64(function.code, 4, 520, 0);
+    native_load(function, input, 8);
     if raw_bytes {
-        native_load(function, d_operand_value(context, instruction, 2), 0);
+        native_load(function, d_operand_value(context, instruction, 2), 9);
     } else {
-        x64_mov_r64_memory(function.code, 0, 4, native_slot(function, input) + 8);
+        x64_mov_r64_memory(function.code, 9, 4, native_slot(function, input) + 8);
     }
-    x64_mov_memory_r64(function.code, 4, 528, 0);
+    usize disposition = 2;
+    if append { disposition = 4; }
+    if exclusive { disposition = 1; }
+    x64_mov_r64_memory(function.code, 2, 4, 504);
+    x64_mov_r64_imm64(function.code, 10, cast(u64, disposition));
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 18));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+    native_store(function, result, 0);
+    x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
+    x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 0);
+    x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 16, 0);
+}
+
+unsafe void native_file_write_inline(ref NativeFunction function) {
+    x64_mov_memory_r64(function.code, 4, 504, 2);
+    x64_mov_memory_r64(function.code, 4, 520, 8);
+    x64_mov_memory_r64(function.code, 4, 528, 9);
+    x64_mov_memory_r64(function.code, 4, 600, 10);
     x64_mov_r64_memory(function.code, 1, 4, 504);
     x64_mov_r64_imm64(function.code, 2, cast(u64, 1073741824));
     x64_mov_r64_imm64(function.code, 8, cast(u64, 0));
     x64_mov_r64_imm64(function.code, 9, cast(u64, 0));
-    usize disposition = 2;
-    if append { disposition = 4; }
-    if exclusive { disposition = 1; }
-    x64_mov_r64_imm64(function.code, 0, cast(u64, disposition)); x64_mov_memory_r64(function.code, 4, 32, 0);
+    x64_mov_r64_memory(function.code, 0, 4, 600); x64_mov_memory_r64(function.code, 4, 32, 0);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 128)); x64_mov_memory_r64(function.code, 4, 40, 0);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0)); x64_mov_memory_r64(function.code, 4, 48, 0);
     native_import(function, 1); x64_mov_memory_r64(function.code, 4, 512, 0);
@@ -35,17 +49,18 @@ unsafe void native_file_write(ref IrContext context, ref NativeFunction function
     x64_mov_r64_imm64(function.code, 11, ~cast(u64, 0)); x64_cmp_r64_r64(function.code, 0, 11);
     usize open_failed = native_skip(function.code, 4);
 
-    usize seek_failed = 0;
-    if append {
-        x64_mov_r64_memory(function.code, 1, 4, 512);
-        x64_mov_r64_imm64(function.code, 2, cast(u64, 0));
-        x64_mov_r64_imm64(function.code, 8, cast(u64, 0));
-        x64_mov_r64_imm64(function.code, 9, cast(u64, 2));
-        native_import(function, 29);
-        x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
-        x64_emit_u8(function.code, 192);
-        seek_failed = native_skip(function.code, 4);
-    }
+    x64_mov_r64_memory(function.code, 10, 4, 600);
+    x64_alu_r64_imm8(function.code, 7, 10, 4);
+    usize skip_seek = native_skip(function.code, 5);
+    x64_mov_r64_memory(function.code, 1, 4, 512);
+    x64_mov_r64_imm64(function.code, 2, cast(u64, 0));
+    x64_mov_r64_imm64(function.code, 8, cast(u64, 0));
+    x64_mov_r64_imm64(function.code, 9, cast(u64, 2));
+    native_import(function, 29);
+    x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
+    x64_emit_u8(function.code, 192);
+    usize seek_failed = native_skip(function.code, 4);
+    native_skip_end(function.code, skip_seek);
 
     usize write_loop = function.code.bytes.length;
     x64_mov_r64_memory(function.code, 8, 4, 528);
@@ -79,14 +94,14 @@ unsafe void native_file_write(ref IrContext context, ref NativeFunction function
 
     native_skip_end(function.code, write_done);
     x64_mov_r64_memory(function.code, 1, 4, 512); native_import(function, 0);
-    native_status_success(function, result); usize finished = native_jump(function.code);
+    x64_mov_r64_imm64(function.code, 0, cast(u64, 0)); usize finished = native_jump(function.code);
 
     native_skip_end(function.code, write_failed); native_skip_end(function.code, write_stalled);
     native_skip_end(function.code, write_too_large);
-    if append { native_skip_end(function.code, seek_failed); }
+    native_skip_end(function.code, seek_failed);
     x64_mov_r64_memory(function.code, 1, 4, 512); native_import(function, 0);
     native_skip_end(function.code, open_failed);
-    native_status_failure(function, result, 1);
+    x64_mov_r64_imm64(function.code, 0, cast(u64, 1));
     native_skip_end(function.code, finished);
 }
 

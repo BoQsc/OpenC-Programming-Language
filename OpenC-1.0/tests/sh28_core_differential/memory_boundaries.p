@@ -5,9 +5,11 @@ unsafe i32 main() {
     memory.Bytes a;
     status sa = memory.allocate(3, out a);
     if !sa.ok { return 1; }
+    scope memory.bytes_destroy(a);
     memory.Bytes b;
     status sb = memory.allocate(3, out b);
-    if !sb.ok { memory.bytes_destroy(a); return 2; }
+    if !sb.ok { return 2; }
+    scope memory.bytes_destroy(b);
     *a.data = cast(byte, 65);
     *(a.data + 1) = cast(byte, 0);
     *(a.data + 2) = cast(byte, 90);
@@ -27,8 +29,6 @@ unsafe i32 main() {
     if *a.data != cast(byte, 65) || *(a.data + 2) != cast(byte, 90) { return 8; }
     memory.clear(a);
     if *a.data != cast(byte, 0) || *(a.data + 2) != cast(byte, 0) { return 9; }
-    memory.bytes_destroy(b);
-    memory.bytes_destroy(a);
     io.println("memory-boundaries-ok");
     return 0;
 }

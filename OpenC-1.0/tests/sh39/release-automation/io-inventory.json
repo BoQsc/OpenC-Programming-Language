@@ -1,0 +1,67 @@
+{
+  "schema": "openc.sh39.release_io_tests.v1",
+  "reference": "author-time independent SHA-256 golden bytes; no external runtime invoked by native tests",
+  "case_count": 10,
+  "rows": [
+    {
+      "kind": "pattern",
+      "bytes": 0,
+      "chunk": 7,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "abc",
+      "bytes": 3,
+      "chunk": 7,
+      "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "kind": "pattern",
+      "bytes": 55,
+      "chunk": 7,
+      "sha256": "463eb28e72f82e0a96c0a4cc53690c571281131f672aa229e0d45ae59b598b59"
+    },
+    {
+      "kind": "pattern",
+      "bytes": 56,
+      "chunk": 7,
+      "sha256": "da2ae4d6b36748f2a318f23e7ab1dfdf45acdc9d049bd80e59de82a60895f562"
+    },
+    {
+      "kind": "pattern",
+      "bytes": 63,
+      "chunk": 7,
+      "sha256": "29af2686fd53374a36b0846694cc342177e428d1647515f078784d69cdb9e488"
+    },
+    {
+      "kind": "pattern",
+      "bytes": 64,
+      "chunk": 7,
+      "sha256": "fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108"
+    },
+    {
+      "kind": "pattern",
+      "bytes": 65,
+      "chunk": 7,
+      "sha256": "4bfd2c8b6f1eec7a2afeb48b934ee4b2694182027e6d0fc075074f2fabb31781"
+    },
+    {
+      "kind": "pattern",
+      "bytes": 2048,
+      "chunk": 7,
+      "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08"
+    },
+    {
+      "kind": "pattern",
+      "bytes": 1048593,
+      "chunk": 65537,
+      "sha256": "198fe22858bf90dd34cba065bf3e3d4680918f930e94ce51807b9b3055f2eb1e"
+    },
+    {
+      "kind": "pattern",
+      "bytes": 2097153,
+      "chunk": 65537,
+      "sha256": "2c291912b90fa0dc4e27ed7a650d15350d453af68d64d67f4768dce2aad14dfa"
+    }
+  ]
+}

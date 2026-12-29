@@ -8,6 +8,83 @@ import system.text;
 // measured object; later source-level partitioning must avoid giant units.
 usize coff_link_bundle_limit() { return 16777216; }
 
+unsafe DBuffer coff_io_path(text value) {
+    usize length = text.byte_length(value);
+    DBuffer output = d_buffer_create(length + 1);
+    if length < 240 || starts_with_ascii(value, 0, "\\\\?\\") ||
+        starts_with_ascii(value, 0, "\\\\.\\") {
+        d_put(output, value); return output;
+    }
+    d_buffer_destroy(output);
+    output = d_buffer_create(131088);
+    output.ok = false;
+    if length > 131000 { return output; }
+    usize index = 0;
+    while index < length {
+        if byte_at_or_zero(value, index) == 0 { return output; }
+        index = index + 1;
+    }
+    usize library;
+    status opened = sh28_platform_library_open("kernel32.dll", out library);
+    if !opened.ok { return output; }
+    scope sh28_platform_library_close(library);
+    usize procedure;
+    status found = sh28_platform_symbol(library, "GetFullPathNameW", out procedure);
+    if !found.ok { return output; }
+    ptr byte wide = sh28_platform_utf16(value);
+    ptr byte full = memory.alloc(65536);
+    if wide == null || full == null { memory.free(wide); memory.free(full); return output; }
+    scope memory.free(wide); scope memory.free(full);
+    usize[4] arguments = {sh28_platform_word(wide), 32768, sh28_platform_word(full), 0};
+    usize units = sh28_platform_call(procedure, reinterpret(ptr byte, &arguments), 4);
+    if units == 0 || units >= 32760 { return output; }
+    Sh28Bytes decoded = sh28_bytes(units * 4 + 1);
+    sh28_from_wide(decoded, full, units);
+    if !decoded.ok { sh28_free(decoded); return output; }
+    index = 0;
+    while index < decoded.length {
+        if cast(u8, *(decoded.data + index)) == 47 { *(decoded.data + index) = cast(byte, 92); }
+        index = index + 1;
+    }
+    text absolute = sh28_view(decoded);
+    output.ok = output.data != null;
+    if starts_with_ascii(absolute, 0, "\\\\") {
+        d_put(output, "\\\\?\\UNC\\");
+        d_put(output, cli_remove_prefix(absolute, "\\\\"));
+    } else if byte_at_or_zero(absolute, 1) == 58 && byte_at_or_zero(absolute, 2) == 92 {
+        d_put(output, "\\\\?\\"); d_put(output, absolute);
+    } else { output.ok = false; }
+    sh28_free(decoded);
+    return output;
+}
+
+unsafe status coff_write_bytes(text filename, ptr const byte data, usize length) {
+    DBuffer path = coff_io_path(filename);
+    status result = status{code = 1};
+    if path.ok { result = file.write_bytes(d_buffer_text(path), data, length); }
+    d_buffer_destroy(path); return result;
+}
+
+unsafe status coff_write_text(text filename, text value) {
+    DBuffer path = coff_io_path(filename);
+    status result = status{code = 1};
+    if path.ok { result = file.write_text(d_buffer_text(path), value); }
+    d_buffer_destroy(path); return result;
+}
+
+unsafe status coff_read_bounded(text filename, usize limit, out ptr byte data, out usize length) {
+    data = null; length = 0;
+    DBuffer path = coff_io_path(filename);
+    status result = status{code = 1};
+    if path.ok {
+        ptr byte loaded_data; usize loaded_length;
+        status loaded = cli_coff_read_bounded_object(d_buffer_text(path), limit, out loaded_data, out loaded_length);
+        result = loaded;
+        if loaded.ok { data = loaded_data; length = loaded_length; }
+    }
+    d_buffer_destroy(path); return result;
+}
+
 unsafe bool coff_module_object_path(
     ref IrContext context,
     usize module_index,
@@ -243,7 +320,7 @@ unsafe bool coff_link_append_published_object_mode(
     usize saved_limit = coff_link_bundle_limit() - 4;
     if bundle.length > saved_limit { return false; }
     usize remaining = saved_limit - bundle.length;
-    status loaded = cli_coff_read_bounded_object(
+    status loaded = coff_read_bounded(
         object_path, remaining, out saved_data, out saved_length
     );
     if !loaded.ok { return false; }
@@ -319,7 +396,7 @@ unsafe bool coff_write_one_module(
         DBuffer object_hash = d_buffer_create(65);
         if ok {
             winmd_sha256_hex(object.data, object.length, object_hash);
-            status written = file.write_bytes(
+            status written = coff_write_bytes(
                 d_buffer_text(object_path), object.data, object.length
             );
             ok = written.ok && object_hash.ok;
@@ -410,7 +487,7 @@ unsafe status coff_module_emit_manifest(
         ok = linked.ok;
     }
     if ok && manifest.ok {
-        failed = file.write_text(
+        failed = coff_write_text(
             manifest_path, d_buffer_text(manifest)
         );
     }
@@ -460,7 +537,7 @@ unsafe status native_write_module_coff_set(
     }
     status invalidated = status{ code = 1 };
     if manifest_path.ok {
-        invalidated = file.write_text(
+        invalidated = coff_write_text(
             d_buffer_text(manifest_path),
             "{\"schema\":\"openc.module_coff_set.v1\",\"status\":\"INCOMPLETE\"}\n"
         );
@@ -498,7 +575,7 @@ unsafe status native_write_source_partition_coff_set(
         io.error("error[OPENC-COFF-LINK-PATH]: linked output collides with manifest\n");
         return failed;
     }
-    status invalidated = file.write_text(d_buffer_text(manifest_path),
+    status invalidated = coff_write_text(d_buffer_text(manifest_path),
         "{\"schema\":\"openc.source_partition_coff_set.v1\",\"status\":\"INCOMPLETE\"}\n");
     if !invalidated.ok { d_buffer_destroy(manifest_path); return failed; }
     DBuffer bundle = d_buffer_create(1024);
@@ -553,7 +630,7 @@ unsafe status native_write_source_partition_coff_set(
                     DBuffer digest = d_buffer_create(65);
                     if object_path.ok && d_buffer_text(object_path) != linked_output_path {
                         module_cache_digest(object.data, object.length, digest);
-                        status written = file.write_bytes(
+                        status written = coff_write_bytes(
                             d_buffer_text(object_path), object.data, object.length
                         );
                         ok = written.ok && digest.ok &&

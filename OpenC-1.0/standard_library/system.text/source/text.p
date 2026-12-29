@@ -205,3 +205,74 @@ export bool equal(text left, text right) {
 export i32 compare(text left, text right) {
     return runtime_compare(left, right);
 }
+
+bool matches_bytes(text value, usize offset, text needle) {
+    usize count = byte_length(needle);
+    if offset > byte_length(value) || count > byte_length(value) - offset { return false; }
+    unsafe {
+        usize cursor = 0;
+        while cursor < count {
+            u8 left; u8 right;
+            status read_left = byte_at(value, offset + cursor, out left); if !read_left.ok { return false; }
+            status read_right = byte_at(needle, cursor, out right); if !read_right.ok { return false; }
+            if left != right { return false; }
+            cursor = cursor + 1;
+        }
+    }
+    return true;
+}
+
+export bool starts_with(text value, text prefix) { return matches_bytes(value, 0, prefix); }
+
+export bool ends_with(text value, text suffix) {
+    usize count = byte_length(suffix);
+    if count > byte_length(value) { return false; }
+    return matches_bytes(value, byte_length(value) - count, suffix);
+}
+
+export status slice_bytes(text value, usize start, usize end, out text result) {
+    if start > end || end > byte_length(value) || end - start > 1048576 { return status{code = 2}; }
+    memory.Bytes buffer; status allocated = memory.allocate(end - start, out buffer);
+    if !allocated.ok { return allocated; }
+    scope memory.bytes_destroy(buffer);
+    unsafe { copy_utf8_slice_unchecked(buffer.data, value, start, end - start); }
+    return decode_utf8(buffer, out result);
+}
+
+export status strip_prefix(text value, text prefix, out text result) {
+    if !starts_with(value, prefix) { return status{code = 1}; }
+    return slice_bytes(value, byte_length(prefix), byte_length(value), out result);
+}
+
+export status strip_suffix(text value, text suffix, out text result) {
+    if !ends_with(value, suffix) { return status{code = 1}; }
+    return slice_bytes(value, 0, byte_length(value) - byte_length(suffix), out result);
+}
+
+export status replace_all(text value, text needle, text replacement, usize byte_limit, out text result) {
+    usize length = byte_length(value); usize count = byte_length(needle); usize added = byte_length(replacement);
+    if count == 0 || byte_limit > 1048576 { return status{code = 2}; }
+    usize cursor = 0; usize size = 0;
+    while cursor < length {
+        usize take = 1; usize produce = 1;
+        if matches_bytes(value, cursor, needle) { take = count; produce = added; }
+        if produce > byte_limit - size { return status{code = 2}; }
+        size = size + produce; cursor = cursor + take;
+    }
+    memory.Bytes buffer; status allocated = memory.allocate(size, out buffer);
+    if !allocated.ok { return allocated; }
+    scope memory.bytes_destroy(buffer);
+    cursor = 0; usize written = 0;
+    unsafe {
+        while cursor < length {
+            if matches_bytes(value, cursor, needle) {
+                copy_utf8_slice_unchecked(buffer.data + written, replacement, 0, added);
+                cursor = cursor + count; written = written + added;
+            } else {
+                copy_utf8_slice_unchecked(buffer.data + written, value, cursor, 1);
+                cursor = cursor + 1; written = written + 1;
+            }
+        }
+    }
+    return decode_utf8(buffer, out result);
+}

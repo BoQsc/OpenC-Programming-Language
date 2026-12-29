@@ -8,6 +8,11 @@ on:
       - .github/scripts/test_sh27_release.py
       - OpenC-1.0/schemas/RELEASE_RECORD.schema.json
       - .github/workflows/openc-release-integrity-tests.yml
+      - .github/workflows/openc-sh39.yml
+      - OpenC-1.0/compiler/selfhost/source/sh39_release*.p
+      - OpenC-1.0/compiler/selfhost/source/sh39_qualification_cli.p
+      - OpenC-1.0/compiler/selfhost/source/sh39_qualification_adapters.p
+      - OpenC-1.0/tests/sh39/release-automation/**
   workflow_dispatch:
 
 permissions:
@@ -15,11 +20,6 @@ permissions:
 
 jobs:
   release-tests:
-    runs-on: windows-2025
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - name: Verify publication, draft lookup, checksums and failure boundaries
-        run: python -m unittest discover -s .github/scripts -p test_sh27_release.py -v
+    uses: ./.github/workflows/openc-sh39.yml
+    with:
+      component_gate: sh39-ci-controller

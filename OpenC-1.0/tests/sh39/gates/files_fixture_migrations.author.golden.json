@@ -1,0 +1,82 @@
+{
+  "schema": "openc.sh39.filesystem_fixture_migration.v1",
+  "migration": "unexpected-success-owner-cleanup-v1",
+  "authority": "compiler/selfhost/verify_sh38_files.py",
+  "authority_sha256": "60fff3d707f46e7334e2054f0bbe3b0ee0d283a3db0a3bf0e7c6f317f54db52b",
+  "fixtures": [
+    {
+      "name": "temporary-missing",
+      "source": "tests/sh39/gates/files_sh38_temporary-missing.p",
+      "original_sha256": "f1541f455c7eb4a4fcf742f59a75f0569a5f971da47a58c4d96dca4856f73ab2",
+      "migrated_sha256": "441e998cae84d61da712f5ef46d429c0e651fc9274b729d62cbf211f30cd7cd2",
+      "insertions": [
+        "if rejected.ok { file.close(absent); return 1; }\n"
+      ],
+      "expected_failure_codes": [
+        1003
+      ],
+      "expected_stdout": "temporary-missing-ok\n",
+      "modes": [
+        "native",
+        "script"
+      ],
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "original_status_output_filesystem_assertions_preserved": true
+    },
+    {
+      "name": "temporary-denied",
+      "source": "tests/sh39/gates/files_sh38_temporary-denied.p",
+      "original_sha256": "3402b64920758f618fe87c288061d6b7b88cc25c458dba8eff81abe3aceb534b",
+      "migrated_sha256": "48574a779280f65c2cb39d9fc2de778f20a52b0d5b5d200b6940f167c3a5036e",
+      "insertions": [
+        "if rejected.ok { file.close(absent); return 1; }\n"
+      ],
+      "expected_failure_codes": [
+        1005
+      ],
+      "expected_stdout": "temporary-denied-ok\n",
+      "modes": [
+        "native",
+        "script"
+      ],
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "original_status_output_filesystem_assertions_preserved": true
+    },
+    {
+      "name": "temporary-invalid-paths",
+      "source": "tests/sh39/gates/files_sh38_temporary-invalid-paths.p",
+      "original_sha256": "96727f89440d831b991da1bd709c37dd021590becec684616ed4d6cd6c6a241c",
+      "migrated_sha256": "2b4b3f72a07524f0486fb385d66864d2e41299b794adf5b0b90def8bf01f1c0f",
+      "insertions": [
+        "if empty_status.ok { file.close(empty); return 1; } ",
+        "if nul_status.ok { file.close(nul); return 2; } ",
+        "if wildcard_status.ok { file.close(wildcard); return 3; } ",
+        "if device_status.ok { file.close(device); return 4; } ",
+        "if oversized_status.ok { file.close(oversized); return 5; } "
+      ],
+      "expected_failure_codes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_stdout": "temporary-invalid-paths-ok\n",
+      "modes": [
+        "native",
+        "script"
+      ],
+      "expected_exit": 0,
+      "expected_stderr": "",
+      "original_status_output_filesystem_assertions_preserved": true
+    }
+  ],
+  "proof": "Remove only the ordered insertions; the result must hash to original_sha256 byte-for-byte before rendering either mode.",
+  "ownership_checks_weakened": false,
+  "timeouts_changed": false,
+  "limits_changed": false,
+  "case_inventory_changed": false,
+  "historical_authority_edited": false
+}

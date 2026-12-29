@@ -1,4 +1,5 @@
 {
+  "schema": "openc.ui.icon-prompts.v1",
   "tool": "image_gen.imagegen",
   "reference": "icons/reference-v1/reference.png",
   "license": "CC0-1.0",

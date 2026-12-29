@@ -1,0 +1,105 @@
+{
+  "schema": "openc.sh39.core_observation_snapshot.v1",
+  "qualification_certificate": false,
+  "full_matrix": false,
+  "compiler": "build-output/z28/sh39/initial/openc-ports4.exe",
+  "compiler_sha256": "cbfb46088b4983e0458b5bdaef8fbb6164ee15afce1974f51bb82249898de2e5",
+  "compiler_bytes": 15371776,
+  "source_project_is_exact_producer_snapshot": false,
+  "frozen_units": [
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_arguments.p",
+      "sha256": "b9f1d68a351c365a017bb738ddc440ba817eec0fd1531eb72fa6a9427850e3e1"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_diagnostics.p",
+      "sha256": "44dc001853cca2adec0e8620db4fab432d1fc0896dcb1da87beee8716347377b"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_handoff.p",
+      "sha256": "cc8f5541fffdb16d5d77ea95620e162b6005cebeea881ee7bb267d4d8fb315a1"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_integer.p",
+      "sha256": "13878d93e470c789d178c972e931a9bf653566b0c3e73ae70bc984fe303c8188"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_pool_inventory.p",
+      "sha256": "cbc5eedc65c2559895d13e440058629792ea2470f139a6d33f9c545dc21ffa08"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_pool.p",
+      "sha256": "d93e320e4ed49a0e2a83783a101dc4e995290457c66f3c1755313069ef4fe958"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_snapshot.p",
+      "sha256": "63f2e7bfe7c2b909e54a579aa0eadfb27df0429d78e1a851b507bc19f7b2b677"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates.p",
+      "sha256": "c37748be0f9b556ecf55d6bbdbf91dc030808d37e39a7663c77be61841c4e27d"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "array-initializers",
+      "status": "PASS",
+      "passed": 15,
+      "total": 15,
+      "report": "tests/sh39/core-gates/ports4-array-initializers/report.json",
+      "report_sha256": "8762caee6a5595e336df8b993a86c316896fb56e131f9c98903199e636c2beb2",
+      "failed_assertions": []
+    },
+    {
+      "gate": "indexed-bindings",
+      "status": "PASS",
+      "passed": 13,
+      "total": 13,
+      "report": "tests/sh39/core-gates/ports4-indexed-bindings/report.json",
+      "report_sha256": "077c0147dcbb99c88767fd286260aa448747c4410fda9e3169a846b92cacadb4",
+      "failed_assertions": []
+    },
+    {
+      "gate": "argument-snapshot",
+      "status": "PASS",
+      "passed": 13,
+      "total": 13,
+      "report": "tests/sh39/core-gates/ports4-argument-snapshot/report.json",
+      "report_sha256": "6eb59416d52da239f0378e8f9e6d77e01224e33356d1dd2b93d0dd3df84e3f01",
+      "failed_assertions": []
+    },
+    {
+      "gate": "statement-handoff",
+      "status": "BLOCKED",
+      "report": null,
+      "guard": "tests/sh39/core-gates/ports4-statement-handoff.guard.json",
+      "reason": "controller returned failure without a gate report; no native artifact observed"
+    },
+    {
+      "gate": "integer-boundaries",
+      "status": "FAIL",
+      "passed": 21,
+      "total": 23,
+      "report": "tests/sh39/core-gates/ports4-private-integer-boundaries/report.json",
+      "report_sha256": "928c22553e9ef6cdc0bcdb37aa6450052144a7e8da117196b2e8ad201b253f92",
+      "failed_assertions": [
+        "same_source_noncompact_control_compiler_build",
+        "complete_28_compact_cases_with_current_cleanup"
+      ]
+    },
+    {
+      "gate": "native-worker-pool",
+      "status": "FAIL",
+      "passed": 5,
+      "total": 9,
+      "report": "tests/sh39/core-gates/ports4-native-worker-pool/report.json",
+      "report_sha256": "0c5a65e51e1ac98a76038263e9bffc203ec70f215c1ad7cd85df31a21caa803c",
+      "failed_assertions": [
+        "exact_compiler_source_function_and_unwind_map",
+        "all_exact_3_4_10_2_1_creation_sites",
+        "controls_build_launch_and_reject_with_exact_bytes",
+        "all_twenty_eight_fault_variants_pass"
+      ]
+    }
+  ]
+}

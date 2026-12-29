@@ -12,6 +12,13 @@ unsafe void native_check_result(
     usize bits = read_record_field(context.type_data, type_id, 3);
     if kind == 6 { bits = 8; }
     if bits == 0 || bits >= 64 { return; }
+    if (kind == 2 || kind == 3 || kind == 6) &&
+        (bits == 8 || bits == 16 || bits == 32) {
+        x64_extend_r64_r64(function.code, bits, kind == 2, 10, 0);
+        x64_cmp_r64_r64(function.code, 0, 10);
+        native_require(function.code, 4);
+        return;
+    }
     if kind == 2 {
         u64 limit = (cast(u64, 1) << (bits - 1)) - cast(u64, 1);
         x64_mov_r64_imm64(function.code, 10, limit);
@@ -37,6 +44,9 @@ unsafe void native_branch(
     x64_emit_u32(function.code, 0);
     write_record_field(function.branch_patches, function.branch_count, 0, patch);
     write_record_field(function.branch_patches, function.branch_count, 1, target);
+    write_record_field(function.branch_patches, function.branch_count, 2, condition);
+    write_record_field(function.branch_patches, function.branch_count, 3, 0);
+    write_record_field(function.branch_patches, function.branch_count, 4, 0);
     function.branch_count = function.branch_count + 1;
 }
 
@@ -183,8 +193,34 @@ unsafe void native_checked_cleanup_pad(
     ref IrContext context, ref NativeFunction function
 ) {
     usize landing = function.code.bytes.length;
+    usize saved = 0; if function.based_frame { saved = function.saved_base_offset; }
+    if function.scope_count == 0 && !function.script_trace && function.frame_size >= 40 &&
+        function.frame_size <= 16777216 && (function.frame_size & 15) == 8 &&
+        (!function.based_frame || saved != 0) && saved <= function.frame_size - 8 && (saved & 7) == 0 {
+        x64_emit_u64(function.code, cast(u64, 1329812815));
+        x64_emit_u32(function.code, function.frame_size); x64_emit_u32(function.code, saved); return;
+    }
+    if function.shared_cleanup {
+        x64_mov_r64_imm64(function.code, 0, cast(u64, 1));
+        x64_mov_memory_r64(function.code, 4, function.cleanup_mode_offset, 0);
+        write_usize(function.blocks, context.blocks.length * size_of(usize), function.code.bytes.length);
+    }
     native_scope_cleanup(context, function, context.instructions.length);
+    if function.shared_cleanup {
+        x64_mov_r64_memory(function.code, 0, 4, function.cleanup_mode_offset);
+        x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133); x64_emit_u8(function.code, 192);
+        usize failed = native_skip(function.code, 5);
+        usize return_type = read_record_field(context.symbol_data, context.function_symbol, 4);
+        if read_record_field(context.type_data, return_type, 0) != 1 {
+            x64_mov_r64_memory(function.code, 0, 4, function.cleanup_result_offset);
+            if native_float_type(context, return_type) { x64_movq_xmm_r64(function.code, 0, 0); }
+        }
+        if function.based_frame { x64_mov_r64_memory(function.code, 5, 4, function.saved_base_offset); }
+        x64_add_rsp(function.code, function.frame_size); x64_ret(function.code);
+        native_skip_end(function.code, failed);
+    }
     sh38_native_trace_cleanup(function);
+    if function.based_frame { x64_mov_r64_memory(function.code, 5, 4, function.saved_base_offset); }
     // Abandon this failed invocation and continue at its caller's cleanup
     // pad. No normal return, result store, or post-failure statement executes.
     x64_mov_r64_memory(function.code, 10, 4, function.frame_size);

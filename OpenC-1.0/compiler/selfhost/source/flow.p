@@ -127,11 +127,14 @@ unsafe void flow_record_error(
     usize rule
 ) {
     usize record = errors.length;
-    write_record_field(error_data, record, 0, source_record);
-    write_record_field(error_data, record, 1, start);
-    write_record_field(error_data, record, 2, length);
-    write_record_field(error_data, record, 3, rule);
-    write_record_field(error_data, record, 4, phase);
+    if error_data != null {
+        diagnostic_buffer_prepare(error_data, record + 1);
+        write_record_field(error_data, record, 0, source_record);
+        write_record_field(error_data, record, 1, start);
+        write_record_field(error_data, record, 2, length);
+        write_record_field(error_data, record, 3, rule);
+        write_record_field(error_data, record, 4, phase);
+    }
     errors.length = errors.length + 1;
 }
 

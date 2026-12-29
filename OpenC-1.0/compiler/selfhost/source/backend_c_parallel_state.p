@@ -77,6 +77,26 @@ unsafe void c_parallel_chunk_append(
     c_merge_worker_timings(timings, chunk.timings);
 }
 
+unsafe void c_native_buffer_append_consuming(ref DBuffer output, ref DBuffer input) {
+    usize cursor = 0;
+    while output.ok && input.ok && cursor < input.length {
+        usize length = input.length - cursor;
+        if length > 1048576 { length = 1048576; }
+        d_put_raw(output, input.data + cursor, length);
+        if !output.ok { break; }
+        cursor = cursor + length;
+        usize threshold = input.capacity / 4;
+        if threshold < 1048576 { threshold = 1048576; }
+        native_consume_buffer_prefix(input, cursor, threshold);
+    }
+    if !input.ok { output.ok = false; }
+}
+
+unsafe void c_native_chunk_append_consuming(ref DBuffer output, ref BuildTimings timings, ref CParallelChunk chunk) {
+    c_native_buffer_append_consuming(output, chunk.output);
+    c_merge_worker_timings(timings, chunk.timings);
+}
+
 unsafe void c_parallel_chunk_destroy(ref CParallelChunk chunk) {
     d_buffer_destroy(chunk.output);
     if chunk.owned_layout_states != null {
@@ -659,10 +679,14 @@ unsafe bool c_emit_native_sources_chunked(
         d_put(combined, d_buffer_text(output));
         d_buffer_destroy(output);
         output = combined;
-        c_parallel_chunk_append(output, timings, state.chunk_one);
-        c_parallel_chunk_append(output, timings, state.chunk_two);
-        c_parallel_chunk_append(output, timings, state.chunk_three);
-        c_parallel_chunk_append(output, timings, state.chunk_four);
+        c_native_chunk_append_consuming(output, timings, state.chunk_one);
+        d_buffer_destroy(state.chunk_one.output);
+        c_native_chunk_append_consuming(output, timings, state.chunk_two);
+        d_buffer_destroy(state.chunk_two.output);
+        c_native_chunk_append_consuming(output, timings, state.chunk_three);
+        d_buffer_destroy(state.chunk_three.output);
+        c_native_chunk_append_consuming(output, timings, state.chunk_four);
+        d_buffer_destroy(state.chunk_four.output);
         timings.native_merge_ms =
             process.monotonic_milliseconds() - merge_started;
         passed = output.ok;

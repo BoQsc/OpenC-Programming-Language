@@ -61,6 +61,7 @@ struct X64Code {
     usize byte_limit;
     usize relocation_limit;
     bool ok;
+    usize frame_slot_limit;
 }
 
 struct X64UnwindBuilder {

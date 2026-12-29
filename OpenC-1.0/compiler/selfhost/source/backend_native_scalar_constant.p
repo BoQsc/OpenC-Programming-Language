@@ -42,22 +42,26 @@ unsafe void native_compiler_project_slice(ref IrContext context,
         native_slot(function, source) + 8);
     native_load(function, d_operand_value(context, instruction, 1), 0);
     native_load(function, d_operand_value(context, instruction, 2), 9);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 15));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+    native_store(function, result, 0);
+    x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 2);
+}
+
+unsafe void native_compiler_project_slice_inline(ref NativeFunction function) {
     x64_mov_r64_imm64(function.code, 11, cast(u64, 0));
-    x64_mov_memory_r64(function.code, 4, native_slot(function, result), 11);
-    x64_mov_memory_r64(function.code, 4,
-        native_slot(function, result) + 8, 11);
+    x64_mov_r64_imm64(function.code, 2, cast(u64, 0));
     x64_cmp_r64_r64(function.code, 0, 8);
     usize bad_start = native_skip(function.code, 7);
     x64_binary_r64_r64(function.code, 41, 8, 0);
     x64_cmp_r64_r64(function.code, 9, 8);
     usize bad_length = native_skip(function.code, 7);
     x64_add_r64_r64(function.code, 10, 0);
-    x64_mov_memory_r64(function.code, 4,
-        native_slot(function, result), 10);
-    x64_mov_memory_r64(function.code, 4,
-        native_slot(function, result) + 8, 9);
+    x64_mov_r64_r64(function.code, 11, 10);
+    x64_mov_r64_r64(function.code, 2, 9);
     native_skip_end(function.code, bad_start);
     native_skip_end(function.code, bad_length);
+    x64_mov_r64_r64(function.code, 0, 11);
 }
 
 unsafe bool native_compiler_span_is(

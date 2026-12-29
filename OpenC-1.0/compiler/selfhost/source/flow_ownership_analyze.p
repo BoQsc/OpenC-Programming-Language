@@ -77,6 +77,8 @@ unsafe usize flow_field_token(ref FlowFieldContext c, usize start) {
 }
 
 unsafe bool flow_field_owned_declaration(ref FlowFieldContext c, usize symbol) {
+    usize type_id = read_record_field(c.symbol_data, symbol, 4);
+    if !semantic_type_resource(c.type_data, type_id) && read_record_field(c.type_data, type_id, 0) != 13 { return false; }
     usize mode = read_usize(c.declaration_modes, symbol * size_of(usize));
     if mode == 0 {
         mode = 1;
@@ -124,26 +126,7 @@ unsafe bool flow_field_owns(ref FlowFieldContext c, usize field) {
 unsafe usize flow_field_call_selection(ref FlowFieldContext c, usize call) {
     usize cached = read_usize(c.call_selections, call * size_of(usize));
     if cached != 0 { return cached - 1; }
-    usize selected = c.symbols.length;
-    // Only stable name arguments can affect this pass. Dotted names always
-    // remain relevant, including borrowed or non-owning roots that must reject.
-    bool relevant = false; usize ordinal = 0;
-    while ordinal < read_record_field(c.syntax_data, call, 4) && !relevant {
-        usize argument = flow_field_argument(c, call, ordinal);
-        if argument < c.syntax.length {
-            usize start = read_record_field(c.syntax_data, argument, 1);
-            usize length = read_record_field(c.syntax_data, argument, 2);
-            relevant = flow_span_has_byte(c.source, start, length, 46);
-            if !relevant {
-                usize owner = resolution_find_local(c.project_source, c.project_root, c.source_data,
-                    c.symbol_data, c.detail_data, c.symbols, c.symbol_first, c.symbol_end,
-                    c.syntax_data, c.syntax, c.source_record, c.function_owner, c.source, start, length, start);
-                relevant = owner < c.symbols.length && flow_state_get(c.owner_states, owner) != 0;
-            }
-        }
-        ordinal = ordinal + 1;
-    }
-    if relevant { selected = flow_field_resolve_call(c, call); }
+    usize selected = flow_field_resolve_call(c, call);
     write_usize(c.call_selections, call * size_of(usize), selected + 1);
     return selected;
 }
@@ -555,7 +538,8 @@ unsafe void flow_analyze_ownership(
     ptr byte ownership_relevant_data,
     text source,
     ptr byte error_data,
-    ref PackedBuffer errors
+    ref PackedBuffer errors,
+    bool persistent_entry
 ) {
     usize function_owner = known_function_owner;
     if function_owner == 0 {
@@ -638,265 +622,6 @@ unsafe void flow_analyze_ownership(
         slots=null, slot_count=0, slot_capacity=0, actions=null, action_count=0, action_capacity=0, active=false
     };
     flow_field_index(field_context);
-    ptr byte state_data = memory.alloc(
-        (symbols.length + 1) * size_of(usize)
-    );
-    scope memory.free(state_data);
-    field_context.owner_states = ir_pointer_alias(state_data);
-    usize symbol = source_symbol_first;
-    while symbol < source_symbol_end {
-        flow_state_set(state_data, symbol, 0);
-        if read_record_field(symbol_data, symbol, 0) ==
-                resolution_symbol_parameter() &&
-            read_record_field(detail_data, symbol, 2) == function_owner &&
-            (flow_symbol_resource_type(type_data, symbol_data, symbol) ||
-             flow_field_owned_declaration(field_context, symbol)) {
-            if read_record_field(detail_data, symbol, 3) != 1 {
-                flow_state_set(state_data, symbol, 1);
-            }
-        }
-        symbol = symbol + 1;
-    }
-
-    ptr byte event_data = memory.alloc(
-        (syntax.length + 1) * size_of(usize)
-    );
-    scope memory.free(event_data);
-    usize event_count = flow_collect_events(
-        syntax_data, syntax, function_node, event_data
-    );
-    usize event_index = 0;
-    while event_index < event_count {
-        usize event = read_usize(
-            event_data, event_index * size_of(usize)
-        );
-        usize kind = read_record_field(syntax_data, event, 0);
-        if kind == 38 && !flow_inside_kind(
-            syntax_data, syntax, event, 23
-        ) {
-            usize selected = flow_field_call_selection(field_context, event);
-            if selected < symbols.length {
-                usize linked_parameter = read_usize(member_first, (selected + 1) * size_of(usize));
-                usize argument_ordinal = 0;
-                while linked_parameter != 0 {
-                    usize parameter = linked_parameter - 1;
-                    if read_record_field(symbol_data, parameter, 0) ==
-                            resolution_symbol_parameter() &&
-                        read_record_field(detail_data, parameter, 2) ==
-                            selected + 1 {
-                      if flow_field_owned_declaration(field_context, parameter) {
-                        usize argument = flow_field_argument(field_context, event, argument_ordinal);
-                        if argument < syntax.length {
-                            if flow_span_has_byte(
-                                source,
-                                read_record_field(
-                                    syntax_data, argument, 1
-                                ),
-                                read_record_field(
-                                    syntax_data, argument, 2
-                                ), 46
-                            ) {
-                                FlowFieldPath path = flow_field_path(field_context, argument, false);
-                                if !path.found || !path.owned || flow_state_get(state_data, path.owner) != 1 {
-                                  flow_record_error(
-                                    error_data, errors, source_record,
-                                    read_record_field(
-                                        syntax_data, argument, 1
-                                    ),
-                                    read_record_field(
-                                        syntax_data, argument, 2
-                                    ),
-                                    flow_phase_ownership(),
-                                    flow_rule_own_use_move()
-                                  );
-                                }
-                            } else {
-                                usize owner = flow_name_symbol(
-                                    project_source, project_root,
-                                    module_data, modules, source_data,
-                                    symbol_data, detail_data, symbols,
-                                    syntax_data, syntax,
-                                    module_index, source_record,
-                                    argument, source
-                                );
-                                if owner < symbols.length &&
-                                    flow_state_get(state_data, owner) != 0 {
-                                    flow_move_owner(
-                                        state_data, owner, source_record,
-                                        argument, syntax_data,
-                                        error_data, errors
-                                    );
-                                }
-                            }
-                        }
-                      }
-                      argument_ordinal = argument_ordinal + 1;
-                    }
-                    linked_parameter = read_usize(member_next, parameter * size_of(usize));
-                }
-            }
-        } else if kind == 12 {
-            usize local = resolution_find_owner_symbol(
-                symbol_data, detail_data, symbols,
-                source_record, event,
-                resolution_symbol_variable(), 0
-            );
-            if local != 0 && flow_symbol_resource_type(
-                type_data, symbol_data, local - 1
-            ) && flow_span_has_byte(
-                source,
-                read_record_field(syntax_data, event, 1),
-                read_record_field(syntax_data, event, 2), 61
-            ) {
-                flow_state_set(state_data, local - 1, 1);
-            }
-            flow_move_initializer_owners(
-                project_source, project_root,
-                module_data, modules, source_data,
-                symbol_data, detail_data, symbols,
-                syntax_data, syntax, module_index, source_record,
-                event, source, state_data, error_data, errors
-            );
-        } else if kind == 23 {
-            usize action = flow_root_expression(
-                syntax_data, syntax, event
-            );
-            usize argument = syntax.length;
-            bool destroy_action = false;
-            if action < syntax.length &&
-                read_record_field(syntax_data, action, 0) == 45 {
-                destroy_action = true;
-                argument = flow_event_first_name(
-                    syntax_data, syntax, action
-                );
-            } else if action < syntax.length &&
-                read_record_field(syntax_data, action, 0) == 38 {
-                argument = flow_call_argument_name(
-                    syntax_data, syntax, action, 0
-                );
-            }
-            if argument < syntax.length {
-                usize owner = flow_name_symbol(
-                    project_source, project_root,
-                    module_data, modules, source_data,
-                    symbol_data, detail_data, symbols,
-                    syntax_data, syntax,
-                    module_index, source_record, argument, source
-                );
-                if owner < symbols.length {
-                    usize owner_state = flow_state_get(
-                        state_data, owner
-                    );
-                    if destroy_action && owner_state == 0 {
-                        flow_state_set(state_data, owner, 2);
-                    } else if owner_state != 0 && owner_state != 1 {
-                        flow_record_error(
-                            error_data, errors, source_record,
-                            read_record_field(syntax_data, argument, 1),
-                            read_record_field(syntax_data, argument, 2),
-                            flow_phase_ownership(), flow_rule_scope_owner_state()
-                        );
-                    } else if owner_state == 1 {
-                        flow_state_set(state_data, owner, 2);
-                    }
-                }
-            }
-        } else if kind == 45 && !flow_inside_kind(
-            syntax_data, syntax, event, 23
-        ) {
-            usize name = flow_event_first_name(
-                syntax_data, syntax, event
-            );
-            if name < syntax.length {
-                usize owner = flow_name_symbol(
-                    project_source, project_root,
-                    module_data, modules, source_data,
-                    symbol_data, detail_data, symbols,
-                    syntax_data, syntax,
-                    module_index, source_record, name, source
-                );
-                if owner < symbols.length &&
-                    flow_state_get(state_data, owner) == 2 {
-                    flow_record_error(
-                        error_data, errors, source_record,
-                        read_record_field(syntax_data, event, 1),
-                        read_record_field(syntax_data, event, 2),
-                        flow_phase_ownership(), flow_rule_own_double_discharge()
-                    );
-                } else if owner < symbols.length &&
-                    flow_state_get(state_data, owner) != 0 {
-                    flow_state_set(state_data, owner, 4);
-                }
-            }
-        } else if kind == 22 {
-            usize returned_name = flow_event_first_name(
-                syntax_data, syntax, event
-            );
-            if returned_name < syntax.length {
-                usize returned_symbol = flow_name_symbol(
-                    project_source, project_root,
-                    module_data, modules, source_data,
-                    symbol_data, detail_data, symbols,
-                    syntax_data, syntax,
-                    module_index, source_record, returned_name, source
-                );
-                if returned_symbol < symbols.length &&
-                    flow_state_get(state_data, returned_symbol) != 0 {
-                    flow_move_owner(
-                        state_data, returned_symbol, source_record,
-                        returned_name, syntax_data, error_data, errors
-                    );
-                }
-            }
-        } else if kind == 37 {
-            usize destination = flow_event_name_symbol(
-                project_source, project_root,
-                module_data, modules, source_data,
-                symbol_data, detail_data, symbols,
-                syntax_data, syntax, module_index, source_record,
-                event, source
-            );
-            if destination < symbols.length &&
-                flow_state_get(state_data, destination) != 0 {
-                usize state = flow_state_get(state_data, destination);
-                if state == 1 || state == 2 {
-                    usize site = flow_event_first_name(
-                        syntax_data, syntax, event
-                    );
-                    flow_record_error(
-                        error_data, errors, source_record,
-                        read_record_field(syntax_data, site, 1),
-                        read_record_field(syntax_data, site, 2),
-                        flow_phase_ownership(), flow_rule_own_overwrite()
-                    );
-                }
-                flow_state_set(state_data, destination, 1);
-            }
-        }
-        event_index = event_index + 1;
-    }
+    flow_ownership_status_analyze(field_context, function_node, null, true, error_data, errors, persistent_entry);
     flow_field_analyze(field_context, function_node, error_data, errors);
-
-    symbol = source_symbol_first;
-    while symbol < source_symbol_end {
-        if flow_state_get(state_data, symbol) == 1 &&
-            read_record_field(detail_data, symbol, 2) == function_owner {
-            usize kind = read_record_field(symbol_data, symbol, 0);
-            bool exempt = false;
-            if kind == resolution_symbol_parameter() {
-                exempt = flow_field_owned_declaration(field_context, symbol) ||
-                    read_record_field(detail_data, symbol, 3) == 1;
-            }
-            if !exempt {
-                usize packed = read_record_field(detail_data, symbol, 4);
-                flow_record_error(
-                    error_data, errors, source_record,
-                    resolution_span_start(packed),
-                    resolution_span_length(packed),
-                    flow_phase_ownership(), flow_rule_own_exit()
-                );
-            }
-        }
-        symbol = symbol + 1;
-    }
 }

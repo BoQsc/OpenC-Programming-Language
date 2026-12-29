@@ -1,0 +1,1 @@
+import system.text; text make() { return "a\0b\n\u{1F600}"; } i32 main() { text x = make(); if text.byte_length(x) != 8 { return 1; } if x != "a\0b\n😀" || x == "a" || x == "a\0c\n😀" { return 2; } if "" != "" { return 3; } return 0; }

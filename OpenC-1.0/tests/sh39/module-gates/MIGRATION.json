@@ -1,0 +1,19 @@
+{
+  "schema": "openc.sh39.test_fixture_migration.v1",
+  "state": "AUTHORED_NOT_QUALIFIED",
+  "prior_sources": [
+    {
+      "path": "compiler/selfhost/source/sh39_module_graph_gate_fixtures.p",
+      "sha256": "ab9df060a600f04437a769a19d0999d11cc4a94a15277a073acfe68560b87f6f",
+      "bytes": 8982
+    }
+  ],
+  "data": "tests/sh39/module-gates/cases.author.json",
+  "sha256": "cb3ae5379ec9d512676b014600c5242efdc534205f929b3477392cd63e050270",
+  "retained_cases": 27,
+  "retained_component_cases": 18,
+  "scope": "All ten fields of each of the 27 original getter results were exported by the existing compiled getter in original order. Module parsing, ownership inspection, public Windows/hosted dependency gates and all authoritative assertions remain native OpenC.",
+  "full_component_status": "NOT_PASSED: prior outer 300000 ms measurement expired during full hosted dependency",
+  "verifier_implementation_externalized": false,
+  "historical_certificates_modified": false
+}

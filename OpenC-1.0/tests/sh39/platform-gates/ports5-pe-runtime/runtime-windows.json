@@ -1,0 +1,15 @@
+{
+  "schema": "openc.windows_pe32_runtime.v1",
+  "status": "PASS",
+  "source_profile": "SH16_WINDOWS_RUNTIME_PROOF",
+  "subsystem": "windows",
+  "image_bytes": 6144,
+  "entry_bytes": 589,
+  "panic_bytes": 67,
+  "sections": 7,
+  "imports": 30,
+  "crt_imports": 0,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false,
+  "deterministic_timestamp": 0
+}

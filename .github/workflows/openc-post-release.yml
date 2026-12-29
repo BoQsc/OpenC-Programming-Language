@@ -1,11 +1,12 @@
-name: OpenC published release integrity
+name: OpenC published release integrity (native)
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
     paths:
-      - OpenC-1.0/scripts/verify_sh27_post_release.py
+      - OpenC-1.0/compiler/selfhost/source/sh39_release_public.p
+      - OpenC-1.0/compiler/selfhost/source/sh39_release_http.p
+      - OpenC-1.0/compiler/selfhost/source/sh39_ci.p
       - .github/workflows/openc-post-release.yml
   workflow_dispatch:
 
@@ -18,24 +19,47 @@ concurrency:
 
 jobs:
   verify:
-    name: Stream-verify immutable v1.0.0
-    runs-on: windows-latest
+    name: Native stream verification of immutable v1.0.0
+    runs-on: windows-2025
     timeout-minutes: 20
-
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool ci "{0}"'
     steps:
-      - name: Check out verifier
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
-      - name: Download and verify all public release assets
-        run: >-
-          python OpenC-1.0/scripts/verify_sh27_post_release.py
-          --output artifacts/sh27-public-release-verification.json
-
-      - name: Retain verification evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          name: OpenC-1.0.0-public-integrity-${{ github.run_id }}
+          persist-credentials: false
+      - name: Obtain explicitly registered qualification inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /qualification/SH39_ADMISSION.json
+      - name: Verify native policy contracts, pinned tag and all fifteen streamed assets
+        run: |
+          {
+            "schema": "openc.sh39.ci_request.v1",
+            "operation": "releasepublic",
+            "root": "OpenC-1.0",
+            "output": "artifacts/sh39-public-integrity",
+            "compiler": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "compiler_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }}
+          }
+      - name: Retain native verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: OpenC-1.0.0-public-integrity-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 90
-          path: artifacts/sh27-public-release-verification.json
+          path: |
+            .openc-sh39-inputs/qualification/SH39_ADMISSION.json
+            artifacts/sh39-public-integrity/ci.json
+            artifacts/sh39-public-integrity/operation.*.txt
+            artifacts/sh39-public-integrity/public-release/*.json

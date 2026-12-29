@@ -2,6 +2,10 @@
 
 Converts UTF-8 bytes and provides checked access and deterministic comparison.
 
+SH-39 adds `starts_with`, `ends_with`, `strip_prefix`, `strip_suffix`, checked
+`slice_bytes`, and bounded `replace_all`. See the [foundation contracts and
+native test evidence](../../docs/sh39/filesystem.md#generator-text-and-path-primitives).
+
 [OpenC source](source/text.p) · [Library index](../README.md) · [Full reference](../../docs/REFERENCE.md) · [Capabilities](../../docs/CAPABILITIES.md) · [Hosted contract](../../standard/hosted/OpenC_Hosted_Current.md)
 
 ## Original Hosted functions (8)

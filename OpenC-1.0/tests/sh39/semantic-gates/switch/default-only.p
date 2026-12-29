@@ -1,0 +1,3 @@
+import system.io;i32 subject(){io.print("subject;");return 2;}
+i32 main(){switch 3{default{return 22;}}return 44;}
+

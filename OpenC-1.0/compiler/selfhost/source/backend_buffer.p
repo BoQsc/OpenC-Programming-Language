@@ -32,6 +32,7 @@ unsafe DBuffer d_buffer_create(usize capacity) {
 
 unsafe void d_buffer_destroy(ref DBuffer buffer) {
     memory.free(buffer.data);
+    buffer.data = null;
     buffer.length = 0;
     buffer.capacity = 0;
     buffer.ok = false;
@@ -42,6 +43,24 @@ unsafe void d_buffer_destroy(ref DBuffer buffer) {
 unsafe void d_buffer_destroy_owner(ptr byte owner) {
     ref DBuffer buffer = *(reinterpret(ptr DBuffer, owner));
     d_buffer_destroy(buffer);
+}
+
+unsafe bool native_stream_reserve(ref DBuffer buffer, usize additional, usize ceiling) {
+    usize limit = ceiling; if limit == 0 { limit = buffer.capacity; }
+    if !buffer.ok || buffer.length > buffer.capacity || (buffer.data == null && buffer.capacity != 0) ||
+        additional > limit || buffer.length > limit - additional {
+        buffer.ok = false; return false;
+    }
+    usize required = buffer.length + additional;
+    if required <= buffer.capacity { return true; }
+    usize capacity = buffer.capacity; if capacity == 0 { capacity = 1; }
+    while capacity < required {
+        if capacity > limit / 2 { capacity = limit; } else { capacity = capacity * 2; }
+    }
+    ptr byte replacement = memory.alloc(capacity);
+    if replacement == null { buffer.ok = false; return false; }
+    if buffer.length != 0 { text.copy_utf8_unchecked(replacement, text.from_utf8(buffer.data, buffer.length)); }
+    memory.free(buffer.data); buffer.data = replacement; buffer.capacity = capacity; return true;
 }
 
 unsafe void d_put_byte(ref DBuffer buffer, u8 value) {

@@ -1,0 +1,85 @@
+{
+  "schema": "openc.sh39.release_command_tests.v1",
+  "scope": "standalone-entry-not-canonical-dispatch-or-complete-release-workflows",
+  "case_count": 13,
+  "rows": [
+    {
+      "name": "valid-production",
+      "path": "tests/sh39/release-automation/requests/valid-production.json",
+      "sha256": "4f3a2a8c9ff936a15218d1f3d45d369510bf283331628d967278728cb3e1d91f",
+      "expected": true
+    },
+    {
+      "name": "wrong-file-digest",
+      "path": "tests/sh39/release-automation/requests/wrong-file-digest.json",
+      "sha256": "0a29658e946a65572d16f828538bd2c5385b2fbad6d89413d979630cf524cc7a",
+      "expected": false
+    },
+    {
+      "name": "wrong-compiler",
+      "path": "tests/sh39/release-automation/requests/wrong-compiler.json",
+      "sha256": "0c53bdc4ac670ba326022d20ee94304b3e0357332f96f4f012bdb0a41b38e6b2",
+      "expected": false
+    },
+    {
+      "name": "wrong-corpus",
+      "path": "tests/sh39/release-automation/requests/wrong-corpus.json",
+      "sha256": "dcf3e9ffa57560e337d4fc415ee0ac3e4d27df9d42592c00b081c9fa93132af8",
+      "expected": false
+    },
+    {
+      "name": "reject-parent-traversal",
+      "path": "tests/sh39/release-automation/requests/reject-parent-traversal.json",
+      "sha256": "50777ec4f17763f8dca91925b250b75cc3b9c1ad3a4fa6fb9358f05995afc7a6",
+      "expected": false
+    },
+    {
+      "name": "reject-unknown-field",
+      "path": "tests/sh39/release-automation/requests/reject-unknown-field.json",
+      "sha256": "733bda0fcfba804557e2a200542e65b86e142ec2c4db30a5033943cc8af9b99e",
+      "expected": false
+    },
+    {
+      "name": "reject-publish-operation",
+      "path": "tests/sh39/release-automation/requests/reject-publish-operation.json",
+      "sha256": "f812f12549cd3477243b404219cec82b7c4a872c1c2b29547de9311fb14b54ee",
+      "expected": false
+    },
+    {
+      "name": "reject-unknown-kind",
+      "path": "tests/sh39/release-automation/requests/reject-unknown-kind.json",
+      "sha256": "1fbb5291a1c581b95a0f76b55dc4d8f52cfab84d695c7b4b86e321ff8a4f4713",
+      "expected": false
+    },
+    {
+      "name": "reject-missing-report",
+      "path": "tests/sh39/release-automation/requests/reject-missing-report.json",
+      "sha256": "4f3b082a67a1f79de0911b911dba797eab48525d5f98f5d0c039838865dd76ef",
+      "expected": false
+    },
+    {
+      "name": "reject-boolean-compiler",
+      "path": "tests/sh39/release-automation/requests/reject-boolean-compiler.json",
+      "sha256": "74f479cf974a8a8ef320f05270475344c7bdfba2bffefbddde01ca10f453ede1",
+      "expected": false
+    },
+    {
+      "name": "valid-function-scale",
+      "path": "tests/sh39/release-automation/requests/valid-function-scale.json",
+      "sha256": "1f4def7e8d07276846a10a8c9d89f265f3b64be2dc347d994c55159fa2d52e44",
+      "expected": true
+    },
+    {
+      "name": "valid-file-scale",
+      "path": "tests/sh39/release-automation/requests/valid-file-scale.json",
+      "sha256": "e93673ce5fae4d736074fe4d7d65861fedf190200a890686891c71c18c89f96b",
+      "expected": true
+    },
+    {
+      "name": "valid-modules",
+      "path": "tests/sh39/release-automation/requests/valid-modules.json",
+      "sha256": "8cf3bfba96576c5c59e8ac36add3f65df79824186ee33291038097d6a87cb4f3",
+      "expected": true
+    }
+  ]
+}

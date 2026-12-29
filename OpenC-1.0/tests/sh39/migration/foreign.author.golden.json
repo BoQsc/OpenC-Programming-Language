@@ -1,0 +1,121 @@
+{
+  "schema": "openc.sh39.foreign_migration_golden.v1",
+  "gate": "sh39-foreign-runtime-unavailable",
+  "case_count": 11,
+  "required_observations": 11,
+  "allow_selection": false,
+  "original_compiler_image_only": true,
+  "native_run_semantics": "separately-supervised-produced-artifact",
+  "required_generations": 1,
+  "full_20_generation_lineage_separately_required": true,
+  "limits": {
+    "private_bytes": 268435456,
+    "job_private_bytes": 268435456,
+    "working_set_bytes": 67108864,
+    "output_bytes": 1048576,
+    "normal_timeout_ms": 30000,
+    "bootstrap_timeout_ms": 300000,
+    "verifier_input_bytes": 33554432
+  },
+  "native_source": {
+    "source": "tests/sh39/migration/foreign_native.p",
+    "sha256": "3c40909636acc8a603352fd008ace3a479d98bb3042ee98da3e53424a65f7049"
+  },
+  "script_source": {
+    "source": "tests/sh39/migration/foreign_script.p",
+    "sha256": "35ec8202b4e2f80cb5e119d2fc541e85d265dc1d60332adced404461a4276f9b"
+  },
+  "stdout": "SH39 isolated compiler 世界🙂\n",
+  "eval": "6 * 7",
+  "eval_stdout": "42\n",
+  "rows": [
+    {
+      "name": "copied-image-isolation",
+      "action": 0,
+      "timeout_ms": 30000,
+      "probe": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "copied-image-native-build",
+      "action": 1,
+      "timeout_ms": 30000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "copied-image-artifact-run",
+      "action": 2,
+      "timeout_ms": 30000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "copied-image-script",
+      "action": 3,
+      "timeout_ms": 30000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "copied-image-eval",
+      "action": 4,
+      "timeout_ms": 30000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "source-self-bootstrap",
+      "action": 5,
+      "timeout_ms": 300000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "bootstrapped-image-isolation",
+      "action": 6,
+      "timeout_ms": 30000,
+      "probe": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "bootstrapped-image-native-build",
+      "action": 7,
+      "timeout_ms": 30000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "bootstrapped-image-artifact-run",
+      "action": 8,
+      "timeout_ms": 30000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "bootstrapped-image-script",
+      "action": 9,
+      "timeout_ms": 30000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "name": "bootstrapped-image-eval",
+      "action": 10,
+      "timeout_ms": 30000,
+      "probe": false,
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ]
+}

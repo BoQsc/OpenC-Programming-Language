@@ -1,0 +1,2904 @@
+{
+  "schema": "openc.sh39.semantic_golden.v1",
+  "gate": "compound-assignments",
+  "authority": "compiler/selfhost/verify_sh28_compound_assignments.py",
+  "authority_sha256": "ab31369cb038424fb2a449c194c66927ae5d0af1f054e9e5bd5d7ce6d0f5b566",
+  "case_count": 49,
+  "required_observations": 98,
+  "required_modes": [
+    "native",
+    "vm"
+  ],
+  "allow_selection": false,
+  "rows": [
+    {
+      "name": "minimal-add",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/minimal-add.p",
+      "native_source_sha256": "91a9ffd00f2f500271740a65427c991510395933e1bc1be29c5bf2e7012eaad6",
+      "native_render_bytes": 47,
+      "native_render_sha256": "7670dc1057dd2294cf2b524b5fa202c1f20cfd8d641e27254cc93d7b9d4a1ebd",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/minimal-add.vm.p",
+      "vm_source_sha256": "369d5d4131a3088f8724d9bf705003bd4ca6adc89f1b984bb35e1303bf897ffc",
+      "vm_render_bytes": 119,
+      "vm_render_sha256": "64a10bfac23f7a7a0d676763365219a869c05abe60dfadab7057f78fd33eabde",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "loop-progress",
+      "assertion": "value",
+      "expected_value": 15,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/loop-progress.p",
+      "native_source_sha256": "7530d9b1b4ab9c508850bb9578d242140423858f31e8b40f975e1a1c0f9c68c5",
+      "native_render_bytes": 67,
+      "native_render_sha256": "82107e177dcf8b3a314a70a11883097164638933e6d6159dc551b164548b3799",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/loop-progress.vm.p",
+      "vm_source_sha256": "f059af7b40f81efff319a416bc6feeb6c4d3a903056f35be45fed9db245d0f27",
+      "vm_render_bytes": 139,
+      "vm_render_sha256": "fe185be37b04af9e0556a4a56445c78d5d040f15a52bed99be44229b7463fe38",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          15
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=15",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "subtract",
+      "assertion": "value",
+      "expected_value": 12,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/subtract.p",
+      "native_source_sha256": "334b3f0cfd98e6eec428f19e722f7538eac1285a5aa310617801c340c3846719",
+      "native_render_bytes": 36,
+      "native_render_sha256": "8e5dfa4d8bbf02b60baf80211984360c0c472b605b47113f9bc863f6e1e45bcc",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/subtract.vm.p",
+      "vm_source_sha256": "99dbd3e5170cd0f4c052d73f1751fcddbd66ca4e2793f63a04d35f24b929d9a3",
+      "vm_render_bytes": 108,
+      "vm_render_sha256": "56f7cf78826d9fd5b181cf451b65a8aaedbb3ba055e179267965b6d2d95d427d",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          12
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=12",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "multiply",
+      "assertion": "value",
+      "expected_value": 21,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/multiply.p",
+      "native_source_sha256": "dee55b401d72068f82a626ff24630b9f26af61b8258551f19b8a7e81e7e9d712",
+      "native_render_bytes": 35,
+      "native_render_sha256": "9c3f81fe8dedbc7d90aeba2a6f0664db16b55ce4015bca38ab1525afb159c4f3",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/multiply.vm.p",
+      "vm_source_sha256": "8d263b8d4e2978cc3e821cc50203c226faaf33949eba31691ddbdff31f11bf47",
+      "vm_render_bytes": 107,
+      "vm_render_sha256": "75be0ad95b3faea4355518157fdb60b695abacfa0015901eb19ed8cb9c6bb6f7",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          21
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=21",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "divide",
+      "assertion": "value",
+      "expected_value": 6,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/divide.p",
+      "native_source_sha256": "0081921d49122cde21d03fb71193c15d44860f384d69050e3dd43b0d1d356794",
+      "native_render_bytes": 36,
+      "native_render_sha256": "26531abf361edd6f86f7c8b2b706acebe370b5832ac896dfd26bd64942f552cf",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/divide.vm.p",
+      "vm_source_sha256": "89d71a80faacfcab859581d26c88d55397121dcfcfe494c03eaf43b21cdf23c3",
+      "vm_render_bytes": 108,
+      "vm_render_sha256": "ac90e4bbc6cbbb1ef5c9943da8e3dcccae49dd30a7fa40712c18fd4f8b009603",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          6
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=6",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "remainder",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/remainder.p",
+      "native_source_sha256": "8a3b7543ca4e6347b2bd4786993bdaf03af04256bb79ac23401d2891d61c5db4",
+      "native_render_bytes": 36,
+      "native_render_sha256": "e38a117b22bd641df5aed6f3049b59fb030e87c936055f2ad60d4f2c207ff636",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/remainder.vm.p",
+      "vm_source_sha256": "633dcd52c0c9c67a9cbef6d90144bf7bc345e95253b16d1d4e769147f563168a",
+      "vm_render_bytes": 108,
+      "vm_render_sha256": "2633f9dd7ce7030ece944d0617bf7589624ef973b9bf00656cc2ad6d0133fa6b",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "and",
+      "assertion": "value",
+      "expected_value": 12,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/and.p",
+      "native_source_sha256": "3fbf00dc7ab36b7b5b06acd46833e9876151b188dbcd5ae9b3f63f9f37bc9c7e",
+      "native_render_bytes": 47,
+      "native_render_sha256": "65b81e3ce89bfc1180df9c009abc72ebfcaa015b1ad24419157f0682888737cb",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/and.vm.p",
+      "vm_source_sha256": "081f6f152aa7c5bc0bc3d1f761fc1e051c8b3bc2c72258be51e72686b8e7c8c5",
+      "vm_render_bytes": 119,
+      "vm_render_sha256": "b5bde2a7507f049ae7804161bfd67e9b2fe1cdcc266414b6ad39ecdd1218c655",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          12
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=12",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "or",
+      "assertion": "value",
+      "expected_value": 23,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/or.p",
+      "native_source_sha256": "9736488b6c6dcad1424e7cc70391b309960a09964d9fb45c38e1e7c1fd152267",
+      "native_render_bytes": 46,
+      "native_render_sha256": "80163a0ba60c5a7f9fc09cdd53863f27dacb204ffc149ad0a23d4aebd95c3ee3",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/or.vm.p",
+      "vm_source_sha256": "90b57654c945baeef2a6849c57dc57e89c143440973966015174dc3d04f6222d",
+      "vm_render_bytes": 118,
+      "vm_render_sha256": "6667a4f4bb800de973ebc694a37d55ae32adf2c5c1de5448d1e0fe1b51d16364",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          23
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=23",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "xor",
+      "assertion": "value",
+      "expected_value": 19,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/xor.p",
+      "native_source_sha256": "692eaf9eac2fc7e12e314a2c6eee89022714eb47333381fd7bec2c29b09112fc",
+      "native_render_bytes": 47,
+      "native_render_sha256": "710f33f09d448dc1543e6446f80ae0b07f3b9a581a42d3c6bbe73114224f6640",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/xor.vm.p",
+      "vm_source_sha256": "8b589907c107ee59821095ca0c148d6fa0b90007d9c174d9625825083c0b8b36",
+      "vm_render_bytes": 119,
+      "vm_render_sha256": "ae96dc3bfb691baa6d8c1b932968033aea5c546b5ffcee3415ab2dc41bfb0240",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          19
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=19",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "shift-left",
+      "assertion": "value",
+      "expected_value": 24,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/shift-left.p",
+      "native_source_sha256": "001fdf282d25111edf70fbe7896a4e29db9d04afcb27fae75b0bac7bddaf1e5b",
+      "native_render_bytes": 46,
+      "native_render_sha256": "beb6860ea585fd78ffb2efa30861142883db4608ca2a35ee76f03faa58642da1",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/shift-left.vm.p",
+      "vm_source_sha256": "9be285f502ee2ee799abeb48c6c95f3fdc6fbaf362bf709b3c212244b78dea31",
+      "vm_render_bytes": 118,
+      "vm_render_sha256": "8fa2cb4dc63b3d93badf48611a65ceb7e3f9be92c2f452916f81d6e2a11a8cfd",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          24
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=24",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "shift-right",
+      "assertion": "value",
+      "expected_value": 5,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/shift-right.p",
+      "native_source_sha256": "4c42032ddddee7c11c968102aeff117f0fe465bf0198d5f2f9dfee01242b699c",
+      "native_render_bytes": 47,
+      "native_render_sha256": "d80fa58e768164221d8bf21f99fdc41ae7ffb9f1001eb9055e9c02e57a3c9071",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/shift-right.vm.p",
+      "vm_source_sha256": "bc7558bdb932932468c4ed815f2457a7222b5e77ad3098781a967454993cf569",
+      "vm_render_bytes": 119,
+      "vm_render_sha256": "7b1a767aa518a614ff0cfe84df564ed5a87750079752b5e3b7622643800b13c3",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          5
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=5",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "signed-divide-remainder",
+      "assertion": "value",
+      "expected_value": 11,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/signed-divide-remainder.p",
+      "native_source_sha256": "ab6dcb411cce49530759f729b65e3eac0b95197e48cbc34c6f4102f8d63b6ea0",
+      "native_render_bytes": 57,
+      "native_render_sha256": "59099199b36056d26aaee147f24d802f55e1ca70ca77f499cacc74af1b29eeb4",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/signed-divide-remainder.vm.p",
+      "vm_source_sha256": "31548b2e40a08d4559d1e6e58795857488c10d1f4629dae6677b4e3412f69859",
+      "vm_render_bytes": 129,
+      "vm_render_sha256": "85343b59dbe49ba2a081049bad622a31c05c48af8a0d3da55176e12b6a5b6da6",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          11
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=11",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "narrow",
+      "assertion": "value",
+      "expected_value": 7,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/narrow.p",
+      "native_source_sha256": "5672585731d46fe11bed59b5c311cad7e9614d3d61d7c8d133d78be082c57122",
+      "native_render_bytes": 70,
+      "native_render_sha256": "4796cb5326f2ed441ebe2f4791d329a25ddceb791b9536d3ef474ab970e2b19b",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/narrow.vm.p",
+      "vm_source_sha256": "9ff78a215bec1c71ad23c8c647d26ccf6a03b8cc76a7dfb86c553b40e7490d80",
+      "vm_render_bytes": 142,
+      "vm_render_sha256": "e79b1d7a2884aa06b4dcd4f599ce1fb77914b5f764768f10c2b9f5ce019900d4",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          7
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=7",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "wide",
+      "assertion": "value",
+      "expected_value": 34,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/wide.p",
+      "native_source_sha256": "53c1e724e100edfea01d2a81d6c1f9e8a71f53049b461dccec53e261ff5ea681",
+      "native_render_bytes": 74,
+      "native_render_sha256": "6900cd3ed729720e0b039453b5d522cf39dbe9181ea2b1259247b9f3bf38d628",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/wide.vm.p",
+      "vm_source_sha256": "75af23ad71f07e7936174c618b804d388e21161b51bc94355d69877925387de1",
+      "vm_render_bytes": 146,
+      "vm_render_sha256": "afd8cba4616c35d37482acd7e7ea5494105d3fc3410ca3a6b1512d3f76b35f5d",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          34
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=34",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "float64",
+      "assertion": "value",
+      "expected_value": 42,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/float64.p",
+      "native_source_sha256": "ed0803d4ade2c13e088c0022bcaa840960818ae86bc73454fdf102480bc2f8fa",
+      "native_render_bytes": 81,
+      "native_render_sha256": "5e65f84e96bea94ab2d6a2feef30643a5181f8b13e70a88aee243dc4fc22eb79",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/float64.vm.p",
+      "vm_source_sha256": "76ee70e7977bb01c993d93b6c02d79cfd4ac2279ec1b48dc86daadbdb37fbeb0",
+      "vm_render_bytes": 153,
+      "vm_render_sha256": "e6871cb22d1866fd37ce3c32cc0cfafe277e43ddcaece60cf2afba1624e6b383",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          42
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "float32",
+      "assertion": "value",
+      "expected_value": 42,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/float32.p",
+      "native_source_sha256": "5692d6889545ee6f9facce1ef69908b0e06d167c6da5e8353635803a5ad30d89",
+      "native_render_bytes": 124,
+      "native_render_sha256": "3e4e2c136b1e7f579b16d56752849b09068f65881924f6de457dc1aef682276c",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/float32.vm.p",
+      "vm_source_sha256": "425c58e45335f6905c50050900feb370e25f9e60f1454630b371e15b05b5b1af",
+      "vm_render_bytes": 196,
+      "vm_render_sha256": "5a16f148c5004c66165f16156437c334b48aabd92ba80d57b9b2a8052e92c85d",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          42
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "parameter",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/parameter.p",
+      "native_source_sha256": "f0c89641fdace41e7561fbb09d74e098f5aa99a4a3c2ca0e2770085206466f6d",
+      "native_render_bytes": 59,
+      "native_render_sha256": "27707f6d0416ac05557f5895175d99585e272919b381bad2878b6b65b04ab8c9",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/parameter.vm.p",
+      "vm_source_sha256": "10a4d88d16107c6b581c028bda5e230cf7518b6a31120bbcfbc40c22514e9c34",
+      "vm_render_bytes": 131,
+      "vm_render_sha256": "0c12b46488debc9dd78641c756cad2f36d67d983a7e7e8e1074556ae29c03519",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "ref-destination",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/ref-destination.p",
+      "native_source_sha256": "e52a04dfca09f3865e4417146402261e071e32a9aebf916b60c79161212a72ed",
+      "native_render_bytes": 65,
+      "native_render_sha256": "ec7c8ff3629019c5d4e2ee6dfb8583639b89fedcf9941c836b54d07c6acc085e",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/ref-destination.vm.p",
+      "vm_source_sha256": "d9cbf4b404360a34feea5ea91687722891d52e159df3086511752605a9aa0733",
+      "vm_render_bytes": 137,
+      "vm_render_sha256": "2198af8d3128a354c8be5ba417fa7d0a4e2fd544139b882c6b74222cb8e8a840",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "ref-rhs",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/ref-rhs.p",
+      "native_source_sha256": "bc68e89d3d3d914c34b6abe455e0c09a7841c58afe5529a392294d77a712e279",
+      "native_render_bytes": 79,
+      "native_render_sha256": "48bae28ba03d84c56bc2f48071df1b8ae89fb8acfeb5e07c4829a895c0e8b1de",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/ref-rhs.vm.p",
+      "vm_source_sha256": "5d556bae1f73f3a2ee111c459ffe1d26bca09411f0d0218a88014d28db74137b",
+      "vm_render_bytes": 151,
+      "vm_render_sha256": "c29fa1e2ca5976d556e7f92c89e803776a9f34b998576575aefb992cc8c35fa8",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "ref-local",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/ref-local.p",
+      "native_source_sha256": "2ed3c1a25e02ae5e0b41d8bc085dbe6922c5c2d5ed0054b929f00c482cf171ff",
+      "native_render_bytes": 47,
+      "native_render_sha256": "c21ab3fae9347e53231b47de5ad3e0edb033f0ab941c864417b406207ffbef5e",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/ref-local.vm.p",
+      "vm_source_sha256": "ab58ea08dc6f2cec20a030d48eabc7b279ca4f1db59d436af0033e974040d06c",
+      "vm_render_bytes": 119,
+      "vm_render_sha256": "c0d0dfcab839389e61c94c3aaf8d31b51e3e146d5bd0d0a1136475bf585911c5",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "field",
+      "assertion": "value",
+      "expected_value": 43,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/field.p",
+      "native_source_sha256": "87ea85d4c5cc559357896f23b815333203a005cb1dbdc80f9555dec3d6d19256",
+      "native_render_bytes": 94,
+      "native_render_sha256": "b30b49bdea89c941a754b7dc1c90c3ce500ce3327239b7f92611318d4856a777",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/field.vm.p",
+      "vm_source_sha256": "2be01e61a357493852b17c277b54e4f1a9db3c3d847e409fc384e0273a58e991",
+      "vm_render_bytes": 166,
+      "vm_render_sha256": "6da7067bb12ece5485300088afd5a251e47310638fa68ca7b15aa041404945f7",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          43
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=43",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "nested-field",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/nested-field.p",
+      "native_source_sha256": "8955cd73b025225bcb983613d993626a580de1d1024c599e9c571d7a24c3f804",
+      "native_render_bytes": 81,
+      "native_render_sha256": "a7de5179756c0f0caa0d5dfc5f2da584872eddda43907e0037e3d2e28d8f6fab",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/nested-field.vm.p",
+      "vm_source_sha256": "2305aee56613471ec93885bdf0eb711ff2fb5eefe33ec08166266522d1bd7165",
+      "vm_render_bytes": 153,
+      "vm_render_sha256": "6ec089da41c74fc32e8cb099b3709f57d6e3432c44b6b10c5bea76fa8c51ada2",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "index-once",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/index-once.p",
+      "native_source_sha256": "2473e5cbfd0a3b39b2e819cd95b5b6f3ae25e47dfd65b39cd27682f28ab1cdc0",
+      "native_render_bytes": 153,
+      "native_render_sha256": "552bce603fd280506d843835d557873e5f724bc0b85724c4bac1f310617ab750",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/index-once.vm.p",
+      "vm_source_sha256": "23af5190852f9158203ff348378aa1fdeab0a0370b3f73ac0f33eb65577fc72c",
+      "vm_render_bytes": 225,
+      "vm_render_sha256": "bf952f7174879d764a54ccb19cf8f935508af3459a2cc3223683cfe91ef7575d",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "index;rhs;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "index;rhs;RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "snapshot-before-rhs",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/snapshot-before-rhs.p",
+      "native_source_sha256": "1ee4e1a3e58a6ea726a3e64edb26c2ece28bcd887dc89020bb35979ef434a69f",
+      "native_render_bytes": 108,
+      "native_render_sha256": "1ac9690b560f8be6f4a9ba52c77813b4e59fab515c676864aaa064f0fc1fa92d",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/snapshot-before-rhs.vm.p",
+      "vm_source_sha256": "aa8066960daca0c6473ea75a2f2c25be11807d04d27d55ae5d4ac09d8c9aecf4",
+      "vm_render_bytes": 180,
+      "vm_render_sha256": "1a34d8e85ba35d9dc16f796acb258e107086802637a8c61bf69450800b006dda",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "rhs;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "rhs;RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "index-snapshot-before-rhs",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/index-snapshot-before-rhs.p",
+      "native_source_sha256": "fdea214fa2268e2d54cc7e17b7fc3277dbbc45cdaca0cc32a3e3dcdf4147f59e",
+      "native_render_bytes": 86,
+      "native_render_sha256": "7b1a00bc2c31705878e3bf52f78b32ce8ea092f70d4d94dc09ec3014d8d103db",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/index-snapshot-before-rhs.vm.p",
+      "vm_source_sha256": "491afbd317131ec8d168cb3ea7970f5c36ca46512a2346d197a03bd2173d5c79",
+      "vm_render_bytes": 158,
+      "vm_render_sha256": "2ab3c43f8b4830e1d7e9e6a8d7e3155cd9db2a979399e96d039f74da38f1ab80",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "assignment-value",
+      "assertion": "value",
+      "expected_value": 6,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/assignment-value.p",
+      "native_source_sha256": "2798d5757a66bbac6575a30994f23a2a30602125083ce03a6b1381537b29ea15",
+      "native_render_bytes": 45,
+      "native_render_sha256": "2b65778e2fa0575499165774ad4344bb3509fb0ea85bacbed33e1dfa761a4bf7",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/assignment-value.vm.p",
+      "vm_source_sha256": "f929c6189004add8e32405929f824740c9f5406adfef91b4d8c1db04675971fc",
+      "vm_render_bytes": 117,
+      "vm_render_sha256": "8d251e8a6a1c2fe2d2badd7a83a23a5f5776dcb7b1bb997758d755d73d9e9271",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          6
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=6",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "nested-assignment",
+      "assertion": "value",
+      "expected_value": 13,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/nested-assignment.p",
+      "native_source_sha256": "22640ea3e30ba160d2f9c2a96c0a7d95acda7bf730d6ad23cfb3570957f5e7c6",
+      "native_render_bytes": 50,
+      "native_render_sha256": "f7b68000acb3601a599ad8443a04fb3e26540fd142bd03cb074a0e100a23e85c",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/nested-assignment.vm.p",
+      "vm_source_sha256": "f654957ae4e72fe5c4470bc89c9cf6f93531b85525638070a904fb9a33ad3bde",
+      "vm_render_bytes": 122,
+      "vm_render_sha256": "eb5438085b4b7df414d45b18c322a9efada52198621c4f3a4f72241b646e70f3",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          13
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=13",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "deref",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/deref.p",
+      "native_source_sha256": "49418c0c2af71d8a0671527e061ed59d12a87bb2c012fa455a0b90659d853cad",
+      "native_render_bytes": 56,
+      "native_render_sha256": "17e3091a9a8b148ee473cc10497515cdcef22dac8f5a354bf6cab3148f4de384",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/deref.vm.p",
+      "vm_source_sha256": "a8d5a60b1a972200e9c748e310780623d37f6cea18e771de97617eff8a777386",
+      "vm_render_bytes": 137,
+      "vm_render_sha256": "14f5a4d7ce7abfe55122c0c5c80dad76a59922aa47430d185146d06cf9fc7800",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "pointer-call-once",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/pointer-call-once.p",
+      "native_source_sha256": "0c6261566a687f4664c6092123c6ac90a2d895b5f4911eebeb0ca159cba1b276",
+      "native_render_bytes": 185,
+      "native_render_sha256": "b3506a3a8d7316891c12bd2f819e51f03654a7f570864ec142a2f220f487fbc7",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/pointer-call-once.vm.p",
+      "vm_source_sha256": "63b0ef83ce5ee22c1d54a503450eb9241291d9f3afb96962a8903cffd9688176",
+      "vm_render_bytes": 266,
+      "vm_render_sha256": "a40d999be513a8a9d7d4242679d7a5ec510720db2a7124a35630189612cececf",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "target;rhs;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "target;rhs;RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "plain-assignment",
+      "assertion": "value",
+      "expected_value": 2,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/plain-assignment.p",
+      "native_source_sha256": "82a13503781c09001f56289c6d692d60715adf5e125379636387ffb12e274364",
+      "native_render_bytes": 34,
+      "native_render_sha256": "e90bce40bf068a97b49cd24eb42bbf1d14091a9ab8429823d02f4aa24e73fdf9",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/plain-assignment.vm.p",
+      "vm_source_sha256": "e62344a7f111ec44ae9a0c9457d14236bf09c4f0b35e824cac4291d0cce7f2ac",
+      "vm_render_bytes": 106,
+      "vm_render_sha256": "0f8b40a21eff17eda06b4e01c2208df037c895380f9837d0ebfcaf242b64e29e",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          2
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=2",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "plain-compact-update",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/plain-compact-update.p",
+      "native_source_sha256": "c6632d28968fa37c94fcce5f01b0fa3cc7c5b6dc190784bd00fe24c8558ef823",
+      "native_render_bytes": 36,
+      "native_render_sha256": "1e5e9a92b5d721a186737ab4c9ae7ea49de2e9096b125b2288f910784d7ef579",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/plain-compact-update.vm.p",
+      "vm_source_sha256": "7c062841c9c0e1f82c9e64ff5751b730505b110f3b9e4d04ebaadb2e66c694cc",
+      "vm_render_bytes": 108,
+      "vm_render_sha256": "5ec8d745caf1eb451f4e2df4958e325f68f088112179ad95c8484f78409617fa",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "add-overflow",
+      "assertion": "checked-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/add-overflow.p",
+      "native_source_sha256": "5e38e250d8a29150f6d9d53e11bcdfdb7aca11320a9f6f2f71c20f2bafcb2181",
+      "native_render_bytes": 46,
+      "native_render_sha256": "69ce67199fc6480f28de14bd2e50b08779e2c374f160fd8ed946d3049f9ad55a",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/add-overflow.vm.p",
+      "vm_source_sha256": "2a83d5d443e6a1ca9460d554b621b7b688c0b67981c2d41dae7743c526324020",
+      "vm_render_bytes": 118,
+      "vm_render_sha256": "abb60048916cd05575ed67a8898a8bef0bc32ffa17c80f66dd24dd0790c94ae2",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "subtract-overflow",
+      "assertion": "checked-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/subtract-overflow.p",
+      "native_source_sha256": "cb9661e231c82a73fa9eb1ba652e62510c528db4a5f663afb6aeebe603164827",
+      "native_render_bytes": 47,
+      "native_render_sha256": "cc3ab37968c27e51a953cc56d78e69f633d32c1f44cf3868b7f4acd5232bf0d3",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/subtract-overflow.vm.p",
+      "vm_source_sha256": "be755f1253bf7e881de0b3338457515503031084edf2b62db6867295e7d34a4c",
+      "vm_render_bytes": 119,
+      "vm_render_sha256": "b3d83f850b18fca5f034aac362341c6af234c18d0dbefc958f74d04726add484",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "multiply-overflow",
+      "assertion": "checked-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/multiply-overflow.p",
+      "native_source_sha256": "5a79c93f31a00e6aa37723d76e7ab5f24bc5076404e252dce736ce7fdef5e6f8",
+      "native_render_bytes": 46,
+      "native_render_sha256": "aa5e5f110560d26b271ddda2da85189af273469a8af82069c29f2afb7766f4ca",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/multiply-overflow.vm.p",
+      "vm_source_sha256": "f0e6661ff69f038e41f3d49fcc14ff1420e04838a377db1269a25a1dd80764da",
+      "vm_render_bytes": 118,
+      "vm_render_sha256": "40baca79e9d73643444236636350f30a8dbd7c7565a34571ce0c1a0c6c7c4a54",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "divide-zero",
+      "assertion": "checked-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/divide-zero.p",
+      "native_source_sha256": "2ec3167a7c941f912139509cc7373490dfc50e24f2410403ba3da2da80a220e2",
+      "native_render_bytes": 61,
+      "native_render_sha256": "c756e4eb115cb54a09955e33a68c4a5421d00834fe82d7847d266a12c9329299",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/divide-zero.vm.p",
+      "vm_source_sha256": "c9c9745e21f2291ee80464159b2392c0fb6a5bd816183ebcbf909978037fa2d4",
+      "vm_render_bytes": 133,
+      "vm_render_sha256": "dae7eeb6b91369ae7fdd631e685097090b749c6049bfeeddf1092ff39bc32cbf",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "remainder-zero",
+      "assertion": "checked-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/remainder-zero.p",
+      "native_source_sha256": "c3161a3055ec51d8027758817353ae6bd5df59b317dc158bad00f5653ca544b7",
+      "native_render_bytes": 61,
+      "native_render_sha256": "294e56de2768ac85f80196aad640195edf96739bcfe66000be935dc3e66a892a",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/remainder-zero.vm.p",
+      "vm_source_sha256": "85a53e24481fa0161cb2d1ebe38a6039d6bc9dbedeb922e426ef01bfbab06145",
+      "vm_render_bytes": 133,
+      "vm_render_sha256": "0c6ad6e52090469e9b34acd491f7285085d3aa686d241e95884b8078fb014cdc",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "divide-overflow",
+      "assertion": "checked-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/divide-overflow.p",
+      "native_source_sha256": "8ee3499350c3d6a2d7a2113dfde3923066770ea19af5dd405446910c96a9da41",
+      "native_render_bytes": 48,
+      "native_render_sha256": "950ab897b85d9298a802fbb89be4cbbf8a242ae3e498e4c8a252d1683b543444",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/divide-overflow.vm.p",
+      "vm_source_sha256": "3bfb53bdf193aaeddf17b813225c6fbf8a86d2ccd051f81ca829a35d6600445b",
+      "vm_render_bytes": 120,
+      "vm_render_sha256": "a9d992788e8ab273997056007253f166dcd196cced172814f9d3b63a729f9278",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "shift-range",
+      "assertion": "checked-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/shift-range.p",
+      "native_source_sha256": "2fb4362da55971948d840fd097fa9933bdd27dbf4e04dd4310a2eeb93e3c30c2",
+      "native_render_bytes": 75,
+      "native_render_sha256": "2b858484726f72b68c9e97a5b328ec3054ac1eafc022070430b274b2feda91e9",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/shift-range.vm.p",
+      "vm_source_sha256": "f245d52afaea454f88243b49ba0fda5642ba6ae407210e79bfafe3b6321ad51a",
+      "vm_render_bytes": 147,
+      "vm_render_sha256": "6e945c00b7ea0563bae5684a381173b8273e2fd67d5a9714204ac829e360ea11",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "bounds-before-rhs",
+      "assertion": "checked-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/bounds-before-rhs.p",
+      "native_source_sha256": "91d22b7e5b3cd5b90741aa26bf9e9931487bf976126670aaae13ba051fd9ee63",
+      "native_render_bytes": 134,
+      "native_render_sha256": "2dff0da418cd8cf75c41c1f24873c41d2673be4bf0508df819ca75ddfd16065f",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/bounds-before-rhs.vm.p",
+      "vm_source_sha256": "15b5db05f91434877b0daf32669a4360a07c9aa0ecfae58db76a1df7e88a03d2",
+      "vm_render_bytes": 206,
+      "vm_render_sha256": "0753bf02a25e3cae681d97848a465de4bc6850799b9084ebd49d011715ad92f3",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "pointer-reassigned",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/pointer-reassigned.p",
+      "native_source_sha256": "28de35617902adb23ced2492b3c689096de2cebcc5622ef928673d1bd432bb36",
+      "native_render_bytes": 63,
+      "native_render_sha256": "25d14b33ea811b94a8ead3bb664b7f8e70aeb95e2f584ab3299197b0d7b0e5c9",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/pointer-reassigned.vm.p",
+      "vm_source_sha256": "173b43fd2abed564d41f28e3fbad06baa7a66f2bdb7b696e7427e4f5b3ebf407",
+      "vm_render_bytes": 144,
+      "vm_render_sha256": "d282d0b2390610db17f602740b811704f07792168eff4f95263d6149daf145d7",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "pointer-alias-snapshot",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/pointer-alias-snapshot.p",
+      "native_source_sha256": "d1fc520e1a49fa56e8a9f238fc989328bc48370a11a75714ac90fde44f417478",
+      "native_render_bytes": 75,
+      "native_render_sha256": "46e67ae67fdaa4afbb13dc5e4037d70b5d7ca8f34944fccf4df3621cea41ccb9",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/pointer-alias-snapshot.vm.p",
+      "vm_source_sha256": "18b52acdb04b3b84489a0a0446775af9966aa5051b93fe6debfb91bb0ad4abaa",
+      "vm_render_bytes": 156,
+      "vm_render_sha256": "0d222404eddb7afd8d2a01afdb65fac2639a80b1d3fe163bb90b47124bd341b9",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "null-target-before-rhs",
+      "assertion": "target-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/null-target-before-rhs.p",
+      "native_source_sha256": "5d8e8b7cb31ad06c765c0fb65189bb0874745cfb715b89529abc4e5caea51c19",
+      "native_render_bytes": 108,
+      "native_render_sha256": "b8f7be5deac94428beb27e0f307a78d77463de0ac4cf3e4ddae7a68bbd90d34c",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/null-target-before-rhs.vm.p",
+      "vm_source_sha256": "04d482584c609a7fab88fb26ef0a5f9cf1a2fd1b5caca9af9e4f7925803c49ed",
+      "vm_render_bytes": 189,
+      "vm_render_sha256": "0ca8ee98c95f02186b73fba311c4e8c4b064e8410f3351c82b0db754fa2c5a06",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70,
+          71
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC target fault"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "scalar-add-after-allocation",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/scalar-add-after-allocation.p",
+      "native_source_sha256": "141c682fec80aa08a9c3fabf81ac005b1e2cc9f127dc3e6465058ed4f90680a3",
+      "native_render_bytes": 111,
+      "native_render_sha256": "1427a9c4e5d452a35d84a3ae1e9ff710545829940c5c152549de8d2e0bc7cffd",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/scalar-add-after-allocation.vm.p",
+      "vm_source_sha256": "93e2ee997952821715d2ffe407aa4bf2f980a0b884e0d40d358a2e93d8bc4a22",
+      "vm_render_bytes": 192,
+      "vm_render_sha256": "11ca9f123398e2b82ef50feac3002490ec5eeeb48dc4b5c1a6c1ff030872f20b",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "allocation-byte-destination",
+      "assertion": "value",
+      "expected_value": 42,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/allocation-byte-destination.p",
+      "native_source_sha256": "99c059884da40cf8551715883a9a16c1cee19f93c5d84767b47cd3168d121884",
+      "native_render_bytes": 143,
+      "native_render_sha256": "6d5f20e09f2c3cfe3b45a7f6dd81699d78f672dc8741f611f2cb90a822a44fc6",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/allocation-byte-destination.vm.p",
+      "vm_source_sha256": "47f1dcac3826cce6c13fa5ef58478da0cdd64d75f93bff4454c9fe8e81180b38",
+      "vm_render_bytes": 224,
+      "vm_render_sha256": "143835b23c36995adf752779a532875724cd4b731b9491fac1dd173b14cad5dd",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          42
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "allocation-scalar-plain-add",
+      "assertion": "value",
+      "expected_value": 3,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/allocation-scalar-plain-add.p",
+      "native_source_sha256": "d44e152b79dc868f1629a5138598b77ab2037b0e69d3bd6eeb986f347a8df90c",
+      "native_render_bytes": 108,
+      "native_render_sha256": "41669675d59ead6527d11821e44b2a45224e8f27f622f817f61037b1eeaca580",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/allocation-scalar-plain-add.vm.p",
+      "vm_source_sha256": "3f4db44d4df980fa26b89bbfd79301a0e16cffec7f50b5d3bda70a108633a0fe",
+      "vm_render_bytes": 189,
+      "vm_render_sha256": "b7729c36b0cd9ae9a1eaaedfc6b11432a37971c687ccdecd361ce5d812508b93",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          3
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=3",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "pointer-self-update-provenance",
+      "assertion": "target-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/pointer-self-update-provenance.p",
+      "native_source_sha256": "05ce06f1ab54b233f9b71f4b651ca27f1d43f8c106946d8d25999441579c0757",
+      "native_render_bytes": 126,
+      "native_render_sha256": "c541e0c4e53cbb452daacb238d0b58997025cd3a07272ad9b9e0831ff17d985a",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/pointer-self-update-provenance.vm.p",
+      "vm_source_sha256": "3abd993b03b30f010393d23ec53a41586b343d50f063403e5fd14edb3a973aa5",
+      "vm_render_bytes": 207,
+      "vm_render_sha256": "6992836f22bd6a6a50793844529c2873b3c288f703f3d0232dea386282b0e9bc",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70,
+          71
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC target fault"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "typed-allocation-target",
+      "assertion": "target-fault",
+      "expected_value": null,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/typed-allocation-target.p",
+      "native_source_sha256": "30708ceee7111d8c79378d87006d069e834c7e3f74f931ba8800d202e6538eb8",
+      "native_render_bytes": 146,
+      "native_render_sha256": "3d97c426545ed703d30a463ef270602b5e2cc43b2cedd36050899817cd74ace2",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/typed-allocation-target.vm.p",
+      "vm_source_sha256": "052eaa286355adfbf8fa4dca2138bbc53929a1411cd2d140a2fce2c11716f3d3",
+      "vm_render_bytes": 227,
+      "vm_render_sha256": "c4c903ba70d5a893ab00ddb6f43ba67d65488803f419dda2fe137396c4a90a53",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70,
+          71
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC target fault"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "widened-rhs",
+      "assertion": "value",
+      "expected_value": 42,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/widened-rhs.p",
+      "native_source_sha256": "4304013e75fbd040bd921105fb1c0224e77394ff62fb886696182b0ddfa51b8c",
+      "native_render_bytes": 53,
+      "native_render_sha256": "c4ec5b444612a3298a2ed0fac0f39241973ef1e706a1499fdaa6a3af9315c7a2",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/widened-rhs.vm.p",
+      "vm_source_sha256": "0047c60270deed3ddf958accca9d2f1d253054b72520ef01657b080d277dbe17",
+      "vm_render_bytes": 125,
+      "vm_render_sha256": "e5067d144495d3066f64f0d1822cdd869fc41bfd8db88cd43e1107ace78c3a38",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          42
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "ref-widened-rhs",
+      "assertion": "value",
+      "expected_value": 42,
+      "native_source": "tests/sh39/semantic-gates/compound-assignments/ref-widened-rhs.p",
+      "native_source_sha256": "89200f211a4a48763c0d32ffd8f3044b27f77f53a145adfc6dada8707420ffaf",
+      "native_render_bytes": 88,
+      "native_render_sha256": "2764b40e97d7c25ae8a0f5b33e620b9f7fbc49adc8ac22a4d20065ae9453411e",
+      "vm_source": "tests/sh39/semantic-gates/compound-assignments/ref-widened-rhs.vm.p",
+      "vm_source_sha256": "84d38d2f633dd2192f056ee5fdd0ca87c10403f7ab271aa7f046fc06167485a3",
+      "vm_render_bytes": 160,
+      "vm_render_sha256": "c1a5a7fdc2b638a90c3a312b905df2c05233d33ac2804e33d90b122fbba0c9db",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          42
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    }
+  ]
+}

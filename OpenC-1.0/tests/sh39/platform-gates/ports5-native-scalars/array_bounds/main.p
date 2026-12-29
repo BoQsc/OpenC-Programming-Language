@@ -1,0 +1,1 @@
+i32 get(usize i) { i32[2] a = {1,2}; return a[i]; } i32 main() { return get(2); }

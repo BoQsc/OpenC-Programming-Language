@@ -167,6 +167,8 @@ unsafe usize ir_node_type_uncached(
             usize callee_length = read_record_field(
                 context.syntax_data, callee, 2
             );
+            if span_equals_ascii(context.source, callee_start, callee_length, "process.exit") ||
+                span_equals_ascii(context.source, callee_start, callee_length, "system.process.exit") { return semantic_type_void(); }
             if span_equals_ascii(context.source, callee_start, callee_length, "io.print") ||
                 span_equals_ascii(context.source, callee_start, callee_length, "system.io.print") ||
                 span_equals_ascii(context.source, callee_start, callee_length, "io.println") ||

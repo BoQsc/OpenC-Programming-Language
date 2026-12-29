@@ -1,0 +1,3855 @@
+{
+  "schema": "openc.sh39.lifetime_golden.v1",
+  "gate": "native-cleanup-coff",
+  "authority": "compiler/selfhost/verify_sh28_native_cleanup.py",
+  "authority_sha256": "89b891b4d87fb9b081b8211f4d5f79c94c0240cd179fc88dac455d3e32d079af",
+  "authorities": [
+    {
+      "path": "compiler/selfhost/verify_sh28_core_differential.py",
+      "sha256": "dc2d40871453e60de17cf638f72dcf4db15bb94bb7b611968288af3fe52cfcb9"
+    },
+    {
+      "path": "compiler/selfhost/test_sh28_eval.py",
+      "sha256": "3706723ded619d0c3705721baf6649aa91598dd01482bd8f080dbe402ecb87cd"
+    }
+  ],
+  "case_count": 63,
+  "required_modes": [
+    "native",
+    "vm"
+  ],
+  "required_observations": 126,
+  "allow_selection": false,
+  "rows": [
+    {
+      "name": "compound-checked-add",
+      "assertion": "checked-fault",
+      "expected_stdout": "2147483647",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-add.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-add.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "2147483647",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "2147483647",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "dd871b1a59fcc21e1e1b889318914ca818f5686be694c8e7a7289279cadf0c1d",
+      "native_render_bytes": 186,
+      "native_render_sha256": "fea9ee412000289d9fc47a4a6df02412598ec08e93dd87b981ca5aabb1649050",
+      "vm_source_sha256": "cbb7fe2ebc82b26a2efc41806b6da52aa32772a8907cd2dabd66ce29acd1a3bd",
+      "vm_render_bytes": 215,
+      "vm_render_sha256": "e94a441610a7e3d8d09ef317b095aa82db7320e0b93e0f16cb300d08e1d40800"
+    },
+    {
+      "name": "ordinary-checked-add",
+      "assertion": "checked-fault",
+      "expected_stdout": "2147483647",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-add.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-add.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "2147483647",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "2147483647",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "78e4f9688e10ed21f67b9eeb665a46722d412efab1f5d728718dd74acdb3438a",
+      "native_render_bytes": 193,
+      "native_render_sha256": "d537dd234caf7b21b18be0c85b72951dbf73b0bb502b0dfbc0343d990e3307e6",
+      "vm_source_sha256": "328d5794de8a0bd3bcd44b0b3cd5b2b19f1e5b82d2697f66be188e77ec664276",
+      "vm_render_bytes": 222,
+      "vm_render_sha256": "cfb5d51f26cf60378a37cf62223f0caf79ac07f7af8b81002a40b760589368fc"
+    },
+    {
+      "name": "compound-checked-subtract",
+      "assertion": "checked-fault",
+      "expected_stdout": "-2147483648",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-subtract.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-subtract.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-2147483648",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-2147483648",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "d7372d0c36790f39efd9c44262adbae1408403a18b4c355be5de1bcb777b56a9",
+      "native_render_bytes": 189,
+      "native_render_sha256": "7e8a44cbb789164b8fa6eb529594137838d1f28b2a466f369d9d67dd274d2a8a",
+      "vm_source_sha256": "093ed9225fdfe759c1e79cf94266bf4495a09d760ba8b4f54ad616f3aad3257d",
+      "vm_render_bytes": 218,
+      "vm_render_sha256": "3ea7ff47a7eed7ddd4a830e1f2f103e6744f16cebefb2d35a896552232547813"
+    },
+    {
+      "name": "ordinary-checked-subtract",
+      "assertion": "checked-fault",
+      "expected_stdout": "-2147483648",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-subtract.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-subtract.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-2147483648",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-2147483648",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "1ee4f5143a5d869d1c5875a92a4a1686621c02b0c11505411fd96fe69a80573a",
+      "native_render_bytes": 196,
+      "native_render_sha256": "bb0c646843cbbf03723e986486eba64b382ae5ce21cfe5f5f5a4976ed7148796",
+      "vm_source_sha256": "506f805393399fac70d7113704a843907145a0a6c31eeac26e4aeba23a5bf61f",
+      "vm_render_bytes": 225,
+      "vm_render_sha256": "5a12965a84931515403fa3677655c150d9e598bc10512d7b10d1aed810b56879"
+    },
+    {
+      "name": "compound-checked-multiply",
+      "assertion": "checked-fault",
+      "expected_stdout": "1073741824",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-multiply.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-multiply.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "1073741824",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "1073741824",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "5f0c7a6f72de664a0ef26adbe75a03bfac6f030a0e303a43b01c88828a59452d",
+      "native_render_bytes": 186,
+      "native_render_sha256": "3718d99d30963d2501af5344036f0aacce48165b33e893bcf25bf35aeda9e9d5",
+      "vm_source_sha256": "5f6be07314508127e93de9fe3773702a721fa81bca68ce094e165f8b24af5da9",
+      "vm_render_bytes": 215,
+      "vm_render_sha256": "e0eba2fcc1325273b648e64a7221aae2252eb5cedc86f272bc7db23cf3612b39"
+    },
+    {
+      "name": "ordinary-checked-multiply",
+      "assertion": "checked-fault",
+      "expected_stdout": "1073741824",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-multiply.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-multiply.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "1073741824",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "1073741824",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "bc9e8d051877d477bea4f828e9a71129cb994aab3b7646e1d00960ea89a8c10c",
+      "native_render_bytes": 193,
+      "native_render_sha256": "31050b23d556f3854e842470bf6c147fed00104104673c359a53f7afc408abaf",
+      "vm_source_sha256": "74e3ef9f6446678e64d1320a51c742d1499d3ca05480dccc4cf9c1f8ab850521",
+      "vm_render_bytes": 222,
+      "vm_render_sha256": "aaa34a53c21d2088f03512337606567e0eb4cfa0de629227ddfdf395ff068346"
+    },
+    {
+      "name": "compound-checked-divide-zero",
+      "assertion": "checked-fault",
+      "expected_stdout": "9",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-divide-zero.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-divide-zero.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "df88d82d2a98e86e95093bb7f65aa25b7a3d918355fd1e87d487cb55ad230ee6",
+      "native_render_bytes": 177,
+      "native_render_sha256": "62392a6213978aee5d02a1b3090708e0c616fed276eb2fc400c3bbaac094b005",
+      "vm_source_sha256": "92337bce6878ab8f79bf431b10a41832f5e7a983f6da31f730c217c8bda893cf",
+      "vm_render_bytes": 206,
+      "vm_render_sha256": "3a50edd207810f9cd87165c801ed6dc3d71b5fbdcb1550133534127893d9781d"
+    },
+    {
+      "name": "ordinary-checked-divide-zero",
+      "assertion": "checked-fault",
+      "expected_stdout": "9",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-divide-zero.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-divide-zero.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "f01d77b0aa1f5592a6742b2299abf56f392d16cb885785639116517917ca30b9",
+      "native_render_bytes": 184,
+      "native_render_sha256": "05ad852933346ab0ad15dedb4690768bce8c3a614a825a795a91bb36f4efaa0f",
+      "vm_source_sha256": "c175ab669cc0398096e4d749c0c3f88b4386a81c3f01ae8dec171de3949e5016",
+      "vm_render_bytes": 213,
+      "vm_render_sha256": "e636d9c9eec0e75886ca852fe913b17e7a813747aadeb1d83ab5327e06c137d2"
+    },
+    {
+      "name": "compound-checked-remainder-zero",
+      "assertion": "checked-fault",
+      "expected_stdout": "9",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-remainder-zero.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-remainder-zero.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "999c0701244f1097361b8a327da8634e8b9dd9f66562fdccb8f9232310623dff",
+      "native_render_bytes": 177,
+      "native_render_sha256": "b9809f20fd93aad04599fd00fa0f3745aa2396f5a8b45e091ccf4752fc8549b9",
+      "vm_source_sha256": "3cd65553e6128b5d4b67a28a324bd6faa9ddb7a2829db4b83300d1fe2de95e0e",
+      "vm_render_bytes": 206,
+      "vm_render_sha256": "4c68241e5e97404de2d941947be6626cee3ad5a71926a97b3793853f3553dba7"
+    },
+    {
+      "name": "ordinary-checked-remainder-zero",
+      "assertion": "checked-fault",
+      "expected_stdout": "9",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-remainder-zero.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-remainder-zero.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "ee9f5ba22f38d3bf0e46388e327cbf43b1488fb9531608bc70776988e1a1a256",
+      "native_render_bytes": 184,
+      "native_render_sha256": "ac03679cbad5e3ee6b69116f49ff337b8e64baef5a1095ea35c7ba64e5d25210",
+      "vm_source_sha256": "15786b10564b6fe39c682f0ab1f55bf2d9195798197ff50906de8c40db9823ea",
+      "vm_render_bytes": 213,
+      "vm_render_sha256": "71048e9c7e610767375be408e627741ccfc97a263e567c5120c9715af6b5dedb"
+    },
+    {
+      "name": "compound-checked-left-shift",
+      "assertion": "checked-fault",
+      "expected_stdout": "1073741824",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-left-shift.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-left-shift.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "1073741824",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "1073741824",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "18dcfc03b4766f232ed3bc1b43f764394a53aaf8fb79fc729d13eae1b0e38a99",
+      "native_render_bytes": 187,
+      "native_render_sha256": "a0049dd07707ad52a8ec8bda6946cb02e042ec6b81b79e7a1d5c00fe553216c4",
+      "vm_source_sha256": "11d22bf2cde31bd49ea6d3819e9430823c665116d89784cef3d03354d60c4803",
+      "vm_render_bytes": 216,
+      "vm_render_sha256": "ce141d268233b066337fd32983c20cf81c4d615d3ebc148efa1ddcc9fb7c461d"
+    },
+    {
+      "name": "ordinary-checked-left-shift",
+      "assertion": "checked-fault",
+      "expected_stdout": "1073741824",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-left-shift.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-left-shift.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "1073741824",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "1073741824",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "f848dc0938e5ae6a95f8dd98c4ba749adcde5dc396a6440ae5e3dd1237ed2325",
+      "native_render_bytes": 194,
+      "native_render_sha256": "e48c9338e3f7d8b0e81311fc505d114e96f1d29945e7c04897fede7d06d8289d",
+      "vm_source_sha256": "0dd8a5a027ecacbf5b85ac553e687dd5bc2a6840a9f9be1ba77b17b81f22aae0",
+      "vm_render_bytes": 223,
+      "vm_render_sha256": "b341b43e0589adf39288775d44513f3f67606c6294fb5126b906c4b1b96ba4d2"
+    },
+    {
+      "name": "compound-checked-right-shift-width",
+      "assertion": "checked-fault",
+      "expected_stdout": "9",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-right-shift-width.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-right-shift-width.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "6dc80d4a2d92a000ad5cb274ac9018af700d38a72e271459d08f1c4610e9a43e",
+      "native_render_bytes": 179,
+      "native_render_sha256": "07233f22f4dc317d552bc7a0362e936fbaf118f1e29146faf129aa60c82fae59",
+      "vm_source_sha256": "0cbd7f51c5e05d40f24b37774d7f82cb9e9d4d6fa0c73324f0dcda60df940c97",
+      "vm_render_bytes": 208,
+      "vm_render_sha256": "cab3ee81e84b8cfd785391802abf5deca9462e41bdebd01a7c7923a967f3490d"
+    },
+    {
+      "name": "ordinary-checked-right-shift-width",
+      "assertion": "checked-fault",
+      "expected_stdout": "9",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-right-shift-width.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-right-shift-width.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "9",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "cb395b354243797b053e7cbc3ec5163b250a8c3d1b293bd8f8f2834c0dcf7c9f",
+      "native_render_bytes": 200,
+      "native_render_sha256": "624cde322b50ed3f0c3201faf6976eba32614ff96e8c0da8442fc5736040383a",
+      "vm_source_sha256": "da7e77d86b8e01c009257a7d1228b2d4c48e0ebfe387954955946fb81e8e3eb6",
+      "vm_render_bytes": 229,
+      "vm_render_sha256": "1a37b7b4bb968b0534789f0a6cbe23a25ffe19a9d2dbf764087d66f4a01e5610"
+    },
+    {
+      "name": "compound-checked-division-minimum",
+      "assertion": "checked-fault",
+      "expected_stdout": "-2147483648",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-division-minimum.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/compound-checked-division-minimum.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-2147483648",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-2147483648",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "64b5970c0f4f6a772bb85018b632ac797bcdd901b8f48adba4e28b90efe2e9c3",
+      "native_render_bytes": 190,
+      "native_render_sha256": "462e93ed27637f3bb9ce9741a7002ed134d15b3db4cc1e71816eb38f38af3c1e",
+      "vm_source_sha256": "91d3915c5d33212c35954aecf6320f2e808b8434a338ab45d276c8fd287e0a95",
+      "vm_render_bytes": 219,
+      "vm_render_sha256": "6ccc0b4e56e5ed86c3ec3e0e3a528fa0cf03eeffe8ab20ed5bdc64b111da0448"
+    },
+    {
+      "name": "ordinary-checked-division-minimum",
+      "assertion": "checked-fault",
+      "expected_stdout": "-2147483648",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-division-minimum.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/ordinary-checked-division-minimum.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-2147483648",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-2147483648",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "877096b0e90d5d0275a8365edfe13508f78a6571d1efaaacfb3cb71b5e702167",
+      "native_render_bytes": 197,
+      "native_render_sha256": "41b8684284ae4d7edd23a9948b18d92e3c59b082b9430f009bcc0841b67c77b2",
+      "vm_source_sha256": "255c8e2b0fbd6dc302b64d16c1c02bcd822c8da696fc6a1f229d904b7c6350bc",
+      "vm_render_bytes": 226,
+      "vm_render_sha256": "86ac58faa166ad2d05f3cb1b7f58fd789523c766bef46cc28370b5873b21dcc3"
+    },
+    {
+      "name": "caller-cleanup-through-leaf",
+      "assertion": "checked-fault",
+      "expected_stdout": "outer;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/caller-cleanup-through-leaf.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/caller-cleanup-through-leaf.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "outer;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "outer;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "faf787e858f27bf32c9ddb4aee0224a287d495c2983864d418e196f8ce0f13e2",
+      "native_render_bytes": 157,
+      "native_render_sha256": "02dbf82ac78432648f1d9337f2f1025b026fb33b5e2d180632b0dce8d705e5d7",
+      "vm_source_sha256": "4a92812aa7462be47abad5e5a6bd50835fccee8511cb046879a1a0614e5dfebe",
+      "vm_render_bytes": 186,
+      "vm_render_sha256": "328dfe7c269da15992af8ffb18205a16ce8f01d3149141b725c4eabbc76b1330"
+    },
+    {
+      "name": "three-frames-lifo",
+      "assertion": "checked-fault",
+      "expected_stdout": "inner;middle;outer;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/three-frames-lifo.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/three-frames-lifo.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "inner;middle;outer;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "inner;middle;outer;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "34d0735a632309f4dbcbd679cc4ee0f434637d1f6e0a4a0b4c94dbda5b66bcff",
+      "native_render_bytes": 230,
+      "native_render_sha256": "4f90f0759636092c6581cb74288fafe37f35f92b92172ca582de4957678411a2",
+      "vm_source_sha256": "29466c907c8391aac4f96affa190175d9a330d51ed32f24d83737ed37d8c265c",
+      "vm_render_bytes": 259,
+      "vm_render_sha256": "3f54a1ba9e1d756a5f5dae515a0dfb3d09a27fca4edf29dcb3aa16238d3f693c"
+    },
+    {
+      "name": "recursion-unwind",
+      "assertion": "checked-fault",
+      "expected_stdout": "0123",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/recursion-unwind.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/recursion-unwind.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "0123",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "0123",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "f30f67a8ce256090923bb190bffcd7d048ad75102055229718f72461860d4fe3",
+      "native_render_bytes": 193,
+      "native_render_sha256": "8d51b1d2e7260e4fe8b77345fb53490de0c796075c438c94df0bb0250687da0f",
+      "vm_source_sha256": "e9078580c34e0674702fa8919e0237c0743b823639b5d8e3faf04cb030aa048a",
+      "vm_render_bytes": 222,
+      "vm_render_sha256": "7ec3c2e0937b4f016243df587290db3c13005e4cddcaf517da8bd4a03cbd633c"
+    },
+    {
+      "name": "inactive-registration",
+      "assertion": "checked-fault",
+      "expected_stdout": "active;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/inactive-registration.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/inactive-registration.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "active;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "active;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "7b71b16c23dc3dcda9e30f10d060f92919d2756e0e4c7f4931b4cb969f0ff659",
+      "native_render_bytes": 153,
+      "native_render_sha256": "48b9b28ebcec1cd30dccc3ea92602a2145dd7c2fd77686654d536c65358b7439",
+      "vm_source_sha256": "e950948905557bb9579b51757638ab3355fb6b7006305db576d30f694266a246",
+      "vm_render_bytes": 182,
+      "vm_render_sha256": "edc5e7bd4042cf5ca2806c35868252dca9d7aca94f44d6715202e86c03f3adad"
+    },
+    {
+      "name": "conditional-registration",
+      "assertion": "checked-fault",
+      "expected_stdout": "active;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/conditional-registration.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/conditional-registration.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "active;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "active;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "05eaa1e2ae8041d10c39389f0d296631ac508bc009b2edb185afbe981adee49c",
+      "native_render_bytes": 167,
+      "native_render_sha256": "141e9ab4c3a23201177e13ca69ddbe931e4533ecf95686223d6be3d36b1d2b14",
+      "vm_source_sha256": "e134d7fb9c445ef4c77816edb659c2c4dacd1ea9e009f2cac42c2fa6f3b5d215",
+      "vm_render_bytes": 196,
+      "vm_render_sha256": "3241de825c64d376965a03aeab6a65b12e616ca1ceec7d007f0be43841c2e281"
+    },
+    {
+      "name": "same-frame-lifo",
+      "assertion": "checked-fault",
+      "expected_stdout": "second;first;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/same-frame-lifo.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/same-frame-lifo.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "second;first;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "second;first;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "7723944b1e03d91179e5779d00c535ded851c5660fe28401b77527b4d769f77c",
+      "native_render_bytes": 150,
+      "native_render_sha256": "e58d9a451b10982baf7b06645cb39c7f8c9da2ae7c7c357af4bd28535cffa4c2",
+      "vm_source_sha256": "1e7faf6abc6982633cc758d0b2e9fc08a28d920b25d905ed5f0b67b2bc0d3f04",
+      "vm_render_bytes": 179,
+      "vm_render_sha256": "33e16c4078e85f0873c3306484c17c5fbb9882c20f75afe6aa3d6799524fedaa"
+    },
+    {
+      "name": "normal-return-once",
+      "assertion": "value",
+      "expected_stdout": "second;first;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/normal-return-once.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/normal-return-once.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "second;first;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "second;first;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "2d511570ccc57d8a673b259d778c254050a37c7b143a2779c1e5fa36575aca02",
+      "native_render_bytes": 114,
+      "native_render_sha256": "6f31d810a1406f5ffea82d60a69ea871accbf813cb8e2d72c4c578d65b1d047e",
+      "vm_source_sha256": "3e2cc741e24d626e2250238836103202515a1e9ad59269476c84c90c20852141",
+      "vm_render_bytes": 143,
+      "vm_render_sha256": "fea92cc50b47f36edfe4136b3b65cc1daa8b19b61593395497ba1ab9411687d4"
+    },
+    {
+      "name": "zero-capture-return",
+      "assertion": "value",
+      "expected_stdout": "zero;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/zero-capture-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/zero-capture-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "zero;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "zero;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "9e60c5150d14d1f4fdf4069b51ac9b92af53d5e87878666ad43f9b5d5c24f8c3",
+      "native_render_bytes": 84,
+      "native_render_sha256": "21159e9924405e2afbf6ce2b10b247f5ad96d65b0a17622950fb7a26a9417a8d",
+      "vm_source_sha256": "cdf071195eeea5620c082e71347b4271ff4d2b00d8adf81f8c494d8fddae7917",
+      "vm_render_bytes": 113,
+      "vm_render_sha256": "f69b5ba5b38bd55ef535d0943df9a1c1ec38018bb85a56b0fedbccab83cb6df7"
+    },
+    {
+      "name": "zero-capture-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "zero;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/zero-capture-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/zero-capture-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "zero;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "zero;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "0ad84dfd328d0b4dd0ec3f0cd7e6b8b6507e3370ff04f21e8d7724ff5f2089b9",
+      "native_render_bytes": 120,
+      "native_render_sha256": "03e58260d82421be404d5f6e1fb53bdd36e6f095f99fbf9408241fc94a2f834e",
+      "vm_source_sha256": "649bd8d1346b78ac94c4d53aa2adcb87f58c9f72cdd90e9cba766f930cc18c0c",
+      "vm_render_bytes": 149,
+      "vm_render_sha256": "ad58142621d31bcb03e5413cf939083274c10c815318f4080a72bc0e17ed44a5"
+    },
+    {
+      "name": "normal-callee-not-repeated",
+      "assertion": "checked-fault",
+      "expected_stdout": "done;outer;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/normal-callee-not-repeated.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/normal-callee-not-repeated.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "done;outer;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "done;outer;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "541a206e25faecca15e76967ec02e9748d14e0c80154c87632fed5f97d92bb6d",
+      "native_render_bytes": 168,
+      "native_render_sha256": "6888466c083ac8c020365541dc586eae7f25c75f3bf4e4b604b49857e7c7d60f",
+      "vm_source_sha256": "66c8ac888ecad0e4a47ddfa39f2ade8e9e2442c1b0797fe7e3c066f4920af8dd",
+      "vm_render_bytes": 197,
+      "vm_render_sha256": "576ac530932ecfe327567b4ee5ad2f6edd02866d5b18632aa45d5986428180fb"
+    },
+    {
+      "name": "optional-failure",
+      "assertion": "checked-fault",
+      "expected_stdout": "optional;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/optional-failure.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/optional-failure.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "optional;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "optional;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "1abe6961f554cc03902145409be783ce9e4cd149d6a6ae64d1562ec1c2b31907",
+      "native_render_bytes": 121,
+      "native_render_sha256": "ebeb351fe0bb2a816bc9cc98cbae0c7f997a5872dcbe3a81a5c6d3e3f1b34b48",
+      "vm_source_sha256": "9bc999cdb9743b053f5c82d91d1a8838d265938a085385563b0afbf95ce7a201",
+      "vm_render_bytes": 150,
+      "vm_render_sha256": "4f80f6fcfde18bd94dc5d0d24fe2416442b558239676ee61c31048de8d5f3ae6"
+    },
+    {
+      "name": "bounds-failure",
+      "assertion": "checked-fault",
+      "expected_stdout": "bounds;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/bounds-failure.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/bounds-failure.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "bounds;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "bounds;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "e1a71013aba531a4c9610041edd847fcf30b159d79d5ba52f5d3b469719fb8d1",
+      "native_render_bytes": 139,
+      "native_render_sha256": "7b1cc978bf653ae5e9e779baccd566e8ad920d6f5b45adf01b07b6d76d1c07f2",
+      "vm_source_sha256": "11f6ac145570e7a7cc2a9b2f9f6ed5be54df00132021476e060f1a722958974b",
+      "vm_render_bytes": 168,
+      "vm_render_sha256": "8827b9160e4bff107ff9fd76b0458a5e65716aaf00975608b2cea0904072b04e"
+    },
+    {
+      "name": "cast-failure",
+      "assertion": "checked-fault",
+      "expected_stdout": "cast;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/cast-failure.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/cast-failure.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "cast;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "cast;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "0c9f52fd173ccc659d2874d12f6600b3bca8e273511bcf04cc0f4f1841d00cad",
+      "native_render_bytes": 138,
+      "native_render_sha256": "b9dc0f82ae3aae64888472d2a6507e1683adabb2f9c16d5d6678dc169759e42a",
+      "vm_source_sha256": "4f29866f52eb160d0e4205f1ecb3c96520fe502da7e44a20388d5115cb606baf",
+      "vm_render_bytes": 167,
+      "vm_render_sha256": "348760f07a54abcfacbcf0591af9ef40e5596a6b6ca6e890d34490a689a05a9f"
+    },
+    {
+      "name": "float-cast-failure",
+      "assertion": "checked-fault",
+      "expected_stdout": "float;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/float-cast-failure.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/float-cast-failure.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "b9f74bb4c086d4d40ef56d6ecd4c7349022ab0b3144aed7c7303e44a7f76634f",
+      "native_render_bytes": 134,
+      "native_render_sha256": "0cc28e439ab0c590b5826c7cfa93a722ce37e1c46b3a93b18d57c089f3a2d2be",
+      "vm_source_sha256": "02317a6a95025d63b2934c3512512f94fd9c5ac1ce96f67db61bcc9510d839df",
+      "vm_render_bytes": 163,
+      "vm_render_sha256": "b4920da8dde82a74252edc86db4cf81b13bf9103fb2412ddfbc171890f45d5cb"
+    },
+    {
+      "name": "unary-failure",
+      "assertion": "checked-fault",
+      "expected_stdout": "unary;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/unary-failure.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/unary-failure.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "unary;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "unary;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "4545fa68fb068e6b5c052e6f90a41cccf758eefd8a4a033a57e1437e97c9fb40",
+      "native_render_bytes": 135,
+      "native_render_sha256": "eb88e67b24ef6c816df9900122eece8cca9747c2daeaaebccbc575a4e21e763c",
+      "vm_source_sha256": "dd094d1132b53e39fc8b28bb930feb894c7ec78868e4cfe2245236de890404e2",
+      "vm_render_bytes": 164,
+      "vm_render_sha256": "5ea8371ed137d39d0df204746b7fc6baa56567ac230e8c5bf9f2fe6c3346b6f9"
+    },
+    {
+      "name": "caller-storage-survives",
+      "assertion": "checked-fault",
+      "expected_stdout": "97",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/caller-storage-survives.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/caller-storage-survives.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "97",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "97",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "1b8d7b705526bb6440172e6311083e18396ede2737b753019891f45824d1c856",
+      "native_render_bytes": 232,
+      "native_render_sha256": "52b5b7f25dd452bdb3f5eab48e61e430394256072f3a7d1a3c1dffc7c862139f",
+      "vm_source_sha256": "9b1f57cbbf7514ded5c397d18ef5e41518caf3557af7620b833558ec695a6854",
+      "vm_render_bytes": 261,
+      "vm_render_sha256": "025e183874b3f71a15ff067c22464f3fc0014c98013c350e01185e25fb474d74"
+    },
+    {
+      "name": "borrow-return-before-cleanup",
+      "assertion": "value",
+      "expected_stdout": "59:99",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-return-before-cleanup.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-return-before-cleanup.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "59:99",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "59:99",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "e9ac9785ce2d2a8ad9b31b484a751d4d9135a08614c0ffdbe50deb3f7bd6e211",
+      "native_render_bytes": 176,
+      "native_render_sha256": "05fe1f592e11ee64f8a661d73c7cfd458bbadcf6111cb70d924710c7d2f07f1d",
+      "vm_source_sha256": "6e87c16ad6443eb90d21013b9f0a50d96c31eb1bbe9c7c01035da6e417dad277",
+      "vm_render_bytes": 205,
+      "vm_render_sha256": "253558399c009ab0c3ee57a5ca9642519e9b1d0782f29a10a64ff1d31720b76b"
+    },
+    {
+      "name": "float-return-survives-cleanup",
+      "assertion": "value",
+      "expected_stdout": "done;value;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/float-return-survives-cleanup.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/float-return-survives-cleanup.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "done;value;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "done;value;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "e022a3f459e40618cd6050eb1968cdb44dd092c441c0a460f335659d2f7bf7b0",
+      "native_render_bytes": 151,
+      "native_render_sha256": "42f89e2b16f642e34e5b99c3a07335ae4da0a519fd2a2a14fe127dca4548554b",
+      "vm_source_sha256": "0f4261d46de648a14e2c7e085793bd4b04ed30939f938b51888a0e0901d737f7",
+      "vm_render_bytes": 180,
+      "vm_render_sha256": "541b7391405b6dcb1a6317f84de42c5e744491814609e93910138cca9e3d9694"
+    },
+    {
+      "name": "mixed-register-stack-arguments",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/mixed-register-stack-arguments.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/mixed-register-stack-arguments.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "2f6773537c2ae1e3750982802b089b53ad8279eeae973e45771b35d34265c07a",
+      "native_render_bytes": 193,
+      "native_render_sha256": "c8fdbec394145882a2cdc0daafa2d01a0428d24ced43b3a0cda92630a6254c0f",
+      "vm_source_sha256": "ef67a8dc554c7d4a1c53009e8b09f55796b21f7e681fed6035551e5317cef4b2",
+      "vm_render_bytes": 222,
+      "vm_render_sha256": "314255c03dd6a36a707a200a917eb2493b541a59fd634d04dd87c6f2e482f05e"
+    },
+    {
+      "name": "float64-argument-return",
+      "assertion": "value",
+      "expected_stdout": "float;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/float64-argument-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/float64-argument-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "5842a3c073e788ebb643fed68230a55aa83372e0d22f2b7f7168bb901ab2e12b",
+      "native_render_bytes": 150,
+      "native_render_sha256": "079d93474173c7e79f8ff65a6c93eb105271c5faf69f9fcb7db6f03699e9ac01",
+      "vm_source_sha256": "fe3b420914e49df737aab9c19034e456b6ae1e00974942e5df3e7f719e553e69",
+      "vm_render_bytes": 179,
+      "vm_render_sha256": "7f90712d3bedd92bf4dc6e97cc3c20739b86b279b2740a4691ddee59a76c3813"
+    },
+    {
+      "name": "float64-argument-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "float;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/float64-argument-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/float64-argument-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "eafa64bbab6fe254e217d920a908f4a0d9955cfe18ba3fb094fc4a86d4339a40",
+      "native_render_bytes": 165,
+      "native_render_sha256": "fa2aa5503f30c048510f73b2b0842e98d9ae3bd9adade1fc715a71e3168630aa",
+      "vm_source_sha256": "a758e79dc6b3c6f5d3b75093560b3973a134e4ff838766a13b011cf92d04539f",
+      "vm_render_bytes": 194,
+      "vm_render_sha256": "fb148f0500aa5302cbcdaebc3a5c421459f0021ac60a474999369f69cd7bc6ec"
+    },
+    {
+      "name": "float32-argument-return",
+      "assertion": "value",
+      "expected_stdout": "float;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/float32-argument-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/float32-argument-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "2d5aec99dd5e8f20bda91b9a119ce564d5bad543f71357852d3554914deed8bf",
+      "native_render_bytes": 178,
+      "native_render_sha256": "1bd191eb3809df2771c72e35ab73be66fccc5659413a2195aaed14524f8ffd22",
+      "vm_source_sha256": "9445413334d1ed3b9e5783eb2ec14f22fb7bd506b1097567981b01ed652152de",
+      "vm_render_bytes": 207,
+      "vm_render_sha256": "56dbd074a821a648b145c75956a00a7a5dee83f2c3f747fdb7dfff2b4b938299"
+    },
+    {
+      "name": "float32-argument-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "float;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/float32-argument-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/float32-argument-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "float;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "384cc6fbfc3da127d3c81586d135fc1d91b6a7a4a19477da37e21891bb61b872",
+      "native_render_bytes": 193,
+      "native_render_sha256": "e352cd8326b6ba83e8f6db00f6f0054ce5088f673d5e0f13f67c71c239035404",
+      "vm_source_sha256": "9a8d4fc242f3b3e266829cc912823123bb87258ad3f337cab3e3def08db987da",
+      "vm_render_bytes": 222,
+      "vm_render_sha256": "1999b5aa4c11e815e9352054502e159001048b5b4d2fb3a23b1bf619a5b7e5c2"
+    },
+    {
+      "name": "borrow-local-scalar-return",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-local-scalar-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-local-scalar-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "e24627bba7c3920f052b629467062488f1faf7162086fbd734140c08176d8caa",
+      "native_render_bytes": 132,
+      "native_render_sha256": "0f00b8a00ad4ebb16450d70ec449495bd0e3e41d03bd4c7a1d1295705d805033",
+      "vm_source_sha256": "70f1059c59f2517f9b43421275dd89e742ac3a924d87935f2a96f8b99b6217a4",
+      "vm_render_bytes": 161,
+      "vm_render_sha256": "9fd7807c874510160912dbc2fbb091dfd948efb63c617f4dc1e873aa37dab471"
+    },
+    {
+      "name": "borrow-local-scalar-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-local-scalar-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-local-scalar-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "c54cc837872dd75b245dd31b87ee81c46f573d8c7c47404d0eb421338c1990f8",
+      "native_render_bytes": 147,
+      "native_render_sha256": "b9d5132b0414ea2cf203f59d7dc3e1ad0f45379919edb133bd6c93932ad01089",
+      "vm_source_sha256": "fdfaab314f49e6827b23990e9c547969e9761c69d99ebed6b6a6ae1e2c1dfb01",
+      "vm_render_bytes": 176,
+      "vm_render_sha256": "147b3d79f3e41451a911dd157c053cb1ecbd35cfc64f23a38bc61afdefc6e08a"
+    },
+    {
+      "name": "borrow-local-aggregate-return",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-local-aggregate-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-local-aggregate-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "1f3597ccbd1e7ccacad64d765a5cdbdb49be7df06c50dbd144457dd8adc4cd47",
+      "native_render_bytes": 166,
+      "native_render_sha256": "de02045627bf4e07461bf918e16655f12fae019784340d300c1ae35c3fc3d858",
+      "vm_source_sha256": "21c1d9481390df9f7fea4bab9c5e217a7fd09c9d6b62dab451ac16b2da94e575",
+      "vm_render_bytes": 195,
+      "vm_render_sha256": "0e8604ab3ba2ab97f45cd1a0d156ab9826022c4e0b2c30ad9c27d0b9a24fb431"
+    },
+    {
+      "name": "borrow-local-aggregate-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-local-aggregate-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-local-aggregate-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "9f9ea52dc7b5c9d8ff12c4e012c0395994d2864dd6f7f3ae08828b466b55236b",
+      "native_render_bytes": 181,
+      "native_render_sha256": "d834e822498239fb79328d33164211b2a12a287d6dda6ac062f94ece35a20a0f",
+      "vm_source_sha256": "f7ab424fe1e9c732e628fec9680340f04283452ed8c242a3b88c174c6ccf006f",
+      "vm_render_bytes": 210,
+      "vm_render_sha256": "b3cb275d4ea723c910844b3c79ac555c79b8ab2be5a0eb0b4122e8b5337c961b"
+    },
+    {
+      "name": "borrow-field-return",
+      "assertion": "value",
+      "expected_stdout": "2",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-field-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-field-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "2",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "2",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "bd5091d5952fe163e9ea72b8b97e28f2047c6d2d98b85416e46e976e880b9f53",
+      "native_render_bytes": 162,
+      "native_render_sha256": "8919448437543fd6cc66ddea5abbd2447954989e76a9920043bbf2af22c6138d",
+      "vm_source_sha256": "4a8d89973daaac6db1d41b744d0761837bd282ea20d0584339bc4923106acc04",
+      "vm_render_bytes": 191,
+      "vm_render_sha256": "62b3bdd45d4df58b73950192669fc060428fd29ac18d81197fbb8cf392600578"
+    },
+    {
+      "name": "borrow-field-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "2",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-field-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-field-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "2",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "2",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "6f8808883ab7648534d6a2aa4c0b3730df9fd9a99006c56eefe42e8c1bd1c7fe",
+      "native_render_bytes": 177,
+      "native_render_sha256": "4454b4c84d75d787f0cb558205969187b9cbdda6300b26f73df23410da301f17",
+      "vm_source_sha256": "038ed2fc4f7a8bfef14d433517a6c58c928f7e64fc2a5f0990f9461a87e3eb93",
+      "vm_render_bytes": 206,
+      "vm_render_sha256": "e18d73fa69f93eec18e9c076ff279dc7c3d3ebe07d5d81de0dfb95ce083ba2ae"
+    },
+    {
+      "name": "borrow-alias-return",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-alias-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-alias-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "1f7df301e645f363f34804ec67fe3eed9bb07a22bd870f98650933f1ae3bacdd",
+      "native_render_bytes": 144,
+      "native_render_sha256": "20a7fd95c9c52b0a6d38433d80fabc40f55f2def4d6593bcbb60b8eb1ba274c4",
+      "vm_source_sha256": "7aa1e13d2023b5cf4d2db3e3e3e08520a05584973341614cab4ce8b80bbb659f",
+      "vm_render_bytes": 173,
+      "vm_render_sha256": "c39c49fd4f66decaa98b52424fb7ab59f1de88686fa6999814bae7d15b74c3e4"
+    },
+    {
+      "name": "borrow-alias-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-alias-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-alias-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "333abd94a4471bc31bfaa6d8478ff9514ad45141d9ab5b1aa47d5d5e170b0e20",
+      "native_render_bytes": 159,
+      "native_render_sha256": "770c6e75f0876102a502dea4f0f2a406dd1cf023e0890b420475086af52edbb2",
+      "vm_source_sha256": "0be41cbfb361d8dbbc0e0faf0c38eb0385a4efe3e74448a326b4579e830a8ec0",
+      "vm_render_bytes": 188,
+      "vm_render_sha256": "ba8a312f3ea1d054d47471ae58dbae89c8c1b1709903473416dafcff3929e79f"
+    },
+    {
+      "name": "borrow-print-direct-return",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-direct-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-direct-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "b0b0e66e66289ccd68b8f43c7f9073ad69b96e037d20f7d289b4b5cd42b74f06",
+      "native_render_bytes": 124,
+      "native_render_sha256": "0a20b21fb247d728a948e0aff272eb60abeb4ecc5cae1ef0d385f74e28cf0ffa",
+      "vm_source_sha256": "9b39f6711edb7aed38241eabb23db34bedf8a2dd8442662041233c2863ec9b0c",
+      "vm_render_bytes": 153,
+      "vm_render_sha256": "8f5577439db0bd28b5b9f59a18f763fe62d04816ad917458cb72b15515c7ade8"
+    },
+    {
+      "name": "borrow-print-direct-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-direct-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-direct-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "b9778cb59e5512ac08d9e21533be6992f27401dd0bb4fd703af67b1a89bf8241",
+      "native_render_bytes": 139,
+      "native_render_sha256": "fa233677567f543d29f7de9a3d35ce1673f8d7270332ddef4524e9134884944a",
+      "vm_source_sha256": "9c8db1fc31bc386c0b02f95d367ce60a19e698aa0335370bbe0f27e77a1c0308",
+      "vm_render_bytes": 168,
+      "vm_render_sha256": "b0c320ea57e7fad587449f4505f022a2465cc3dfbbc650591f7de77857e1bce9"
+    },
+    {
+      "name": "borrow-print-narrow-return",
+      "assertion": "value",
+      "expected_stdout": "-7",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-narrow-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-narrow-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-7",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-7",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "02f5c359f34da23270bbaa343621062edf53d0f89fce4eb8156d785c6bc54cde",
+      "native_render_bytes": 122,
+      "native_render_sha256": "31f104d56000759da3ca8769db9fede0b7e36aa8569de87b7014bfe377c36f16",
+      "vm_source_sha256": "a7d12b915db8ebc6e7298807603f6b4ccef1917bd3908bd623d1a32c2726db6f",
+      "vm_render_bytes": 151,
+      "vm_render_sha256": "0632047ba4c840a05cde4376606e3a481d9a6154b914592edde5a1f299cd4153"
+    },
+    {
+      "name": "borrow-print-narrow-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "-7",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-narrow-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-narrow-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-7",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "-7",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "68364c74138f39d364ee7ff9448aa24b73b5eb78775ca3cdf0aca6f862964589",
+      "native_render_bytes": 137,
+      "native_render_sha256": "189a00429311213d1cddee872894eb7fb4076bdb363dc00bf40f922d1ff8ce0e",
+      "vm_source_sha256": "93675d6457377265b78ce8d21351911daa9160969f79b1ba805fc91d9ccae7d9",
+      "vm_render_bytes": 166,
+      "vm_render_sha256": "0bba109c8338855191226ba94a40b70288c1488417d5fc4dbc077df9ad6cc497"
+    },
+    {
+      "name": "borrow-print-bool-return",
+      "assertion": "value",
+      "expected_stdout": "true",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-bool-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-bool-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "true",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "true",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "f39c7e5c1db7471b201afd29f0a54361a0dfa38c460e75ac7d59e6cacc95ae52",
+      "native_render_bytes": 128,
+      "native_render_sha256": "e53f0142261d8c38cb2f2a82c418a5ff52f8bec01218c78ce32ad8446f80801d",
+      "vm_source_sha256": "a853724fc8cc4275031e35c31669bbff661ed8c92480856afe873aeb1b392fe6",
+      "vm_render_bytes": 157,
+      "vm_render_sha256": "d0c59a4ff81a4e0e862696b369c9a842eba1ffbb696b8eb2fbf3c5c1794614d8"
+    },
+    {
+      "name": "borrow-print-bool-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "true",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-bool-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-bool-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "true",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "true",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "22a67079ed53a1a6323ea0c572ae70d9a89d6d9d5d79623a7453d3388fc5642d",
+      "native_render_bytes": 143,
+      "native_render_sha256": "51492eb9d043b071ac8f5b41e06a36a2ae4a0ab9a3ae6cf3fb32a49739353a25",
+      "vm_source_sha256": "80f10ae13b0760564ac87d104d2cac9c5c1d291ea28136d7a3e9991c922a83fe",
+      "vm_render_bytes": 172,
+      "vm_render_sha256": "5b3a9f4f6cdd9458573330189861909b290bd9dab15aa6e98fbe529e6862ba0e"
+    },
+    {
+      "name": "borrow-print-text-return",
+      "assertion": "value",
+      "expected_stdout": "text;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-text-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-text-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "text;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "text;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "5dcc8353ba27eaddd7c5e5f068f3a684916f17001e0b635161d4f8edc6598aa4",
+      "native_render_bytes": 131,
+      "native_render_sha256": "b716a152d1d025430489f0f7db88e4bac2c913adde88bc5b612f03bb77797fd1",
+      "vm_source_sha256": "b4e54b8579803a3c23a0aab14ebef6a8918ea49dcb2e792c1349a7417248197d",
+      "vm_render_bytes": 160,
+      "vm_render_sha256": "7e4deb89f7250fe585f4c3a1d33fcb85cbdf0c138bfbda9f08f5836a4ff033f8"
+    },
+    {
+      "name": "borrow-print-text-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "text;",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-text-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/borrow-print-text-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "text;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "text;",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "505f14587491cae5f7541dd8f83d590106e5ed434b796c7addcf1a8b07df6c09",
+      "native_render_bytes": 146,
+      "native_render_sha256": "da992c28c25f9740c08f991c96b7bd97e7b64a379195cdcd8e95f535b19b2bda",
+      "vm_source_sha256": "45dcf8b408841a818d79cf8b71dc666b4d5aa82c85901e4d6bac35b53fb501af",
+      "vm_render_bytes": 175,
+      "vm_render_sha256": "6d8c15b8f27a3cf62a91e32ce7aed59823ab7d0683f319b6d5779a95c38dc8fd"
+    },
+    {
+      "name": "small-borrow-to-value-return",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/small-borrow-to-value-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/small-borrow-to-value-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "26c9145715710336c5aa1d2b208fe570233c8cc7ba8a3b50e198cd57cff04c2f",
+      "native_render_bytes": 190,
+      "native_render_sha256": "70efbe03c4ef0fe965a0f17e5b3ecc43c5bce6ae3411aa380326312860c2dceb",
+      "vm_source_sha256": "1a94b442eca6465bb9983a5644d15b01f32e9e91613e2d1afe05e8923e9012a7",
+      "vm_render_bytes": 219,
+      "vm_render_sha256": "21dbb2db7c429deb60c77418e5af8bd7f2a1003715e92c7ac00de94788c50713"
+    },
+    {
+      "name": "small-borrow-to-value-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/small-borrow-to-value-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/small-borrow-to-value-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "9a264215768f169d6ffccd48d5436f04fc89517aa6659ce724c156e2eb14792a",
+      "native_render_bytes": 205,
+      "native_render_sha256": "d1c373d94ae6ef4ac3614eb496d252d1a69049ef097fd254f44487a91f8f29ce",
+      "vm_source_sha256": "164d9a6bd9eb42e0f1d5e7391ef729ae72339ca1d682a464dc7783d1897315bd",
+      "vm_render_bytes": 234,
+      "vm_render_sha256": "d730bf0283f13dddb05de20d4f2fca484c9e55b04e4da17280f6a4c9c50d90b2"
+    },
+    {
+      "name": "capture-borrowed-scalar-return",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-scalar-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-scalar-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "1435239ae985883413b2a11ce9b0eeac97aa0e61d40bcc2ae59c9a4451ad8927",
+      "native_render_bytes": 155,
+      "native_render_sha256": "b363c6badaa5e1c6214fb4b5aec074bdcaad3c81e3605f5b5c3485d6fb6e6903",
+      "vm_source_sha256": "10d1e2cb86ea0f46856c034173b6dc0e44fc93ff082c5b19a3b6505b4135fb8f",
+      "vm_render_bytes": 184,
+      "vm_render_sha256": "b494f52b242a97b6a7e33ebb9dd7f5375247371af6925395b5472539dbbe18d1"
+    },
+    {
+      "name": "capture-borrowed-scalar-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-scalar-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-scalar-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "3496cc837323eec57f034e3e6d00594399c622d3fe16cc5b848468b7b914bedb",
+      "native_render_bytes": 170,
+      "native_render_sha256": "39bc57176434bcf4ed215b865fc06ea476dddf8c7b7f37b5bec82c19e7ce17e9",
+      "vm_source_sha256": "6c45be99bd27bbd1985cf8a828588715a7087813dbf78c57041053b9633c819c",
+      "vm_render_bytes": 199,
+      "vm_render_sha256": "61bf8d8503dcfb20b05ffa3aac93255036c3dfb8815712c64072ef7345b2b801"
+    },
+    {
+      "name": "capture-borrowed-small-aggregate-return",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-small-aggregate-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-small-aggregate-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "670e7a077aeeb4bb15a046d8b72763fa5963630b833f45792303df8ea2c5e1f2",
+      "native_render_bytes": 196,
+      "native_render_sha256": "707828a07a2021b507a15a0d975b1d48acf740b2986b4b08a2bf97233ca455f8",
+      "vm_source_sha256": "4d14e9ba7543cdab816d6ddb5247c7e9d8b0cd07c5ebe17aa11a212245e2a751",
+      "vm_render_bytes": 225,
+      "vm_render_sha256": "6aee60b8d4ef6e4a40ffb7311add446dc2eb5119fdfb674879da5543265c3a7f"
+    },
+    {
+      "name": "capture-borrowed-small-aggregate-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-small-aggregate-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-small-aggregate-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "ff2f3da7685c1156f3f9338d43b7fb2e67367d07017840aea0081272edaf6db8",
+      "native_render_bytes": 211,
+      "native_render_sha256": "d3736ac71dc672b7bcd150035c96dd56e33f2de422b77f27780eaee52e01af23",
+      "vm_source_sha256": "46ec60c39662daad6818517e5ad2b8b429b37d24943107eff68aac2b25ee43fc",
+      "vm_render_bytes": 240,
+      "vm_render_sha256": "c967f405e0a5f04b517b4741958099c22dc99592eec8530ba9a3b9e4e58c125d"
+    },
+    {
+      "name": "capture-borrowed-large-aggregate-return",
+      "assertion": "value",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-large-aggregate-return.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-large-aggregate-return.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "b42a96e29b6e0cf3c47046fe0179d78cc2e1aa6e9cb3dd7395bf2de89573034b",
+      "native_render_bytes": 196,
+      "native_render_sha256": "e3cba1571dacec17098c6c57c173c242ed4eedec9cc8908f67f3e1cf8c8e0076",
+      "vm_source_sha256": "5cafe5ffbbe1e2984e9cb24d5c6fc02bf837d1e657985e629add2dbcfaa33056",
+      "vm_render_bytes": 225,
+      "vm_render_sha256": "91f1436860cd09401304769faa09f6e58fe6d3a6c58a6054ac00d3b8389855fe"
+    },
+    {
+      "name": "capture-borrowed-large-aggregate-fault",
+      "assertion": "checked-fault",
+      "expected_stdout": "42",
+      "native_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-large-aggregate-fault.p",
+      "vm_source": "tests/sh39/lifetime-gates/native-cleanup/capture-borrowed-large-aggregate-fault.vm.p",
+      "build": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "any",
+        "stdout": "",
+        "stderr_policy": "any",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          70
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "OpenC checked failure"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          1
+        ],
+        "stdout_policy": "exact",
+        "stdout": "42",
+        "stderr_policy": "contains-any",
+        "stderr": "",
+        "stderr_tokens": [
+          "SH28-RUNTIME"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "native_source_sha256": "895412f1c053b01858a0d5262b1658075b60103f271ac961544fd2a13e1391c2",
+      "native_render_bytes": 211,
+      "native_render_sha256": "371b02f118d7448ad25958747d848ffde556b43970cdc93760b815aed101f6dc",
+      "vm_source_sha256": "01203894d9675157756e41292ee0a64d4a825c115c5f88a33877f648626f13d1",
+      "vm_render_bytes": 240,
+      "vm_render_sha256": "6e5291f9f4ed3f76f1e5c16dc8dc3724b2481a3f708f43c88631b4244b0b1339"
+    }
+  ]
+}

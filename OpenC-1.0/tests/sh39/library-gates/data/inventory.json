@@ -1,0 +1,576 @@
+{
+  "schema": "openc.sh39.library_inventory.v1",
+  "gate": "sh38-data",
+  "authority": "compiler/selfhost/verify_sh38_data.py",
+  "authority_sha256": "9de0c2537707d3325ee903e14122ce8b85fd4d135bb4f44ed3587e556b1a6105",
+  "rows": [
+    {
+      "name": "builder",
+      "assertion": "exact",
+      "program": "builder",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/builder.p",
+      "source_sha256": "1a5263e11f86a029536d2a43724e7393233b7d446db7294396c31f1ef59db442",
+      "stdout": "tests/sh39/library-gates/data/builder.stdout",
+      "stdout_sha256": "ab4b23e3a787f46a42a712c54858e64ee4705a996d025c626e987737c9727b83",
+      "stderr": "tests/sh39/library-gates/data/builder.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "builder-limits",
+      "assertion": "exact",
+      "program": "builder-limits",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/builder-limits.p",
+      "source_sha256": "599d003398c7de1beb4b2d313f4284ec3622d68ad5af3c56d7c98ada4e69408b",
+      "stdout": "tests/sh39/library-gates/data/builder-limits.stdout",
+      "stdout_sha256": "3c7098aa421a444ae2baa2b7a8ea061903876e85b0d0e999dc59833e9c8aac12",
+      "stderr": "tests/sh39/library-gates/data/builder-limits.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "list",
+      "assertion": "exact",
+      "program": "list",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/list.p",
+      "source_sha256": "de23138792381cc0fe42316aeb78f98af1ce10fe12615e935b606a691ea34e60",
+      "stdout": "tests/sh39/library-gates/data/list.stdout",
+      "stdout_sha256": "6fe6ac4ec996463e48385ce0582c8ab1a53acd8b92051bff766937782d991613",
+      "stderr": "tests/sh39/library-gates/data/list.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "split",
+      "assertion": "exact",
+      "program": "split",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/split.p",
+      "source_sha256": "313d1efe43bf6e926dd96a6c80a786ce95bbb7aa012e142f2af9c0e4c41c762e",
+      "stdout": "tests/sh39/library-gates/data/split.stdout",
+      "stdout_sha256": "64ccfd9b2c37b4171289135fa0f8aa410a4f80c4ed3ac7d41ae2dee8fbea4435",
+      "stderr": "tests/sh39/library-gates/data/split.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "split-unicode",
+      "assertion": "exact",
+      "program": "split-unicode",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/split-unicode.p",
+      "source_sha256": "bb74c334901ea87a897fad87a4553437cbf76047f9758efc8ded08b69eb0e539",
+      "stdout": "tests/sh39/library-gates/data/split-unicode.stdout",
+      "stdout_sha256": "ddffa9a48c04d6a3894b6f371c1cb6761b4f5f0b2e6a603ddf84408510a87fba",
+      "stderr": "tests/sh39/library-gates/data/split-unicode.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "split-overlap",
+      "assertion": "exact",
+      "program": "split-overlap",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/split-overlap.p",
+      "source_sha256": "bc040975e41a3edc8677f553368400bc9e495d12fbee1ccce80a510cd2752381",
+      "stdout": "tests/sh39/library-gates/data/split-overlap.stdout",
+      "stdout_sha256": "b851fc18dc6d320be06623a3e83c4b631b4298a58e5378d597177d8699fa7d90",
+      "stderr": "tests/sh39/library-gates/data/split-overlap.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "split-limits",
+      "assertion": "exact",
+      "program": "split-limits",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/split-limits.p",
+      "source_sha256": "152b3d54159f060931aa59700c0a898a838d3fa1f72c8ba12596eb0f465bc047",
+      "stdout": "tests/sh39/library-gates/data/split-limits.stdout",
+      "stdout_sha256": "6e82efcad78d4fde609cbfe656b6ce926a268d2755f075667e89b9e100e318f7",
+      "stderr": "tests/sh39/library-gates/data/split-limits.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "split-cleanup",
+      "assertion": "exact",
+      "program": "split-cleanup",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/split-cleanup.p",
+      "source_sha256": "9f7bd5d6114fb98a79fb46aa405b0b0b4acbff8f5e6ca085797456c134c55b04",
+      "stdout": "tests/sh39/library-gates/data/split-cleanup.stdout",
+      "stdout_sha256": "f8dfd516c82a69cb149da6b29be01fe73365933eddd06ccd300cd992eb0e21f9",
+      "stderr": "tests/sh39/library-gates/data/split-cleanup.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "json-values",
+      "assertion": "exact",
+      "program": "json-values",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/json-values.p",
+      "source_sha256": "fff5f410a39414f51db40b906868025faf5ecae31568ecb27c907467178e3f8c",
+      "stdout": "tests/sh39/library-gates/data/json-values.stdout",
+      "stdout_sha256": "419f841a0da8534c3aac463621aba3637bed048c6dfbf59d523618d3896e168b",
+      "stderr": "tests/sh39/library-gates/data/json-values.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "json-bytes-snapshot",
+      "assertion": "exact",
+      "program": "json-bytes-snapshot",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/json-bytes-snapshot.p",
+      "source_sha256": "b017a3aa773f167f033b1231b6bb0e1e20d468786662833421206c5bcd4b5894",
+      "stdout": "tests/sh39/library-gates/data/json-bytes-snapshot.stdout",
+      "stdout_sha256": "7ef610f91b26fbcf89ad098c6b8270524c0f634ec5c6a3675468e7fc3a48177e",
+      "stderr": "tests/sh39/library-gates/data/json-bytes-snapshot.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "json-edit",
+      "assertion": "exact",
+      "program": "json-edit",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/json-edit.p",
+      "source_sha256": "743c38ded8d7343e894d551e7e00b846329166ec8df761354b9d62c332644d81",
+      "stdout": "tests/sh39/library-gates/data/json-edit.stdout",
+      "stdout_sha256": "54f4539fc5c2b44419559f529a063ec9132e339699ffcc254e5d6e9ff3d405eb",
+      "stderr": "tests/sh39/library-gates/data/json-edit.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "json-handles",
+      "assertion": "exact",
+      "program": "json-handles",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/json-handles.p",
+      "source_sha256": "4f8e5332193ce96daaf3b7d589aa48de73da7b2277230d56e361762d23780555",
+      "stdout": "tests/sh39/library-gates/data/json-handles.stdout",
+      "stdout_sha256": "1155c318d610df34ec76e7ead320881d72e3b04307f3445c6ee28e36f158c999",
+      "stderr": "tests/sh39/library-gates/data/json-handles.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "json-invalid",
+      "assertion": "exact",
+      "program": "json-invalid",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/json-invalid.p",
+      "source_sha256": "02c3a67d1d2107db433693aae8ac26819e58ca1e47e97e3a3c319ee737b575e0",
+      "stdout": "tests/sh39/library-gates/data/json-invalid.stdout",
+      "stdout_sha256": "58a873bace85270f40721ae4d69c16acf39a3e0caf7bd51fc1f5cc7d0daefa8f",
+      "stderr": "tests/sh39/library-gates/data/json-invalid.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "json-utf8",
+      "assertion": "exact",
+      "program": "json-utf8",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/json-utf8.p",
+      "source_sha256": "6be8fdad82fdd48fe62ca36527f8c5b0dc27b0bd298bff22e0b0773123d4fd8b",
+      "stdout": "tests/sh39/library-gates/data/json-utf8.stdout",
+      "stdout_sha256": "fd256143e36f608640490542af7c73ca0a1ec9fe888eedd6ee2e05b090167a19",
+      "stderr": "tests/sh39/library-gates/data/json-utf8.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "json-mutations",
+      "assertion": "exact",
+      "program": "json-mutations",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/json-mutations.p",
+      "source_sha256": "1f41da62611bbe24ae0e98bd10d400a674cc09bb821cc61bc99128350a978ba3",
+      "stdout": "tests/sh39/library-gates/data/json-mutations.stdout",
+      "stdout_sha256": "8d5dcc8ec6f59777dd1396aff8363e3c790351b4539a9e88696b0ba411fded26",
+      "stderr": "tests/sh39/library-gates/data/json-mutations.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "json-limits",
+      "assertion": "exact",
+      "program": "json-limits",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/json-limits.p",
+      "source_sha256": "a6e986123a6eee1a17f6c1d9d4018a4354cc7e3a9c9982e01426a8284bab2718",
+      "stdout": "tests/sh39/library-gates/data/json-limits.stdout",
+      "stdout_sha256": "75aefd703ece675d5dcc9326ed0a3a74b2b5476b4defcad204284ce758ad9f55",
+      "stderr": "tests/sh39/library-gates/data/json-limits.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "duration",
+      "assertion": "exact",
+      "program": "duration",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/duration.p",
+      "source_sha256": "50bbd07b2779c9f970bd64b6830e6ec584074dec71d3093ffa830c1b31a710c7",
+      "stdout": "tests/sh39/library-gates/data/duration.stdout",
+      "stdout_sha256": "4610bb9acf3a3bd727dd4694a2aa44b28a0938f16c791f40a49021c19620008b",
+      "stderr": "tests/sh39/library-gates/data/duration.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cleanup",
+      "assertion": "exact",
+      "program": "cleanup",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/cleanup.p",
+      "source_sha256": "e35f243c82dad8076f371ef0778df0f84101c15dfe4bab04e9ec8f80e76c5ccd",
+      "stdout": "tests/sh39/library-gates/data/cleanup.stdout",
+      "stdout_sha256": "2fa4a706e61a5e391a5314f51fac70ef341b09b66e43cf0c88a0cdca98ee084d",
+      "stderr": "tests/sh39/library-gates/data/cleanup.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope-loop-regression",
+      "assertion": "exact",
+      "program": "scope-loop-regression",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/scope-loop-regression.p",
+      "source_sha256": "053b0dd5dd62743f15eb3e8bdc6a31d1504b217f493b038ae5855eb3fe90afb2",
+      "stdout": "tests/sh39/library-gates/data/scope-loop-regression.stdout",
+      "stdout_sha256": "4eda21b10660b55a2b21d6e2b447b5e3717e0feffac7d1e15c3f4d61321d6291",
+      "stderr": "tests/sh39/library-gates/data/scope-loop-regression.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope-block-sentinel",
+      "assertion": "exact",
+      "program": "scope-block-sentinel",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/scope-block-sentinel.p",
+      "source_sha256": "1f82a65ea6b7299ad2c5c2a1705b9021d4d8d98e0f30d1aff0455702792ab34a",
+      "stdout": "tests/sh39/library-gates/data/scope-block-sentinel.stdout",
+      "stdout_sha256": "92305e14f0ceead3007ab1d96698dced884ceb32aeeb8fa89f89355b4f7ae1b4",
+      "stderr": "tests/sh39/library-gates/data/scope-block-sentinel.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope-loop-sentinel",
+      "assertion": "exact",
+      "program": "scope-loop-sentinel",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/scope-loop-sentinel.p",
+      "source_sha256": "2915dda8b2916663c32ceceeca6d6d297d60f114c856b483b9f9f9af2ed5a58e",
+      "stdout": "tests/sh39/library-gates/data/scope-loop-sentinel.stdout",
+      "stdout_sha256": "a8c4c43636bf1c033315adab636d7d72dae5a972c6d3256f487fe9075a2be5a1",
+      "stderr": "tests/sh39/library-gates/data/scope-loop-sentinel.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope-return-sentinel",
+      "assertion": "exact",
+      "program": "scope-return-sentinel",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/scope-return-sentinel.p",
+      "source_sha256": "c0d5868e5689f30ecea6dfa4fc680099202ce6c9c8d63c1d5c898c0d14d4b3c9",
+      "stdout": "tests/sh39/library-gates/data/scope-return-sentinel.stdout",
+      "stdout_sha256": "abe6b6f188c46601dd4de2523402bb4ed52d48859b695b7beb31519769d71526",
+      "stderr": "tests/sh39/library-gates/data/scope-return-sentinel.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope-caller-unwind",
+      "assertion": "fault",
+      "program": "scope-caller-unwind",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/scope-caller-unwind.p",
+      "source_sha256": "5f6b42734629544503a3f5c0543d4efc3cf7149cbd6b90eca6d2c74014577fdd",
+      "stdout": "tests/sh39/library-gates/data/scope-caller-unwind.stdout",
+      "stdout_sha256": "cbc801f0f206caee60efd746d18d1df3e4107683df01ee334eb1e0a6594b8404",
+      "stderr": "tests/sh39/library-gates/data/scope-caller-unwind.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope-reserved-owner",
+      "assertion": "ownership-rejection",
+      "program": "scope-reserved-owner",
+      "arguments": [],
+      "source": "tests/sh39/library-gates/data/scope-reserved-owner.p",
+      "source_sha256": "fb01c9a92de6d17c3a3c563dab400f240ece0f7b67923c30597e0c3249a0265e",
+      "stdout": "tests/sh39/library-gates/data/scope-reserved-owner.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "tests/sh39/library-gates/data/scope-reserved-owner.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "report",
+      "assertion": "data-report",
+      "exit": 0,
+      "program": "data-report",
+      "arguments": [
+        "@output/report-input"
+      ],
+      "authored": true,
+      "source": "tests/sh39/library-gates/data/report.p",
+      "source_sha256": "4c0e503981344317ce1c12f5c64f8200d777b64126d6aec9878902f498ef5234",
+      "stdout": "tests/sh39/library-gates/data/report.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "tests/sh39/library-gates/data/report.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "report-missing",
+      "assertion": "error-stderr",
+      "exit": 3,
+      "program": "data-report-missing",
+      "arguments": [
+        "@output/report-input/missing"
+      ],
+      "authored": true,
+      "source": "tests/sh39/library-gates/data/report-missing.p",
+      "source_sha256": "4c0e503981344317ce1c12f5c64f8200d777b64126d6aec9878902f498ef5234",
+      "stdout": "tests/sh39/library-gates/data/report-missing.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "tests/sh39/library-gates/data/report-missing.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "report-usage",
+      "assertion": "error-stderr",
+      "exit": 2,
+      "program": "data-report-usage",
+      "arguments": [],
+      "authored": true,
+      "source": "tests/sh39/library-gates/data/report-usage.p",
+      "source_sha256": "4c0e503981344317ce1c12f5c64f8200d777b64126d6aec9878902f498ef5234",
+      "stdout": "tests/sh39/library-gates/data/report-usage.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "tests/sh39/library-gates/data/report-usage.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "allocator-live-boundaries",
+      "assertion": "internal",
+      "modes": [
+        "internal-native"
+      ],
+      "program": "allocator",
+      "arguments": [],
+      "private_limit": 67108864,
+      "source": "tests/sh39/library-gates/data/allocator-live-boundaries.p",
+      "source_sha256": "7f569fe3f4d4aaba7cff7fde3b0c4ddad42f9cee6fd269a2a8c08bffc78b0bbd",
+      "stdout": "tests/sh39/library-gates/data/allocator-live-boundaries.stdout",
+      "stdout_sha256": "42f8cfa6704f26e0d776c7f2f7b926b10884dca3b8aea0677389cbac79103818",
+      "stderr": "tests/sh39/library-gates/data/allocator-live-boundaries.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "producer-map-and-reuse-ok",
+      "assertion": "internal",
+      "modes": [
+        "internal-native"
+      ],
+      "program": "vm-cache",
+      "arguments": [
+        "@case/cleanup-events.txt"
+      ],
+      "private_limit": 67108864,
+      "subcases": [
+        "producer-map-and-reuse-ok",
+        "hard-cap-and-no-eviction-ok",
+        "failed-cell-rollback-ok",
+        "generation-invalidation-and-persistence-ok",
+        "recursive-fresh-frames-ok",
+        "cache-release-ok"
+      ],
+      "source": "tests/sh39/library-gates/data/vm-cache-ownership.p",
+      "source_sha256": "008e3e58b133b8a54d7628fea5553218253bb557abc48b9792eb2ccc94959f7a",
+      "stdout": "tests/sh39/library-gates/data/vm-cache-ownership.stdout",
+      "stdout_sha256": "28b964da00060cff99d20f68806245c291bcff7c4b991e07e992e77daf16526c",
+      "stderr": "tests/sh39/library-gates/data/vm-cache-ownership.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "hard-cap-and-no-eviction-ok",
+      "assertion": "internal",
+      "modes": [
+        "internal-native"
+      ],
+      "program": "vm-cache",
+      "arguments": [
+        "@case/cleanup-events.txt"
+      ],
+      "private_limit": 67108864,
+      "subcases": [
+        "producer-map-and-reuse-ok",
+        "hard-cap-and-no-eviction-ok",
+        "failed-cell-rollback-ok",
+        "generation-invalidation-and-persistence-ok",
+        "recursive-fresh-frames-ok",
+        "cache-release-ok"
+      ],
+      "source": "tests/sh39/library-gates/data/vm-cache-ownership.p",
+      "source_sha256": "008e3e58b133b8a54d7628fea5553218253bb557abc48b9792eb2ccc94959f7a",
+      "stdout": "tests/sh39/library-gates/data/vm-cache-ownership.stdout",
+      "stdout_sha256": "28b964da00060cff99d20f68806245c291bcff7c4b991e07e992e77daf16526c",
+      "stderr": "tests/sh39/library-gates/data/vm-cache-ownership.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "failed-cell-rollback-ok",
+      "assertion": "internal",
+      "modes": [
+        "internal-native"
+      ],
+      "program": "vm-cache",
+      "arguments": [
+        "@case/cleanup-events.txt"
+      ],
+      "private_limit": 67108864,
+      "subcases": [
+        "producer-map-and-reuse-ok",
+        "hard-cap-and-no-eviction-ok",
+        "failed-cell-rollback-ok",
+        "generation-invalidation-and-persistence-ok",
+        "recursive-fresh-frames-ok",
+        "cache-release-ok"
+      ],
+      "source": "tests/sh39/library-gates/data/vm-cache-ownership.p",
+      "source_sha256": "008e3e58b133b8a54d7628fea5553218253bb557abc48b9792eb2ccc94959f7a",
+      "stdout": "tests/sh39/library-gates/data/vm-cache-ownership.stdout",
+      "stdout_sha256": "28b964da00060cff99d20f68806245c291bcff7c4b991e07e992e77daf16526c",
+      "stderr": "tests/sh39/library-gates/data/vm-cache-ownership.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "generation-invalidation-and-persistence-ok",
+      "assertion": "internal",
+      "modes": [
+        "internal-native"
+      ],
+      "program": "vm-cache",
+      "arguments": [
+        "@case/cleanup-events.txt"
+      ],
+      "private_limit": 67108864,
+      "subcases": [
+        "producer-map-and-reuse-ok",
+        "hard-cap-and-no-eviction-ok",
+        "failed-cell-rollback-ok",
+        "generation-invalidation-and-persistence-ok",
+        "recursive-fresh-frames-ok",
+        "cache-release-ok"
+      ],
+      "source": "tests/sh39/library-gates/data/vm-cache-ownership.p",
+      "source_sha256": "008e3e58b133b8a54d7628fea5553218253bb557abc48b9792eb2ccc94959f7a",
+      "stdout": "tests/sh39/library-gates/data/vm-cache-ownership.stdout",
+      "stdout_sha256": "28b964da00060cff99d20f68806245c291bcff7c4b991e07e992e77daf16526c",
+      "stderr": "tests/sh39/library-gates/data/vm-cache-ownership.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "recursive-fresh-frames-ok",
+      "assertion": "internal",
+      "modes": [
+        "internal-native"
+      ],
+      "program": "vm-cache",
+      "arguments": [
+        "@case/cleanup-events.txt"
+      ],
+      "private_limit": 67108864,
+      "subcases": [
+        "producer-map-and-reuse-ok",
+        "hard-cap-and-no-eviction-ok",
+        "failed-cell-rollback-ok",
+        "generation-invalidation-and-persistence-ok",
+        "recursive-fresh-frames-ok",
+        "cache-release-ok"
+      ],
+      "source": "tests/sh39/library-gates/data/vm-cache-ownership.p",
+      "source_sha256": "008e3e58b133b8a54d7628fea5553218253bb557abc48b9792eb2ccc94959f7a",
+      "stdout": "tests/sh39/library-gates/data/vm-cache-ownership.stdout",
+      "stdout_sha256": "28b964da00060cff99d20f68806245c291bcff7c4b991e07e992e77daf16526c",
+      "stderr": "tests/sh39/library-gates/data/vm-cache-ownership.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cache-release-ok",
+      "assertion": "internal",
+      "modes": [
+        "internal-native"
+      ],
+      "program": "vm-cache",
+      "arguments": [
+        "@case/cleanup-events.txt"
+      ],
+      "private_limit": 67108864,
+      "subcases": [
+        "producer-map-and-reuse-ok",
+        "hard-cap-and-no-eviction-ok",
+        "failed-cell-rollback-ok",
+        "generation-invalidation-and-persistence-ok",
+        "recursive-fresh-frames-ok",
+        "cache-release-ok"
+      ],
+      "source": "tests/sh39/library-gates/data/vm-cache-ownership.p",
+      "source_sha256": "008e3e58b133b8a54d7628fea5553218253bb557abc48b9792eb2ccc94959f7a",
+      "stdout": "tests/sh39/library-gates/data/vm-cache-ownership.stdout",
+      "stdout_sha256": "28b964da00060cff99d20f68806245c291bcff7c4b991e07e992e77daf16526c",
+      "stderr": "tests/sh39/library-gates/data/vm-cache-ownership.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope-persistent-session",
+      "assertion": "persistent",
+      "modes": [
+        "worker"
+      ],
+      "program": "persistent",
+      "arguments": [],
+      "stdout": "tests/sh39/library-gates/data/scope-persistent-session.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "tests/sh39/library-gates/data/scope-persistent-session.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "assets": [
+    {
+      "path": "report-input",
+      "directory": true
+    },
+    {
+      "path": "report-input/first.txt",
+      "hex": "6669727374"
+    },
+    {
+      "path": "report-input/\u4e16\u754c\ud83d\ude42.txt",
+      "hex": "7365636f6e64"
+    },
+    {
+      "path": "report-input/nested",
+      "directory": true
+    },
+    {
+      "path": "report-input/nested/ignored.txt",
+      "hex": "6e6f7420726563757273697665"
+    }
+  ],
+  "expected_rows": 62,
+  "source_unit_limit": 131072,
+  "no_python_launch": true,
+  "no_report_reuse": true
+}

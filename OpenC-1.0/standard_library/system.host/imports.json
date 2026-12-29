@@ -1,0 +1,18 @@
+{
+  "target": "windows-x86_64",
+  "calling_convention": "Windows x64 scalar",
+  "libraries": {
+    "kernel32.dll": {
+      "QueryPerformanceCounter": 1,
+      "QueryPerformanceFrequency": 1,
+      "GetNativeSystemInfo": 1,
+      "K32GetProcessMemoryInfo": 3
+    }
+  },
+  "catalog_slots": [42, 43, 44, 45],
+  "cache_offsets": [480, 488, 496, 504],
+  "new_cache_bytes": 0,
+  "dependencies": ["system.memory", "system.process", "system.task", "system.text"],
+  "abi": "SYSTEM_INFO=48; PROCESS_MEMORY_COUNTERS_EX=80; LARGE_INTEGER=8; Win64 only",
+  "task_measurement": "safe system.task.resource_snapshot accessor; caller-owned task lifecycle; no additional process launcher or FFI slot"
+}

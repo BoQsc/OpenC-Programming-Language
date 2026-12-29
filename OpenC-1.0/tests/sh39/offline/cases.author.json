@@ -1,0 +1,3871 @@
+{
+  "schema": "openc.sh39.offline_fault_inputs.v1",
+  "scope": "explicit-fault-backend-never-production-isolation",
+  "cases": [
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "complete-cycle",
+      "group": 0
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": true,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "changed-binary",
+      "group": 1
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": true,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": false,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "bad-initial-hash",
+      "group": 2
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "16"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "unenforced",
+      "group": 3
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 0,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "disabled-profile",
+      "group": 3
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": true,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": false,
+      "expected_rollback": true,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "wrong-program",
+      "group": 4
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": true,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": false,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "active-residue",
+      "group": 5
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "native-client-admission",
+      "group": 6
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "early-seed-not-executed",
+      "group": 7
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "16"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "early-cli-unenforced",
+      "group": 8
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "16"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "mixed-array-denial-retained",
+      "group": 9
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 2,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 3,
+      "maximum_active_queries": 3,
+      "name": "delayed-full",
+      "group": 10
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": []
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 2,
+      "maximum_active_queries": 26,
+      "name": "empty-status",
+      "group": 11
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "wrong-action",
+      "group": 12
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 16,
+          "values": [
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "boolean-status",
+      "group": 12
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 26,
+          "values": [
+            "4607182418800017408"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "float-status",
+      "group": 12
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "mixed-disabled",
+      "group": 12
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "65535"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "unknown-status",
+      "group": 12
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 19,
+          "values": [
+            "2"
+          ]
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "array-direction",
+      "group": 12
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 0,
+          "value": "1"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "boolean-direction",
+      "group": 12
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "single-full",
+      "group": 13
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "double-full",
+      "group": 13
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 2,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "profile-not-configured",
+      "group": 14
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "5",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "inactive-profile",
+      "group": 15
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 7,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "5",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "all-active-inactive",
+      "group": 16
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "5",
+            "5"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "all-inactive",
+      "group": 16
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "mixed-zero",
+      "group": 16
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "0"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "zero-status",
+      "group": 16
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 0
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "local-merge-disabled",
+      "group": 16
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "duplicate-profile",
+      "group": 16
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 0,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-zero",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 8,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-eight",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4294967295,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-negative",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 2147483647,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-huge",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 22,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-array",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 1,
+      "mask_type": 0,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-bool",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 10,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-float",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 13,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-string",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 0,
+      "mask_type": 99,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "mask-null",
+      "group": 17
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 3,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "5",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 2,
+      "maximum_active_queries": 2,
+      "name": "mask-change",
+      "group": 18
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 3,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "5",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "multi-active",
+      "group": 19
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 7,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "all-active-full",
+      "group": 19
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": false,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "com-disabled",
+      "group": 20
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 6,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "com-enabled-integer",
+      "group": 20
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": false,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "excluded-interface",
+      "group": 20
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": false,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": false,
+      "expected_verify": false,
+      "expected_remove": true,
+      "expected_rollback": true,
+      "expected_rollback_verified": true,
+      "expected_created": true,
+      "minimum_active_queries": 0,
+      "maximum_active_queries": 0,
+      "name": "unknown-exclusion",
+      "group": 20
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "null-exclusion",
+      "group": 21
+    },
+    {
+      "query_result": 0,
+      "rule_count": 1,
+      "propagation_queries": 0,
+      "wrong_program": false,
+      "active_residue": false,
+      "mask": 4,
+      "mask_type": 6,
+      "mask_change_at": 0,
+      "changed_mask": 7,
+      "com_enabled": true,
+      "com_enabled_type": 11,
+      "exclusion_empty": true,
+      "exclusion_recognized": true,
+      "profiles": [
+        {
+          "name": "Domain",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Private",
+          "enabled": 1,
+          "local_merge": 1
+        },
+        {
+          "name": "Public",
+          "enabled": 1,
+          "local_merge": 1
+        }
+      ],
+      "properties": [
+        {
+          "name": "PrimaryStatus",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "EnforcementStatus",
+          "mi_type": 19,
+          "values": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "Direction",
+          "mi_type": 3,
+          "value": "2"
+        },
+        {
+          "name": "Action",
+          "mi_type": 3,
+          "value": "4"
+        },
+        {
+          "name": "Enabled",
+          "mi_type": 3,
+          "value": "1"
+        },
+        {
+          "name": "Profiles",
+          "mi_type": 3,
+          "value": "0"
+        }
+      ],
+      "bad_hash": false,
+      "change_binary": false,
+      "initial_exists": false,
+      "expected_create": true,
+      "expected_verify": true,
+      "expected_remove": true,
+      "expected_rollback": false,
+      "expected_rollback_verified": false,
+      "expected_created": true,
+      "minimum_active_queries": 1,
+      "maximum_active_queries": 2,
+      "name": "empty-exclusion",
+      "group": 21
+    }
+  ]
+}

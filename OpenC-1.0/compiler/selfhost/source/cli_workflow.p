@@ -244,26 +244,34 @@ unsafe bool cli_workflow_sha256(
     text input_path,
     ref DBuffer output
 ) {
+    DBuffer disk_path = coff_io_path(input_path); ptr byte path_owner = reinterpret(ptr byte, &disk_path); scope d_buffer_destroy_owner(path_owner);
+    if !disk_path.ok { return false; } input_path = d_buffer_text(disk_path);
+    usize start = output.length;
+    DBuffer accelerated = d_buffer_create(65);
+    bool hashed = module_cache_compiler_file_hash(input_path, accelerated);
+    if hashed {
+        d_put(output, d_buffer_text(accelerated));
+        d_buffer_destroy(accelerated);
+        return output.ok && output.length - start == 64;
+    }
+    d_buffer_destroy(accelerated);
     ptr byte data;
     usize length;
     status loaded = file.read_bytes_raw(input_path, out data, out length);
     if !loaded.ok { return false; }
-    winmd_sha256_hex(data, length, output);
+    module_cache_digest(data, length, output);
     memory.free(data);
     return output.ok;
 }
 
 unsafe i32 cli_workflow_hash_command(text input_path) {
-    ptr byte data;
-    usize length;
-    status loaded = file.read_bytes_raw(input_path, out data, out length);
-    if !loaded.ok {
+    DBuffer output = d_buffer_create(65);
+    bool hashed = cli_workflow_sha256(input_path, output);
+    if !hashed {
+        d_buffer_destroy(output);
         io.error("error: input could not be read\n");
         return 1;
     }
-    DBuffer output = d_buffer_create(65);
-    winmd_sha256_hex(data, length, output);
-    memory.free(data);
     io.println(d_buffer_text(output));
     bool ok = output.ok;
     d_buffer_destroy(output);

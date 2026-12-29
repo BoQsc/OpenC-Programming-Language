@@ -1,0 +1,1 @@
+struct Triple { u8 a; u8 b; u8 c; } Triple step(Triple t, i32 n) { if n == 0 { return t; } t.a = t.a + 1; return step(t, n - 1); } i32 main() { Triple a = Triple{ a = 1, b = 2, c = 3 }; Triple b = step(a, 5); if a.a != 1 || b.b != 2 || b.c != 3 { return 1; } return cast(i32, b.a) - 6; }

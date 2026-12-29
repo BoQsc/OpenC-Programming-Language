@@ -82,7 +82,13 @@ i32 verify_winrt() {
     }
     com.Unknown instance;
     status activated_instance = winrt.activate_instance(factory, out instance);
-    if !activated_instance.ok || !com.valid(instance) {
+    if !activated_instance.ok {
+        com.unknown_destroy(factory);
+        winrt.string_destroy(name);
+        winrt.runtime_destroy(runtime);
+        return 24;
+    }
+    if !com.valid(instance) {
         com.unknown_destroy(instance);
         com.unknown_destroy(factory);
         winrt.string_destroy(name);

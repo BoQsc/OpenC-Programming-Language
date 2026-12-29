@@ -1,8 +1,18 @@
 # OpenC roadmap
 
+## SH-39: self-contained automation and development tooling
+
+The current implementation work is [SH-39](docs/sh39/PLAN.md): embed real
+OpenC replacements for first-party Python, PowerShell and batch workflows,
+alongside the library, metadata, process and resource facilities they need.
+The product remains a single self-contained executable. Its size goal is
+12 MiB; 20 MiB is a revision warning, not a replacement goal or permission to
+move required tools into external payloads. See the [size policy](docs/sh39/size-policy.json).
+Completion requires complete exact-build evidence, not component passes.
+
 ## SH-38: friendly scripting and automation
 
-The current milestone is [SH-38](docs/SH38_QUALIFICATION.md): one typed language
+The preceding milestone is [SH-38](docs/SH38_QUALIFICATION.md): one typed language
 for native programs, scripts and interactive cells; explicit `text(...)`
 construction and a short public scripting facade; bounded data, JSON, numeric,
 process, network, document and binary APIs; and seven maintained acceptance

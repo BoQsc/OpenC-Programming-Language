@@ -5,6 +5,52 @@ import system.path;
 import system.process;
 import system.text;
 
+unsafe void backend_prepare_large_compilation_memory() {
+    usize heap = 0; usize returned = 0; usize information = 1; usize[4] arguments = {0, 0, 0, 0};
+    status opened = sh39_host_call("GetProcessHeap", reinterpret(ptr byte, &arguments), 0, heap);
+    if !opened.ok || heap == 0 { return; }
+    arguments[0] = heap; arguments[1] = 3; arguments[2] = sh28_address(reinterpret(ptr byte, &information)); arguments[3] = 8;
+    sh39_host_call("HeapSetInformation", reinterpret(ptr byte, &arguments), 4, returned);
+    arguments[0] = ~cast(usize, 0); arguments[1] = 204800; arguments[2] = 58720256; arguments[3] = 6;
+    sh39_host_call("SetProcessWorkingSetSizeEx", reinterpret(ptr byte, &arguments), 4, returned);
+}
+
+unsafe bool backend_memory_trace_enabled() {
+    ptr byte name = sh28_platform_utf16("OPENC_TRACE_NATIVE_MEMORY");
+    if name == null { return false; } scope memory.free(name);
+    usize[1] value = {0};
+    usize[3] arguments = {sh28_address(name), sh28_address(reinterpret(ptr byte, &value)), 2};
+    usize count = 0;
+    status read = sh39_host_call("GetEnvironmentVariableW", reinterpret(ptr byte, &arguments), 3, count);
+    return read.ok && count == 1 && (value[0] & 65535) == 49;
+}
+
+unsafe bool backend_flow_threads_disabled() {
+    ptr byte name = sh28_platform_utf16("OPENC_FLOW_THREADS");
+    if name == null { return false; } scope memory.free(name);
+    usize[1] value = {0}; usize returned = 0;
+    usize[3] arguments = {sh28_address(name), sh28_address(reinterpret(ptr byte, &value)), 4};
+    status read = sh39_host_call("GetEnvironmentVariableW", reinterpret(ptr byte, &arguments), 3, returned);
+    return read.ok && returned == 3 && value[0] == 438093348975;
+}
+
+unsafe void backend_memory_trace_checkpoint(text phase, usize primary_bytes, usize secondary_bytes) {
+    usize[10] counters = {80, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    usize[3] arguments = {~cast(usize, 0), sh28_address(reinterpret(ptr byte, &counters)), 80};
+    usize returned = 0;
+    status measured = sh39_host_call("K32GetProcessMemoryInfo", reinterpret(ptr byte, &arguments), 3, returned);
+    DBuffer line = d_buffer_create(1024);
+    d_put(line, "OPENC-NATIVE-MEM phase="); d_put(line, phase);
+    d_put(line, " measured="); native_put_bool(line, measured.ok && returned != 0);
+    d_put(line, " live="); d_put_usize(line, compiler_live_allocation_bytes());
+    d_put(line, " private="); d_put_usize(line, counters[9]);
+    d_put(line, " ws="); d_put_usize(line, counters[2]);
+    d_put(line, " peak_ws="); d_put_usize(line, counters[1]);
+    d_put(line, " primary="); d_put_usize(line, primary_bytes);
+    d_put(line, " secondary="); d_put_usize(line, secondary_bytes); d_put_byte(line, 10);
+    io.error(d_buffer_text(line)); d_buffer_destroy(line);
+}
+
 unsafe i32 emit_bootstrap_d_mode(
     text project_path,
     text output_directory,
@@ -59,6 +105,8 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     ref NativeArtifactOptions artifact_options
 ) {
     usize total_started = process.monotonic_milliseconds();
+    bool trace_memory = backend_memory_trace_enabled();
+    if trace_memory { backend_memory_trace_checkpoint("frontend-start", 0, 0); }
     artifact_options.frontend_rows = null;
     artifact_options.frontend_projections = null;
     artifact_options.frontend_projection_length = 0;
@@ -71,11 +119,12 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     status loaded_project = file.read_text(project_path, out project_source);
     if !loaded_project.ok { return 1; }
     usize project_length = text.byte_length(project_source);
+    usize project_capacity = project_inventory_capacity(project_source);
     PackedBuffer modules = PackedBuffer{
-        length = 0, capacity = project_length + 1
+        length = 0, capacity = project_capacity
     };
     PackedBuffer sources = PackedBuffer{
-        length = 0, capacity = project_length + 1
+        length = 0, capacity = project_capacity
     };
     ptr byte module_data = memory.alloc(modules.capacity * record_stride());
     scope memory.free(module_data);
@@ -84,6 +133,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     if !project_parse_json(
         project_source, module_data, modules, source_data, sources
     ) { return 1; }
+    if trace_memory { backend_memory_trace_checkpoint("project-parsed", project_capacity * record_stride() * 2, project_length); }
     project_sort_modules(project_source, module_data, modules);
     text project_root = path.directory(project_path);
     usize total_source_length = 0;
@@ -217,14 +267,14 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     };
     ptr byte type_data = memory.alloc(types.capacity * record_stride());
     scope memory.free(type_data);
-    DBuffer symbol_arena = d_buffer_create(symbols.capacity * record_stride());
+    DBuffer symbol_arena = d_buffer_create(1);
     ptr byte symbol_arena_owner = reinterpret(ptr byte, &symbol_arena);
     scope d_buffer_destroy_owner(symbol_arena_owner);
-    ptr byte symbol_data = symbol_arena.data;
-    DBuffer detail_arena = d_buffer_create(symbols.capacity * record_stride());
+    ptr byte symbol_data = null;
+    DBuffer detail_arena = d_buffer_create(1);
     ptr byte detail_arena_owner = reinterpret(ptr byte, &detail_arena);
     scope d_buffer_destroy_owner(detail_arena_owner);
-    ptr byte detail_data = detail_arena.data;
+    ptr byte detail_data = null;
     // Flow diagnostics are needed only through validation. Do not keep this
     // source-sized arena live during native emission and its worker copies.
     ptr byte error_data = null;
@@ -243,6 +293,8 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     scope resolution_release_parse_cache(
         parsed_source_cache, sources.length
     );
+    usize counted_symbols = 0;
+    bool symbol_capacity_counted = parsed_source_cache != null;
     ResolutionParseProfile declaration_parse_profile =
         resolution_parse_profile_empty();
     declaration_parse_profile.enabled = timings.profile_type_queries_enabled;
@@ -303,6 +355,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                     if cached_loaded.ok {
                         if native_frontend_predeclare_hit(frontend, source_record,
                                 cached_source, type_data, types, timings) {
+                            counted_symbols = counted_symbols + native_read_u32(frontend.rows, source_record * 232 + 228);
                             index = index + 1;
                             continue;
                         }
@@ -330,6 +383,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                         declaration_part_started;
                 }
                 if parsed.token_data != null {
+                    counted_symbols = counted_symbols + resolution_symbol_bound(parsed.syntax_data, parsed.syntax);
                     text source;
                     if timings.profile_type_queries_enabled {
                         declaration_part_started =
@@ -366,7 +420,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                                 declaration_part_started;
                         }
                     }
-                }
+                } else { symbol_capacity_counted = false; }
                 if retain_parsed_sources {
                     resolution_cache_parsed_source(parsed_source_cache, source_record, parsed);
                 }
@@ -391,6 +445,13 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     timings.declaration_lex_ms = declaration_parse_profile.lex_ms;
     timings.declaration_parse_ms = declaration_parse_profile.parse_ms;
     timings.declaration_compact_ms = declaration_parse_profile.compact_ms;
+    if symbol_capacity_counted && counted_symbols + 1 < symbols.capacity {
+        symbols.capacity = counted_symbols + 1;
+    }
+    d_buffer_destroy(symbol_arena); symbol_arena = d_buffer_create(symbols.capacity * record_stride());
+    symbol_data = symbol_arena.data;
+    d_buffer_destroy(detail_arena); detail_arena = d_buffer_create(symbols.capacity * record_stride());
+    detail_data = detail_arena.data;
     phase_started = process.monotonic_milliseconds();
     module_index = 0;
     while module_index < modules.length {
@@ -465,13 +526,16 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     // sized spare capacity before validation and parallel emission coexist.
     usize frozen_symbol_bytes = (symbols.length + 1) * record_stride();
     ptr byte frozen_symbols = memory.alloc(frozen_symbol_bytes);
-    ptr byte frozen_details = memory.alloc(frozen_symbol_bytes);
     text.copy_utf8_unchecked(frozen_symbols, text.from_utf8(symbol_data, frozen_symbol_bytes));
+    memory.free(symbol_arena.data);
+    symbol_arena.data = frozen_symbols; symbol_arena.capacity = frozen_symbol_bytes;
+    symbol_data = frozen_symbols;
+    ptr byte frozen_details = memory.alloc(frozen_symbol_bytes);
     text.copy_utf8_unchecked(frozen_details, text.from_utf8(detail_data, frozen_symbol_bytes));
-    memory.free(symbol_arena.data); memory.free(detail_arena.data);
-    symbol_arena.data = frozen_symbols; detail_arena.data = frozen_details;
-    symbol_arena.capacity = frozen_symbol_bytes; detail_arena.capacity = frozen_symbol_bytes;
-    symbol_data = frozen_symbols; detail_data = frozen_details;
+    memory.free(detail_arena.data);
+    detail_arena.data = frozen_details; detail_arena.capacity = frozen_symbol_bytes;
+    if trace_memory { backend_memory_trace_checkpoint("resolution-compacted", frozen_symbol_bytes * 2, types.length * record_stride()); }
+    detail_data = frozen_details;
     symbols.capacity = symbols.length + 1;
     if frontend.saved.data != null {
         d_buffer_destroy(frontend.saved);
@@ -545,7 +609,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     );
     scope memory.free(validation_source_ms);
     if validate_semantics {
-        error_data = memory.alloc(errors.capacity * record_stride());
+        error_data = diagnostic_buffer_create(errors.capacity);
         if error_data == null { return 1; }
         usize validation_source = 0;
         while validation_source <= sources.length {
@@ -596,7 +660,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                     process.monotonic_milliseconds() - phase_started;
                 timings.total_ms =
                     process.monotonic_milliseconds() - total_started;
-                memory.free(error_data);
+                diagnostic_buffer_destroy(error_data);
                 return 1;
             }
         } else {
@@ -628,7 +692,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                     project_has_pointer_symbol,
                     project_has_unsafe_function,
                     parsed_source_cache,
-                    error_data, errors, timings
+                    error_data, errors, timings, 0
                 );
                 write_usize(
                     validation_source_ms,
@@ -654,7 +718,7 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
                         process.monotonic_milliseconds() - phase_started;
                     timings.total_ms =
                         process.monotonic_milliseconds() - total_started;
-                    memory.free(error_data);
+                    diagnostic_buffer_destroy(error_data);
                     return 1;
                 }
                 index = index + 1;
@@ -692,23 +756,27 @@ unsafe i32 emit_bootstrap_d_mode_artifact_once(
     }
     timings.validation_ms =
         process.monotonic_milliseconds() - phase_started;
+    timings.diagnostic_reserved_bytes = diagnostic_buffer_bytes(error_data, false);
+    timings.diagnostic_committed_bytes = diagnostic_buffer_bytes(error_data, true);
     if errors.length + acceptance_errors != 0 {
         if errors.length != 0 {
             sh38_native_flow_diagnostics(project_source, project_root, source_data, sources.length, error_data, errors);
-            flow_emit_errors(module_data, modules, error_data, errors);
+            if acceptance_private_records() { flow_emit_errors(module_data, modules, error_data, errors); }
         }
-        if acceptance_errors != 0 {
+        if acceptance_errors != 0 && acceptance_private_records() {
             io.print("SEMANTIC_ERROR ");
             io.println(acceptance_errors);
         }
         timings.total_ms =
             process.monotonic_milliseconds() - total_started;
-        if error_data != null { memory.free(error_data); }
+        diagnostic_buffer_destroy(error_data);
         return 1;
     }
 
-    if error_data != null { memory.free(error_data); }
+    diagnostic_buffer_destroy(error_data);
 
+    if trace_memory { backend_memory_trace_checkpoint("validation-complete", symbols.length, sources.length); }
+    if c_backend && timings.emission_mode == 2 && total_source_length >= 1048576 { backend_prepare_large_compilation_memory(); }
     // Public `openc check` uses the production flow and acceptance pipeline
     // but does not need IR lowering, machine-code emission, or a PE image.
     if timings.emission_mode == 3 {

@@ -1,0 +1,6 @@
+producer-map-and-reuse-ok
+hard-cap-and-no-eviction-ok
+failed-cell-rollback-ok
+generation-invalidation-and-persistence-ok
+recursive-fresh-frames-ok
+cache-release-ok

@@ -1,0 +1,1 @@
+i32 main() { i32[4] a = {1,2,3,4}; i32[] s = a[1..3]; s[0] = 9; if s.length != 2 || a[1] != 9 { return 1; } return s[1] - 3; }

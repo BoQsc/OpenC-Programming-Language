@@ -1,0 +1,1 @@
+struct Counter { i32 value; } void increment(ref Counter c) { c.value = c.value + 1; } i32 main() { Counter c = Counter{ value = 10 }; increment(c); return c.value - 11; }

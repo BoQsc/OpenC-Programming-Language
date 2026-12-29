@@ -1,0 +1,369 @@
+{
+  "schema": "openc.sh39.native_inventory.v1",
+  "gate": "native-semantics",
+  "case_count": 45,
+  "allow_selection": false,
+  "authority": "compiler/selfhost/verify_sh28_native_semantics.py",
+  "rows": [
+    {
+      "name": "optional-literal-42",
+      "source": "i32 main(){optional i32 n=42;if n.present{return n.value;}return 0;}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-parameter-5",
+      "source": "i32 read(optional i32 n){if !n.present{return 0;}return n.value;} i32 main(){optional i32 n=5;return read(n);}\n",
+      "result": 5,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-zero-is-present",
+      "source": "i32 main(){optional i32 n=0;if n.present{return n.value+9;}return 1;}\n",
+      "result": 9,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-false-is-present",
+      "source": "i32 main(){optional bool n=false;if n.present{if n.value{return 1;}return 7;}return 2;}\n",
+      "result": 7,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-bool-variable",
+      "source": "i32 main(){bool b=false;optional bool n=b;if n.present{if n.value{return 1;}return 8;}return 2;}\n",
+      "result": 8,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-signed-negative",
+      "source": "i32 main(){optional i32 n=-7;if n.present{return n.value;}return 0;}\n",
+      "result": -7,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-narrow-255",
+      "source": "i32 main(){optional u8 n=cast(u8,255);if n.present{return cast(i32,n.value);}return 0;}\n",
+      "result": 255,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-narrow-signed",
+      "source": "i32 main(){optional i8 n=cast(i8,-128);if n.present{return cast(i32,n.value);}return 0;}\n",
+      "result": -128,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-copy-and-reassign",
+      "source": "i32 main(){optional i32 a=42;optional i32 b=a;a=none;if b.present{return b.value;}return 0;}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-none-to-value",
+      "source": "i32 main(){optional i32 n=none;n=42;if n.present{return n.value;}return 0;}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-direct-return",
+      "source": "optional i32 make(){return 42;} i32 main(){optional i32 n=make();if n.present{return n.value;}return 0;}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-wide-call-return",
+      "source": "optional i64 make(){return 4294967301;} i32 read(optional i64 n){if n.present{return cast(i32,n.value-4294967296);}return 0;} i32 main(){return read(make());}\n",
+      "result": 5,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-text-two-words",
+      "source": "import system.io; import system.text; i32 main(){optional text n=\"payload\";if n.present{text s=n.value;io.println(s);return cast(i32,text.byte_length(s));}return 0;}\n",
+      "result": 7,
+      "stdout": "payload\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-float-payload",
+      "source": "i32 main(){optional f64 n=1.5;if n.present{if n.value==1.5{return 42;}}return 0;}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-aggregate",
+      "source": "struct P{i32 x;i32 y;} i32 main(){optional P n=P{x=40,y=2};if n.present{return n.value.x+n.value.y;}return 0;}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "none-is-absent",
+      "source": "i32 main(){optional i32 n=none;if n.present{return 1;}return 6;}\n",
+      "result": 6,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "none-value-traps",
+      "source": "i32 main(){optional i32 n=none;return n.value;}\n",
+      "result": 0,
+      "stdout": "",
+      "mode": "checked-failure",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-i32-length-index",
+      "source": "import system.io; i32 main(){i32[2] a={1,2};i32[] m=a;const i32[] r=m;io.print(r.length);io.print(\":\");io.print(r[1]);io.println(\"\");return r[0]+r[1];}\n",
+      "result": 3,
+      "stdout": "2:2\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-direct-array",
+      "source": "i32 main(){i32[3] a={3,5,7};const i32[] r=a;return r[2];}\n",
+      "result": 7,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-byte-stride",
+      "source": "i32 main(){u8[3] a={11,22,33};const u8[] r=a;return cast(i32,r[2]);}\n",
+      "result": 33,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-i16-sign-stride",
+      "source": "i32 main(){i16[3] a={11,-22,33};const i16[] r=a;return cast(i32,r[1]);}\n",
+      "result": -22,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-i64-stride",
+      "source": "i32 main(){i64[2] a={4294967296,4294967301};const i64[] r=a;return cast(i32,r[1]-4294967296);}\n",
+      "result": 5,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-f32-stride",
+      "source": "i32 main(){f32[2] a={cast(f32,1.5),cast(f32,2.5)};const f32[] r=a;if r[1]==cast(f32,2.5){return 9;}return 0;}\n",
+      "result": 9,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-parameter-conversion",
+      "source": "i32 read(const i32[] r){return r[1];} i32 main(){i32[2] a={3,42};return read(a);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-parameter-copy",
+      "source": "i32 read(const i32[] r){return cast(i32,r.length)+r[1];} i32 main(){i32[2] a={3,40};i32[] m=a;const i32[] r=m;return read(r);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-observes-backing-mutation",
+      "source": "i32 main(){i32[2] a={1,2};i32[] m=a;const i32[] r=m;m[1]=42;return r[1];}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-empty-view",
+      "source": "i32 main(){i32[2] a={1,2};const i32[] r=a[1..1];return cast(i32,r.length);}\n",
+      "result": 0,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-bounds-trap",
+      "source": "i32 read(const i32[] r,usize index){return r[index];} i32 main(){i32[2] a={1,2};return read(a,2);}\n",
+      "result": 0,
+      "stdout": "",
+      "mode": "checked-failure",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-cannot-be-writable",
+      "source": "void bad(const i32[] r){i32[] m=r;m[0]=1;} i32 main(){return 0;}\n",
+      "result": 0,
+      "stdout": "",
+      "mode": "reject",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "readonly-cannot-write-element",
+      "source": "void bad(const i32[] r){r[0]=1;} i32 main(){return 0;}\n",
+      "result": 0,
+      "stdout": "",
+      "mode": "reject",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-implicit-narrowing-rejected",
+      "source": "i32 main(){optional i8 n=128;if n.present{return cast(i32,n.value);}return 0;}\n",
+      "result": 0,
+      "stdout": "",
+      "mode": "reject",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-checked-narrowing-traps",
+      "source": "i8 narrow(i32 v){return cast(i8,v);} i32 main(){optional i8 n=narrow(128);if n.present{return cast(i32,n.value);}return 0;}\n",
+      "result": 0,
+      "stdout": "",
+      "mode": "checked-failure",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-to-fields",
+      "source": "struct B{usize length;usize capacity;} struct C{B tokens;B syntax;} void copy(ref B tokens,ref B syntax,ref C c){c.tokens=tokens;c.syntax=syntax;} i32 main(){B t=B{length=20,capacity=90};B s=B{length=22,capacity=100};C c=C{tokens=B{length=0,capacity=0},syntax=B{length=0,capacity=0}};copy(t,s,c);t.length=9;if c.tokens.capacity!=90 || c.syntax.capacity!=100{return 1;}return cast(i32,c.tokens.length+c.syntax.length);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-local-value",
+      "source": "struct B{usize length;usize capacity;} i32 read(ref B src){B value=src;value.length=42;if src.length!=3{return 1;}return cast(i32,value.length);} i32 main(){B b=B{length=3,capacity=99};return read(b);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-constructor",
+      "source": "struct B{usize length;usize capacity;} struct C{B value;} C make(ref B b){return C{value=b};} i32 main(){B b=B{length=42,capacity=99};C c=make(b);b.length=3;if c.value.capacity!=99{return 1;}return cast(i32,c.value.length);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-hidden-return",
+      "source": "struct B{usize length;usize capacity;} B copy(ref const B b){return b;} i32 main(){B b=B{length=42,capacity=99};B value=copy(b);b.length=3;if value.capacity!=99{return 1;}return cast(i32,value.length);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-small-return",
+      "source": "struct P{i32 x;i32 y;} P copy(ref P p){return p;} i32 main(){P p=P{x=20,y=22};P value=copy(p);p.x=3;return value.x+value.y;}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-byte-return",
+      "source": "struct P{u8 x;} P copy(ref P p){return p;} i32 main(){P p=P{x=42};P value=copy(p);p.x=3;return cast(i32,value.x);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-return-before-cleanup",
+      "source": "struct P{i32 x;} void mutate(ref P p){p.x=9;} P copy(ref P p){scope mutate(p);return p;} i32 main(){P p=P{x=42};P value=copy(p);if p.x!=9{return 1;}return value.x;}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-assignment-through-ref",
+      "source": "struct B{usize length;usize capacity;} void copy(ref B a,ref B b){b=a;} i32 main(){B a=B{length=42,capacity=99};B b=B{length=0,capacity=0};copy(a,b);a.length=3;if b.capacity!=99{return 1;}return cast(i32,b.length);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-binding-keeps-alias",
+      "source": "struct B{usize length;usize capacity;} i32 main(){B b=B{length=3,capacity=99};ref B alias=b;alias.length=42;return cast(i32,b.length);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-small-value-argument",
+      "source": "struct P{i32 x;i32 y;} i32 sum(P p){return p.x+p.y;} i32 caller(ref P p){return sum(p);} i32 main(){P p=P{x=20,y=22};return caller(p);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-byte-value-argument",
+      "source": "struct P{u8 x;} i32 value(P p){return cast(i32,p.x);} i32 caller(ref P p){return value(p);} i32 main(){P p=P{x=42};return caller(p);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "ref-aggregate-large-value-argument",
+      "source": "struct P{usize x;usize y;} i32 sum(P p){return cast(i32,p.x+p.y);} i32 caller(ref P p){return sum(p);} i32 main(){P p=P{x=20,y=22};return caller(p);}\n",
+      "result": 42,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    },
+    {
+      "name": "optional-field-from-bool-keeps-neighbor",
+      "source": "struct O{optional bool n;i32 neighbor;} i32 main(){O o=O{n=none,neighbor=99};o.n=false;if o.n.present{if o.n.value{return 1;}return o.neighbor;}return 0;}\n",
+      "result": 99,
+      "stdout": "",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+    }
+  ]
+}

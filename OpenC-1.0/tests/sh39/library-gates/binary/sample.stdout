@@ -1,0 +1,7 @@
+format=PE32+
+machine=34404
+sections=1
+imports=1
+exports=2
+section=.rdata bytes=1536
+library=KERNEL32.dll

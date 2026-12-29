@@ -147,9 +147,9 @@ unsafe NativeProcessPatches native_process_setup(
     // stable scheduling class so unrelated desktop work does not redefine the
     // compiler's wall-clock acceptance result. Ordinary process.run calls and
     // public user programs retain the normal Windows priority class.
-    usize creation_flags = 4;
+    usize creation_flags = 134217732;
     if d_operand_count(context, instruction) == 6 {
-        creation_flags = 132;
+        creation_flags = 134217860;
     }
     x64_mov_r64_imm64(function.code, 0, cast(u64, creation_flags));
     x64_mov_memory_r64(function.code, 4, 40, 0);

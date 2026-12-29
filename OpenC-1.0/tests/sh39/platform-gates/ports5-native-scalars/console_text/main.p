@@ -1,0 +1,1 @@
+import system.io; i32 main() { io.println("OpenC native 😀"); io.error("stderr"); return 0; }

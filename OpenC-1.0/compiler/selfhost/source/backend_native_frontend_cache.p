@@ -34,6 +34,46 @@ struct NativeFrontendState {
     ptr byte source_data;
 }
 
+usize native_frontend_snapshot_limit() { return 8388608; }
+
+usize native_frontend_source_limit() {
+    usize fixed = 176 + 19 * record_stride();
+    return (native_frontend_snapshot_limit() - fixed) / (232 + size_of(usize));
+}
+
+bool native_frontend_source_budget(usize count, usize source_bytes) {
+    return count >= 2 && count <= 4294967295 &&
+        count <= native_frontend_source_limit() &&
+        source_bytes <= module_cache_source_limit();
+}
+
+usize native_frontend_encoded_size(
+    usize count, usize source_bytes, usize projection_bytes,
+    usize type_count, usize symbol_count
+) {
+    usize limit = native_frontend_snapshot_limit();
+    if !native_frontend_source_budget(count, source_bytes) ||
+        type_count < 19 || type_count > 16384 ||
+        symbol_count > module_cache_symbol_limit() ||
+        projection_bytes > source_bytes + 1 { return limit + 1; }
+    usize size = 176;
+    if count > (limit - size) / 232 { return limit + 1; }
+    size = size + count * 232;
+    if type_count > (limit - size) / record_stride() { return limit + 1; }
+    size = size + type_count * record_stride();
+    if symbol_count > (limit - size) / (record_stride() * 2) { return limit + 1; }
+    size = size + symbol_count * record_stride() * 2;
+    if projection_bytes > limit - size { return limit + 1; }
+    return size + projection_bytes;
+}
+
+unsafe bool native_frontend_row_valid(ref NativeFrontendState state, usize source) {
+    return native_frontend_source_budget(state.source_count, state.source_bytes) &&
+        source < state.source_count && state.rows.ok && state.rows.data != null &&
+        state.rows.length == state.source_count * 232 &&
+        state.rows.length <= state.rows.capacity;
+}
+
 NativeFrontendState native_frontend_empty() {
     DBuffer empty = DBuffer{data = null, length = 0, capacity = 0, ok = true};
     return NativeFrontendState{enabled = false, deferred = false,
@@ -111,10 +151,14 @@ unsafe bool native_frontend_equal(ptr byte left, ptr byte right, usize length) {
 unsafe bool native_frontend_reserve_projections(
     ref NativeFrontendState state, usize required
 ) {
+    if !native_frontend_source_budget(state.source_count, state.source_bytes) ||
+        !state.projections.ok || state.projections.length > state.projections.capacity ||
+        state.projections.data == null { return false; }
     usize limit = state.source_bytes + 1;
-    if required > limit { required = limit; }
+    if required > limit { return false; }
     if required <= state.projections.capacity { return state.projections.ok; }
     usize capacity = state.projections.capacity;
+    if capacity == 0 { capacity = 1; }
     while capacity < required {
         if capacity > limit / 2 { capacity = limit; }
         else { capacity = capacity * 2; }
@@ -143,6 +187,10 @@ unsafe bool native_frontend_type_hash(
     ref NativeFrontendState state, ptr byte type_data,
     ref PackedBuffer types, ptr byte destination
 ) {
+    if !state.enabled || !native_frontend_source_budget(state.source_count, state.source_bytes) ||
+        types.length < 19 || types.length > 16384 || types.length > types.capacity ||
+        type_data == null || destination == null || state.type_identity.data == null ||
+        state.type_identity.capacity < 64 { return false; }
     // Types are append-only during both frontend passes. A cached prefix
     // digest includes named-type spelling, not only source spans: a same-
     // length type rename must invalidate later resolution contributions.
@@ -203,20 +251,18 @@ unsafe bool native_frontend_saved_valid(
 ) {
     DBuffer bytes = state.saved;
     usize count = state.source_count;
-    if bytes.length < 112 + count * 232 + 64 ||
+    if !native_frontend_source_budget(count, state.source_bytes) ||
+        !bytes.ok || bytes.data == null || bytes.length > bytes.capacity ||
+        bytes.length > native_frontend_snapshot_limit() ||
+        state.source_order == null || state.identity.data == null ||
+        state.identity.length != 64 || state.identity.capacity < 64 ||
+        bytes.length < 112 + count * 232 + 64 ||
         native_read_u32(bytes, 0) != 1179534159 ||
         native_read_u32(bytes, 4) != 1 ||
         native_read_u32(bytes, 8) != count ||
         !native_frontend_equal(bytes.data + 48, state.identity.data, 64) {
         return false;
     }
-    DBuffer digest = d_buffer_create(65);
-    if digest.data == null { d_buffer_destroy(digest); return false; }
-    module_cache_compiler_hash(bytes.data, bytes.length - 64, digest);
-    bool valid = digest.ok && digest.length == 64 &&
-        native_frontend_equal(digest.data, bytes.data + bytes.length - 64, 64);
-    d_buffer_destroy(digest);
-    if !valid { return false; }
     usize types = native_read_u32(bytes, 12);
     usize symbols = native_read_u32(bytes, 16);
     usize predecl = native_read_u32(bytes, 20);
@@ -225,7 +271,9 @@ unsafe bool native_frontend_saved_valid(
     usize detail_offset = native_read_u32(bytes, 32);
     usize projection_offset = native_read_u32(bytes, 36);
     usize projection_bytes = native_read_u32(bytes, 40);
-    if types < 19 || types > 16384 || symbols > module_cache_symbol_limit() ||
+    usize encoded_size = native_frontend_encoded_size(count, state.source_bytes,
+        projection_bytes, types, symbols);
+    if encoded_size > native_frontend_snapshot_limit() || encoded_size != bytes.length ||
         predecl < 19 || predecl > types || native_read_u32(bytes, 44) != 0 ||
         type_offset != 112 + count * 232 ||
         symbol_offset != type_offset + types * record_stride() ||
@@ -233,6 +281,13 @@ unsafe bool native_frontend_saved_valid(
         projection_offset != detail_offset + symbols * record_stride() ||
         projection_offset > bytes.length - 64 ||
         projection_bytes != bytes.length - 64 - projection_offset { return false; }
+    DBuffer digest = d_buffer_create(65);
+    if digest.data == null { d_buffer_destroy(digest); return false; }
+    module_cache_compiler_hash(bytes.data, bytes.length - 64, digest);
+    bool valid = digest.ok && digest.length == 64 &&
+        native_frontend_equal(digest.data, bytes.data + bytes.length - 64, 64);
+    d_buffer_destroy(digest);
+    if !valid { return false; }
     usize next_pre = 19;
     usize next_type = predecl;
     usize next_symbol = 0;
@@ -257,7 +312,7 @@ unsafe bool native_frontend_saved_valid(
             sfirst != next_symbol || sfirst > symbols || sadded > symbols - sfirst ||
             pfirst != next_projection || pfirst > projection_bytes ||
             padded > projection_bytes - pfirst || length > 131072 ||
-            syntax > length * 6 + 8 { return false; }
+            syntax > length * 6 + 8 || sadded > syntax { return false; }
         usize symbol = sfirst;
         while symbol < sfirst + sadded {
             ptr byte data = bytes.data + symbol_offset;
@@ -333,8 +388,9 @@ unsafe NativeFrontendState native_frontend_open(
     ref BuildTimings timings
 ) {
     NativeFrontendState state = native_frontend_empty();
-    if text.byte_length(prefix) == 0 || source_count < 2 || source_count > 512 ||
-        source_bytes > module_cache_source_limit() { return state; }
+    if text.byte_length(prefix) == 0 ||
+        !native_frontend_source_budget(source_count, source_bytes) ||
+        source_data == null || module_data == null || module_count == 0 { return state; }
     state.source_count = source_count;
     state.source_bytes = source_bytes;
     state.source_chunks = source_chunks;
@@ -377,7 +433,7 @@ unsafe NativeFrontendState native_frontend_open(
     d_put(path, prefix); d_put(path, ".frontend");
     ptr byte data;
     usize length;
-    status loaded = cli_coff_read_bounded_object(d_buffer_text(path), 8388608,
+    status loaded = cli_coff_read_bounded_object(d_buffer_text(path), native_frontend_snapshot_limit(),
         out data, out length);
     d_buffer_destroy(path);
     if !loaded.ok {
@@ -410,6 +466,11 @@ unsafe bool native_frontend_predeclare_hit(
     ptr byte type_data, ref PackedBuffer types, ref BuildTimings timings
 ) {
     if !state.enabled { return false; }
+    if !native_frontend_row_valid(state, source_record) ||
+        text.byte_length(source) > 131072 || types.length < 19 ||
+        types.length > 16384 || types.length > types.capacity {
+        state.enabled = false; return false;
+    }
     usize row = source_record * 232;
     pe32_patch_u32(state.rows, row + 192, types.length);
     pe32_patch_u32(state.rows, row + 224, text.byte_length(source));
@@ -450,8 +511,14 @@ unsafe void native_frontend_finish_predeclare(
     ref PackedBuffer types, ref ResolutionParsedSource parsed
 ) {
     if !state.enabled { return; }
+    if !native_frontend_row_valid(state, source_record) ||
+        types.length < 19 || types.length > 16384 || types.length > types.capacity ||
+        parsed.syntax.length > text.byte_length(source) * 6 + 8 {
+        state.enabled = false; return;
+    }
     usize row = source_record * 232;
     usize first = native_read_u32(state.rows, row + 192);
+    if first > types.length { state.enabled = false; return; }
     pe32_patch_u32(state.rows, row + 196, types.length - first);
     pe32_patch_u32(state.rows, row + 228, parsed.syntax.length);
     usize start = state.projections.length;
@@ -469,6 +536,11 @@ unsafe bool native_frontend_resolution_hit(
     ptr byte detail_data, ref PackedBuffer symbols, ref BuildTimings timings
 ) {
     if !state.enabled { return false; }
+    if !native_frontend_row_valid(state, source_record) ||
+        types.length < 19 || types.length > 16384 || types.length > types.capacity ||
+        symbols.length > symbols.capacity || symbols.length > module_cache_symbol_limit() {
+        state.enabled = false; return false;
+    }
     usize row = source_record * 232;
     pe32_patch_u32(state.rows, row + 200, types.length);
     pe32_patch_u32(state.rows, row + 208, symbols.length);
@@ -504,10 +576,19 @@ unsafe void native_frontend_finish_resolution(
     ref PackedBuffer types, ref PackedBuffer symbols
 ) {
     if !state.enabled { return; }
+    if !native_frontend_row_valid(state, source_record) ||
+        types.length < 19 || types.length > 16384 || types.length > types.capacity ||
+        symbols.length > symbols.capacity || symbols.length > module_cache_symbol_limit() {
+        state.enabled = false; return;
+    }
     usize row = source_record * 232;
-    pe32_patch_u32(state.rows, row + 204, types.length - native_read_u32(state.rows, row + 200));
-    pe32_patch_u32(state.rows, row + 212, symbols.length - native_read_u32(state.rows, row + 208));
-    if types.length > 16384 || symbols.length > module_cache_symbol_limit() { state.enabled = false; }
+    usize first_type = native_read_u32(state.rows, row + 200);
+    usize first_symbol = native_read_u32(state.rows, row + 208);
+    if first_type > types.length || first_symbol > symbols.length {
+        state.enabled = false; return;
+    }
+    pe32_patch_u32(state.rows, row + 204, types.length - first_type);
+    pe32_patch_u32(state.rows, row + 212, symbols.length - first_symbol);
     if state.enabled && source_record == read_usize(state.source_order,
             (state.source_count - 1) * size_of(usize)) &&
         state.projections.capacity > state.projections.length + 65536 {
@@ -569,8 +650,14 @@ unsafe bool native_frontend_materialize(
 unsafe usize native_frontend_publication_size(
     ref NativeFrontendState state, usize type_count, usize symbol_count
 ) {
-    return 112 + state.rows.length + type_count * record_stride() +
-        symbol_count * record_stride() * 2 + state.projections.length + 64;
+    if !native_frontend_row_valid(state, 0) || !state.projections.ok ||
+        state.projections.length > state.projections.capacity ||
+        (state.projections.length != 0 && state.projections.data == null) ||
+        state.predecl_count < 19 || state.predecl_count > type_count {
+        return native_frontend_snapshot_limit() + 1;
+    }
+    return native_frontend_encoded_size(state.source_count, state.source_bytes,
+        state.projections.length, type_count, symbol_count);
 }
 
 unsafe bool native_frontend_prepare_publish(
@@ -581,13 +668,17 @@ unsafe bool native_frontend_prepare_publish(
     if !state.enabled { return true; }
     if state.publish_prepared { return state.pending.claimed; }
     state.publish_prepared = true;
+    usize size = native_frontend_publication_size(state, types.length, symbols.length);
+    if size > native_frontend_snapshot_limit() || types.length > types.capacity ||
+        symbols.length > symbols.capacity || type_data == null ||
+        (symbols.length != 0 && (symbol_data == null || detail_data == null)) {
+        return false;
+    }
     if !native_frontend_prepare_identity(state) { return false; }
     usize type_offset = 112 + state.rows.length;
     usize symbol_offset = type_offset + types.length * record_stride();
     usize detail_offset = symbol_offset + symbols.length * record_stride();
     usize projection_offset = detail_offset + symbols.length * record_stride();
-    usize size = native_frontend_publication_size(state, types.length, symbols.length);
-    if size > 8388608 { return false; }
     DBuffer output = d_buffer_create(size);
     ptr byte output_cleanup_owner = reinterpret(ptr byte, &output); scope d_buffer_destroy_owner(output_cleanup_owner);
     if output.data == null { return false; }

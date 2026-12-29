@@ -1,0 +1,1 @@
+import system.memory; unsafe i32 main() { ptr byte p = memory.alloc(16); *(p + 7) = cast(byte, 123); i32 value = cast(i32, *(p + 7)); memory.free(p); return value - 123; }

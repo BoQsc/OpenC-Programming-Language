@@ -19,7 +19,7 @@ unsafe status sh28_template_create_directory(text destination) {
     if !resolved.ok {
         return status{ code = 1 };
     }
-    ptr byte wide = sh28_platform_utf16(destination);
+    ptr byte wide = sh28_platform_path_utf16(destination);
     if wide == null { return status{ code = 1 }; }
     scope memory.free(wide);
     ptr byte arguments = memory.alloc(16);

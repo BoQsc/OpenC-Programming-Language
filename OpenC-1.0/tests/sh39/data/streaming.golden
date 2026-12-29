@@ -1,0 +1,4 @@
+{"s":"A\u000a🙂世界","n":-0.12300E+004,"a":[true,null,false,{},[]]}
+all two-chunk splits and one-byte chunks preserved
+stream: 1340001 bytes; 20002 events; 257-byte output buffer
+0b87003f1f16a6e159950ebb4f1e674882fd9779ff31a1c0c05dc1fbae67e0cf

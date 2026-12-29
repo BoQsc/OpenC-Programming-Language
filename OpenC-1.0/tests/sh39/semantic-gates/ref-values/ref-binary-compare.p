@@ -1,0 +1,2 @@
+import system.io;
+bool read(ref i32 x){return x==69;}i32 main(){i32 x=69;if read(x){return x;}return 1;}

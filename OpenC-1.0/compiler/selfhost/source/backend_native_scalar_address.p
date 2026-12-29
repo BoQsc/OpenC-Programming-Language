@@ -14,6 +14,21 @@ unsafe void native_value_address(ref IrContext context, ref NativeFunction funct
     else { native_address(function, value, reg); }
 }
 
+unsafe void native_text_pointer(ref IrContext context, ref NativeFunction function,
+    usize value, usize reg) {
+    native_load(function, value, reg);
+    if c_type_is_reference(context, native_value_read(function, function.value_types, value)) || native_value_read(function, function.address_values, value) != 0 {
+        x64_mov_r64_memory(function.code, reg, reg, 0);
+    }
+}
+
+unsafe void native_text_length(ref IrContext context, ref NativeFunction function,
+    usize value, usize reg) {
+    if c_type_is_reference(context, native_value_read(function, function.value_types, value)) || native_value_read(function, function.address_values, value) != 0 {
+        native_load(function, value, reg); x64_mov_r64_memory(function.code, reg, reg, 8);
+    } else { x64_mov_r64_memory(function.code, reg, 4, native_slot(function, value) + 8); }
+}
+
 // An out operand needs the address of its storage even when the stored value
 // is itself a pointer. Address-valued lvalues already carry their destination
 // address; ordinary locals must use their frame slot. Treating every pointer
@@ -68,14 +83,10 @@ unsafe void native_copy_value(ref NativeFunction function, usize size) {
         x64_mov_memory_r64(function.code, 4, 1296, 1);
         x64_mov_r64_imm64(function.code, 1, cast(u64, size / 32));
         usize copy_loop = function.code.bytes.length;
-        x64_mov_r64_memory(function.code, 0, 11, 0);
-        x64_mov_memory_r64(function.code, 10, 0, 0);
-        x64_mov_r64_memory(function.code, 0, 11, 8);
-        x64_mov_memory_r64(function.code, 10, 8, 0);
-        x64_mov_r64_memory(function.code, 0, 11, 16);
-        x64_mov_memory_r64(function.code, 10, 16, 0);
-        x64_mov_r64_memory(function.code, 0, 11, 24);
-        x64_mov_memory_r64(function.code, 10, 24, 0);
+        x64_movdqu_xmm_memory(function.code, 5, 11, 0);
+        x64_movdqu_memory_xmm(function.code, 10, 0, 5);
+        x64_movdqu_xmm_memory(function.code, 5, 11, 16);
+        x64_movdqu_memory_xmm(function.code, 10, 16, 5);
         x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);
         x64_emit_memory_modrm(function.code, 11, 11, 32);
         x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 141);
@@ -91,10 +102,27 @@ unsafe void native_copy_value(ref NativeFunction function, usize size) {
         x64_emit_u8(function.code, 146); x64_emit_u32(function.code, 4294967296 - index);
         x64_mov_r64_memory(function.code, 1, 4, 1296);
     }
+    while index + 16 <= size {
+        x64_movdqu_xmm_memory(function.code, 5, 11, index);
+        x64_movdqu_memory_xmm(function.code, 10, index, 5);
+        index = index + 16;
+    }
     while index + 8 <= size {
         x64_mov_r64_memory(function.code, 0, 11, index);
         x64_mov_memory_r64(function.code, 10, index, 0);
         index = index + 8;
+    }
+    if index + 4 <= size {
+        x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 139);
+        x64_emit_memory_modrm(function.code, 0, 11, index);
+        x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 137);
+        x64_emit_memory_modrm(function.code, 0, 10, index); index = index + 4;
+    }
+    if index + 2 <= size {
+        x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 15); x64_emit_u8(function.code, 183);
+        x64_emit_memory_modrm(function.code, 0, 11, index);
+        x64_emit_u8(function.code, 102); x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 137);
+        x64_emit_memory_modrm(function.code, 0, 10, index); index = index + 2;
     }
     while index < size {
         x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 15);

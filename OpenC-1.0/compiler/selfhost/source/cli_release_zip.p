@@ -38,12 +38,14 @@ unsafe bool cli_release_ensure_directory(text directory) {
         u8 value = byte_at_or_zero(directory, index);
         d_put_byte(prefix, value);
         if (value == 47 || value == 92) && prefix.length > 3 {
-            cli_file_create_directory(d_buffer_text(prefix));
+            if text.byte_length(d_buffer_text(prefix)) < 248 { cli_file_create_directory(d_buffer_text(prefix)); }
+            else { sh39_library_mkdir(d_buffer_text(prefix)); }
         }
         index = index + 1;
     }
     if ok {
-        cli_file_create_directory(d_buffer_text(prefix));
+        if text.byte_length(d_buffer_text(prefix)) < 248 { cli_file_create_directory(d_buffer_text(prefix)); }
+        else { sh39_library_mkdir(d_buffer_text(prefix)); }
     }
     d_buffer_destroy(prefix);
     return ok;

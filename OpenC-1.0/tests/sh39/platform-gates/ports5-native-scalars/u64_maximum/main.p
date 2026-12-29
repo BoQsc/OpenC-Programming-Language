@@ -1,0 +1,1 @@
+i32 main() { u64 x = 0xffffffffffffffff; if x / cast(u64, 3) != 6148914691236517205 { return 1; } return 0; }

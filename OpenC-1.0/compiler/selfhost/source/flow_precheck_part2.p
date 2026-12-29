@@ -18,71 +18,6 @@ bool flow_span_contains_ascii(
     return false;
 }
 
-unsafe bool flow_out_proof_initializes(
-    ptr byte syntax_data,
-    ref PackedBuffer syntax,
-    usize function_node,
-    usize use_node,
-    text source
-) {
-    usize use_start = read_record_field(syntax_data, use_node, 1);
-    bool prior_out = false;
-    usize out_node = 0;
-    while out_node < syntax.length {
-        if read_record_field(syntax_data, out_node, 0) == 51 &&
-            read_record_field(syntax_data, out_node, 1) < use_start &&
-            semantic_node_contains(syntax_data, function_node, out_node) {
-            prior_out = true;
-        }
-        out_node = out_node + 1;
-    }
-    if !prior_out { return false; }
-    usize if_node = 0;
-    while if_node < syntax.length {
-        if read_record_field(syntax_data, if_node, 0) == 14 &&
-            semantic_node_contains(syntax_data, function_node, if_node) {
-            usize start = read_record_field(syntax_data, if_node, 1);
-            usize end = start + read_record_field(syntax_data, if_node, 2);
-            usize first_block_start = end;
-            usize block = 0;
-            while block < syntax.length {
-                if read_record_field(syntax_data, block, 0) == 11 &&
-                    semantic_node_contains(syntax_data, if_node, block) {
-                    usize block_start = read_record_field(
-                        syntax_data, block, 1
-                    );
-                    if block_start < first_block_start {
-                        first_block_start = block_start;
-                    }
-                }
-                block = block + 1;
-            }
-            bool status_proof = flow_span_contains_ascii(
-                source, start, first_block_start - start, ".ok"
-            );
-            bool negated = flow_span_contains_ascii(
-                source, start, first_block_start - start, "!"
-            );
-            if status_proof && semantic_node_contains(
-                syntax_data, if_node, use_node
-            ) && !negated { return true; }
-            if status_proof && negated && end < use_start {
-                usize return_node = 0;
-                while return_node < syntax.length {
-                    if read_record_field(
-                        syntax_data, return_node, 0
-                    ) == 22 && semantic_node_contains(
-                        syntax_data, if_node, return_node
-                    ) { return true; }
-                    return_node = return_node + 1;
-                }
-            }
-        }
-        if_node = if_node + 1;
-    }
-    return false;
-}
-
 unsafe usize flow_init_repeat(
     ptr byte syntax_data,
     ref PackedBuffer syntax,
@@ -124,6 +59,8 @@ unsafe void flow_analyze_initialization(
     ptr byte symbol_data,
     ptr byte detail_data,
     ref PackedBuffer symbols,
+    ptr byte token_data,
+    ref PackedBuffer tokens,
     ptr byte syntax_data,
     ref PackedBuffer syntax,
     usize module_index,
@@ -145,6 +82,10 @@ unsafe void flow_analyze_initialization(
         );
     }
     if owner == 0 { return; }
+    ptr byte output_proofs = memory.alloc((syntax.length + 1) * 8); scope memory.free(output_proofs);
+    usize proof_index = 0;
+    while proof_index <= syntax.length { write_usize(output_proofs, proof_index * 8, 0); proof_index = proof_index + 1; }
+    bool output_proofs_ready = false;
     usize symbol = source_symbol_first;
     while symbol < source_symbol_end {
         if read_record_field(symbol_data, symbol, 0) ==
@@ -211,10 +152,15 @@ unsafe void flow_analyze_initialization(
                             };
                             bool definite=assignment<syntax.length &&
                                 flow_control_parent(syntax_data,syntax,assignment)>=syntax.length;
-                            if !definite && flow_out_proof_initializes(
-                                syntax_data, syntax, function_node,
-                                name, source
-                            ) { definite = true; }
+                            if !definite {
+                                if !output_proofs_ready {
+                                    flow_ownership_status_initialization(project_source, project_root, module_data, modules,
+                                        source_data, type_data, symbol_data, detail_data, symbols, token_data, tokens, syntax_data, syntax,
+                                        module_index, source_record, function_node, owner, source_symbol_first, source_symbol_end, source, output_proofs);
+                                    output_proofs_ready = true;
+                                }
+                                if read_usize(output_proofs, name * 8) == 1 { definite = true; }
+                            }
                             if !definite {
                                 Sh28InitProof proof=sh28_init_block(proof_context,
                                     flow_largest_direct_block(syntax_data,syntax,function_node),false,0);

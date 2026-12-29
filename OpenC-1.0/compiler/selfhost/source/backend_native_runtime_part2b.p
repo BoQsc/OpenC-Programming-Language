@@ -173,7 +173,7 @@ unsafe bool native_runtime_call(ref IrContext context, ref NativeFunction functi
     }
     if native_runtime_name(call_span, "text.byte_at_unchecked", "system.text.byte_at_unchecked") {
         usize value = d_operand_value(context, instruction, 0);
-        native_load(function, value, 11);
+        native_text_pointer(context, function, value, 11);
         native_load(function, d_operand_value(context, instruction, 1), 0);
         x64_add_r64_r64(function.code, 11, 0);
         x64_emit_u8(function.code, 65); x64_emit_u8(function.code, 15);
@@ -184,15 +184,15 @@ unsafe bool native_runtime_call(ref IrContext context, ref NativeFunction functi
         "system.text.copy_utf8_unchecked") {
         native_load(function, d_operand_value(context, instruction, 0), 10);
         usize value = d_operand_value(context, instruction, 1);
-        native_load(function, value, 11);
-        x64_mov_r64_memory(function.code, 9, 4, native_slot(function, value) + 8);
+        native_text_pointer(context, function, value, 11);
+        native_text_length(context, function, value, 9);
         native_copy_bytes(function); return true;
     }
     if native_runtime_name(call_span, "text.copy_utf8_slice_unchecked",
         "system.text.copy_utf8_slice_unchecked") {
         native_load(function, d_operand_value(context, instruction, 0), 10);
         usize value = d_operand_value(context, instruction, 1);
-        native_load(function, value, 11);
+        native_text_pointer(context, function, value, 11);
         native_load(function, d_operand_value(context, instruction, 2), 0);
         x64_add_r64_r64(function.code, 11, 0);
         native_load(function, d_operand_value(context, instruction, 3), 9);
@@ -251,6 +251,10 @@ unsafe bool native_runtime_call(ref IrContext context, ref NativeFunction functi
     if native_runtime_name(call_span, "process.argument_count",
         "system.process.argument_count") {
         native_process_argument_count(function, result); return true;
+    }
+    if native_runtime_name(call_span, "process.exit", "system.process.exit") {
+        if d_operand_count(context, instruction) != 1 { function.code.ok = false; return true; }
+        native_load_abi_scalar(function, d_operand_value(context, instruction, 0), 1); native_import(function, 2); return true;
     }
     if native_runtime_name(call_span, "process.argument", "system.process.argument") {
         native_process_argument(function, d_operand_value(context, instruction, 0), result);

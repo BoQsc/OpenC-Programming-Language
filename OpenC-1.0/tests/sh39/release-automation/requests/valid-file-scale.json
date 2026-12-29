@@ -1,0 +1,9 @@
+{
+  "schema": "openc.sh39.release_request.v1",
+  "operation": "verify-evidence",
+  "kind": "file-scale",
+  "report": "tests/sh39/release-automation/cli-file-scale.json",
+  "expected_sha256": "a538b2913ed26a9d55233996f22eafc8c7dc2e8c08386029f32b04d0f26dd890",
+  "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "corpus_sha256": "bd782c04c290c7362961cd162b0c96fb55146e724ed5a60ec0f82c305e76bdae"
+}

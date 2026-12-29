@@ -1,0 +1,263 @@
+{
+  "schema": "openc.sh39.tasks.inventory.v1",
+  "compatibility_adjustments": ["Unexpected-success Task results are closed before returning the original failure code; original required error codes remain asserted.","Split the original drained-status OR guard before reading output values; exact argv/environment/cwd assertions are unchanged."],
+  "authority": "compiler/selfhost/verify_sh38_tasks.py",
+  "authority_sha256": "740afe2037beebd2f5b148be7682eac4f4321c0f711b7e3cda2a2cbe3aacfe0f",
+  "helper": "tests/sh39/task-gates/child.p",
+  "helper_sha256": "abe061fa77feff20c86e970a6fa441df671a3a365d504f19cb036b1c3148cb39",
+  "required_observations": 38,
+  "rows": [
+    {
+      "name": "prompt-before-input",
+      "source": "tests/sh39/task-gates/prompt-before-input.p",
+      "source_sha256": "dd6c7a5e7eee6e3bb755c2767c564f2137db92c3fbf0b2db9028276e32ac152a",
+      "stdout": "prompt-before-input-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "exit-and-eof",
+      "source": "tests/sh39/task-gates/exit-and-eof.p",
+      "source_sha256": "1510b025024fbaedb73f312065ce6d9ac95aef51a2d040453a7fd4190b194f44",
+      "stdout": "exit-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "separate-stream-limits",
+      "source": "tests/sh39/task-gates/separate-stream-limits.p",
+      "source_sha256": "9481a9fba512bcf4eba3d0924bbaa7dd32ce04c1fa4cc6684538e16569d892aa",
+      "stdout": "separate-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "timeout",
+      "source": "tests/sh39/task-gates/timeout.p",
+      "source_sha256": "ba2e9bddcb5f9db88396b28db15ad6a122780335819edda25e62bb1ecba4fa03",
+      "stdout": "timeout-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "output-cap",
+      "source": "tests/sh39/task-gates/output-cap.p",
+      "source_sha256": "5333134bc4cde5549ab063281a8e6f03fd33a256e1b37e26b917b00d1c427ddc",
+      "stdout": "output-cap-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "cancel-pending-backpressure",
+      "source": "tests/sh39/task-gates/cancel-pending-backpressure.p",
+      "source_sha256": "44284e711090dafaee146673f84b650b60350d43e76545713ff7cd9655d33416",
+      "stdout": "backpressure-cancel-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "stdin-drain-before-eof",
+      "source": "tests/sh39/task-gates/stdin-drain-before-eof.p",
+      "source_sha256": "4a18745757d73e3b5e53b660dc0ef4a0184921f47a5a20285ce60f74753b72e5",
+      "stdout": "stdin-eof-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "memory-job",
+      "source": "tests/sh39/task-gates/memory-job.p",
+      "source_sha256": "3b371492a262a4a9e97001e642928b4768aad963c2c741e23e5d4ec4003003dd",
+      "stdout": "memory-job-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "failed-launch-and-arguments",
+      "source": "tests/sh39/task-gates/failed-launch-and-arguments.p",
+      "source_sha256": "50e0003558dbe2c4f5108e88ea9d16b62213af9493378b070df9eb6b6a1eadbe",
+      "stdout": "launch-failures-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "buffer-and-poll-bounds",
+      "source": "tests/sh39/task-gates/buffer-and-poll-bounds.p",
+      "source_sha256": "4030fc1df95e4f15bb7712bd76d4b6b5837ff761a557b3ff0a6020ffbd210b36",
+      "stdout": "bounds-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "failed-launch-cleanup",
+      "source": "tests/sh39/task-gates/failed-launch-cleanup.p",
+      "source_sha256": "e06b7a427118fdafdeaa458268e8b040d2ea053527db0f920ae68d21a871889b",
+      "stdout": "failed-launch-cleanup-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "structured-argv-env-cwd",
+      "source": "tests/sh39/task-gates/structured-argv-env-cwd.p",
+      "source_sha256": "901516fbe6dc90b87fe36aeac1b2f9e774b7cd7f0c4c0027b203404a081527c6",
+      "stdout": "argv-env-cwd-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "cleanup-return-and-pending-handles",
+      "source": "tests/sh39/task-gates/cleanup-return-and-pending-handles.p",
+      "source_sha256": "5c7a9fbecabf54b2e8ae6c2610c4494cd67622e5081e269296368901844e9054",
+      "stdout": "cleanup-handles-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "cleanup-loop-scope",
+      "source": "tests/sh39/task-gates/cleanup-loop-scope.p",
+      "source_sha256": "a763d910f00183b854cbb2259ee4628ce1914c5ef3df0c50d011dfaddc155b03",
+      "stdout": "cleanup-scope-ok\n",
+      "stderr": "",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "$WORKING"
+      ]
+    },
+    {
+      "name": "pipeline-live-handshake",
+      "source": "programs/SH38_TASK_PIPELINE/main.p",
+      "source_sha256": "fb401bac16f47713f0cf9886a47728d8dd8ae83366979e5240321566e46f09ec",
+      "stdout": "seen:first\nseen:second\n",
+      "stderr": "producer-error\nconsumer-error\n",
+      "exit": 0,
+      "arguments": [
+        "$HELPER",
+        "producer",
+        "$MARKER",
+        "--",
+        "$HELPER",
+        "consumer",
+        "$MARKER"
+      ],
+      "stderr_order_independent": true,
+      "marker_required": true,
+      "safe_authored": true
+    },
+    {
+      "name": "pipeline-failed-producer",
+      "source": "programs/SH38_TASK_PIPELINE/main.p",
+      "source_sha256": "fb401bac16f47713f0cf9886a47728d8dd8ae83366979e5240321566e46f09ec",
+      "stdout": "",
+      "stderr": "Could not run or forward pipeline\n",
+      "exit": 3,
+      "arguments": [
+        "Z:\\OpenC-missing-task.exe",
+        "--",
+        "$HELPER",
+        "echo"
+      ],
+      "stderr_order_independent": false,
+      "marker_required": false,
+      "safe_authored": true
+    },
+    {
+      "name": "pipeline-failed-consumer",
+      "source": "programs/SH38_TASK_PIPELINE/main.p",
+      "source_sha256": "fb401bac16f47713f0cf9886a47728d8dd8ae83366979e5240321566e46f09ec",
+      "stdout": "",
+      "stderr": "Could not run or forward pipeline\n",
+      "exit": 3,
+      "arguments": [
+        "$HELPER",
+        "hang",
+        "--",
+        "Z:\\OpenC-missing-task.exe"
+      ],
+      "stderr_order_independent": false,
+      "marker_required": false,
+      "safe_authored": true
+    },
+    {
+      "name": "pipeline-exit-code",
+      "source": "programs/SH38_TASK_PIPELINE/main.p",
+      "source_sha256": "fb401bac16f47713f0cf9886a47728d8dd8ae83366979e5240321566e46f09ec",
+      "stdout": "",
+      "stderr": "",
+      "exit": 7,
+      "arguments": [
+        "$HELPER",
+        "exit",
+        "--",
+        "$HELPER",
+        "echo"
+      ],
+      "stderr_order_independent": false,
+      "marker_required": false,
+      "safe_authored": true
+    },
+    {
+      "name": "pipeline-usage",
+      "source": "programs/SH38_TASK_PIPELINE/main.p",
+      "source_sha256": "fb401bac16f47713f0cf9886a47728d8dd8ae83366979e5240321566e46f09ec",
+      "stdout": "",
+      "stderr": "usage: task-pipeline PRODUCER [ARG ...] -- CONSUMER [ARG ...]\n",
+      "exit": 2,
+      "arguments": [],
+      "stderr_order_independent": false,
+      "marker_required": false,
+      "safe_authored": true
+    }
+  ]
+}

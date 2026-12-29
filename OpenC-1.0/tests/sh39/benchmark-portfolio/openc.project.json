@@ -1,0 +1,15 @@
+{
+  "name": "sh39-benchmark-portfolio-statistics-contract",
+  "version": "1.0.0",
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "runtime_directory": "../../../runtime",
+  "standard_library_directory": "../../../standard_library",
+  "modules": {
+    "benchmark.portfolio.contract": [
+      "main.p",
+      "../../../compiler/selfhost/source/sh39_benchmark_portfolio_statistics.p"
+    ]
+  }
+}

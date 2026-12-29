@@ -1,0 +1,9 @@
+{
+  "schema": "openc.sh39.release_request.v1",
+  "operation": "verify-evidence",
+  "kind": "production",
+  "report": "tests/sh39/release-automation/cli-production.json",
+  "expected_sha256": "44cd339f23522e3d1518a049d4dd312c0ef6eab3d8bab7a359004203693c39e0",
+  "compiler_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "corpus_sha256": "ac35a710344f247454efdd039c13e6a84809fc97e9dc96cd49cd70b42361ef61"
+}

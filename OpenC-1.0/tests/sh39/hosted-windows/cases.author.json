@@ -1,0 +1,161 @@
+{
+  "schema": "openc.sh39.hosted_windows_fixture_inputs.v1",
+  "scope": "test-subject-and-expected-data-not-tool-implementation",
+  "imports": "import system.io; import system.text; import system.memory; import windows.foundation; import windows.window;\n",
+  "foundation": "external(c,\"ocw_utf16_encode\") status enc(text value,out own ptr byte data,out usize units);\nexternal(c,\"ocw_utf16_decode\") status dec(ptr const byte data,usize units,out own ptr byte bytes,out usize length);\nexternal(c,\"ocw_buffer_free\") void release(ptr byte data);\nexternal(c,\"ocw_text_view\") unsafe text view(ptr byte data,usize length);\n",
+  "retained_cell": "import windows.foundation;\nfoundation.Utf16 held; status encoded=foundation.encode_utf16(\"retained 🙂\",out held);\nif encoded.ok {foundation.OwnedText value; status decoded=foundation.decode_utf16(held,out value); if decoded.ok {unsafe {io.println(foundation.view(value));} foundation.text_destroy(value);}}\n:reset\nimport windows.foundation;\nfoundation.Utf16 reset_value; status reset_encoded=foundation.encode_utf16(\"reset 🙂\",out reset_value); if reset_encoded.ok {foundation.utf16_destroy(reset_value); io.println(\"reset\");}\n:quit\n",
+  "cases": [
+    {
+      "name": "public-utf16-empty",
+      "body": "foundation.Utf16 wide; status encoded=foundation.encode_utf16(\"\",out wide); if !encoded.ok {return;}\nscope foundation.utf16_destroy(wide); foundation.OwnedText value; status decoded=foundation.decode_utf16(wide,out value); if !decoded.ok {return;}\nscope foundation.text_destroy(value); io.print(wide.units); io.print(\" \"); unsafe {io.println(foundation.view(value));}",
+      "expected": "0 \n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "public-utf16-unicode",
+      "body": "foundation.Utf16 wide; status encoded=foundation.encode_utf16(\"Україна 世界 🙂\",out wide); if !encoded.ok {return;}\nscope foundation.utf16_destroy(wide); foundation.OwnedText value; status decoded=foundation.decode_utf16(wide,out value); if !decoded.ok {return;}\nscope foundation.text_destroy(value); io.print(wide.units); io.print(\" \"); unsafe {io.println(foundation.view(value));}",
+      "expected": "13 Україна 世界 🙂\n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "public-format-error",
+      "body": "foundation.OwnedText message; status got=foundation.format_error(2,out message); if !got.ok {return;}\nscope foundation.text_destroy(message); unsafe {io.println(foundation.view(message));}",
+      "expected": "",
+      "runtime_error": true,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "public-format-error-unknown",
+      "body": "foundation.OwnedText message; status got=foundation.format_error(4294967295,out message); io.print(!got.ok); io.println(\"\"); if got.ok {foundation.text_destroy(message);}",
+      "expected": "true\n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "public-last-error",
+      "body": "foundation.OwnedText message; status got=foundation.format_error(4294967295,out message);\nu32 error=foundation.last_error(); io.print(!got.ok); io.print(\" \"); io.print(error!=0); io.println(\"\"); if got.ok {foundation.text_destroy(message);}",
+      "expected": "true true\n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "public-desktop-valid",
+      "body": "window.Window value; status got=window.desktop(out value); if !got.ok {return;}\nio.print(window.valid(value)); io.println(\"\");",
+      "expected": "true\n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "public-invalid-window-title",
+      "body": "window.Window value=window.Window{value=0}; foundation.OwnedText title;\nstatus got=window.title(value,out title); io.print(got.code); io.print(\" \"); io.print(window.valid(value)); io.println(\"\"); if got.ok {foundation.text_destroy(title);}",
+      "expected": "1400 false\n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "public-message-box-selection",
+      "body": "window.Window owner=window.Window{value=0}; i32 selected;\nstatus got=window.message_box(owner,\"SH28 message 🙂\",\"SH28 isolated parity\",0,out selected); if !got.ok {return;}\nio.print(got.ok); io.print(\" \"); io.print(selected); io.println(\"\");",
+      "expected": "true 1\n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": true
+    },
+    {
+      "name": "public-invalid-utf16",
+      "body": "foundation.Utf16 wide; status encoded=foundation.encode_utf16(\"A\",out wide); if !encoded.ok {return;}\nscope foundation.utf16_destroy(wide); unsafe {*wide.data=cast(byte,0); *(wide.data+1)=cast(byte,216);}\nfoundation.OwnedText decoded; status got=foundation.decode_utf16(wide,out decoded); io.print(got.code); io.println(\"\"); if got.ok {foundation.text_destroy(decoded);}",
+      "expected": "1113\n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "public-utf16-embedded-nul",
+      "body": "memory.Bytes bytes; status allocated=memory.allocate(3,out bytes); if !allocated.ok {return;}\nscope memory.bytes_destroy(bytes); foundation.Utf16 wide;\nunsafe {*bytes.data=cast(byte,65); *(bytes.data+1)=cast(byte,0); *(bytes.data+2)=cast(byte,66);\nstatus encoded=foundation.encode_utf16(text.from_utf8(bytes.data,3),out wide); if !encoded.ok {return;}}\nscope foundation.utf16_destroy(wide); foundation.OwnedText decoded; status got=foundation.decode_utf16(wide,out decoded); if !got.ok {return;}\nscope foundation.text_destroy(decoded); unsafe {text value=foundation.view(decoded); u8 octet; status at=text.byte_at(value,1,out octet); if !at.ok {return;}\nio.print(wide.units); io.print(\" \"); io.print(text.byte_length(value)); io.print(\" \"); io.print(octet); io.println(\"\");}",
+      "expected": "3 3 0\n",
+      "runtime_error": false,
+      "alias": "",
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_utf16_encode",
+      "alias": "ocw_utf16_encode",
+      "body": "ptr byte data; usize units; status got=abi_probe(\"A🙂\",out data,out units); if !got.ok {return;}\nfoundation.Utf16 wide=foundation.Utf16{own data=data,units=units}; scope foundation.utf16_destroy(wide);\nfoundation.OwnedText value; status decoded=foundation.decode_utf16(wide,out value); if !decoded.ok {return;}\nscope foundation.text_destroy(value); io.print(units); io.print(\" \"); unsafe {io.println(foundation.view(value));}",
+      "expected": "3 A🙂\n",
+      "runtime_error": false,
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_utf16_decode",
+      "alias": "ocw_utf16_decode",
+      "body": "foundation.Utf16 wide; status encoded=foundation.encode_utf16(\"A🙂\",out wide); if !encoded.ok {return;}\nscope foundation.utf16_destroy(wide); ptr byte data; usize length;\nstatus got=abi_probe(wide.data,wide.units,out data,out length); if !got.ok {return;}\nfoundation.OwnedText value=foundation.OwnedText{own data=data,length=length}; scope foundation.text_destroy(value);\nio.print(length); io.print(\" \"); unsafe {io.println(foundation.view(value));}",
+      "expected": "5 A🙂\n",
+      "runtime_error": false,
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_buffer_free",
+      "alias": "ocw_buffer_free",
+      "body": "ptr byte data; usize units; status encoded=enc(\"release 🙂\",out data,out units); if !encoded.ok {return;}\nabi_probe(data); io.println(\"released\");",
+      "expected": "released\n",
+      "runtime_error": false,
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_text_view",
+      "alias": "ocw_text_view",
+      "body": "memory.Bytes bytes; status encoded=text.encode_utf8(\"view 🙂\",out bytes); if !encoded.ok {return;}\nunsafe {io.println(abi_probe(bytes.data,bytes.length));} memory.bytes_destroy(bytes);",
+      "expected": "view 🙂\n",
+      "runtime_error": false,
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_last_error",
+      "alias": "ocw_last_error",
+      "body": "foundation.OwnedText message; status got=foundation.format_error(4294967295,out message);\nio.print(!got.ok); io.print(\" \"); io.print(abi_probe()!=0); io.println(\"\"); if got.ok {foundation.text_destroy(message);}",
+      "expected": "true true\n",
+      "runtime_error": false,
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_format_error",
+      "alias": "ocw_format_error",
+      "body": "ptr byte data; usize length; status got=abi_probe(2,out data,out length); if !got.ok {return;}\nfoundation.OwnedText value=foundation.OwnedText{own data=data,length=length}; scope foundation.text_destroy(value);\nunsafe {io.println(foundation.view(value));}",
+      "expected": "",
+      "runtime_error": true,
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_window_desktop",
+      "alias": "ocw_window_desktop",
+      "body": "usize handle; status got=abi_probe(out handle); if !got.ok {return;}\nio.print(window.valid(window.Window{value=handle})); io.println(\"\");",
+      "expected": "true\n",
+      "runtime_error": false,
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_window_valid",
+      "alias": "ocw_window_valid",
+      "body": "window.Window value; status got=window.desktop(out value); if !got.ok {return;}\nio.print(abi_probe(value.value)); io.print(\" \"); io.print(abi_probe(0)); io.println(\"\");",
+      "expected": "true false\n",
+      "runtime_error": false,
+      "dialog": false
+    },
+    {
+      "name": "abi-ocw_message_box",
+      "alias": "ocw_message_box",
+      "body": "foundation.Utf16 message; foundation.Utf16 title;\nstatus a=foundation.encode_utf16(\"direct ABI 🙂\",out message); if !a.ok {return;} scope foundation.utf16_destroy(message);\nstatus b=foundation.encode_utf16(\"SH28 isolated parity\",out title); if !b.ok {return;} scope foundation.utf16_destroy(title);\ni32 selection; status got=abi_probe(0,message.data,title.data,0,out selection); if !got.ok {return;}\nio.print(got.ok); io.print(\" \"); io.print(selection); io.println(\"\");",
+      "expected": "true 1\n",
+      "runtime_error": false,
+      "dialog": true
+    }
+  ]
+}

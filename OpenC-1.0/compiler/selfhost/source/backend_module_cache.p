@@ -14,7 +14,7 @@ import system.text;
 // for the maximum. Cache buffers still allocate only the actual record count;
 // serialized frontend/object size limits remain independent bounds.
 usize module_cache_symbol_limit() { return 65536; }
-usize module_cache_source_limit() { return 8388608; }
+usize module_cache_source_limit() { return 16777216; }
 
 struct ModuleCacheState {
     bool enabled;
@@ -81,7 +81,7 @@ unsafe bool module_cache_compiler_file_hash(text path, ref DBuffer output) {
     } else {
         ptr byte data;
         usize length;
-        status loaded = cli_coff_read_bounded_object(path, 33554432, out data, out length);
+        status loaded = coff_read_bounded(path, 33554432, out data, out length);
         if !loaded.ok { return false; }
         module_cache_compiler_hash(data, length, output);
         memory.free(data);
@@ -266,7 +266,7 @@ unsafe bool module_cache_read_key_record(
     module_cache_path(record_path, prefix, ".k.", cache.keys, module_index, ".record");
     ptr byte data;
     usize length;
-    status loaded = cli_coff_read_bounded_object(
+    status loaded = coff_read_bounded(
         d_buffer_text(record_path), 130, out data, out length
     );
     d_buffer_destroy(record_path);
@@ -345,7 +345,7 @@ unsafe bool module_cache_project_key(
     d_put(input, ":"); d_put(input, project_source);
     ptr byte compiler_data;
     usize compiler_length;
-    status compiler_loaded = cli_coff_read_bounded_object(
+    status compiler_loaded = coff_read_bounded(
         process.executable_path(), 33554432, out compiler_data, out compiler_length
     );
     if !compiler_loaded.ok { d_buffer_destroy(input); return false; }
@@ -490,7 +490,7 @@ unsafe i32 module_cache_project_try(
     if !path.ok { return 0; }
     ptr byte data;
     usize length;
-    status loaded = cli_coff_read_bounded_object(
+    status loaded = coff_read_bounded(
         d_buffer_text(path), 4308, out data, out length
     );
     if !loaded.ok { return 0; }
@@ -573,10 +573,10 @@ unsafe i32 module_cache_project_try(
     // output before replacing any object or PE at this output prefix.
     status invalidated = status{ code = 1 };
     if source_partitions != 0 {
-        invalidated = file.write_text(d_buffer_text(manifest_path),
+        invalidated = coff_write_text(d_buffer_text(manifest_path),
             "{\"schema\":\"openc.source_partition_coff_set.v1\",\"status\":\"INCOMPLETE\"}\n");
     } else {
-        invalidated = file.write_text(d_buffer_text(manifest_path),
+        invalidated = coff_write_text(d_buffer_text(manifest_path),
             "{\"schema\":\"openc.module_coff_set.v1\",\"status\":\"INCOMPLETE\"}\n");
     }
     if !invalidated.ok { return module_cache_project_dispose(bundle, -1); }
@@ -611,7 +611,7 @@ unsafe i32 module_cache_project_try(
                 return module_cache_project_dispose(bundle, -1);
             }
             usize bytes = native_read_u32(bundle, saved - 1);
-            status written = file.write_bytes(
+            status written = coff_write_bytes(
                 d_buffer_text(output_path), bundle.data + saved + 3, bytes
             );
             if !written.ok {
@@ -654,7 +654,7 @@ unsafe i32 module_cache_project_try(
     if !entry.ok { return module_cache_project_dispose(bundle, -1); }
     status linked = coff_link_bundle_with_entry(bundle, entry, linked_output);
     if !linked.ok { return module_cache_project_dispose(bundle, -1); }
-    status finished = file.write_text(d_buffer_text(manifest_path), d_buffer_text(manifest));
+    status finished = coff_write_text(d_buffer_text(manifest_path), d_buffer_text(manifest));
     if !finished.ok { return module_cache_project_dispose(bundle, -1); }
     timings.object_cache_enabled = true;
     timings.object_cache_hits = hits;
@@ -703,7 +703,7 @@ unsafe bool module_cache_prepare(
     d_put(interfaces, context.project_source);
     ptr byte compiler_data;
     usize compiler_length;
-    status compiler_loaded = cli_coff_read_bounded_object(
+    status compiler_loaded = coff_read_bounded(
         process.executable_path(), 33554432, out compiler_data, out compiler_length
     );
     if !compiler_loaded.ok {
@@ -1312,7 +1312,7 @@ unsafe status module_cache_write_set(
         return status{ code = 1 };
     }
     // An earlier COMPLETE result must not survive a failed replacement build.
-    status invalidated = file.write_text(d_buffer_text(manifest_path),
+    status invalidated = coff_write_text(d_buffer_text(manifest_path),
         "{\"schema\":\"openc.module_coff_set.v1\",\"status\":\"INCOMPLETE\"}\n");
     if !invalidated.ok { return status{ code = 1 }; }
     DBuffer bundle = d_buffer_create(1024);
@@ -1353,7 +1353,7 @@ unsafe status module_cache_write_set(
             ok = coff_module_object_path(context, module_index, prefix, object_path) && digest.ok;
             if d_buffer_text(object_path) == linked_output { ok = false; }
             if ok {
-                status written = file.write_bytes(d_buffer_text(object_path), object.data, object.length);
+                status written = coff_write_bytes(d_buffer_text(object_path), object.data, object.length);
                 ok = written.ok && coff_link_bundle_reserve(bundle, object.length + 4);
             }
             if ok {
@@ -1379,7 +1379,7 @@ unsafe status module_cache_write_set(
     if ok && cache.entry.ok && cache.entry.length == 71 && manifest.ok {
         result = coff_link_bundle_with_entry(bundle, cache.entry, linked_output);
         if result.ok {
-            result = file.write_text(d_buffer_text(manifest_path), d_buffer_text(manifest));
+            result = coff_write_text(d_buffer_text(manifest_path), d_buffer_text(manifest));
         }
         if result.ok && timings.object_cache_publish_failures == 0 &&
             text.byte_length(project_key) == 64 &&
@@ -1415,7 +1415,7 @@ unsafe status source_partition_cache_write_set(
         d_buffer_destroy(manifest_path);
         return failed;
     }
-    status invalidated = file.write_text(d_buffer_text(manifest_path),
+    status invalidated = coff_write_text(d_buffer_text(manifest_path),
         "{\"schema\":\"openc.source_partition_coff_set.v1\",\"status\":\"INCOMPLETE\"}\n");
     if !invalidated.ok { d_buffer_destroy(manifest_path); return failed; }
     DBuffer bundle = d_buffer_create(1024);
@@ -1526,7 +1526,7 @@ unsafe status source_partition_cache_write_set(
                 d_buffer_text(object_path) != linked_output;
             if ok {
                 usize file_started = process.monotonic_milliseconds();
-                status written = file.write_bytes(
+                status written = coff_write_bytes(
                     d_buffer_text(object_path), object.data, object.length
                 );
                 timings.coff_partition_file_ms =
@@ -1589,7 +1589,7 @@ unsafe status source_partition_cache_write_set(
         timings.coff_partition_link_ms =
             process.monotonic_milliseconds() - link_started;
         if failed.ok {
-            failed = file.write_text(d_buffer_text(manifest_path),
+            failed = coff_write_text(d_buffer_text(manifest_path),
                 d_buffer_text(manifest));
         }
         if failed.ok && timings.object_cache_publish_failures == 0 &&

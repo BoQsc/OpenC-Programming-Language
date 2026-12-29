@@ -6,10 +6,10 @@
       "expected": "accept",
       "args": [
         "alpha",
-        "\u0423\u043a\u0440\u0430\u0457\u043d\u0430",
+        "Україна",
         "two words"
       ],
-      "stdout": "3:alpha:\u0423\u043a\u0440\u0430\u0457\u043d\u0430:two words\n",
+      "stdout": "3:alpha:Україна:two words\n",
       "return": 23,
       "surface": "core-or-native-intrinsics"
     },
@@ -17,7 +17,7 @@
       "id": "hosted/file-text-effects",
       "source": "file_text.p",
       "expected": "accept",
-      "stdout": "payload \ud83d\ude42\n",
+      "stdout": "payload 🙂\n",
       "return": 0,
       "surface": "core-or-native-intrinsics"
     },
@@ -540,6 +540,20 @@
       "rules": [
         "OPENC-FLOW-REACHABLE-001"
       ]
+    },
+    {
+      "id": "hosted/sdk-text-path-utilities",
+      "source": "sdk_text_path.p",
+      "expected": "accept",
+      "return": 0,
+      "stdout": "true false true false\n🙂\n世界\n世界\n世🙂世\nfolder|a.test.p|a.test|.p\ntrue 2\n",
+      "surface": "published-hosted-libraries",
+      "required_libraries": [
+        "text",
+        "path",
+        "memory"
+      ],
+      "rules": []
     }
   ],
   "sessions": [

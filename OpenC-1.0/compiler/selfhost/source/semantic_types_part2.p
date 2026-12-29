@@ -13,6 +13,7 @@ unsafe void semantic_record_error(
     usize rule
 ) {
     usize record = errors.length;
+    diagnostic_buffer_prepare(error_data, record + 1);
     write_record_field(error_data, record, 0, source_record);
     write_record_field(error_data, record, 1, start);
     write_record_field(error_data, record, 2, length);

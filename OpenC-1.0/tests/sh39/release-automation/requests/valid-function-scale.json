@@ -1,0 +1,9 @@
+{
+  "schema": "openc.sh39.release_request.v1",
+  "operation": "verify-evidence",
+  "kind": "function-scale",
+  "report": "tests/sh39/release-automation/cli-function-scale.json",
+  "expected_sha256": "103ac94ee6518464f19e6b470ff06ad5df036e717abeabacb5f7a021e3a972d7",
+  "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "corpus_sha256": "2f547bc09c448fabd104c16277d33330a6c831d87e5cf7dc50bd06c45b4fcb7d"
+}

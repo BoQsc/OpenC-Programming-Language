@@ -1,0 +1,1 @@
+struct Big { i64 a; i64 b; i64 c; } Big merge(Big a, Big b, Big c, Big d, Big e) { a.b = b.a + c.a + d.a + e.a; return a; } i32 main() { Big x = Big{ a = 3, b = 4, c = 5 }; Big y = merge(x, x, x, x, x); if x.b != 4 || y.a != 3 || y.c != 5 { return 1; } return cast(i32, y.b) - 12; }

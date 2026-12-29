@@ -37,16 +37,11 @@ unsafe bool c_emit_source_record_mode(
     ptr byte diagnostic_data = null;
     if !parsed_source_reused {
         tokens = PackedBuffer{
-            length = 0, capacity = source_length + 2
+            length = 0, capacity = lexer_token_capacity(source)
         };
-        diagnostics = PackedBuffer{
-            length = 0, capacity = source_length * 4 + 8
-        };
+        diagnostics = PackedBuffer{length = 0, capacity = 0};
         token_data = memory.alloc(
             tokens.capacity * record_stride()
-        );
-        diagnostic_data = memory.alloc(
-            diagnostics.capacity * record_stride()
         );
         lex_source(
             source, token_data, tokens,
@@ -65,6 +60,22 @@ unsafe bool c_emit_source_record_mode(
     }
     if diagnostics.length != 0 {
         io.error("error[OPENC-BACKEND-SYNTAX]: refusing to lower malformed source\n");
+        PackedBuffer details = PackedBuffer{length = 0, capacity = 16};
+        ptr byte detail_data = memory.alloc(details.capacity * record_stride());
+        if detail_data != null && !parsed_source_reused {
+            tokens.length = 0; syntax.length = 0;
+            lex_source(source, token_data, tokens, detail_data, details);
+            parse_source_syntax(source, token_data, tokens, syntax_data, syntax, detail_data, details);
+            if details.length != 0 {
+                SourcePosition position = position_at(source, read_record_field(detail_data, 0, 1));
+                DBuffer message = d_buffer_create(33792);
+                d_put(message, project_source_record_path(base.project_source, base.project_root, base.source_data, source_record));
+                d_put(message, ":"); d_put_usize(message, position.line); d_put(message, ":"); d_put_usize(message, position.column);
+                d_put(message, ": error["); d_put(message, diagnostic_rule(read_record_field(detail_data, 0, 0))); d_put(message, "]: invalid source syntax\n");
+                if message.ok { io.error(d_buffer_text(message)); } d_buffer_destroy(message);
+            }
+        }
+        memory.free(detail_data);
         if !parsed_source_reused {
             memory.free(syntax_data);
             memory.free(diagnostic_data);

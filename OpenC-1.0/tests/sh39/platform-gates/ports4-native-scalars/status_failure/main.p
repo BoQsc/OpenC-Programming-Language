@@ -1,0 +1,1 @@
+status fail() { return status{ code = -9 }; } i32 main() { status s = fail(); if s.ok { return 1; } return s.code + 9; }

@@ -1,0 +1,1 @@
+import system.memory; unsafe void once() { ptr byte p = memory.alloc(67108864); scope memory.free(p); *(p + 7) = cast(byte, 1); } unsafe i32 main() { usize i = 0; while i < 10 { once(); i = i + 1; } return 0; }

@@ -1,0 +1,268 @@
+{
+  "schema": "openc.sh39.platform_scalars.v1",
+  "authority": "scripts/verify_sh19_native_scalars.py",
+  "allow_selection": false,
+  "case_count": 52,
+  "rows": [
+    {
+      "name": "pointer_read_write",
+      "source": "unsafe i32 main() { i32 x = 9; ptr i32 p = &x; *p = -7; return *p + 7; }",
+      "expected": 0
+    },
+    {
+      "name": "pointer_byte",
+      "source": "unsafe i32 main() { u8 x = 255; ptr u8 p = &x; *p = 128; return cast(i32, *p) - 128; }",
+      "expected": 0
+    },
+    {
+      "name": "invalid_out_nonstatus",
+      "source": "void assign(out i32 value) { value = 37; } i32 main() { i32 x; assign(out x); return x - 37; }",
+      "expected": null
+    },
+    {
+      "name": "invalid_reference_deref",
+      "source": "unsafe void increment(ref i32 value) { *value = *value + 1; } unsafe i32 main() { i32 x = 10; increment(x); return x - 11; }",
+      "expected": null
+    },
+    {
+      "name": "aggregate_fields",
+      "source": "struct Pair { u8 tag; i32 value; } i32 main() { Pair a = Pair{ tag = 255, value = -7 }; Pair b = a; b.tag = 2; b.value = 9; if a.tag != 255 || a.value != -7 { return 1; } return b.value - 9; }",
+      "expected": 0
+    },
+    {
+      "name": "aggregate_ref",
+      "source": "struct Counter { i32 value; } void increment(ref Counter c) { c.value = c.value + 1; } i32 main() { Counter c = Counter{ value = 10 }; increment(c); return c.value - 11; }",
+      "expected": 0
+    },
+    {
+      "name": "aggregate_nested",
+      "source": "struct Inner { u8 tag; i32 value; } struct Outer { u8 first; Inner inner; u16 last; } i32 main() { Outer x = Outer{ first = 1, inner = Inner{ tag = 2, value = -3 }, last = 65535 }; Outer y = x; y.inner.value = 4; if x.inner.value != -3 || y.last != 65535 { return 1; } return y.inner.value - 4; }",
+      "expected": 0
+    },
+    {
+      "name": "aggregate_pointer",
+      "source": "struct Pair { u8 a; u8 b; i32 c; } unsafe i32 main() { Pair x = Pair{ a = 1, b = 2, c = 3 }; ptr Pair p = &x; Pair y = *p; if y.a != 1 || y.b != 2 { return 1; } return y.c - 3; }",
+      "expected": 0
+    },
+    {
+      "name": "aggregate_pointer_store",
+      "source": "struct Pair { u8 a; i32 b; } unsafe i32 main() { Pair x = Pair{ a = 1, b = 2 }; ptr Pair p = &x; *p = Pair{ a = 255, b = -7 }; if x.a != 255 { return 1; } return x.b + 7; }",
+      "expected": 0
+    },
+    {
+      "name": "aggregate_field_replace",
+      "source": "struct Inner { u8 a; i32 b; } struct Outer { u8 before; Inner inner; u8 after; } i32 main() { Outer x = Outer{ before = 1, inner = Inner{ a = 2, b = 3 }, after = 4 }; x.inner = Inner{ a = 255, b = -7 }; if x.before != 1 || x.after != 4 || x.inner.a != 255 { return 1; } return x.inner.b + 7; }",
+      "expected": 0
+    },
+    {
+      "name": "aggregate_by_value",
+      "source": "struct Pair { i32 a; i32 b; } Pair echo(Pair x) { x.a = x.a + 3; return x; } i32 main() { Pair a = Pair{ a = 1, b = 2 }; Pair x = echo(a); if a.a != 1 || x.b != 2 { return 1; } return x.a - 4; }",
+      "expected": 0
+    },
+    {
+      "name": "aggregate_hidden_return",
+      "source": "struct Big { i64 a; i64 b; i64 c; } Big change(Big x, i32 a, i32 b, i32 c, i32 d) { x.b = cast(i64, a + b + c + d); return x; } i32 main() { Big x = Big{ a = 1, b = 2, c = 3 }; Big y = change(x, 4, 5, 6, 7); if x.b != 2 || y.a != 1 || y.c != 3 { return 1; } return cast(i32, y.b) - 22; }",
+      "expected": 0
+    },
+    {
+      "name": "status_out_success",
+      "source": "status make(out i32 x) { x = 37; return status{ code = 0, message = \"\" }; } i32 main() { i32 x; status s = make(out x); if s.ok { return x - 37; } return 1; }",
+      "expected": 0
+    },
+    {
+      "name": "status_failure",
+      "source": "status fail() { return status{ code = -9 }; } i32 main() { status s = fail(); if s.ok { return 1; } return s.code + 9; }",
+      "expected": 0
+    },
+    {
+      "name": "status_copy",
+      "source": "status echo(status s) { return s; } i32 main() { status s = echo(status{ code = 7, message = \"\" }); status t = s; if t.ok { return 1; } return t.code - 7; }",
+      "expected": 0
+    },
+    {
+      "name": "three_byte_recursive_return",
+      "source": "struct Triple { u8 a; u8 b; u8 c; } Triple step(Triple t, i32 n) { if n == 0 { return t; } t.a = t.a + 1; return step(t, n - 1); } i32 main() { Triple a = Triple{ a = 1, b = 2, c = 3 }; Triple b = step(a, 5); if a.a != 1 || b.b != 2 || b.c != 3 { return 1; } return cast(i32, b.a) - 6; }",
+      "expected": 0
+    },
+    {
+      "name": "small_aggregate_registers",
+      "source": "struct A { u8 x; } struct B { u16 x; } struct C { i32 x; } A fa(A a) { return a; } B fb(B b) { return b; } C fc(C c) { return c; } i32 main() { A a = fa(A{ x = 255 }); B b = fb(B{ x = 65535 }); C c = fc(C{ x = -7 }); if a.x != 255 || b.x != 65535 { return 1; } return c.x + 7; }",
+      "expected": 0
+    },
+    {
+      "name": "multiple_indirect_arguments",
+      "source": "struct Big { i64 a; i64 b; i64 c; } Big merge(Big a, Big b, Big c, Big d, Big e) { a.b = b.a + c.a + d.a + e.a; return a; } i32 main() { Big x = Big{ a = 3, b = 4, c = 5 }; Big y = merge(x, x, x, x, x); if x.b != 4 || y.a != 3 || y.c != 5 { return 1; } return cast(i32, y.b) - 12; }",
+      "expected": 0
+    },
+    {
+      "name": "status_nonempty_message",
+      "source": "status fail() { return status{ code = 1, message = \"native message\" }; } i32 main() { status s = fail(); if s.message != \"native message\" { return 1; } return s.code - 1; }",
+      "expected": 0
+    },
+    {
+      "name": "text_constants",
+      "source": "import system.text; text make() { return \"a\\0b\\n\\u{1F600}\"; } i32 main() { text x = make(); if text.byte_length(x) != 8 { return 1; } if x != \"a\\0b\\n😀\" || x == \"a\" || x == \"a\\0c\\n😀\" { return 2; } if \"\" != \"\" { return 3; } return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "array_copy",
+      "source": "i32 main() { i32[3] a = {1,2,3}; i32[3] b = a; b[1] = 9; if a[1] != 2 || b.length != 3 { return 1; } return b[1] - 9; }",
+      "expected": 0
+    },
+    {
+      "name": "slice_mutation",
+      "source": "i32 main() { i32[4] a = {1,2,3,4}; i32[] s = a[1..3]; s[0] = 9; if s.length != 2 || a[1] != 9 { return 1; } return s[1] - 3; }",
+      "expected": 0
+    },
+    {
+      "name": "array_bounds",
+      "source": "i32 get(usize i) { i32[2] a = {1,2}; return a[i]; } i32 main() { return get(2); }",
+      "expected": 70
+    },
+    {
+      "name": "slice_implicit",
+      "source": "i32 main() { i32[2] a = {1,2}; i32[] s = a; s[0] = 7; return a[0] - 7; }",
+      "expected": 0
+    },
+    {
+      "name": "slice_call",
+      "source": "i32 sum(i32[] s) { i32 total = 0; usize i = 0; while i < s.length { total = total + s[i]; i = i + 1; } return total; } i32 main() { i32[3] a = {1,2,3}; return sum(a) - 6; }",
+      "expected": 0
+    },
+    {
+      "name": "slice_bad_range",
+      "source": "i32 take(usize end) { i32[2] a = {1,2}; i32[] s = a[0..end]; return cast(i32, s.length); } i32 main() { return take(3); }",
+      "expected": 70
+    },
+    {
+      "name": "slice_empty",
+      "source": "i32 main() { i32[2] a = {1,2}; i32[] s = a[2..2]; return cast(i32, s.length); }",
+      "expected": 0
+    },
+    {
+      "name": "optional_value",
+      "source": "struct P { i32 x; } i32 main() { optional P p = P{ x = 7 }; optional P q = p; if q.present { return q.value.x - 7; } return 1; }",
+      "expected": 0
+    },
+    {
+      "name": "optional_none",
+      "source": "i32 main() { optional i32 x = none; if x.present { return 1; } return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "enum_switch",
+      "source": "enum Choice { a, b } i32 choose(Choice c) { switch c { case Choice.a { return 1; } case Choice.b { return 2; } } } i32 main() { return choose(Choice.b) - 2; }",
+      "expected": 0
+    },
+    {
+      "name": "saturating_unsigned",
+      "source": "i32 main() { u8 a = saturating_add(cast(u8, 250), cast(u8, 20)); u8 b = saturating_sub(cast(u8, 3), cast(u8, 5)); u8 c = saturating_mul(cast(u8, 20), cast(u8, 20)); if a != 255 || b != 0 || c != 255 { return 1; } return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "saturating_signed",
+      "source": "i32 main() { i8 a = saturating_add(cast(i8, 120), cast(i8, 20)); i8 b = saturating_sub(cast(i8, -120), cast(i8, 20)); i8 c = saturating_mul(cast(i8, 50), cast(i8, 5)); i8 d = saturating_mul(cast(i8, -50), cast(i8, 5)); if a != 127 || b != -128 || c != 127 || d != -128 { return 1; } return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "float_abi_arithmetic",
+      "source": "f64 twice(f64 value) { return value * 2.0; } f32 half(f32 value) { return value / cast(f32, 2.0); } i32 main() { if twice(1.5) != 3.0 { return 1; } if half(cast(f32, 3.0)) != cast(f32, 1.5) { return 2; } return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "float_reinterpret",
+      "source": "i32 main() { u32 bits = 0x3f800000; unsafe { f32 value = reinterpret(f32, bits); if value == 1.0 { return 0; } } return 1; }",
+      "expected": 0
+    },
+    {
+      "name": "float_nan_comparisons",
+      "source": "i32 main() { f64 nan = 0.0 / 0.0; if nan == nan || nan < 1.0 || nan <= 1.0 || nan > 1.0 || nan >= 1.0 { return 1; } if nan != nan { return 0; } return 2; }",
+      "expected": 0
+    },
+    {
+      "name": "integer_console",
+      "source": "import system.io; i32 main() { i8 low = -128; u64 high = 18446744073709551615; io.print(low); io.print(high); return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "text_trim",
+      "source": "import system.text; i32 main() { text value = text.trim(\" hello \"); if value == \"hello\" { return 0; } return 1; }",
+      "expected": 0
+    },
+    {
+      "name": "scope_lifo",
+      "source": "import system.io; void show(text s) { io.print(s); } i32 main() { scope show(\"outer\"); scope show(\"middle\"); scope show(\"inner\"); return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "scope_owned_resource",
+      "source": "import system.io; resource R { i32 id; } void finish(own R r) { if r.id == 7 { io.print(\"owned\"); } } i32 main() { R r = R{ id = 7 }; scope finish(r); return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "large_stack",
+      "source": "i32 many(i32 a, i32 b, i32 c, i32 d, i32 e) { i32 local_0 = 0; i32 local_1 = 1; i32 local_2 = 2; i32 local_3 = 3; i32 local_4 = 4; i32 local_5 = 5; i32 local_6 = 6; i32 local_7 = 7; i32 local_8 = 8; i32 local_9 = 9; i32 local_10 = 10; i32 local_11 = 11; i32 local_12 = 12; i32 local_13 = 13; i32 local_14 = 14; i32 local_15 = 15; i32 local_16 = 16; i32 local_17 = 17; i32 local_18 = 18; i32 local_19 = 19; i32 local_20 = 20; i32 local_21 = 21; i32 local_22 = 22; i32 local_23 = 23; i32 local_24 = 24; i32 local_25 = 25; i32 local_26 = 26; i32 local_27 = 27; i32 local_28 = 28; i32 local_29 = 29; i32 local_30 = 30; i32 local_31 = 31; i32 local_32 = 32; i32 local_33 = 33; i32 local_34 = 34; i32 local_35 = 35; i32 local_36 = 36; i32 local_37 = 37; i32 local_38 = 38; i32 local_39 = 39; i32 local_40 = 40; i32 local_41 = 41; i32 local_42 = 42; i32 local_43 = 43; i32 local_44 = 44; i32 local_45 = 45; i32 local_46 = 46; i32 local_47 = 47; i32 local_48 = 48; i32 local_49 = 49; i32 local_50 = 50; i32 local_51 = 51; i32 local_52 = 52; i32 local_53 = 53; i32 local_54 = 54; i32 local_55 = 55; i32 local_56 = 56; i32 local_57 = 57; i32 local_58 = 58; i32 local_59 = 59; i32 local_60 = 60; i32 local_61 = 61; i32 local_62 = 62; i32 local_63 = 63; i32 local_64 = 64; i32 local_65 = 65; i32 local_66 = 66; i32 local_67 = 67; i32 local_68 = 68; i32 local_69 = 69; i32 local_70 = 70; i32 local_71 = 71; i32 local_72 = 72; i32 local_73 = 73; i32 local_74 = 74; i32 local_75 = 75; i32 local_76 = 76; i32 local_77 = 77; i32 local_78 = 78; i32 local_79 = 79; i32 local_80 = 80; i32 local_81 = 81; i32 local_82 = 82; i32 local_83 = 83; i32 local_84 = 84; i32 local_85 = 85; i32 local_86 = 86; i32 local_87 = 87; i32 local_88 = 88; i32 local_89 = 89; i32 local_90 = 90; i32 local_91 = 91; i32 local_92 = 92; i32 local_93 = 93; i32 local_94 = 94; i32 local_95 = 95; i32 local_96 = 96; i32 local_97 = 97; i32 local_98 = 98; i32 local_99 = 99; i32 local_100 = 100; i32 local_101 = 101; i32 local_102 = 102; i32 local_103 = 103; i32 local_104 = 104; i32 local_105 = 105; i32 local_106 = 106; i32 local_107 = 107; i32 local_108 = 108; i32 local_109 = 109; i32 local_110 = 110; i32 local_111 = 111; i32 local_112 = 112; i32 local_113 = 113; i32 local_114 = 114; i32 local_115 = 115; i32 local_116 = 116; i32 local_117 = 117; i32 local_118 = 118; i32 local_119 = 119; i32 local_120 = 120; i32 local_121 = 121; i32 local_122 = 122; i32 local_123 = 123; i32 local_124 = 124; i32 local_125 = 125; i32 local_126 = 126; i32 local_127 = 127; i32 local_128 = 128; i32 local_129 = 129; i32 local_130 = 130; i32 local_131 = 131; i32 local_132 = 132; i32 local_133 = 133; i32 local_134 = 134; i32 local_135 = 135; i32 local_136 = 136; i32 local_137 = 137; i32 local_138 = 138; i32 local_139 = 139; i32 local_140 = 140; i32 local_141 = 141; i32 local_142 = 142; i32 local_143 = 143; i32 local_144 = 144; i32 local_145 = 145; i32 local_146 = 146; i32 local_147 = 147; i32 local_148 = 148; i32 local_149 = 149; i32 local_150 = 150; i32 local_151 = 151; i32 local_152 = 152; i32 local_153 = 153; i32 local_154 = 154; i32 local_155 = 155; i32 local_156 = 156; i32 local_157 = 157; i32 local_158 = 158; i32 local_159 = 159; i32 local_160 = 160; i32 local_161 = 161; i32 local_162 = 162; i32 local_163 = 163; i32 local_164 = 164; i32 local_165 = 165; i32 local_166 = 166; i32 local_167 = 167; i32 local_168 = 168; i32 local_169 = 169; i32 local_170 = 170; i32 local_171 = 171; i32 local_172 = 172; i32 local_173 = 173; i32 local_174 = 174; i32 local_175 = 175; i32 local_176 = 176; i32 local_177 = 177; i32 local_178 = 178; i32 local_179 = 179; i32 local_180 = 180; i32 local_181 = 181; i32 local_182 = 182; i32 local_183 = 183; i32 local_184 = 184; i32 local_185 = 185; i32 local_186 = 186; i32 local_187 = 187; i32 local_188 = 188; i32 local_189 = 189; i32 local_190 = 190; i32 local_191 = 191; i32 local_192 = 192; i32 local_193 = 193; i32 local_194 = 194; i32 local_195 = 195; i32 local_196 = 196; i32 local_197 = 197; i32 local_198 = 198; i32 local_199 = 199; i32 local_200 = 200; i32 local_201 = 201; i32 local_202 = 202; i32 local_203 = 203; i32 local_204 = 204; i32 local_205 = 205; i32 local_206 = 206; i32 local_207 = 207; i32 local_208 = 208; i32 local_209 = 209; i32 local_210 = 210; i32 local_211 = 211; i32 local_212 = 212; i32 local_213 = 213; i32 local_214 = 214; i32 local_215 = 215; i32 local_216 = 216; i32 local_217 = 217; i32 local_218 = 218; i32 local_219 = 219; i32 local_220 = 220; i32 local_221 = 221; i32 local_222 = 222; i32 local_223 = 223; i32 local_224 = 224; i32 local_225 = 225; i32 local_226 = 226; i32 local_227 = 227; i32 local_228 = 228; i32 local_229 = 229; i32 local_230 = 230; i32 local_231 = 231; i32 local_232 = 232; i32 local_233 = 233; i32 local_234 = 234; i32 local_235 = 235; i32 local_236 = 236; i32 local_237 = 237; i32 local_238 = 238; i32 local_239 = 239; i32 local_240 = 240; i32 local_241 = 241; i32 local_242 = 242; i32 local_243 = 243; i32 local_244 = 244; i32 local_245 = 245; i32 local_246 = 246; i32 local_247 = 247; i32 local_248 = 248; i32 local_249 = 249; i32 local_250 = 250; i32 local_251 = 251; i32 local_252 = 252; i32 local_253 = 253; i32 local_254 = 254; i32 local_255 = 255; i32 local_256 = 256; i32 local_257 = 257; i32 local_258 = 258; i32 local_259 = 259; i32 local_260 = 260; i32 local_261 = 261; i32 local_262 = 262; i32 local_263 = 263; i32 local_264 = 264; i32 local_265 = 265; i32 local_266 = 266; i32 local_267 = 267; i32 local_268 = 268; i32 local_269 = 269; i32 local_270 = 270; i32 local_271 = 271; i32 local_272 = 272; i32 local_273 = 273; i32 local_274 = 274; i32 local_275 = 275; i32 local_276 = 276; i32 local_277 = 277; i32 local_278 = 278; i32 local_279 = 279; i32 local_280 = 280; i32 local_281 = 281; i32 local_282 = 282; i32 local_283 = 283; i32 local_284 = 284; i32 local_285 = 285; i32 local_286 = 286; i32 local_287 = 287; i32 local_288 = 288; i32 local_289 = 289; i32 local_290 = 290; i32 local_291 = 291; i32 local_292 = 292; i32 local_293 = 293; i32 local_294 = 294; i32 local_295 = 295; i32 local_296 = 296; i32 local_297 = 297; i32 local_298 = 298; i32 local_299 = 299; i32 local_300 = 300; i32 local_301 = 301; i32 local_302 = 302; i32 local_303 = 303; i32 local_304 = 304; i32 local_305 = 305; i32 local_306 = 306; i32 local_307 = 307; i32 local_308 = 308; i32 local_309 = 309; i32 local_310 = 310; i32 local_311 = 311; i32 local_312 = 312; i32 local_313 = 313; i32 local_314 = 314; i32 local_315 = 315; i32 local_316 = 316; i32 local_317 = 317; i32 local_318 = 318; i32 local_319 = 319; i32 local_320 = 320; i32 local_321 = 321; i32 local_322 = 322; i32 local_323 = 323; i32 local_324 = 324; i32 local_325 = 325; i32 local_326 = 326; i32 local_327 = 327; i32 local_328 = 328; i32 local_329 = 329; i32 local_330 = 330; i32 local_331 = 331; i32 local_332 = 332; i32 local_333 = 333; i32 local_334 = 334; i32 local_335 = 335; i32 local_336 = 336; i32 local_337 = 337; i32 local_338 = 338; i32 local_339 = 339; i32 local_340 = 340; i32 local_341 = 341; i32 local_342 = 342; i32 local_343 = 343; i32 local_344 = 344; i32 local_345 = 345; i32 local_346 = 346; i32 local_347 = 347; i32 local_348 = 348; i32 local_349 = 349; i32 local_350 = 350; i32 local_351 = 351; i32 local_352 = 352; i32 local_353 = 353; i32 local_354 = 354; i32 local_355 = 355; i32 local_356 = 356; i32 local_357 = 357; i32 local_358 = 358; i32 local_359 = 359; i32 local_360 = 360; i32 local_361 = 361; i32 local_362 = 362; i32 local_363 = 363; i32 local_364 = 364; i32 local_365 = 365; i32 local_366 = 366; i32 local_367 = 367; i32 local_368 = 368; i32 local_369 = 369; i32 local_370 = 370; i32 local_371 = 371; i32 local_372 = 372; i32 local_373 = 373; i32 local_374 = 374; i32 local_375 = 375; i32 local_376 = 376; i32 local_377 = 377; i32 local_378 = 378; i32 local_379 = 379; i32 local_380 = 380; i32 local_381 = 381; i32 local_382 = 382; i32 local_383 = 383; i32 local_384 = 384; i32 local_385 = 385; i32 local_386 = 386; i32 local_387 = 387; i32 local_388 = 388; i32 local_389 = 389; i32 local_390 = 390; i32 local_391 = 391; i32 local_392 = 392; i32 local_393 = 393; i32 local_394 = 394; i32 local_395 = 395; i32 local_396 = 396; i32 local_397 = 397; i32 local_398 = 398; i32 local_399 = 399; i32 local_400 = 400; i32 local_401 = 401; i32 local_402 = 402; i32 local_403 = 403; i32 local_404 = 404; i32 local_405 = 405; i32 local_406 = 406; i32 local_407 = 407; i32 local_408 = 408; i32 local_409 = 409; i32 local_410 = 410; i32 local_411 = 411; i32 local_412 = 412; i32 local_413 = 413; i32 local_414 = 414; i32 local_415 = 415; i32 local_416 = 416; i32 local_417 = 417; i32 local_418 = 418; i32 local_419 = 419; i32 local_420 = 420; i32 local_421 = 421; i32 local_422 = 422; i32 local_423 = 423; i32 local_424 = 424; i32 local_425 = 425; i32 local_426 = 426; i32 local_427 = 427; i32 local_428 = 428; i32 local_429 = 429; i32 local_430 = 430; i32 local_431 = 431; i32 local_432 = 432; i32 local_433 = 433; i32 local_434 = 434; i32 local_435 = 435; i32 local_436 = 436; i32 local_437 = 437; i32 local_438 = 438; i32 local_439 = 439; i32 local_440 = 440; i32 local_441 = 441; i32 local_442 = 442; i32 local_443 = 443; i32 local_444 = 444; i32 local_445 = 445; i32 local_446 = 446; i32 local_447 = 447; i32 local_448 = 448; i32 local_449 = 449; i32 local_450 = 450; i32 local_451 = 451; i32 local_452 = 452; i32 local_453 = 453; i32 local_454 = 454; i32 local_455 = 455; i32 local_456 = 456; i32 local_457 = 457; i32 local_458 = 458; i32 local_459 = 459; i32 local_460 = 460; i32 local_461 = 461; i32 local_462 = 462; i32 local_463 = 463; i32 local_464 = 464; i32 local_465 = 465; i32 local_466 = 466; i32 local_467 = 467; i32 local_468 = 468; i32 local_469 = 469; i32 local_470 = 470; i32 local_471 = 471; i32 local_472 = 472; i32 local_473 = 473; i32 local_474 = 474; i32 local_475 = 475; i32 local_476 = 476; i32 local_477 = 477; i32 local_478 = 478; i32 local_479 = 479; i32 local_480 = 480; i32 local_481 = 481; i32 local_482 = 482; i32 local_483 = 483; i32 local_484 = 484; i32 local_485 = 485; i32 local_486 = 486; i32 local_487 = 487; i32 local_488 = 488; i32 local_489 = 489; i32 local_490 = 490; i32 local_491 = 491; i32 local_492 = 492; i32 local_493 = 493; i32 local_494 = 494; i32 local_495 = 495; i32 local_496 = 496; i32 local_497 = 497; i32 local_498 = 498; i32 local_499 = 499; i32 local_500 = 500; i32 local_501 = 501; i32 local_502 = 502; i32 local_503 = 503; i32 local_504 = 504; i32 local_505 = 505; i32 local_506 = 506; i32 local_507 = 507; i32 local_508 = 508; i32 local_509 = 509; i32 local_510 = 510; i32 local_511 = 511; i32 local_512 = 512; i32 local_513 = 513; i32 local_514 = 514; i32 local_515 = 515; i32 local_516 = 516; i32 local_517 = 517; i32 local_518 = 518; i32 local_519 = 519; i32 local_520 = 520; i32 local_521 = 521; i32 local_522 = 522; i32 local_523 = 523; i32 local_524 = 524; i32 local_525 = 525; i32 local_526 = 526; i32 local_527 = 527; i32 local_528 = 528; i32 local_529 = 529; i32 local_530 = 530; i32 local_531 = 531; i32 local_532 = 532; i32 local_533 = 533; i32 local_534 = 534; i32 local_535 = 535; i32 local_536 = 536; i32 local_537 = 537; i32 local_538 = 538; i32 local_539 = 539; i32 local_540 = 540; i32 local_541 = 541; i32 local_542 = 542; i32 local_543 = 543; i32 local_544 = 544; i32 local_545 = 545; i32 local_546 = 546; i32 local_547 = 547; i32 local_548 = 548; i32 local_549 = 549; i32 local_550 = 550; i32 local_551 = 551; i32 local_552 = 552; i32 local_553 = 553; i32 local_554 = 554; i32 local_555 = 555; i32 local_556 = 556; i32 local_557 = 557; i32 local_558 = 558; i32 local_559 = 559; i32 local_560 = 560; i32 local_561 = 561; i32 local_562 = 562; i32 local_563 = 563; i32 local_564 = 564; i32 local_565 = 565; i32 local_566 = 566; i32 local_567 = 567; i32 local_568 = 568; i32 local_569 = 569; i32 local_570 = 570; i32 local_571 = 571; i32 local_572 = 572; i32 local_573 = 573; i32 local_574 = 574; i32 local_575 = 575; i32 local_576 = 576; i32 local_577 = 577; i32 local_578 = 578; i32 local_579 = 579; i32 local_580 = 580; i32 local_581 = 581; i32 local_582 = 582; i32 local_583 = 583; i32 local_584 = 584; i32 local_585 = 585; i32 local_586 = 586; i32 local_587 = 587; i32 local_588 = 588; i32 local_589 = 589; i32 local_590 = 590; i32 local_591 = 591; i32 local_592 = 592; i32 local_593 = 593; i32 local_594 = 594; i32 local_595 = 595; i32 local_596 = 596; i32 local_597 = 597; i32 local_598 = 598; i32 local_599 = 599; return local_599 + a + b + c + d + e; } i32 main() { return many(1, 2, 3, 4, 5) - 614; }",
+      "expected": 0
+    },
+    {
+      "name": "u64_maximum",
+      "source": "i32 main() { u64 x = 0xffffffffffffffff; if x / cast(u64, 3) != 6148914691236517205 { return 1; } return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "overflow",
+      "source": "i32 main() { i32 x = 2147483647; return x + 1; }",
+      "expected": 70
+    },
+    {
+      "name": "underflow",
+      "source": "i32 main() { i32 x = 0 - 2147483647; return x - 2; }",
+      "expected": 70
+    },
+    {
+      "name": "multiply_overflow",
+      "source": "i32 main() { i32 x = 2147483647; return x * 2; }",
+      "expected": 70
+    },
+    {
+      "name": "divide_zero",
+      "source": "i32 divide(i32 x) { return 5 / x; } i32 main() { return divide(0); }",
+      "expected": 70
+    },
+    {
+      "name": "negative_to_unsigned",
+      "source": "i32 main() { i32 x = -1; u64 y = cast(u64, x); return cast(i32, y); }",
+      "expected": 70
+    },
+    {
+      "name": "narrow_cast",
+      "source": "i32 main() { i32 x = 256; u8 y = cast(u8, x); return cast(i32, y); }",
+      "expected": 70
+    },
+    {
+      "name": "console_text",
+      "source": "import system.io; i32 main() { io.println(\"OpenC native 😀\"); io.error(\"stderr\"); return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "heap_allocation",
+      "source": "import system.memory; unsafe i32 main() { ptr byte p = memory.alloc(16); *(p + 7) = cast(byte, 123); i32 value = cast(i32, *(p + 7)); memory.free(p); return value - 123; }",
+      "expected": 0
+    },
+    {
+      "name": "heap_single_allocation_budget",
+      "source": "import system.memory; unsafe i32 main() { ptr byte p = memory.alloc(268435457); memory.free(p); return 0; }",
+      "expected": 70
+    },
+    {
+      "name": "scope_heap_reclamation",
+      "source": "import system.memory; unsafe void once() { ptr byte p = memory.alloc(67108864); scope memory.free(p); *(p + 7) = cast(byte, 1); } unsafe i32 main() { usize i = 0; while i < 10 { once(); i = i + 1; } return 0; }",
+      "expected": 0
+    },
+    {
+      "name": "invalid_syntax",
+      "source": "i32 main() { if true ) { return 0; } }",
+      "expected": null
+    }
+  ]
+}

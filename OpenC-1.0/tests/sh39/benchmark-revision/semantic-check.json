@@ -1,0 +1,18 @@
+{
+  "schema": "openc.check.v1",
+  "status": "PASS",
+  "version": "1.5.0-dev.SH39",
+  "target": "windows-x86_64-hosted",
+  "project": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0\\tests\\sh39\\benchmark-revision\\semantic.project.json",
+  "stages": {
+    "project": 0,
+    "flow": 0,
+    "semantic_ir": 0
+  },
+  "machine_diagnostics": {
+    "schema": "openc.native_cli.diagnostic_streams.v1",
+    "project": "",
+    "flow": "",
+    "semantic_ir": ""
+  }
+}

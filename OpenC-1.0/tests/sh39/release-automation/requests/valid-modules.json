@@ -1,0 +1,8 @@
+{
+  "schema": "openc.sh39.release_request.v1",
+  "operation": "verify-evidence",
+  "kind": "modules",
+  "report": "tests/sh39/release-automation/cli-modules.json",
+  "expected_sha256": "8244a81a5b4d9e9c9fadddb91503c482a2d2aa82b0c923ad87636deebe259ca4",
+  "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

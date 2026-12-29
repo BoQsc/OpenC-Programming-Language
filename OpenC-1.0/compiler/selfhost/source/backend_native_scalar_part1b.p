@@ -3,17 +3,70 @@ import system.memory;
 import system.text;
 
 unsafe void native_load(ref NativeFunction function, usize value, usize reg) {
-    x64_mov_r64_memory(function.code, reg, 4, native_slot(function, value));
+    if function.constant_flags != null && value >= function.first_value &&
+        *(function.constant_flags + value - function.first_value) == cast(byte, 1) {
+        x64_mov_r64_imm64(function.code, reg, cast(u64, native_value_read(function, function.constant_values, value)));
+        return;
+    }
+    usize slot = native_slot(function, value);
+    if function.forwarded_end != 0 && function.forwarded_end == function.code.bytes.length && function.forwarded_slot == slot {
+        if reg != function.forwarded_register { x64_mov_r64_r64(function.code, reg, function.forwarded_register); }
+    } else {
+        if function.based_frame && slot < 1536 { function.code.ok = false; return; }
+        x64_mov_r64_memory(function.code, reg, 4, slot);
+    }
+    if function.constant_flags != null && value >= function.first_value {
+        usize encoding = cast(usize, cast(u8, *(function.constant_flags + value - function.first_value)));
+        if encoding >= 2 && encoding <= 7 {
+            usize bits = 8; if encoding >= 4 { bits = 16; } if encoding >= 6 { bits = 32; }
+            x64_extend_r64_r64(function.code, bits, encoding % 2 == 1, reg, reg);
+        }
+    }
 }
 
 unsafe void native_store(ref NativeFunction function, usize value, usize reg) {
-    x64_mov_memory_r64(function.code, 4, native_slot(function, value), reg);
+    usize slot = native_slot(function, value);
+    if function.based_frame && slot < 1536 { function.code.ok = false; return; }
+    x64_mov_memory_r64(function.code, 4, slot, reg);
+    function.pending_store_end = function.code.bytes.length;
+    function.pending_store_slot = slot; function.pending_store_register = reg;
+}
+
+unsafe void native_load_abi_scalar(ref NativeFunction function, usize value, usize reg) {
+    if function.constant_flags != null && value >= function.first_value &&
+        *(function.constant_flags + value - function.first_value) == cast(byte, 1) &&
+        native_value_read(function, function.constant_values, value) == 0 {
+        x64_zero_r64(function.code, reg); return;
+    }
+    native_load(function, value, reg);
 }
 
 unsafe void native_address(ref NativeFunction function, usize value, usize reg) {
-    x64_emit_rex(function.code, true, reg, 0, 4);
+    usize slot = native_slot(function, value); usize base = 4;
+    if function.based_frame && slot < 1536 { function.code.ok = false; return; }
+    x64_emit_rex(function.code, true, reg, 0, base);
     x64_emit_u8(function.code, 141);
-    x64_emit_memory_modrm(function.code, reg, 4, native_slot(function, value));
+    x64_emit_memory_modrm(function.code, reg, base, slot);
+}
+
+unsafe void native_zero_slot(ref NativeFunction function, usize value, usize size) {
+    x64_zero_r64(function.code, 0);
+    if size > 64 {
+        native_address(function, value, 10);
+        x64_mov_r64_imm64(function.code, 1, cast(u64, (size + 7) / 8));
+        usize loop_start = function.code.bytes.length;
+        x64_mov_memory_r64(function.code, 10, 0, 0);
+        x64_add_r64_imm8(function.code, 10, 8);
+        x64_alu_r64_imm8(function.code, 5, 1, 1);
+        x64_emit_u8(function.code, 117);
+        x64_emit_u8(function.code, 256 - (function.code.bytes.length + 1 - loop_start));
+        return;
+    }
+    usize offset = 0;
+    while offset < size {
+        x64_mov_memory_r64(function.code, 4, native_slot(function, value) + offset, 0);
+        offset = offset + 8;
+    }
 }
 
 unsafe usize native_scalar_width(ref IrContext context, usize type_id) {
@@ -33,17 +86,17 @@ unsafe bool native_float_type(ref IrContext context, usize type_id) {
 
 // Typed indirect access: R11 holds the address, RAX the value. In particular,
 // byte/word/dword stores must never overwrite an adjacent aggregate field.
-unsafe void native_indirect(ref IrContext context, ref NativeFunction function,
-    usize type_id, bool store_value) {
+unsafe void native_scalar_memory(ref IrContext context, ref NativeFunction function,
+    usize type_id, bool store_value, usize base, usize offset) {
     usize width = native_scalar_width(context, type_id);
     if width == 8 {
-        if store_value { x64_mov_memory_r64(function.code, 11, 0, 0); }
-        else { x64_mov_r64_memory(function.code, 0, 11, 0); }
+        if store_value { x64_mov_memory_r64(function.code, base, offset, 0); }
+        else { x64_mov_r64_memory(function.code, 0, base, offset); }
         return;
     }
     if width != 1 && width != 2 && width != 4 { function.code.ok = false; return; }
     if store_value && width == 2 { x64_emit_u8(function.code, 102); }
-    x64_emit_u8(function.code, 65);
+    x64_emit_rex(function.code, false, 0, 0, base);
     if store_value {
         usize operation = 137; if width == 1 { operation = 136; }
         x64_emit_u8(function.code, operation);
@@ -53,7 +106,7 @@ unsafe void native_indirect(ref IrContext context, ref NativeFunction function,
         usize operation = 182; if width == 2 { operation = 183; }
         x64_emit_u8(function.code, operation);
     }
-    x64_emit_u8(function.code, 3);
+    x64_emit_memory_modrm(function.code, 0, base, offset);
     if !store_value {
         usize kind = read_record_field(context.type_data, type_id, 0);
         // The byte MOVZX above already produces the exact unsigned value.
@@ -61,6 +114,11 @@ unsafe void native_indirect(ref IrContext context, ref NativeFunction function,
             native_normalize(context, function, type_id);
         }
     }
+}
+
+unsafe void native_indirect(ref IrContext context, ref NativeFunction function,
+    usize type_id, bool store_value) {
+    native_scalar_memory(context, function, type_id, store_value, 11, 0);
 }
 
 unsafe void native_condition(ref X64Code code, usize condition) {
@@ -97,6 +155,11 @@ unsafe void native_text_equal(ref NativeFunction function, usize left, usize rig
     native_load(function, left, 8); native_load(function, right, 9);
     x64_mov_r64_memory(function.code, 10, 4, native_slot(function, left) + 8);
     x64_mov_r64_memory(function.code, 11, 4, native_slot(function, right) + 8);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 10));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+}
+
+unsafe void native_text_equal_inline(ref NativeFunction function) {
     x64_cmp_r64_r64(function.code, 10, 11);
     usize mismatch_length = native_skip(function.code, 5);
     x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133);
@@ -154,6 +217,11 @@ unsafe void native_normalize(ref IrContext context, ref NativeFunction function,
     // retain unrelated upper bytes, just like narrow integer out parameters.
     if kind == 5 { bits = 8; }
     if bits == 0 || bits >= 64 { return; }
+    if (kind == 2 || kind == 3 || kind == 5 || kind == 6) &&
+        (bits == 8 || bits == 16 || bits == 32) {
+        x64_extend_r64_r64(function.code, bits, kind == 2, 0, 0);
+        return;
+    }
     if kind == 2 {
         x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 193);
         x64_emit_u8(function.code, 224); x64_emit_u8(function.code, 64 - bits);

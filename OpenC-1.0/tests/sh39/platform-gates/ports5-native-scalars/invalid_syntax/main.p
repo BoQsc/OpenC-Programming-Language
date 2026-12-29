@@ -1,0 +1,1 @@
+i32 main() { if true ) { return 0; } }

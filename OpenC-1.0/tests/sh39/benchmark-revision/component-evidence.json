@@ -1,0 +1,62 @@
+{
+  "schema": "openc.sh39.benchmark_revision_component_evidence.v1",
+  "scope": "COMPONENT_ONLY_NOT_QUALIFICATION",
+  "producer": {
+    "path": "build-output/z28/sh39/initial/openc-ports9.exe",
+    "sha256": "38d9524542581a6e058fcdb35ccf5b3f58ddf925c29d266e1809a25cf49bc499",
+    "bytes": 15988736,
+    "size_goal_bytes": 12582912,
+    "size_goal_deviation_bytes": 3405824,
+    "size_goal_met": false,
+    "revision_warning_bytes": 20971520,
+    "frozen_source_cohort_claim": false
+  },
+  "model_contract": {
+    "status": "PASS",
+    "production_unit_sha256": "d2b3b77c278a730e46a68cea9ee42d95fddd9e5cbcbab9feaa8207410cadf78",
+    "measurement": "model-test-measurement.json",
+    "stdout": "benchmark-revision-model-contract-ok\n"
+  },
+  "valid_source_functional_tests": {
+    "large_first_file": {
+      "source_sha256": "860ea85b3d65e5f8d2ba760adccd048c571eae4d81740a74d3c62d45843bb332",
+      "expected_value": 75133,
+      "build_measurement": "large-build-measurement.json",
+      "execution_measurement": "large-run-measurement.json",
+      "build_exit_code": 0,
+      "execution_exit_code": 0
+    },
+    "control_flow_first_file": {
+      "source_sha256": "51495dd68319822fcd8ab2bf3f2824fc5161fbf3b2ad5a2fa69e6298f7cff59c",
+      "expected_value": 12694,
+      "build_measurement": "control-build-measurement.json",
+      "execution_measurement": "control-run-measurement.json",
+      "build_exit_code": 0,
+      "execution_exit_code": 0
+    },
+    "performance_acceptance_claim": false
+  },
+  "native_semantic_acceptance": {
+    "status": "PASS",
+    "new_revision_units": 6,
+    "projection_sources": 661,
+    "measurement": "semantic-check-measurement.json",
+    "result": "semantic-check.json",
+    "mutable_canonical_projection_only": true,
+    "source_matched_compiler_gate_claim": false
+  },
+  "component_limits": {
+    "private_bytes": 268435456,
+    "working_set_bytes": 67108864,
+    "windows": "Hidden"
+  },
+  "original_revision_512_512_profile_exercised": false,
+  "full_six_stage_bootstrap_and_paired_workflow": "NOT_RUN",
+  "local_git_baseline_materialization": "NOT_RUN",
+  "integrated_contract_dispatch": "NOT_RUN",
+  "shared_registration_and_yaml_changed": false,
+  "frozen_nine_portfolio_units_modified": false,
+  "remote_dispatch_push_or_publication": false,
+  "production_promotion_authorized": false,
+  "qualification_claim": false
+}

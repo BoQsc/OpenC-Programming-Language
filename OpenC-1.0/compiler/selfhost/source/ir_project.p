@@ -62,6 +62,15 @@ unsafe void ir_lower_function(
     }
     usize body = ir_largest_direct_block(context, function_node);
     if body < context.syntax.length { ir_lower_block(context, body); }
+    if context.function_symbol != function_symbol && backend_memory_trace_enabled() {
+        io.error("function context restored after lowering: ");
+        io.error(project_slice(context.source, read_record_field(context.symbol_data, function_symbol, 2), read_record_field(context.symbol_data, function_symbol, 3)));
+        io.error("\n");
+    }
+    context.function_node = function_node;
+    context.function_symbol = function_symbol;
+    context.function_result = read_record_field(context.symbol_data, function_symbol, 4);
+    ir_select_function_locals(context, function_symbol);
     if context.function_result == semantic_type_void() {
         bool returns = false;
         if context.instructions.length != 0 {

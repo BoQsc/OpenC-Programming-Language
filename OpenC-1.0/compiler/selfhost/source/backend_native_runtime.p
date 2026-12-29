@@ -71,6 +71,16 @@ unsafe void native_runtime_nonzero(ref NativeFunction function) {
 }
 
 unsafe void native_heap_allocate_named_r8(ref NativeFunction function, text live_message) {
+    x64_mov_memory_r64(function.code, 4, 456, 8);
+    native_constant_ascii(function, live_message, false, 2);
+    x64_mov_r64_imm64(function.code, 9, cast(u64, text.byte_length(live_message)));
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 8));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+}
+
+unsafe void native_heap_allocate_inline(ref NativeFunction function) {
+    x64_mov_memory_r64(function.code, 4, 480, 2);
+    x64_mov_memory_r64(function.code, 4, 488, 9);
     native_allocation_budget(function, 8);
     x64_mov_memory_r64(function.code, 4, 456, 8);
     native_data_address(function, 32, 10);
@@ -86,7 +96,9 @@ unsafe void native_heap_allocate_named_r8(ref NativeFunction function, text live
     x64_mov_r64_imm64(function.code, 9, cast(u64, 536870912));
     x64_cmp_r64_r64(function.code, 11, 9);
     usize within_live_budget = native_skip(function.code, 6);
-    native_allocation_fatal(function, live_message);
+    x64_mov_r64_memory(function.code, 2, 4, 480);
+    x64_mov_r64_memory(function.code, 8, 4, 488);
+    native_allocation_fatal_message(function);
     native_skip_end(function.code, within_live_budget);
     native_atomic_compare_exchange_r10_r11(function);
     native_atomic_retry(function, reservation_start);
@@ -114,6 +126,10 @@ unsafe void native_heap_allocate_r8(ref NativeFunction function) {
 unsafe void native_allocation_fatal(ref NativeFunction function, text message) {
     native_constant_ascii(function, message, false, 2);
     x64_mov_r64_imm64(function.code, 8, cast(u64, text.byte_length(message)));
+    native_allocation_fatal_message(function);
+}
+
+unsafe void native_allocation_fatal_message(ref NativeFunction function) {
     native_write_console(function, true);
     native_constant_ascii(function, "OpenC checked failure\n", false, 2);
     x64_mov_r64_imm64(function.code, 8, cast(u64, 22));
@@ -132,6 +148,11 @@ unsafe void native_allocation_budget(ref NativeFunction function, usize size_reg
 }
 
 unsafe void native_heap_free_r8(ref NativeFunction function) {
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 9));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+}
+
+unsafe void native_heap_free_inline(ref NativeFunction function) {
     x64_emit_u8(function.code, 77); x64_emit_u8(function.code, 133);
     x64_emit_u8(function.code, 192); usize empty = native_skip(function.code, 4);
     x64_alu_r64_imm8(function.code, 5, 8, 16);
@@ -165,6 +186,13 @@ unsafe void native_heap_free_r8(ref NativeFunction function) {
 }
 
 unsafe void native_copy_bytes(ref NativeFunction function) {
+    x64_mov_memory_r64(function.code, 4, 1296, 1);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 12));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+    x64_mov_r64_memory(function.code, 1, 4, 1296);
+}
+
+unsafe void native_copy_bytes_inline(ref NativeFunction function) {
     // R10=destination, R11=source, R9=count.
     // Move full words first. Compiler input is dominated by text and path
     // copies, so the former byte-only loop was a major self-host throughput

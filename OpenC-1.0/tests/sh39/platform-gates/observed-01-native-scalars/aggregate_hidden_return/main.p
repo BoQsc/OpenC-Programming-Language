@@ -1,0 +1,1 @@
+struct Big { i64 a; i64 b; i64 c; } Big change(Big x, i32 a, i32 b, i32 c, i32 d) { x.b = cast(i64, a + b + c + d); return x; } i32 main() { Big x = Big{ a = 1, b = 2, c = 3 }; Big y = change(x, 4, 5, 6, 7); if x.b != 2 || y.a != 1 || y.c != 3 { return 1; } return cast(i32, y.b) - 22; }

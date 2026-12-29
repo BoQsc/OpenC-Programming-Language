@@ -1,0 +1,12 @@
+{
+  "name": "sh39-benchmark-revision-model-contract",
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "modules": {
+    "benchmark.revision.contract": [
+      "main.p",
+      "../../../compiler/selfhost/source/sh39_benchmark_revision_model.p"
+    ]
+  }
+}

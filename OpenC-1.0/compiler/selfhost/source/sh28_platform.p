@@ -125,6 +125,13 @@ external(c, "ocw_library_close") void win_resources_close_runtime(usize module);
 
 // Returns owned UTF-16LE storage, including a zero terminator. Decode valid
 // UTF-8 explicitly; no narrowing conversion or locale-dependent codepage.
+unsafe ptr byte sh28_platform_path_utf16(text value) {
+    if text.byte_length(value) < 248 { return sh28_platform_utf16(value); }
+    DBuffer name = coff_io_path(value); ptr byte result = null;
+    if name.ok { result = sh28_platform_utf16(d_buffer_text(name)); }
+    d_buffer_destroy(name); return result;
+}
+
 unsafe ptr byte sh28_platform_utf16(text value) {
     usize length = text.byte_length(value);
     if length > 1048576 { return null; }

@@ -1,0 +1,7 @@
+{
+  "name": "sh39-windows-backend-component-preparation",
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "modules": {"windows.gate.prepare": ["prepare.p"]}
+}

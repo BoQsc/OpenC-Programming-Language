@@ -12,6 +12,29 @@ export struct State {
     i32 exit_code;
 }
 
+export struct ResourceSnapshot {
+    u64 working_set_bytes;
+    u64 peak_working_set_bytes;
+    u64 private_bytes;
+    u64 peak_pagefile_bytes;
+}
+
+external(c, "K32GetProcessMemoryInfo") unsafe i32 task_memory_info(usize process, ptr byte counters, u32 length);
+
+export status resource_snapshot(ref const Task value, out ResourceSnapshot result) {
+    if value.state == null { return status{code = 2}; }
+    unsafe {
+        usize handle = memory.load_usize(value.state + 8);
+        if handle == 0 || handle == ~cast(usize, 0) { return status{code = 2}; }
+        memory.Bytes counters; status allocated = memory.allocate(80, out counters); if !allocated.ok { return allocated; }
+        scope memory.bytes_destroy(counters); memory.clear(counters); memory.store_usize(counters.data, 80);
+        if task_memory_info(handle, counters.data, 80) == 0 { return status{code = 3}; }
+        result = ResourceSnapshot{working_set_bytes = cast(u64, memory.load_usize(counters.data + 16)),
+            peak_working_set_bytes = cast(u64, memory.load_usize(counters.data + 8)), private_bytes = cast(u64, memory.load_usize(counters.data + 72)),
+            peak_pagefile_bytes = cast(u64, memory.load_usize(counters.data + 64))}; return status{code = 0};
+    }
+}
+
 external(c, "oc_memory_allocate") own ptr byte task_allocate(usize count, usize alignment);
 external(c, "oc_memory_release") void task_release(own ptr byte data);
 external(c, "oc_memory_clear") void task_clear(ptr byte data, usize count);

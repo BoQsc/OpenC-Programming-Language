@@ -4,12 +4,17 @@ import system.memory;
 import system.process;
 import system.text;
 
+bool acceptance_private_records() {
+    if process.argument_count() == 0 { return true; }
+    text command = process.argument(0); return command != "build" && command != "run";
+}
+
 void acceptance_report_count(
     text category,
     usize source_record,
     usize count
 ) {
-    if count == 0 { return; }
+    if count == 0 || !acceptance_private_records() { return; }
     io.print("ACCEPTANCE_ERROR ");
     io.print(category);
     io.print(" ");
@@ -80,6 +85,7 @@ unsafe void acceptance_report_span(ref IrContext context, text category, text re
         if message.ok { io.error(d_buffer_text(message)); }
         d_buffer_destroy(message);
     }
+    if !acceptance_private_records() { return; }
     io.print("ACCEPTANCE_DETAIL ");
     io.print(category);
     io.print(" ");

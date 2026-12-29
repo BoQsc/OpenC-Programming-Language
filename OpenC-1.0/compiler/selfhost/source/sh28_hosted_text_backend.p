@@ -174,24 +174,35 @@ unsafe void sh28_hosted_text_concat(ref IrContext context, ref NativeFunction fu
     usize instruction, usize result) {
     usize left = d_operand_value(context, instruction, 0);
     usize right = d_operand_value(context, instruction, 1);
-    x64_mov_r64_memory(function.code, 8, 4, native_slot(function, left) + 8);
-    x64_mov_r64_memory(function.code, 0, 4, native_slot(function, right) + 8);
-    x64_add_r64_r64(function.code, 8, 0);
-    x64_cmp_r64_r64(function.code, 8, 0); native_require(function.code, 3);
+    native_load(function, left, 8); native_load(function, right, 9);
+    x64_mov_r64_memory(function.code, 10, 4, native_slot(function, left) + 8);
+    x64_mov_r64_memory(function.code, 11, 4, native_slot(function, right) + 8);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 14));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+    native_store(function, result, 0);
+    x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 2);
+}
+
+unsafe void sh28_hosted_text_concat_inline(ref NativeFunction function) {
+    x64_mov_memory_r64(function.code, 4, 656, 8);
+    x64_mov_memory_r64(function.code, 4, 664, 9);
+    x64_mov_memory_r64(function.code, 4, 672, 10);
+    x64_mov_memory_r64(function.code, 4, 680, 11);
+    x64_mov_r64_r64(function.code, 8, 10);
+    x64_add_r64_r64(function.code, 8, 11); native_require(function.code, 3);
     x64_mov_memory_r64(function.code, 4, 640, 8);
     x64_add_r64_imm8(function.code, 8, 1); native_require(function.code, 3);
     native_heap_allocate_r8(function); x64_mov_memory_r64(function.code, 4, 648, 0);
     x64_mov_r64_r64(function.code, 10, 0);
-    native_load(function, left, 11);
-    x64_mov_r64_memory(function.code, 9, 4, native_slot(function, left) + 8);
-    native_copy_bytes(function);
-    native_load(function, right, 11);
-    x64_mov_r64_memory(function.code, 9, 4, native_slot(function, right) + 8);
-    native_copy_bytes(function);
+    x64_mov_r64_memory(function.code, 11, 4, 656);
+    x64_mov_r64_memory(function.code, 9, 4, 672);
+    native_copy_bytes_inline(function);
+    x64_mov_r64_memory(function.code, 11, 4, 664);
+    x64_mov_r64_memory(function.code, 9, 4, 680);
+    native_copy_bytes_inline(function);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 0)); native_runtime_store_byte(function, 10, 0);
-    x64_mov_r64_memory(function.code, 0, 4, 648); native_store(function, result, 0);
-    x64_mov_r64_memory(function.code, 0, 4, 640);
-    x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 0);
+    x64_mov_r64_memory(function.code, 0, 4, 648);
+    x64_mov_r64_memory(function.code, 2, 4, 640);
 }
 
 unsafe bool sh28_hosted_text_runtime(ref IrContext context, ref DCompilerCallSpan call,

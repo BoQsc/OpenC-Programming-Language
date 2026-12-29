@@ -1,0 +1,1 @@
+i32 main() { i32[3] a = {1,2,3}; i32[3] b = a; b[1] = 9; if a[1] != 2 || b.length != 3 { return 1; } return b[1] - 9; }

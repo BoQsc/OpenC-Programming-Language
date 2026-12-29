@@ -1,0 +1,123 @@
+{
+  "schema": "openc.sh39.ports5_owned_observations.v1",
+  "qualification_certificate": false,
+  "full_matrix": false,
+  "compiler": "build-output/z28/sh39/initial/openc-ports5.exe",
+  "compiler_sha256": "755f88808c6652491d557813b652ed6ae4a4eb9fe1f6799c747a46273f003fc6",
+  "compiler_bytes": 15458816,
+  "frozen_core_units": [
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_arguments.p",
+      "sha256": "b9f1d68a351c365a017bb738ddc440ba817eec0fd1531eb72fa6a9427850e3e1"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_diagnostics.p",
+      "sha256": "44dc001853cca2adec0e8620db4fab432d1fc0896dcb1da87beee8716347377b"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_handoff.p",
+      "sha256": "cc8f5541fffdb16d5d77ea95620e162b6005cebeea881ee7bb267d4d8fb315a1"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_integer.p",
+      "sha256": "13878d93e470c789d178c972e931a9bf653566b0c3e73ae70bc984fe303c8188"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_pool_inventory.p",
+      "sha256": "cbc5eedc65c2559895d13e440058629792ea2470f139a6d33f9c545dc21ffa08"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_pool.p",
+      "sha256": "d93e320e4ed49a0e2a83783a101dc4e995290457c66f3c1755313069ef4fe958"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates_snapshot.p",
+      "sha256": "63f2e7bfe7c2b909e54a579aa0eadfb27df0429d78e1a851b507bc19f7b2b677"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_core_gates.p",
+      "sha256": "c37748be0f9b556ecf55d6bbdbf91dc030808d37e39a7663c77be61841c4e27d"
+    }
+  ],
+  "complete_gates": [
+    {
+      "family": "core",
+      "gate": "array-initializers",
+      "status": "PASS",
+      "passed": 15,
+      "total": 15,
+      "report": "tests/sh39/core-gates/ports5-array-initializers/report.json",
+      "sha256": "8004e9d44cc094288877f50ea02ea39594c2aed6a624d25ff9cb26d06bbfd46a"
+    },
+    {
+      "family": "core",
+      "gate": "indexed-bindings",
+      "status": "PASS",
+      "passed": 13,
+      "total": 13,
+      "report": "tests/sh39/core-gates/ports5-indexed-bindings/report.json",
+      "sha256": "8cc8e6848540095c979647fd945060f9029c3f6a05ee34096505c460974f2869"
+    },
+    {
+      "family": "core",
+      "gate": "argument-snapshot",
+      "status": "PASS",
+      "passed": 13,
+      "total": 13,
+      "report": "tests/sh39/core-gates/ports5-argument-snapshot/report.json",
+      "sha256": "5bc02e3792f70bdb869903c3832a52cc299cd72cbf0c476a8230d517405f4f36"
+    },
+    {
+      "family": "platform",
+      "gate": "abi-x64",
+      "status": "PASS",
+      "passed": 28,
+      "total": 28,
+      "report": "tests/sh39/platform-gates/ports5-abi-x64/report.json",
+      "sha256": "a9fceed7b2d592dcbc519b563b31180ea2600639cd164664aa4fe6c391e23a1d"
+    },
+    {
+      "family": "platform",
+      "gate": "pe-runtime",
+      "status": "PASS",
+      "passed": 37,
+      "total": 37,
+      "report": "tests/sh39/platform-gates/ports5-pe-runtime/report.json",
+      "sha256": "a45ee4abbc1eacfc47915c3b78ef3b1eb10ded7a559d0baf8e4e418c8542af5a"
+    },
+    {
+      "family": "platform",
+      "gate": "winmd",
+      "status": "PASS",
+      "passed": 29,
+      "total": 29,
+      "report": "tests/sh39/platform-gates/ports5-winmd/report.json",
+      "sha256": "db5809c8313333c9073319be1686a6373f52fd9824adc87936dd2a76df06fc42"
+    },
+    {
+      "family": "platform",
+      "gate": "windows-modules",
+      "status": "PASS",
+      "passed": 32,
+      "total": 32,
+      "report": "tests/sh39/platform-gates/ports5-windows-modules/report.json",
+      "sha256": "b929c92f16260d598483f16b74d5b88aa8b337fb374b718122b91b2a726c3324"
+    },
+    {
+      "family": "platform",
+      "gate": "native-scalars",
+      "status": "PASS",
+      "passed": 68,
+      "total": 68,
+      "report": "tests/sh39/platform-gates/ports5-native-scalars/report.json",
+      "sha256": "e4c5fec0a43318a269ab5de660c1c96a037085c98c20933c3676f660084c7089"
+    }
+  ],
+  "pending_ports5_gates": [
+    "statement-handoff",
+    "integer-boundaries",
+    "native-worker-pool"
+  ],
+  "pending_input": "Matching immutable producer project with six empty private providers; worker pool also needs authoritative live-function accounting satisfying its original source-map preconditions",
+  "older_gate_reports_reused": false
+}

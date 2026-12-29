@@ -1,0 +1,14 @@
+{
+  "schema": "openc.sh39.size_policy.v1",
+  "self_contained": true,
+  "target_bytes": 12582912,
+  "revision_warning_bytes": 20971520,
+  "embedded_bundle_decoded_bytes": 3145728,
+  "embedded_bundle_packed_bytes": 1048576,
+  "embedded_resource_decoded_bytes": 262144,
+  "embedded_resource_count": 192,
+  "warning_is_not_a_new_target": true,
+  "external_runtime_payload_allowed": false,
+  "foreign_scripting_runtime_required": false,
+  "historical_qualification_limits_unchanged": true
+}

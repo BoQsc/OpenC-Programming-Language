@@ -1,0 +1,32 @@
+{
+  "schema": "openc.sh39.test_fixture_migration.v1",
+  "state": "AUTHORED_NOT_QUALIFIED",
+  "prior_sources": [
+    {
+      "path": "compiler/selfhost/source/sh39_qualification_eval_fixtures.p",
+      "sha256": "26af7fbdc5dd51c2f8fc985a88d5eef3fa145325788fb81a35f25d1427664138"
+    },
+    {
+      "path": "compiler/selfhost/source/sh39_qualification_eval_vectors.p",
+      "sha256": "2948abbea2e8654cc149b4810b229142a5d3359b49fcebd8f0e18396af6c5788"
+    }
+  ],
+  "data": "tests/sh39/evaluator-gates/cases.author.json",
+  "data_sha256": "579bf377189d0339c842594dbfebc75227d08c15bca7f9c47bdf02bcb59200a9",
+  "retained_lifecycle_cases": 45,
+  "retained_differential_vectors": 92,
+  "retained_gate_assertions": 144,
+  "transformation": "Exact typed-literal extraction of every original record field in original order. Hash/schema/count/type admission and all compiler, evaluator, runtime, diagnostic, cleanup and artifact comparisons remain embedded OpenC.",
+  "development_evidence": {
+    "compiler_sha256": "4ecff5da22eee38432e6c62e5451fb1ee876dcc95975ed3152981fbc53122994",
+    "required": 144,
+    "completed": 144,
+    "passed": 144,
+    "source_and_compiler_unchanged": true,
+    "elapsed_ms": 187078,
+    "qualification_claimed": false
+  },
+  "external_verifier_implementation": false,
+  "helper_executable_implementation": false,
+  "historical_certificates_modified": false
+}

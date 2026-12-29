@@ -21,7 +21,7 @@ unsafe void c_put_call_name(
     CExternalLinkSpan external_span = c_external_link_span(context, one);
     if kind == 3 && external_span.found {
         d_put_slice(
-            buffer, context.source, external_span.start, external_span.length
+            buffer, d_symbol_source(context, one), external_span.start, external_span.length
         );
         return;
     }
@@ -291,6 +291,7 @@ unsafe void c_put_call_name(
     if c_builtin_is(context, instruction, "process.argument_count", "system.process.argument_count") {
         d_put(buffer, "ocb_process_argument_count"); return;
     }
+    if c_builtin_is(context, instruction, "process.exit", "system.process.exit") { d_put(buffer, "exit"); return; }
     if c_builtin_is(context, instruction, "process.monotonic_milliseconds", "system.process.monotonic_milliseconds") {
         d_put(buffer, "ocb_process_monotonic_milliseconds"); return;
     }

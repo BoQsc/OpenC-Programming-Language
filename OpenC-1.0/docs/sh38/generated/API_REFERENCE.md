@@ -958,7 +958,7 @@ export void event_destroy(own Event event);
 export status listen(u16 port, bool loopback_only, usize connections, u32 timeout_ms, out net.Server server);
 ```
 
-[Source](../../../standard_library/system.http/source/server.p#L23) · [Detailed contract](../../../standard_library/system.http/README.md)
+[Source](../../../standard_library/system.http/source/server.p#L25) · [Detailed contract](../../../standard_library/system.http/README.md)
 
 ### `system.http.poll`
 
@@ -966,7 +966,7 @@ export status listen(u16 port, bool loopback_only, usize connections, u32 timeou
 export status poll(ref net.Server server, u32 wait_ms, out Event event);
 ```
 
-[Source](../../../standard_library/system.http/source/server.p#L105) · [Detailed contract](../../../standard_library/system.http/README.md)
+[Source](../../../standard_library/system.http/source/server.p#L107) · [Detailed contract](../../../standard_library/system.http/README.md)
 
 ### `system.http.respond`
 
@@ -974,7 +974,7 @@ export status poll(ref net.Server server, u32 wait_ms, out Event event);
 export status respond(ref net.Server server, Request request, u32 code, text content_type, ref const memory.Bytes body, bool close_after);
 ```
 
-[Source](../../../standard_library/system.http/source/server.p#L135) · [Detailed contract](../../../standard_library/system.http/README.md)
+[Source](../../../standard_library/system.http/source/server.p#L137) · [Detailed contract](../../../standard_library/system.http/README.md)
 
 ## system.net
 
@@ -1273,7 +1273,7 @@ export status start(text program, const text[] arguments, text directory, const 
     u32 timeout_ms, usize output_limit, usize memory_limit, out Task result);
 ```
 
-[Source](../../../standard_library/system.task/source/task.p#L234) · [Detailed contract](../../../standard_library/system.task/README.md)
+[Source](../../../standard_library/system.task/source/task.p#L257) · [Detailed contract](../../../standard_library/system.task/README.md)
 
 ### `system.task.poll`
 
@@ -1281,7 +1281,7 @@ export status start(text program, const text[] arguments, text directory, const 
 export status poll(ref Task value, u32 wait_ms, out State result);
 ```
 
-[Source](../../../standard_library/system.task/source/task.p#L299) · [Detailed contract](../../../standard_library/system.task/README.md)
+[Source](../../../standard_library/system.task/source/task.p#L322) · [Detailed contract](../../../standard_library/system.task/README.md)
 
 ### `system.task.read_chunk`
 
@@ -1289,7 +1289,7 @@ export status poll(ref Task value, u32 wait_ms, out State result);
 export status read_chunk(ref Task value, bool diagnostic, ref memory.Bytes buffer, out usize received);
 ```
 
-[Source](../../../standard_library/system.task/source/task.p#L321) · [Detailed contract](../../../standard_library/system.task/README.md)
+[Source](../../../standard_library/system.task/source/task.p#L344) · [Detailed contract](../../../standard_library/system.task/README.md)
 
 ### `system.task.write_chunk`
 
@@ -1297,7 +1297,7 @@ export status read_chunk(ref Task value, bool diagnostic, ref memory.Bytes buffe
 export status write_chunk(ref Task value, ref const memory.Bytes buffer, usize count);
 ```
 
-[Source](../../../standard_library/system.task/source/task.p#L342) · [Detailed contract](../../../standard_library/system.task/README.md)
+[Source](../../../standard_library/system.task/source/task.p#L365) · [Detailed contract](../../../standard_library/system.task/README.md)
 
 ### `system.task.end_input`
 
@@ -1305,7 +1305,7 @@ export status write_chunk(ref Task value, ref const memory.Bytes buffer, usize c
 export status end_input(ref Task value);
 ```
 
-[Source](../../../standard_library/system.task/source/task.p#L365) · [Detailed contract](../../../standard_library/system.task/README.md)
+[Source](../../../standard_library/system.task/source/task.p#L388) · [Detailed contract](../../../standard_library/system.task/README.md)
 
 ### `system.task.cancel`
 
@@ -1313,7 +1313,7 @@ export status end_input(ref Task value);
 export status cancel(ref Task value);
 ```
 
-[Source](../../../standard_library/system.task/source/task.p#L375) · [Detailed contract](../../../standard_library/system.task/README.md)
+[Source](../../../standard_library/system.task/source/task.p#L398) · [Detailed contract](../../../standard_library/system.task/README.md)
 
 ### `system.task.close`
 
@@ -1321,7 +1321,7 @@ export status cancel(ref Task value);
 export void close(own Task value);
 ```
 
-[Source](../../../standard_library/system.task/source/task.p#L381) · [Detailed contract](../../../standard_library/system.task/README.md)
+[Source](../../../standard_library/system.task/source/task.p#L404) · [Detailed contract](../../../standard_library/system.task/README.md)
 
 ## system.utility
 
@@ -1477,4 +1477,4 @@ export status base64_decode(text value, out memory.Bytes result);
 export status sha256(ref const memory.Bytes value, out memory.Bytes result);
 ```
 
-[Source](../../../standard_library/system.utility/source/utility.p#L167) · [Detailed contract](../../../standard_library/system.utility/README.md)
+[Source](../../../standard_library/system.utility/source/utility.p#L256) · [Detailed contract](../../../standard_library/system.utility/README.md)

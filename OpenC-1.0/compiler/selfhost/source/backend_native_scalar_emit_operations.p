@@ -20,6 +20,7 @@ unsafe bool backend_native_scalar_emit_operations(
             function.code.ok = false; return true;
         }
         native_load(function, destination, 0);
+        native_normalize(context, function, type_id);
         x64_alu_r64_imm8(function.code, operation, 0, amount);
         usize no_overflow = 3;
         if type_kind == 2 { no_overflow = 1; }
@@ -152,12 +153,11 @@ unsafe bool backend_native_scalar_emit_operations(
             }
             native_store(function, result, 0); return true;
         }
-        native_load(function, left, 0);
-        native_load(function, right, 11);
+        if opcode == ir_op_compare() { native_compare_operands(function, left, right, d_instruction_text_is(context, instruction, "==") || d_instruction_text_is(context, instruction, "!=")); }
+        else { native_load(function, left, 0); native_load(function, right, 11); }
         usize left_type = native_value_read(function, function.value_types, left);
         bool signed_value = read_record_field(context.type_data, left_type, 0) == 2;
         if opcode == ir_op_compare() {
-            x64_cmp_r64_r64(function.code, 0, 11);
             usize condition = 16;
             if d_instruction_text_is(context, instruction, "==") { condition = 4; }
             if d_instruction_text_is(context, instruction, "!=") { condition = 5; }

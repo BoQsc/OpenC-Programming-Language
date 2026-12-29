@@ -1,12 +1,1 @@
-{
-  "claim": "SOURCE_COMPLETE_BY_AUTHORED_INVENTORY",
-  "empty": [],
-  "evidence_state": "STRUCTURAL_SOURCE_CHECK_ONLY",
-  "missing": [],
-  "required_files": 1298,
-  "required_non_source_files": 383,
-  "required_source_files": 915,
-  "schema": "openc.source_completeness_result.v2",
-  "source_complete_by_inventory": true,
-  "version": "1.4.0-dev.SH38"
-}
+{"schema": "openc.source_completeness_result.v2", "version": "1.5.0-dev.SH39", "evidence_state": "STRUCTURAL_SOURCE_CHECK_ONLY", "claim": "SOURCE_COMPLETE_BY_AUTHORED_INVENTORY", "required_source_files": 2141, "required_non_source_files": 1268, "required_files": 3409, "empty_non_source_test_fixtures": 293, "empty_policy": "Source and documentation inputs must be nonempty; authored non-source test fixtures may be empty.", "missing": [], "empty": [], "source_complete_by_inventory": true}

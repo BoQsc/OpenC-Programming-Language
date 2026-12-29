@@ -1,0 +1,1 @@
+unsafe i32 main() { u8 x = 255; ptr u8 p = &x; *p = 128; return cast(i32, *p) - 128; }

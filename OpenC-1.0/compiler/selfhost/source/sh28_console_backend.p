@@ -1,14 +1,64 @@
 import system.text;
 
+usize sh28_console_code_limit() { return 8192; }
+
 unsafe NativeFunction sh28_console_runtime() {
     NativeFunction function = NativeFunction{
-        code = x64_code_create(4096, 128), constants = d_buffer_create(512),
-        first_value = 0, frame_size = 1032, indirect_return = false,
+        code = x64_code_create(sh28_console_code_limit(), 256), constants = d_buffer_create(2048),
+        literal_pool = null,
+        first_value = 0, frame_size = 1032, based_frame = false, saved_base_offset = 0, indirect_return = false,
         value_types = null, value_uses = null, value_origins = null,
         address_values = null, value_slots = null, blocks = null,
-        branch_patches = null, short_patches = null, branch_count = 0, scope_count = 0, script_trace = false
+        constant_values = null, constant_flags = null,
+        branch_patches = null, short_patches = null, branch_count = 0, scope_count = 0, script_trace = false,
+        forwarded_end = 0, forwarded_slot = 0, forwarded_register = 0,
+        pending_store_end = 0, pending_store_slot = 0, pending_store_register = 0,
+        shared_cleanup = false, shared_return = false, cleanup_result_offset = 0, cleanup_mode_offset = 0
     };
     native_allocate_stack(function.code, 1032);
+    x64_alu_r64_imm8(function.code, 7, 1, 8);
+    usize allocate = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 9);
+    usize release = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 10);
+    usize equal = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 11);
+    usize match = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 12);
+    usize copy = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 13);
+    usize arguments = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 14);
+    usize concatenate = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 15);
+    usize slice = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 16);
+    usize utf8_path = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 17);
+    usize path_join = native_skip(function.code, 4);
+    x64_alu_r64_imm8(function.code, 7, 1, 18);
+    usize file_write = native_skip(function.code, 4);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 2));
+    x64_cmp_r64_r64(function.code, 1, 11);
+    usize text_value = native_skip(function.code, 2);
+    x64_mov_r64_r64(function.code, 0, 2);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 4));
+    x64_cmp_r64_r64(function.code, 1, 11);
+    usize bool_value = native_skip(function.code, 4);
+    x64_mov_r64_imm64(function.code, 11, cast(u64, 2));
+    x64_cmp_r64_r64(function.code, 1, 11);
+    usize unsigned_value = native_skip(function.code, 5);
+    native_format_integer(function, true);
+    usize signed_formatted = native_jump(function.code);
+    native_skip_end(function.code, unsigned_value);
+    native_format_integer(function, false);
+    usize integer_formatted = native_jump(function.code);
+    native_skip_end(function.code, bool_value);
+    native_format_bool(function);
+    native_skip_end(function.code, signed_formatted);
+    native_skip_end(function.code, integer_formatted);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 0));
+    native_skip_end(function.code, text_value);
     x64_mov_memory_r64(function.code, 4, 160, 2);
     x64_mov_memory_r64(function.code, 4, 168, 8);
     x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133); x64_emit_u8(function.code, 201);
@@ -46,6 +96,39 @@ unsafe NativeFunction sh28_console_runtime() {
     usize repeat = native_jump(function.code);
     x64_patch_u32(function.code, repeat, cast(u32, cast(u64, 4294967296) - cast(u64, repeat + 4 - loop_start)));
     native_skip_end(function.code, done); native_skip_end(function.code, console_written);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, allocate);
+    native_heap_allocate_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, release);
+    native_heap_free_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, equal);
+    native_text_equal_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, match);
+    native_compiler_text_match_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, copy);
+    native_copy_bytes_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, arguments);
+    native_command_arguments_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, concatenate);
+    sh28_hosted_text_concat_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, slice);
+    native_compiler_project_slice_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, utf8_path);
+    native_utf8_path_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, path_join);
+    native_path_join_inline(function);
+    x64_add_rsp(function.code, 1032); x64_ret(function.code);
+    native_skip_end(function.code, file_write);
+    native_file_write_inline(function);
     x64_add_rsp(function.code, 1032); x64_ret(function.code);
     return function;
 }

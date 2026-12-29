@@ -1,0 +1,41 @@
+{
+  "schema": "openc.sh39.benchmark_portfolio_component_evidence.v1",
+  "scope": "COMPONENT_ONLY_NOT_QUALIFICATION",
+  "producer": {
+    "path": "build-output/z28/sh39/initial/openc-ports9.exe",
+    "sha256": "38d9524542581a6e058fcdb35ccf5b3f58ddf925c29d266e1809a25cf49bc499",
+    "bytes": 15988736,
+    "size_goal_bytes": 12582912,
+    "size_goal_deviation_bytes": 3405824,
+    "size_goal_met": false,
+    "revision_warning_bytes": 20971520,
+    "frozen_source_cohort_claim": false
+  },
+  "statistics_contract": {
+    "status": "PASS",
+    "production_unit_sha256": "ff5ce2277188165963ec8cb846937ce4e61c4cf4a93f7dec24bfeb0c05195ce4",
+    "test_executable_sha256": "3292eb54fb2bd66f360a02f7cafa15ceb80d54b69ec96ada57386608e7b21d1a",
+    "measurement": "statistics-test-measurement.json",
+    "stdout": "benchmark-portfolio-statistics-contract-ok\n"
+  },
+  "native_semantic_acceptance": {
+    "status": "PASS",
+    "new_portfolio_units": 9,
+    "projection_sources": 655,
+    "measurement": "semantic-check-measurement.json",
+    "result": "semantic-check.json",
+    "mutable_canonical_projection_only": true,
+    "source_matched_compiler_gate_claim": false
+  },
+  "measurement_limits": {
+    "private_bytes": 268435456,
+    "working_set_bytes": 67108864,
+    "windows": "Hidden"
+  },
+  "integrated_contract_command": "NOT_RUN",
+  "complete_2488_build_portfolio": "NOT_RUN",
+  "workflow_and_dispatch_integration": "PARENT_PENDING",
+  "legacy_ci_migration_closed": false,
+  "production_promotion_authorized": false,
+  "qualification_claim": false
+}

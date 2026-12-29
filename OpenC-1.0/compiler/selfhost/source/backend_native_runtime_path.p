@@ -7,12 +7,21 @@ import system.text;
 
 unsafe void native_path_join(ref NativeFunction function, usize left, usize right,
     usize result) {
-    native_load(function, left, 0); x64_mov_memory_r64(function.code, 4, 416, 0);
-    x64_mov_r64_memory(function.code, 0, 4, native_slot(function, left) + 8);
-    x64_mov_memory_r64(function.code, 4, 424, 0);
-    native_load(function, right, 0); x64_mov_memory_r64(function.code, 4, 432, 0);
-    x64_mov_r64_memory(function.code, 0, 4, native_slot(function, right) + 8);
-    x64_mov_memory_r64(function.code, 4, 440, 0);
+    native_load(function, left, 2);
+    x64_mov_r64_memory(function.code, 8, 4, native_slot(function, left) + 8);
+    native_load(function, right, 9);
+    x64_mov_r64_memory(function.code, 10, 4, native_slot(function, right) + 8);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 17));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+    native_store(function, result, 0);
+    x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 2);
+}
+
+unsafe void native_path_join_inline(ref NativeFunction function) {
+    x64_mov_memory_r64(function.code, 4, 416, 2);
+    x64_mov_memory_r64(function.code, 4, 424, 8);
+    x64_mov_memory_r64(function.code, 4, 432, 9);
+    x64_mov_memory_r64(function.code, 4, 440, 10);
     // A rooted right operand replaces the base, including one-character roots
     // and UNC paths. Guard the length before reading any byte. Drive roots
     // require an ASCII letter, colon and separator; C:relative stays relative.
@@ -56,11 +65,7 @@ unsafe void native_path_join(ref NativeFunction function, usize left, usize righ
     native_skip_end(function.code, rooted_slash);
     native_skip_end(function.code, rooted_backslash);
     x64_mov_r64_memory(function.code, 0, 4, 432);
-    native_store(function, result, 0);
-    x64_mov_r64_memory(function.code, 0, 4, 440);
-    x64_mov_memory_r64(
-        function.code, 4, native_slot(function, result) + 8, 0
-    );
+    x64_mov_r64_memory(function.code, 2, 4, 440);
     usize absolute_finished = native_jump(function.code);
     native_skip_end(function.code, relative_empty);
     native_skip_end(function.code, relative_short);
@@ -123,9 +128,8 @@ unsafe void native_path_join(ref NativeFunction function, usize left, usize righ
     x64_mov_r64_memory(function.code, 0, 10, 24);
     x64_mov_r64_memory(function.code, 11, 4, 440);
     x64_cmp_r64_r64(function.code, 0, 11); usize join_miss_right_length = native_skip(function.code, 5);
-    x64_mov_r64_memory(function.code, 0, 10, 32); native_store(function, result, 0);
-    x64_mov_r64_memory(function.code, 0, 10, 40);
-    x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 0);
+    x64_mov_r64_memory(function.code, 0, 10, 32);
+    x64_mov_r64_memory(function.code, 2, 10, 40);
     native_counter_increment(function, 72);
     usize join_finished = native_jump(function.code);
     native_skip_end(function.code, join_miss_left);
@@ -166,9 +170,6 @@ unsafe void native_path_join(ref NativeFunction function, usize left, usize righ
     x64_add_r64_imm8(function.code, 10, 1); native_skip_end(function.code, no_separator);
     x64_mov_r64_memory(function.code, 11, 4, 432);
     x64_mov_r64_memory(function.code, 9, 4, 440); native_copy_bytes(function);
-    x64_mov_r64_memory(function.code, 0, 4, 464); native_store(function, result, 0);
-    x64_mov_r64_memory(function.code, 0, 4, 456);
-    x64_mov_memory_r64(function.code, 4, native_slot(function, result) + 8, 0);
     x64_mov_r64_memory(function.code, 10, 4, 576);
     x64_mov_r64_memory(function.code, 0, 4, 416); x64_mov_memory_r64(function.code, 10, 0, 0);
     x64_mov_r64_memory(function.code, 0, 4, 424); x64_mov_memory_r64(function.code, 10, 8, 0);
@@ -176,6 +177,8 @@ unsafe void native_path_join(ref NativeFunction function, usize left, usize righ
     x64_mov_r64_memory(function.code, 0, 4, 440); x64_mov_memory_r64(function.code, 10, 24, 0);
     x64_mov_r64_memory(function.code, 0, 4, 464); x64_mov_memory_r64(function.code, 10, 32, 0);
     x64_mov_r64_memory(function.code, 0, 4, 456); x64_mov_memory_r64(function.code, 10, 40, 0);
+    x64_mov_r64_memory(function.code, 0, 4, 464);
+    x64_mov_r64_memory(function.code, 2, 4, 456);
     native_skip_end(function.code, join_finished);
     native_skip_end(function.code, absolute_finished);
 }

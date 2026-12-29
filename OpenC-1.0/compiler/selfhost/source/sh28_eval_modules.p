@@ -209,7 +209,8 @@ unsafe void sh28_eval_modules_source_issue(ref Sh28Session session,ref Sh28EvalM
 }
 
 unsafe bool sh28_eval_modules_discover(ref Sh28Session session, ref Sh28EvalModules state,
-    ptr byte module_data, ref PackedBuffer modules, ptr byte source_data, ref PackedBuffer sources) {
+    ptr byte module_data, ref PackedBuffer modules, ptr byte source_data, ref PackedBuffer sources,
+    ref ResolutionParsedSource root_parsed) {
     // Lengths are separate from the canonical retained-parse cache records.
     ptr byte lengths = memory.alloc(128 * 8);
     usize source_record = 0;
@@ -248,7 +249,11 @@ unsafe bool sh28_eval_modules_discover(ref Sh28Session session, ref Sh28EvalModu
         write_record_field(source_data, source_record, 3, resolution_pointer_encode(owned));
         write_record_field(source_data, source_record, 4, length);
         state.source_bytes = state.source_bytes + length;
-        ResolutionParsedSource parsed = resolution_parse_source_retained(d_buffer_text(state.manifest), "", source_data, source_record);
+        ResolutionParsedSource parsed = resolution_cached_parsed_source(null, 0);
+        if source_record == 0 && root_parsed.reusable {
+            parsed = root_parsed;
+            root_parsed.reusable = false; root_parsed.token_data = null; root_parsed.syntax_data = null;
+        } else { parsed = resolution_parse_source_retained(d_buffer_text(state.manifest), "", source_data, source_record); }
         if !parsed.reusable {
             resolution_release_parsed_source(parsed);
             sh28_eval_modules_syntax_error(session,
@@ -399,6 +404,11 @@ unsafe bool sh28_eval_modules_qualifiers(ref Sh28Session session, ref Sh28EvalMo
 }
 
 unsafe bool sh28_eval_modules_prepare(ref Sh28Session session, ref IrContext base) {
+    ResolutionParsedSource root_parsed = resolution_cached_parsed_source(null, 0);
+    return sh28_eval_modules_prepare_parsed(session, base, root_parsed);
+}
+
+unsafe bool sh28_eval_modules_prepare_parsed(ref Sh28Session session, ref IrContext base, ref ResolutionParsedSource root_parsed) {
     Sh28EvalModules state = Sh28EvalModules{
         manifest = d_buffer_create(262144), owned_sources = memory.alloc(128 * 8),
         parsed = memory.alloc(128 * record_stride()), source_modules = memory.alloc(128 * 8),
@@ -426,7 +436,7 @@ unsafe bool sh28_eval_modules_prepare(ref Sh28Session session, ref IrContext bas
     PackedBuffer sources = PackedBuffer{ length = 0, capacity = 128 };
     bool ready = sh28_eval_modules_manifest(session, state);
     if ready { ready = project_parse_json(d_buffer_text(state.manifest), module_data, modules, source_data, sources); }
-    if ready { ready = sh28_eval_modules_discover(session, state, module_data, modules, source_data, sources); }
+    if ready { ready = sh28_eval_modules_discover(session, state, module_data, modules, source_data, sources, root_parsed); }
     if ready { ready = sh28_eval_modules_qualifiers(session, state, source_data); }
     if !ready {
         memory.free(module_data); memory.free(source_data); sh28_eval_modules_release_body(state); return false;
@@ -551,7 +561,7 @@ unsafe bool sh28_eval_modules_validate_body(ref Sh28Session session, ref IrConte
         }
         flow_validate_source(base.project_source, base.project_root, base.module_data, base.modules, base.source_data,
             module_index, source_record, base.type_data, base.symbol_data, base.detail_data,
-            base.symbols, true, true, state.parsed, error_data, errors, timings);
+            base.symbols, true, true, state.parsed, error_data, errors, timings, 0);
         if errors.length != 0 { valid = false; }
         if !valid {
             sh28_eval_modules_error(session, "SH28-MODULE-CHECK",

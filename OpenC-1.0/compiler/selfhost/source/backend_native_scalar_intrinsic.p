@@ -384,6 +384,44 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
             two_workers, cold_cache);
         return true;
     }
+    if native_compiler_span_is(call_span, "compiler_native_allocation_size") {
+        if d_operand_count(context, instruction) != 1 { function.code.ok = false; return true; }
+        native_load(function, d_operand_value(context, instruction, 0), 10);
+        x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
+        x64_alu_r64_imm8(function.code, 7, 10, 0);
+        usize missing = native_skip(function.code, 4);
+        x64_alu_r64_imm8(function.code, 5, 10, 16);
+        x64_mov_r64_memory(function.code, 11, 10, 8);
+        x64_alu_r64_imm8(function.code, 7, 11, 0);
+        usize aligned = native_skip(function.code, 5);
+        x64_mov_r64_memory(function.code, 0, 10, 0);
+        native_skip_end(function.code, aligned); native_skip_end(function.code, missing);
+        native_store(function, result, 0); return true;
+    }
+    if native_compiler_span_is(call_span, "compiler_native_commit_allocation_shrink") {
+        if d_operand_count(context, instruction) != 2 { function.code.ok = false; return true; }
+        native_load(function, d_operand_value(context, instruction, 1), 8);
+        native_load(function, d_operand_value(context, instruction, 0), 10);
+        x64_alu_r64_imm8(function.code, 7, 10, 0); native_require(function.code, 5);
+        x64_alu_r64_imm8(function.code, 5, 10, 16);
+        x64_mov_r64_memory(function.code, 0, 10, 8);
+        x64_alu_r64_imm8(function.code, 7, 0, 0); native_require(function.code, 4);
+        x64_mov_r64_memory(function.code, 11, 10, 0);
+        x64_cmp_r64_r64(function.code, 8, 11); native_require(function.code, 6);
+        x64_mov_memory_r64(function.code, 10, 0, 8);
+        x64_binary_r64_r64(function.code, 41, 11, 8);
+        x64_mov_r64_r64(function.code, 8, 11);
+        native_data_address(function, 32, 10);
+        usize retry = function.code.bytes.length;
+        x64_mov_r64_memory(function.code, 0, 10, 0);
+        x64_cmp_r64_r64(function.code, 8, 0); native_require(function.code, 6);
+        x64_mov_r64_r64(function.code, 11, 0);
+        x64_binary_r64_r64(function.code, 41, 11, 8);
+        native_atomic_compare_exchange_r10_r11(function);
+        native_atomic_retry(function, retry);
+        x64_mov_r64_imm64(function.code, 0, cast(u64, 1));
+        native_store(function, result, 0); return true;
+    }
     if native_compiler_span_is(
         call_span, "compiler_live_allocation_bytes"
     ) {
@@ -474,37 +512,33 @@ unsafe bool native_compiler_intrinsic(ref IrContext context,
         if d_operand_count(context, instruction) != 2 {
             function.code.ok = false; return true;
         }
-        native_load(function, d_operand_value(context, instruction, 0), 11);
-        native_load(function, d_operand_value(context, instruction, 1), 0);
-        x64_add_r64_r64(function.code, 11, 0);
-        x64_mov_r64_memory(function.code, 0, 11, 0);
+        usize displacement = native_compiler_memory_address(context, function, instruction);
+        x64_mov_r64_memory(function.code, 0, 11, displacement);
         native_store(function, result, 0); return true;
     }
     if native_compiler_span_is(call_span, "write_usize") {
         if d_operand_count(context, instruction) != 3 {
             function.code.ok = false; return true;
         }
-        native_load(function, d_operand_value(context, instruction, 0), 11);
-        native_load(function, d_operand_value(context, instruction, 1), 0);
-        x64_add_r64_r64(function.code, 11, 0);
+        usize displacement = native_compiler_memory_address(context, function, instruction);
         native_load(function, d_operand_value(context, instruction, 2), 0);
-        x64_mov_memory_r64(function.code, 11, 0, 0); return true;
+        x64_mov_memory_r64(function.code, 11, displacement, 0); return true;
     }
     if native_compiler_span_is(call_span, "read_record_field") {
         if d_operand_count(context, instruction) != 3 {
             function.code.ok = false; return true;
         }
-        native_compiler_record_address(context, function, instruction);
-        x64_mov_r64_memory(function.code, 0, 11, 0);
+        usize displacement = native_compiler_record_address(context, function, instruction);
+        x64_mov_r64_memory(function.code, 0, 11, displacement);
         native_store(function, result, 0); return true;
     }
     if native_compiler_span_is(call_span, "write_record_field") {
         if d_operand_count(context, instruction) != 4 {
             function.code.ok = false; return true;
         }
-        native_compiler_record_address(context, function, instruction);
+        usize displacement = native_compiler_record_address(context, function, instruction);
         native_load(function, d_operand_value(context, instruction, 3), 0);
-        x64_mov_memory_r64(function.code, 11, 0, 0); return true;
+        x64_mov_memory_r64(function.code, 11, displacement, 0); return true;
     }
     if native_compiler_span_is(call_span, "byte_at_or_zero") {
         if d_operand_count(context, instruction) != 2 {

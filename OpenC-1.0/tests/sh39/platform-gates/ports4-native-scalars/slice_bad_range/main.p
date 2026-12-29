@@ -1,0 +1,1 @@
+i32 take(usize end) { i32[2] a = {1,2}; i32[] s = a[0..end]; return cast(i32, s.length); } i32 main() { return take(3); }

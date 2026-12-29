@@ -8,8 +8,8 @@ import system.text;
 unsafe void native_text_scalar_slice(ref IrContext context, ref NativeFunction function,
     usize instruction, usize result) {
     usize value = d_operand_value(context, instruction, 0);
-    native_load(function, value, 8);
-    x64_mov_r64_memory(function.code, 9, 4, native_slot(function, value) + 8);
+    native_text_pointer(context, function, value, 8);
+    native_text_length(context, function, value, 9);
     native_load(function, d_operand_value(context, instruction, 1), 0);
     x64_mov_memory_r64(function.code, 4, 360, 0);
     native_load(function, d_operand_value(context, instruction, 2), 11);

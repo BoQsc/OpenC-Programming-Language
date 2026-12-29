@@ -261,29 +261,27 @@ unsafe CExternalLinkSpan c_external_link_span(
     };
     if function_symbol >= context.symbols.length ||
         read_record_field(context.symbol_data, function_symbol, 0) !=
-            resolution_symbol_function() ||
-        read_record_field(context.symbol_data, function_symbol, 1) !=
-            context.source_record {
+            resolution_symbol_function() {
         return result;
     }
-    usize declaration = read_record_field(
-        context.detail_data, function_symbol, 1
-    );
-    if declaration >= context.syntax.length { return result; }
-    usize start = read_record_field(context.syntax_data, declaration, 1);
-    usize length = read_record_field(context.syntax_data, declaration, 2);
-    if !starts_with_ascii(context.source, start, "external") {
+    text source = d_symbol_source(context, function_symbol);
+    usize packed = read_record_field(context.detail_data, function_symbol, 4);
+    usize start = resolution_span_start(packed);
+    usize length = resolution_span_length(packed);
+    usize source_length = text.byte_length(source);
+    if start > source_length || length > source_length - start ||
+        !starts_with_ascii(source, start, "external") {
         return result;
     }
     usize cursor = start;
     usize end = start + length;
-    while cursor < end && byte_at_or_zero(context.source, cursor) != 34 {
+    while cursor < end && byte_at_or_zero(source, cursor) != 34 {
         cursor = cursor + 1;
     }
     if cursor >= end { return result; }
     result.start = cursor + 1;
     cursor = result.start;
-    while cursor < end && byte_at_or_zero(context.source, cursor) != 34 {
+    while cursor < end && byte_at_or_zero(source, cursor) != 34 {
         cursor = cursor + 1;
     }
     if cursor >= end { return result; }

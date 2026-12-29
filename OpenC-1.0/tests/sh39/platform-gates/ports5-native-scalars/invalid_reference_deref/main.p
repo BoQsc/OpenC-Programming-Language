@@ -1,0 +1,1 @@
+unsafe void increment(ref i32 value) { *value = *value + 1; } unsafe i32 main() { i32 x = 10; increment(x); return x - 11; }

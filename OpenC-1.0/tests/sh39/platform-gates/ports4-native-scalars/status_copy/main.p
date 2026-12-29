@@ -1,0 +1,1 @@
+status echo(status s) { return s; } i32 main() { status s = echo(status{ code = 7, message = "" }); status t = s; if t.ok { return 1; } return t.code - 7; }

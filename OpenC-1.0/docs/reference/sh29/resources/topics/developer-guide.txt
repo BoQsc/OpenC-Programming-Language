@@ -3,16 +3,13 @@ Developer guide
 Source: docs/DEVELOPER_GUIDE.md
 
 OpenC developer guide
-
 Start with the full developer reference [[reference]] for language rules,
 library contracts, tooling, Foundations [[foundations]] and
 Engineering practices [[engineering-practices]].
-
 For guided runnable work, continue to the OpenC practical guide [[practical-guide]].
 It covers all eight canonical examples across native programs, script and eval,
 including the two-module UTF-8 report and a bounded Windows UI example. Complete
 source and expected-case blocks come from the canonical examples and manifest.
-
 This page preserves the older developer-guide entry link. The practical guide
 is the maintained tutorial; use the capability map [[capabilities]] for target
 and mode boundaries and the qualification record (../VERIFICATION_STATUS.md)

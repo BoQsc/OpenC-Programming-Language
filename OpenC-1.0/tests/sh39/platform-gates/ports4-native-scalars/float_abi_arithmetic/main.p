@@ -1,0 +1,1 @@
+f64 twice(f64 value) { return value * 2.0; } f32 half(f32 value) { return value / cast(f32, 2.0); } i32 main() { if twice(1.5) != 3.0 { return 1; } if half(cast(f32, 3.0)) != cast(f32, 1.5) { return 2; } return 0; }

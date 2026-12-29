@@ -1,0 +1,41 @@
+{
+  "schema": "openc.windows_x64_substrate.v1",
+  "status": "PASS",
+  "target": "windows-x86_64-hosted",
+  "data_model": {"name": "LLP64", "pointer_bits": 64, "usize_bits": 64, "c_int_bits": 32, "c_long_bits": 32, "c_long_long_bits": 64, "wchar_bits": 16},
+  "calling_convention": {"name": "microsoft_x64", "shadow_space_bytes": 32, "stack_alignment_bytes": 16, "stack_argument_slot_bytes": 8, "integer_arguments": ["rcx", "rdx", "r8", "r9"], "float_arguments": ["xmm0", "xmm1", "xmm2", "xmm3"], "integer_return": "rax", "float_return": "xmm0", "volatile_integer": ["rax", "rcx", "rdx", "r8", "r9", "r10", "r11"], "nonvolatile_integer": ["rbx", "rbp", "rsi", "rdi", "rsp", "r12", "r13", "r14", "r15"], "volatile_vector_range": "xmm0-xmm5", "nonvolatile_vector_range": "xmm6-xmm15"},
+  "classification": {
+    "stack_offset_base": "caller_rsp_before_call",
+    "mixed_arguments": [{"kind":"integer_register","register":"rcx","stack_offset":0,"indirect":false,"duplicate_float_to_integer":false},{"kind":"vector_register","register":"xmm1","stack_offset":8,"indirect":false,"duplicate_float_to_integer":false},{"kind":"integer_register","register":"r8","stack_offset":16,"indirect":true,"duplicate_float_to_integer":false},{"kind":"vector_register","register":"xmm3","stack_offset":24,"indirect":false,"duplicate_float_to_integer":true},{"kind":"stack","register":"none","stack_offset":32,"indirect":false,"duplicate_float_to_integer":false}],
+    "direct_aggregate_return": {"kind": "integer_register", "register": "rax"},
+    "hidden_aggregate_return": {"kind": "hidden_return", "register": "rcx", "shifts_arguments": true},
+    "first_argument_after_hidden_return": {"kind":"integer_register","register":"rdx","stack_offset":8,"indirect":false,"duplicate_float_to_integer":false}
+  },
+  "frames": {"callback": {"fixed_allocation_bytes": 40, "shadow_bytes": 32, "body_alignment": 16, "requires_unwind": true}, "saved_rbx_callback": {"fixed_allocation_bytes": 32, "saved_integer_registers": 1, "body_alignment": 16, "requires_unwind": true}},
+  "layouts": {
+    "structure": {"size": 24, "alignment": 8, "fields": [{"byte_offset":0,"bit_offset":0,"size":1,"alignment":1,"bit_width":0,"ok":true},{"byte_offset":8,"bit_offset":0,"size":8,"alignment":8,"bit_width":0,"ok":true},{"byte_offset":16,"bit_offset":0,"size":4,"alignment":4,"bit_width":0,"ok":true}]},
+    "union": {"size": 8, "alignment": 8, "fields": [{"byte_offset":0,"bit_offset":0,"size":4,"alignment":4,"bit_width":0,"ok":true},{"byte_offset":0,"bit_offset":0,"size":8,"alignment":8,"bit_width":0,"ok":true}]},
+    "explicit": {"size": 8, "fields": [{"byte_offset":0,"bit_offset":0,"size":1,"alignment":1,"bit_width":0,"ok":true},{"byte_offset":4,"bit_offset":0,"size":4,"alignment":4,"bit_width":0,"ok":true}]},
+    "bitfields": {"size": 4, "fields": [{"byte_offset":0,"bit_offset":0,"size":4,"alignment":4,"bit_width":3,"ok":true},{"byte_offset":0,"bit_offset":3,"size":4,"alignment":4,"bit_width":5,"ok":true},{"byte_offset":0,"bit_offset":8,"size":4,"alignment":4,"bit_width":10,"ok":true}]}
+  },
+  "machine_code": {
+    "integer_six": {"bytes": "4889c84801d04c01c04c01c848034424284803442430c3", "length": 23, "relocations": 0, "ok": true},
+    "float_four": {"bytes": "f20f58c1f20f58c2f20f58c3c3", "length": 13, "relocations": 0, "ok": true},
+    "aggregate_pair": {"bytes": "4889c84831d0c3", "length": 7, "relocations": 0, "ok": true},
+    "indirect_aggregate": {"bytes": "488b01c3", "length": 4, "relocations": 0, "ok": true},
+    "hidden_aggregate_return": {"bytes": "4889114889c8c3", "length": 7, "relocations": 0, "ok": true},
+    "callback_call": {"bytes": "4883ec284889c84889d1ffd04883c428c3", "length": 17, "relocations": 0, "ok": true},
+    "stack_alignment": {"bytes": "4889e04883e00fc3", "length": 8, "relocations": 0, "ok": true},
+    "nonvolatile_inner": {"bytes": "534889cb4889d84883c0015bc3", "length": 13, "relocations": 0, "ok": true},
+    "nonvolatile_outer": {"bytes": "534883ec204889c848bb88776655443322114889d1ffd04889d84883c4205bc3", "length": 32, "relocations": 0, "ok": true},
+    "variadic_float_duplicate": {"bytes": "66480f7ec84839d00f94c00fb6c0c3", "length": 15, "relocations": 0, "ok": true},
+    "nonvolatile_vector_inner": {"bytes": "4883ec28f30f7f74241066480f6ef166480f7ef0f30f6f7424104883c428c3", "length": 31, "relocations": 0, "ok": true},
+    "nonvolatile_vector_outer": {"bytes": "4883ec28f30f7f7424104889c84889d148ba78695a4b3c2d1e0f66480f6ef2ffd066480f7ef0f30f6f7424104883c428c3", "length": 49, "relocations": 0, "ok": true}
+  },
+  "relocations": {
+    "relative32": {"symbol": 7, "offset": 1, "width": 4, "addend": -4, "unresolved_bytes": "e800000000c3", "resolved_target_offset": 16, "resolved_bytes": "e80b000000c3", "backward_resolved_bytes": "e8fbffffffc3"},
+    "absolute64": {"symbol": 11, "offset": 2, "width": 8, "addend": 0, "unresolved_bytes": "48b80000000000000000c3", "resolved_value": "0x1122334455667788", "resolved_bytes": "48b88877665544332211c3"}
+  },
+  "unwind": {"version": 1, "runtime_function_bytes": "000000001100000020000000", "callback_xdata": "0104010004420000", "inner_xdata": "0101010001300000", "outer_xdata": "0105020005320130", "vector_xdata": "010a03000a68010004420000", "runtime_functions_sorted": true},
+  "dependencies": {"c_headers_required_by_substrate": false, "external_assembler_required": false, "external_linker_required": false, "tinycc_exit_milestone": "SH-19"}
+}

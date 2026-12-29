@@ -1,0 +1,78 @@
+name: OpenC paired revision performance
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline_ref:
+        description: Earlier OpenC commit to compare on the same Windows runner
+        required: true
+        default: ab7dde464e43b4749beafa5e3cc40603dbea6f81
+        type: string
+      pairs:
+        description: Alternating baseline/candidate pairs
+        required: true
+        default: '11'
+        type: string
+      workload:
+        description: Shared SH-27 workload to compare
+        required: true
+        default: large_functions
+        type: choice
+        options:
+          - large_functions
+          - control_flow
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Paired self-hosted OpenC revisions
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool benchmark-revision-ci "{0}"'
+    steps:
+      - name: Check out current and baseline history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Obtain explicitly registered embedded OpenC controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /.github/bootstrap/SH39_ADMISSION.json
+
+      - name: Rebuild both revisions and compare on one runner
+        run: |
+          {
+            "schema": "openc.sh39.paired_revision_request.v1",
+            "root": ".",
+            "seed": ".github/bootstrap/openc-stage0.exe",
+            "baseline_ref": ${{ toJSON(inputs.baseline_ref) }},
+            "pairs": ${{ toJSON(inputs.pairs) }},
+            "workload": ${{ toJSON(inputs.workload) }},
+            "output": "artifacts/sh27-paired-revision.json",
+            "allow_binary_difference": true,
+            "require_gain": true
+          }
+
+      - name: Retain paired raw evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: OpenC-SH27-paired-revisions-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 90
+          path: |
+            artifacts/sh27-paired-revision.json
+            artifacts/sh27-paired-revision-runs-*/**

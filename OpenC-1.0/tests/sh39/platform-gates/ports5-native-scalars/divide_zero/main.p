@@ -1,0 +1,1 @@
+i32 divide(i32 x) { return 5 / x; } i32 main() { return divide(0); }

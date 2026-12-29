@@ -1,0 +1,78 @@
+{
+  "schema": "openc.sh39.platform_observation_snapshot.v1",
+  "qualification_certificate": false,
+  "full_matrix": false,
+  "compiler": "build-output/z28/sh39/initial/metadata-isolation/live-relative.exe",
+  "compiler_sha256": "1d6ee1776c058dbb29773a37d8c1f797dd04b3b861224af81b8ac4d463324adf",
+  "compiler_bytes": 14252544,
+  "production_units_unchanged_since_complete_pass": true,
+  "test_runner_sha256": "240fd4958c9ae5c065f9e718af70fd46e2c5fe79d4b20c281d08141e3e622eee",
+  "test_runner_bytes": 543744,
+  "gates": [
+    {
+      "gate": "abi-x64",
+      "status": "PASS",
+      "passed": 28,
+      "total": 28,
+      "report": "tests/sh39/platform-gates/observed-01-abi-x64/report.json",
+      "report_sha256": "08a4f3e409f84627d30c498e7e29988231125defb300e70f340115a91b002101",
+      "guarded": true,
+      "guard_complete": true,
+      "exit": 0,
+      "peak_job_private_bytes": 58593280,
+      "peak_working_set_bytes": 20365312
+    },
+    {
+      "gate": "pe-runtime",
+      "status": "PASS",
+      "passed": 37,
+      "total": 37,
+      "report": "tests/sh39/platform-gates/observed-01-pe-runtime/report.json",
+      "report_sha256": "2f931168eb20566b4d020fd9f945af5e6111c3957a9a2e677ee41fff939f9e30",
+      "guarded": true,
+      "guard_complete": true,
+      "exit": 0,
+      "peak_job_private_bytes": 58605568,
+      "peak_working_set_bytes": 20348928
+    },
+    {
+      "gate": "winmd",
+      "status": "PASS",
+      "passed": 29,
+      "total": 29,
+      "report": "tests/sh39/platform-gates/observed-01-winmd/report.json",
+      "report_sha256": "068a300dd3acc97c080578ee6f52ae020648e9edc689dac9edca0296ec8506c0",
+      "guarded": true,
+      "guard_complete": true,
+      "exit": 0,
+      "peak_job_private_bytes": 80461824,
+      "peak_working_set_bytes": 20172800
+    },
+    {
+      "gate": "windows-modules",
+      "status": "PASS",
+      "passed": 32,
+      "total": 32,
+      "report": "tests/sh39/platform-gates/observed-01-windows-modules/report.json",
+      "report_sha256": "d89b01ab28027e3f446190e2406233cc33b4f6bd0e958460b9c000f9437d92df",
+      "guarded": true,
+      "guard_complete": true,
+      "exit": 0,
+      "peak_job_private_bytes": 77029376,
+      "peak_working_set_bytes": 20918272
+    },
+    {
+      "gate": "native-scalars",
+      "status": "PASS",
+      "passed": 68,
+      "total": 68,
+      "report": "tests/sh39/platform-gates/observed-01-native-scalars/report.json",
+      "report_sha256": "72e6ea2f44a7e7f7b5d718c9d140079feecbf9b2426ee6b3636359392e21d96e",
+      "guarded": true,
+      "guard_complete": true,
+      "exit": 0,
+      "peak_job_private_bytes": 149577728,
+      "peak_working_set_bytes": 20664320
+    }
+  ]
+}

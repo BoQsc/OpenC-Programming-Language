@@ -21,6 +21,10 @@ struct CoffLinkName {
     bool ok;
 }
 
+bool coff_link_helper_extent(usize start, usize end, usize code_size, usize unwind, usize unwind_size) {
+    return start == 32 && end > 39 && end <= code_size && end - 32 <= sh28_console_code_limit() && unwind == 0 && unwind_size >= 8;
+}
+
 struct CoffLinkValue {
     usize value;
     bool ok;
@@ -200,8 +204,7 @@ unsafe CoffLinkObject coff_link_parse(ref DBuffer object) {
     usize helper_start = pe_coff_read_u32(object.data, object.length, result.unwind_index.raw, valid);
     usize helper_end = pe_coff_read_u32(object.data, object.length, result.unwind_index.raw + 4, valid);
     usize helper_unwind = pe_coff_read_u32(object.data, object.length, result.unwind_index.raw + 8, valid);
-    if !valid || helper_start != 32 || helper_end <= 39 || helper_end > result.code.size ||
-        helper_end - 32 > 4096 || helper_unwind != 0 || result.unwind_data.size < 8 { return result; }
+    if !valid || !coff_link_helper_extent(helper_start, helper_end, result.code.size, helper_unwind, result.unwind_data.size) { return result; }
     if pe_coff_read_u32(object.data, object.length, result.code.raw + 32, valid) != 149717320 ||
         pe_coff_read_u32(object.data, object.length, result.code.raw + 35, valid) != 1032 ||
         !valid { return result; }
@@ -584,9 +587,9 @@ unsafe bool coff_link_validate_symbols(
                     expected = "$openc_console_write";
                     expected_value = 32;
                 }
-                if !coff_link_bytes_text(
-                    name, row_symbol.name.length, expected
-                ) || row_symbol.section != 1 ||
+                bool expected_name = coff_link_bytes_text(name, row_symbol.name.length, expected);
+                if index == 5 { expected_name = expected_name || coff_link_bytes_text(name, row_symbol.name.length, "$openc_checked_fault_v2"); }
+                if !expected_name || row_symbol.section != 1 ||
                     row_symbol.value != expected_value ||
                     row_symbol.storage_class != 3 { return false; }
             } else if index < 7 + functions {

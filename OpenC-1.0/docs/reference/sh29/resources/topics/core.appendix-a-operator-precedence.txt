@@ -3,12 +3,9 @@ Appendix A. Operator precedence
 Source: standard/core/OpenC_Core_Current.md#appendix-a-operator-precedence
 
 Appendix A. Operator precedence
-
 [anchor:OPENC-EXPR-PRECEDENCE-001]
-### OPENC-EXPR-PRECEDENCE-001 — Precedence and associativity are fixed by this table
-
+OPENC-EXPR-PRECEDENCE-001 — Precedence and associativity are fixed by this table
 Implementations, formatters, validators, and tutorials shall use the following table, which is normative and mechanically checked against the expression EBNF. Parentheses override the table.
-
 | Rank (highest first) | Forms | Associativity / grouping |
 |---:|---|---|
 | 1 | postfix call (), member ., index [], range [..] | left-to-right |

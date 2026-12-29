@@ -1,0 +1,1 @@
+i32 main() { i32 x = -1; u64 y = cast(u64, x); return cast(i32, y); }

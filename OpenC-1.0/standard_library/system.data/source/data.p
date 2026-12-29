@@ -96,7 +96,7 @@ export status builder(usize byte_limit, out TextBuilder result) {
     memory.Bytes buffer;
     status allocated = memory.allocate(byte_limit, out buffer);
     if !allocated.ok { return allocated; }
-    result = TextBuilder{buffer = buffer, used = 0};
+    result = TextBuilder{own buffer = buffer, used = 0};
     return status{code = 0};
 }
 
@@ -122,7 +122,7 @@ export status text_list(usize item_limit, usize byte_limit, out TextList result)
     memory.Bytes buffer;
     status allocated = memory.allocate(item_limit * 16 + byte_limit, out buffer);
     if !allocated.ok { return allocated; }
-    result = TextList{buffer = buffer, count = 0, used = 0, item_limit = item_limit, byte_limit = byte_limit};
+    result = TextList{own buffer = buffer, count = 0, used = 0, item_limit = item_limit, byte_limit = byte_limit};
     return status{code = 0};
 }
 
@@ -517,7 +517,7 @@ status parse_storage(ref const memory.Bytes source, usize byte_limit, usize node
     memory.Bytes buffer;
     status allocated = memory.allocate(byte_limit + node_limit * 72, out buffer);
     if !allocated.ok { return allocated; }
-    JsonDocument document = JsonDocument{buffer = buffer, value_limit = byte_limit, used = 0, count = 0, node_limit = node_limit, depth_limit = depth_limit, revision = 1};
+    JsonDocument document = JsonDocument{own buffer = buffer, value_limit = byte_limit, used = 0, count = 0, node_limit = node_limit, depth_limit = depth_limit, revision = 1};
     status parsed = parse_complete(document, source);
     if !parsed.ok { json_destroy(document); return parsed; }
     result = document;

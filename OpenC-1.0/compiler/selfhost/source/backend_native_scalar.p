@@ -5,20 +5,35 @@ import system.text;
 struct NativeFunction {
     X64Code code;
     DBuffer constants;
+    ptr byte literal_pool;
     usize first_value;
     usize frame_size;
+    bool based_frame;
+    usize saved_base_offset;
     bool indirect_return;
     ptr byte value_types;
     ptr byte value_uses;
     ptr byte value_origins;
     ptr byte address_values;
     ptr byte value_slots;
+    ptr byte constant_values;
+    ptr byte constant_flags;
     ptr byte blocks;
     ptr byte branch_patches;
     ptr byte short_patches;
     usize branch_count;
     usize scope_count;
     bool script_trace;
+    usize forwarded_end;
+    usize forwarded_slot;
+    usize forwarded_register;
+    usize pending_store_end;
+    usize pending_store_slot;
+    usize pending_store_register;
+    bool shared_cleanup;
+    bool shared_return;
+    usize cleanup_result_offset;
+    usize cleanup_mode_offset;
 }
 
 struct NativeCompilerConstant {

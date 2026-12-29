@@ -1,0 +1,1 @@
+unsafe i32 main() { i32 x = 9; ptr i32 p = &x; *p = -7; return *p + 7; }

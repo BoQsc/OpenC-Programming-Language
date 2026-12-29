@@ -145,7 +145,7 @@ unsafe i32 observe_semantic_ir_mode(text project_path,bool native_updates) {
                 project_has_pointer_symbol,
                 project_has_unsafe_function,
                 null,
-                error_data, errors, validation_timings
+                error_data, errors, validation_timings, 0
             );
             source_index = source_index + 1;
         }
@@ -171,8 +171,7 @@ unsafe i32 observe_semantic_ir_mode(text project_path,bool native_updates) {
         validation_source_ms, validation_timings
     );
     if errors.length + acceptance_errors != 0 {
-        io.print("SEMANTIC_ERROR ");
-        io.println(errors.length + acceptance_errors);
+        if acceptance_private_records() { io.print("SEMANTIC_ERROR "); io.println(errors.length + acceptance_errors); }
         return 1;
     }
 

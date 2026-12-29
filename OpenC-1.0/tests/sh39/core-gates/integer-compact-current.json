@@ -1,0 +1,176 @@
+{
+  "schema": "openc.sh39.integer_compact_inventory.v1",
+  "allow_selection": false,
+  "case_count": 28,
+  "cleanup_contract": "SH28 native scope cleanup",
+  "rows": [
+    {
+      "name": "all_integer_widths",
+      "source": "i8 update_i8(i8 value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\nu8 update_u8(u8 value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\ni16 update_i16(i16 value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\nu16 update_u16(u16 value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\ni32 update_i32(i32 value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\nu32 update_u32(u32 value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\ni64 update_i64(i64 value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\nu64 update_u64(u64 value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\nisize update_isize(isize value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\nusize update_usize(usize value) {\n        value = value + 0;\n        value = value + 1;\n        value = value - 1;\n        value = value + 127;\n        value = value - 127;\n        value = value * 1 + 1;\n        value = value * 1 - 1;\n        return value;\n    }\ni32 main() {\n    if update_i8(0) != 0 { return 1; }\n    if update_u8(0) != 0 { return 1; }\n    if update_i16(0) != 0 { return 1; }\n    if update_u16(0) != 0 { return 1; }\n    if update_i32(0) != 0 { return 1; }\n    if update_u32(0) != 0 { return 1; }\n    if update_i64(0) != 0 { return 1; }\n    if update_u64(0) != 0 { return 1; }\n    if update_isize(0) != 0 { return 1; }\n    if update_usize(0) != 0 { return 1; }\n    return 0;\n}\n",
+      "expected": 0,
+      "compact": true
+    },
+    {
+      "name": "assignment_results",
+      "source": "i64 nested(i64 value) { return value = value + 1; }\n    i64 chained(i64 value) { value = value = value + 1; return value; }\n    i32 main() {\n        if nested(3) != 4 { return 1; }\n        if chained(4) != 5 { return 2; }\n        return 0;\n    }\n    ",
+      "expected": 0,
+      "compact": true
+    },
+    {
+      "name": "reference_fallback",
+      "source": "void bump(ref i64 value) { value = 1; }\n    i32 main() { i64 value = 0; bump(value); if value != 1 { return 1; } return 0; }\n    ",
+      "expected": 0,
+      "compact": false
+    },
+    {
+      "name": "wide_immediate_fallback",
+      "source": "i64 bump(i64 value) { value = value + 128; value = value - 128; return value; }\n    i32 main() { if bump(0) != 0 { return 1; } return 0; }\n    ",
+      "expected": 0,
+      "compact": false
+    },
+    {
+      "name": "different_local_fallback",
+      "source": "i64 bump(i64 input) { i64 value = 0; value = input + 1; return value; }\n    i32 main() { if bump(2) != 3 { return 1; } return 0; }\n    ",
+      "expected": 0,
+      "compact": false
+    },
+    {
+      "name": "escaped_local",
+      "source": "void bump(ref i64 value) { value = 1; }\n    i32 main() { i64 value = 0; bump(value); value = value + 1; if value != 2 { return 1; } return 0; }\n    ",
+      "expected": 0,
+      "compact": true
+    },
+    {
+      "name": "loop_updates",
+      "source": "i32 main() { i64 value = 0; usize index = 0;\n        while index < 20 { value = value + 1; index = index + 1; }\n        if value != 20 { return 1; } return 0;\n    }\n    ",
+      "expected": 0,
+      "compact": true
+    },
+    {
+      "name": "scope_cleanup_compact_update",
+      "source": "import system.memory;\n    unsafe i32 main() { ptr byte allocation = memory.alloc(1); scope memory.free(allocation);\n        usize value = 0; value = value + 2; return 0;\n    }\n    ",
+      "expected": 0,
+      "compact": true
+    },
+    {
+      "name": "i8_overflow",
+      "source": "i32 main() { i8 value = 127; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "i8_underflow",
+      "source": "i32 main() { i8 value = -128; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "u8_overflow",
+      "source": "i32 main() { u8 value = 255; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "u8_underflow",
+      "source": "i32 main() { u8 value = 0; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "i16_overflow",
+      "source": "i32 main() { i16 value = 32767; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "i16_underflow",
+      "source": "i32 main() { i16 value = -32768; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "u16_overflow",
+      "source": "i32 main() { u16 value = 65535; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "u16_underflow",
+      "source": "i32 main() { u16 value = 0; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "i32_overflow",
+      "source": "i32 main() { i32 value = 2147483647; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "i32_underflow",
+      "source": "i32 main() { i32 value = -2147483648; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "u32_overflow",
+      "source": "i32 main() { u32 value = 4294967295; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "u32_underflow",
+      "source": "i32 main() { u32 value = 0; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "i64_overflow",
+      "source": "i32 main() { i64 value = 9223372036854775807; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "i64_underflow",
+      "source": "i32 main() { i64 value = -9223372036854775808; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "u64_overflow",
+      "source": "i32 main() { u64 value = 18446744073709551615; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "u64_underflow",
+      "source": "i32 main() { u64 value = 0; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "isize_overflow",
+      "source": "i32 main() { isize value = 9223372036854775807; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "isize_underflow",
+      "source": "i32 main() { isize value = -9223372036854775808; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "usize_overflow",
+      "source": "i32 main() { usize value = 18446744073709551615; value = value + 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    },
+    {
+      "name": "usize_underflow",
+      "source": "i32 main() { usize value = 0; value = value - 1; return 0; }\n",
+      "expected": 70,
+      "compact": true
+    }
+  ]
+}

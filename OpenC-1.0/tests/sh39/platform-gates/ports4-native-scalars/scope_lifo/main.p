@@ -1,0 +1,1 @@
+import system.io; void show(text s) { io.print(s); } i32 main() { scope show("outer"); scope show("middle"); scope show("inner"); return 0; }

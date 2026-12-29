@@ -1,0 +1,1 @@
+struct Inner { u8 a; i32 b; } struct Outer { u8 before; Inner inner; u8 after; } i32 main() { Outer x = Outer{ before = 1, inner = Inner{ a = 2, b = 3 }, after = 4 }; x.inner = Inner{ a = 255, b = -7 }; if x.before != 1 || x.after != 4 || x.inner.a != 255 { return 1; } return x.inner.b + 7; }

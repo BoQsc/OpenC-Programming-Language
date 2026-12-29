@@ -1,0 +1,206 @@
+{
+  "schema": "openc.sh39.deferred_research.v1",
+  "authorization": "Owner chose: defer dormant research; require current tooling and all 87 product gates.",
+  "severity": "warning",
+  "deferred_is_not_pass": true,
+  "required_product_gates": 87,
+  "required_bootstrap_generations": 20,
+  "historical_certificates_unchanged": true,
+  "scope": "Dormant multi-revision, patched cache portfolio, sampler and C/D comparison research; not current tooling, compiler correctness or administrator audit.",
+  "workflows": [
+    {
+      "original_path": "@repository/.github/workflows/openc-cache-portfolio.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-cache-portfolio.yml",
+      "sha256": "373b291e01e47429077fd9d80ef66124060b967341631f9a081f0d9f216688a8"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-native-parallel.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-native-parallel.yml",
+      "sha256": "4a094150918d8ee7e9463c5fd3ee0dfa77ded9e66105170fe423dd9a1760f179"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-performance-batch.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-performance-batch.yml",
+      "sha256": "85fd48da81c7e7f931a940c5839cd4996f5900fbcbca5de24d6747648c1ae93b"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-performance-paired.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-performance-paired.yml",
+      "sha256": "b4278701b7b417ec1162ff99938419676888ce11ef3fcde39a01484909145265"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-performance-sampler-paired.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-performance-sampler-paired.yml",
+      "sha256": "016573d496e8321c5c127a8406889f2e0cf38eb597981c9aad009f341686d5bc"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-performance.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-performance.yml",
+      "sha256": "1419093e74579d5683dd85d5f7b449102cf74d7324453d880f66f61018a40679"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-representative-medium.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-representative-medium.yml",
+      "sha256": "90efe6c310c45654880b230e3559537bdbda61c0795a2257a24f46618dcd17a7"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-source-coff-identity-pairs.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-source-coff-identity-pairs.yml",
+      "sha256": "7ab4004912420a7facc382bf277c6967544f755020e91a5f939531bff03c934d"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "@repository/.github/scripts/sh27_cache_portfolio.py",
+      "sha256": "fdbcb7a2707a6ae62cba1894b677f23b423d900b1ed74fbb309e816e2c9a2e84"
+    },
+    {
+      "path": "compiler/selfhost/analyze_sh27_candidate_matrix.py",
+      "sha256": "0c0fd226d96ecb8bdc11fce146964445cb34f9709503db8926808e68bee83607"
+    },
+    {
+      "path": "compiler/selfhost/analyze_sh27_function_schedule.py",
+      "sha256": "16f9eb9ad60f5aac14cbe7577c926b8ac7fe068aefb1e3c5c9601ac6e69ead81"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_module_object_cache.py",
+      "sha256": "7130745160011f30ab97ba41f74279f52a969c0e89d219699fc94ec4a76529ee"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_native_object_cache.py",
+      "sha256": "4361f32d6117f3f571ddeeab271ba58cf1cf80ed3a33dc58401cc70604b6a3be"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh14_extended.py",
+      "sha256": "6c48803eab546a2bdf8283a86bf7fed5a7d0f84cbfc26a0f0e627a82e85a7ce6"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh20_references.py",
+      "sha256": "c6095ddb1dfa19624340e8f9d2fb4aa6ca9ce1d41c7b0eaac6a8a1b49d387613"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh20_stability.py",
+      "sha256": "10b913fbe5a6db7da803ea24090c2927e3adf92de6075c5abd1ce5f5168e150e"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_batch_ci.py",
+      "sha256": "0e90d4402cd480ad73aeebd472cf599726688791dc145aeaf39b9f6112f5abe1"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_candidate_matrix.py",
+      "sha256": "b77e92dbbab2ec38db7d9fcf0464ebb33fb67ae686bca3863b03111548684760"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_cold_object_policy.py",
+      "sha256": "3e7a4844c78191637f8a3f20ec3b2284a950a98b0743218fc9fbbefe6e9aa84e"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_existing_compilers.py",
+      "sha256": "0722e7365d78d53ec148198a73799302f3c1489de2aa06fd06c1016dd2c89ad6"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_paired_revision.py",
+      "sha256": "6faff0bc68101ef719bdcf60ca5edad7eb8b8eb4ab047c401da411b0b7e09d97"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_production.py",
+      "sha256": "253303caea3ee1099b74647a905596cba4a5458d433c5330660bbaaa1da85dcd"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_representative.py",
+      "sha256": "f671964d73a03990fa0ba25c52f6d9b9167aae4b6fa1a01597aabed19e50b314"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_saved_link.py",
+      "sha256": "d74f4e8d445418aa80ccb389e5a3e2f8ce8b7cb063c3f4303e1e004252814a05"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_saved_link_ci.py",
+      "sha256": "645a5a40261a95d85471454d71581b65c10cbe3e02dbd0e90fa6fe827efdd14c"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_selective_semantic_cache.py",
+      "sha256": "223c527b48f204dd3062346f4ea226c21c90ee1821a016cb42ccc7ef2fec4cf5"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_storage_location.py",
+      "sha256": "b663300ee54e3e5dfddbd79aba6888b1c81dc5df15337f596e2e27d947af38e8"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_source_partition_identity.py",
+      "sha256": "ac9390736d8e0b4d951f646e3fa2cbdbe9bb0e82a862e1910166a2b120d2532f"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_source_partition_identity_ci.py",
+      "sha256": "af9f404924eb94342e7c60cae61b78944bdea6dd79f3c06a5a7cbca7829dbc83"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_throughput_suite.py",
+      "sha256": "32b8114862f6deb4a3bc16ea623b35d803c0adf9d1c527b4a87dd0fd439479d5"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_windows_rebuild.py",
+      "sha256": "78536a148cc401fb498104e9aa5b85846a01b7e5e319743d999acc28a32af9a8"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_windows_validate.py",
+      "sha256": "b2754a94aa5ba4e91acde42b6e09553d5ef21aa8b4aec210303690c2edea97f4"
+    },
+    {
+      "path": "compiler/selfhost/diagnose_sh27_job_overhead.py",
+      "sha256": "63acc4b38c4bcf67ad345a9127fa4fd28135fb3989b89caa022135502732ef98"
+    },
+    {
+      "path": "compiler/selfhost/measure_sh27_scratch_heap.py",
+      "sha256": "5a08e37d1ac7d4e260f8c7464cd548e0cded0234c91ce6ddba0428c0273fddf3"
+    },
+    {
+      "path": "compiler/selfhost/prepare_sh27_flow_baseline.py",
+      "sha256": "5b6d19cbed93872465a9c06acf0d14db11b76be64834e2d554aa5e8c804c8655"
+    },
+    {
+      "path": "compiler/selfhost/profile_sh27_owned_threads.py",
+      "sha256": "0aebb8a47741ef590f05a9381823189f9483534d66a148ad2092cdaffc6f23a7"
+    },
+    {
+      "path": "compiler/selfhost/representative_ci_pins.py",
+      "sha256": "4c3e0a70731952f50f1ee37fd34c4f82e07ddc154f976627414bb15544ffcf75"
+    },
+    {
+      "path": "compiler/selfhost/test_benchmark_sh27_batch_ci.py",
+      "sha256": "c1457d4d21b62b0a79f151231f2429a897e1de761dd8897cac1f2e2589b821f8"
+    },
+    {
+      "path": "compiler/selfhost/test_benchmark_sh27_candidate_matrix.py",
+      "sha256": "90a0f7184711073535e21607471e18f007b8f4942497f3d8a0cd5433b4cac164"
+    },
+    {
+      "path": "compiler/selfhost/test_benchmark_sh27_native_cache.py",
+      "sha256": "98d9b18499d81c9baca74dd5023bace8dcd1dacfea12eeb1c35c4b5e1d6f68b4"
+    },
+    {
+      "path": "compiler/selfhost/test_benchmark_sh27_representative.py",
+      "sha256": "d3bab12c6650aa437d061921d5a306651810aa2d156636504fd04ab7bd133287"
+    },
+    {
+      "path": "compiler/selfhost/test_profile_sh27_owned_threads.py",
+      "sha256": "44e64dcec0b28d42634bc83de47778972c96023f273605ddd4a55622e17ff323"
+    },
+    {
+      "path": "compiler/selfhost/test_representative_ci_pins.py",
+      "sha256": "ffa1524730c1337624d7ae6a4656154ed113f6573faf825ac9c65c34f80c5b34"
+    },
+    {
+      "path": "tests/python/test_sh14_extended.py",
+      "sha256": "fb7b6cc27ecd7b41c5f8ef3cd27a8fdb9382b3397004c7d52d2572998b1ff58e"
+    },
+    {
+      "path": "tests/python/test_sh27_production.py",
+      "sha256": "919acddf2220b53617cd891685024614c3fea57a8174fa766563cc8b98643ea2"
+    },
+    {
+      "path": "tests/python/test_throughput_suite.py",
+      "sha256": "dae3e8b501a3963baf17a34990526de2ea6ade9a60a5a4d606f0078d5c1ad686"
+    }
+  ]
+}

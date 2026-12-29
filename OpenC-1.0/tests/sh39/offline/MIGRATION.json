@@ -1,0 +1,24 @@
+{
+  "schema": "openc.sh39.native_offline_port.v1",
+  "state": "AUTHORED_NOT_QUALIFIED",
+  "authorities": [
+    "compiler/selfhost/sh28_offline_rule.ps1",
+    "compiler/selfhost/test_sh28_offline.py"
+  ],
+  "implementation_prefix": "compiler/selfhost/source/sh39_offline_",
+  "data": "tests/sh39/offline/cases.author.json",
+  "sha256": "537ba6cbe931bd6df0b05dbb1bb5c5f8b2eedce2a3fc70cde08c0dbedb867d0e",
+  "fixture_vectors": 48,
+  "legacy_test_families": 22,
+  "backend": "Real MI client instances with explicit fault-only provider adapters; never accepted as real isolation qualification",
+  "platform_dependencies": [
+    "Windows MI/NetSecurity provider",
+    "MpsSvc",
+    "Windows SCM",
+    "FwPolicy2 COM"
+  ],
+  "foreign_runtime_required": false,
+  "positive_real_policy_qualification": false,
+  "local_negative_observation": "Provider access denied before mutation/workload; no administrator bypass attempted",
+  "historical_certificates_modified": false
+}

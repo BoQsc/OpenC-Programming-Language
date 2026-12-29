@@ -1,0 +1,1 @@
+enum Choice { a, b } i32 choose(Choice c) { switch c { case Choice.a { return 1; } case Choice.b { return 2; } } } i32 main() { return choose(Choice.b) - 2; }

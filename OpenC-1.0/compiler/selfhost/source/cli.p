@@ -72,13 +72,14 @@ unsafe void cli_json_text(ref DBuffer output, text value) {
 }
 
 text cli_version() {
-    return "1.4.0-dev.SH38";
+    return "1.5.0-dev.SH39";
 }
 
 void cli_print_help() {
     io.println("OpenC compiler and workbench");
     io.println("");
     io.println("usage:");
+    io.println("  openc tool                            embedded automation tools");
     io.println("  openc                                Explorer: editor; terminal/redirected: help");
     io.println("  openc edit [--gui|--tui] [--new-window] [FILE.p]");
     io.println("  openc tui [FILE.p]                    terminal editor");

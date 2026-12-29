@@ -1,0 +1,1 @@
+struct A { u8 x; } struct B { u16 x; } struct C { i32 x; } A fa(A a) { return a; } B fb(B b) { return b; } C fc(C c) { return c; } i32 main() { A a = fa(A{ x = 255 }); B b = fb(B{ x = 65535 }); C c = fc(C{ x = -7 }); if a.x != 255 || b.x != 65535 { return 1; } return c.x + 7; }

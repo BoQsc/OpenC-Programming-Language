@@ -40,17 +40,17 @@ unsafe bool sh28_compile_source(ref Sh28Session session) {
     }
     PackedBuffer tokens = parsed.tokens;
     PackedBuffer syntax = parsed.syntax;
-    ptr byte token_data = parsed.token_data;
-    ptr byte syntax_data = parsed.syntax_data;
+    ptr byte token_data = null;
+    ptr byte syntax_data = null;
     if syntax.length > 16384 {
-        memory.free(token_data); memory.free(syntax_data); memory.free(module_data); memory.free(source_data);
+        resolution_release_parsed_source(parsed); memory.free(module_data); memory.free(source_data);
         sh28_error(session, "error[SH28-LIMIT]: session exceeds 16384 AST nodes"); return false;
     }
-    memory.free(token_data); memory.free(syntax_data);
-    token_data = null; syntax_data = null;
     IrContext base = backend_base_context("sh28.session", "", module_data, modules, source_data,
         type_data, types, symbol_data, detail_data, symbols, 1);
-    if !sh28_eval_modules_prepare(session, base) {
+    bool prepared = sh28_eval_modules_prepare_parsed(session, base, parsed);
+    resolution_release_parsed_source(parsed);
+    if !prepared {
         memory.free(token_data); memory.free(syntax_data);
         memory.free(base.module_data); memory.free(base.source_data); memory.free(base.type_data);
         memory.free(base.symbol_data); memory.free(base.detail_data); return false;
@@ -141,9 +141,11 @@ unsafe bool sh28_compile_source(ref Sh28Session session) {
     PackedBuffer flow_errors = PackedBuffer{ length = 0, capacity = capacity };
     ptr byte flow_data = memory.alloc(capacity * record_stride());
     if flow_data == null { sh28_error(session, "error[SH28-MEMORY]: flow arena allocation failed"); return false; }
+    ptr byte parsed_cache = null;
+    if session.modules_state != null { parsed_cache = (*reinterpret(ptr Sh28EvalModules, session.modules_state)).parsed; }
     flow_validate_source(base.project_source, "", module_data, modules, source_data, module_index, 0,
-        type_data, symbol_data, detail_data, context.symbols, true, true, null,
-        flow_data, flow_errors, timings);
+        type_data, symbol_data, detail_data, context.symbols, true, true, parsed_cache,
+        flow_data, flow_errors, timings, context.tooling_entry_symbol);
     errors = errors + flow_errors.length;
     usize first_flow_rule = 0;
     if flow_errors.length != 0 { first_flow_rule = read_record_field(flow_data, 0, 3); }

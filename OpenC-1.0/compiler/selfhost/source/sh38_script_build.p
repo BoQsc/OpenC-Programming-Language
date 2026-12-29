@@ -147,6 +147,37 @@ unsafe bool sh38_native_unresolved_target(ref IrContext context, usize target) {
     return message.ok;
 }
 
+text sh38_flow_rule_message(usize rule) {
+    if rule == flow_rule_safe_init() { return "value may be uninitialized on this path; initialize it before reading"; }
+    if rule == flow_rule_status_duplicate() { return "status field is initialized more than once"; }
+    if rule == flow_rule_status_code() { return "status code must be a valid integer value"; }
+    if rule == flow_rule_out_status() { return "check the returned status before reading an out value"; }
+    if rule == flow_rule_out_carrier() { return "out values must be carried by the returned status"; }
+    if rule == flow_rule_out_function_status() { return "a function with out parameters must return status"; }
+    if rule == flow_rule_out_return() { return "initialize every out parameter exactly once on a successful return path, or forward matching out parameters directly"; }
+    if rule == flow_rule_own_exit() { return "owned value is still live at function exit; transfer or destroy it"; }
+    if rule == flow_rule_own_overwrite() { return "cannot overwrite a live owned value"; }
+    if rule == flow_rule_resource_duplicate_owner() { return "resource already has an owner"; }
+    if rule == flow_rule_scope_owner_state() { return "scope cleanup requires a live owned value"; }
+    if rule == flow_rule_own_cleanup_reserved() { return "owned value is reserved for scope cleanup"; }
+    if rule == flow_rule_own_double_discharge() { return "owned value is transferred or destroyed more than once"; }
+    if rule == flow_rule_own_use_destroy() || rule == flow_rule_lifetime_use_destroy() { return "value is used after destruction"; }
+    if rule == flow_rule_own_use_move() { return "value is used after ownership transfer"; }
+    if rule == flow_rule_borrow_move() { return "cannot transfer ownership while a borrow is live"; }
+    if rule == flow_rule_borrow_conflict() { return "borrow conflicts with another live access"; }
+    if rule == flow_rule_scope_action() { return "scope cleanup requires a supported direct call"; }
+    if rule == flow_rule_scope_nofail() { return "scope cleanup must not fail"; }
+    if rule == flow_rule_pointer_onepast() { return "one-past pointer must not be dereferenced"; }
+    if rule == flow_rule_pointer_address() { return "pointer address operation requires an explicit unsafe block"; }
+    if rule == flow_rule_pointer_deref() { return "pointer dereference requires an explicit unsafe block"; }
+    if rule == flow_rule_pointer_arithmetic() { return "pointer arithmetic requires an explicit unsafe block"; }
+    if rule == flow_rule_reinterpret() { return "reinterpretation requires an explicit unsafe block"; }
+    if rule == flow_rule_unsafe_required() { return "operation requires an explicit unsafe block"; }
+    if rule == flow_rule_unsafe_call() { return acceptance_reason_message("unsafe_call"); }
+    if rule == flow_rule_cleanup_ref() { return "cleanup reference does not identify a live value"; }
+    return "source does not satisfy the required flow or lifetime rule";
+}
+
 unsafe void sh38_native_flow_diagnostics(text project, text root, ptr byte sources, usize source_count,
     ptr byte errors, PackedBuffer records) {
     DBuffer original_path = d_buffer_create(32768); ptr byte path_owner = reinterpret(ptr byte, &original_path); scope d_buffer_destroy_owner(path_owner);
@@ -156,7 +187,7 @@ unsafe void sh38_native_flow_diagnostics(text project, text root, ptr byte sourc
     while index < records.length && emitted < 16 {
         text rule = flow_rule_text(read_record_field(errors, index, 3));
         usize source_record = read_record_field(errors, index, 0);
-        if rule == "OPENC-UNSAFE-CALL-001" && source_record < source_count {
+        if source_record < source_count {
             text source;
             status loaded = project_read_source_record(project, root, sources, source_record, out source);
             if loaded.ok {
@@ -173,7 +204,7 @@ unsafe void sh38_native_flow_diagnostics(text project, text root, ptr byte sourc
                     message.length = 0; message.ok = message.data != null;
                     d_put(message, "error["); d_put(message, rule); d_put(message, "] "); d_put(message, source_path);
                     d_put(message, ":"); d_put_usize(message, position.line); d_put(message, ":"); d_put_usize(message, position.column);
-                    d_put(message, ": "); d_put(message, acceptance_reason_message("unsafe_call"));
+                    d_put(message, ": "); d_put(message, sh38_flow_rule_message(read_record_field(errors, index, 3)));
                     sh38_diagnostic_excerpt(message, source, start, length); d_put(message, "\n");
                     if message.ok { io.error(d_buffer_text(message)); }
                     emitted = emitted + 1;

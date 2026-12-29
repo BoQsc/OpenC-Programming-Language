@@ -15,12 +15,11 @@ A collection of demo programs showcasing various features of the OpenC programmi
 
 ## Building and running
 
-Install a verified native standalone compiler, then build and execute all
-demos with exact output checks:
+Use the verified self-contained compiler to check and execute all six demos
+with the original exact output contracts:
 
 ```
-python scripts/native_toolchain.py install --distribution PATH/TO/DISTRIBUTION
-python demos/run_all.py
+openc.exe tool demos . build-output/demo-check
 ```
 
 Check or run one demo directly with the public native compiler:
@@ -30,12 +29,12 @@ openc.exe check --project=demos/hello/openc.project.json
 openc.exe run --project=demos/hello/openc.project.json
 ```
 
-`run_all.py` invokes those public commands. In normal mode all six demos run
-through `openc run` and must match their exact output; `--check-only` uses
-`openc check`.
-
-`run-all.cmd` and `run-all.ps1` are thin compatibility launchers for the
-Python harness. No script contains a machine-specific compiler path.
+`tool demos` runs both `openc check` and `openc run` for every demo, records
+bounded measurements and compares exact output and exit codes. The output
+directory must be fresh. Add `--check-only` to run the six check commands
+without executing programs. No foreign interpreter or extracted tool is used.
+The old Python/PowerShell/batch launchers are preserved historical interfaces,
+not the maintained entry points.
 
 ## Structure
 

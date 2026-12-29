@@ -1,0 +1,1 @@
+import system.io; i32 main() { i8 low = -128; u64 high = 18446744073709551615; io.print(low); io.print(high); return 0; }

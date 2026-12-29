@@ -1,0 +1,1 @@
+i32 main() { f64 nan = 0.0 / 0.0; if nan == nan || nan < 1.0 || nan <= 1.0 || nan > 1.0 || nan >= 1.0 { return 1; } if nan != nan { return 0; } return 2; }

@@ -13,6 +13,13 @@ on:
         default: verify
         type: choice
         options: [verify, publish]
+  workflow_call:
+    inputs:
+      action:
+        description: Verify or publish only the owner-approved candidate
+        required: false
+        default: verify
+        type: string
 
 permissions:
   contents: read
@@ -27,44 +34,96 @@ jobs:
     if: github.repository == 'BoQsc/OpenC-Programming-Language'
     runs-on: windows-2025
     timeout-minutes: 5
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool release-workflow "{0}"'
     outputs:
       mode: ${{ steps.intent.outputs.mode }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Obtain explicitly admitted embedded controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /qualification/SH39_ADMISSION.json
       - name: Validate versioned intent and frozen functional inputs
         id: intent
-        run: >-
-          python .github/scripts/sh27_release.py validate-intent
-          --root OpenC-1.0 --intent .github/release-intent-1.0.1.json
-          --action ${{ github.event_name == 'workflow_dispatch' && inputs.action || 'auto' }}
+        run: |
+          {
+            "schema": "openc.sh39.release_workflow_request.v1",
+            "root": "OpenC-1.0",
+            "output": "artifacts/intent",
+            "action": ${{ toJSON(github.event_name == 'workflow_dispatch' && inputs.action || 'auto') }},
+            "request": {
+              "schema": "openc.sh39.release_request.v1",
+              "intent": "@repository/.github/release-intent-1.0.1.json",
+              "intent_sha256": "92f4e5032d1d4f1b77163caf52fffeeda1863578c3dd300374e8daf4f0272d9a",
+              "qualification_sha256": "8814deade2cc4aaefefda021df84772cfa984e5040d174fd4c42b9a67f5980b2",
+              "operation": "validate-intent",
+              "for_publication": false
+            }
+          }
+
+  integrity:
+    uses: ./.github/workflows/openc-sh39.yml
+    with:
+      component_gate: sh39-ci-controller
 
   candidate:
-    needs: intent
+    needs: [intent, integrity]
     if: needs.intent.outputs.mode == 'verify'
     runs-on: windows-2025
     timeout-minutes: 45
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool release-workflow "{0}"'
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Exercise checksum, authorization, and bounded-download failures
-        run: python -m unittest discover -s .github/scripts -p test_sh27_release.py -v
+      - name: Obtain explicitly admitted embedded controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /qualification/SH39_ADMISSION.json
       - name: Verify both hosted certificates and rebuild the candidate twice
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >-
-          python OpenC-1.0/compiler/selfhost/run_with_memory_guard.py
-          --max-private-mib 512 --max-working-set-mib 256
-          --record artifacts/release-candidate-guard.json --
-          python .github/scripts/sh27_release.py candidate
-          --root OpenC-1.0 --intent .github/release-intent-1.0.1.json
-          --output artifacts/publication
+        run: |
+          {
+            "schema": "openc.sh39.release_workflow_request.v1",
+            "root": "OpenC-1.0",
+            "output": "artifacts/publication",
+            "request": {
+              "schema": "openc.sh39.release_request.v1",
+              "intent": "@repository/.github/release-intent-1.0.1.json",
+              "intent_sha256": "92f4e5032d1d4f1b77163caf52fffeeda1863578c3dd300374e8daf4f0272d9a",
+              "qualification_sha256": "8814deade2cc4aaefefda021df84772cfa984e5040d174fd4c42b9a67f5980b2",
+              "operation": "candidate",
+              "verification_root": "${{ github.workspace }}/OpenC-1.0",
+              "authenticated": true
+            }
+          }
       - name: Retain the exact reviewable candidate payloads
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: OpenC-1.0.1-release-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
@@ -74,13 +133,13 @@ jobs:
             artifacts/publication/publication-set-verification.json
       - name: Retain native verification and resource evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: OpenC-1.0.1-candidate-audit-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
           retention-days: 90
           path: |
-            artifacts/release-candidate-guard.json
+            artifacts/publication.controller/**
             artifacts/publication/stage*.json
             artifacts/publication/full-workflow*.json
             artifacts/publication/archive-manifests.json
@@ -89,32 +148,60 @@ jobs:
             artifacts/publication/native-release/native-release-result.json
 
   publish:
-    needs: intent
+    needs: [intent, integrity]
     if: needs.intent.outputs.mode == 'publish' && github.ref == 'refs/heads/master'
     runs-on: windows-2025
     timeout-minutes: 30
     permissions:
       contents: write
       actions: read
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool release-workflow "{0}"'
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
+      - name: Obtain explicitly admitted embedded controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /qualification/SH39_ADMISSION.json
       - name: Publish only the approved artifact and verify immutable assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >-
-          python .github/scripts/sh27_release.py publish
-          --root OpenC-1.0 --intent .github/release-intent-1.0.1.json
-          --notes .github/release-notes/v1.0.1.md --output artifacts/published
+        run: |
+          {
+            "schema": "openc.sh39.release_workflow_request.v1",
+            "root": "OpenC-1.0",
+            "output": "artifacts/published",
+            "request": {
+              "schema": "openc.sh39.release_request.v1",
+              "intent": "@repository/.github/release-intent-1.0.1.json",
+              "intent_sha256": "92f4e5032d1d4f1b77163caf52fffeeda1863578c3dd300374e8daf4f0272d9a",
+              "qualification_sha256": "8814deade2cc4aaefefda021df84772cfa984e5040d174fd4c42b9a67f5980b2",
+              "operation": "publish",
+              "notes": "@repository/.github/release-notes/v1.0.1.md",
+              "notes_sha256": "7bf6f53eb744f725c45f62dea14b5351bb2d027dcb305495c31b000c2368d894",
+              "authenticated": true
+            }
+          }
       - name: Retain publication and old-release continuity audit
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: OpenC-1.0.1-publication-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 90
           path: |
+            artifacts/published.controller/**
             artifacts/published/publication-result.json
             artifacts/published/legacy-before.json
             artifacts/published/legacy-after.json

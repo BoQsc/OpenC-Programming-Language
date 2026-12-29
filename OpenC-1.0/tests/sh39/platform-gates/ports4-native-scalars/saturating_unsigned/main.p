@@ -1,0 +1,1 @@
+i32 main() { u8 a = saturating_add(cast(u8, 250), cast(u8, 20)); u8 b = saturating_sub(cast(u8, 3), cast(u8, 5)); u8 c = saturating_mul(cast(u8, 20), cast(u8, 20)); if a != 255 || b != 0 || c != 255 { return 1; } return 0; }

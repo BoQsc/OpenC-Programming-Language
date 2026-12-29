@@ -1,0 +1,9 @@
+/.gitattributes -text
+/.github/**/*.py text eol=crlf
+/.github/**/*.ps1 text eol=crlf
+/.github/**/*.json text eol=crlf
+/.github/**/*.md text eol=crlf
+/.github/workflows/** -text
+/.github/historical/** -text
+/.github/bootstrap/README.md -text
+/qualification/** -text

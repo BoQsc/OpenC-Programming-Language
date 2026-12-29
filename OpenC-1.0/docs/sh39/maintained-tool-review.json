@@ -1,0 +1,2560 @@
+{
+  "schema": "openc.sh39.maintained_tool_review.v1",
+  "scope": "Current maintained native operations and explicit historical retirements; not a certificate and not full CLI compatibility with old scripts",
+  "required_product_gates": 87,
+  "required_bootstrap_generations": 20,
+  "unknown_sources_fail": true,
+  "historical_is_not_pass": true,
+  "original_classifications_preserved": true,
+  "workflow_sources": [
+    {
+      "path": "@repository/.github/workflows/openc-docs.yml",
+      "sha256": "887baa876659a5df1b3aadb0e2bd86a22ed477ea406cbef506dd61b122546970"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-module-coff-proof.yml",
+      "sha256": "ea16de8cb0c2780579398d5b3877ab7deb8f837d9482bf20bdf2de4da2a8c4fe"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-post-release.yml",
+      "sha256": "bfd20ce7a4a1812954550a23a824f4acdaec2b6a6637908545663877cd5144fc"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-release-1.0.1.yml",
+      "sha256": "36afa4d2dd911b496bac8c29b6c9f2910133a2ed4d86dc8a8bdb5d51e99799b8"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-release-integrity-tests.yml",
+      "sha256": "5cb6e1c53681d981e96a4d6f77467e005fc338651c2b8a2fdc1a40290c0538b8"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-release.yml",
+      "sha256": "eb5348ebe34a0d92a8121969a2f90a8908251be45e312c08b4ee275a64ee679b"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-sh28.yml",
+      "sha256": "b7ccae4513d6b6c3f863d849d08713fdc85b52a24a2e4f2cb49f7eda71efe289"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-sh29.yml",
+      "sha256": "43a7e0229d9c8791e5609ba86f9c052dae2a521507994f5098e42df660378d85"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-sh30.yml",
+      "sha256": "9c0cc63f604789828f94745d2b5000b8f3d07ca8443ab4b1e541ffd323417af5"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-sh37.yml",
+      "sha256": "804d37cc682b041da01c1779c5c97062dcb45b159ceda83720bb7a84f1acb01e"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-sh38.yml",
+      "sha256": "9ecee2f980b466b34dc78d80865e012301d42efa7dec04d76b23da809b9efbc0"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-sh39.yml",
+      "sha256": "3457cb2dc810cc7c8e417bba6acd5f3df3a0ec04316c9bbd60aa4c1e318f4608"
+    }
+  ],
+  "preserved_product_workflows": [
+    {
+      "original_path": "@repository/.github/workflows/openc-module-coff-proof.yml",
+      "archived_path": "@repository/.github/historical/pre-sh39-product/openc-module-coff-proof.yml",
+      "sha256": "f32cfbe0404b1ebc333d7dd1cc97de0d93e3405d40689dabca12745cd2b262ca"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-sh28.yml",
+      "archived_path": "@repository/.github/historical/pre-sh39-product/openc-sh28.yml",
+      "sha256": "70ee461fc5066ed9542712b977073a1aed8087e33b702f8fcd32bc609a0cc7a1"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-sh29.yml",
+      "archived_path": "@repository/.github/historical/pre-sh39-product/openc-sh29.yml",
+      "sha256": "e42aa3f8655bfb1f0dbe8a4dcd45f569ddd8d67cad279bcedff9f87fb692b717"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-sh30.yml",
+      "archived_path": "@repository/.github/historical/pre-sh39-product/openc-sh30.yml",
+      "sha256": "e3bb3173daf6916ff0668298aca618ef7a4f4d93775dc51a92c51e9b68a50863"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-release.yml",
+      "archived_path": "@repository/.github/historical/pre-sh39-product/openc-release.yml",
+      "sha256": "3cce2b536b1757165adc6cb2e8275b67b4dc653a8a708073c7b34efd9a9e6c89"
+    }
+  ],
+  "resolutions": [
+    {
+      "path": "@repository/.github/scripts/sh26_release.py",
+      "sha256": "1ff7241b618f3c0ea85dd4729091bf5e595c6c3c3bc3d49c2164ac00122b8ed8",
+      "disposition": "historical",
+      "contract": "Historical immutable v1.0.0 publisher; current owner-intent release controller is native. Reproduction build/package and read-only immutable public verification remain native. No claim that the old remote-write CLI was ported.",
+      "replacement": "Preserved source only; not a maintained executable tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "@repository/.github/scripts/sh27_release.py",
+      "sha256": "f85da56f8458a6ca8cd21d2886fa0686708fc66315d4ce82e6ceef6147722859",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool release|release-workflow; openc tool release-public",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "@repository/.github/scripts/sh27_release_evidence.py",
+      "sha256": "132934badb0ff5baeed8a37cc5a6e3b1ec86de21b4fdf343bcefa968eb1d1e66",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool release|release-workflow; openc tool release-public",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "@repository/.github/scripts/test_sh27_release.py",
+      "sha256": "8e84fe931d32a22c3409d70896afbbc48219d01ce4c436fd73dc8af4d6baa6e4",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool release|release-workflow; openc tool release-public",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "bin/openc-bootstrap.cmd",
+      "sha256": "1b7ab6f4593a20ac003a6ebfac8d465056fe122269b2d0c3bae2ed88e04519d3",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "bin/openc-bootstrap.ps1",
+      "sha256": "8fd7762311c7e1e0c8b3ff182971e7cd2f5ea28ee546df82fb9a50c3142143ef",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "build/build_all.cmd",
+      "sha256": "9e57d29cffbcfe11a63ffe549fb712db546cf79b986be80cf730e105e34f1442",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "build/build_all.ps1",
+      "sha256": "c4ade3678116d4e2fca577554cd356c5f651a7542e4f162a9d0a68df5b3b70cd",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "build/build_all.py",
+      "sha256": "cf233db45ab4ae448be6b48288abfe9a034699bd65db3d583fd812bfd3c39e1d",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_flow_parallel.py",
+      "sha256": "1b0ce026d0db69fd9b1b035a634865552ed41fbd45fce66e961d82f419a53718",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool benchmark-flow|benchmark-parallel; strict v1 and advisory v2 request protocols",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_native_parallel.py",
+      "sha256": "cec2551848beddd161779de96d19a468f61b3fd99243c4d55c0dfb61f9ef7d21",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool benchmark-flow|benchmark-parallel; strict v1 and advisory v2 request protocols",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/bootstrap.py",
+      "sha256": "dbe892840479b8707a159ddb09bb48063179bd4d85301ce648392eb78cce6831",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/bootstrap_closure.py",
+      "sha256": "e70516e4d29fe71c70530d5cb7346dfff49b6e4c818cb9cff7c0dbcd1a07c1d7",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/bootstrap_d_parity.py",
+      "sha256": "8c7128e2b59ba23828908f2ff39faa4ca34a0c76e825db0c675b1b685818e47e",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/bootstrap_sh16_binary_intrinsic.py",
+      "sha256": "57fd917a9eb669886893dba4d85f0d15697f990f4f0d2f82f43f78876f780445",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/bootstrap_sh17_binary_read_intrinsic.py",
+      "sha256": "a1913f658069929ee74e5033b7c15ce04286af4f4b8aadda16a16e5081b99b3a",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/bootstrap_sh27_native_parallel.py",
+      "sha256": "feb1d891b9381da4254b49f5da68d74da6674861d2c97bb91b642212d04f13fc",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool bootstrap|workflow (current twenty-generation qualification)",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/bootstrap_sh28.py",
+      "sha256": "a145bfa7b6b37e74df8d198cb434563ace6b7f3908b87b2abad1db1cc4893792",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/bootstrap_windows_closure.py",
+      "sha256": "27f097ba1057029f1979bdd8a08781694f3fbacbd289f173e8e75d921b27a72b",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/build_sh28.py",
+      "sha256": "403db44ad483928275267386d01a3191caf6b97327a41f705fa9012e5de55b7f",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/gui_test_desktop.py",
+      "sha256": "5322dbba2441bc0da2d0058dccbe86c1f0bcac6c16d23d3bd1af21d013b0ac7e",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/lexer_parity.py",
+      "sha256": "7087e4222bd7eb4eeb22249fc2f03efbe1a06cbf0ea97885122d4dbaf0a3aed5",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/parser_parity.py",
+      "sha256": "44fa0341c9a1f787927105b815a68e8e3b88e2896054e3072a90385ce734e6f3",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/performance_budget.py",
+      "sha256": "79ce4974fe6cd741269b49b6d3e091ebaf954d57a19f45f8c938c740d53c9851",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/probe_sh29_shell.py",
+      "sha256": "9761f5475a6084e983ecb51ec02085f183be16219ee504d227fbff4837f2257d",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/project_parity.py",
+      "sha256": "5cb8283bd1cf9c97767970f8d35105165f7c88fe5f196664d4508dc9e3ba1c6c",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/record_sh36_desktop.py",
+      "sha256": "40bbca4b1e59f39fe59a0d9b11d617bd3b61efee6e766aafa17bd66349ccfe81",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/register_sh28_sources.py",
+      "sha256": "d2bbc890c199d672be3960a507017d015cfc0a62054621f5bc50c0546437712a",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool register; openc tool snapshot",
+      "required_gates": [
+        "source-inventory",
+        "sh39-source-registration"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/register_sh29_sources.py",
+      "sha256": "7d0faf86ef128675a30929a256500dea40ad171269c06129fed9c06394788a18",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool register; openc tool snapshot",
+      "required_gates": [
+        "source-inventory",
+        "sh39-source-registration"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/run_with_memory_guard.py",
+      "sha256": "b4421fe9e2ad05ea2bb8ebba402f7ddf767d921c28fc7fea245c67b291e9301e",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool measure; openc tool capture-check",
+      "required_gates": [
+        "sh39-host-archive",
+        "sh39-compiler-runtime",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/semantic_declaration_parity.py",
+      "sha256": "1522343977009bb5d97842684adf8d3c8861cfa4a0f721d4f0fd11c964f6799c",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/semantic_flow_safety_parity.py",
+      "sha256": "7df1652e38823a4adc52fe1ad409be2f6e507f90188de725b3480b45a98c1db6",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/semantic_ir_parity.py",
+      "sha256": "3bc3c90cdcb1907f8276021a06b0f3e5ad25d7d3448c3944d62e16408a3a5734",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/semantic_resolution_parity.py",
+      "sha256": "1a0660e9053bbb4a64c09366cf5b80494248f7c77ce0e483a980c7bf4aa38ca3",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/sh28_generate_content.py",
+      "sha256": "0052ebbcbbdbfde4036c3512bc17b68ba24aafef6b8d5b98dab6a16bb9a73298",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/sh28_offline.py",
+      "sha256": "259aacbd1da09e4baf0be500d695eb4be5f8f99320d67041b1252ed7d8577e93",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool offline-rule; openc tool qualify (administrator audit remains required)",
+      "required_gates": [
+        "windows-backend",
+        "sh39-foreign-runtime-unavailable"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/sh28_offline_rule.ps1",
+      "sha256": "f3f3859ee65739a330b7900b8cbc249da362544c09bda52404f12661222076f7",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool offline-rule; openc tool qualify (administrator audit remains required)",
+      "required_gates": [
+        "windows-backend",
+        "sh39-foreign-runtime-unavailable"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/sh28_sh27_baseline.py",
+      "sha256": "fbae34e55f49f4330ff59cf630b2898c56a4b529d9fa86752bef9dc52690bf22",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/sh28_size_budget.py",
+      "sha256": "93334a5e7934395e41ce425e4e9fd00f8a48cfca2463370397d1d4f7561d8b23",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool size",
+      "required_gates": [
+        "windows-backend",
+        "sh39-assets-codec"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/sh37_abi_cases.py",
+      "sha256": "e5b8278288e32462f1d443f3e59e0f9b48cf6709d7d29c65b887346aa68e67e9",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify --gate=sh37-libraries|sh38-network|sh39-compiler-runtime",
+      "required_gates": [
+        "sh37-libraries",
+        "sh38-network",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_cache_file_hash.py",
+      "sha256": "21572aa934ad98d8266144bba1fb76ffab84b74f201db40f547944e2c55881eb",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_cache_file_hash"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_coff_bounded_reader.py",
+      "sha256": "8e9f87a494b63c18145a3a966ea7b0b50af581bcd62b8c9f3547504e21ca1b18",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_coff_bounded_reader"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_coff_hash_fallback.py",
+      "sha256": "b57c7bda32478050552bc2ad9176f336e96edcce5d6847f3fa5a93792b2ac3f7",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_coff_hash_fallback"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_coff_relocation_targets.py",
+      "sha256": "a6a60352701e9436f48940c0f5d43cb6d950ee0830620f728803c98845ef44b4",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_coff_relocation_targets"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_coff_stable_symbols.py",
+      "sha256": "4b64f2563df99b76684bd735dab97673c657b320e38bcdb0ebfce6a7127fa986",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify (current bounded module/source-group cache and COFF correctness; old standalone experimental harness interfaces are retired)",
+      "required_gates": [
+        "test_module_coff_set",
+        "test_native_object_cache",
+        "verify_sh27_hash_context"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_frontend_publication.py",
+      "sha256": "91e0d16b7679b5857378485e22f3c7a5fa4d6b443fb69a70331587971858eda6",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_frontend_publication"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_gui_foundations.py",
+      "sha256": "ac87de33d0b2ef4a38dc153291b4b38961992f96a98d1083416a413201cef819",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/test_interface_fingerprint.py",
+      "sha256": "08b37f1dbd599cad1fd8471f07fedc9e63f75f22f98ec996ab9fdebb5664ace4",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify (current bounded module/source-group cache and COFF correctness; old standalone experimental harness interfaces are retired)",
+      "required_gates": [
+        "test_module_coff_set",
+        "test_native_object_cache",
+        "verify_sh27_hash_context"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_large_coff_selfhost.py",
+      "sha256": "5c85a032aeb396b8134c98cc470a74f5ae892d9b582d97718a9b6f65a4762d01",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/test_module_coff_set.py",
+      "sha256": "06b886ba23e719bfb801111e8935a6bd707d65182eb253c0e7911eb872344456",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_module_coff_set"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_module_object_cache.py",
+      "sha256": "03b9d55b7756a6ff92bff0c5f52f9752d80393e1026fcab76fffd4184466c23d",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify (current bounded module/source-group cache and COFF correctness; old standalone experimental harness interfaces are retired)",
+      "required_gates": [
+        "test_module_coff_set",
+        "test_native_object_cache",
+        "verify_sh27_hash_context"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_module_selected_lowering.py",
+      "sha256": "56378785e790013cbcfc497eb3e54e206485da0948447c7750436ad0e38e5f26",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify (current bounded module/source-group cache and COFF correctness; old standalone experimental harness interfaces are retired)",
+      "required_gates": [
+        "test_module_coff_set",
+        "test_native_object_cache",
+        "verify_sh27_hash_context"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_native_frontend_edges.py",
+      "sha256": "595497f53411cd7b127946b94ddb5cbb1eefd5132d7d281f349c670340e03274",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_native_frontend_edges"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_native_object_cache.py",
+      "sha256": "1fd02ddbbfeccb37d2c31f48bf12deb348c49df70a0e0fd636ab76295f99e0c6",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_native_object_cache"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_native_object_cache_retry.py",
+      "sha256": "49596d625494452a02e6aa327160755447737c5f0831f057b174902e41c79b84",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "test_native_object_cache_retry"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_native_process_peaks.py",
+      "sha256": "cc6dce371d1fb8cf804eac04c4e27e9e7926f14ef8ff61f57cac4a961c76b5f2",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool measure; openc tool capture-check",
+      "required_gates": [
+        "sh39-host-archive",
+        "sh39-compiler-runtime",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_sh28_deferred_execution.py",
+      "sha256": "39e751583cddb3954a3ac6c5df473623fbcbe429a3facf5b96047cb77480fe78",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify --gate=evaluator|core-differential|script-cli",
+      "required_gates": [
+        "evaluator",
+        "core-differential",
+        "script-cli"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_sh28_eval.py",
+      "sha256": "3706723ded619d0c3705721baf6649aa91598dd01482bd8f080dbe402ecb87cd",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify --gate=evaluator|core-differential|script-cli",
+      "required_gates": [
+        "evaluator",
+        "core-differential",
+        "script-cli"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_sh28_final.py",
+      "sha256": "1880870bdcd64a02184e5e225cea0a46aadaf7c72876287192b9f996df6dc26f",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_sh28_gui_geometry.py",
+      "sha256": "e884429248d40f169aeea21d677f12c657abbddf3a54946ba600b7136b821180",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/test_sh28_offline.py",
+      "sha256": "034a372490bfbe24187e7470a0cc7ac44b2267bae2add2a31450a09097cc4749",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool offline-rule; openc tool qualify (administrator audit remains required)",
+      "required_gates": [
+        "windows-backend",
+        "sh39-foreign-runtime-unavailable"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_sh28_workbench_metrics.py",
+      "sha256": "fac359bc9cfdc7dbae08695363534b7aabc8e0dd2bffa21e8abd8aeffff62689",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/test_sh30_gui_harness.py",
+      "sha256": "d2d0eee493469db5a9ec4680c36e2aa8de3f1fedc708b7f8f8aeaa395126cb2a",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/test_sh36_frames.py",
+      "sha256": "1e06105f5959ec112aa0f78a701bb357a866cc55fd5d65c8d2392e549541c6e7",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/test_source_partition_cache.py",
+      "sha256": "0a86072fd0b6ef9fc36d8c1470f6ba5d3763f73a78af783dc062f5b7d11cd748",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify (current bounded module/source-group cache and COFF correctness; old standalone experimental harness interfaces are retired)",
+      "required_gates": [
+        "test_module_coff_set",
+        "test_native_object_cache",
+        "verify_sh27_hash_context"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_source_partition_coff.py",
+      "sha256": "fc4ca4c6c6d588f6c9f1a36ac2cdf7ec08b7231cd467758726946e5d247b3bc7",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify (current bounded module/source-group cache and COFF correctness; old standalone experimental harness interfaces are retired)",
+      "required_gates": [
+        "test_module_coff_set",
+        "test_native_object_cache",
+        "verify_sh27_hash_context"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_verify_sh27_worker_pool.py",
+      "sha256": "f3bb5fbe6d7e5860a8dcb707c8baa4bf0fd262a350a8045cc2ca9f7454c61654",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify --gate=native-worker-pool",
+      "required_gates": [
+        "native-worker-pool"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/test_windows_process_measure.py",
+      "sha256": "c9f9139970a15d887c395789709efa503104f2521a9dfd973fdad0517dbcc613",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool measure; openc tool capture-check",
+      "required_gates": [
+        "sh39-host-archive",
+        "sh39-compiler-runtime",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_gui_foundations.py",
+      "sha256": "e4e9f369e051c09bfe595217c072d694b27042103bedb5efde9ac69280ab3784",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_argument_snapshot.py",
+      "sha256": "2899d7383b95af0b5488522bc1e446fd6377cc530c7f7f85131a5798202dc49c",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "argument-snapshot"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_array_initializers.py",
+      "sha256": "9272ee92738dad063a51ea2e093511e22459d0bea0f96a16a34e22cb23a73180",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "array-initializers"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_flow_fallback.py",
+      "sha256": "a9df9a7b8c109c29228cb5b83ad86458ba09dfbf2a7eea76b96cd774a4aabba9",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool native-chunks|worker-tradeoff|flow-fallback (current same-image requests; historical bootstrap recipe deferred)",
+      "required_gates": [
+        "sh39-ci-controller",
+        "native-worker-pool",
+        "worker"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_hash_context.py",
+      "sha256": "2afc1c7f880f7b1cbb369fdf5bc792cb2359ceb6b003b249e998897dd81f423c",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "verify_sh27_hash_context"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_indexed_bindings.py",
+      "sha256": "9d7a152b9bf086dbbae4edfc03b43a3d5f970478475776da6222b5c29a97348a",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "indexed-bindings"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_integer_boundaries.py",
+      "sha256": "cab5edf26d8c38eb7afddb00bcaff045b47293916bd4985ba859983cb9a47282",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "integer-boundaries"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_native_chunks.py",
+      "sha256": "77b1a22e777e33aca12a60770a65befd9169541237f3a3434ed25434ead7f57c",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool native-chunks|worker-tradeoff|flow-fallback (current same-image requests; historical bootstrap recipe deferred)",
+      "required_gates": [
+        "sh39-ci-controller",
+        "native-worker-pool",
+        "worker"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_nested_aggregate.py",
+      "sha256": "474912a9cea94621cf9fbf4d5290476b3eb7bac2e7fbd46a9d88a669b3643e16",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool runtime-check; openc tool qualify --gate=native-semantics",
+      "required_gates": [
+        "native-semantics",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_parity_enforcement.py",
+      "sha256": "580249f249fe49ae6839062963248770344f54513f77647655ec3f75f0d77020",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_project_batch.py",
+      "sha256": "9a26b700a95474e1bf7dc569fb40c4feea19ea7b58271fe4a71c2507644c4f3d",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_statement_handoff.py",
+      "sha256": "9e92a16827b9c1f1f2840c49acbfe5f77ab92b95b3206652867a171006b762cc",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "statement-handoff"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_worker_pool.py",
+      "sha256": "ee25e0d7a83f531992c60922da4c0286458ecd0cd864c095d881c04de2fce89e",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "native-worker-pool"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh27_worker_tradeoff.py",
+      "sha256": "f430dd4427ae8ca793522f6766f45fb95490fcae394a9d493c318668d92944e2",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool native-chunks|worker-tradeoff|flow-fallback (current same-image requests; historical bootstrap recipe deferred)",
+      "required_gates": [
+        "sh39-ci-controller",
+        "native-worker-pool",
+        "worker"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_cleanup_ref.py",
+      "sha256": "08cfae5834f4a07996b8e47d7319ee0ad62065fce027d35fde970301e4a92cf8",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=native-cleanup|native-cleanup-coff|ref-values",
+      "required_gates": [
+        "native-cleanup",
+        "native-cleanup-coff",
+        "ref-values"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_clipboard_formats.py",
+      "sha256": "c5d910aefc2ffc59b9bbd8fa027b6296a6fe39df6be20b0925c3c33ded34e73f",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_compound_assignments.py",
+      "sha256": "ab31369cb038424fb2a449c194c66927ae5d0af1f054e9e5bd5d7ce6d0f5b566",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "compound-assignments"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_console_layout.py",
+      "sha256": "08f620af9f1c90663c526f0e03229ebfe42330b7d1af83f681ef4cc4c334225b",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_content.py",
+      "sha256": "952143643561451b0442d084afc4e087f4b89c00b637802403af8ad7a29cb570",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "embedded-content"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_content_cache.py",
+      "sha256": "9658a634c90ce629ea2041dbbdce458eac093e58e4b1b5d4dc4ab9ad85ec1696",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "content-cache-coff"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_content_standalone.py",
+      "sha256": "b20005d8ab1945fcbaa49470c127a8eddbd98ffa5d9102803023cd35f56aab88",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "content-copy-alone"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_core_differential.py",
+      "sha256": "dc2d40871453e60de17cf638f72dcf4db15bb94bb7b611968288af3fe52cfcb9",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "core-differential"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_easy_run.py",
+      "sha256": "4ce9440295e6b96998dada87f802d038415db2045425b1eff5dd06b2b77461e6",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_eval.py",
+      "sha256": "c710eeb41d19de8b9e960d87e4de291a8310279c60f855193ab85356b1526671",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "evaluator"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_eval_hosted.py",
+      "sha256": "86376d8a7c6ab9788519da126f0f5e63bdf3f71e2454063635ef41dc24d34af1",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "hosted-differential"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_eval_modules.py",
+      "sha256": "ffb7f56d2afee3ec01ec8b92c380b389ab62796f4ff7c5250f664a8febf57d06",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "module-graph-windows"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_eval_windows.py",
+      "sha256": "4f66e53f93017e58c61e7109f4d516a64d9ad86a288c8216765343bf4513fa47",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=module-graph-windows|hosted-differential",
+      "required_gates": [
+        "module-graph-windows",
+        "hosted-differential"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_final.py",
+      "sha256": "90fdadf049469dac82661209fe8d51fd214ac3013ccac9d23c1169ac62712ceb",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_final_pair.py",
+      "sha256": "284cfbf726727ec2e96ac7144f1636d36470a007ce7f792499bc013bcd09488f",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_gui_ux.py",
+      "sha256": "d32470fd39fffaaf8d3501c462ad820a8211cd8195f1ad116f4895d1b7d1c83e",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_initialization.py",
+      "sha256": "c6dba59680320398eba1d1774715784691cbc412964d08e46e6ec6d6d4fc2557",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "initialization"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_launch.py",
+      "sha256": "92061641e7b1b234aa0f86cbebb4a80d935ac20744d18448cbee6a54cc503817",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_native_cleanup.py",
+      "sha256": "89b891b4d87fb9b081b8211f4d5f79c94c0240cd179fc88dac455d3e32d079af",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "native-cleanup",
+        "native-cleanup-coff"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_native_outputs.py",
+      "sha256": "0876a1b7405ed90804bbcedfbf6a807b9c3a966e198619461a217ce85d2620e6",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "native-outputs"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_native_performance.py",
+      "sha256": "81465442aafe2230d7254f849056ea6dbe62646fe2f3fb77cfa2e7748dc1e445",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_native_semantics.py",
+      "sha256": "cb5cd12b651161aa296e0a2684f91a80376f7e73f16b97dd59821aba77d3238b",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "native-semantics"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_nominal_refs.py",
+      "sha256": "d9ecbad614cd3ddfb60aa923563fcb35dfabceba3bb89eda900c692f3b749725",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=native-cleanup|native-cleanup-coff|ref-values",
+      "required_gates": [
+        "native-cleanup",
+        "native-cleanup-coff",
+        "ref-values"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_out_forward.py",
+      "sha256": "937dbaf2673fa54b59f138e30f559b2d6f90ec3bb47285b2f2c3e67767ed3a03",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "out-forward"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_packages.py",
+      "sha256": "ab7d702d010a8f96ffb6cbb07cae678484845da58b98ef40f2f0abb602c24ec6",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "reproducible-packages"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_reachability.py",
+      "sha256": "2b9f79c6d329c1c465a7f81f0fa7c705382e078394ce71cc3532ba127b8c2490",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "reachability"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_ref_values.py",
+      "sha256": "a40118dffb44231ca3f6839034ae96b6e3c6ee5f7c02797c80110fc996d54437",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "ref-values"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_resource_field_transfers.py",
+      "sha256": "c34fa21d7379948ad2e2aaf02e58127db0797ba48e05051cd6dfaa7870db710c",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "resource-fields"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_resources.py",
+      "sha256": "7f1745381e4e1d4bdabac24f7d7440b65602fcd984267189507738d0aa17c378",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "worker-resources"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_script_cli.py",
+      "sha256": "487a556b57c3349c9764302010602ce3168b95cf78c73f74767c63b797e730bd",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "script-cli"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_slice_ranges.py",
+      "sha256": "ae5a63bbaba989f146d372977126713c979f64d7a109ae46588218ace4ed3679",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "slice-ranges"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_source_inventory.py",
+      "sha256": "edf6bd2242720a84429f60df0e5e042938c0fa11a2aaacc8384fa2638148dbeb",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "source-inventory"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_switch.py",
+      "sha256": "66726d529cf338426cd9c0e876ee97938abf640317bd7dc2fce3c2873630adc0",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "switch"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_windows_backend.py",
+      "sha256": "ee23d45219f8b172f67acc0fe5de4f6c3ccc940de27df069f7960d4e240619b2",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "windows-backend"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_windows_integration.py",
+      "sha256": "48aaa0e0432d238742b69ff124de6cfff4cad4df47778e10533c4e761b4a3856",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench.py",
+      "sha256": "5b667aebc42334d4f17502d4491fdb0bc13ef571ea710805aa0c3a308fe73571",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench_ci.py",
+      "sha256": "483a6e9286b6bb29d0bb1391c7ce1447436aae8c6e6ce6786b50481762a01c05",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench_copyalone.py",
+      "sha256": "79248921603226ee90a6d8b57a59678940f07019ef4f878ba1a958ae7dcf4014",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool offline-rule; openc tool qualify (administrator audit remains required)",
+      "required_gates": [
+        "windows-backend",
+        "sh39-foreign-runtime-unavailable"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench_diagnostics.py",
+      "sha256": "2f58bb28018fd95c5bdf68aa6e882ebc3d4121274e8bae532e37377819b41b50",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench_gui.py",
+      "sha256": "e38128d93395ae0a56f8b664920611f9d299d3c1ad4c14e4b01b98dbe81b8b96",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench_hosts.py",
+      "sha256": "7adeff530b945a614446ab903ee420339aa15c63452d36c51d9980be2fff0e22",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench_metrics.py",
+      "sha256": "8cc1f9e6d81353093922211719b2c686d1b5d591d512dd9cf227fb0eb61f9cdd",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench_qualification.py",
+      "sha256": "88b3fb7f2ea596134e925a9bf2865bc084287a7238d823370fecdaef754287e3",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_workbench_tui.py",
+      "sha256": "990f8f8a1932553f5b85caf29fe2c9855db213b77f6d944886173a68e04d498b",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh28_worker.py",
+      "sha256": "424014d91faf60a9ab30581e6ca590787f968289e9e36d66c04705b3c88e8972",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "worker"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh29_final.py",
+      "sha256": "7355b142abafa263d151540362a1df55b2b78e70084bde406a0935852e36f738",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh29_gui.py",
+      "sha256": "0da288223ae9fe2da1b7d01936e4db923cd299eb88ae7138f2a231f8446188be",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh29_reference.py",
+      "sha256": "b652fb7cd0708c0182f6b0e52e513d0fcbdb1c06ceb22582c708527484c6806e",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh30_examples.py",
+      "sha256": "a1ee1082ed2afb1920bc1f57d371f03f2b9bfea0a6aab8da31385f59cd33732f",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "reference-examples"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh30_final.py",
+      "sha256": "6fdbc083709da70e5fa657759bbd875c9873f2798b6427efed73deb2276267f7",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh30_navigation.py",
+      "sha256": "6917cef734c7f451c4b15eb94fa3600b6da0f455800abd969cdbde90ebf42289",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh30_tabs.py",
+      "sha256": "c8bf444748a5b0a1e92ecc1223de36c90f60389cf3b111ff4a2ebf91e5d34dd0",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_commands.py",
+      "sha256": "91a1a579ea69ac481cd752f287b7c9850ba1ce9871f90745860bfe88eefe08f6",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_night.py",
+      "sha256": "e94102b6377852b32ab141ba56cf141e9ff6eac95c278fd3dc66eb905d581ad7",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_night_chrome.py",
+      "sha256": "d905ba2258ec853d4c233b16f566f5457d2fecdc121303066d13dd2502ad3daa",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_night_lifecycle.py",
+      "sha256": "363557db46439b2293d268fbc1c519f41a86aa9ac484da0aeb0ad43cce4f338c",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_repaint.py",
+      "sha256": "4837dd4d98169eb22a4787a85fbd3256d8ed8a8370273e09e76de24446c49f74",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_scroll.py",
+      "sha256": "a98284e870ee786a2f93418028b76612f98d3cdf469b88f9723c224681a21a94",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_tab_files.py",
+      "sha256": "c7f17d502f8dfa56e0ae943c7dc7737c538ad29b7c54efec094317a205edd800",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_tooltips.py",
+      "sha256": "55702c270e5bb5c5cc93979a376eadea47f99c7017508a472490c432ef8688ef",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_typing.py",
+      "sha256": "d6614a9dc73b4fc4b80b08c77f84581222f0087b81e0cb22ea77d00da5da5adb",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh31_ui.py",
+      "sha256": "f7112162cd6c8eb5a93dafc7cfebfaf8d3d3d8a22b39fc878b043953248df035",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh32_reference.py",
+      "sha256": "b880bf54e1dd89cb4521c9db72c902a45f6c26ab74aaad75cdbac67bac3f78f5",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh32_reference_instance.py",
+      "sha256": "0fd5699cd5a71b319af341cfaf275874c6d5221339540c0bee4418a64e396d9b",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh33_console.py",
+      "sha256": "7c2fac0d89031a89b5f0992948e70d945dfb7f1b615fc07e3b7db41236732ce1",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh34_startup.py",
+      "sha256": "d6a1858e2612c70627d2ebc23ec228cce60d653320198d19fccce8658ed554ab",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh34_ui_responsiveness.py",
+      "sha256": "1d8d2ee9bf04693f2dd472424ed9292278509a9c9cd4c053eb693560f0888bf7",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh35_launch.py",
+      "sha256": "1f062306b9bc03539119f451185845bf8bd630884d4ea15fdcd5aae328c68255",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh36_frames.py",
+      "sha256": "51980e1302e67974d22e231afaab9cf4cf364b56a4c172d26dd1ca4418a8a695",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh36_manifest.py",
+      "sha256": "a3e47578334738d70e43c97cd9897ab7913b01df6bc7107d58c82d57307a9595",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh36_matrix.py",
+      "sha256": "fbd24a5dc3b162b27b1ab9781a84d243367257454334bb8e94a6cb0460d58ed6",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh36_transitions.py",
+      "sha256": "f45bb70cdc61d59a60d478dd4fb3a616a105a379f62b10f49777231dec016b01",
+      "disposition": "historical",
+      "contract": "Historical GUI/terminal workbench qualification excluded from SH39's language/compiler/library/tooling matrix. Original sources and certificates remain unchanged. No current GUI recertification, native port or component pass is claimed.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "compiler/selfhost/verify_sh37_console.py",
+      "sha256": "109ce7c70e003a2dc7d50450b6766b95181c99ddf013cc138b0cd676593023d9",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh37-console"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh37_final.py",
+      "sha256": "1a40ef21789309664b8a9c6dbc030bacd6f529eedd239b785619d70bfeb04d69",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh37_language.py",
+      "sha256": "860087393efd7f50e0a183e1023f5d9745bf43a9c4cd0076e538c3f0fca0775b",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh37-language"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh37_libraries.py",
+      "sha256": "e9f2a55702c43d0b54960426b3aab02c3d34d33ec63297cfdc3815990e6f3bb7",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh37-libraries"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh37_performance.py",
+      "sha256": "423daa8f4581e3713d06a3e1e2ee3cd3d1fae56c642cdf765db0f5737eeade01",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "native-retention"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh37_programs.py",
+      "sha256": "d2ac341c1dafdbd1fc7b3ed8deeec61af86338b3e6183203b4c98e44e49b76b6",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh37-programs-native",
+        "sh37-programs-script"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_binary.py",
+      "sha256": "3bd8f9c9ff1d0553df84f36afda573b3f3ed3693271aef4a1baa11de5cb96277",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-binary"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_data.py",
+      "sha256": "9de0c2537707d3325ee903e14122ce8b85fd4d135bb4f44ed3587e556b1a6105",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-data"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_documents.py",
+      "sha256": "b5e90037f599ee08123f07fb9ceef470cac982723d0868a022d5bc504b858d8a",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-documents"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_files.py",
+      "sha256": "60fff3d707f46e7334e2054f0bbe3b0ee0d283a3db0a3bf0e7c6f317f54db52b",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-filesystem"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_final.py",
+      "sha256": "54c0f931123cccc300451a2df0031a57396c2628d3d6bdad7eaa41b15098ba0e",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_network.py",
+      "sha256": "3c586e728a0f50daad92ab8bda316146edfc94a96f748c1036f546f39c1f6bb0",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-network"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_programs.py",
+      "sha256": "c25f74c638d132a4b405eae9af5715fa28299dc2d6b07402067a57e61f5f0eca",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-programs-native",
+        "sh38-programs-script"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_scripting.py",
+      "sha256": "b29eadd48940d1d3d5896fd057bb3688f1c141d16a209ea10f43cd8dc9f93579",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-scripting"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_tasks.py",
+      "sha256": "740afe2037beebd2f5b148be7682eac4f4321c0f711b7e3cda2a2cbe3aacfe0f",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-tasks"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_text_provider.py",
+      "sha256": "0c6f5e9ce34927d3dd3d852e628d50668ff3094a96e5a62ffac9a8f979c70cca",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify; openc tool runtime-check",
+      "required_gates": [
+        "sh38-programs-native",
+        "sh38-programs-script",
+        "sh38-contract-tests",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_utilities.py",
+      "sha256": "d73ff34a598367c4fd8591fc413a5af069550d2322b5b06601a3172181f369dd",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-utilities"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_vm_cache.py",
+      "sha256": "c5a6b877bfcbbbd2fd89df657d994d06d8bdeb72d932a60336e7dd5a8762989c",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify; openc tool runtime-check",
+      "required_gates": [
+        "sh38-programs-native",
+        "sh38-programs-script",
+        "sh38-contract-tests",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/verify_sh38_wide_copies.py",
+      "sha256": "eb4edff5bcaa478b6ce3482f093cdb06a63e7ef1b6f7c79bd8b08354de5f603a",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify; openc tool runtime-check",
+      "required_gates": [
+        "sh38-programs-native",
+        "sh38-programs-script",
+        "sh38-contract-tests",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "compiler/selfhost/windows_process_measure.py",
+      "sha256": "0f4ea55d2ed830779c82b8e4518d44e9b7e31cf94c10e2b4fdcdba6db249ba8c",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool measure; openc tool capture-check",
+      "required_gates": [
+        "sh39-host-archive",
+        "sh39-compiler-runtime",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "demos/check.ps1",
+      "sha256": "eff6a1318f259dc7b4f58979d09dac0ee1c26386903f01c2e3aa857d28512d52",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool demos ROOT FRESH_OUTPUT [--check-only] (all six original output contracts; twelve CLI observations)",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "demos/run-all.cmd",
+      "sha256": "673a504eeff67ac7964891b1ebf4d739b05fe981c94b54fe5dc33728199d0c56",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool demos ROOT FRESH_OUTPUT [--check-only] (all six original output contracts; twelve CLI observations)",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "demos/run-all.ps1",
+      "sha256": "042e4a57d538829c96fd2bbe1c35f39780e9a2cfb447806f602adcc976fe79d1",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool demos ROOT FRESH_OUTPUT [--check-only] (all six original output contracts; twelve CLI observations)",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "demos/run_all.py",
+      "sha256": "444671e9a01ef5a392997705fa24e0cba468407054a0914cfb204517ae00a0c7",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool demos ROOT FRESH_OUTPUT [--check-only] (all six original output contracts; twelve CLI observations)",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "docs/sh38/test_generation.py",
+      "sha256": "52f6ada85d8405787f51bf3047abee46fc272ec3c866ac2ebbddb8dc7712d7e2",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "docs/sh38/test_harness_memory.py",
+      "sha256": "c90fb7affe3ee236e604ee4e57b9e6910bc09b86579dc69999e8917667c58bcd",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify; openc tool runtime-check",
+      "required_gates": [
+        "sh38-programs-native",
+        "sh38-programs-script",
+        "sh38-contract-tests",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "docs/sh38/test_programs.py",
+      "sha256": "9e11366a5e5c4f06f56e5e251be74c44f2b337dc0fcbc69b69286160b43b65c4",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify; openc tool runtime-check",
+      "required_gates": [
+        "sh38-programs-native",
+        "sh38-programs-script",
+        "sh38-contract-tests",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "release/build_release_artifacts.py",
+      "sha256": "506586f42e9dacb52df1f56bdf2a0bcc7c14d3f86eaa4c7a2b3e160fcaa03eea",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "release/build_source_archive.py",
+      "sha256": "b39d8f08a5b37e9429fea42e0bd0997a094131acdf9f1fe4f9e0b8ac39ed31a4",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "release/build_standalone_windows.py",
+      "sha256": "f1d17f255fe3ea2909f9e5f3ae709494a65ecdf581559aa28dae64b41e8f6bc9",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "release/verify_release_artifacts.py",
+      "sha256": "04d552bac334cab8c27be2ee745823686559726be30fb7a3d77b44bd30630cf2",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "release/verify_source_archive.py",
+      "sha256": "dda44428375a06085136d20b96410f66a10443419ec54f7ca43bb00b7151ced2",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "release/verify_standalone_windows.py",
+      "sha256": "daf4ad011cc4b25bda60d7716aa219413e7fdcd72d526d087c0dd8487097e370",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "release/windows_native_release.py",
+      "sha256": "2c3cc50ddd01114e91511c904a917eead44cf8f28fe4dc6901d15c54ca25b934",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "scripts/acquire_sh17_winmd.py",
+      "sha256": "8fe739428ef09a33514bddf8073fd083d62a711171f882fb04091875e14da2e8",
+      "disposition": "historical",
+      "contract": "Historical SDK provisioning or clean VS Code profile procedure. Not a maintained first-party runtime dependency. Windows SDK metadata and VS Code are explicitly external platform/application inputs; this source is not an independent oracle or native port.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "scripts/audit_sh19_native_corpus.py",
+      "sha256": "157adb2bb9f3173228c138790366292e23d57e56f95f843e3b0f61f86eb82ff1",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "scripts/check_reference_docs.py",
+      "sha256": "0bffe6d81a0a1d2b223c5fdbec18bdb35363304af0a723642cc9fa255ac7a541",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/complete_conformance_coverage.py",
+      "sha256": "c9f523cdb17a60fd4cc5a4f0cf638c434c2d243bdb4b86c69fd951d6f493c5c5",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_api_reference.py",
+      "sha256": "781e2205737444baf3f134d9dc85d330bd008710b2363deccf8b709985dc6c66",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_gui_foundations.py",
+      "sha256": "5d9d34ae8e935ce434d229899d0ca0b8ccfde92af5012d87ae316ba38a2edcab",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_manifest.py",
+      "sha256": "fef3b54341d09b966c3f90a3b7f87dd296317a5949acdd7fe4c8b8542d8cc4ce",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool register; openc tool snapshot",
+      "required_gates": [
+        "source-inventory",
+        "sh39-source-registration"
+      ]
+    },
+    {
+      "path": "scripts/generate_native_conformance_plan.py",
+      "sha256": "0f933e20c382832363ecb6c9f713e0f32f02ea6d81534465dc7620a236f71016",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_sh29_reference.py",
+      "sha256": "72d18750a1609683895b2dc308ae94140eae7bab0b069907a91926003cb9776f",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_sh30_guides.py",
+      "sha256": "0c1cc72f4e3e799662f96429798c776952561155232316d79bb9b5d178aeb66d",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_sh37_cases.py",
+      "sha256": "7e235e00371372e79aa29d185f6e11ddb5eceacbd09b18199f0103b5aa6c681e",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_sh37_contracts.py",
+      "sha256": "0f124d51dc5b46c320c78ed69b1d4ae3360fd7c4fe4096b063534cb4de71da36",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_sh38_contracts.py",
+      "sha256": "b2232e274d8d03a34bb99637daca1536bbd8270cb5f1c27223c22f5499355521",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/generate_workbench_icons.py",
+      "sha256": "629606ba10dddd518495927e760ca66cfed8118b1e8b145f9f6fb94bf92bab8b",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool assets [--check]",
+      "required_gates": [
+        "sh39-assets-codec",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/native_toolchain.py",
+      "sha256": "dabe59d7bee26e71c43febdcfc995f0ff90e8c83c3e43d4c4a83f81094a47c4b",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "scripts/refresh_reference.py",
+      "sha256": "6c98d3e97be7ec463426445435df23fd7eebc7b9ba61f24d4d9c781513481dc1",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "generated-reference"
+      ]
+    },
+    {
+      "path": "scripts/sh25_clean_vscode_profile.py",
+      "sha256": "c2b949ecd49a4ee572f22c616e92ef85be2069e67ae6b40a6f8810b4bd395047",
+      "disposition": "historical",
+      "contract": "Historical SDK provisioning or clean VS Code profile procedure. Not a maintained first-party runtime dependency. Windows SDK metadata and VS Code are explicitly external platform/application inputs; this source is not an independent oracle or native port.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "scripts/source_completeness.py",
+      "sha256": "d81874b2f6c31945c430721240e8b10103ec45a7b218aecfebabf38079408d69",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool register; openc tool snapshot",
+      "required_gates": [
+        "source-inventory",
+        "sh39-source-registration"
+      ]
+    },
+    {
+      "path": "scripts/source_inventory.py",
+      "sha256": "49bfc849b01864ad37e6f3736dcf1d8b41fc2d309b4d3649593bd81e001ced3c",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool register; openc tool snapshot",
+      "required_gates": [
+        "source-inventory",
+        "sh39-source-registration"
+      ]
+    },
+    {
+      "path": "scripts/test_sh29_reference_generation.py",
+      "sha256": "c1452cc2e9f584a5621352a9e5255b7da5a4517e2828df28b739609034c245a6",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/test_sh30_reference_generation.py",
+      "sha256": "07e23de860a868bdd285d06afd63e1056e76b49db1209e6bea9b6074adc2de08",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool refresh; openc tool reference|metadata|resources --check",
+      "required_gates": [
+        "generated-reference",
+        "sh37-generator-tests",
+        "sh38-contract-tests",
+        "sh39-generator-freshness"
+      ]
+    },
+    {
+      "path": "scripts/update_authority_index.py",
+      "sha256": "83872bc5b5927b207bc4926956a0b3316fab9e66961bfafc4584cf74e57f1915",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool register; openc tool snapshot",
+      "required_gates": [
+        "source-inventory",
+        "sh39-source-registration"
+      ]
+    },
+    {
+      "path": "scripts/validate_structure.py",
+      "sha256": "649b13c575f4a3d483d4b6dff4e75fc57e056b6651af89a06ee0577ee14b3946",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool register; openc tool snapshot",
+      "required_gates": [
+        "source-inventory",
+        "sh39-source-registration"
+      ]
+    },
+    {
+      "path": "scripts/verify_native_release_plan.py",
+      "sha256": "89895857427fb62387f76caa8a7a472bdaefdf14d39dfacdfea3570c36aa3128",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh10_project_workflow.py",
+      "sha256": "30a8dd295feb8d8382c7519d30fef699cd4e45099e4afc23f512972fe7fc0fbc",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "project-regression"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh11_lsp.py",
+      "sha256": "0ce4ec46cf358b097b4f9c63f11c1c11e50145cd1e654873e6fa12c0cb65beb2",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "lsp"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh12_semantic_lsp.py",
+      "sha256": "e0c39e702c7275e277fed5f56666bfe463b0595f661be5eba68cee9a83650eb9",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "semantic-lsp"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh13_throughput_independence.py",
+      "sha256": "e5e20aea39893cdeac576da7e65449403f05974005b95a08276f936dd4f1428f",
+      "disposition": "historical",
+      "contract": "Dormant pre-SH39 bootstrap, interpreter-parity, scaling or experimental branch/report harness. Preserved, not ported or passed. Current language/compiler qualification is the complete 87-gate matrix and twenty native generations, not replay of these experiments.",
+      "replacement": "Preserved source only; not a maintained tool, independent oracle or passing product result",
+      "required_gates": []
+    },
+    {
+      "path": "scripts/verify_sh15_windows_x64.py",
+      "sha256": "63b8a09a20f4e9d954977abc7eb478617db86eb3307c9668b433cdc564f287ae",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "abi-x64"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh16_pe_runtime.py",
+      "sha256": "8f74483e38a65e0df448531b686924a9bb831234b55ebbbc7a57ba750c48f9da",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "pe-runtime"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh17_winmd_projection.py",
+      "sha256": "001781bef305271fe2119d4b554e42d57366290688882adb94aa4836e473fbd1",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "winmd"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh18_windows_modules.py",
+      "sha256": "11641a14941a754b7846a89732f669abd93159b093b888b53fb4e11713a34fee",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "windows-modules"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh19_memory_guards.py",
+      "sha256": "cfd677e3acd4ead7d216c6c595348eb29d60a6556dfa2bad52f27a2b148697ef",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool measure; openc tool capture-check",
+      "required_gates": [
+        "sh39-host-archive",
+        "sh39-compiler-runtime",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh19_native_scalars.py",
+      "sha256": "a6530142a567a75716149f767203adc7680ecc9a3ff8dc1435932fc228792f98",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "native-scalars"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh27_post_release.py",
+      "sha256": "131fba915702c9ae6108560f6404999442b42772a113b6af93794ee29f84dfb7",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool release|release-workflow; openc tool release-public",
+      "required_gates": [
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "scripts/verify_sh9_cli.py",
+      "sha256": "84da791c1caccfadd242396763f136639eb49abd124b28566647b0bd58980b29",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "cli-regression"
+      ]
+    },
+    {
+      "path": "scripts/windows_native_workflow.py",
+      "sha256": "4e71bb921a2fe889dbcff52878098e3fe8a18543e47ee6d4bb3a980af80c71cb",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "standard_library/system.http/tests/test_load_profile.py",
+      "sha256": "94a00f020462872710859229d1ed0780efd127f39236714070c83cf0f8575262",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify --gate=sh38-network",
+      "required_gates": [
+        "sh38-network",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "standard_library/system.http/tests/verify_system_abi.py",
+      "sha256": "c2f9335bed89bb0468a4e86869239455b10128f6a2de3f54425c778998e8feed",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool qualify --gate=sh37-libraries|sh38-network|sh39-compiler-runtime",
+      "required_gates": [
+        "sh37-libraries",
+        "sh38-network",
+        "sh39-compiler-runtime"
+      ]
+    },
+    {
+      "path": "tests/python/test_native_release_plan.py",
+      "sha256": "955fc09b2cc8ed874add99a40d618698a057f0e3cb54b8d6745740487b905f23",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "tests/python/test_native_workflow.py",
+      "sha256": "fa912d4e652a6dcd4936bf879aabe7be963ffa6edfc8b90fd6e5779baa330bd2",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "tests/python/test_sh10_project_workflow.py",
+      "sha256": "aeb173d26e888e4721e104ebb7f256404141f4c5060778d455f1003ae1f4b958",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=project-regression",
+      "required_gates": [
+        "project-regression"
+      ]
+    },
+    {
+      "path": "tests/python/test_sh11_lsp.py",
+      "sha256": "041176b71499b9d1ede57e59700730c9d91a9e6331535b1b35887eb96c54d7f5",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=lsp",
+      "required_gates": [
+        "lsp"
+      ]
+    },
+    {
+      "path": "tests/python/test_sh12_semantic_lsp.py",
+      "sha256": "627b8df5ee61c05cf01b55f73f3c68f9d0501d40c0bd78b105fcad8478ca22ed",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=semantic-lsp",
+      "required_gates": [
+        "semantic-lsp"
+      ]
+    },
+    {
+      "path": "tests/python/test_sh15_windows_x64.py",
+      "sha256": "f98545288733fe4861a53c31a9863cdd80c3f567e462de4c274dcba08b188ca1",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=abi-x64",
+      "required_gates": [
+        "abi-x64"
+      ]
+    },
+    {
+      "path": "tests/python/test_sh16_pe_runtime.py",
+      "sha256": "c9d2d56346eff5260ed4da2f2964b47f8899c4f35bbe045de93053549800a2d0",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=pe-runtime",
+      "required_gates": [
+        "pe-runtime"
+      ]
+    },
+    {
+      "path": "tests/python/test_sh17_winmd_projection.py",
+      "sha256": "6e97bd014ef09281b9100d8da2deab97a26424680321e17ff9150e8200ad36fb",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=winmd",
+      "required_gates": [
+        "winmd"
+      ]
+    },
+    {
+      "path": "tests/python/test_sh28_size_budget.py",
+      "sha256": "913428ed03136828e27bfa9b087bdd02f30dcd35a7c82524a938d134105a7345",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool size",
+      "required_gates": [
+        "windows-backend",
+        "sh39-assets-codec"
+      ]
+    },
+    {
+      "path": "tests/python/test_sh9_cli.py",
+      "sha256": "482becbdb9fa7966745212ce8c61a904f9a3b3fb86585636ab6bcb995a048b37",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=cli-regression",
+      "required_gates": [
+        "cli-regression"
+      ]
+    },
+    {
+      "path": "tests/run_all.py",
+      "sha256": "a6b4fa22454bbd462d80ed590f012efadaa2bc86298b4d6e0159e8502a3238cb",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "tests/run_maintained.py",
+      "sha256": "205bde862a8f1d79e50e5ac0192da1338f2ea948fa49e4ef7a44e04a2bcf4fd2",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc tool bootstrap|qualify|workflow",
+      "required_gates": [
+        "sh39-bootstrap-controller",
+        "sh39-qualification-controller",
+        "sh39-workflow-controller"
+      ]
+    },
+    {
+      "path": "tests/sh28_core_differential/test_diagnostic_evidence.py",
+      "sha256": "65613c414fc7726c036c48638379cb0cbc72c7a05d2f57da26a41fc983126782",
+      "disposition": "native",
+      "contract": "Maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI or an exact replay of every historical experiment",
+      "replacement": "openc tool qualify --gate=core-differential",
+      "required_gates": [
+        "core-differential"
+      ]
+    },
+    {
+      "path": "tests/test_sh37_reference.py",
+      "sha256": "93eb3827a08a1c078b0edf9d2898849417d6cfbf1f3c39330406d0fb5fdae3b8",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh37-generator-tests"
+      ]
+    },
+    {
+      "path": "tests/test_sh38_contract.py",
+      "sha256": "edffaa149c44c19936cd3cdd984fcd30aa33b8b6ad80ded436d83be39de45668",
+      "disposition": "native",
+      "contract": "retained product gate; original authority remains an input, never a runtime dependency",
+      "replacement": "openc tool qualify",
+      "required_gates": [
+        "sh38-contract-tests"
+      ]
+    },
+    {
+      "path": "tools/source/package_tools/manifest.py",
+      "sha256": "c7f64905748cd029e1f3dc534b79b71c3d97ea42e0604c194bed1ba004591820",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "tools/source/package_tools/source_archive.py",
+      "sha256": "508dce4eb8f5b8ecbed0954baeb411ae1a814fd5385e980d209a0abb5ecd54fe",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    },
+    {
+      "path": "tools/source/package_tools/verify_archive.py",
+      "sha256": "75d5f2fc453ad8725728384ec257c86540f334d2c20d3022f30884b847ab06ac",
+      "disposition": "native",
+      "contract": "maintained operation is native; legacy launcher interface is retired, not promised as a compatible CLI",
+      "replacement": "openc release; openc tool release; openc tool qualify --gate=reproducible-packages",
+      "required_gates": [
+        "reproducible-packages",
+        "sh39-ci-controller"
+      ]
+    }
+  ]
+}

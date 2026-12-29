@@ -1,0 +1,7 @@
+LIBRARY abi-comparison.dll
+
+EXPORTS
+sh15_bitfield_value
+sh15_call_variadic
+sh15_layout_value
+sh39_float_adapter

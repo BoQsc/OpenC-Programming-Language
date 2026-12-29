@@ -1,0 +1,3 @@
+import system.io;
+void note(text s){io.print(s);}i32 zero(){return 0;}i32 main(){scope note("first;");scope note("second;");i32 x=9;return x/zero();}
+

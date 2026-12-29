@@ -20,6 +20,8 @@ external(c, "oc_memory_release") void release_event(own ptr byte data);
 
 export void event_destroy(own Event event) { release_event(event.backing); }
 
+own ptr byte event_take_backing(own memory.Bytes bytes) { return bytes.data; }
+
 export status listen(u16 port, bool loopback_only, usize connections, u32 timeout_ms, out net.Server server) {
     return net.listen(port, loopback_only, connections, 8192, 16384, timeout_ms, out server);
 }
@@ -113,7 +115,7 @@ export status poll(ref net.Server server, u32 wait_ms, out Event event) {
         if next.kind != 2 { return status{code = 3}; }
         memory.Bytes bytes; status read = net.read(server, next.connection, out bytes); if !read.ok { return read; }
         Request request; status parsed = parse_request(bytes, next.connection, out request);
-        if parsed.ok { ptr byte owned_data = bytes.data; event = Event{own backing = owned_data, kind = 2, request = request, error = 0}; return status{code = 0}; }
+        if parsed.ok { ptr byte owned_data = event_take_backing(bytes); event = Event{own backing = owned_data, kind = 2, request = request, error = 0}; return status{code = 0}; }
         memory.bytes_destroy(bytes);
         if parsed.code == 1 { status received = net.receive_more(server, next.connection, false); if !received.ok { status cancelled = net.cancel(server, next.connection); return received; } return status{code = 1}; }
         status rejected = net.cancel(server, next.connection); if !rejected.ok { return rejected; }

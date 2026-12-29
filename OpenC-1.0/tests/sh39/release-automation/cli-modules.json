@@ -1,0 +1,150 @@
+{
+  "native-cache.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "native-cache-retry.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "frontend-publication.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "frontend-edges.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "large-coff.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "source-partition-coff.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "source-partition-cache.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "project-batch.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "strict20.json": {
+    "status": "PASS",
+    "inputs": {
+      "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "lanes": {
+      "native_chain": {
+        "samples": [
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          },
+          {
+            "passed": true
+          }
+        ]
+      }
+    },
+    "checks": {
+      "check-0": true,
+      "check-1": true,
+      "check-2": true,
+      "check-3": true,
+      "check-4": true,
+      "check-5": true,
+      "check-6": true,
+      "check-7": true,
+      "check-8": true,
+      "check-9": true,
+      "check-10": true,
+      "check-11": true,
+      "check-12": true
+    }
+  },
+  "native-cache-compiler-pairs.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "native-cache-medium-pairs.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "native-release-result.json": {
+    "status": "PASS",
+    "hashes": {
+      "compiler": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "checks": {
+      "check-0": true,
+      "check-1": true,
+      "check-2": true,
+      "check-3": true,
+      "check-4": true,
+      "check-5": true,
+      "check-6": true,
+      "check-7": true,
+      "check-8": true
+    }
+  },
+  "native-release-manifests.json": {
+    "status": "PASS",
+    "compiler_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

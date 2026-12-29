@@ -1,0 +1,41 @@
+{
+  "schema": "openc.sh39.hosted_fixture_migration.v1",
+  "evidence_state": "AUTHORED_NOT_QUALIFIED",
+  "retained_cases": 133,
+  "retained_cross_cell_cases": 1,
+  "retained_direct_abi_aliases": 80,
+  "prior_same_binary_matrix_status": "FAIL",
+  "prior_hosted_gate_status": "PASS",
+  "prior_compiler_sha256": "7661e813af4deb0107f0798f9f1d8760ecf58ffb2c0d1087027220fa488cc76f",
+  "prior_hosted_gate_report_sha256": "b9ebcae7f168507d6bab17883d012193e37a39c62598ae7a26f2412cc2d5f6f3",
+  "extracted_baseline_json_sha256": "66229e1fd85139c85492c7638b08813392f3339608273c370a120eed576b3060",
+  "fixture_path": "tests/sh39/hosted-gates/cases.author.json",
+  "fixture_sha256": "f4e17277234773f83a62277810c62c1caeac9ba8184e9964311a1ac8c399df61",
+  "transformation": "Strict literal extraction; three-argument records expand the original fixed defaults; all 133 original names, declarations, bodies, expected outputs, errors, effects, byte inputs/outputs and extension flags are retained. The final SDK utility body and expected output are extended for the new path.native API.",
+  "removed_data_getter_units": 11,
+  "verifier_implementation": "compiler/selfhost/source/sh39_hosted_gate.p",
+  "verifier_implementation_embedded": true,
+  "external_tool_implementation": false,
+  "generated_verifier_helper": false,
+  "new_execution_qualified": false,
+  "current_source_plan_retirement": {
+    "state": "AUTHORED_NOT_QUALIFIED",
+    "path": "release/SH21_NATIVE_RELEASE_PLAN.tsv",
+    "removed_getter_units": [
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_abi0.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_abi1.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_abi2.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_abi3.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_abi4.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_abi5.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_abi6.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_core0.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_core1.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_core2.p",
+      "compiler/selfhost/source/sh39_hosted_gate_fixture_extensions.p"
+    ],
+    "replacement_data": "tests/sh39/hosted-gates/cases.author.json",
+    "historical_certificates_modified": false,
+    "reason": "The current packaging plan follows the implemented fixture-data migration. A removed data-only getter is not an authored archive member; all 133 test subjects and expectations remain authenticated repository data."
+  }
+}

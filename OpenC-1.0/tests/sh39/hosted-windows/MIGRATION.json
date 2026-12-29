@@ -1,0 +1,14 @@
+{
+  "schema": "openc.sh39.test_fixture_migration.v1",
+  "state": "AUTHORED_NOT_QUALIFIED",
+  "prior_source": "compiler/selfhost/source/sh39_hosted_gate_windows_fixtures.p",
+  "prior_source_sha256": "83b626c5c28b4ee0710dec29d15e1ec5711a7c0ca9afe07e7c15d6340b9905da",
+  "data": "tests/sh39/hosted-windows/cases.author.json",
+  "sha256": "4dc36c6d6044c267cb3cbe9a0adfc71ba7ea188186ae560bb1da9dc7c76b2932",
+  "retained_static_cases": 19,
+  "retained_total_cases": 24,
+  "retained_direct_abi_aliases": 10,
+  "runtime_expectations": "Only the two original error-message expectations use the independently obtained Windows error text; all other record fields and three fixed subject prefixes are literal-preserved.",
+  "verifier_implementation_externalized": false,
+  "historical_certificates_modified": false
+}

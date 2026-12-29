@@ -1,0 +1,1 @@
+i32 main() { i8 a = saturating_add(cast(i8, 120), cast(i8, 20)); i8 b = saturating_sub(cast(i8, -120), cast(i8, 20)); i8 c = saturating_mul(cast(i8, 50), cast(i8, 5)); i8 d = saturating_mul(cast(i8, -50), cast(i8, 5)); if a != 127 || b != -128 || c != 127 || d != -128 { return 1; } return 0; }

@@ -1,0 +1,1 @@
+status make(out i32 x) { x = 37; return status{ code = 0, message = "" }; } i32 main() { i32 x; status s = make(out x); if s.ok { return x - 37; } return 1; }

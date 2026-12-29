@@ -3,7 +3,7 @@ import system.text;
 
 struct Sh38SystemApi { text library; text name; usize arity; }
 
-usize sh38_system_count() { return 42; }
+usize sh38_system_count() { return 46; }
 
 Sh38SystemApi sh38_system_api(usize index) {
     if index == 0 { return Sh38SystemApi{library = "winhttp.dll", name = "WinHttpOpen", arity = 5}; }
@@ -48,6 +48,10 @@ Sh38SystemApi sh38_system_api(usize index) {
     if index == 39 { return Sh38SystemApi{library = "kernel32.dll", name = "GetProcessHandleCount", arity = 2}; }
     if index == 40 { return Sh38SystemApi{library = "kernel32.dll", name = "OpenEventW", arity = 3}; }
     if index == 41 { return Sh38SystemApi{library = "kernel32.dll", name = "GetFileInformationByHandle", arity = 2}; }
+    if index == 42 { return Sh38SystemApi{library = "kernel32.dll", name = "QueryPerformanceCounter", arity = 1}; }
+    if index == 43 { return Sh38SystemApi{library = "kernel32.dll", name = "QueryPerformanceFrequency", arity = 1}; }
+    if index == 44 { return Sh38SystemApi{library = "kernel32.dll", name = "GetNativeSystemInfo", arity = 1}; }
+    if index == 45 { return Sh38SystemApi{library = "kernel32.dll", name = "K32GetProcessMemoryInfo", arity = 3}; }
     return Sh38SystemApi{library = "", name = "", arity = 255};
 }
 

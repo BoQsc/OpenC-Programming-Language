@@ -1,0 +1,9 @@
+{
+  "name": "sh39-benchmark-revision-semantic-projection-preparation",
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "modules": {
+    "benchmark.revision.projection": ["project-projection.p"]
+  }
+}

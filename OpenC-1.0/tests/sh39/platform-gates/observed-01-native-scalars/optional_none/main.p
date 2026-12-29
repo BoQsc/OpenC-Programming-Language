@@ -1,0 +1,1 @@
+i32 main() { optional i32 x = none; if x.present { return 1; } return 0; }

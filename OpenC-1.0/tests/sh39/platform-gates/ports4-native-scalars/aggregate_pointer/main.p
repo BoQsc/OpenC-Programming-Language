@@ -1,0 +1,1 @@
+struct Pair { u8 a; u8 b; i32 c; } unsafe i32 main() { Pair x = Pair{ a = 1, b = 2, c = 3 }; ptr Pair p = &x; Pair y = *p; if y.a != 1 || y.b != 2 { return 1; } return y.c - 3; }

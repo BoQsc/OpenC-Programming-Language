@@ -74,10 +74,12 @@ bool sh28_content_valid_path(text value) {
 }
 
 usize sh28_content_find(text logical_path) {
-    usize id = 0;
-    while id < sh28_content_count() {
-        if sh28_content_path(id) == logical_path { return id; }
-        id = id + 1;
+    usize first = 0; usize end = sh28_content_count();
+    while first < end {
+        usize middle = first + (end - first) / 2;
+        i32 order = text.compare(logical_path, sh28_content_path(middle));
+        if order == 0 { return middle; }
+        if order < 0 { end = middle; } else { first = middle + 1; }
     }
     return sh28_content_count();
 }
@@ -89,6 +91,24 @@ usize sh28_content_nibble(u8 value) {
 }
 
 usize sh28_content_octet(text packed, usize at) {
+    if starts_with_ascii(packed, 0, "a85:") || starts_with_ascii(packed, 0, "q85:") {
+        usize word = sh39_content_ascii85_word(packed, 5 + at / 4 * 5);
+        if word > 4294967295 { return 256; }
+        return (word >> ((3 - at % 4) * 8)) & 255;
+    }
+    if starts_with_ascii(packed, 0, "b64:") {
+        usize group = 4 + at / 3 * 4;
+        usize first = sh39_content_base64_digit(byte_at_or_zero(packed, group));
+        usize second = sh39_content_base64_digit(byte_at_or_zero(packed, group + 1));
+        if first > 63 || second > 63 { return 256; }
+        if at % 3 == 0 { return first * 4 + second / 16; }
+        usize third = sh39_content_base64_digit(byte_at_or_zero(packed, group + 2));
+        if third > 63 { return 256; }
+        if at % 3 == 1 { return (second & 15) * 16 + third / 4; }
+        usize fourth = sh39_content_base64_digit(byte_at_or_zero(packed, group + 3));
+        if fourth > 63 { return 256; }
+        return (third & 3) * 64 + fourth;
+    }
     usize high = sh28_content_nibble(byte_at_or_zero(packed, at * 2));
     usize low = sh28_content_nibble(byte_at_or_zero(packed, at * 2 + 1));
     if high > 15 || low > 15 { return 256; }
@@ -97,12 +117,11 @@ usize sh28_content_octet(text packed, usize at) {
 
 // Caller owns output until publication. Every error keeps it unpublished.
 unsafe bool sh28_content_decode(text packed, usize expected, ref DBuffer output) {
-    usize hex_length = text.byte_length(packed);
-    if expected > 262144 || hex_length > 524288 || hex_length % 2 != 0 ||
+    usize size = sh39_content_packed_size(packed);
+    if expected > 262144 || size > 262144 ||
         output.capacity < expected || output.length != 0 || !output.ok {
         return false;
     }
-    usize size = hex_length / 2;
     usize at = 0;
     while at < size {
         usize token = sh28_content_octet(packed, at);
@@ -147,7 +166,7 @@ unsafe status sh28_content_read(text logical_path, out text contents) {
     if !sh28_content_valid_path(logical_path) { return status{ code = 2 }; }
     usize id = sh28_content_find(logical_path);
     if id >= sh28_content_count() { return status{ code = 1 }; }
-    if sh28_content_count() > 192 || sh28_content_total_decoded_bytes() > 2097152 {
+    if sh28_content_count() > 192 || sh28_content_total_decoded_bytes() > 3145728 {
         return status{ code = 3 };
     }
     usize expected = sh28_content_decoded_bytes(id);
@@ -158,7 +177,7 @@ unsafe status sh28_content_read(text logical_path, out text contents) {
     usize data = read_usize(slot, 0);
     if data == 0 {
         text packed = sh28_content_packed(id);
-        if text.byte_length(packed) != sh28_content_packed_bytes(id) * 2 {
+        if sh39_content_packed_size(packed) != sh28_content_packed_bytes(id) {
             sh28_content_cache_release();
             return status{ code = 3 };
         }

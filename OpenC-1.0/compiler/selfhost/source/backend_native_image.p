@@ -21,6 +21,38 @@ unsafe void native_copy_range(ref DBuffer output, ref DBuffer input, usize start
     d_put_raw(output, input.data + start, length);
 }
 
+unsafe bool native_consume_buffer_prefix(ref DBuffer objects, ref usize cursor, usize threshold) {
+    if threshold == 0 || cursor < threshold || cursor >= objects.length || objects.data == null || !objects.ok ||
+        compiler_native_allocation_size(objects.data) != objects.capacity { return false; }
+    usize remaining = objects.length - cursor;
+    text.copy_utf8_unchecked(objects.data, text.from_utf8(objects.data + cursor, remaining));
+    objects.length = remaining; cursor = 0;
+    usize capacity = remaining + 65536;
+    if capacity >= objects.capacity { return true; }
+    usize heap = 0;
+    usize[4] arguments = {0, 0, 0, 0};
+    status found = sh39_host_call("GetProcessHeap", reinterpret(ptr byte, &arguments), 0, heap);
+    if !found.ok || heap == 0 { return true; }
+    arguments[0] = heap; arguments[1] = 16;
+    arguments[2] = sh28_address(objects.data - 16); arguments[3] = capacity + 16;
+    usize resized = 0;
+    status reallocated = sh39_host_call("HeapReAlloc", reinterpret(ptr byte, &arguments), 4, resized);
+    if reallocated.ok && resized != 0 {
+        if resized != sh28_address(objects.data - 16) {
+            objects.data = sh28_pointer(resized) + 16; objects.capacity = capacity; objects.ok = false; return false;
+        }
+        objects.ok = compiler_native_commit_allocation_shrink(objects.data, capacity);
+        objects.capacity = capacity;
+    }
+    return objects.ok;
+}
+
+unsafe bool native_consume_objects_prefix(ref DBuffer objects, ref usize cursor) {
+    usize threshold = objects.capacity / 4;
+    if threshold < 4194304 { threshold = 4194304; }
+    return native_consume_buffer_prefix(objects, cursor, threshold);
+}
+
 Pe32Section native_section(text name, usize size, usize rva, usize raw, usize flags) {
     return Pe32Section{ name = name, virtual_size = size, virtual_address = rva,
         raw_size = x64_align_up(size, 512), raw_pointer = raw, characteristics = flags };
@@ -55,6 +87,7 @@ unsafe void native_checked_dispatch(
     ref X64Code code, ref Pe32RuntimeLayout layout, usize function_count,
     usize first_record
 ) {
+    usize dispatch_start = code.bytes.length;
     pe32_runtime_lea_rip(code, layout, 11, 0);
     x64_binary_r64_r64(code, 41, 10, 11);
     pe32_runtime_lea_rip(code, layout, 8, layout.pdata_rva + first_record * 12);
@@ -77,7 +110,28 @@ unsafe void native_checked_dispatch(
     x64_mov_r64_memory(code, 1, 2, 0);
     x64_mov_r64_imm64(code, 8, cast(u64, 1329812814));
     x64_cmp_r64_r64(code, 1, 8);
+    usize legacy = native_skip(code, 4);
+    x64_mov_r64_imm64(code, 8, cast(u64, 1329812815)); x64_cmp_r64_r64(code, 1, 8);
     usize foreign = native_skip(code, 5);
+    x64_emit_u8(code, 139); x64_emit_memory_modrm(code, 0, 2, 8);
+    x64_emit_u8(code, 139); x64_emit_memory_modrm(code, 2, 2, 12);
+    x64_alu_r64_imm8(code, 7, 0, 40); usize frame_small = native_skip(code, 2);
+    x64_alu_r64_imm32(code, 7, 0, 16777216); usize frame_large = native_skip(code, 7);
+    x64_mov_r64_r64(code, 9, 0); x64_alu_r64_imm8(code, 4, 9, 15);
+    x64_alu_r64_imm8(code, 7, 9, 8); usize frame_alignment = native_skip(code, 5);
+    x64_mov_r64_imm64(code, 11, cast(u64, 0)); x64_cmp_r64_r64(code, 2, 11);
+    usize no_base = native_skip(code, 4);
+    x64_mov_r64_r64(code, 9, 0); x64_alu_r64_imm8(code, 5, 9, 8); x64_cmp_r64_r64(code, 2, 9);
+    usize saved_range = native_skip(code, 7);
+    x64_mov_r64_r64(code, 9, 2); x64_alu_r64_imm8(code, 4, 9, 7); x64_cmp_r64_r64(code, 9, 11);
+    usize saved_alignment = native_skip(code, 5);
+    x64_mov_r64_r64(code, 11, 4); x64_add_r64_r64(code, 11, 2); x64_mov_r64_memory(code, 5, 11, 0);
+    native_skip_end(code, no_base);
+    x64_mov_r64_r64(code, 11, 4); x64_add_r64_r64(code, 11, 0); x64_mov_r64_memory(code, 10, 11, 0);
+    x64_emit_rex(code, true, 4, 0, 11); x64_emit_u8(code, 141); x64_emit_memory_modrm(code, 4, 11, 8);
+    x64_emit_u8(code, 233); usize retry = code.bytes.length; x64_emit_u32(code, 0);
+    x64_patch_u32(code, retry, cast(u32, cast(u64, 4294967296) - cast(u64, retry + 4 - dispatch_start)));
+    native_skip_end(code, legacy);
     x64_mov_r64_memory(code, 2, 2, 8);
     x64_add_r64_r64(code, 0, 11);
     x64_add_r64_r64(code, 0, 2);
@@ -93,6 +147,8 @@ unsafe void native_checked_dispatch(
         cast(u32, cast(u64, 4294967296) - cast(u64, back + 4 - loop)));
     native_skip_end(code, exhausted);
     native_skip_end(code, foreign);
+    native_skip_end(code, frame_small); native_skip_end(code, frame_large); native_skip_end(code, frame_alignment);
+    native_skip_end(code, saved_range); native_skip_end(code, saved_alignment);
     // native_fault_stub expects the Win64 stack alignment of a called function.
     x64_sub_rsp(code, 8);
 }
@@ -103,10 +159,50 @@ unsafe status native_write_image_options(
     text path,
     ref NativeArtifactOptions options
 ) {
+    if options.cache_write_event != 0 { native_cache_wait_for_write(options.cache_write_event); }
+    return native_write_image_options_mode(context, objects, path, options, false);
+}
+
+unsafe status native_write_image_options_consuming(
+    ref IrContext context, ref DBuffer objects, text path, ref NativeArtifactOptions options
+) {
+    if options.cache_write_event != 0 { native_cache_wait_for_write(options.cache_write_event); }
+    return native_write_image_options_mode(context, objects, path, options, true);
+}
+
+unsafe status native_write_image_options_mode(
+    ref IrContext context, ref DBuffer objects, text path, ref NativeArtifactOptions options, bool consume_input
+) {
+    DBuffer canonical = d_buffer_create(1); ptr byte canonical_owner = reinterpret(ptr byte, &canonical); scope d_buffer_destroy_owner(canonical_owner); bool reordered = false;
+    if !native_object_order(context, objects, canonical, reordered) { return status{code = 1}; }
+    if reordered { return native_write_image_options_mode(context, canonical, path, options, true); }
+    if options.kind == native_artifact_dll() || objects.length > 268435455 {
+        return native_write_selected_image_options(context, objects, path, options, null, consume_input);
+    }
+    ptr byte reached = memory.alloc(context.symbols.length + 1);
+    if reached == null { return status{code = 1}; }
+    scope memory.free(reached);
+    if !native_live_reached(context, objects, reached) {
+        return native_write_selected_image_options(context, objects, path, options, null, consume_input);
+    }
+    return native_write_selected_image_options(context, objects, path, options, reached, consume_input);
+}
+
+unsafe status native_write_selected_image_options(
+    ref IrContext context,
+    ref DBuffer objects,
+    text path,
+    ref NativeArtifactOptions options,
+    ptr byte reached,
+    bool consume_input
+) {
     if objects.length > 536870912 {
         io.error("error[OPENC-NATIVE-BUDGET]: native object stream exceeds 512 MiB\n");
         return status{ code = 1 };
     }
+    bool trace_memory = backend_memory_trace_enabled();
+    bool consume_objects = consume_input;
+    if trace_memory { backend_memory_trace_checkpoint("link-start", objects.length, objects.capacity); }
     NativeFunction console = sh28_console_runtime();
     ptr byte console_cleanup_owner = reinterpret(ptr byte, &console);
     scope sh28_console_runtime_destroy_owner(console_cleanup_owner);
@@ -134,6 +230,10 @@ unsafe status native_write_image_options(
         if symbol >= context.symbols.length || (entry_flag != 0 && entry != context.symbols.length) {
             objects.ok = false; break;
         }
+        if reached != null && *(reached + symbol) == cast(byte, 0) {
+            cursor = cursor + 24 + size + unwind + relocations * 8 + constants;
+            continue;
+        }
         if entry_flag != 0 { entry = symbol; }
         code_size = x64_align_up(code_size, 16);
         write_usize(addresses, symbol * size_of(usize), code_size);
@@ -154,6 +254,18 @@ unsafe status native_write_image_options(
         (!dll && entry >= context.symbols.length) {
         return status{ code = 1 };
     }
+    ptr byte constant_offsets = memory.alloc((function_count + 1) * size_of(usize));
+    if constant_offsets == null { return status{code = 1}; }
+    scope memory.free(constant_offsets);
+    DBuffer constant_data = d_buffer_create(constant_size + 512);
+    ptr byte constant_owner = reinterpret(ptr byte, &constant_data);
+    scope d_buffer_destroy_owner(constant_owner);
+    native_copy_range(constant_data, console.constants, 0, console.constants.length);
+    if !native_intern_constant_pools(objects, constant_data, constant_offsets, function_count, reached) {
+        return status{code = 1};
+    }
+    constant_size = constant_data.length;
+    if trace_memory { backend_memory_trace_checkpoint("constants-interned", constant_data.length, constant_data.capacity); }
     Pe32RuntimeLayout layout = pe32_runtime_layout();
     layout.rdata_rva = x64_align_up(layout.text_rva + code_size, 4096);
     layout.data_rva = x64_align_up(layout.rdata_rva + 1536 + constant_size, 4096);
@@ -188,8 +300,25 @@ unsafe status native_write_image_options(
         next_rva = x64_align_up(rsrc_rva + rsrc.length, 4096);
     }
     layout.image_size = next_rva;
-    if options.cache_write_event != 0 { native_cache_wait_for_write(options.cache_write_event); }
-    X64Code code = x64_code_create(code_size + 64, 1);
+    usize image_bytes = 1024 + x64_align_up(code_size, 512) + x64_align_up(1536 + constant_size, 512) +
+        512 + x64_align_up((function_count + 4) * 12, 512) + x64_align_up(unwind_size, 512) + 512 + 512;
+    if dll { image_bytes = image_bytes + x64_align_up(edata.length, 512); }
+    if has_rsrc { image_bytes = image_bytes + x64_align_up(rsrc.length, 512); }
+    DBuffer image = d_buffer_create(image_bytes);
+    usize constant_raw = 1024 + x64_align_up(code_size, 512) + 1536;
+    if image.data == null || constant_raw > image.capacity || constant_size > image.capacity - constant_raw {
+        d_buffer_destroy(image); d_buffer_destroy(rsrc); d_buffer_destroy(edata);
+        return status{code = 1};
+    }
+    DBuffer constant_view = DBuffer{data = image.data + constant_raw, length = 0, capacity = constant_size, ok = true};
+    d_put_raw(constant_view, constant_data.data, constant_size);
+    d_buffer_destroy(constant_data);
+    image.ok = image.ok && constant_view.ok;
+    if trace_memory { backend_memory_trace_checkpoint("image-allocated", image.capacity, objects.length); }
+    X64Code code = x64_code_create(1, 1);
+    d_buffer_destroy(code.bytes);
+    code.bytes = DBuffer{data = image.data + 1024, length = 0, capacity = code_size, ok = image.ok};
+    code.byte_limit = code_size;
     if dll {
         x64_mov_r64_imm64(code, 0, cast(u64, 1));
         x64_ret(code);
@@ -242,15 +371,23 @@ unsafe status native_write_image_options(
             code, 0, read_usize(addresses, entry * size_of(usize))
         );
     }
-    DBuffer constant_data = d_buffer_create(constant_size + 512);
-    native_copy_range(constant_data, console.constants, 0, console.constants.length);
     cursor = 0;
+    usize constant_ordinal = 0;
     while cursor < objects.length && linked {
         usize symbol = native_read_u32(objects, cursor);
         usize size = native_read_u32(objects, cursor + 8);
         usize unwind = native_read_u32(objects, cursor + 12);
         usize relocations = native_read_u32(objects, cursor + 16);
         usize constants = native_read_u32(objects, cursor + 20);
+        if reached != null && *(reached + symbol) == cast(byte, 0) {
+            cursor = cursor + 24 + size + unwind + relocations * 8 + constants;
+            if consume_objects {
+                bool consumed = native_consume_objects_prefix(objects, cursor);
+                linked = linked && objects.ok;
+                if consumed && trace_memory { backend_memory_trace_checkpoint("objects-consumed", objects.length, objects.capacity); }
+            }
+            continue;
+        }
         usize start = read_usize(addresses, symbol * size_of(usize));
         while code.bytes.length < start && code.ok { x64_nop(code); }
         native_copy_range(code.bytes, objects, cursor + 24, size);
@@ -283,7 +420,7 @@ unsafe status native_write_image_options(
                 usize constant_offset = target - cast(usize, 2147483648);
                 if constant_offset >= constants { linked = false; break; }
                 destination = layout.rdata_rva - layout.text_rva + 1536 +
-                    constant_data.length + constant_offset;
+                    read_usize(constant_offsets, constant_ordinal * size_of(usize)) + constant_offset;
             }
             else if target >= cast(usize, 1073741824) {
                 usize imported = target - cast(usize, 1073741824);
@@ -315,11 +452,18 @@ unsafe status native_write_image_options(
             x64_patch_u32(code, start + offset, encoded);
             index = index + 1;
         }
-        native_copy_range(constant_data, objects, relocation + relocations * 8, constants);
         cursor = relocation + relocations * 8 + constants;
+        constant_ordinal = constant_ordinal + 1;
+        if consume_objects {
+            bool consumed = native_consume_objects_prefix(objects, cursor);
+            linked = linked && objects.ok;
+            if consumed && trace_memory { backend_memory_trace_checkpoint("objects-consumed", objects.length, objects.capacity); }
+        }
     }
+    if trace_memory { backend_memory_trace_checkpoint("code-complete", image.capacity, objects.length); }
     d_buffer_destroy(objects);
     objects = DBuffer{data = null, length = 0, capacity = 0, ok = true};
+    if trace_memory { backend_memory_trace_checkpoint("objects-released", image.capacity, 0); }
     Pe32Section text_section = native_section(".text", code.bytes.length, layout.text_rva, 1024, pe32_section_code());
     Pe32Section rdata_section = native_section(".rdata", 1536 + constant_size, layout.rdata_rva, text_section.raw_pointer + text_section.raw_size, pe32_section_read_only_data());
     Pe32Section data_section = native_section(".data", 512, layout.data_rva, rdata_section.raw_pointer + rdata_section.raw_size, pe32_section_read_write_data());
@@ -364,10 +508,12 @@ unsafe status native_write_image_options(
     pe32_pad_to(data, 512);
     DBuffer tls = pe32_build_tls();
     DBuffer reloc = pe32_build_relocations(layout);
-    DBuffer image = d_buffer_create(raw_end);
-    x64_copy_bytes(image, headers); x64_copy_bytes(image, code.bytes);
+    if raw_end != image.capacity || headers.length != 1024 { image.ok = false; }
+    x64_copy_bytes(image, headers);
+    image.length = 1024 + code.bytes.length;
     pe32_pad_to(image, rdata_section.raw_pointer); x64_copy_bytes(image, rdata);
-    x64_copy_bytes(image, constant_data);
+    if image.length != constant_raw { image.ok = false; }
+    else { image.length = image.length + constant_size; }
     pe32_pad_to(image, data_section.raw_pointer);
     x64_copy_bytes(image, data);
     pe32_pad_to(image, pdata_section.raw_pointer); x64_copy_bytes(image, pdata);
@@ -384,15 +530,16 @@ unsafe status native_write_image_options(
     }
     pe32_pad_to(image, raw_end);
     status written = status{ code = 1 };
+    if trace_memory { backend_memory_trace_checkpoint("publication-start", image.length, image.capacity); }
     if linked && code.ok && image.ok && headers.ok && pdata.ok && xdata.ok &&
         edata.ok && rsrc.ok && (!dll || export_count != 0) {
         written = file.write_bytes(path, image.data, image.length);
     } else { io.error("error[OPENC-NATIVE-LINK]: unresolved or invalid native relocation\n"); }
+    code.bytes = DBuffer{data = null, length = 0, capacity = 0, ok = false};
     d_buffer_destroy(image); d_buffer_destroy(reloc); d_buffer_destroy(tls);
     d_buffer_destroy(data); d_buffer_destroy(rdata); d_buffer_destroy(headers);
     d_buffer_destroy(xdata); d_buffer_destroy(pdata); x64_code_destroy(code);
     d_buffer_destroy(rsrc); d_buffer_destroy(edata);
-    d_buffer_destroy(constant_data);
     return written;
 }
 

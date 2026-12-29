@@ -58,15 +58,13 @@ unsafe ResolutionParsedSource resolution_parse_source_retained_profiled(
     usize source_length = text.byte_length(source);
     if profile.enabled { part_started = process.monotonic_milliseconds(); }
     PackedBuffer tokens = PackedBuffer{
-        length = 0, capacity = source_length + 2
+        length = 0, capacity = lexer_token_capacity(source)
     };
     PackedBuffer diagnostics = PackedBuffer{
-        length = 0, capacity = source_length * 4 + 8
+        length = 0, capacity = 0
     };
     ptr byte token_data = memory.alloc(tokens.capacity * record_stride());
-    ptr byte diagnostic_data = memory.alloc(
-        diagnostics.capacity * record_stride()
-    );
+    ptr byte diagnostic_data = null;
     lex_source(source, token_data, tokens, diagnostic_data, diagnostics);
     if profile.enabled {
         profile.lex_ms = profile.lex_ms +

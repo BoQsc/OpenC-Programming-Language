@@ -1,0 +1,20 @@
+{
+  "schema": "openc.sh39.test_fixture_migration.v1",
+  "state": "AUTHORED_NOT_QUALIFIED",
+  "source_unit": "compiler/selfhost/source/sh39_reference_cases37.p",
+  "prior_source_sha256": "b50a107f6ecc49f4bd3ea764f1fa1cf6dd46b61160075948cc5adababdfcdf73",
+  "data": "tests/sh39/library-gates/cases.author.json",
+  "data_sha256": "b5e9a84d75016f6d3ebd89a219453136817368d3cac78844e2cfe03e4d7cf2c5",
+  "retained_cases": 19,
+  "retained_generated_programs": 17,
+  "retained_environment_helpers": 1,
+  "transformation": "Exact literal extraction of the fixed prefix, all nineteen case names/bodies and the environment helper. Rendering, frontend validation and publication/check logic remain embedded OpenC.",
+  "development_evidence": {
+    "compiler_sha256": "4ecff5da22eee38432e6c62e5451fb1ee876dcc95975ed3152981fbc53122994",
+    "generated_outputs_byte_equal": true,
+    "qualification_claimed": false
+  },
+  "external_verifier_implementation": false,
+  "helper_executable_implementation": false,
+  "historical_certificates_modified": false
+}

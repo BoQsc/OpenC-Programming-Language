@@ -3,13 +3,10 @@ Capabilities and availability
 Source: docs/CAPABILITIES.md
 
 OpenC capabilities and availability
-
 SH-37 current-source additions
-
 The development compiler identifies itself as 1.4.0-dev.SH37 plus its binary
 SHA-256 and executable path. This is separate from the historical release labels
 below. Full Reference remains the primary lookup path.
-
 - Imports are source-local; exported short type names and constructors agree.
   Missing imports and ambiguous short types are rejected; ownership is unchanged.
 - Public line/chunk input, byte access, UTF-16 conversion, integer parsing and
@@ -22,18 +19,14 @@ below. Full Reference remains the primary lookup path.
 - Three complete programs (../programs/README.md#sh-37-everyday-programs) and
   the qualification contract (SH37_QUALIFICATION.md) define tested scope. No GUI,
   networking framework, concurrency framework, registry or new target is implied.
-
 Historical release map
-
 This is the discovery map for developers evaluating what to build with OpenC.
 Use the reference [[reference]] for definitions and signatures. The supported
 release target is Windows x86-64 Hosted; the Core language level is 1.0 and the
 published compiler/workbench release is 1.2.0 (https://github.com/BoQsc/OpenC-Programming-Language/releases/tag/v1.2.0)
 (SH-29 complete). See the exact qualification record (../VERIFICATION_STATUS.md);
 later source or documentation edits do not inherit release qualification.
-
 Availability labels
-
 - Released: included in the published 1.2.0 workbench's supported scope.
 - Repository interface: authored library surface or projection available
   in the source tree; its presence does not imply it is in the single EXE.
@@ -41,9 +34,7 @@ Availability labels
   source/binary. A preview is not a new qualified release.
 - Outside supported scope: proposals, other target providers, or facilities
   without the release claim stated here.
-
 Language, execution, and development
-
 | Capability | Availability | Boundary / reference |
 | --- | --- | --- |
 | Ahead-of-time native executable compilation | Released | Windows x64 PE32+; generated executables run independently of OpenC. Native backend (../release/SH19_COMPILER_CAPABLE_NATIVE_BACKEND_EVIDENCE.md) |
@@ -57,9 +48,7 @@ Language, execution, and development
 | Full offline reference, API/diagnostic lookup, search and example export/open | Released (1.2.0 / SH-29) | openc docs; Reference/F1 opens a separate reader; the terminal view preserves the source buffer. Workflow [[workbench]] |
 | CRT-free backend and self-hosted compiler | Released | Normal compilation uses the OpenC backend; D, C, Python, TinyCC, an external assembler and external linker are not required product dependencies. Optional historical tools remain in the repository. |
 | Windows ABI / external binary interfaces | Windows implementation and audits exist | Separate from claiming every authored Native provider or target is qualified. ABI evidence (../release/SH15_WINDOWS_X64_ABI_MACHINE_CODE_EVIDENCE.md), Native contract [[native]] |
-
 Libraries: bundled surface versus repository surface
-
 | Surface | Available operations | Packaging / limits |
 | --- | --- | --- |
 | system.io | Print text/primitives, line output, error output | Embedded Hosted module; contract [[api.system.io]] |
@@ -72,25 +61,20 @@ Libraries: bundled surface versus repository surface
 | Other friendly windows.* modules | Files, heaps, process/events, console, graphics, registry, shell, Winsock session/hostname | Repository interfaces; arrange source-module registration for a consuming project. Exact surface [[windows-modules]] |
 | windows.com, windows.winrt | Explicit COM/WinRT lifetime and interface adapters | Repository interfaces and Windows-specific contracts; not general first-class callbacks or a universal object runtime. |
 | windows.raw.* | Generated Windows metadata projection | Low-level, separate from friendly wrappers; inventory is not a claim that every metadata record is directly callable. |
-
 The declaration catalog [[api-catalog]] enumerates actual public
 source declarations. Native, script and REPL support must be checked separately.
 For example, the small windows.network module does not supply an HTTP client,
 HTTP server, or a full socket framework. Such facilities should not be inferred
 from its name.
-
 The embedded allowlist is defined by
-sh28_generate_content.py (../compiler/selfhost/sh28_generate_content.py).
+`sh28_generate_content.py` (../compiler/selfhost/sh28_generate_content.py).
 The single-source native driver registers six Hosted modules plus
 windows.foundation and windows.window in its temporary project. The full
 repository library project (../standard_library/openc.project.json) registers
 the wider surface. These are different discovery paths.
-
 Released workbench improvements (1.2.0)
-
 The following enhancements shipped in 1.2.0 after the 1.1.0 publication;
 the immutable public 1.1.0 asset remains unchanged:
-
 - desktop double-click startup selects the graphical editor;
 - Run saves untitled code to a random .p recovery file without a filename dialog;
 - short editor scripts accept the final-expression convenience;
@@ -100,13 +84,10 @@ the immutable public 1.1.0 asset remains unchanged:
 - per-user association controls read the actual handler and enable/disable
   OpenC's ordinary default and owned candidates. Protected Windows choices may
   still take precedence.
-
 See WORKBENCH [[workbench]] and the SH-29 qualification record (../VERIFICATION_STATUS.md).
 All ten release gates passed on the exact qualified binary; this does not
 establish that every later master workflow is green.
-
 Outside the supported claim
-
 - Linux, freestanding, ARM64 and separate Native-provider target records are
   not qualified release targets merely because sources or metadata exist.
 - Concurrency proposals are not Core 1.0 functionality.
@@ -115,9 +96,7 @@ Outside the supported claim
 - OpenC source is not C-compatible; ABI interoperation is a different contract.
 - General framework-sized networking, GUI, package ecosystem, and cross-platform
   compatibility claims require their own implementations and evidence.
-
 Documentation delivery status
-
 The source tree contains direct language/tool lookup, per-declaration Hosted
 and Windows API contracts, generated inventories, canonical runnable recipes,
 and a progressive guide [[developer-guide]]. SH-29 adds searchable reference

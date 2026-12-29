@@ -1,0 +1,135 @@
+{
+  "schema": "openc.sh39.native_inventory.v1",
+  "gate": "native-outputs",
+  "case_count": 14,
+  "allow_selection": false,
+  "authority": "compiler/selfhost/verify_sh28_native_outputs.py",
+  "rows": [
+    {
+      "name": "file_handle",
+      "source": "import system.file;\nimport system.memory;\nimport system.io;\ni32 main() {\n    file.File output; status opened=file.open_write(\"bytes.bin\", true, out output);\n    if !opened.ok {return 1;}\n    status written=file.write_all(output, \"abcd\");\n    if !written.ok { file.close(output); return 2; }\n    status flushed=file.flush(output); file.close(output);\n    if !flushed.ok {return 3;}\n    file.File input; status read_open=file.open_read(\"bytes.bin\", out input);\n    if !read_open.ok {return 4;}\n    memory.Bytes bytes; status read=file.read_all(input, out bytes);\n    file.close(input); if !read.ok {return 5;}\n    io.print(bytes.length); io.println(\"\"); memory.bytes_destroy(bytes); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/file_handle.p",
+      "result": 0,
+      "stdout": "4\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "file_text",
+      "source": "import system.file;\nimport system.io;\ni32 main() {\n    status written=file.write_text(\"effect.txt\", \"payload 🙂\\n\");\n    if !written.ok {return 1;}\n    text value; status loaded=file.read_text(\"effect.txt\", out value);\n    if !loaded.ok {return 2;}\n    io.print(value); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/file_text.p",
+      "result": 0,
+      "stdout": "payload 🙂\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "file_bytes",
+      "source": "import system.file;\nimport system.memory;\nimport system.io;\nunsafe i32 main() {\n    ptr byte data=memory.alloc(3); scope memory.free(data);\n    *data=cast(byte,65); *(data+1)=cast(byte,0); *(data+2)=cast(byte,66);\n    status written=file.write_bytes(\"raw.bin\",data,3); if !written.ok {return 1;}\n    ptr byte loaded; usize count; status read=file.read_bytes_raw(\"raw.bin\",out loaded,out count);\n    if !read.ok {return 2;} scope memory.free(loaded);\n    io.print(count); io.print(\":\"); io.print(cast(u8,*(loaded+2))); io.println(\"\");\n    memory.Bytes owned; status owned_read=file.read_bytes(\"raw.bin\",out owned);\n    if !owned_read.ok {return 3;} memory.bytes_destroy(owned); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/file_bytes.p",
+      "result": 0,
+      "stdout": "3:66\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "memory_bytes",
+      "source": "import system.memory;\nimport system.io;\nunsafe i32 main() {\n    memory.Bytes a; status sa=memory.allocate(8, out a); if !sa.ok {return 1;}\n    scope memory.bytes_destroy(a);\n    memory.Bytes b; status sb=memory.allocate(8, out b); if !sb.ok {return 2;}\n    scope memory.bytes_destroy(b);\n    *a.data=cast(byte, 65); memory.copy(b, a, 1);\n    if *b.data != cast(byte, 65) {return 3;}\n    memory.move(a, b, 1);\n    memory.clear(b); io.print(cast(u8, *b.data)); io.println(\"\"); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/memory_bytes.p",
+      "result": 0,
+      "stdout": "0\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "path_public",
+      "source": "import system.path;\nimport system.memory;\nimport system.text;\nimport system.io;\ni32 main() {\n    memory.Bytes joined; status result=path.join(\"alpha\", \"beta\", out joined);\n    if !result.ok {return 1;}\n    scope memory.bytes_destroy(joined);\n    io.print(path.is_absolute(\"C:\\\\alpha\")); io.println(\"\"); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/path_public.p",
+      "result": 0,
+      "stdout": "true\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "text_utf8",
+      "source": "import system.text;\nimport system.io;\ni32 main() {\n    text value=\"A🙂\"; io.print(text.length(value)); io.print(\":\");\n    io.print(text.byte_length(value)); io.print(\":\");\n    u32 scalar; status got=text.scalar_at(value, 1, out scalar);\n    if !got.ok {return 1;} io.print(scalar); io.print(\":\");\n    u8 missing; status failed=text.byte_at(value, 99, out missing);\n    io.print(failed.ok); io.println(\"\"); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/text_utf8.p",
+      "result": 0,
+      "stdout": "2:5:128578:false\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "text_bytes",
+      "source": "import system.text;\nimport system.memory;\nimport system.io;\ni32 main() {\n    memory.Bytes bytes; status encoded=text.encode_utf8(\"A🙂\",out bytes);\n    if !encoded.ok { return 1; }\n    text decoded; status read=text.decode_utf8(bytes,out decoded);\n    memory.bytes_destroy(bytes); if !read.ok { return 2; }\n    io.print(text.equal(decoded,\"A🙂\")); io.print(\":\");\n    io.print(text.compare(\"a\",\"b\")); io.println(\"\"); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/text_bytes.p",
+      "result": 0,
+      "stdout": "true:-1\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "text_slice_concat",
+      "source": "import system.text;\nimport system.io;\ni32 main(){text part;status sliced=text.slice(\"abcd\",1,2,out part);if sliced.ok {text joined=text.concat(part,\"!\");io.println(joined);}return 0;}\n",
+      "original_source": "tests/sh28_core_differential/text_slice_concat.p",
+      "result": 0,
+      "stdout": "b!\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "process_run",
+      "source": "import system.process;\nimport system.text;\nimport system.io;\ni32 main() {\n    i32 code; text output;\n    status result=process.run(\"cmd /d /c \\\"echo child&exit /b 7\\\"\", out code, out output);\n    if !result.ok {return 1;}\n    io.print(code); io.print(\":\"); io.println(text.trim(output)); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/process_run.p",
+      "result": 0,
+      "stdout": "7:child\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "process_locations",
+      "source": "import system.process;\nimport system.path;\nimport system.text;\nimport system.io;\ni32 main() {\n    text cwd=process.current_directory(); text directory=process.executable_directory();\n    text executable=process.executable_path();\n    io.print(text.byte_length(cwd)>0); io.print(\":\");\n    io.print(text.byte_length(directory)>0); io.print(\":\");\n    io.print(text.byte_length(executable)>0); io.println(\"\"); return 0;\n}\n",
+      "original_source": "tests/sh28_core_differential/process_locations.p",
+      "result": 0,
+      "stdout": "true:true:true\n",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "renamed-abi-direct",
+      "source": "import system.io; external(c,\"oc_text_scalar_at\") status arbitrary_name(text v,usize i,out u32 s); i32 main(){u32 s;status q=arbitrary_name(\"A🙂\",1,out s);if !q.ok{return 1;}io.print(s);return 0;}",
+      "original_source": "",
+      "result": 0,
+      "stdout": "128578",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "renamed-abi-forward",
+      "source": "import system.io; external(c,\"oc_text_scalar_at\") status arbitrary_name(text v,usize i,out u32 s); status wrap(text v,usize i,out u32 s){return arbitrary_name(v,i,out s);} i32 main(){u32 s;status q=wrap(\"A🙂\",1,out s);if !q.ok{return 1;}io.print(s);return 0;}",
+      "original_source": "",
+      "result": 0,
+      "stdout": "128578",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "ordinary-out-pointer",
+      "source": "import system.io;import system.memory; external(c,\"oc_file_read_bytes_raw\") unsafe status read(text p,out ptr byte d,out usize n); unsafe i32 main(){ptr byte p;usize n;status s=read(\"missing-file-6a127.bin\",out p,out n);io.print(s.code);return 0;}",
+      "original_source": "",
+      "result": 0,
+      "stdout": "-9",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    },
+    {
+      "name": "concat-embedded-nul",
+      "source": "import system.io;import system.text; unsafe i32 main(){text s=text.concat(\"A\\0\",\"🙂\");io.print(text.byte_length(s));io.print(\":\");io.print(cast(u8,text.byte_at_unchecked(s,1)));return 0;}",
+      "original_source": "",
+      "result": 0,
+      "stdout": "6:0",
+      "mode": "accept",
+      "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+    }
+  ]
+}

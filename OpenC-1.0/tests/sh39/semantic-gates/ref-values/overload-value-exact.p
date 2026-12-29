@@ -1,0 +1,2 @@
+import system.io;
+i32 choose(i64 x){return 1;}i32 choose(i32 x){return 54;}i32 call(ref i32 x){return choose(x);}i32 main(){i32 x=3;return call(x);}

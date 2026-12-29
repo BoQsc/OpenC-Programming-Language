@@ -1,0 +1,11 @@
+{
+  "name": "SH39 partition benchmark fixture",
+  "version": "1.0.0",
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "modules": {
+    "probe.value": ["source/value.p"],
+    "probe.main": ["source/main.p"]
+  }
+}

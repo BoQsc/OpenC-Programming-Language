@@ -1,0 +1,1 @@
+i32 sum(i32[] s) { i32 total = 0; usize i = 0; while i < s.length { total = total + s[i]; i = i + 1; } return total; } i32 main() { i32[3] a = {1,2,3}; return sum(a) - 6; }

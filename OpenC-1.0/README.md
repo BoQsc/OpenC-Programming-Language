@@ -28,7 +28,19 @@ An experienced developer can use the reference directly without entering a
 beginner course. The [SH-29 documentation plan](docs/DEVELOPER_REFERENCE_PLAN.md)
 records that priority, the generation requirements and completion gates.
 
-## Current development: SH-38
+## Current development: SH-39
+
+SH-39 migrates maintained first-party development automation to implementations
+embedded in the single OpenC executable. See the [implementation plan](docs/sh39/PLAN.md)
+and [native workflow contract](docs/sh39/workflow.md). This work is **not yet
+qualified**: an available command or a component pass does not establish a
+complete passing same-binary matrix.
+
+The executable size goal remains **12 MiB**. **20 MiB is an architecture-revision
+warning, not a replacement goal.** No companion scripting interpreter or
+extracted implementation payload counts as self-contained automation.
+
+## Previous development milestone: SH-38
 
 The current source develops friendly typed scripting and headless automation.
 Read the [complete API reference](docs/sh38/generated/API_REFERENCE.md) first,

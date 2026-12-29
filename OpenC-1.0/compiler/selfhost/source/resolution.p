@@ -68,6 +68,18 @@ usize resolution_symbol_parameter() { return 7; }
 usize resolution_symbol_variable() { return 8; }
 usize resolution_symbol_field() { return 9; }
 
+unsafe usize resolution_symbol_bound(ptr byte syntax_data, ref PackedBuffer syntax) {
+    usize count = 0;
+    usize node = 0;
+    while node < syntax.length {
+        usize kind = read_record_field(syntax_data, node, 0);
+        if kind == 2 || kind == 3 || kind == 4 || kind == 5 || kind == 6 ||
+            kind == 7 || kind == 9 || kind == 10 || kind == 12 { count = count + 1; }
+        node = node + 1;
+    }
+    return count;
+}
+
 usize resolution_pack_span(usize start, usize length) {
     return start * cast(usize, 4294967296) + length;
 }

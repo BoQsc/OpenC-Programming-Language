@@ -95,6 +95,7 @@ unsafe DBuffer native_build_coff_object_prepared(
     ptr byte external_targets = null;
     bool stable_ok = true;
     bool borrowed_identity = false;
+    bool compact_cleanup = false;
     if stable_symbols && context.symbols.length > 262144 {
         io.error("error[OPENC-COFF-STABLE-BUDGET]: too many symbols\n");
         stable_ok = false;
@@ -240,7 +241,11 @@ unsafe DBuffer native_build_coff_object_prepared(
         usize target_symbol = 5;
         usize addend = 0;
         if target != cast(usize, 4294967295) {
-            if target >= cast(usize, 2147483648) {
+            if target == cast(usize, 4294967293) {
+                target_symbol = 7;
+            } else if target >= cast(usize, 3221225472) {
+                target_symbol = 2; addend = target - cast(usize, 3221225472);
+            } else if target >= cast(usize, 2147483648) {
                 target_symbol = 1; addend = target - cast(usize, 2147483648);
             } else {
                 target_symbol = 8 + function_count + target - cast(usize, 1073741824);
@@ -258,6 +263,7 @@ unsafe DBuffer native_build_coff_object_prepared(
         usize relocations = native_read_u32(objects, cursor + 16);
         usize constants = native_read_u32(objects, cursor + 20);
         usize start = read_usize(addresses, symbol * size_of(usize));
+        if size >= 16 && memory.load_usize(objects.data + cursor + 24 + size - 16) == 1329812815 { compact_cleanup = true; }
         pe32_pad_to(text_data, start);
         native_copy_range(text_data, objects, cursor + 24, size);
         usize unwind_at = read_usize(
@@ -412,7 +418,8 @@ unsafe DBuffer native_build_coff_object_prepared(
     coff_put_symbol(output, ".data", 0, 3, 0, 3, strings);
     coff_put_symbol(output, ".pdata", 0, 4, 0, 3, strings);
     coff_put_symbol(output, ".xdata", 0, 5, 0, 3, strings);
-    coff_put_symbol(output, "$openc_checked_fault", 0, 1, 32, 3, strings);
+    text checked_name = "$openc_checked_fault"; if compact_cleanup { checked_name = "$openc_checked_fault_v2"; }
+    coff_put_symbol(output, checked_name, 0, 1, 32, 3, strings);
     coff_put_symbol(output, "$openc_target_fault", 16, 1, 32, 3, strings);
     coff_put_symbol(output, "$openc_console_write", 32, 1, 32, 3, strings);
     usize local_exported_count = 0;

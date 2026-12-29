@@ -10,11 +10,9 @@ usize sh31_icon_find(text name) {
     usize index=0;while index<sh31_icon_count() {if text.equal(name,sh31_icon_name(index)) {return index;}index=index+1;}return sh31_icon_count();
 }
 unsafe bool sh31_icon_unpack(text data,ptr byte pixels) {
-    usize at=0;usize written=0;usize length=text.byte_length(data);if length%2!=0 {return false;}
-    while at<length {usize token=sh31_octet(data,at);at=at+2;usize count=token+1;if token>=128 {count=token-128+3;}if count>9216-written {return false;}
-        if token<128 {if count>(length-at)/2 {return false;}usize end=written+count;while written<end {*(pixels+written)=cast(byte,sh31_octet(data,at));written=written+1;at=at+2;}}
-        else {if length-at<4 {return false;}usize distance=sh31_octet(data,at)+sh31_octet(data,at+2)*256;at=at+4;if distance==0 || distance>written {return false;}usize end=written+count;while written<end {*(pixels+written)=*(pixels+written-distance);written=written+1;}}
-    }return written==9216;
+    if pixels==null {return false;}
+    DBuffer output=DBuffer{data=pixels,length=0,capacity=9216,ok=true};
+    return sh28_content_decode(data,9216,output);
 }
 unsafe bool sh31_icons_init(ref Sh28Host host,ref Sh31Design design) {
     design.icons=memory.alloc(sh31_icon_count()*size_of(Sh31Icon));sh28_workbench_zero(design.icons,sh31_icon_count()*size_of(Sh31Icon));

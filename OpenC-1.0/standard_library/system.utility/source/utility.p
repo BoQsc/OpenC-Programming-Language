@@ -164,33 +164,41 @@ void store_word(ref memory.Bytes value, usize index, u32 word) {
     store_byte(value, index + 2, cast(u8, (word >> 8) & 255)); store_byte(value, index + 3, cast(u8, word & 255));
 }
 
-export status sha256(ref const memory.Bytes value, out memory.Bytes result) {
-    if value.length > byte_limit() { return status{code = 2}; }
+export resource Sha256 {
+    memory.Bytes buffer;
+    u64 total;
+    u64 limit;
+    usize used;
+    bool finished;
+}
+
+export status sha256_begin(u64 byte_limit, out Sha256 result) {
+    if byte_limit > 2305843009213693951 { return status{code = 2}; }
+    memory.Bytes buffer;
+    status allocated = memory.allocate(96, out buffer);
+    if !allocated.ok { return allocated; }
+    u32[8] initial = {1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225};
+    usize index = 0;
+    while index < 8 { store_word(buffer, index * 4, initial[index]); index = index + 1; }
+    result = Sha256{own buffer = buffer, total = 0, limit = byte_limit, used = 0, finished = false};
+    return status{code = 0};
+}
+
+export void sha256_destroy(own Sha256 value) { memory.bytes_destroy(value.buffer); }
+
+void sha256_block(ref Sha256 hash) {
     u32[64] constants = {1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298};
-    u32[8] state = {1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225};
     u32[64] schedule = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
-    usize padded = (value.length + 9 + 63) / 64 * 64; usize offset = 0;
-    while offset < padded {
-        usize index = 0;
-        while index < 16 {
-            u32 word = 0; usize part = 0;
-            while part < 4 {
-                usize position = offset + index * 4 + part; u8 character = 0;
-                if position < value.length { character = load_byte(value, position); }
-                else if position == value.length { character = 128; }
-                else if position >= padded - 8 { character = cast(u8, (cast(u64, value.length) * 8 >> cast(u32, (padded - position - 1) * 8)) & 255); }
-                word = (word << 8) | cast(u32, character); part = part + 1;
-            }
-            schedule[index] = word; index = index + 1;
-        }
+    usize index = 0;
+    while index < 16 { schedule[index] = load_word(hash.buffer, 32 + index * 4); index = index + 1; }
         while index < 64 {
             u32 earlier = schedule[index - 15]; u32 later = schedule[index - 2];
             u32 first_sigma = rotate(earlier, 7) ^ rotate(earlier, 18) ^ (earlier >> 3);
             u32 second_sigma = rotate(later, 17) ^ rotate(later, 19) ^ (later >> 10);
             schedule[index] = add_words(schedule[index - 16], first_sigma, schedule[index - 7], second_sigma, 0); index = index + 1;
         }
-        u32 first = state[0]; u32 second = state[1]; u32 third = state[2]; u32 fourth = state[3];
-        u32 fifth = state[4]; u32 sixth = state[5]; u32 seventh = state[6]; u32 eighth = state[7];
+        u32 first = load_word(hash.buffer, 0); u32 second = load_word(hash.buffer, 4); u32 third = load_word(hash.buffer, 8); u32 fourth = load_word(hash.buffer, 12);
+        u32 fifth = load_word(hash.buffer, 16); u32 sixth = load_word(hash.buffer, 20); u32 seventh = load_word(hash.buffer, 24); u32 eighth = load_word(hash.buffer, 28);
         index = 0;
         while index < 64 {
             u32 sigma = rotate(fifth, 6) ^ rotate(fifth, 11) ^ rotate(fifth, 25);
@@ -203,11 +211,55 @@ export status sha256(ref const memory.Bytes value, out memory.Bytes result) {
             fourth = third; third = second; second = first; first = add_words(temporary, other, 0, 0, 0);
             index = index + 1;
         }
-        state[0] = add_words(state[0], first, 0, 0, 0); state[1] = add_words(state[1], second, 0, 0, 0); state[2] = add_words(state[2], third, 0, 0, 0); state[3] = add_words(state[3], fourth, 0, 0, 0);
-        state[4] = add_words(state[4], fifth, 0, 0, 0); state[5] = add_words(state[5], sixth, 0, 0, 0); state[6] = add_words(state[6], seventh, 0, 0, 0); state[7] = add_words(state[7], eighth, 0, 0, 0);
-        offset = offset + 64;
+        store_word(hash.buffer, 0, add_words(load_word(hash.buffer, 0), first, 0, 0, 0)); store_word(hash.buffer, 4, add_words(load_word(hash.buffer, 4), second, 0, 0, 0)); store_word(hash.buffer, 8, add_words(load_word(hash.buffer, 8), third, 0, 0, 0)); store_word(hash.buffer, 12, add_words(load_word(hash.buffer, 12), fourth, 0, 0, 0));
+        store_word(hash.buffer, 16, add_words(load_word(hash.buffer, 16), fifth, 0, 0, 0)); store_word(hash.buffer, 20, add_words(load_word(hash.buffer, 20), sixth, 0, 0, 0)); store_word(hash.buffer, 24, add_words(load_word(hash.buffer, 24), seventh, 0, 0, 0)); store_word(hash.buffer, 28, add_words(load_word(hash.buffer, 28), eighth, 0, 0, 0));
+}
+
+export status sha256_update(ref Sha256 hash, ref const memory.Bytes chunk, usize start, usize count) {
+    if hash.finished { return status{code = 5}; }
+    if start > chunk.length || count > chunk.length - start { return status{code = 6}; }
+    if cast(u64, count) > hash.limit - hash.total { return status{code = 2}; }
+    usize index = 0;
+    while index < count {
+        store_byte(hash.buffer, 32 + hash.used, load_byte(chunk, start + index));
+        hash.used = hash.used + 1;
+        if hash.used == 64 { sha256_block(hash); hash.used = 0; }
+        index = index + 1;
     }
-    memory.Bytes digest; status allocated = memory.allocate(32, out digest); if !allocated.ok { return allocated; }
-    usize output_index = 0; while output_index < 8 { store_word(digest, output_index * 4, state[output_index]); output_index = output_index + 1; }
-    result = digest; return status{code = 0};
+    hash.total = hash.total + cast(u64, count);
+    return status{code = 0};
+}
+
+export status sha256_finish(ref Sha256 hash, out memory.Bytes result) {
+    if hash.finished { return status{code = 5}; }
+    memory.Bytes digest;
+    status allocated = memory.allocate(32, out digest);
+    if !allocated.ok { return allocated; }
+    store_byte(hash.buffer, 32 + hash.used, 128);
+    usize index = hash.used + 1;
+    while index < 64 { store_byte(hash.buffer, 32 + index, 0); index = index + 1; }
+    if hash.used >= 56 {
+        sha256_block(hash);
+        index = 0;
+        while index < 64 { store_byte(hash.buffer, 32 + index, 0); index = index + 1; }
+    }
+    u64 bits = hash.total * 8;
+    index = 0;
+    while index < 8 { store_byte(hash.buffer, 95 - index, cast(u8, (bits >> cast(u32, index * 8)) & 255)); index = index + 1; }
+    sha256_block(hash);
+    memory.copy(digest, hash.buffer, 32);
+    hash.finished = true;
+    result = digest;
+    return status{code = 0};
+}
+
+export status sha256(ref const memory.Bytes value, out memory.Bytes result) {
+    if value.length > byte_limit() { return status{code = 2}; }
+    Sha256 hash;
+    status created = sha256_begin(cast(u64, value.length), out hash);
+    if !created.ok { return created; }
+    scope sha256_destroy(hash);
+    status updated = sha256_update(hash, value, 0, value.length);
+    if !updated.ok { return updated; }
+    return sha256_finish(hash, out result);
 }

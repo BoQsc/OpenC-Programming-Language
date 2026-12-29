@@ -1,0 +1,97 @@
+{
+  "schema": "openc.sh39.filesystem_migration_golden.v1",
+  "gate": "sh39-filesystem",
+  "case_count": 8,
+  "required_observations": 16,
+  "allow_selection": false,
+  "modules": [
+    "file",
+    "io",
+    "memory",
+    "path",
+    "process",
+    "text"
+  ],
+  "rows": [
+    {
+      "name": "stream",
+      "source": "tests/sh39/filesystem/stream.p",
+      "source_sha256": "b42fb5bce1a52f5c2859ab3ecb0f386414938b3760d603397e0521155073a5ff",
+      "stdout": "SH39 streaming 17825792 bytes PASS\n",
+      "exit_code": 0,
+      "reparse": false,
+      "build_timeout_ms": 30000,
+      "run_timeout_ms": 10000
+    },
+    {
+      "name": "text_path",
+      "source": "tests/sh39/filesystem/text_path.p",
+      "source_sha256": "512adb0118d4fb349349e7683292b1d80efc34a7e2dccf2c4fae26416f3c1372",
+      "stdout": "SH39 text/path PASS\n",
+      "exit_code": 0,
+      "reparse": false,
+      "build_timeout_ms": 30000,
+      "run_timeout_ms": 10000
+    },
+    {
+      "name": "lines",
+      "source": "tests/sh39/filesystem/lines.p",
+      "source_sha256": "4aed76917a2d08c93e545aec73c02b434861431f754060f782e8b3837b8a89f5",
+      "stdout": "SH39 incremental UTF8 lines PASS\n",
+      "exit_code": 0,
+      "reparse": false,
+      "build_timeout_ms": 30000,
+      "run_timeout_ms": 10000
+    },
+    {
+      "name": "tree",
+      "source": "tests/sh39/filesystem/tree.p",
+      "source_sha256": "38d21e2847b11076d9f268285bab69ee1cee1e4d8fd45b97e01cd72f4db3acf0",
+      "stdout": "SH39 recursive walk/glob/guarded tree PASS\n",
+      "exit_code": 0,
+      "reparse": false,
+      "build_timeout_ms": 30000,
+      "run_timeout_ms": 10000
+    },
+    {
+      "name": "glob",
+      "source": "tests/sh39/filesystem/glob.p",
+      "source_sha256": "686e54e633e6e23662eab53cd9405113788008f2818b635a8be69b63e4ac3f51",
+      "stdout": "SH39 UTF8 glob matching PASS\n",
+      "exit_code": 0,
+      "reparse": false,
+      "build_timeout_ms": 30000,
+      "run_timeout_ms": 10000
+    },
+    {
+      "name": "boundaries",
+      "source": "tests/sh39/filesystem/boundaries.p",
+      "source_sha256": "e64dd455758b419062231679469cb6c231f34cd71448499e68809fe02c13c969",
+      "stdout": "SH39 limits/empty/terminal-state PASS\n",
+      "exit_code": 0,
+      "reparse": false,
+      "build_timeout_ms": 30000,
+      "run_timeout_ms": 10000
+    },
+    {
+      "name": "reparse",
+      "source": "tests/sh39/filesystem/reparse.p",
+      "source_sha256": "87db7895b770d82ae184f3e0b1e03ae5af2d027ea3250dc0603b8f4577b95aef",
+      "stdout": "SH39 junction refusal/non-following walk PASS\n",
+      "exit_code": 0,
+      "reparse": true,
+      "build_timeout_ms": 30000,
+      "run_timeout_ms": 10000
+    },
+    {
+      "name": "generator",
+      "source": "tests/sh39/filesystem/generator.p",
+      "source_sha256": "268878825816de9367b9078a11a83a82ab0c94cbbacf14a20ecc151a6adc3107",
+      "stdout": "SH39 native streaming template generator PASS\n",
+      "exit_code": 0,
+      "reparse": false,
+      "build_timeout_ms": 30000,
+      "run_timeout_ms": 10000
+    }
+  ]
+}

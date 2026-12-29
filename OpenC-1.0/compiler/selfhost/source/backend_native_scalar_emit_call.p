@@ -15,7 +15,7 @@ unsafe bool backend_native_scalar_emit_call(
         if native_runtime_call(context, function, instruction) { return true; }
         if c_builtin_is(context, instruction, "text.byte_length", "system.text.byte_length") {
             usize value = d_operand_value(context, instruction, 0);
-            x64_mov_r64_memory(function.code, 0, 4, native_slot(function, value) + 8);
+            native_text_length(context, function, value, 0);
             native_store(function, result, 0); return true;
         }
         bool hidden = result != 0 && native_indirect_aggregate(context, type_id);
@@ -59,12 +59,15 @@ unsafe bool backend_native_scalar_emit_call(
             }
         }
         usize argument = 0;
+        bool direct_arguments = !function.script_trace;
         if hidden {
-            native_address(function, result, 0);
-            x64_mov_memory_r64(function.code, 4, 0, 0);
+            if direct_arguments { native_address(function, result, 1); }
+            else { native_address(function, result, 0); x64_mov_memory_r64(function.code, 4, 0, 0); }
         }
         while argument < count {
             usize position = argument; if hidden { position = position + 1; }
+            usize register_code = 1; if position == 1 { register_code = 2; } if position == 2 { register_code = 8; } if position == 3 { register_code = 9; }
+            bool loaded_direct = false;
             usize value = d_operand_value(context, instruction, argument);
             usize parameter = c_call_parameter(context, instruction, argument);
             bool address = false;
@@ -117,19 +120,29 @@ unsafe bool backend_native_scalar_emit_call(
                         function.address_values, value) != 0 {
                         native_load(function, value, 0);
                     } else { native_address(function, value, 0); }
+                } else if direct_arguments && position < 4 {
+                    native_load_abi_scalar(function, value, register_code); loaded_direct = true;
                 } else { native_load(function, value, 0); }
             }
-            x64_mov_memory_r64(function.code, 4, position * 8, 0);
+            if direct_arguments && position < 4 {
+                if !loaded_direct { x64_mov_r64_r64(function.code, register_code, 0); }
+                usize actual = native_value_read(function, function.value_types, value);
+                bool reference_parameter = parameter < context.symbols.length && c_type_is_reference(context, read_record_field(context.symbol_data, parameter, 4));
+                if !reference_parameter && native_float_type(context, actual) { usize floating_source = 0; if loaded_direct { floating_source = register_code; } x64_movq_xmm_r64(function.code, position, floating_source); }
+            } else { x64_mov_memory_r64(function.code, 4, position * 8, 0); }
             argument = argument + 1;
         }
         sh38_native_trace_call(context, function, instruction);
         // Marshal all arguments before loading volatile ABI registers.
-        x64_mov_r64_memory(function.code, 1, 4, 0);
-        x64_mov_r64_memory(function.code, 2, 4, 8);
-        x64_mov_r64_memory(function.code, 8, 4, 16);
-        x64_mov_r64_memory(function.code, 9, 4, 24);
+        if !direct_arguments {
+            usize positions = count; if hidden { positions = positions + 1; }
+            if positions > 0 { x64_mov_r64_memory(function.code, 1, 4, 0); }
+            if positions > 1 { x64_mov_r64_memory(function.code, 2, 4, 8); }
+            if positions > 2 { x64_mov_r64_memory(function.code, 8, 4, 16); }
+            if positions > 3 { x64_mov_r64_memory(function.code, 9, 4, 24); }
+        }
         argument = 0;
-        while argument < count && argument < 4 {
+        while !direct_arguments && argument < count && argument < 4 {
             usize position = argument; if hidden { position = position + 1; }
             usize value = d_operand_value(context, instruction, argument);
             usize actual = native_value_read(function, function.value_types, value);
@@ -170,14 +183,22 @@ unsafe bool backend_native_scalar_emit_call(
     }
     if opcode == ir_op_branch() || opcode == ir_op_branch_conditional() {
         usize first = d_operand_first(context, instruction);
+        usize next_block = read_record_field(context.instruction_data, instruction, 0) + 1;
+        bool final_branch = read_usize(function.blocks, (context.blocks.length + next_block) * size_of(usize)) == instruction;
         if opcode == ir_op_branch() {
-            native_branch(function, read_record_field(context.operand_data, first, 2), 16);
+            usize target_block = read_record_field(context.operand_data, first, 2);
+            if !final_branch || target_block != next_block { native_branch(function, target_block, 16); }
         } else {
             native_load(function, d_operand_value(context, instruction, 0), 0);
             x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
             x64_emit_u8(function.code, 192);
-            native_branch(function, read_record_field(context.operand_data, first + 1, 2), 5);
-            native_branch(function, read_record_field(context.operand_data, first + 2, 2), 16);
+            usize true_block = read_record_field(context.operand_data, first + 1, 2);
+            usize false_block = read_record_field(context.operand_data, first + 2, 2);
+            if final_branch && true_block == next_block { native_branch(function, false_block, 4); }
+            else {
+                native_branch(function, true_block, 5);
+                if !final_branch || false_block != next_block { native_branch(function, false_block, 16); }
+            }
         }
         return true;
     }
@@ -211,22 +232,30 @@ unsafe bool backend_native_scalar_emit_call(
                     native_small_aggregate_bits(context, function, layout.size);
                     native_store(function, returned, 0);
                 }
-                native_load(function, d_operand_value(context, instruction, 0), 0);
+                native_load_abi_scalar(function, d_operand_value(context, instruction, 0), 0);
                 if native_float_type(context, returned_type) {
                     x64_movq_xmm_r64(function.code, 0, 0);
                 }
             }
         }
+        if function.shared_cleanup {
+            if opcode == ir_op_return() { x64_mov_memory_r64(function.code, 4, function.cleanup_result_offset, 0); }
+            x64_mov_r64_imm64(function.code, 0, cast(u64, 0));
+            x64_mov_memory_r64(function.code, 4, function.cleanup_mode_offset, 0);
+            native_branch(function, context.blocks.length, 16); return true;
+        }
+        if function.shared_return { native_branch(function, context.blocks.length, 16); return true; }
         native_scope_cleanup(context, function, instruction);
         // Cleanup calls may clobber a scalar return, so reload it afterward.
-        if opcode == ir_op_return() && !function.indirect_return {
-            native_load(function, d_operand_value(context, instruction, 0), 0);
+        if opcode == ir_op_return() && !function.indirect_return && function.scope_count != 0 {
+            native_load_abi_scalar(function, d_operand_value(context, instruction, 0), 0);
             usize returned_type = native_value_read(function, function.value_types,
                 d_operand_value(context, instruction, 0));
             if native_float_type(context, returned_type) {
                 x64_movq_xmm_r64(function.code, 0, 0);
             }
         }
+        if function.based_frame { x64_mov_r64_memory(function.code, 5, 4, function.saved_base_offset); }
         x64_add_rsp(function.code, function.frame_size); x64_ret(function.code); return true;
     }
     return false;

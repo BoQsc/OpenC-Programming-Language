@@ -1,0 +1,505 @@
+name: OpenC native source-worker proof
+
+on:
+  push:
+    branches:
+      - codex/sh27-native-chunk-proof
+      - codex/sh27-default-auto
+      - codex/sh27-streaming-parse-cache
+      - codex/sh27-parallel-declarations
+      - codex/sh27-typed-expression-cutover
+      - codex/sh27-flow-front-end-cut
+    paths:
+      - OpenC-1.0/compiler/selfhost/source/**
+      - OpenC-1.0/compiler/selfhost/openc.project.json
+      - OpenC-1.0/compiler/selfhost/bootstrap_sh27_native_parallel.py
+      - OpenC-1.0/compiler/selfhost/verify_sh27_native_chunks.py
+      - OpenC-1.0/compiler/selfhost/verify_sh27_worker_tradeoff.py
+      - OpenC-1.0/compiler/selfhost/benchmark_sh27_native_parallel.py
+      - OpenC-1.0/compiler/selfhost/benchmark_sh27_flow_parallel.py
+      - OpenC-1.0/compiler/selfhost/prepare_sh27_flow_baseline.py
+      - OpenC-1.0/compiler/selfhost/verify_sh27_flow_fallback.py
+      - OpenC-1.0/compiler/selfhost/verify_sh27_nested_aggregate.py
+      - OpenC-1.0/compiler/selfhost/verify_sh27_integer_boundaries.py
+      - OpenC-1.0/tests/sh27_nested_aggregate/**
+      - OpenC-1.0/tests/sh27_integer_literals/**
+      - OpenC-1.0/tests/sh27_integer_immediate_signed_overflow/**
+      - OpenC-1.0/tests/sh27_integer_immediate_unsigned_underflow/**
+      - OpenC-1.0/tests/sh27_integer_immediate_narrow_overflow/**
+      - OpenC-1.0/compiler/selfhost/benchmark_sh27_production.py
+      - OpenC-1.0/compiler/selfhost/windows_process_measure.py
+      - OpenC-1.0/benchmarks/sh27/**
+      - .github/workflows/openc-native-parallel.yml
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: Order-alternated pairs per workload
+        required: true
+        default: '11'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openc-sh27-native-parallel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    name: Prepare byte-exact compiler comparison inputs
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool request "{0}"'
+    steps:
+      - name: Check out candidate revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Obtain explicitly admitted native controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /.github/bootstrap/SH39_ADMISSION.json
+
+      - name: Rebuild candidate to byte-exact fixed point under RAM guards
+        run: |
+          {
+            "schema": "openc.sh39.flow_baseline_request.v1",
+            "root": ".",
+            "baseline_ref": "${{ github.sha }}",
+            "seed": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "seed_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }},
+            "output": "artifacts/sh27-native-parallel/bootstrap-current"
+          }
+
+      - name: Rebuild pinned pre-flow baseline under RAM guards
+        run: |
+          {
+            "schema": "openc.sh39.flow_baseline_request.v1",
+            "root": ".",
+            "baseline_ref": "fd4f630",
+            "seed": ".github/bootstrap/openc-stage0.exe",
+            "seed_sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087",
+            "output": "artifacts/sh27-native-parallel/flow-baseline"
+          }
+
+      - name: Rebuild pinned pre-aggregate compiler under RAM guards
+        run: |
+          {
+            "schema": "openc.sh39.flow_baseline_request.v1",
+            "root": ".",
+            "baseline_ref": "5038e34",
+            "seed": ".github/bootstrap/openc-stage0.exe",
+            "seed_sha256": "eadbef1f065261385c2c36d524624347f7e5cd3c021a4a1db9ccfcaf7c191087",
+            "output": "artifacts/sh27-native-parallel/aggregate-baseline"
+          }
+
+      - name: Retain exact compiler inputs and bootstrap receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: openc-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/sh27-native-parallel/bootstrap-current
+            artifacts/sh27-native-parallel/flow-baseline
+            artifacts/sh27-native-parallel/aggregate-baseline
+          if-no-files-found: error
+          retention-days: 90
+
+  correctness:
+    name: Exact output, diagnostics and absolute RAM guards
+    needs: prepare
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool request "{0}"'
+    steps:
+      - name: Check out candidate revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Obtain explicitly admitted native controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /.github/bootstrap/SH39_ADMISSION.json
+
+      - name: Download exact compiler inputs from preparation
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: openc-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/sh27-native-parallel
+
+      - name: Check SH-27 harness
+        shell: cmd
+        run: python -m unittest discover -s OpenC-1.0\tests\python -p test_sh27_production.py -v
+
+      - name: Check native conformance
+        shell: cmd
+        run: >-
+          artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe
+          validate
+          --manifest=OpenC-1.0\conformance\fixtures\MANIFEST.json
+          --output=artifacts\sh27-native-parallel\conformance.json
+
+      - name: Enforce 20-generation self-build working-set and private-byte limits
+        shell: cmd
+        run: >-
+          artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe
+          benchmark
+          --project=OpenC-1.0\compiler\selfhost\openc.project.json
+          --output=artifacts\sh27-native-parallel\strict-self-build-benchmark.json
+          --runs=20
+
+      - name: Check Windows x64 substrate
+        shell: cmd
+        run: >-
+          python OpenC-1.0\scripts\verify_sh15_windows_x64.py
+          --compiler artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe
+          --output artifacts\sh27-native-parallel\x64-substrate.json
+          --enforce
+
+      - name: Check integer immediate boundaries in serial and adaptive modes
+        shell: cmd
+        run: >-
+          python OpenC-1.0\compiler\selfhost\verify_sh27_integer_boundaries.py
+          --compiler artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe
+          --output artifacts\sh27-native-parallel\integer-boundaries.json
+
+      - name: Check serial/parallel bytes, diagnostics, and process-tree RAM
+        run: |
+          {
+            "schema": "openc.sh39.native_chunks_request.v1",
+            "root": "OpenC-1.0",
+            "compiler": "artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe",
+            "output": "artifacts/sh27-native-parallel/source-worker-proof.json",
+            "source_chunks": 4,
+            "profile_type_queries": false
+          }
+
+      - name: Check two-worker bytes, diagnostics, and process-tree RAM
+        run: |
+          {
+            "schema": "openc.sh39.native_chunks_request.v1",
+            "root": "OpenC-1.0",
+            "compiler": "artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe",
+            "output": "artifacts/sh27-native-parallel/source-worker-two-proof.json",
+            "source_chunks": 2,
+            "profile_type_queries": false
+          }
+
+      - name: Check adaptive bytes, diagnostics, selection, and process-tree RAM
+        run: |
+          {
+            "schema": "openc.sh39.native_chunks_request.v1",
+            "root": "OpenC-1.0",
+            "compiler": "artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe",
+            "output": "artifacts/sh27-native-parallel/source-worker-auto-proof.json",
+            "source_chunks": "auto",
+            "profile_type_queries": false
+          }
+
+      - name: Profile critical-worker type queries outside timed lanes
+        run: |
+          {
+            "schema": "openc.sh39.native_chunks_request.v1",
+            "root": "OpenC-1.0",
+            "compiler": "artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe",
+            "output": "artifacts/sh27-native-parallel/source-worker-type-profile.json",
+            "source_chunks": "auto",
+            "profile_type_queries": true
+          }
+
+      - name: Check two/four-worker RAM tradeoff after strict memory gate
+        run: |
+          {
+            "schema": "openc.sh39.worker_tradeoff_request.v2",
+            "two_proof": "artifacts/sh27-native-parallel/source-worker-two-proof.json",
+            "four_proof": "artifacts/sh27-native-parallel/source-worker-proof.json",
+            "output": "artifacts/sh27-native-parallel/worker-ram-tradeoff.json",
+            "minimum_savings_mib": 32,
+            "low_memory_ceiling_mib": 128
+          }
+
+      - name: Verify current compiler threaded and explicit fallback output
+        run: |
+          {
+            "schema": "openc.sh39.flow_fallback_request.v2",
+            "root": "OpenC-1.0",
+            "compiler": "artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe",
+            "output": "artifacts/sh27-native-parallel/flow-fallback-proof.json"
+          }
+
+      - name: Reject historical ref-to-value aggregate defect
+        shell: cmd
+        run: >-
+          python OpenC-1.0\compiler\selfhost\verify_sh27_nested_aggregate.py
+          --baseline artifacts\sh27-native-parallel\flow-baseline\bootstrap\baseline\stage3\openc.exe
+          --candidate artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe
+          --output artifacts\sh27-native-parallel\nested-aggregate-proof.json
+
+      - name: Retain machine-readable evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: openc-native-correctness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/sh27-native-parallel
+          if-no-files-found: error
+          retention-days: 90
+
+  paired:
+    name: ${{ matrix.label }}
+    needs: prepare
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool request "{0}"'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"workload":"control_flow","chunks":4,"gain":true,"report":"control-flow-pairs.json","label":"Compare control-flow compilation"}
+          - {"workload":"large_functions","chunks":4,"gain":true,"report":"large-functions-pairs.json","label":"Compare large-function compilation"}
+          - {"workload":"selfhost","chunks":4,"gain":true,"report":"selfhost-pairs.json","label":"Compare full compiler self-build"}
+          - {"workload":"control_flow","chunks":2,"gain":true,"report":"two-worker-control-flow-pairs.json","label":"Compare two-worker control-flow compilation"}
+          - {"workload":"large_functions","chunks":2,"gain":true,"report":"two-worker-large-functions-pairs.json","label":"Compare two-worker large-function compilation"}
+          - {"workload":"selfhost","chunks":2,"gain":true,"report":"two-worker-selfhost-pairs.json","label":"Compare two-worker compiler self-build"}
+          - {"workload":"control_flow","chunks":"auto","gain":true,"report":"auto-control-flow-pairs.json","label":"Compare adaptive control-flow compilation"}
+          - {"workload":"large_functions","chunks":"auto","gain":true,"report":"auto-large-functions-pairs.json","label":"Compare adaptive large-function compilation"}
+          - {"workload":"selfhost","chunks":"auto","gain":true,"report":"auto-selfhost-pairs.json","label":"Compare adaptive compiler self-build"}
+    steps:
+      - name: Check out candidate revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Obtain explicitly admitted native controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /.github/bootstrap/SH39_ADMISSION.json
+
+      - name: Download exact compiler inputs from preparation
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: openc-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/sh27-native-parallel
+
+      - name: Observe paired native compilation with advisory gains
+        run: |
+          {
+            "schema": "openc.sh39.native_parallel_request.v2",
+            "root": "OpenC-1.0",
+            "compiler": "artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe",
+            "output": "artifacts/sh27-native-parallel/${{ matrix.report }}",
+            "workload": "${{ matrix.workload }}",
+            "pairs": ${{ fromJSON(inputs.pairs || '11') }},
+            "source_chunks": ${{ toJSON(matrix.chunks) }},
+            "require_gain": ${{ toJSON(matrix.gain) }}
+          }
+
+      - name: Retain machine-readable evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: openc-native-paired-${{ matrix.workload }}-${{ matrix.chunks }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/sh27-native-parallel
+          if-no-files-found: error
+          retention-days: 90
+
+  flow-paired:
+    name: ${{ matrix.label }}
+    needs: prepare
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool request "{0}"'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"workload":"control_flow","baseline":"artifacts/sh27-native-parallel/flow-baseline/bootstrap/baseline/stage3/openc.exe","gain":true,"difference":true,"limit":null,"report":"flow-control-baseline-pairs.json","label":"Compare adaptive control-flow compilation with pre-flow baseline"}
+          - {"workload":"large_functions","baseline":"artifacts/sh27-native-parallel/flow-baseline/bootstrap/baseline/stage3/openc.exe","gain":false,"difference":true,"limit":5,"report":"flow-large-baseline-pairs.json","label":"Guard adaptive large-function regression against pre-flow baseline"}
+          - {"workload":"selfhost","baseline":"artifacts/sh27-native-parallel/flow-baseline/bootstrap/baseline/stage3/openc.exe","gain":true,"difference":true,"limit":null,"report":"flow-selfhost-baseline-pairs.json","label":"Compare adaptive compiler self-build with pre-flow baseline"}
+          - {"workload":"control_flow","baseline":"artifacts/sh27-native-parallel/aggregate-baseline/bootstrap/baseline/stage3/openc.exe","gain":false,"difference":true,"limit":5,"report":"aggregate-control-pairs.json","label":"Guard control-flow speed after aggregate fix"}
+          - {"workload":"large_functions","baseline":"artifacts/sh27-native-parallel/aggregate-baseline/bootstrap/baseline/stage3/openc.exe","gain":false,"difference":true,"limit":5,"report":"aggregate-large-pairs.json","label":"Guard large-function speed after aggregate fix"}
+          - {"workload":"selfhost","baseline":"artifacts/sh27-native-parallel/aggregate-baseline/bootstrap/baseline/stage3/openc.exe","gain":false,"difference":true,"limit":5,"report":"aggregate-selfhost-pairs.json","label":"Guard compiler self-build speed after aggregate fix"}
+    steps:
+      - name: Check out candidate revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Obtain explicitly admitted native controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /.github/bootstrap/SH39_ADMISSION.json
+
+      - name: Download exact compiler inputs from preparation
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: openc-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/sh27-native-parallel
+
+      - name: Observe paired flow compilation with advisory relative targets
+        run: |
+          {
+            "schema": "openc.sh39.flow_parallel_request.v2",
+            "root": "OpenC-1.0",
+            "baseline": "${{ matrix.baseline }}",
+            "candidate": "artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe",
+            "output": "artifacts/sh27-native-parallel/${{ matrix.report }}",
+            "workload": "${{ matrix.workload }}",
+            "pairs": ${{ fromJSON(inputs.pairs || '11') }},
+            "source_chunks": "auto",
+            "require_gain": ${{ toJSON(matrix.gain) }},
+            "allow_binary_difference": ${{ toJSON(matrix.difference) }},
+            "max_regression_percent": ${{ toJSON(matrix.limit) }}
+          }
+
+      - name: Retain machine-readable evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: openc-native-flow-${{ matrix.report }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/sh27-native-parallel
+          if-no-files-found: error
+          retention-days: 90
+
+  comparators:
+    name: Legacy C and D comparison controller awaiting complete native migration
+    needs: prepare
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool request "{0}"'
+    steps:
+      - name: Check out candidate revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Obtain explicitly admitted native controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /.github/bootstrap/SH39_ADMISSION.json
+
+      - name: Download exact compiler inputs from preparation
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: openc-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/sh27-native-parallel
+
+      - name: Configure pinned MSVC comparator
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+        with:
+          arch: x64
+          toolset: 14.44
+
+      - name: Install pinned LDC comparator
+        uses: dlang-community/setup-dlang@0a7469b93f791d83f30932c6fd105796c6966e20 # v2.0.0
+        with:
+          compiler: ldc-1.43.0
+
+      - name: Install pinned DMD comparator
+        uses: dlang-community/setup-dlang@0a7469b93f791d83f30932c6fd105796c6966e20 # v2.0.0
+        with:
+          compiler: dmd-2.112.0
+
+      - name: Compare opt-in four-chunk OpenC with pinned C and D compilers
+        shell: cmd
+        run: >-
+          python OpenC-1.0\compiler\selfhost\benchmark_sh27_production.py
+          --openc artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe
+          --openc-source-chunks 4
+          --runs 3 --self-build-runs 3 --parallel-projects 4
+          --require-all
+          --expected-msvc-version 19.44
+          --expected-clang-version 20.1.8
+          --expected-dmd-version DMD64
+          --expected-ldc-version 1.43.0
+          --antivirus-state github-hosted-windows-2025-default-not-modified
+          --output artifacts\sh27-native-parallel\production-comparators.json
+
+      - name: Compare opt-in adaptive OpenC with pinned C and D compilers
+        shell: cmd
+        run: >-
+          python OpenC-1.0\compiler\selfhost\benchmark_sh27_production.py
+          --openc artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe
+          --openc-source-chunks auto
+          --runs 3 --self-build-runs 3 --parallel-projects 4
+          --require-all
+          --expected-msvc-version 19.44
+          --expected-clang-version 20.1.8
+          --expected-dmd-version DMD64
+          --expected-ldc-version 1.43.0
+          --antivirus-state github-hosted-windows-2025-default-not-modified
+          --output artifacts\sh27-native-parallel\production-auto-comparators.json
+
+      - name: Enforce normal-default OpenC parity with pinned C and D compilers
+        shell: cmd
+        run: >-
+          python OpenC-1.0\compiler\selfhost\benchmark_sh27_production.py
+          --openc artifacts/sh27-native-parallel/bootstrap-current/bootstrap/baseline/stage3/openc.exe
+          --runs 5 --self-build-runs 3 --parallel-projects 4
+          --require-all --enforce-parity
+          --expected-msvc-version 19.44
+          --expected-clang-version 20.1.8
+          --expected-dmd-version DMD64
+          --expected-ldc-version 1.43.0
+          --antivirus-state github-hosted-windows-2025-default-not-modified
+          --output artifacts\sh27-native-parallel\production-default-enforced.json
+
+      - name: Retain machine-readable evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: openc-native-comparators-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/sh27-native-parallel
+          if-no-files-found: error
+          retention-days: 90

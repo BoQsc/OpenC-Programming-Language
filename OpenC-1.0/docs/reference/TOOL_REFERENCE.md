@@ -761,3 +761,33 @@ Archive the observed failures as well as clean results. A generated coverage
 number establishes inventory membership, not the quality of an explanation, a
 passing runtime, independent review or publication. Those remain separate
 review and qualification decisions.
+# Embedded automation
+
+`openc tool help` lists native first-party tools. Implementations run inside the
+single executable; repository sources and manifests are inputs, not an external
+Python/PowerShell/batch tool payload.
+
+- `tool refresh --root=ROOT --output=FRESH-DIRECTORY`: run the ordered native
+  registration, command/reference/resource generation and all three freshness
+  checks in fresh, guarded processes from this same executable. Each stage has
+  a separate bounded receipt; `refresh.json` binds all eleven stages to the image.
+  This intentionally updates source resources; rebuild afterwards. It does not
+  qualify the compiler or replace the 87-gate matrix.
+- `tool reference --root=ROOT --check`: full generated reference freshness.
+- `tool resources|assets|register --root=ROOT --check`: bundle, icons and source
+  registration freshness. Omit `--check` only for intentional regeneration.
+- `tool bootstrap|qualify|workflow`: guarded native bootstrap and qualification;
+  a component result never substitutes for the full same-binary matrix.
+- `tool release --root=ROOT --request=JSON --output=FRESH_DIRECTORY`: local
+  `verify-evidence`, `verify-set` or `verify-local` requests. This does not publish or authorize a
+  release. See [native release automation](../sh39/release-automation.md).
+- `tool benchmark-revision-ci REQUEST.json`: strict paired-revision CI request
+  transport to the embedded controller. See [paired benchmark](../sh39/benchmark-revision.md)
+  for required fields, independent Git dependency and original benchmark limits.
+- `tool benchmark-portfolio-ci REQUEST.json`: strict native cold-cache portfolio
+  transport with unchanged source-cut, baseline, pair counts and guarded budgets.
+- `tool partition-pairs-ci REQUEST.json`: native pinned-revision bootstrap and
+  source-COFF identity comparison. See [partition CI](../sh39/partition-benchmark.md).
+- `tool qualification-controller-check`: JSON/profile and owned-receipt rejection
+  contracts only; this command does not claim full qualification.
+

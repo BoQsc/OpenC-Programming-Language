@@ -1,0 +1,1 @@
+struct Pair { u8 tag; i32 value; } i32 main() { Pair a = Pair{ tag = 255, value = -7 }; Pair b = a; b.tag = 2; b.value = 9; if a.tag != 255 || a.value != -7 { return 1; } return b.value - 9; }

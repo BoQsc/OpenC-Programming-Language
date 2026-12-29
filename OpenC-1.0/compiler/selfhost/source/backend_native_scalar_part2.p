@@ -91,9 +91,9 @@ unsafe void native_optional_store_payload(ref IrContext context,
     x64_emit_memory_modrm(function.code, 0, 10, 0);
     x64_add_r64_imm8(function.code, 10, x64_align_up(1, payload.alignment));
     if native_scalar_type(context, payload_type) {
-        native_address(function, source, 11);
-    } else { native_value_address(context, function, source, 11); }
-    native_copy_value(function, payload.size);
+        native_load(function, source, 0); x64_mov_r64_r64(function.code, 11, 10);
+        native_indirect(context, function, payload_type, true);
+    } else { native_value_address(context, function, source, 11); native_copy_value(function, payload.size); }
 }
 
 unsafe void native_scalar_instruction(

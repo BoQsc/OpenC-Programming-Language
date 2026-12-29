@@ -1,0 +1,2 @@
+import system.io;
+i32 value(i32 x){return x;}i32 read(ref i32 x){return value(x);}i32 main(){i32 x=42;return read(x);}

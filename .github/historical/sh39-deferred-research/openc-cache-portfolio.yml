@@ -1,0 +1,57 @@
+name: OpenC cold-cache scheduling portfolio
+
+on:
+  push:
+    branches: [codex/sh27-release-preserve-20261102]
+    paths:
+      - .github/scripts/sh27_cache_portfolio.py
+      - .github/workflows/openc-cache-portfolio.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openc-cache-portfolio-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool benchmark-portfolio-ci "{0}"'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Obtain explicitly registered embedded OpenC controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /.github/bootstrap/SH39_ADMISSION.json
+      - name: Compare all three designs twice against the exact previous compiler
+        run: |
+          {
+            "schema": "openc.sh39.cache_portfolio_request.v1",
+            "root": ".",
+            "output": "artifacts/cold-cache"
+          }
+      - name: Retain every paired observation, including rejected designs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: OpenC-SH27-cold-cache-portfolio-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 90
+          if-no-files-found: warn
+          path: |
+            artifacts/cold-cache/**/*.json

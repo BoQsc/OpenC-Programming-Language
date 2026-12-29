@@ -1,0 +1,25 @@
+{
+  "schema": "openc.sh39.assessment_policy.v2",
+  "authorization": "User requested comparative goals to be guardrails and warnings rather than indefinite completion blockers",
+  "required_matrix_entries": 87,
+  "required_bootstrap_generations": 20,
+  "same_binary_required": true,
+  "blocking": [
+    "correct compilation, execution, diagnostics and negative cases",
+    "complete first-party workflow migration and unavailable-foreign-runtime operation",
+    "complete fresh measurements, exact identities, input stability and reproducibility",
+    "absolute process, Job, working-set, capture and timeout limits",
+    "all required artifacts and administrator audit observations"
+  ],
+  "advisory": [
+    "native-retention candidate median at most 1.05 times baseline",
+    "paired benchmark gain, win count and relative regression percentage",
+    "two-worker versus four-worker relative RAM savings"
+  ],
+  "size_target_bytes": 12582912,
+  "architecture_review_warning_bytes": 20971520,
+  "size_deviation_must_be_reported": true,
+  "missing_evidence_is_not_a_warning": true,
+  "historical_certificates_and_original_threshold_results_unchanged": true,
+  "advisory_policy_requires_versioned_new_reports": true
+}

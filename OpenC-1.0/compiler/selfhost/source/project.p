@@ -14,6 +14,23 @@ struct TextSpan {
     usize length;
 }
 
+usize project_inventory_capacity(text source) {
+    usize strings = 0;
+    bool quoted = false;
+    bool escaped = false;
+    usize index = 0;
+    while index < text.byte_length(source) {
+        u8 value = byte_at_or_zero(source, index);
+        if quoted {
+            if escaped { escaped = false; }
+            else if value == 92 { escaped = true; }
+            else if value == 34 { quoted = false; }
+        } else if value == 34 { quoted = true; strings = strings + 1; }
+        index = index + 1;
+    }
+    return strings + 1;
+}
+
 text project_hex_digit(usize value) {
     if value == 0 { return "0"; }
     if value == 1 { return "1"; }
@@ -187,6 +204,7 @@ unsafe void project_parse_source_array(
     while !state.failed {
         TextSpan source_path = project_json_string(source, state);
         if state.failed { return; }
+        if source_data == null || sources.length >= sources.capacity { state.failed = true; return; }
         project_record_source(source_data, sources, source_path);
         project_json_skip_space(source, state);
         u8 next = byte_at_or_zero(source, state.cursor);
@@ -240,6 +258,7 @@ unsafe void project_parse_modules(
         usize source_first = sources.length;
         project_parse_source_array(source, state, source_data, sources);
         if state.failed { return; }
+        if module_data == null || modules.length >= modules.capacity { state.failed = true; return; }
         project_record_module(
             module_data, modules, name,
             source_first, sources.length - source_first

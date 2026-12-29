@@ -16,6 +16,7 @@ text value; status decoded = text.decode_utf8(output, out value); if !decoded.ok
 text[2] duplicate = {"Name=one", "nAME=two"};
 i32 unavailable; Bytes absent_output; Bytes absent_errors;
 status rejected = process.execute(program, arguments, "", duplicate, 5000, 4096, out unavailable, out absent_output, out absent_errors);
+if rejected.ok { scope memory.bytes_destroy(absent_output); scope memory.bytes_destroy(absent_errors); return 6; }
 io.print(rejected.code); io.println("");
 return 0;
 }

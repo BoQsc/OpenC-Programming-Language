@@ -1,0 +1,154 @@
+name: OpenC SH-39 native automation
+
+on:
+  push:
+    branches: [master, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      preflight_only:
+        description: Run native freshness only; never claim qualification
+        type: boolean
+        default: false
+      component_gate:
+        description: Run one named native component; never claim complete qualification
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-openc-sh39-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-automation:
+    runs-on: windows-2025
+    timeout-minutes: ${{ inputs.component_gate != '' && 45 || 360 }}
+    defaults:
+      run:
+        shell: '${{ github.workspace }}/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe tool ci "{0}"'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Obtain explicitly registered qualification inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ vars.OPENC_SH39_INPUTS_COMMIT || 'UNREGISTERED-SH39-QUALIFIED-INPUTS' }}
+          path: .openc-sh39-inputs
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/bootstrap/openc-sh39-bootstrap.exe
+            /.github/bootstrap/openc-sh27-baseline.exe
+            /qualification/SH39_ADMISSION.json
+      - name: Freeze source with embedded OpenC controller
+        run: |
+          {
+            "schema": "openc.sh39.ci_request.v1",
+            "operation": "freeze",
+            "root": "OpenC-1.0",
+            "output": ".oc/f",
+            "compiler": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "compiler_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }}
+          }
+      - name: Check full native reference pipeline (not qualification)
+        run: |
+          {
+            "schema": "openc.sh39.ci_request.v1",
+            "operation": "referencecheck",
+            "root": "OpenC-1.0",
+            "output": ".oc/c/reference",
+            "source_freeze": ".oc/f/source-freeze.json",
+            "compiler": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "compiler_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }}
+          }
+      - name: Check native assets (not qualification)
+        run: |
+          {
+            "schema": "openc.sh39.ci_request.v1",
+            "operation": "assetscheck",
+            "root": "OpenC-1.0",
+            "output": ".oc/c/assets",
+            "source_freeze": ".oc/f/source-freeze.json",
+            "compiler": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "compiler_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }}
+          }
+      - name: Check native resource bundle (not qualification)
+        run: |
+          {
+            "schema": "openc.sh39.ci_request.v1",
+            "operation": "resourcescheck",
+            "root": "OpenC-1.0",
+            "output": ".oc/c/resources",
+            "source_freeze": ".oc/f/source-freeze.json",
+            "compiler": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "compiler_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }}
+          }
+      - name: Check native source registration (not qualification)
+        run: |
+          {
+            "schema": "openc.sh39.ci_request.v1",
+            "operation": "registrationcheck",
+            "root": "OpenC-1.0",
+            "output": ".oc/c/registration",
+            "source_freeze": ".oc/f/source-freeze.json",
+            "compiler": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "compiler_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }}
+          }
+      - name: Run the requested native component without a qualification claim
+        if: inputs.component_gate != ''
+        run: |
+          {
+            "schema": "openc.sh39.ci_request.v1",
+            "operation": "gate",
+            "gate": ${{ toJSON(inputs.component_gate) }},
+            "root": "OpenC-1.0",
+            "output": ".oc/g",
+            "source_freeze": ".oc/f/source-freeze.json",
+            "compiler": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "compiler_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }},
+            "baseline": ".openc-sh39-inputs/.github/bootstrap/openc-sh27-baseline.exe"
+          }
+      - name: Twenty generations and complete same-binary matrix
+        if: inputs.preflight_only != true && inputs.component_gate == ''
+        run: |
+          {
+            "schema": "openc.sh39.ci_request.v1",
+            "operation": "workflow",
+            "root": "OpenC-1.0",
+            "output": ".oc/w",
+            "source_freeze": ".oc/f/source-freeze.json",
+            "seed": ".openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe",
+            "seed_sha256": ${{ toJSON(vars.OPENC_SH39_CONTROLLER_SHA256) }},
+            "baseline": ".openc-sh39-inputs/.github/bootstrap/openc-sh27-baseline.exe"
+          }
+      - name: Retain final binary and bounded evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: OpenC-SH39-${{ inputs.component_gate != '' && 'component-only' || inputs.preflight_only && 'freshness-only' || 'qualification' }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            .openc-sh39-inputs/qualification/SH39_ADMISSION.json
+            .oc/f/*.json
+            .oc/f/*.txt
+            .oc/c/*/*.json
+            .oc/c/*/*.txt
+            .oc/g/**/*.json
+            .oc/g/**/*.txt
+            .oc/w/*.json
+            .oc/w/*.txt
+            .oc/w/bootstrap/*.json
+            .oc/w/bootstrap/stage*/openc.exe.build.json
+            .oc/w/bootstrap/stage20/openc.exe
+            .oc/w/qualification/**/*.json
+            .oc/w/qualification/**/*.txt
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: warn

@@ -1,0 +1,259 @@
+{
+  "schema": "openc.sh39.semantic_policy_goldens.v1",
+  "warnings": [
+    {
+      "name": "whitespace-source",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=\u000b byte=0 length=1\n",
+      "allowed": ["OPENC-STMT-UNREACHABLE-001"],
+      "accepted": false
+    },
+    {
+      "name": "empty",
+      "stderr": "",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "newlines",
+      "stderr": "\r\n\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "located",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=probe.p byte=12 length=4\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "unicode-source",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=C:/世界/probe.p byte=0 length=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "max-span-empty",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=18446744073709551615 length=0\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "span-overflow",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=18446744073709551615 length=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "wrong-rule",
+      "stderr": "warning[OPENC-OTHER-001] source=0 byte=0 length=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "error-header",
+      "stderr": "error[SH28-RUNTIME] source=0 byte=0 length=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "unlocated",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] unreachable\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "junk-prefix",
+      "stderr": "program stderr\nwarning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "junk-suffix",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\nprogram stderr\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "missing-length",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "invalid-byte",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=x length=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "invalid-length-word",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1x\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "invalid-source-boundary",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] notasource=0 byte=0 length=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "zero-line",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1 line=0 column=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "zero-column",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1 line=1 column=0\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "column-without-line",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1 column=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "coordinates",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1 line=1 column=2\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "excerpt",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\n  | return 3;\n  | ^~~~~ phase=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "bad-excerpt",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\n  | return 3;\n  | ~~~~~\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "call-trace",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\ncalled from source=1 byte=3 length=1 line=2 column=1 path=other.p\n  | main();\n  | ^~~~~~\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "bad-call-trace",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\ncalled from source=x byte=3 length=1 line=2 column=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "help-location",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] unreachable\nhelp: reference source=0 generated=true byte=0 length=1 line=1 column=1\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "cell-location",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] unreachable\ncell.p:1:2: source=0 cell=true byte=0 length=1 line=1 column=2\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "help-cell-location",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] unreachable\nhelp: reference\ncell.p:1:2: source=0 cell=true byte=0 length=1 line=1 column=2\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "called-cell",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\ncalled from\ncell.p:1:2: source=0 cell=true byte=0 length=1 line=1 column=2\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "multiple",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\nwarning[OPENC-STMT-UNREACHABLE-001] source=1 byte=5 length=2\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "bare-cr-separator",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1\rwarning[OPENC-STMT-UNREACHABLE-001] source=1 byte=5 length=2\n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "spaces-only",
+      "stderr": " \n",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "no-final-newline",
+      "stderr": "warning[OPENC-STMT-UNREACHABLE-001] source=0 byte=0 length=1",
+      "allowed": [
+        "OPENC-STMT-UNREACHABLE-001"
+      ],
+      "accepted": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+struct Pair { i32 a; i32 b; } Pair echo(Pair x) { x.a = x.a + 3; return x; } i32 main() { Pair a = Pair{ a = 1, b = 2 }; Pair x = echo(a); if a.a != 1 || x.b != 2 { return 1; } return x.a - 4; }

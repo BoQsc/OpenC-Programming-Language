@@ -1,0 +1,761 @@
+{
+  "schema": "openc.sh39.semantic_golden.v1",
+  "gate": "switch",
+  "authority": "compiler/selfhost/verify_sh28_switch.py",
+  "authority_sha256": "66726d529cf338426cd9c0e876ee97938abf640317bd7dc2fce3c2873630adc0",
+  "case_count": 12,
+  "required_observations": 24,
+  "required_modes": [
+    "native",
+    "vm"
+  ],
+  "allow_selection": false,
+  "rows": [
+    {
+      "name": "first-case",
+      "assertion": "value",
+      "expected_value": 11,
+      "native_source": "tests/sh39/semantic-gates/switch/first-case.p",
+      "native_source_sha256": "230bcc903d432e7d2e69753d69be1617a25737f40bf4d6d1764968a8b9c7825d",
+      "native_render_bytes": 141,
+      "native_render_sha256": "5e473f3fac1e49a5f32bb1bc72a02ac65b4d743b4b19db5ad0ff28c11ff40004",
+      "vm_source": "tests/sh39/semantic-gates/switch/first-case.vm.p",
+      "vm_source_sha256": "ecd865b267ffe51273035a321f666e8bdbb5075c4381eded09adfe256d182f12",
+      "vm_render_bytes": 178,
+      "vm_render_sha256": "feec562b7810f5b4a8da29378bc63e65d59920d05407071d9bfb9e8feb48e8ea",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          11
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=11",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "default-no-match",
+      "assertion": "value",
+      "expected_value": 22,
+      "native_source": "tests/sh39/semantic-gates/switch/default-no-match.p",
+      "native_source_sha256": "be5f9fd47f6ec3c73ff913959d6df8af372e2ffcb20448a3894fd5a53b956765",
+      "native_render_bytes": 141,
+      "native_render_sha256": "0a3bcb985621bcab0cfdba8adf2114f4fbc8484211edbb8568a6e79aa975a88f",
+      "vm_source": "tests/sh39/semantic-gates/switch/default-no-match.vm.p",
+      "vm_source_sha256": "0bd7d06df5253d0fe1cc33600980a6363f44f05dcd85d9a5e66c7146651fd8ca",
+      "vm_render_bytes": 178,
+      "vm_render_sha256": "853cd0d820150c8b7051bb5f97c1408edd408d246182942562aa3a81d34c9e4e",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          22
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=22",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "middle-default-match",
+      "assertion": "value",
+      "expected_value": 33,
+      "native_source": "tests/sh39/semantic-gates/switch/middle-default-match.p",
+      "native_source_sha256": "9e6045595cd05d5f119b12671029218d3d7cecd6f7539dd6dafcf73bd8f0ed74",
+      "native_render_bytes": 159,
+      "native_render_sha256": "950be61173356b432ad752d53bd16955d64ae17d3fb09af0422fd8191e0cf8da",
+      "vm_source": "tests/sh39/semantic-gates/switch/middle-default-match.vm.p",
+      "vm_source_sha256": "fe3df9e6b4806dba7226df6532112ef0ca15a1a475b478941dd8ae5fcb53293b",
+      "vm_render_bytes": 196,
+      "vm_render_sha256": "8e65994c63b400ab54d5737359ccddeecf15618a7406e601dd2e7ba9b00a1cb5",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          33
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=33",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "first-default-match",
+      "assertion": "value",
+      "expected_value": 33,
+      "native_source": "tests/sh39/semantic-gates/switch/first-default-match.p",
+      "native_source_sha256": "4953200b728f993bc5c9ef040b3fcfc983a96b6aea30a240ec6ad56b2db71bbc",
+      "native_render_bytes": 141,
+      "native_render_sha256": "34f585e19314c9163b1e483d3a569abed9d175ce74a8119a800ec93406652227",
+      "vm_source": "tests/sh39/semantic-gates/switch/first-default-match.vm.p",
+      "vm_source_sha256": "1b1fd0b399d536729c7ade50212b0208f63af746d7e8bd9e1212f04703fd7394",
+      "vm_render_bytes": 178,
+      "vm_render_sha256": "81df9fdb5d98b6d02e9a3f7b41b54b6553c0a108b35f96a2ef277232ccd1f836",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          33
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=33",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "last-case",
+      "assertion": "value",
+      "expected_value": 33,
+      "native_source": "tests/sh39/semantic-gates/switch/last-case.p",
+      "native_source_sha256": "547d463c7dfa62c12d81c94797d7607b5a8c3821bfb4f4f0927eccf0c745a3c5",
+      "native_render_bytes": 159,
+      "native_render_sha256": "fb75f4bd34fd3fd60d5846784fc952a40d39eb822634ddb3edba6de6363dec9c",
+      "vm_source": "tests/sh39/semantic-gates/switch/last-case.vm.p",
+      "vm_source_sha256": "70172301f4a6a64947ad9fbf105d0b958f765984db1d454221edec5c8cbf228a",
+      "vm_render_bytes": 196,
+      "vm_render_sha256": "ab7bf8470d19861262de595eec4bb13a3fb144af77532cba34d5330615a502ef",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          33
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=33",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "no-match-no-default",
+      "assertion": "value",
+      "expected_value": 44,
+      "native_source": "tests/sh39/semantic-gates/switch/no-match-no-default.p",
+      "native_source_sha256": "27eff0d049459d231ac960aa23b4435f187c35c531c75510e39cb9ea4c4cea7a",
+      "native_render_bytes": 140,
+      "native_render_sha256": "227385e687d12a5d2c5ff78d0ddd84692a0b8cb75b0f2168fa5c89923cf9fc0a",
+      "vm_source": "tests/sh39/semantic-gates/switch/no-match-no-default.vm.p",
+      "vm_source_sha256": "87f62a9fed0d9230c6bb509a896514ca97b3d51d1302d8546fc34ce472d509ab",
+      "vm_render_bytes": 177,
+      "vm_render_sha256": "7d69f6e113e686fe831ee3fce74cff8ec00d33feecb7389460be2818e0ff4396",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          44
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=44",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "default-only",
+      "assertion": "value",
+      "expected_value": 22,
+      "native_source": "tests/sh39/semantic-gates/switch/default-only.p",
+      "native_source_sha256": "20314cb8b0e8e523c1a37ff2129edf33fd4ccb6a18c525f53b82aa64069b8f48",
+      "native_render_bytes": 115,
+      "native_render_sha256": "202ffa42c783dfad4f7ec953b32e58eef03b8df0977301f2c65d1ab9e6122dd7",
+      "vm_source": "tests/sh39/semantic-gates/switch/default-only.vm.p",
+      "vm_source_sha256": "20d2eb3ee94be11d685188940c0c3f16405cb0e4e36e9a939fb4e7d70d395d5d",
+      "vm_render_bytes": 152,
+      "vm_render_sha256": "19ea4598f7553ce680dae8f2fb9bb7d69a3e7b94abdbc36b2f46dcbce0723b84",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          22
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=22",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "subject-once",
+      "assertion": "value",
+      "expected_value": 33,
+      "native_source": "tests/sh39/semantic-gates/switch/subject-once.p",
+      "native_source_sha256": "cfd4636fe0c53b2f713469cd3ab5839c5dd03fe777c2c693723ef6f4554442ea",
+      "native_render_bytes": 141,
+      "native_render_sha256": "238157bab390bdbc7af73b429532beeb0441509301723c99034dd2399d74d203",
+      "vm_source": "tests/sh39/semantic-gates/switch/subject-once.vm.p",
+      "vm_source_sha256": "e2340a17c21171b8050af08a9e252032c04f7042a308966cce72a89865a728c1",
+      "vm_render_bytes": 178,
+      "vm_render_sha256": "00a3c0dd4c431ede73e5ebad4461259af147770b1f9aed8b6857677195d67e33",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          33
+        ],
+        "stdout_policy": "exact",
+        "stdout": "subject;",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=subject;33",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "no-fallthrough",
+      "assertion": "value",
+      "expected_value": 11,
+      "native_source": "tests/sh39/semantic-gates/switch/no-fallthrough.p",
+      "native_source_sha256": "1f8a63b52149a242908829f289ae74638ef634968a43132c516daec336c05028",
+      "native_render_bytes": 143,
+      "native_render_sha256": "befac05905425a95a4c450f766f0f7e3ac4a1335f0ddbac4c1392af883741919",
+      "vm_source": "tests/sh39/semantic-gates/switch/no-fallthrough.vm.p",
+      "vm_source_sha256": "67dacceb1aa96c06edab2545b2449ca9c7263ff8c62d390911a06b3338173ff8",
+      "vm_render_bytes": 180,
+      "vm_render_sha256": "dc1a6fc734413b67ebc1abbd99c5ce4a0d4a473011cd03235e81e816a1a1d6ac",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          11
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=11",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "nested-break",
+      "assertion": "value",
+      "expected_value": 12,
+      "native_source": "tests/sh39/semantic-gates/switch/nested-break.p",
+      "native_source_sha256": "74b3201d587149803d99eb58c2fb4cc11a4ec5d59a6a67b83f87f40c6f4249f5",
+      "native_render_bytes": 180,
+      "native_render_sha256": "fa6fc8d379b31e51934413c043ac1059a34ceda81b4c223bfac6edf67202e63e",
+      "vm_source": "tests/sh39/semantic-gates/switch/nested-break.vm.p",
+      "vm_source_sha256": "d62c75fa8de25bb30b8745c20e6a20f5bde02b2de2162cba9dedaa9e258c378a",
+      "vm_render_bytes": 217,
+      "vm_render_sha256": "6d816996584a3778c49447d1faf470bad2ecf8693c94f3cb27a2d4ba3c9c3630",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          12
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=12",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "loop-continue",
+      "assertion": "value",
+      "expected_value": 22,
+      "native_source": "tests/sh39/semantic-gates/switch/loop-continue.p",
+      "native_source_sha256": "ae2e4fb8048f02573dfab3bfce7c2039a870b6af62b4f61ffc43a1264ec08cda",
+      "native_render_bytes": 167,
+      "native_render_sha256": "08d32add1620f352455bd935ae5b0e1968c942101888713a87965460fb1b540b",
+      "vm_source": "tests/sh39/semantic-gates/switch/loop-continue.vm.p",
+      "vm_source_sha256": "ebf72bf1b24b4d3476701dd77c94ceba2ab9a964bf6f6b1d9afe513618085984",
+      "vm_render_bytes": 204,
+      "vm_render_sha256": "50da5ecdeed033c4e2d2acc2e8da703fb76ada501953ae6a929b4b299ad6f0cd",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          22
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=22",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    },
+    {
+      "name": "loop-break-vs-switch",
+      "assertion": "value",
+      "expected_value": 32,
+      "native_source": "tests/sh39/semantic-gates/switch/loop-break-vs-switch.p",
+      "native_source_sha256": "bef61eedc8e141cd60e6117c829441f60cc7f812e649eb579d82e55929239c20",
+      "native_render_bytes": 164,
+      "native_render_sha256": "d97aee3cb27f76a69c18df20a99b69eef0d982c4729192e0a119f446df570081",
+      "vm_source": "tests/sh39/semantic-gates/switch/loop-break-vs-switch.vm.p",
+      "vm_source_sha256": "571a6cfb09c0ee715f38ea62d8dfc63a5be450af7d5ff8574d870cc29b4786be",
+      "vm_render_bytes": 201,
+      "vm_render_sha256": "4b13aaca41681349e15092f236b587c8d8d8e04e5cc85f464fb3f233004b8f2d",
+      "build": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "exit_policy": "one-of",
+        "timeout_ms": 30000,
+        "private_limit": 268435456,
+        "output_limit": 8388608
+      },
+      "native": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          32
+        ],
+        "stdout_policy": "exact",
+        "stdout": "",
+        "stderr_policy": "exact",
+        "stderr": "",
+        "stderr_tokens": [],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      },
+      "vm": {
+        "exit_policy": "one-of",
+        "exit_codes": [
+          0
+        ],
+        "stdout_policy": "exact",
+        "stdout": "RESULT=32",
+        "stderr_policy": "warnings-only",
+        "stderr": "",
+        "stderr_tokens": [
+          "OPENC-STMT-UNREACHABLE-001"
+        ],
+        "diagnostic_stream": "stderr",
+        "timeout_ms": 10000,
+        "private_limit": 268435456,
+        "output_limit": 1048576
+      }
+    }
+  ],
+  "warning_authority": "compiler/selfhost/verify_sh28_core_differential.py",
+  "warning_authority_sha256": "dc2d40871453e60de17cf638f72dcf4db15bb94bb7b611968288af3fe52cfcb9"
+}

@@ -6,6 +6,20 @@ import system.process;
 import system.text;
 
 unsafe void native_write_integer(ref NativeFunction function, bool signed_value) {
+    usize mode = 3;
+    if signed_value { mode = 2; }
+    x64_mov_r64_r64(function.code, 2, 0);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, mode));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+}
+
+unsafe void native_write_bool(ref NativeFunction function) {
+    x64_mov_r64_r64(function.code, 2, 0);
+    x64_mov_r64_imm64(function.code, 1, cast(u64, 4));
+    x64_call_symbol(function.code, cast(usize, 4294967293), 0);
+}
+
+unsafe void native_format_integer(ref NativeFunction function, bool signed_value) {
     // RAX is the normalized value. Build the canonical decimal spelling
     // backwards in frame scratch, then use the exact-write console loop.
     x64_mov_r64_r64(function.code, 10, 0);
@@ -48,10 +62,9 @@ unsafe void native_write_integer(ref NativeFunction function, bool signed_value)
     x64_emit_memory_modrm(function.code, 8, 4, 352);
     x64_binary_r64_r64(function.code, 41, 8, 10);
     x64_mov_r64_r64(function.code, 2, 10);
-    native_write_console(function, false);
 }
 
-unsafe void native_write_bool(ref NativeFunction function) {
+unsafe void native_format_bool(ref NativeFunction function) {
     x64_emit_u8(function.code, 72); x64_emit_u8(function.code, 133);
     x64_emit_u8(function.code, 192); usize false_value = native_skip(function.code, 4);
     x64_mov_r64_imm64(function.code, 0, cast(u64, 1702195828));
@@ -64,7 +77,6 @@ unsafe void native_write_bool(ref NativeFunction function) {
     native_skip_end(function.code, ready);
     x64_emit_rex(function.code, true, 2, 0, 4); x64_emit_u8(function.code, 141);
     x64_emit_memory_modrm(function.code, 2, 4, 400);
-    native_write_console(function, false);
 }
 
 unsafe void native_text_trim(ref NativeFunction function, usize value, usize result) {
