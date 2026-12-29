@@ -1,0 +1,47 @@
+{
+  "schema": "openc.sh39.source_delivery.v1",
+  "status": "DELIVERED",
+  "recorded_on": "2026-12-29",
+  "purpose": "Correct the Git-source binding without changing the qualified executable, frozen input bytes, native reports or original certificate",
+  "corrected_source_commit": "e9a8cf7e310b9ec791a3a69db5c2136de5c4c3be",
+  "initial_source_commit": "7ce84df7abdf8af05acc36ab21f3df307d28b67e",
+  "initial_evidence_commit": "3248e2007f81e4e6b5e914914e3cfd7bdcb6f6ec",
+  "original_qualification_record": "qualification/SH39_QUALIFICATION.json",
+  "original_qualification_sha256": "887c6e5f2d87745963690e4bc0e950d27e9053de0055253ab0eee13d6517e3bf",
+  "original_admission_archive": "qualification/history/SH39_ADMISSION-3248e20.json",
+  "original_admission_sha256": "a04e41c5f68f53eb8e4f537ec8930d3b4a3b2860e49fa6c9823f365239db6410",
+  "qualified_execution_cohort": "q48",
+  "compiler_sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+  "compiler_bytes": 12548608,
+  "qualified_source_freeze_sha256": "44aa04e090bd1b57364216f3754a95fca89ca70da0398ccdd4618b85c50ead77",
+  "reason": "Git-ignore rules omitted retained qualification inputs from the initial commits. Hosted source registration reported missing tests/sh39/core-gates/.local-cli.p. The added files already belonged to the exact frozen input corpus used by the passing local run.",
+  "delivery": {
+    "added_frozen_inputs": 3881,
+    "added_input_bytes": 46123870,
+    "tracked_frozen_inputs_after_correction": 8907,
+    "undelivered_frozen_inputs": 0,
+    "all_added_hashes_match_original_execution": true,
+    "new_input_bytes_generated": false,
+    "input_bytes_modified": false,
+    "frozen_input_exclusions_relaxed": false,
+    "compiler_rebuilt": false,
+    "index": "qualification/sh39/bdcb20e2ec6e5361/delivered-inputs.json",
+    "index_sha256": "ae4050407b944bcda9f100865dab8e2eb8c9ec48f65e2d2c512d404a5286b0b4",
+    "index_bytes": 733547
+  },
+  "native_registration_recheck": {
+    "exit_code": 0,
+    "elapsed_ms": 40078,
+    "compiler_sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067"
+  },
+  "native_frozen_input_recheck": {
+    "exit_code": 0,
+    "elapsed_ms": 70188,
+    "source_freeze_sha256": "44aa04e090bd1b57364216f3754a95fca89ca70da0398ccdd4618b85c50ead77",
+    "matches_original_qualified_input_bytes": true
+  },
+  "original_certificate_and_native_reports_modified": false,
+  "original_limits_modified": false,
+  "new_qualification_run_claimed_by_this_addendum": false,
+  "interpretation": "This addendum supersedes only the initial certificate's Git-source-commit binding. Its complete native 20-generation and 87-gate execution, executable identity and limits remain unchanged. Current CI admission names the corrected source commit."
+}

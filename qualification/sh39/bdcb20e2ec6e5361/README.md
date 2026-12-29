@@ -31,6 +31,13 @@ The code and qualified bootstrap images are committed in
 outside the frozen compiler/project/CI input scope. The native frozen-source
 recheck after copying evidence reproduced the original source-freeze digest.
 
+The initial Git delivery omitted ignored files already present in that frozen
+corpus. `qualification/SH39_DELIVERY.json` records their byte-identical delivery
+in commit `e9a8cf7e310b9ec791a3a69db5c2136de5c4c3be`, and
+`delivered-inputs.json` lists the added paths, lengths and original hashes.
+The original certificate, evidence index and native reports remain unchanged;
+the addendum corrects only the Git-source binding, not any execution result.
+
 Byte-preserved historical CRLF workflows and generated end-of-file blank
 lines retain their reviewed bytes; Git's whitespace checker diagnoses those
 forms. No formatting pass was substituted for native qualification. GUI

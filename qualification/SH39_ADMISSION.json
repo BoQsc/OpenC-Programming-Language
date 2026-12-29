@@ -2,7 +2,10 @@
   "schema": "openc.sh39.admission.v1",
   "status": "ADMITTED",
   "recorded_on": "2026-12-29",
-  "source_commit": "7ce84df7abdf8af05acc36ab21f3df307d28b67e",
+  "source_commit": "e9a8cf7e310b9ec791a3a69db5c2136de5c4c3be",
+  "source_delivery_record": "qualification/SH39_DELIVERY.json",
+  "source_delivery_record_sha256": "a023d2d3411e377b95b2bc8d8230ef09aca9b6993ef5670703e7be8531fcb7cd",
+  "original_admission_archive": "qualification/history/SH39_ADMISSION-3248e20.json",
   "source_freeze_sha256": "44aa04e090bd1b57364216f3754a95fca89ca70da0398ccdd4618b85c50ead77",
   "controller": {
     "path": ".github/bootstrap/openc-sh39-bootstrap.exe",
@@ -22,7 +25,9 @@
     "required_gates": 87,
     "same_binary_orchestration": true,
     "administrator_isolation_and_cleanup_passed": true,
-    "historical_or_partial_rows_imported": false
+    "historical_or_partial_rows_imported": false,
+    "original_record_preserved": true,
+    "source_commit_binding_corrected_by_delivery_record": true
   },
   "retained_baseline": {
     "path": ".github/bootstrap/openc-sh27-baseline.exe",
