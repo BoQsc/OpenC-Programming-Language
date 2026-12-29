@@ -1,0 +1,1 @@
+{"edition":"OpenC 1.0","profile":"standard","target":"windows-x86_64","modules":{"openc.selfhost.main":["main.p"],"system.file":[],"system.io":[],"system.memory":[],"system.path":[],"system.process":[],"system.text":[]}}

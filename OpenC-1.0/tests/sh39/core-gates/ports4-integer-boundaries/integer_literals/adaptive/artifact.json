@@ -1,0 +1,16 @@
+{
+  "schema": "openc.windows_artifact.v1",
+  "status": "PASS",
+  "implementation_language": "OpenC",
+  "project": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0/tests/sh27_integer_literals/openc.project.json",
+  "output": "C:\\Users\\windows10\\Documents\\OpenC Programming Language\\OpenC-1.0/tests/sh39/core-gates/ports4-integer-boundaries/integer_literals/adaptive/program.exe",
+  "kind": "exe",
+  "subsystem": "console",
+  "dll_name": "",
+  "manifest_embedded": false,
+  "resource_embedded": false,
+  "source_files": 1,
+  "source_bytes": 1186,
+  "output_bytes": 2355,
+  "toolchain": {"python":false,"d":false,"c_compiler":false,"tinycc":false,"assembler":false,"linker":false}
+}

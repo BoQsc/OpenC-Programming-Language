@@ -1,0 +1,24 @@
+{
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "subsystem": "windows",
+  "modules": {
+    "openc.selfhost.main": [
+      ".local-extra-4.p",
+      "../../../compiler/selfhost/source/sh39_core_gates.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_diagnostics.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_snapshot.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_handoff.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_integer.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_arguments.p",
+      ".local-empty.p"
+    ],
+    "system.file": [],
+    "system.io": [],
+    "system.memory": [],
+    "system.path": [],
+    "system.process": [],
+    "system.text": []
+  }
+}

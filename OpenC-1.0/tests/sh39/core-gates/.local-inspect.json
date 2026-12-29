@@ -1,0 +1,32 @@
+{
+  "edition": "OpenC 1.0",
+  "profile": "standard",
+  "target": "windows-x86_64",
+  "subsystem": "windows",
+  "modules": {
+    "openc.selfhost.main": [
+      ".local-support-0.p",
+      ".local-support-1.p",
+      ".local-support-2.p",
+      ".local-support-3.p",
+      ".local-support-4.p",
+      ".local-support-5.p",
+      ".local-support-6.p",
+      "../../../compiler/selfhost/source/sh39_core_gates.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_diagnostics.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_snapshot.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_handoff.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_integer.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_arguments.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_pool_inventory.p",
+      "../../../compiler/selfhost/source/sh39_core_gates_pool.p",
+      ".local-inspect.p"
+    ],
+    "system.file": [],
+    "system.io": [],
+    "system.memory": [],
+    "system.path": [],
+    "system.process": [],
+    "system.text": []
+  }
+}
