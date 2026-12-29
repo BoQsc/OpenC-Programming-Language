@@ -1,0 +1,88 @@
+{
+  "schema": "openc.sh39.checkout_delivery.v1",
+  "status": "CORRECTION_PREFLIGHT_PASSED_HOSTED_QUALIFICATION_PENDING",
+  "recorded_on": "2026-12-29",
+  "previous_commit": "dc31cb7a57670013823503c05ae8d7e7259722ef",
+  "failed_hosted_run": {
+    "id": 52514255302,
+    "attempt": 1,
+    "url": "https://github.com/BoQsc/OpenC-Programming-Language/actions/runs/52514255302",
+    "status": "FAIL",
+    "actual_generations": 20,
+    "passed_gates": 85,
+    "required_gates": 87,
+    "failed_gates": ["sh39-dependency-closure", "sh39-ci-controller"],
+    "artifact_id": 18153397595,
+    "artifact_bytes": 30124139,
+    "artifact_sha256": "5d35855d667bdb428c54b3560a94b24850bacf3b645f8babe69cbf8c09819964",
+    "retained_native_reports": "qualification/history/hosted-52514255302/",
+    "failed_report_rows_reused_as_passing_evidence": false
+  },
+  "cause": "Broad text eol=crlf attributes changed fourteen previously LF repository-CI inputs during a clean Windows checkout. This changed a pinned historical launcher and historical release qualification bytes; every project input and the executable itself still matched.",
+  "correction": {
+    "path": ".gitattributes",
+    "sha256": "8de865831461998fd3763bf3e20f7ade4c32ef4a5e6a2f3eff695d981b05ca89",
+    "policy": "Preserve the exact committed bytes of the fourteen LF historical inputs with explicit -text overrides; retain existing CRLF policy for other reviewed inputs",
+    "input_paths_preserved": [
+      ".github/scripts/sh26_release.py",
+      ".github/release-intent.json",
+      ".github/release-evidence/v1.0.1/publication.json",
+      ".github/release-evidence/v1.0.1/qualification.json",
+      ".github/release-evidence/v1.2.0/ci-followup.json",
+      ".github/release-evidence/v1.2.0/publication.json",
+      ".github/release-evidence/v1.3.0-rc.1/authorization.json",
+      ".github/release-evidence/v1.3.0-rc.1/checkout-line-endings.json",
+      ".github/release-evidence/v1.3.0-rc.1/ci-followup.json",
+      ".github/release-evidence/v1.3.0-rc.1/publication.json",
+      ".github/release-evidence/v1.3.0-rc.1/verification.json",
+      ".github/release-notes/v1.0.0.md",
+      ".github/release-notes/v1.2.0.md",
+      ".github/release-notes/v1.3.0-rc.1.md"
+    ],
+    "compiler_sources_changed": false,
+    "executable_rebuilt": false,
+    "historical_input_bytes_rewritten": false,
+    "hash_expectations_relaxed": false,
+    "freeze_exclusions_widened": false
+  },
+  "compiler": {
+    "path": ".github/bootstrap/openc-sh39-bootstrap.exe",
+    "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+    "bytes": 12548608,
+    "size_goal_bytes": 12582912,
+    "below_goal_bytes": 34304
+  },
+  "focused_native_preflight": {
+    "qualification_claimed": false,
+    "dependency_closure": {
+      "status": "PASS",
+      "elapsed_ms": 10281,
+      "measurement": "qualification/sh39/checkout-fix-20261229/dependency.measure.json",
+      "measurement_sha256": "6d380cf42ec8fa53cfbb45f2caadc5d7864a2b6add180b8633d54718801d25e4",
+      "report": "qualification/sh39/checkout-fix-20261229/dependency.report.json",
+      "report_sha256": "eeb9c9ed9987fb82652c973721d4c313bde9abac766435962164df5fc8da5bc7"
+    },
+    "ci_controller": {
+      "status": "PASS",
+      "elapsed_ms": 411078,
+      "required_cases": 75,
+      "passed_cases": 75,
+      "failures": 0,
+      "measurement": "qualification/sh39/checkout-fix-20261229/ci.measure.json",
+      "measurement_sha256": "b91f1ff338b7c1c5258e57815ccc8a12550030325c752a21cb276497ac561748",
+      "report": "qualification/sh39/checkout-fix-20261229/ci.report.json",
+      "report_sha256": "60971bfffd1a16d4b1ae94b0bdf4c951f6e17ce9b7e8b3405550dfb9859d24b9"
+    },
+    "diagnostic_invocation_failures": "An initial CI invocation omitted the required baseline and was rejected before execution. An overly nested diagnostic output then encountered the existing Win32 path-length boundary (error 206). Neither failure is counted as passing. The complete CI gate passed in the normal short build-output path; long-path support is not claimed by this correction."
+  },
+  "preserved_records": {
+    "original_qualification": "qualification/SH39_QUALIFICATION.json",
+    "original_qualification_sha256": "887c6e5f2d87745963690e4bc0e950d27e9053de0055253ab0eee13d6517e3bf",
+    "original_delivery": "qualification/SH39_DELIVERY.json",
+    "original_delivery_sha256": "a023d2d3411e377b95b2bc8d8230ef09aca9b6993ef5670703e7be8531fcb7cd",
+    "historical_certificates_modified": false
+  },
+  "complete_corrected_hosted_qualification_claimed": false,
+  "release_published": false,
+  "publication_condition": "A new complete hosted 20-generation and 87-gate run must pass on the same under-goal executable. Focused component passes do not satisfy this condition."
+}

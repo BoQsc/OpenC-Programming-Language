@@ -1,0 +1,1 @@
+SH-39 qualification: FAIL (unsupported ports or failed evidence)
