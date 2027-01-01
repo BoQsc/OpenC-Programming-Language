@@ -1,0 +1,905 @@
+{"schema":"openc.sh39.dependency_closure_gate.v2","gate":"sh39-dependency-closure","implementation_language":"OpenC","partial":false,"foreign_runtime_invoked":false,"reused_legacy_report":false,"compiler_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","compiler_bytes":12548608,"compiler_size_goal_met":true,"audit_command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage20/openc.exe\" tool audit \"--root=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/OpenC-1.0\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/qualification/sh39-dependency-closure/sh39-dependency-closure/audit.json\"","audit_measurement":{"launched":true,"complete":true,"guarded_before_execution":true,"timed_out":false,"memory_limit_exceeded":false,"output_exceeded":false,"exit_code":0,"elapsed_ms":5188,"peak_private_bytes":16822272,"peak_job_private_bytes":16822272,"peak_working_set_bytes":19529728,"stdout":"NATIVE-REPLACEMENT bin/openc-bootstrap.cmd\u000aNATIVE-REPLACEMENT bin/openc-bootstrap.ps1\u000aNATIVE-REPLACEMENT build/build_all.cmd\u000aNATIVE-REPLACEMENT build/build_all.ps1\u000aNATIVE-REPLACEMENT build/build_all.py\u000aDEFERRED-RESEARCH compiler/selfhost/analyze_sh27_candidate_matrix.py\u000aDEFERRED-RESEARCH compiler/selfhost/analyze_sh27_function_schedule.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_module_object_cache.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_native_object_cache.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh14_extended.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh20_references.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh20_stability.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_batch_ci.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_candidate_matrix.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_cold_object_policy.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_existing_compilers.py\u000aNATIVE-REPLACEMENT compiler/selfhost/benchmark_sh27_flow_parallel.py\u000aNATIVE-REPLACEMENT compiler/selfhost/benchmark_sh27_native_parallel.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_paired_revision.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_production.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_representative.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_saved_link.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_saved_link_ci.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_selective_semantic_cache.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_sh27_storage_location.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_source_partition_identity.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_source_partition_identity_ci.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_throughput_suite.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_windows_rebuild.py\u000aDEFERRED-RESEARCH compiler/selfhost/benchmark_windows_validate.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/bootstrap.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/bootstrap_closure.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/bootstrap_d_parity.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/bootstrap_sh16_binary_intrinsic.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/bootstrap_sh17_binary_read_intrinsic.py\u000aNATIVE-REPLACEMENT compiler/selfhost/bootstrap_sh27_native_parallel.py\u000aNATIVE-REPLACEMENT compiler/selfhost/bootstrap_sh28.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/bootstrap_windows_closure.py\u000aNATIVE-REPLACEMENT compiler/selfhost/build_sh28.py\u000aDEFERRED-RESEARCH compiler/selfhost/diagnose_sh27_job_overhead.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/gui_test_desktop.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/lexer_parity.py\u000aDEFERRED-RESEARCH compiler/selfhost/measure_sh27_scratch_heap.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/parser_parity.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/performance_budget.py\u000aDEFERRED-RESEARCH compiler/selfhost/prepare_sh27_flow_baseline.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/probe_sh29_shell.py\u000aDEFERRED-RESEARCH compiler/selfhost/profile_sh27_owned_threads.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/project_parity.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/record_sh36_desktop.py\u000aNATIVE-REPLACEMENT compiler/selfhost/register_sh28_sources.py\u000aNATIVE-REPLACEMENT compiler/selfhost/register_sh29_sources.py\u000aDEFERRED-RESEARCH compiler/selfhost/representative_ci_pins.py\u000aNATIVE-REPLACEMENT compiler/selfhost/run_with_memory_guard.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/semantic_declaration_parity.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/semantic_flow_safety_parity.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/semantic_ir_parity.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/semantic_resolution_parity.py\u000aNATIVE-REPLACEMENT compiler/selfhost/sh28_generate_content.py\u000aNATIVE-REPLACEMENT compiler/selfhost/sh28_offline.py\u000aNATIVE-REPLACEMENT compiler/selfhost/sh28_offline_rule.ps1\u000aNATIVE-REPLACEMENT compiler/selfhost/sh28_sh27_baseline.py\u000aNATIVE-REPLACEMENT compiler/selfhost/sh28_size_budget.py\u000aNATIVE-REPLACEMENT compiler/selfhost/sh37_abi_cases.py\u000aDEFERRED-RESEARCH compiler/selfhost/test_benchmark_sh27_batch_ci.py\u000aDEFERRED-RESEARCH compiler/selfhost/test_benchmark_sh27_candidate_matrix.py\u000aDEFERRED-RESEARCH compiler/selfhost/test_benchmark_sh27_native_cache.py\u000aDEFERRED-RESEARCH compiler/selfhost/test_benchmark_sh27_representative.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_cache_file_hash.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_coff_bounded_reader.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_coff_hash_fallback.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_coff_relocation_targets.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_coff_stable_symbols.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_frontend_publication.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/test_gui_foundations.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_interface_fingerprint.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/test_large_coff_selfhost.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_module_coff_set.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_module_object_cache.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_module_selected_lowering.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_native_frontend_edges.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_native_object_cache.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_native_object_cache_retry.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_native_process_peaks.py\u000aDEFERRED-RESEARCH compiler/selfhost/test_profile_sh27_owned_threads.py\u000aDEFERRED-RESEARCH compiler/selfhost/test_representative_ci_pins.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_sh28_deferred_execution.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_sh28_eval.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_sh28_final.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/test_sh28_gui_geometry.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_sh28_offline.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/test_sh28_workbench_metrics.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/test_sh30_gui_harness.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/test_sh36_frames.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_source_partition_cache.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_source_partition_coff.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_verify_sh27_worker_pool.py\u000aNATIVE-REPLACEMENT compiler/selfhost/test_windows_process_measure.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_gui_foundations.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_argument_snapshot.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_array_initializers.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_flow_fallback.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_hash_context.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_indexed_bindings.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_integer_boundaries.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_native_chunks.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_nested_aggregate.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh27_parity_enforcement.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh27_project_batch.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_statement_handoff.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_worker_pool.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh27_worker_tradeoff.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_cleanup_ref.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_clipboard_formats.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_compound_assignments.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_console_layout.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_content.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_content_cache.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_content_standalone.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_core_differential.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_easy_run.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_eval.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_eval_hosted.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_eval_modules.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_eval_windows.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_final.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_final_pair.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_gui_ux.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_initialization.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_launch.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_native_cleanup.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_native_outputs.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_native_performance.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_native_semantics.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_nominal_refs.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_out_forward.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_packages.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_reachability.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_ref_values.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_resources.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_resource_field_transfers.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_script_cli.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_slice_ranges.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_source_inventory.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_switch.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_windows_backend.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_windows_integration.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_workbench.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_workbench_ci.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_workbench_copyalone.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_workbench_diagnostics.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_workbench_gui.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_workbench_hosts.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_workbench_metrics.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_workbench_qualification.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh28_workbench_tui.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh28_worker.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh29_final.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh29_gui.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh29_reference.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh30_examples.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh30_final.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh30_navigation.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh30_tabs.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_commands.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_night.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_night_chrome.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_night_lifecycle.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_repaint.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_scroll.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_tab_files.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_tooltips.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_typing.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh31_ui.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh32_reference.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh32_reference_instance.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh33_console.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh34_startup.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh34_ui_responsiveness.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh35_launch.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh36_frames.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh36_manifest.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh36_matrix.py\u000aHISTORICAL-NOT-PORTED compiler/selfhost/verify_sh36_transitions.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh37_console.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh37_final.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh37_language.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh37_libraries.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh37_performance.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh37_programs.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_binary.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_data.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_documents.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_files.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_final.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_network.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_programs.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_scripting.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_tasks.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_text_provider.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_utilities.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_vm_cache.py\u000aNATIVE-REPLACEMENT compiler/selfhost/verify_sh38_wide_copies.py\u000aNATIVE-REPLACEMENT compiler/selfhost/windows_process_measure.py\u000aNATIVE-REPLACEMENT demos/check.ps1\u000aNATIVE-REPLACEMENT demos/run-all.cmd\u000aNATIVE-REPLACEMENT demos/run-all.ps1\u000aNATIVE-REPLACEMENT demos/run_all.py\u000aNATIVE-REPLACEMENT docs/sh38/test_generation.py\u000aNATIVE-REPLACEMENT docs/sh38/test_harness_memory.py\u000aNATIVE-REPLACEMENT docs/sh38/test_programs.py\u000aNATIVE-REPLACEMENT release/build_release_artifacts.py\u000aNATIVE-REPLACEMENT release/build_source_archive.py\u000aNATIVE-REPLACEMENT release/build_standalone_windows.py\u000aNATIVE-REPLACEMENT release/verify_release_artifacts.py\u000aNATIVE-REPLACEMENT release/verify_source_archive.py\u000aNATIVE-REPLACEMENT release/verify_standalone_windows.py\u000aNATIVE-REPLACEMENT release/windows_native_release.py\u000aHISTORICAL-NOT-PORTED scripts/acquire_sh17_winmd.py\u000aHISTORICAL-NOT-PORTED scripts/audit_sh19_native_corpus.py\u000aNATIVE-REPLACEMENT scripts/check_reference_docs.py\u000aNATIVE-REPLACEMENT scripts/complete_conformance_coverage.py\u000aNATIVE-REPLACEMENT scripts/generate_api_reference.py\u000aNATIVE-REPLACEMENT scripts/generate_gui_foundations.py\u000aNATIVE-REPLACEMENT scripts/generate_manifest.py\u000aNATIVE-REPLACEMENT scripts/generate_native_conformance_plan.py\u000aNATIVE-REPLACEMENT scripts/generate_sh29_reference.py\u000aNATIVE-REPLACEMENT scripts/generate_sh30_guides.py\u000aNATIVE-REPLACEMENT scripts/generate_sh37_cases.py\u000aNATIVE-REPLACEMENT scripts/generate_sh37_contracts.py\u000aNATIVE-REPLACEMENT scripts/generate_sh38_contracts.py\u000aNATIVE-REPLACEMENT scripts/generate_workbench_icons.py\u000aNATIVE-REPLACEMENT scripts/native_toolchain.py\u000aNATIVE-REPLACEMENT scripts/refresh_reference.py\u000aHISTORICAL-NOT-PORTED scripts/sh25_clean_vscode_profile.py\u000aNATIVE-REPLACEMENT scripts/source_completeness.py\u000aNATIVE-REPLACEMENT scripts/source_inventory.py\u000aNATIVE-REPLACEMENT scripts/test_sh29_reference_generation.py\u000aNATIVE-REPLACEMENT scripts/test_sh30_reference_generation.py\u000aNATIVE-REPLACEMENT scripts/update_authority_index.py\u000aNATIVE-REPLACEMENT scripts/validate_structure.py\u000aNATIVE-REPLACEMENT scripts/verify_native_release_plan.py\u000aNATIVE-REPLACEMENT scripts/verify_sh10_project_workflow.py\u000aNATIVE-REPLACEMENT scripts/verify_sh11_lsp.py\u000aNATIVE-REPLACEMENT scripts/verify_sh12_semantic_lsp.py\u000aHISTORICAL-NOT-PORTED scripts/verify_sh13_throughput_independence.py\u000aNATIVE-REPLACEMENT scripts/verify_sh15_windows_x64.py\u000aNATIVE-REPLACEMENT scripts/verify_sh16_pe_runtime.py\u000aNATIVE-REPLACEMENT scripts/verify_sh17_winmd_projection.py\u000aNATIVE-REPLACEMENT scripts/verify_sh18_windows_modules.py\u000aNATIVE-REPLACEMENT scripts/verify_sh19_memory_guards.py\u000aNATIVE-REPLACEMENT scripts/verify_sh19_native_scalars.py\u000aNATIVE-REPLACEMENT scripts/verify_sh27_post_release.py\u000aNATIVE-REPLACEMENT scripts/verify_sh9_cli.py\u000aNATIVE-REPLACEMENT scripts/windows_native_workflow.py\u000aNATIVE-REPLACEMENT standard_library/system.http/tests/test_load_profile.py\u000aNATIVE-REPLACEMENT standard_library/system.http/tests/verify_system_abi.py\u000aNATIVE-REPLACEMENT tests/python/test_native_release_plan.py\u000aNATIVE-REPLACEMENT tests/python/test_native_workflow.py\u000aNATIVE-REPLACEMENT tests/python/test_sh10_project_workflow.py\u000aNATIVE-REPLACEMENT tests/python/test_sh11_lsp.py\u000aNATIVE-REPLACEMENT tests/python/test_sh12_semantic_lsp.py\u000aDEFERRED-RESEARCH tests/python/test_sh14_extended.py\u000aNATIVE-REPLACEMENT tests/python/test_sh15_windows_x64.py\u000aNATIVE-REPLACEMENT tests/python/test_sh16_pe_runtime.py\u000aNATIVE-REPLACEMENT tests/python/test_sh17_winmd_projection.py\u000aDEFERRED-RESEARCH tests/python/test_sh27_production.py\u000aNATIVE-REPLACEMENT tests/python/test_sh28_size_budget.py\u000aNATIVE-REPLACEMENT tests/python/test_sh9_cli.py\u000aDEFERRED-RESEARCH tests/python/test_throughput_suite.py\u000aNATIVE-REPLACEMENT tests/run_all.py\u000aNATIVE-REPLACEMENT tests/run_maintained.py\u000aNATIVE-REPLACEMENT tests/sh28_core_differential/test_diagnostic_evidence.py\u000aNATIVE-REPLACEMENT tests/test_sh37_reference.py\u000aNATIVE-REPLACEMENT tests/test_sh38_contract.py\u000aNATIVE-REPLACEMENT tools/source/package_tools/manifest.py\u000aNATIVE-REPLACEMENT tools/source/package_tools/source_archive.py\u000aNATIVE-REPLACEMENT tools/source/package_tools/verify_archive.py\u000aHISTORICAL-NOT-PORTED @repository/.github/scripts/sh26_release.py\u000aDEFERRED-RESEARCH @repository/.github/scripts/sh27_cache_portfolio.py\u000aNATIVE-REPLACEMENT @repository/.github/scripts/sh27_release.py\u000aNATIVE-REPLACEMENT @repository/.github/scripts/sh27_release_evidence.py\u000aNATIVE-REPLACEMENT @repository/.github/scripts/test_sh27_release.py\u000a{\"schema\":\"openc.dependency_audit.v2\",\"scanned_files\":310,\"inventory_rows\":310,\"convert_remaining\":0,\"native_replacements\":173,\"retired_history_warnings\":72,\"original_classifications_preserved\":true,\"history_is_not_pass\":true,\"maintained_review_sha256\":\"17ee859054271b39c654e80828d9fcb01bbbd92d4188f09b273060fb369ed01e\",\"deferred_research_warnings\":38,\"deferred_research_is_not_pass\":true,\"deferred_catalog_sha256\":\"3394eb275e39e70ef3be9c9597d41a3567fad9ec061302d7f75f08ae245f6e0c\",\"errors\":0,\"status\":\"PASS\"}\u000a","stderr":""},"audit":{"schema":"openc.dependency_audit.v2","scanned_files":310,"inventory_rows":310,"convert_remaining":0,"native_replacements":173,"retired_history_warnings":72,"original_classifications_preserved":true,"history_is_not_pass":true,"maintained_review_sha256":"17ee859054271b39c654e80828d9fcb01bbbd92d4188f09b273060fb369ed01e","deferred_research_warnings":38,"deferred_research_is_not_pass":true,"deferred_catalog_sha256":"3394eb275e39e70ef3be9c9597d41a3567fad9ec061302d7f75f08ae245f6e0c","errors":0,"status":"PASS"}
+,"remaining":[],"workflow_callsites":[{"path":"@repository/.github/workflows/openc-docs.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-module-coff-proof.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-post-release.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-release-1.0.1.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-release-integrity-tests.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-release.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-sh28.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-sh29.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-sh30.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-sh37.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-sh38.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true},{"path":"@repository/.github/workflows/openc-sh39.yml","active_foreign_or_shell_calls":[],"calls":0,"loaded":true}],"reviewed_mapping":{
+    "schema": "openc.sh39.dependency_review.v1",
+    "semantics": "Reviewed original authorities and actual active callsites, not native availability, historical retirement, or a qualification certificate. Lines are this review's anchors; native closure inspects current files.",
+    "retained_gate_count": 73,
+    "retained_gate_rows_using_python": 70,
+    "distinct_retained_python_authorities": 67,
+    "retained_authorities": [
+      {
+        "gate": "native-conformance",
+        "authority": null
+      },
+      {
+        "gate": "worker",
+        "authority": "compiler/selfhost/verify_sh28_worker.py"
+      },
+      {
+        "gate": "evaluator",
+        "authority": "compiler/selfhost/verify_sh28_eval.py"
+      },
+      {
+        "gate": "core-differential",
+        "authority": "compiler/selfhost/verify_sh28_core_differential.py"
+      },
+      {
+        "gate": "hosted-differential",
+        "authority": "compiler/selfhost/verify_sh28_eval_hosted.py"
+      },
+      {
+        "gate": "module-graph-windows",
+        "authority": "compiler/selfhost/verify_sh28_eval_modules.py"
+      },
+      {
+        "gate": "out-forward",
+        "authority": "compiler/selfhost/verify_sh28_out_forward.py"
+      },
+      {
+        "gate": "native-semantics",
+        "authority": "compiler/selfhost/verify_sh28_native_semantics.py"
+      },
+      {
+        "gate": "native-outputs",
+        "authority": "compiler/selfhost/verify_sh28_native_outputs.py"
+      },
+      {
+        "gate": "native-cleanup",
+        "authority": "compiler/selfhost/verify_sh28_native_cleanup.py"
+      },
+      {
+        "gate": "native-cleanup-coff",
+        "authority": "compiler/selfhost/verify_sh28_native_cleanup.py"
+      },
+      {
+        "gate": "slice-ranges",
+        "authority": "compiler/selfhost/verify_sh28_slice_ranges.py"
+      },
+      {
+        "gate": "reachability",
+        "authority": "compiler/selfhost/verify_sh28_reachability.py"
+      },
+      {
+        "gate": "switch",
+        "authority": "compiler/selfhost/verify_sh28_switch.py"
+      },
+      {
+        "gate": "initialization",
+        "authority": "compiler/selfhost/verify_sh28_initialization.py"
+      },
+      {
+        "gate": "compound-assignments",
+        "authority": "compiler/selfhost/verify_sh28_compound_assignments.py"
+      },
+      {
+        "gate": "ref-values",
+        "authority": "compiler/selfhost/verify_sh28_ref_values.py"
+      },
+      {
+        "gate": "resource-fields",
+        "authority": "compiler/selfhost/verify_sh28_resource_field_transfers.py"
+      },
+      {
+        "gate": "worker-resources",
+        "authority": "compiler/selfhost/verify_sh28_resources.py"
+      },
+      {
+        "gate": "embedded-content",
+        "authority": "compiler/selfhost/verify_sh28_content.py"
+      },
+      {
+        "gate": "content-cache-coff",
+        "authority": "compiler/selfhost/verify_sh28_content_cache.py"
+      },
+      {
+        "gate": "content-copy-alone",
+        "authority": "compiler/selfhost/verify_sh28_content_standalone.py"
+      },
+      {
+        "gate": "windows-backend",
+        "authority": "compiler/selfhost/verify_sh28_windows_backend.py"
+      },
+      {
+        "gate": "script-cli",
+        "authority": "compiler/selfhost/verify_sh28_script_cli.py"
+      },
+      {
+        "gate": "source-inventory",
+        "authority": "compiler/selfhost/verify_sh28_source_inventory.py"
+      },
+      {
+        "gate": "pe-coff-audit",
+        "authority": null
+      },
+      {
+        "gate": "com-winrt-audit",
+        "authority": null
+      },
+      {
+        "gate": "abi-x64",
+        "authority": "scripts/verify_sh15_windows_x64.py"
+      },
+      {
+        "gate": "pe-runtime",
+        "authority": "scripts/verify_sh16_pe_runtime.py"
+      },
+      {
+        "gate": "winmd",
+        "authority": "scripts/verify_sh17_winmd_projection.py"
+      },
+      {
+        "gate": "windows-modules",
+        "authority": "scripts/verify_sh18_windows_modules.py"
+      },
+      {
+        "gate": "native-scalars",
+        "authority": "scripts/verify_sh19_native_scalars.py"
+      },
+      {
+        "gate": "cli-regression",
+        "authority": "scripts/verify_sh9_cli.py"
+      },
+      {
+        "gate": "project-regression",
+        "authority": "scripts/verify_sh10_project_workflow.py"
+      },
+      {
+        "gate": "lsp",
+        "authority": "scripts/verify_sh11_lsp.py"
+      },
+      {
+        "gate": "semantic-lsp",
+        "authority": "scripts/verify_sh12_semantic_lsp.py"
+      },
+      {
+        "gate": "argument-snapshot",
+        "authority": "compiler/selfhost/verify_sh27_argument_snapshot.py"
+      },
+      {
+        "gate": "array-initializers",
+        "authority": "compiler/selfhost/verify_sh27_array_initializers.py"
+      },
+      {
+        "gate": "indexed-bindings",
+        "authority": "compiler/selfhost/verify_sh27_indexed_bindings.py"
+      },
+      {
+        "gate": "integer-boundaries",
+        "authority": "compiler/selfhost/verify_sh27_integer_boundaries.py"
+      },
+      {
+        "gate": "statement-handoff",
+        "authority": "compiler/selfhost/verify_sh27_statement_handoff.py"
+      },
+      {
+        "gate": "native-worker-pool",
+        "authority": "compiler/selfhost/verify_sh27_worker_pool.py"
+      },
+      {
+        "gate": "test_native_object_cache",
+        "authority": "compiler/selfhost/test_native_object_cache.py"
+      },
+      {
+        "gate": "test_native_object_cache_retry",
+        "authority": "compiler/selfhost/test_native_object_cache_retry.py"
+      },
+      {
+        "gate": "test_cache_file_hash",
+        "authority": "compiler/selfhost/test_cache_file_hash.py"
+      },
+      {
+        "gate": "verify_sh27_hash_context",
+        "authority": "compiler/selfhost/verify_sh27_hash_context.py"
+      },
+      {
+        "gate": "test_native_frontend_edges",
+        "authority": "compiler/selfhost/test_native_frontend_edges.py"
+      },
+      {
+        "gate": "test_coff_hash_fallback",
+        "authority": "compiler/selfhost/test_coff_hash_fallback.py"
+      },
+      {
+        "gate": "test_coff_bounded_reader",
+        "authority": "compiler/selfhost/test_coff_bounded_reader.py"
+      },
+      {
+        "gate": "test_frontend_publication",
+        "authority": "compiler/selfhost/test_frontend_publication.py"
+      },
+      {
+        "gate": "test_module_coff_set",
+        "authority": "compiler/selfhost/test_module_coff_set.py"
+      },
+      {
+        "gate": "test_coff_relocation_targets",
+        "authority": "compiler/selfhost/test_coff_relocation_targets.py"
+      },
+      {
+        "gate": "reproducible-packages",
+        "authority": "compiler/selfhost/verify_sh28_packages.py"
+      },
+      {
+        "gate": "sh37-language",
+        "authority": "compiler/selfhost/verify_sh37_language.py"
+      },
+      {
+        "gate": "sh37-libraries",
+        "authority": "compiler/selfhost/verify_sh37_libraries.py"
+      },
+      {
+        "gate": "sh37-console",
+        "authority": "compiler/selfhost/verify_sh37_console.py"
+      },
+      {
+        "gate": "sh37-programs-native",
+        "authority": "compiler/selfhost/verify_sh37_programs.py"
+      },
+      {
+        "gate": "sh37-programs-script",
+        "authority": "compiler/selfhost/verify_sh37_programs.py"
+      },
+      {
+        "gate": "generated-reference",
+        "authority": "scripts/refresh_reference.py"
+      },
+      {
+        "gate": "reference-examples",
+        "authority": "compiler/selfhost/verify_sh30_examples.py"
+      },
+      {
+        "gate": "sh37-generator-tests",
+        "authority": "tests/test_sh37_reference.py"
+      },
+      {
+        "gate": "sh38-scripting",
+        "authority": "compiler/selfhost/verify_sh38_scripting.py"
+      },
+      {
+        "gate": "sh38-data",
+        "authority": "compiler/selfhost/verify_sh38_data.py"
+      },
+      {
+        "gate": "sh38-utilities",
+        "authority": "compiler/selfhost/verify_sh38_utilities.py"
+      },
+      {
+        "gate": "sh38-filesystem",
+        "authority": "compiler/selfhost/verify_sh38_files.py"
+      },
+      {
+        "gate": "sh38-tasks",
+        "authority": "compiler/selfhost/verify_sh38_tasks.py"
+      },
+      {
+        "gate": "sh38-network",
+        "authority": "compiler/selfhost/verify_sh38_network.py"
+      },
+      {
+        "gate": "sh38-documents",
+        "authority": "compiler/selfhost/verify_sh38_documents.py"
+      },
+      {
+        "gate": "sh38-binary",
+        "authority": "compiler/selfhost/verify_sh38_binary.py"
+      },
+      {
+        "gate": "sh38-programs-native",
+        "authority": "compiler/selfhost/verify_sh38_programs.py"
+      },
+      {
+        "gate": "sh38-programs-script",
+        "authority": "compiler/selfhost/verify_sh38_programs.py"
+      },
+      {
+        "gate": "sh38-contract-tests",
+        "authority": "tests/test_sh38_contract.py"
+      },
+      {
+        "gate": "native-retention",
+        "authority": "compiler/selfhost/verify_sh37_performance.py"
+      }
+    ],
+    "legacy_workflow_count": 19,
+    "workflow_entrypoints": [
+      {
+        "path": "@repository/.github/workflows/openc-cache-portfolio.yml",
+        "lines": [
+          29,
+          32
+        ],
+        "entrypoints": [
+          "compiler/selfhost/run_with_memory_guard.py",
+          "@repository/.github/scripts/sh27_cache_portfolio.py"
+        ],
+        "remaining": "Cold-cache candidate/control/baseline source patching, builds and timing portfolio; not the retained native-retention contract.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-docs.yml",
+        "lines": [
+          77,
+          79,
+          81,
+          83,
+          85
+        ],
+        "entrypoints": [
+          "scripts/check_reference_docs.py",
+          "scripts/refresh_reference.py",
+          "scripts/test_sh29_reference_generation.py",
+          "scripts/test_sh30_reference_generation.py",
+          "compiler/selfhost/test_gui_foundations.py"
+        ],
+        "remaining": "Reference phase and generator tests require exact native counterparts; passing generated-reference alone does not replace these unit suites.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-module-coff-proof.yml",
+        "lines": [
+          66,
+          71,
+          72,
+          78,
+          174,
+          186,
+          196,
+          206,
+          225,
+          234,
+          243,
+          250,
+          268,
+          277,
+          302
+        ],
+        "entrypoints": [
+          "compiler/selfhost/test_windows_process_measure.py",
+          "tests/python/test_native_release_plan.py",
+          "scripts/verify_native_release_plan.py",
+          "compiler/selfhost/bootstrap_sh27_native_parallel.py",
+          "compiler/selfhost/run_with_memory_guard.py",
+          "compiler/selfhost/benchmark_sh27_saved_link_ci.py",
+          "compiler/selfhost/test_large_coff_selfhost.py",
+          "compiler/selfhost/test_source_partition_coff.py",
+          "compiler/selfhost/test_source_partition_cache.py",
+          "compiler/selfhost/test_module_selected_lowering.py",
+          "compiler/selfhost/test_module_object_cache.py",
+          "compiler/selfhost/benchmark_module_object_cache.py",
+          "compiler/selfhost/benchmark_sh27_representative.py",
+          "compiler/selfhost/benchmark_sh20_stability.py",
+          "compiler/selfhost/benchmark_native_object_cache.py"
+        ],
+        "remaining": "The workflow has retained ABI/cache/COFF rows, but large-COFF/source-partition/selected-lowering/cache benchmarks and archive-plan tests are additional contracts.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-native-parallel.yml",
+        "lines": [
+          62,
+          67,
+          105,
+          136,
+          145,
+          226,
+          234,
+          242,
+          250,
+          340
+        ],
+        "entrypoints": [
+          "tests/python/test_sh27_production.py",
+          "compiler/selfhost/bootstrap_sh27_native_parallel.py",
+          "compiler/selfhost/verify_sh27_native_chunks.py",
+          "compiler/selfhost/verify_sh27_worker_tradeoff.py",
+          "compiler/selfhost/benchmark_sh27_native_parallel.py",
+          "compiler/selfhost/prepare_sh27_flow_baseline.py",
+          "compiler/selfhost/verify_sh27_flow_fallback.py",
+          "compiler/selfhost/verify_sh27_nested_aggregate.py",
+          "compiler/selfhost/benchmark_sh27_flow_parallel.py",
+          "compiler/selfhost/benchmark_sh27_production.py"
+        ],
+        "remaining": "Historical parallelism/worker trade-off and flow/scaling scenarios remain additional maintained workflow assertions.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-performance-batch.yml",
+        "lines": [
+          73,
+          86
+        ],
+        "entrypoints": [
+          "compiler/selfhost/test_benchmark_sh27_batch_ci.py",
+          "compiler/selfhost/test_benchmark_sh27_candidate_matrix.py",
+          "compiler/selfhost/benchmark_sh27_batch_ci.py"
+        ],
+        "remaining": "Batch request validation, serial guarded candidate matrix and portfolio are not implied by retained semantic tests.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-performance-paired.yml",
+        "lines": [
+          46
+        ],
+        "entrypoints": [
+          "compiler/selfhost/benchmark_sh27_paired_revision.py"
+        ],
+        "remaining": "Paired revision acquisition/bootstrap/measurement and comparison.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-performance-sampler-paired.yml",
+        "lines": [
+          27
+        ],
+        "entrypoints": [
+          "compiler/selfhost/diagnose_sh27_job_overhead.py"
+        ],
+        "remaining": "Paired Job/sampler overhead diagnostics.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-performance.yml",
+        "lines": [
+          90,
+          91,
+          95,
+          100,
+          119,
+          127,
+          141,
+          155,
+          164,
+          173,
+          182,
+          183,
+          192,
+          201
+        ],
+        "entrypoints": [
+          "tests/python/test_sh27_production.py",
+          "compiler/selfhost/test_windows_process_measure.py",
+          "compiler/selfhost/test_profile_sh27_owned_threads.py",
+          "compiler/selfhost/benchmark_sh27_production.py",
+          "compiler/selfhost/verify_sh27_parity_enforcement.py",
+          "compiler/selfhost/test_verify_sh27_worker_pool.py"
+        ],
+        "remaining": "Production portfolio, owned-thread profiling, parity enforcement and inline Python JSON/subprocess controllers all require migration; listed inline -c callsites are not standalone inventory files.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-post-release.yml",
+        "lines": [
+          31
+        ],
+        "entrypoints": [
+          "scripts/verify_sh27_post_release.py"
+        ],
+        "remaining": "Download/hash/manifest verification of immutable public v1.0.0 assets is active first-party validation, not an independent oracle.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-release-1.0.1.yml",
+        "lines": [
+          40,
+          55,
+          60,
+          63,
+          107
+        ],
+        "entrypoints": [
+          "@repository/.github/scripts/sh27_release.py",
+          "@repository/.github/scripts/test_sh27_release.py",
+          "compiler/selfhost/run_with_memory_guard.py"
+        ],
+        "remaining": "Intent validation, candidate asset assembly/evidence and explicitly authorized publication are not replaced by the 87 qualification groups.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-release-integrity-tests.yml",
+        "lines": [
+          25
+        ],
+        "entrypoints": [
+          "@repository/.github/scripts/test_sh27_release.py"
+        ],
+        "remaining": "Negative publication-set, intent/path and evidence tests for maintained release controllers.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-release.yml",
+        "lines": [
+          42,
+          49,
+          56,
+          83
+        ],
+        "entrypoints": [
+          "@repository/.github/scripts/sh26_release.py"
+        ],
+        "remaining": "Immutable 1.0.0 intent/build/package/publish orchestration remains active while this workflow can execute it.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-representative-medium.yml",
+        "lines": [
+          75,
+          82,
+          89,
+          132,
+          138,
+          144
+        ],
+        "entrypoints": [
+          "compiler/selfhost/test_benchmark_sh27_representative.py",
+          "compiler/selfhost/test_representative_ci_pins.py",
+          "compiler/selfhost/benchmark_sh27_representative.py",
+          "compiler/selfhost/representative_ci_pins.py",
+          "compiler/selfhost/bootstrap_sh27_native_parallel.py"
+        ],
+        "remaining": "Representative suite pin-state validation, revision selection and guarded benchmarking.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-sh28.yml",
+        "lines": [
+          98,
+          163,
+          165,
+          167,
+          169,
+          171,
+          173,
+          175,
+          177,
+          179,
+          185,
+          191,
+          197,
+          204,
+          215,
+          287
+        ],
+        "entrypoints": [
+          "compiler/selfhost/sh28_offline.py",
+          "compiler/selfhost/test_sh28_final.py",
+          "compiler/selfhost/test_sh28_deferred_execution.py",
+          "compiler/selfhost/test_sh28_workbench_metrics.py",
+          "compiler/selfhost/test_sh28_gui_geometry.py",
+          "compiler/selfhost/test_sh28_offline.py",
+          "tests/python/test_sh28_size_budget.py",
+          "compiler/selfhost/verify_sh28_final.py",
+          "compiler/selfhost/sh28_sh27_baseline.py",
+          "compiler/selfhost/bootstrap_sh28.py",
+          "compiler/selfhost/verify_sh28_workbench_ci.py",
+          "compiler/selfhost/verify_sh28_final_pair.py"
+        ],
+        "remaining": "Offline/firewall/copy-alone, GUI/workbench and pair-controller obligations extend beyond the retained non-GUI matrix; no GUI run is authorized here.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-sh29.yml",
+        "lines": [
+          72,
+          74,
+          76,
+          78,
+          81,
+          83,
+          89,
+          102
+        ],
+        "entrypoints": [
+          "scripts/refresh_reference.py",
+          "compiler/selfhost/register_sh29_sources.py",
+          "compiler/selfhost/verify_sh28_source_inventory.py",
+          "compiler/selfhost/verify_sh28_windows_integration.py",
+          "compiler/selfhost/verify_sh29_final.py",
+          "compiler/selfhost/bootstrap_sh28.py"
+        ],
+        "remaining": "Older final controller, Windows integration self-test and GUI/reference obligations need exact migration or an explicitly reviewed retirement.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-sh30.yml",
+        "lines": [
+          47,
+          49,
+          51,
+          53,
+          56,
+          58,
+          63
+        ],
+        "entrypoints": [
+          "scripts/refresh_reference.py",
+          "compiler/selfhost/register_sh29_sources.py",
+          "compiler/selfhost/verify_sh28_source_inventory.py",
+          "compiler/selfhost/verify_sh28_windows_integration.py",
+          "compiler/selfhost/verify_sh30_final.py",
+          "compiler/selfhost/bootstrap_sh28.py"
+        ],
+        "remaining": "Older final navigation/tab/example/GUI contracts are not all part of the retained 73.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-sh37.yml",
+        "lines": [
+          50,
+          52,
+          55,
+          57,
+          59,
+          62
+        ],
+        "entrypoints": [
+          "scripts/refresh_reference.py",
+          "tests/test_sh37_reference.py",
+          "compiler/selfhost/verify_sh37_final.py",
+          "compiler/selfhost/sh28_sh27_baseline.py",
+          "compiler/selfhost/bootstrap_sh28.py"
+        ],
+        "remaining": "Native freeze/bootstrap/qualify entrypoints can replace orchestration only after full contract and caller migration; not yet retired.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-sh38.yml",
+        "lines": [
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          63,
+          65,
+          67,
+          69,
+          72
+        ],
+        "entrypoints": [
+          "scripts/refresh_reference.py",
+          "tests/test_sh37_reference.py",
+          "tests/test_sh38_contract.py",
+          "docs/sh38/test_generation.py",
+          "docs/sh38/test_programs.py",
+          "docs/sh38/test_harness_memory.py",
+          "compiler/selfhost/verify_sh38_final.py",
+          "compiler/selfhost/sh28_sh27_baseline.py",
+          "compiler/selfhost/bootstrap_sh28.py"
+        ],
+        "remaining": "Full 73-gate caller plus generator/program/memory contract tests, source/network freezes, baseline and strict bootstrap must migrate together.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      },
+      {
+        "path": "@repository/.github/workflows/openc-source-coff-identity-pairs.yml",
+        "lines": [
+          37,
+          44
+        ],
+        "entrypoints": [
+          "compiler/selfhost/benchmark_source_partition_identity.py",
+          "compiler/selfhost/benchmark_source_partition_identity_ci.py"
+        ],
+        "remaining": "Paired source-partition COFF identity/cache experiment and harness syntax validation.",
+        "migration_state": "ACTIVE_FOREIGN_CALLERS_NOT_RETIRED"
+      }
+    ],
+    "removed_since_prior_census": [
+      {
+        "path": "tests/sh39/data/verify.ps1",
+        "state": "absent-on-disk",
+        "reason": "Native census no longer finds this parallel-track driver. Its removal does not retire any other current first-party workflow or establish that all of its assertions migrated."
+      },
+      {
+        "path": "tests/sh39/data/ownership/verify.ps1",
+        "state": "absent-on-disk",
+        "reason": "Native census no longer finds this parallel-track driver. Ownership regressions require actual native evidence, not an exemption because this script was a test."
+      }
+    ]
+  },"inventory_rows":310,"convert_remaining":0,"invalid_classifications":0,"workflow_files":12,"active_foreign_or_shell_calls":0,"native_replacements":173,"retired_history_warnings":72,"history_is_not_pass":true,"original_classifications_preserved":true,"maintained_review_sha256":"17ee859054271b39c654e80828d9fcb01bbbd92d4188f09b273060fb369ed01e","deferred_research_warnings":38,"deferred_research_is_not_pass":true,"deferred_research":{
+  "schema": "openc.sh39.deferred_research.v1",
+  "authorization": "Owner chose: defer dormant research; require current tooling and all 87 product gates.",
+  "severity": "warning",
+  "deferred_is_not_pass": true,
+  "required_product_gates": 87,
+  "required_bootstrap_generations": 20,
+  "historical_certificates_unchanged": true,
+  "scope": "Dormant multi-revision, patched cache portfolio, sampler and C/D comparison research; not current tooling, compiler correctness or administrator audit.",
+  "workflows": [
+    {
+      "original_path": "@repository/.github/workflows/openc-cache-portfolio.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-cache-portfolio.yml",
+      "sha256": "373b291e01e47429077fd9d80ef66124060b967341631f9a081f0d9f216688a8"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-native-parallel.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-native-parallel.yml",
+      "sha256": "4a094150918d8ee7e9463c5fd3ee0dfa77ded9e66105170fe423dd9a1760f179"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-performance-batch.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-performance-batch.yml",
+      "sha256": "85fd48da81c7e7f931a940c5839cd4996f5900fbcbca5de24d6747648c1ae93b"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-performance-paired.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-performance-paired.yml",
+      "sha256": "b4278701b7b417ec1162ff99938419676888ce11ef3fcde39a01484909145265"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-performance-sampler-paired.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-performance-sampler-paired.yml",
+      "sha256": "016573d496e8321c5c127a8406889f2e0cf38eb597981c9aad009f341686d5bc"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-performance.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-performance.yml",
+      "sha256": "1419093e74579d5683dd85d5f7b449102cf74d7324453d880f66f61018a40679"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-representative-medium.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-representative-medium.yml",
+      "sha256": "90efe6c310c45654880b230e3559537bdbda61c0795a2257a24f46618dcd17a7"
+    },
+    {
+      "original_path": "@repository/.github/workflows/openc-source-coff-identity-pairs.yml",
+      "archived_path": "@repository/.github/historical/sh39-deferred-research/openc-source-coff-identity-pairs.yml",
+      "sha256": "7ab4004912420a7facc382bf277c6967544f755020e91a5f939531bff03c934d"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "@repository/.github/scripts/sh27_cache_portfolio.py",
+      "sha256": "fdbcb7a2707a6ae62cba1894b677f23b423d900b1ed74fbb309e816e2c9a2e84"
+    },
+    {
+      "path": "compiler/selfhost/analyze_sh27_candidate_matrix.py",
+      "sha256": "0c0fd226d96ecb8bdc11fce146964445cb34f9709503db8926808e68bee83607"
+    },
+    {
+      "path": "compiler/selfhost/analyze_sh27_function_schedule.py",
+      "sha256": "16f9eb9ad60f5aac14cbe7577c926b8ac7fe068aefb1e3c5c9601ac6e69ead81"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_module_object_cache.py",
+      "sha256": "7130745160011f30ab97ba41f74279f52a969c0e89d219699fc94ec4a76529ee"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_native_object_cache.py",
+      "sha256": "4361f32d6117f3f571ddeeab271ba58cf1cf80ed3a33dc58401cc70604b6a3be"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh14_extended.py",
+      "sha256": "6c48803eab546a2bdf8283a86bf7fed5a7d0f84cbfc26a0f0e627a82e85a7ce6"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh20_references.py",
+      "sha256": "c6095ddb1dfa19624340e8f9d2fb4aa6ca9ce1d41c7b0eaac6a8a1b49d387613"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh20_stability.py",
+      "sha256": "10b913fbe5a6db7da803ea24090c2927e3adf92de6075c5abd1ce5f5168e150e"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_batch_ci.py",
+      "sha256": "0e90d4402cd480ad73aeebd472cf599726688791dc145aeaf39b9f6112f5abe1"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_candidate_matrix.py",
+      "sha256": "b77e92dbbab2ec38db7d9fcf0464ebb33fb67ae686bca3863b03111548684760"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_cold_object_policy.py",
+      "sha256": "3e7a4844c78191637f8a3f20ec3b2284a950a98b0743218fc9fbbefe6e9aa84e"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_existing_compilers.py",
+      "sha256": "0722e7365d78d53ec148198a73799302f3c1489de2aa06fd06c1016dd2c89ad6"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_paired_revision.py",
+      "sha256": "6faff0bc68101ef719bdcf60ca5edad7eb8b8eb4ab047c401da411b0b7e09d97"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_production.py",
+      "sha256": "253303caea3ee1099b74647a905596cba4a5458d433c5330660bbaaa1da85dcd"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_representative.py",
+      "sha256": "f671964d73a03990fa0ba25c52f6d9b9167aae4b6fa1a01597aabed19e50b314"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_saved_link.py",
+      "sha256": "d74f4e8d445418aa80ccb389e5a3e2f8ce8b7cb063c3f4303e1e004252814a05"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_saved_link_ci.py",
+      "sha256": "645a5a40261a95d85471454d71581b65c10cbe3e02dbd0e90fa6fe827efdd14c"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_selective_semantic_cache.py",
+      "sha256": "223c527b48f204dd3062346f4ea226c21c90ee1821a016cb42ccc7ef2fec4cf5"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_sh27_storage_location.py",
+      "sha256": "b663300ee54e3e5dfddbd79aba6888b1c81dc5df15337f596e2e27d947af38e8"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_source_partition_identity.py",
+      "sha256": "ac9390736d8e0b4d951f646e3fa2cbdbe9bb0e82a862e1910166a2b120d2532f"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_source_partition_identity_ci.py",
+      "sha256": "af9f404924eb94342e7c60cae61b78944bdea6dd79f3c06a5a7cbca7829dbc83"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_throughput_suite.py",
+      "sha256": "32b8114862f6deb4a3bc16ea623b35d803c0adf9d1c527b4a87dd0fd439479d5"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_windows_rebuild.py",
+      "sha256": "78536a148cc401fb498104e9aa5b85846a01b7e5e319743d999acc28a32af9a8"
+    },
+    {
+      "path": "compiler/selfhost/benchmark_windows_validate.py",
+      "sha256": "b2754a94aa5ba4e91acde42b6e09553d5ef21aa8b4aec210303690c2edea97f4"
+    },
+    {
+      "path": "compiler/selfhost/diagnose_sh27_job_overhead.py",
+      "sha256": "63acc4b38c4bcf67ad345a9127fa4fd28135fb3989b89caa022135502732ef98"
+    },
+    {
+      "path": "compiler/selfhost/measure_sh27_scratch_heap.py",
+      "sha256": "5a08e37d1ac7d4e260f8c7464cd548e0cded0234c91ce6ddba0428c0273fddf3"
+    },
+    {
+      "path": "compiler/selfhost/prepare_sh27_flow_baseline.py",
+      "sha256": "5b6d19cbed93872465a9c06acf0d14db11b76be64834e2d554aa5e8c804c8655"
+    },
+    {
+      "path": "compiler/selfhost/profile_sh27_owned_threads.py",
+      "sha256": "0aebb8a47741ef590f05a9381823189f9483534d66a148ad2092cdaffc6f23a7"
+    },
+    {
+      "path": "compiler/selfhost/representative_ci_pins.py",
+      "sha256": "4c3e0a70731952f50f1ee37fd34c4f82e07ddc154f976627414bb15544ffcf75"
+    },
+    {
+      "path": "compiler/selfhost/test_benchmark_sh27_batch_ci.py",
+      "sha256": "c1457d4d21b62b0a79f151231f2429a897e1de761dd8897cac1f2e2589b821f8"
+    },
+    {
+      "path": "compiler/selfhost/test_benchmark_sh27_candidate_matrix.py",
+      "sha256": "90a0f7184711073535e21607471e18f007b8f4942497f3d8a0cd5433b4cac164"
+    },
+    {
+      "path": "compiler/selfhost/test_benchmark_sh27_native_cache.py",
+      "sha256": "98d9b18499d81c9baca74dd5023bace8dcd1dacfea12eeb1c35c4b5e1d6f68b4"
+    },
+    {
+      "path": "compiler/selfhost/test_benchmark_sh27_representative.py",
+      "sha256": "d3bab12c6650aa437d061921d5a306651810aa2d156636504fd04ab7bd133287"
+    },
+    {
+      "path": "compiler/selfhost/test_profile_sh27_owned_threads.py",
+      "sha256": "44e64dcec0b28d42634bc83de47778972c96023f273605ddd4a55622e17ff323"
+    },
+    {
+      "path": "compiler/selfhost/test_representative_ci_pins.py",
+      "sha256": "ffa1524730c1337624d7ae6a4656154ed113f6573faf825ac9c65c34f80c5b34"
+    },
+    {
+      "path": "tests/python/test_sh14_extended.py",
+      "sha256": "fb7b6cc27ecd7b41c5f8ef3cd27a8fdb9382b3397004c7d52d2572998b1ff58e"
+    },
+    {
+      "path": "tests/python/test_sh27_production.py",
+      "sha256": "919acddf2220b53617cd891685024614c3fea57a8174fa766563cc8b98643ea2"
+    },
+    {
+      "path": "tests/python/test_throughput_suite.py",
+      "sha256": "dae3e8b501a3963baf17a34990526de2ea6ade9a60a5a4d606f0078d5c1ad686"
+    }
+  ]
+}
+,"audit_integrity_pass":true,"source_and_compiler_unchanged":true,"callsite_scan_limitations":"Lexical current YAML run/setup candidates, not a dynamic shell or Python dependency proof. Unreviewed non-CONVERT classifications fail closed; retained first-party verifiers cannot become oracles.","status":"PASS"}

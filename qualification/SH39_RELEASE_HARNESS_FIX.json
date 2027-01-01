@@ -1,0 +1,93 @@
+{
+  "schema": "openc.sh39.release_harness_fix.v1",
+  "status": "PREFLIGHT_PASSED_FULL_HOSTED_QUALIFICATION_PENDING",
+  "recorded_on": "2027-01-01",
+  "previous_commit": "91328af69ae3110ff9ba4f89ca68ef85857b0cde",
+  "failed_hosted_run": {
+    "id": 52548288062,
+    "attempt": 1,
+    "actual_generations": 20,
+    "required_gates": 87,
+    "passed_gates": 86,
+    "failed_gate": "sh39-ci-controller",
+    "artifact_id": 18167593868,
+    "artifact_sha256": "022b95fd3371cd8aea3a001c126a859289eb0d54155e4c7b2d6a30799e340a24",
+    "native_reports": "qualification/history/hosted-52548288062/",
+    "status": "FAIL"
+  },
+  "root_cause": "The publication-set CLI test helper returned before executing 26 cases unless its output was below the project root. Hosted CI intentionally retains evidence outside that root. The required 39-observation report therefore contained only 13 in-process observations, and the complete matrix correctly failed.",
+  "fix": {
+    "implementation": "Use the owned publication fixture directory as the explicit CLI input root; resolve each fixture and intent relative to that directory",
+    "production_test_source": "OpenC-1.0/compiler/selfhost/source/sh39_release_archive_contract_tests.p",
+    "shared_fixture_source": "OpenC-1.0/tests/sh39/release-automation/set.p",
+    "required_set_observations": 39,
+    "real_cli_observations": 26,
+    "required_release_contract_assertions": 350,
+    "required_ci_cases": 75,
+    "required_matrix_gates": 87,
+    "counts_reduced": false,
+    "publication_path_policy_relaxed": false,
+    "gui_changed": false
+  },
+  "candidate": {
+    "sha256": "7bcea70e668564a288effe5087430fae0aee24d10e2afc292837d6248c7c2eb1",
+    "bytes": 12546048,
+    "size_goal_bytes": 12582912,
+    "below_goal_bytes": 36864,
+    "size_delta_from_predecessor_bytes": -2560,
+    "native_build_elapsed_ms": 34172,
+    "native_self_build_elapsed_ms": 43516,
+    "self_build_byte_identical": true,
+    "compiler_private_and_job_limit_bytes": 268435456,
+    "compiler_working_set_limit_bytes": 67108864,
+    "observed_build_peak_working_set_bytes": 58728448,
+    "full_qualification_claimed": false,
+    "installed_as_bootstrap_seed": false
+  },
+  "native_refresh": {
+    "status": "PASS",
+    "required_stages": 11,
+    "completed_stages": 11,
+    "elapsed_ms": 434266,
+    "report": "qualification/sh39/harness-fix-20270101/refresh.json",
+    "report_sha256": "43e8024fed694229329af3e84ada057dc047e6484d72517a156ae589f22b4777",
+    "manual_generated_hash_relabeling": false
+  },
+  "focused_native_checks": {
+    "publication_sets_within_project": {
+      "status": "PASS",
+      "required": 39,
+      "passed": 39,
+      "real_cli_cases_present": 26,
+      "report": "qualification/sh39/harness-fix-20270101/set-contained.report.json",
+      "report_sha256": "1f8768d7733276cff0ff80c2525ec027d99fe561feb0f0d5c0cc837bdf8eb86e"
+    },
+    "publication_sets_outside_project": {
+      "status": "PASS",
+      "required": 39,
+      "passed": 39,
+      "real_cli_cases_present": 26,
+      "report": "qualification/sh39/harness-fix-20270101/set-external.report.json",
+      "report_sha256": "da57cfc0dc6d32f6ce398316ec924286aab8fdd8142351b7b17d087ebe3600c7"
+    },
+    "external_output_ci_component": {
+      "status": "PASS",
+      "required": 75,
+      "passed": 75,
+      "elapsed_ms": 254437,
+      "includes_native_freshness_operations": true,
+      "report": "qualification/sh39/harness-fix-20270101/ci-external.report.json",
+      "report_sha256": "550b89bfa3443c8ed580b0a2ee86dfe40a416b75b8cf2bd6689926f1b27c527e"
+    },
+    "component_results_are_not_full_qualification": true
+  },
+  "bootstrap": {
+    "admitted_predecessor_sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+    "admitted_seed_changed": false,
+    "workflow": "The existing admitted predecessor remains the CI bootstrap input; the new source must produce twenty fixed-point generations and qualify through its own stage20 executable"
+  },
+  "historical_certificates_modified": false,
+  "earlier_failed_rows_imported": false,
+  "release_published": false,
+  "publication_condition": "The new hosted run must pass all twenty generations and all 87 required gates on one exact executable below 12 MiB before the exact artifact is published."
+}

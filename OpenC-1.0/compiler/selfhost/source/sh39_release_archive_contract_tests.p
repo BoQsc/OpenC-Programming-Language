@@ -362,36 +362,26 @@ unsafe bool sh39_release_set_cli_observe(text compiler, text root, text output, 
     sh39_capture_destroy_owner(reinterpret(ptr byte, &capture)); d_buffer_destroy(receipt); d_buffer_destroy(command); return valid;
 }
 
-unsafe usize sh39_release_set_cli_tests(text compiler, text root, text output, text intent, ref DBuffer report) {
-    DBuffer prefix = d_buffer_create(text.byte_length(root) + 2); DBuffer normalized = d_buffer_create(text.byte_length(output) + 1);
-    ptr byte prefix_owner = reinterpret(ptr byte, &prefix); scope d_buffer_destroy_owner(prefix_owner);
-    ptr byte normalized_owner = reinterpret(ptr byte, &normalized); scope d_buffer_destroy_owner(normalized_owner);
-    usize cursor = 0;
-    while cursor < text.byte_length(root) { u8 value = byte_at_or_zero(root, cursor); if value == 92 { value = 47; } d_put_byte(prefix, value); cursor = cursor + 1; }
-    if prefix.length == 0 || *(prefix.data + prefix.length - 1) != cast(byte, 47) { d_put_byte(prefix, 47); }
-    cursor = 0;
-    while cursor < text.byte_length(output) { u8 value = byte_at_or_zero(output, cursor); if value == 92 { value = 47; } d_put_byte(normalized, value); cursor = cursor + 1; }
-    if !prefix.ok || !normalized.ok || !cli_has_prefix(d_buffer_text(normalized), d_buffer_text(prefix)) { return 0; }
-    text relative = cli_remove_prefix(d_buffer_text(normalized), d_buffer_text(prefix)); if !sh39_release_relative(relative) { return 0; }
-    text intent_relative = text.concat(relative, "/intent.json");
+unsafe usize sh39_release_set_cli_tests(text compiler, text output, text intent, ref DBuffer report) {
+    text intent_relative = "intent.json";
     DBuffer digest = d_buffer_create(65); DBuffer source = d_buffer_create(1024); d_put(source, intent);
     winmd_sha256_hex(source.data, source.length, digest);
     bool ready = digest.ok && digest.length == 64 && sh39_library_write(sh39_library_join(output, "intent.json"), source);
     text[12] labels = {"valid", "tampered-vsix", "extra-file", "nested-extra-file", "missing-file", "empty-checksum-file", "digest-relabelled-empty-checksums", "missing-gate", "premature-authorization", "record-self-inclusion", "duplicate-artifact", "wrong-commit"};
     usize index = 0; usize passed = 0;
     while index < 12 {
-        DBuffer request = d_buffer_create(8192); sh39_release_set_cli_request(text.concat(text.concat(relative, "/"), labels[index]), intent_relative, d_buffer_text(digest), request);
-        if ready && sh39_release_set_cli_observe(compiler, root, output, text.concat("cli-", labels[index]), request, index == 0, report) { passed = passed + 1; }
+        DBuffer request = d_buffer_create(8192); sh39_release_set_cli_request(labels[index], intent_relative, d_buffer_text(digest), request);
+        if ready && sh39_release_set_cli_observe(compiler, output, output, text.concat("cli-", labels[index]), request, index == 0, report) { passed = passed + 1; }
         d_buffer_destroy(request); index = index + 1;
     }
-    DBuffer baseline = d_buffer_create(8192); sh39_release_set_cli_request(text.concat(relative, "/valid"), intent_relative, d_buffer_text(digest), baseline);
+    DBuffer baseline = d_buffer_create(8192); sh39_release_set_cli_request("valid", intent_relative, d_buffer_text(digest), baseline);
     text[14] patterns = {"\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", d_buffer_text(digest), "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", intent_relative, intent_relative};
     text[14] replacements = {"\"published\":\"false\"", "\"published\":0", "\"published\":null", "\"published\":true", "\"published\":[]", "\"published\":{}", "\"published\":false,\"published\":false", "\"published\":false,\"extra\":true", "\"published\":false,\"directory\":\"other\"", "\"published\":false,\"commit\":\"bad\"", "0000000000000000000000000000000000000000000000000000000000000000", "bad", "../intent.json", "C:/intent.json"};
     index = 0;
     while index < 14 {
         DBuffer request = d_buffer_create(8192); sh39_library_replace(request, d_buffer_text(baseline), patterns[index], replacements[index]);
         DBuffer name = d_buffer_create(64); d_put(name, "cli-request-rejection-"); d_put_usize(name, index);
-        if ready && sh39_release_set_cli_observe(compiler, root, output, d_buffer_text(name), request, false, report) { passed = passed + 1; }
+        if ready && sh39_release_set_cli_observe(compiler, output, output, d_buffer_text(name), request, false, report) { passed = passed + 1; }
         d_buffer_destroy(name); d_buffer_destroy(request); index = index + 1;
     }
     d_buffer_destroy(baseline); d_buffer_destroy(digest); d_buffer_destroy(source); return passed;
@@ -429,7 +419,7 @@ unsafe i32 sh39_release_set_test_run(text image, text root, text output, bool an
     bool equal = twin_ready && sh39_release_verify_set(twin, intent, commit, false, second, twin_errors) && first.length > 0 && sh39_library_same(first, second);
     d_put(report, ",{\"name\":\"independent-directory-snapshots-equal\",\"status\":"); sh39_put_status(report, equal); d_put(report, "}"); if equal { passed = passed + 1; }
     usize required = 13;
-    required = required + 26; passed = passed + sh39_release_set_cli_tests(image, root, output, intent, report);
+    required = required + 26; passed = passed + sh39_release_set_cli_tests(image, output, intent, report);
     d_put_byte(report, 93);
     DBuffer after = d_buffer_create(65536); bool immutable = true; input_index = 0;
     while input_index < 6 { immutable = sh39_library_hash_input(sh39_library_join(root, text.concat("compiler/selfhost/source/", sources[input_index])), 131072, after) && immutable; input_index = input_index + 1; }

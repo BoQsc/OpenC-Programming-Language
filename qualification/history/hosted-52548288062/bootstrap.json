@@ -1,0 +1,221 @@
+{"schema":"openc.sh39.native_bootstrap.v1","implementation_language":"OpenC","partial":false,"requested_generations":20,"fixed_point_range":[2,20],"legacy_pinned_bridge_requalified":false,"seed":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe","seed_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","source_freeze":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/f/source-freeze.json","source_freeze_sha256":"a35fa9e890a0011e2eb283383c4bb5c8a60bf58b8bda2a8feab12f0a7750f5e6","project":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json","project_sha256":"52ce07b9e13fb1060daa4bce826521c9334266d9a7734650efe3eb4ad0f3cdb4","stages":[{"generation":1,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage1/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.openc-sh39-inputs/.github/bootstrap/openc-sh39-bootstrap.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage1/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":209965056,"peak_working_set_bytes":58724352,"elapsed_milliseconds":33891,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":2,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage2/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage1/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage2/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":208437248,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34094,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":3,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage3/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage2/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage3/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":209825792,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34562,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":4,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage4/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage3/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage4/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":208343040,"peak_working_set_bytes":58724352,"elapsed_milliseconds":35782,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":5,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage5/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage4/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage5/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":210042880,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34063,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":6,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage6/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage5/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage6/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":210399232,"peak_working_set_bytes":58724352,"elapsed_milliseconds":37906,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":7,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage7/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage6/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage7/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":208527360,"peak_working_set_bytes":58724352,"elapsed_milliseconds":38469,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":8,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage8/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage7/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage8/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":208990208,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34703,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":9,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage9/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage8/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage9/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":210755584,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34984,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":10,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage10/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage9/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage10/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":207634432,"peak_working_set_bytes":58724352,"elapsed_milliseconds":35578,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":11,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage11/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage10/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage11/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":210915328,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34125,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":12,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage12/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage11/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage12/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":210563072,"peak_working_set_bytes":58724352,"elapsed_milliseconds":33969,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":13,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage13/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage12/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage13/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":210714624,"peak_working_set_bytes":58724352,"elapsed_milliseconds":33937,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":14,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage14/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage13/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage14/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":213512192,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34859,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":15,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage15/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage14/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage15/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":210227200,"peak_working_set_bytes":58724352,"elapsed_milliseconds":33968,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":16,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage16/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage15/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage16/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":207077376,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34359,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":17,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage17/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage16/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage17/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":207728640,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34078,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":18,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage18/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage17/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage18/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":209797120,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34062,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":19,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage19/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage18/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage19/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":210337792,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34078,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"},{"generation":20,"input_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","executable":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage20/openc.exe","sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","bytes":12548608,"size_goal_bytes":12582912,"revision_warning_bytes":20971520,"size_goal_met":true,"size_goal_deviation_bytes":0,"architecture_revision_required":false,"command":"\"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage19/openc.exe\" build \"--project=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/input/openc.project.json\" \"--output=D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage20/openc.exe\" \"--no-cache\"","measurement":{"runner":"cli_process_run_measured","native_guard_contract":"suspended child assigned to 256MiB process/job before resume; 64MiB sampled working-set; 4MiB combined capture","guard_succeeded":true,"status_code":0,"exit_observed":true,"exit_code":0,"peak_private_bytes":207257600,"peak_working_set_bytes":58724352,"elapsed_milliseconds":34094,"output":""},"native_build_record":{
+  "schema": "openc-sh5-windows-build-v1",
+  "status": "PASS",
+  "backend": "openc-x64-pe32",
+  "dmd_invoked": false,
+  "dub_invoked": false,
+  "python_invoked": false,
+  "tinycc_invoked": false,
+  "external_assembler_invoked": false,
+  "external_linker_invoked": false
+}
+,"status":"PASS"}],"byte_exact_fixed_point_2_through_20":true,"compiler":"D:/a/OpenC-Programming-Language/OpenC-Programming-Language/.oc/w/bootstrap/stage20/openc.exe","compiler_sha256":"bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067","python_invoked":false,"git_invoked":false,"c_toolchain_invoked":false,"status":"PASS"}
