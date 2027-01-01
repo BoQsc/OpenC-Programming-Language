@@ -1,19 +1,8 @@
-name: OpenC release integrity tests
+name: OpenC release integrity component (explicit only)
 
 on:
-  push:
-    paths:
-      - .github/scripts/sh27_release.py
-      - .github/scripts/sh27_release_evidence.py
-      - .github/scripts/test_sh27_release.py
-      - OpenC-1.0/schemas/RELEASE_RECORD.schema.json
-      - .github/workflows/openc-release-integrity-tests.yml
-      - .github/workflows/openc-sh39.yml
-      - OpenC-1.0/compiler/selfhost/source/sh39_release*.p
-      - OpenC-1.0/compiler/selfhost/source/sh39_qualification_cli.p
-      - OpenC-1.0/compiler/selfhost/source/sh39_qualification_adapters.p
-      - OpenC-1.0/tests/sh39/release-automation/**
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

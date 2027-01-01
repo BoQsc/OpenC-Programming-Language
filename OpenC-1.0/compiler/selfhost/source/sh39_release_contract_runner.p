@@ -7,10 +7,10 @@ unsafe bool sh39_release_contract_tests(text compiler, text root, text output, r
     sh39_gate_assert(gate, "embedded-release-contract-implementation-bound", sh39_gate_bind(gate, "compiler/selfhost/source/sh39_release_contract_tests.p") &&
         sh39_gate_bind(gate, "compiler/selfhost/source/sh39_release_contract_runner.p") &&
         sh39_gate_bind(gate, "compiler/selfhost/source/sh39_release_archive_contract_tests.p"));
-    text[9] names = {"evidence", "policy", "io", "local", "set", "command", "inflate", "zip", "intent"};
+    text names = "evidence\0policy\0io\0local\0set\0command\0inflate\0zip\0intent\0";
     usize[9] required = {47, 44, 10, 48, 39, 15, 79, 41, 27}; usize index = 0;
     while index < 9 {
-        text name = names[index];
+        text name = sh39_ci_table_value(names, index);
         text inventory = text.concat(text.concat("tests/sh39/release-automation/", name), "-inventory.json");
         if index == 4 { inventory = "tests/sh39/release-automation/set.p"; }
         if index == 8 { inventory = "compiler/selfhost/source/sh39_release_intent_request.p"; }

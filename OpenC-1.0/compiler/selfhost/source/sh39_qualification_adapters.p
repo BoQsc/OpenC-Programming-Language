@@ -409,11 +409,9 @@ unsafe bool sh39_qualification_module_graph_report(ref Sh39Options options, text
         sh39_json_field(report, "implementation_language") != "\"OpenC\"" || sh39_json_field(report, "status") != "\"PASS\"" ||
         sh39_json_field(report, "compiler_size_goal_met") != "true" || sh39_json_integer(report, "local_passed") != 45 ||
         sh39_json_integer(report, "local_total") != 45 || sh39_json_integer(report, "required_local_total") != 45 { return false; }
-    text[9] requirements = {"integrated_graph_verified", "profile_preservation_verified", "public_export_graph_parity_verified",
-        "cross_source_execution_verified", "canonical_hosted_modules_verified", "complete_hosted_api_coverage",
-        "complete_windows_api_coverage", "source_context_ownership_verified", "message_box_private_desktop"};
+    text requirements = "integrated_graph_verified\0profile_preservation_verified\0public_export_graph_parity_verified\0cross_source_execution_verified\0canonical_hosted_modules_verified\0complete_hosted_api_coverage\0complete_windows_api_coverage\0source_context_ownership_verified\0message_box_private_desktop\0";
     usize index = 0;
-    while index < 9 { if sh39_json_field(report, requirements[index]) != "true" { return false; } index = index + 1; }
+    while index < 9 { if sh39_json_field(report, sh39_ci_table_value(requirements, index)) != "true" { return false; } index = index + 1; }
     text component = sh39_json_field(report, "component_probe");
     if sh39_json_field(component, "execution") != "\"embedded\"" || sh39_json_field(component, "separate_executable") != "false" ||
         sh39_json_field(component, "inventory_complete") != "true" || sh39_json_field(component, "passed") != "true" ||

@@ -2,27 +2,7 @@ import system.memory;
 import system.text;
 
 text sh39_dependency_capture_name(usize index) {
-    if index == 0 { return "separate-streams-and-exit"; }
-    if index == 1 { return "binary-unicode-stdin"; }
-    if index == 2 { return "working-directory"; }
-    if index == 3 { return "timeout-job-cleanup"; }
-    if index == 4 { return "bounded-output"; }
-    if index == 5 { return "working-set-limit"; }
-    if index == 6 { return "failed-launch"; }
-    if index == 7 { return "reject-nul-directory"; }
-    if index == 8 { return "reject-small-private-budget"; }
-    if index == 9 { return "reject-large-private-budget"; }
-    if index == 10 { return "reject-small-working-budget"; }
-    if index == 11 { return "reject-large-working-budget"; }
-    if index == 12 { return "reject-job-below-process-budget"; }
-    if index == 13 { return "reject-excessive-job-budget"; }
-    if index == 14 { return "explicit-corpus-budget"; }
-    if index == 15 { return "default-budget-remains-strict"; }
-    if index == 16 { return "orchestrator-does-not-inherit-root-private-cap"; }
-    if index == 17 { return "scoped-private-cap-still-inherited"; }
-    if index == 18 { return "orchestrator-root-private-still-enforced"; }
-    if index == 19 { return "workflow-timeout-admission-and-real-enclosing-launch"; }
-    return "";
+    return sh39_ci_table_name("separate-streams-and-exit\nbinary-unicode-stdin\nworking-directory\ntimeout-job-cleanup\nbounded-output\nworking-set-limit\nfailed-launch\nreject-nul-directory\nreject-small-private-budget\nreject-large-private-budget\nreject-small-working-budget\nreject-large-working-budget\nreject-job-below-process-budget\nreject-excessive-job-budget\nexplicit-corpus-budget\ndefault-budget-remains-strict\norchestrator-does-not-inherit-root-private-cap\nscoped-private-cap-still-inherited\norchestrator-root-private-still-enforced\nworkflow-timeout-admission-and-real-enclosing-launch\n", index);
 }
 
 unsafe bool sh39_dependency_oversized(text filename) {

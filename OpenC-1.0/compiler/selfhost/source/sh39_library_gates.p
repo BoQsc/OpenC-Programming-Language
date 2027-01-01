@@ -91,13 +91,13 @@ unsafe bool sh39_library_project(text root, text directory, text group) {
     text modules = sh39_json_field(d_buffer_text(registration), "modules");
     DBuffer project = d_buffer_create(32768); ptr byte owner = reinterpret(ptr byte, &project); scope d_buffer_destroy_owner(owner);
     d_put(project, "{\"name\":\"retained-library-gate\",\"edition\":\"OpenC 1.0\",\"profile\":\"standard\",\"target\":\"windows-x86_64\",\"modules\":{\"app.main\":[\"main.p\"]");
-    text[12] names = {"file", "io", "memory", "process", "text", "data", "numeric", "utility", "document", "binary", "path", "task"}; usize index = 0;
+    text names = "file\0io\0memory\0process\0text\0data\0numeric\0utility\0document\0binary\0path\0task\0"; usize index = 0;
     bool okay = registration.ok;
     while index < 12 {
         bool selected = index < 5 || index == 10 || (index == 5 && group != "sh38-binary" && group != "sh39-external-actor") ||
             ((index == 6 || index == 7) && group == "sh38-utilities") || (index == 8 && group == "sh38-documents") || (index == 9 && group == "sh38-binary") || (index == 11 && group == "sh39-external-actor");
         if selected {
-            text module = text.concat("system.", names[index]); text list = sh39_json_field(modules, module);
+            text module = text.concat("system.", sh39_ci_table_value(names, index)); text list = sh39_json_field(modules, module);
             JsonState state = JsonState{cursor = 0, failed = false};
             if !project_json_take(list, state, 91) { okay = false; break; }
             d_put(project, ","); sh39_library_json(project, module); d_put(project, ":["); usize count = 0;

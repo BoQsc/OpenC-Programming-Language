@@ -17,19 +17,19 @@ unsafe bool sh39_network_metrics_contract(text root) {
     cd_emit(original, encoded);
     if !profile.ok || !encoded.ok || !sh39_network_metrics_valid(d_buffer_text(encoded), specification) { return false; }
     text[17] fields = {"simultaneous_connections", "simultaneous_connections", "completed_requests", "minimum_requests_per_connection", "duration_ms", "median_ms", "p95_ms", "p99_latency_ms", "p99_latency_ms", "p99_latency_ms", "max_ms", "peak_server_private_bytes", "peak_server_private_bytes", "status", "foreign_driver_invoked", "implementation_language", "native_driver"};
-    text[17] values = {"1999", "2041", "19999", "9", "29999", "-1", "null", "1001", "-1", "null", "1e9999", "268435457", "0", "\"FAIL\"", "true", "\"Python\"", "null"};
+    text values = "1999\02041\019999\09\029999\0-1\0null\01001\0-1\0null\01e9999\0268435457\00\0\"FAIL\"\0true\0\"Python\"\0null\0";
     usize index = 0;
     while index < 17 {
-        ptr Sh39CDNode changed = cd_copy(context, original); ptr Sh39CDNode value = cd_parse(context, values[index]);
+        ptr Sh39CDNode changed = cd_copy(context, original); ptr Sh39CDNode value = cd_parse(context, sh39_ci_table_value(values, index));
         cd_set(context, changed, fields[index], value);
         if fields[index] != "native_driver" && fields[index] != "peak_server_private_bytes" { cd_set(context, cd_get(changed, "native_driver"), fields[index], cd_copy(context, value)); }
         encoded.length = 0; cd_emit(changed, encoded);
         if !context.ok || !encoded.ok || sh39_network_metrics_valid(d_buffer_text(encoded), specification) { return false; }
         index = index + 1;
     }
-    text[9] mirrored = {"simultaneous_connections", "completed_requests", "minimum_requests_per_connection", "duration_ms", "median_ms", "p95_ms", "p99_latency_ms", "max_ms", "latency_samples"}; index = 0;
+    text mirrored = "simultaneous_connections\0completed_requests\0minimum_requests_per_connection\0duration_ms\0median_ms\0p95_ms\0p99_latency_ms\0max_ms\0latency_samples\0"; index = 0;
     while index < 9 {
-        ptr Sh39CDNode changed = cd_copy(context, original); cd_set(context, changed, mirrored[index], cd_new(context, 0, ""));
+        ptr Sh39CDNode changed = cd_copy(context, original); cd_set(context, changed, sh39_ci_table_value(mirrored, index), cd_new(context, 0, ""));
         encoded.length = 0; cd_emit(changed, encoded);
         if !context.ok || !encoded.ok || sh39_network_metrics_valid(d_buffer_text(encoded), specification) { return false; } index = index + 1;
     }
@@ -56,10 +56,10 @@ unsafe bool sh39_network_selected_contract(text root, text output) {
     cd_emit(original, raw); text filename = sh39_library_join(output, "selected-profile.json");
     if !profile.ok || !context.ok || !raw.ok || !sh39_library_write(filename, raw) ||
         !sh39_network_selected_profile(filename, d_buffer_text(profile), hardware, receipt) { return false; }
-    text[12] names = {"hardware_requirements", "host_profile_schema", "driver_source", "driver_sha256", "independent_of_openc", "transport", "minimum_simultaneous_connections", "minimum_completed_requests", "minimum_duration_seconds", "maximum_p99_latency_ms", "maximum_server_private_bytes", "required_scenarios"};
+    text names = "hardware_requirements\0host_profile_schema\0driver_source\0driver_sha256\0independent_of_openc\0transport\0minimum_simultaneous_connections\0minimum_completed_requests\0minimum_duration_seconds\0maximum_p99_latency_ms\0maximum_server_private_bytes\0required_scenarios\0";
     usize index = 0;
     while index < 12 {
-        ptr Sh39CDNode changed = cd_copy(context, original); cd_set(context, changed, names[index], cd_new(context, 0, ""));
+        ptr Sh39CDNode changed = cd_copy(context, original); cd_set(context, changed, sh39_ci_table_value(names, index), cd_new(context, 0, ""));
         raw.length = 0; cd_emit(changed, raw); receipt.length = 0;
         if !context.ok || !raw.ok || !sh39_library_write(filename, raw) || sh39_network_selected_profile(filename, d_buffer_text(profile), hardware, receipt) { return false; }
         index = index + 1;

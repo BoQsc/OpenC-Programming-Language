@@ -8,33 +8,7 @@ struct Sh39FilesAcl { ptr byte original; text path; usize control; bool changed;
 struct Sh39FilesEnvironment { DBuffer helper; DBuffer value; DBuffer missing; bool had_helper; bool had_value; bool had_missing; bool active; }
 
 text sh39_files_api_name(usize index) {
-    if index == 0 { return "CreateDirectoryW"; }
-    if index == 1 { return "GetFileAttributesW"; }
-    if index == 2 { return "FindFirstFileW"; }
-    if index == 3 { return "FindNextFileW"; }
-    if index == 4 { return "FindClose"; }
-    if index == 5 { return "CreateFileW"; }
-    if index == 6 { return "CloseHandle"; }
-    if index == 7 { return "GetFileSizeEx"; }
-    if index == 8 { return "ReadFile"; }
-    if index == 9 { return "WriteFile"; }
-    if index == 10 { return "GetFileInformationByHandle"; }
-    if index == 11 { return "CreateHardLinkW"; }
-    if index == 12 { return "GetLastError"; }
-    if index == 13 { return "DeleteFileW"; }
-    if index == 14 { return "RemoveDirectoryW"; }
-    if index == 15 { return "GetEnvironmentVariableW"; }
-    if index == 16 { return "SetEnvironmentVariableW"; }
-    if index == 17 { return "LocalFree"; }
-    if index == 18 { return "WideCharToMultiByte"; }
-    if index == 19 { return "GetFullPathNameW"; }
-    if index == 20 { return "GetFileSecurityW"; }
-    if index == 21 { return "SetFileSecurityW"; }
-    if index == 22 { return "ConvertStringSecurityDescriptorToSecurityDescriptorW"; }
-    if index == 23 { return "GetSecurityDescriptorControl"; }
-    if index == 24 { return "SetLastError"; }
-    if index == 25 { return "CompareStringOrdinal"; }
-    return "";
+    return sh39_ci_table_name("CreateDirectoryW\nGetFileAttributesW\nFindFirstFileW\nFindNextFileW\nFindClose\nCreateFileW\nCloseHandle\nGetFileSizeEx\nReadFile\nWriteFile\nGetFileInformationByHandle\nCreateHardLinkW\nGetLastError\nDeleteFileW\nRemoveDirectoryW\nGetEnvironmentVariableW\nSetEnvironmentVariableW\nLocalFree\nWideCharToMultiByte\nGetFullPathNameW\nGetFileSecurityW\nSetFileSecurityW\nConvertStringSecurityDescriptorToSecurityDescriptorW\nGetSecurityDescriptorControl\nSetLastError\nCompareStringOrdinal\n", index);
 }
 
 usize sh39_files_api_arity(usize index) {

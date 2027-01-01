@@ -54,9 +54,9 @@ unsafe bool sh39_network_selected_profile(text selected, text spec, text hardwar
     DBuffer input = sh39_library_read(selected, 131072); DBuffer digest = d_buffer_create(64);
     bool valid = input.ok && sh39_network_profile_valid(d_buffer_text(input)) &&
         sh39_network_profile_value_equal(sh39_library_raw(d_buffer_text(input), "hardware"), hardware) && cli_workflow_sha256(selected, digest);
-    text[12] fields = {"hardware_requirements", "host_profile_schema", "driver_source", "driver_sha256", "independent_of_openc", "transport", "minimum_simultaneous_connections", "minimum_completed_requests", "minimum_duration_seconds", "maximum_p99_latency_ms", "maximum_server_private_bytes", "required_scenarios"};
+    text fields = "hardware_requirements\0host_profile_schema\0driver_source\0driver_sha256\0independent_of_openc\0transport\0minimum_simultaneous_connections\0minimum_completed_requests\0minimum_duration_seconds\0maximum_p99_latency_ms\0maximum_server_private_bytes\0required_scenarios\0";
     usize index = 0;
-    while valid && index < 12 { valid = sh39_network_profile_value_equal(sh39_library_raw(d_buffer_text(input), fields[index]), sh39_library_raw(spec, fields[index])); index = index + 1; }
+    while valid && index < 12 { valid = sh39_network_profile_value_equal(sh39_library_raw(d_buffer_text(input), sh39_ci_table_value(fields, index)), sh39_library_raw(spec, sh39_ci_table_value(fields, index))); index = index + 1; }
     valid = valid && sh39_library_hash(selected, d_buffer_text(digest));
     d_put(record, "{\"path\":"); sh39_library_json(record, selected); d_put(record, ",\"sha256\":"); sh39_library_json(record, d_buffer_text(digest)); d_put_byte(record, 125);
     d_buffer_destroy(input); d_buffer_destroy(digest); return valid && record.ok;
@@ -74,8 +74,8 @@ unsafe bool sh39_network_profile_from(text root, text output, text selected, ref
     if !sh39_network_selected_profile(selected, spec, d_buffer_text(hardware), selection) { d_buffer_destroy(hardware); return false; }
     DBuffer base_hash = d_buffer_create(65); bool hashed = cli_workflow_sha256(sh39_library_join(root, base_path), base_hash); if !hashed { d_buffer_destroy(hardware); d_buffer_destroy(base_hash); return false; }
     d_put(frozen, "{\"schema\":\"openc.sh38.network_load_resolved.v1\",\"status\":\"FROZEN\",\"hardware\":"); d_put(frozen, d_buffer_text(hardware)); d_buffer_destroy(hardware);
-    text[12] fields = {"hardware_requirements", "host_profile_schema", "driver_source", "driver_sha256", "independent_of_openc", "transport", "minimum_simultaneous_connections", "minimum_completed_requests", "minimum_duration_seconds", "maximum_p99_latency_ms", "maximum_server_private_bytes", "required_scenarios"};
-    usize index = 0; while index < 12 { text raw = sh39_library_raw(spec, fields[index]); if raw == "" { frozen.ok = false; break; } d_put_byte(frozen, 44); sh39_library_json(frozen, fields[index]); d_put_byte(frozen, 58); d_put(frozen, raw); index = index + 1; }
+    text fields = "hardware_requirements\0host_profile_schema\0driver_source\0driver_sha256\0independent_of_openc\0transport\0minimum_simultaneous_connections\0minimum_completed_requests\0minimum_duration_seconds\0maximum_p99_latency_ms\0maximum_server_private_bytes\0required_scenarios\0";
+    usize index = 0; while index < 12 { text raw = sh39_library_raw(spec, sh39_ci_table_value(fields, index)); if raw == "" { frozen.ok = false; break; } d_put_byte(frozen, 44); sh39_library_json(frozen, sh39_ci_table_value(fields, index)); d_put_byte(frozen, 58); d_put(frozen, raw); index = index + 1; }
     d_put(frozen, ",\"selected_profile\":"); d_put(frozen, d_buffer_text(selection));
     d_put(frozen, ",\"base_profile\":{\"path\":"); sh39_library_json(frozen, base_path); d_put(frozen, ",\"sha256\":"); sh39_library_json(frozen, d_buffer_text(base_hash)); d_buffer_destroy(base_hash);
     usize ticks; usize frequency; status timed = sh39_host_ticks(out ticks, out frequency); if !timed.ok { return false; }

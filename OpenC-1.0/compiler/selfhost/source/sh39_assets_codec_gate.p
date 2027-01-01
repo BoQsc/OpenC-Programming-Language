@@ -10,18 +10,10 @@ unsafe bool sh39_assets_reviewed_authorities(text root) {
 }
 
 unsafe bool sh39_assets_codec_inputs(text root, text snapshot, bool copy, ref DBuffer bindings, ref usize masters) {
-    text[19] files = {"compiler/selfhost/source/sh39_assets_codec_gate.p", "compiler/selfhost/source/sh39_assets.p",
-        "compiler/selfhost/source/sh39_assets_generate.p", "compiler/selfhost/source/sh39_assets_resize.p",
-        "compiler/selfhost/source/sh39_assets_wic.p", "compiler/selfhost/source/sh39_codec.p",
-        "compiler/selfhost/source/sh39_resources_codec.p", "compiler/selfhost/source/sh28_content.p",
-        "tests/sh39/resources/assets.p", "tests/sh39/resources/codec.p",
-        "compiler/selfhost/source/sh39_asset_pixel_fixtures.p", "compiler/selfhost/source/sh39_resource_codec_fixtures.p",
-        "icons/design-v1/manifest.json", "icons/reference-v1/manifest.json",
-        "compiler/selfhost/source/sh31_icon_data.p", "compiler/selfhost/source/sh31_icon_data_0.p",
-        "compiler/selfhost/source/sh31_icon_data_1.p", "icons/design-v1/prompts.json", "icons/reference-v1/prompts.json"};
+    text files = "compiler/selfhost/source/sh39_assets_codec_gate.p\0compiler/selfhost/source/sh39_assets.p\0compiler/selfhost/source/sh39_assets_generate.p\0compiler/selfhost/source/sh39_assets_resize.p\0compiler/selfhost/source/sh39_assets_wic.p\0compiler/selfhost/source/sh39_codec.p\0compiler/selfhost/source/sh39_resources_codec.p\0compiler/selfhost/source/sh28_content.p\0tests/sh39/resources/assets.p\0tests/sh39/resources/codec.p\0compiler/selfhost/source/sh39_asset_pixel_fixtures.p\0compiler/selfhost/source/sh39_resource_codec_fixtures.p\0icons/design-v1/manifest.json\0icons/reference-v1/manifest.json\0compiler/selfhost/source/sh31_icon_data.p\0compiler/selfhost/source/sh31_icon_data_0.p\0compiler/selfhost/source/sh31_icon_data_1.p\0icons/design-v1/prompts.json\0icons/reference-v1/prompts.json\0";
     bool passed = true; usize index = 0;
     while index < 19 {
-        text relative = files[index]; text source = sh39_workflow_join(root, relative);
+        text relative = sh39_ci_table_value(files, index); text source = sh39_workflow_join(root, relative);
         passed = sh39_content_gate_path_safe(root, relative) && sh39_library_hash_input(source, 16777216, bindings) && passed;
         if copy && (index == 8 || index == 9 || index == 17 || index == 18) {
             passed = sh39_content_gate_copy(source, sh39_workflow_join(snapshot, relative)) && passed;
@@ -30,7 +22,7 @@ unsafe bool sh39_assets_codec_inputs(text root, text snapshot, bool copy, ref DB
     }
     masters = 0; index = 17;
     while index < 19 {
-        DBuffer prompts = sh39_library_read(sh39_workflow_join(root, files[index]), 1048576);
+        DBuffer prompts = sh39_library_read(sh39_workflow_join(root, sh39_ci_table_value(files, index)), 1048576);
         text spec = d_buffer_text(prompts);
         bool valid = prompts.ok && sh39_json_valid(spec) && sh39_library_field(spec, "schema") == "openc.ui.icon-prompts.v1" &&
             sh39_library_field(spec, "license") == "CC0-1.0";

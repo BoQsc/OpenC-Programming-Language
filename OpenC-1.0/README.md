@@ -40,6 +40,10 @@ The executable size goal remains **12 MiB**. **20 MiB is an architecture-revisio
 warning, not a replacement goal.** No companion scripting interpreter or
 extracted implementation payload counts as self-contained automation.
 
+See [CI lanes and exact-binary publication](docs/sh39/ci-lanes.md) for fast
+commit checks, explicit 20-generation/87-gate release qualification, and
+promotion of the immutable qualified artifact without rebuilding it.
+
 ## Previous development milestone: SH-38
 
 The current source develops friendly typed scripting and headless automation.

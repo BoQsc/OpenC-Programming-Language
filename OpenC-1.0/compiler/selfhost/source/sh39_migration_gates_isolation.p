@@ -163,14 +163,14 @@ unsafe bool sh39_migration_environment(text directory, ref DBuffer block) {
     DBuffer windows = d_buffer_create(131073); ptr byte windows_owner = reinterpret(ptr byte, &windows); scope d_buffer_destroy_owner(windows_owner);
     usize length = sh39_files_os(host, 18, 65001, 128, sh28_address(system), units, sh28_address(windows.data), 131072, 0, 0);
     if length == 0 || length > 131072 { return false; } windows.length = length;
-    text[15] names = {"APPDATA", "COMSPEC", "LOCALAPPDATA", "OPENC_HOME", "OPENC_ROOT", "PATH", "PATHEXT", "PSModulePath", "PYTHONHOME", "PYTHONPATH", "SystemRoot", "TEMP", "TMP", "USERPROFILE", "WINDIR"};
+    text names = "APPDATA\0COMSPEC\0LOCALAPPDATA\0OPENC_HOME\0OPENC_ROOT\0PATH\0PATHEXT\0PSModulePath\0PYTHONHOME\0PYTHONPATH\0SystemRoot\0TEMP\0TMP\0USERPROFILE\0WINDIR\0";
     usize index = 0; bool okay = true;
     while index < 15 && okay {
         text value = "";
         if index == 0 || index == 2 || index == 11 || index == 12 || index == 13 { value = directory; }
         if index == 6 { value = ".EXE"; }
         if index == 10 || index == 14 { value = d_buffer_text(windows); }
-        okay = sh39_migration_environment_entry(block, names[index], value); index = index + 1;
+        okay = sh39_migration_environment_entry(block, sh39_ci_table_value(names, index), value); index = index + 1;
     }
     d_put_byte(block, 0); d_put_byte(block, 0); return okay && block.ok && block.length <= 65536;
 }

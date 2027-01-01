@@ -1,5 +1,14 @@
 # SH-39 native workflow controller
 
+## Scheduling and publication
+
+The [CI lane contract](ci-lanes.md) defines when this full controller runs.
+Ordinary pushes and pull requests run the fast build/freshness/smoke lane, not
+twenty generations and the entire matrix. Release candidates and explicit
+manual full runs retain all twenty generations, all 87 required gates and the
+12 MiB image limit. Publication consumes that run's immutable artifact; it does
+not compile, refresh generated resources or substitute a later executable.
+
 ## CI output paths
 
 The maintained GitHub workflow writes fresh outputs below repository-root

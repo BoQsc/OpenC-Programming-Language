@@ -94,14 +94,14 @@ unsafe bool sh39_content_gate_vectors(ref Sh39ContentGate gate) {
     DBuffer packed = d_buffer_create(655361); DBuffer decoded = d_buffer_create(262145);
     ptr byte packed_owner = reinterpret(ptr byte, &packed); scope d_buffer_destroy_owner(packed_owner);
     ptr byte decoded_owner = reinterpret(ptr byte, &decoded); scope d_buffer_destroy_owner(decoded_owner);
-    text[9] hostile = {"00", "80", "8001", "800000", "80ffff", "0041", "", "", ""};
+    text hostile = "00\080\08001\0800000\080ffff\00041\0\0\0\0";
     usize[9] expected = {1, 3, 3, 3, 3, 0, 1, 262145, 0};
     index = 0;
     while index < 9 {
         packed.length = 0; packed.ok = true;
         usize cursor = 0;
-        while cursor < text.byte_length(hostile[index]) {
-            usize value = lsp_hex_value(byte_at_or_zero(hostile[index], cursor)) * 16 + lsp_hex_value(byte_at_or_zero(hostile[index], cursor + 1));
+        while cursor < text.byte_length(sh39_ci_table_value(hostile, index)) {
+            usize value = lsp_hex_value(byte_at_or_zero(sh39_ci_table_value(hostile, index), cursor)) * 16 + lsp_hex_value(byte_at_or_zero(sh39_ci_table_value(hostile, index), cursor + 1));
             d_put_byte(packed, cast(u8, value)); cursor = cursor + 2;
         }
         if index == 8 { while packed.length < 655361 { d_put_byte(packed, 120); } }

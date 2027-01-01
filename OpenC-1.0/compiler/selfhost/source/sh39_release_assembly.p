@@ -122,8 +122,8 @@ text sh39_release_direct_path(usize index) {
 }
 
 text sh39_release_assembly_role(usize index) {
-    text[15] roles = {"normative Core standard", "normative Core grammar", "active Core rule index", "Core diagnostic catalog", "informative Core rationale", "Core security model", "canonical source snapshot", "native Windows Hosted distribution", "first-party editor with exact compiler", "native release proof", "44-check finalization proof", "278-fixture conformance proof", "38-check contract proof", "two raw hosted SH-27 certificates and receipts", "mandatory SHA-256 checksums"};
-    if index >= 15 { return ""; } return roles[index];
+    text roles = "normative Core standard\0normative Core grammar\0active Core rule index\0Core diagnostic catalog\0informative Core rationale\0Core security model\0canonical source snapshot\0native Windows Hosted distribution\0first-party editor with exact compiler\0native release proof\044-check finalization proof\0278-fixture conformance proof\038-check contract proof\0two raw hosted SH-27 certificates and receipts\0mandatory SHA-256 checksums\0";
+    if index >= 15 { return ""; } return sh39_ci_table_value(roles, index);
 }
 
 text sh39_release_assembly_media(usize index) {

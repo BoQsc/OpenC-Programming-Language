@@ -3,26 +3,7 @@ import system.memory;
 import system.text;
 
 text sh39_lsp_case_name(usize index) {
-    if index == 0 { return "help_discovers_lsp"; }
-    if index == 1 { return "initialize_capabilities"; }
-    if index == 2 { return "server_identity"; }
-    if index == 3 { return "did_open_diagnostics"; }
-    if index == 4 { return "stable_diagnostic_contract"; }
-    if index == 5 { return "invalid_document_not_formatted"; }
-    if index == 6 { return "did_change_clears_diagnostics"; }
-    if index == 7 { return "sh10_formatter_edit"; }
-    if index == 8 { return "did_close_clears_diagnostics"; }
-    if index == 9 { return "closed_document_error"; }
-    if index == 10 { return "unknown_method_error"; }
-    if index == 11 { return "shutdown_response"; }
-    if index == 12 { return "request_after_shutdown_error"; }
-    if index == 13 { return "shutdown_exit"; }
-    if index == 14 { return "request_before_initialize_error"; }
-    if index == 15 { return "exit_without_shutdown"; }
-    if index == 16 { return "duplicate_initialize_error"; }
-    if index == 17 { return "deterministic_transcript"; }
-    if index == 18 { return "content_length_utf8_framing"; }
-    return "";
+    return sh39_ci_table_name("help_discovers_lsp\ninitialize_capabilities\nserver_identity\ndid_open_diagnostics\nstable_diagnostic_contract\ninvalid_document_not_formatted\ndid_change_clears_diagnostics\nsh10_formatter_edit\ndid_close_clears_diagnostics\nclosed_document_error\nunknown_method_error\nshutdown_response\nrequest_after_shutdown_error\nshutdown_exit\nrequest_before_initialize_error\nexit_without_shutdown\nduplicate_initialize_error\ndeterministic_transcript\ncontent_length_utf8_framing\n", index);
 }
 
 unsafe bool sh39_lsp_stream(ref Sh39Capture capture, usize frames) {

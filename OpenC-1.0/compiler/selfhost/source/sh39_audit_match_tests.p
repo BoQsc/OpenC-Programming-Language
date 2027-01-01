@@ -21,9 +21,9 @@ unsafe bool sh39_audit_match_contracts(ref DBuffer report) {
     text scripts = "first/a.py\nsecond/a.py\nfirst/ba.py\nscript/aba.py\nscript/aaba.py\nfolder/check.ps1\nfolder/test.cmd\nfolder/世界.py\nfolder/.py\n";
     Sh39AuditMatcher matcher = sh39_audit_match_create(scripts); ptr byte owner = reinterpret(ptr byte, &matcher); scope sh39_audit_match_destroy(owner);
     bool valid = matcher.ok && matcher.script_count == 9; usize comparisons = 0;
-    text[18] lines = {"", "nothing at all", "a.py a.py a.py", "aaba.py ba.py", "import a", "from pkg import a", "import package.a as name, ba", "from . import a, ba", "from . import value", "   import 世界", "世界.py", "echo check.ps1 test.cmd", "A.PY", "ordinary text mentions a but is not import", "import not_a", "import a_extra", "from a import value", "abcaba.py and aaba.py"};
+    text lines = "\0nothing at all\0a.py a.py a.py\0aaba.py ba.py\0import a\0from pkg import a\0import package.a as name, ba\0from . import a, ba\0from . import value\0   import 世界\0世界.py\0echo check.ps1 test.cmd\0A.PY\0ordinary text mentions a but is not import\0import not_a\0import a_extra\0from a import value\0abcaba.py and aaba.py\0";
     usize index = 0;
-    while valid && index < 18 { valid = sh39_audit_match_compare(matcher, scripts, lines[index], comparisons); index = index + 1; }
+    while valid && index < 18 { valid = sh39_audit_match_compare(matcher, scripts, sh39_ci_table_value(lines, index), comparisons); index = index + 1; }
     DBuffer generated_scripts = d_buffer_create(65536); DBuffer line = d_buffer_create(1048704);
     usize count = 0;
     while count < 512 { d_put(generated_scripts, "directory-"); d_put_usize(generated_scripts, count); d_put(generated_scripts, "/shared.py\n"); count = count + 1; }

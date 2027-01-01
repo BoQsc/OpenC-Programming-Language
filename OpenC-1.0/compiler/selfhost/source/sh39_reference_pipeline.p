@@ -21,28 +21,28 @@ unsafe i32 sh39_refresh_command() {
     ptr byte rows_owner = reinterpret(ptr byte, &rows); scope d_buffer_destroy_owner(rows_owner);
     if !cli_workflow_sha256(compiler, identity) || !sh39_digest_valid(d_buffer_text(identity)) ||
         sh39_links_attributes(output) != 4294967295 || !cli_release_ensure_directory(output) { return 1; }
-    text[11] names = {"assets", "register-inputs", "commands", "reference", "resources", "register-outputs", "topics", "reference-check", "resources-check", "registration-check", "assets-check"};
-    text[11] commands = {"tool assets", "tool register", "tool reference --refresh-commands", "tool reference", "tool resources", "tool register", "tool reference --phase=topics", "tool reference --check", "tool resources --check", "tool register --check", "tool assets --check"};
+    text names = "assets\0register-inputs\0commands\0reference\0resources\0register-outputs\0topics\0reference-check\0resources-check\0registration-check\0assets-check\0";
+    text commands = "tool assets\0tool register\0tool reference --refresh-commands\0tool reference\0tool resources\0tool register\0tool reference --phase=topics\0tool reference --check\0tool resources --check\0tool register --check\0tool assets --check\0";
     usize started; usize frequency; status clock = sh39_host_ticks(out started, out frequency); if !clock.ok { return 1; } bool ok = frequency != 0; usize stage = 0;
     while ok && stage < 11 {
         usize now; usize current_frequency; status sampled = sh39_host_ticks(out now, out current_frequency);
         usize elapsed = 1800000; if sampled.ok && current_frequency == frequency && now >= started { elapsed = (now - started) / frequency * 1000; }
         if elapsed >= 1800000 || !sh39_hash_matches(compiler, d_buffer_text(identity)) { ok = false; break; }
         usize timeout = 1800000 - elapsed; if timeout > 900000 { timeout = 900000; }
-        DBuffer command = d_buffer_create(65536); cli_workflow_command_start(command, compiler, commands[stage]);
+        DBuffer command = d_buffer_create(65536); cli_workflow_command_start(command, compiler, sh39_ci_table_value(commands, stage));
         cli_workflow_command_named_argument(command, "--root=", root);
         Sh39Capture capture = sh39_capture_create(1048576);
         bool ran = command.ok && sh39_process_capture(d_buffer_text(command), root, "", timeout, capture);
         bool passed = ran && sh39_gate_capture_ok(capture) && capture.exit_code == 0 && sh39_hash_matches(compiler, d_buffer_text(identity));
         DBuffer receipt = d_buffer_create((capture.output.length + capture.errors.length) * 8 + 131072);
-        d_put(receipt, "{\"schema\":\"openc.sh39.refresh_stage.v1\",\"stage\":"); cli_json_text(receipt, names[stage]);
+        d_put(receipt, "{\"schema\":\"openc.sh39.refresh_stage.v1\",\"stage\":"); cli_json_text(receipt, sh39_ci_table_value(names, stage));
         d_put(receipt, ",\"command\":"); cli_json_text(receipt, d_buffer_text(command)); d_put(receipt, ",\"measurement\":"); sh39_capture_report(receipt, capture);
         d_put(receipt, ",\"status\":"); sh39_put_status(receipt, passed); d_put(receipt, "}\n");
-        DBuffer stage_path = d_buffer_create(32768); d_put(stage_path, output); d_put(stage_path, "/"); d_put(stage_path, names[stage]); d_put(stage_path, ".json");
+        DBuffer stage_path = d_buffer_create(32768); d_put(stage_path, output); d_put(stage_path, "/"); d_put(stage_path, sh39_ci_table_value(names, stage)); d_put(stage_path, ".json");
         bool stage_saved = receipt.ok && stage_path.ok && sh39_write_new(d_buffer_text(stage_path), d_buffer_text(receipt));
-        if stage != 0 { d_put(rows, ","); } d_put(rows, "{\"stage\":"); cli_json_text(rows, names[stage]); d_put(rows, ",\"report\":"); cli_json_text(rows, d_buffer_text(stage_path));
+        if stage != 0 { d_put(rows, ","); } d_put(rows, "{\"stage\":"); cli_json_text(rows, sh39_ci_table_value(names, stage)); d_put(rows, ",\"report\":"); cli_json_text(rows, d_buffer_text(stage_path));
         d_put(rows, ",\"status\":"); sh39_put_status(rows, passed && stage_saved); d_put(rows, "}");
-        io.print(names[stage]); if passed && stage_saved { io.println(": PASS"); } else { io.println(": FAIL"); }
+        io.print(sh39_ci_table_value(names, stage)); if passed && stage_saved { io.println(": PASS"); } else { io.println(": FAIL"); }
         d_buffer_destroy(stage_path); d_buffer_destroy(receipt); d_buffer_destroy(capture.output); d_buffer_destroy(capture.errors); d_buffer_destroy(command);
         ok = passed && stage_saved && rows.ok; stage = stage + 1;
     }

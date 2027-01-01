@@ -3,28 +3,7 @@ import system.memory;
 import system.text;
 
 text sh39_project_case_name(usize index) {
-    if index == 0 { return "help"; }
-    if index == 1 { return "fmt_check_detects_change"; }
-    if index == 2 { return "fmt_write"; }
-    if index == 3 { return "fmt_idempotent_check"; }
-    if index == 4 { return "fmt_project"; }
-    if index == 5 { return "fmt_rejects_invalid_source"; }
-    if index == 6 { return "info_context"; }
-    if index == 7 { return "info_json_stdout"; }
-    if index == 8 { return "info_sources"; }
-    if index == 9 { return "info_modules"; }
-    if index == 10 { return "info_dependencies"; }
-    if index == 11 { return "info_target"; }
-    if index == 12 { return "info_types"; }
-    if index == 13 { return "info_limits"; }
-    if index == 14 { return "test_list_is_name_sorted"; }
-    if index == 15 { return "test_filter_no_run"; }
-    if index == 16 { return "test_direct_project"; }
-    if index == 17 { return "test_manifest_executes"; }
-    if index == 18 { return "test_language_failure"; }
-    if index == 19 { return "test_assertion_failure"; }
-    if index == 20 { return "test_rejects_unsupported_target"; }
-    return "";
+    return sh39_ci_table_name("help\nfmt_check_detects_change\nfmt_write\nfmt_idempotent_check\nfmt_project\nfmt_rejects_invalid_source\ninfo_context\ninfo_json_stdout\ninfo_sources\ninfo_modules\ninfo_dependencies\ninfo_target\ninfo_types\ninfo_limits\ntest_list_is_name_sorted\ntest_filter_no_run\ntest_direct_project\ntest_manifest_executes\ntest_language_failure\ntest_assertion_failure\ntest_rejects_unsupported_target\n", index);
 }
 
 text sh39_project_info_key(usize index) {

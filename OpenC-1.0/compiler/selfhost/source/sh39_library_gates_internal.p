@@ -48,12 +48,12 @@ unsafe bool sh39_library_sources(text root, text group, text runtime_project, re
     text name = sh39_library_slice(group, 5, text.byte_length(group) - 5);
     bool okay = sh39_library_hash_input(sh39_library_join(root, text.concat(text.concat("compiler/selfhost/verify_sh38_", name), ".py")), 131072, bindings);
     DBuffer registration = sh39_library_read(sh39_library_join(root, "standard_library/openc.project.json"), 131072);
-    text modules = sh39_library_raw(d_buffer_text(registration), "modules"); text[10] names = {"file", "io", "memory", "process", "text", "data", "numeric", "utility", "document", "binary"}; usize index = 0;
+    text modules = sh39_library_raw(d_buffer_text(registration), "modules"); text names = "file\0io\0memory\0process\0text\0data\0numeric\0utility\0document\0binary\0"; usize index = 0;
     okay = registration.ok && sh39_library_hash_input(sh39_library_join(root, "standard_library/openc.project.json"), 131072, bindings) && okay;
     while index < 10 {
         bool selected = index < 5 || (index == 5 && group != "sh38-binary") || ((index == 6 || index == 7) && group == "sh38-utilities") || (index == 8 && group == "sh38-documents") || (index == 9 && group == "sh38-binary");
         if selected {
-            text list = sh39_library_raw(modules, text.concat("system.", names[index])); JsonState state = JsonState{cursor = 0, failed = false}; usize count = 0;
+            text list = sh39_library_raw(modules, text.concat("system.", sh39_ci_table_value(names, index))); JsonState state = JsonState{cursor = 0, failed = false}; usize count = 0;
             while !state.failed { text value = sh39_library_next(list, state); if value == "" { break; } text relative = sh39_library_decode(value); okay = sh39_library_hash_input(sh39_library_join(sh39_library_join(root, "standard_library"), relative), 131072, bindings) && okay; count = count + 1; }
             if count == 0 || state.failed { okay = false; }
         }

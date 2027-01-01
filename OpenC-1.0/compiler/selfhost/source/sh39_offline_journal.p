@@ -52,13 +52,12 @@ unsafe bool mi_journal_property(ref DBuffer target, ptr byte instance, text name
 }
 
 unsafe bool mi_journal_rule(ref DBuffer target, ptr byte instance) {
-    text[13] names = {"Name", "InstanceID", "Direction", "Action", "Enabled", "Profiles", "Profile",
-        "PrimaryStatus", "EnforcementStatus", "Status", "StatusCode", "PolicyStoreSource", "PolicyStoreSourceType"};
+    text names = "Name\0InstanceID\0Direction\0Action\0Enabled\0Profiles\0Profile\0PrimaryStatus\0EnforcementStatus\0Status\0StatusCode\0PolicyStoreSource\0PolicyStoreSourceType\0";
     if target.length != 0 { d_put_byte(target, 44); }
     d_put(target, "{\"rule\":{"); usize index = 0; bool valid = true;
     while valid && index < 13 {
-        if index != 0 { d_put_byte(target, 44); } cli_json_text(target, names[index]); d_put_byte(target, 58);
-        valid = mi_journal_property(target, instance, names[index]); index = index + 1;
+        if index != 0 { d_put_byte(target, 44); } cli_json_text(target, sh39_ci_table_value(names, index)); d_put_byte(target, 58);
+        valid = mi_journal_property(target, instance, sh39_ci_table_value(names, index)); index = index + 1;
     }
     d_put(target, "}}"); return valid && target.ok;
 }

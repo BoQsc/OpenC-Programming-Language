@@ -2,11 +2,8 @@ import system.memory;
 import system.text;
 
 text sh39_snapshot_resource_signature(usize index) {
-    text[13] signatures = {"usizesh28_content_count()", "usizesh28_content_total_decoded_bytes()", "textsh28_content_bundle_hash()", "textsh28_content_path(usizeid)",
-        "usizesh28_content_decoded_bytes(usizeid)", "textsh28_content_sha256(usizeid)", "usizesh28_content_packed_bytes(usizeid)", "textsh28_content_packed(usizeid)",
-        "textsh28_content_module_path(textmodule)", "usizesh28_content_module_count()", "textsh28_content_module_name(usizeindex)",
-        "usizesh28_content_module_source_count(textmodule)", "textsh28_content_module_source_path(textmodule,usizeindex)"};
-    if index >= 13 { return ""; } return signatures[index];
+    text signatures = "usizesh28_content_count()\0usizesh28_content_total_decoded_bytes()\0textsh28_content_bundle_hash()\0textsh28_content_path(usizeid)\0usizesh28_content_decoded_bytes(usizeid)\0textsh28_content_sha256(usizeid)\0usizesh28_content_packed_bytes(usizeid)\0textsh28_content_packed(usizeid)\0textsh28_content_module_path(textmodule)\0usizesh28_content_module_count()\0textsh28_content_module_name(usizeindex)\0usizesh28_content_module_source_count(textmodule)\0textsh28_content_module_source_path(textmodule,usizeindex)\0";
+    if index >= 13 { return ""; } return sh39_ci_table_value(signatures, index);
 }
 
 unsafe text sh39_snapshot_resource_token(ref Sh39MetadataUnit unit, usize index) {

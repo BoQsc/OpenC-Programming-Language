@@ -159,10 +159,10 @@ unsafe bool sh39_ascii85_contracts(bool safe) {
         while valid && cursor < length { valid = sh28_content_octet(d_buffer_text(literal), cursor) == cast(usize, cast(u8, *(raw.data + cursor))); cursor = cursor + 1; }
         scenario = scenario + 1;
     }
-    text[10] malformed = {"a85:", "a85:4", "a85:1", "a85:0!!!!", "a85:0uuuuu", "a85:0 !!!!", "a85:3!!!!\"", "a85:0v!!!!", "a85:0!!!!!x", "a85:0!!!!~"};
-    text[10] malformed_safe = {"q85:", "q85:4", "q85:1", "q85:0!!!!", "q85:0wwwww", "q85:0 !!!!", "q85:3!!!!#", "q85:0\"!!!!", "q85:0!!!!!x", "q85:0!!!!\\"};
+    text malformed = "a85:\0a85:4\0a85:1\0a85:0!!!!\0a85:0uuuuu\0a85:0 !!!!\0a85:3!!!!\"\0a85:0v!!!!\0a85:0!!!!!x\0a85:0!!!!~\0";
+    text malformed_safe = "q85:\0q85:4\0q85:1\0q85:0!!!!\0q85:0wwwww\0q85:0 !!!!\0q85:3!!!!#\0q85:0\"!!!!\0q85:0!!!!!x\0q85:0!!!!\\\0";
     usize index = 0;
-    while valid && index < 10 { text invalid = malformed[index]; if safe { invalid = malformed_safe[index]; } valid = sh39_content_packed_size(invalid) == 262145; index = index + 1; }
+    while valid && index < 10 { text invalid = sh39_ci_table_value(malformed, index); if safe { invalid = sh39_ci_table_value(malformed_safe, index); } valid = sh39_content_packed_size(invalid) == 262145; index = index + 1; }
     d_buffer_destroy(raw); d_buffer_destroy(literal); return valid;
 }
 

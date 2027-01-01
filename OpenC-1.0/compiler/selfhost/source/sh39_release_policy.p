@@ -65,9 +65,8 @@ unsafe bool sh39_release_utc(text value) {
 }
 
 unsafe bool sh39_release_protected(text name, bool pins) {
-    text[8] roots = {"OpenC-1.0/compiler", "OpenC-1.0/runtime", "OpenC-1.0/standard_library", "OpenC-1.0/conformance",
-        "OpenC-1.0/benchmarks/sh27", "OpenC-1.0/tests", "OpenC-1.0/standard/core", "OpenC-1.0/schemas"};
-    usize index = 0; while index < 8 { if name == roots[index] || cli_has_prefix(name, text.concat(roots[index], "/")) { return true; } index = index + 1; }
+    text roots = "OpenC-1.0/compiler\0OpenC-1.0/runtime\0OpenC-1.0/standard_library\0OpenC-1.0/conformance\0OpenC-1.0/benchmarks/sh27\0OpenC-1.0/tests\0OpenC-1.0/standard/core\0OpenC-1.0/schemas\0";
+    usize index = 0; while index < 8 { if name == sh39_ci_table_value(roots, index) || cli_has_prefix(name, text.concat(sh39_ci_table_value(roots, index), "/")) { return true; } index = index + 1; }
     return name == "OpenC-1.0/VERSION" || name == "OpenC-1.0/SOURCE_COMPLETENESS_CONTRACT.json" || name == "OpenC-1.0/release/SH21_NATIVE_RELEASE_PLAN.tsv" ||
         (pins && (name == ".github/production-toolchain-pins.json" || name == ".github/representative-toolchain-pins.json"));
 }

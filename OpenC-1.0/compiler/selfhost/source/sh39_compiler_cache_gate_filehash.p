@@ -40,10 +40,10 @@ unsafe i32 sh39_compiler_cache_hash_worker(text dll, text directory, bool availa
     Sh39CacheHashWorker worker = Sh39CacheHashWorker{function = function, directory = directory, available = available, calls = 0};
     bool warm = sh39_cc_hash_query(worker, sh39_resources_join(directory, "small.bin"), 33554432, true); usize before = sh39_cc_handle_count(kernel);
     if !warm || before == ~cast(usize, 0) { return 1; }
-    text[10] names = {"empty.bin", "small.bin", "unicode-é-Ж.bin", "missing.bin", "small.bin", "small.bin", "limit.bin", "oversize.bin", "oversize.bin", "small.bin"};
+    text names = "empty.bin\0small.bin\0unicode-é-Ж.bin\0missing.bin\0small.bin\0small.bin\0limit.bin\0oversize.bin\0oversize.bin\0small.bin\0";
     usize[10] limits = {33554432, 33554432, 33554432, 33554432, 62, 63, 33554432, 33554432, 67108864, 0};
     bool[10] succeeds = {false, true, true, false, false, true, true, false, false, false}; usize index = 0; bool valid = true;
-    while index < 10 { bool query = sh39_cc_hash_query(worker, sh39_resources_join(directory, names[index]), limits[index], succeeds[index]); valid = valid && query; index = index + 1; }
+    while index < 10 { bool query = sh39_cc_hash_query(worker, sh39_resources_join(directory, sh39_ci_table_value(names, index)), limits[index], succeeds[index]); valid = valid && query; index = index + 1; }
     bool directory_rejected = sh39_cc_hash_query(worker, directory, 33554432, false); valid = valid && directory_rejected;
     index = 0; while index < 256 {
         text name = "missing.bin"; bool found = false; if index % 2 == 0 { name = "small.bin"; found = true; }

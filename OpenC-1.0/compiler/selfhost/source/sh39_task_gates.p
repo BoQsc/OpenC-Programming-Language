@@ -51,9 +51,8 @@ unsafe text sh39_task_argument(text value, text helper, text working, text marke
 }
 
 unsafe bool sh39_task_bindings(text root, ref DBuffer bindings) {
-    text[8] files = {"compiler/selfhost/verify_sh38_tasks.py", "standard_library/system.task/source/task.p", "standard_library/system.task/imports.json", "standard_library/system.task/README.md",
-        "programs/SH38_TASK_PIPELINE/main.p", "programs/SH38_TASK_PIPELINE/openc.project.json", "programs/SH38_TASK_PIPELINE/README.md", "standard_library/openc.project.json"};
-    usize index = 0; bool okay = true; while index < 8 { okay = sh39_library_hash_input(sh39_library_join(root, files[index]), 131072, bindings) && okay; index = index + 1; } return okay;
+    text files = "compiler/selfhost/verify_sh38_tasks.py\0standard_library/system.task/source/task.p\0standard_library/system.task/imports.json\0standard_library/system.task/README.md\0programs/SH38_TASK_PIPELINE/main.p\0programs/SH38_TASK_PIPELINE/openc.project.json\0programs/SH38_TASK_PIPELINE/README.md\0standard_library/openc.project.json\0";
+    usize index = 0; bool okay = true; while index < 8 { okay = sh39_library_hash_input(sh39_library_join(root, sh39_ci_table_value(files, index)), 131072, bindings) && okay; index = index + 1; } return okay;
 }
 
 unsafe bool sh39_task_case(text compiler, text root, text output, text row, bool script, text helper, text working, bool helper_ready, ref DBuffer report) {

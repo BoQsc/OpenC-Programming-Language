@@ -1,19 +1,6 @@
 name: OpenC native reference freshness
 
 on:
-  push:
-    branches: [master, 'codex/**']
-    paths:
-      - 'OpenC-1.0/**/*.md'
-      - 'OpenC-1.0/docs/**'
-      - 'OpenC-1.0/standard_library/**'
-      - '.github/workflows/openc-docs.yml'
-  pull_request:
-    paths:
-      - 'OpenC-1.0/**/*.md'
-      - 'OpenC-1.0/docs/**'
-      - 'OpenC-1.0/standard_library/**'
-      - '.github/workflows/openc-docs.yml'
   workflow_dispatch:
   workflow_call:
 

@@ -150,15 +150,15 @@ unsafe bool sh39_discovery_inventory(text root, ref DBuffer output) {
 }
 
 unsafe bool sh39_discovery_contract(text output) {
-    text[14] paths = {"build-output", "build-output/a.p", "tests/sh39/core-gates/ports4-run", "tests/sh39/core-gates/ports4-run/main.p", "tests/sh39/core-gates/observed-a/main.p", "tests/sh39/core-gates/.local-x/a.p", "tests/sh39/platform-gates/ports12-run/a.p", "tests/sh39/platform-gates/.local-x/a.p", "tests/sh39/core-gates/ports-run/a.p", "tests/sh39/core-gates/ports4/a.p", "tests/sh39/other/ports4-run/a.p", "tests/sh39/core-gates/maintained/a.p", "tests/sh39/core-gates/ports4-run.p", "tests/sh39/platform-gates/observed-run/a.p"};
+    text paths = "build-output\0build-output/a.p\0tests/sh39/core-gates/ports4-run\0tests/sh39/core-gates/ports4-run/main.p\0tests/sh39/core-gates/observed-a/main.p\0tests/sh39/core-gates/.local-x/a.p\0tests/sh39/platform-gates/ports12-run/a.p\0tests/sh39/platform-gates/.local-x/a.p\0tests/sh39/core-gates/ports-run/a.p\0tests/sh39/core-gates/ports4/a.p\0tests/sh39/other/ports4-run/a.p\0tests/sh39/core-gates/maintained/a.p\0tests/sh39/core-gates/ports4-run.p\0tests/sh39/platform-gates/observed-run/a.p\0";
     bool[14] expected = {true, true, true, true, true, true, true, false, false, false, false, false, false, true}; usize index = 0;
-    while index < 14 { if sh39_discovery_excluded(paths[index], index == 0 || index == 2) != expected[index] { return false; } index = index + 1; }
-    text[8] members = {"source/main.p", "../../standard_library/system.text/source/text.p", "../selfhost/source/main.p", "../../../outside.p", "/absolute.p", "C:/outside.p", "source//main.p", "../../"};
-    text[8] resolved = {"compiler/selfhost/source/main.p", "standard_library/system.text/source/text.p", "compiler/selfhost/source/main.p", "", "", "", "", ""};
+    while index < 14 { if sh39_discovery_excluded(sh39_ci_table_value(paths, index), index == 0 || index == 2) != expected[index] { return false; } index = index + 1; }
+    text members = "source/main.p\0../../standard_library/system.text/source/text.p\0../selfhost/source/main.p\0../../../outside.p\0/absolute.p\0C:/outside.p\0source//main.p\0../../\0";
+    text resolved = "compiler/selfhost/source/main.p\0standard_library/system.text/source/text.p\0compiler/selfhost/source/main.p\0\0\0\0\0\0";
     DBuffer normalized = d_buffer_create(4097); bool valid = true; index = 0;
     while valid && index < 8 {
-        bool accepted = sh39_discovery_project_member("compiler/selfhost", members[index], normalized);
-        valid = accepted == (index < 3) && (!accepted || d_buffer_text(normalized) == resolved[index]); index = index + 1;
+        bool accepted = sh39_discovery_project_member("compiler/selfhost", sh39_ci_table_value(members, index), normalized);
+        valid = accepted == (index < 3) && (!accepted || d_buffer_text(normalized) == sh39_ci_table_value(resolved, index)); index = index + 1;
     }
     d_buffer_destroy(normalized); if !valid { return false; }
     text directory = sh39_reference_path(output, "discovery-unit");

@@ -15,18 +15,13 @@ unsafe status sh39_script_cli_rename(text source, text target) {
 }
 
 text sh39_script_cli_name(usize index) {
-    text[19] names = {"expression", "short-circuit", "production-owner-cleanup", "script-unicode-arguments", "persistent-no-replay",
-        "failed-cell-does-not-execute", "duplicate-does-not-commit", "cross-cell-ref", "type-never-executes", "multiline", "incomplete-eof",
-        "cleanup-after-failure-and-reset", "export-session", "export-fresh-equivalence", "load-save", "saved-fresh-equivalence",
-        "build-file", "run-file", "generated-program-tool-absent"};
-    if index >= 19 { return ""; } return names[index];
+    text names = "expression\0short-circuit\0production-owner-cleanup\0script-unicode-arguments\0persistent-no-replay\0failed-cell-does-not-execute\0duplicate-does-not-commit\0cross-cell-ref\0type-never-executes\0multiline\0incomplete-eof\0cleanup-after-failure-and-reset\0export-session\0export-fresh-equivalence\0load-save\0saved-fresh-equivalence\0build-file\0run-file\0generated-program-tool-absent\0";
+    if index >= 19 { return ""; } return sh39_ci_table_value(names, index);
 }
 
 text sh39_script_cli_expected(usize index) {
-    text[19] values = {"3\n", "false\n", "done3\n", "Україна 世界\n2", "once\n2\ni32\nx : i32 = 2\n2\n",
-        "2\n", "2\n", "9\n", "i32\n2\n", "42\n", "", "now\nbye\n", "start\n6", "start\n6", "loaded\n17\n17\n", "loaded\n",
-        "", "native 世界\n", "native 世界\n"};
-    if index >= 19 { return ""; } return values[index];
+    text values = "3\n\0false\n\0done3\n\0Україна 世界\n2\0once\n2\ni32\nx : i32 = 2\n2\n\02\n\02\n\09\n\0i32\n2\n\042\n\0\0now\nbye\n\0start\n6\0start\n6\0loaded\n17\n17\n\0loaded\n\0\0native 世界\n\0native 世界\n\0";
+    if index >= 19 { return ""; } return sh39_ci_table_value(values, index);
 }
 
 unsafe text sh39_script_cli_input(usize index, text directory) {
@@ -238,6 +233,10 @@ unsafe bool sh39_qualification_ci_operation(ref Sh39ReferenceGate gate, text ope
 unsafe bool sh39_qualification_ci_gate(text compiler, text root, text output, text baseline, ref DBuffer report) {
     Sh39ReferenceGate gate = sh39_gate_create(compiler, root, output, "sh39-ci-controller", false);
     sh39_gate_assert(gate, "CI-controller-source-bound", sh39_gate_bind(gate, "compiler/selfhost/source/sh39_ci.p"));
+    sh39_gate_assert(gate, "CI-build-receipt-and-size-contracts", sh39_gate_bind(gate, "compiler/selfhost/source/sh39_ci_build_check.p") && sh39_ci_build_contracts());
+    sh39_gate_assert(gate, "CI-exact-binary-release-contracts", sh39_gate_bind(gate, "compiler/selfhost/source/sh39_ci_release.p") &&
+        sh39_gate_bind(gate, "compiler/selfhost/source/sh39_ci_release_inspect.p") && sh39_gate_bind(gate, "compiler/selfhost/source/sh39_ci_release_publish.p") &&
+        sh39_gate_bind(gate, "compiler/selfhost/source/sh39_ci_release_tests.p") && sh39_ci_release_contracts());
     sh39_gate_assert(gate, "CI-native-gate-contract-source-bound", sh39_gate_bind(gate, "compiler/selfhost/source/sh39_ci_gate_requests.p"));
     sh39_gate_assert(gate, "CI-all-inputs-freeze-contract-source-bound", sh39_gate_bind(gate, "compiler/selfhost/source/sh39_ci_freeze_tests.p"));
     sh39_gate_assert(gate, "CI-public-release-implementation-source-bound", sh39_gate_bind(gate, "compiler/selfhost/source/sh39_release_public.p"));

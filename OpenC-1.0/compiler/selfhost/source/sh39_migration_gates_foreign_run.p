@@ -4,8 +4,8 @@ import system.text;
 text sh39_migration_foreign_digest() { return "34c412ba3d17bb15454e863a38c5c2b1e34ae6df49f4679b9016febab916c1e7"; }
 
 text sh39_migration_foreign_name(usize index) {
-    text[11] names = {"copied-image-isolation", "copied-image-native-build", "copied-image-artifact-run", "copied-image-script", "copied-image-eval", "source-self-bootstrap", "bootstrapped-image-isolation", "bootstrapped-image-native-build", "bootstrapped-image-artifact-run", "bootstrapped-image-script", "bootstrapped-image-eval"};
-    if index >= 11 { return ""; } return names[index];
+    text names = "copied-image-isolation\0copied-image-native-build\0copied-image-artifact-run\0copied-image-script\0copied-image-eval\0source-self-bootstrap\0bootstrapped-image-isolation\0bootstrapped-image-native-build\0bootstrapped-image-artifact-run\0bootstrapped-image-script\0bootstrapped-image-eval\0";
+    if index >= 11 { return ""; } return sh39_ci_table_value(names, index);
 }
 
 unsafe bool sh39_migration_foreign_inventory(text spec) {

@@ -157,11 +157,11 @@ unsafe bool sh39_partition_ci_contracts() {
     text source = "{\"schema\":\"openc.sh39.partition_identity_ci_request.v1\",\"root\":\".\",\"seed\":\"seed.exe\",\"baseline_ref\":\"HEAD~1\",\"pairs\":\"11\",\"output\":\"artifacts/identity\"}";
     Sh39BenchmarkRevisionOptions options = Sh39BenchmarkRevisionOptions{root = "", seed = "", baseline = "", output = "", workload = "", pairs = 11, allow_difference = false, require_gain = true, started = 0};
     if !sh39_partition_ci_request(source, options) || options.pairs != 11 { return false; }
-    text[10] patterns = {"\"pairs\":\"11\"", "\"pairs\":\"11\"", "\"pairs\":\"11\"", "\"pairs\":\"11\"", "\"pairs\":\"11\"", "\"pairs\":\"11\"", "\"root\":\".\"", "\"seed\":\"seed.exe\"", "\"baseline_ref\":\"HEAD~1\"", "openc.sh39.partition_identity_ci_request.v1"};
-    text[10] replacements = {"\"pairs\":\"2\"", "\"pairs\":\"32\"", "\"pairs\":11", "\"pairs\":\"11\",\"pairs\":\"11\"", "\"pairs\":\"11\",\"budget\":1", "\"pairs\":\"11\",\"partitions\":2", "\"root\":false", "\"seed\":\"\"", "\"baseline_ref\":\"\\u0000\"", "legacy.schema"};
+    text patterns = "\"pairs\":\"11\"\0\"pairs\":\"11\"\0\"pairs\":\"11\"\0\"pairs\":\"11\"\0\"pairs\":\"11\"\0\"pairs\":\"11\"\0\"root\":\".\"\0\"seed\":\"seed.exe\"\0\"baseline_ref\":\"HEAD~1\"\0openc.sh39.partition_identity_ci_request.v1\0";
+    text replacements = "\"pairs\":\"2\"\0\"pairs\":\"32\"\0\"pairs\":11\0\"pairs\":\"11\",\"pairs\":\"11\"\0\"pairs\":\"11\",\"budget\":1\0\"pairs\":\"11\",\"partitions\":2\0\"root\":false\0\"seed\":\"\"\0\"baseline_ref\":\"\\u0000\"\0legacy.schema\0";
     usize index = 0;
     while index < 10 {
-        DBuffer changed = d_buffer_create(4096); sh39_library_replace(changed, source, patterns[index], replacements[index]);
+        DBuffer changed = d_buffer_create(4096); sh39_library_replace(changed, source, sh39_ci_table_value(patterns, index), sh39_ci_table_value(replacements, index));
         Sh39BenchmarkRevisionOptions negative = Sh39BenchmarkRevisionOptions{root = "", seed = "", baseline = "", output = "", workload = "", pairs = 11, allow_difference = false, require_gain = true, started = 0};
         bool rejected = changed.ok && !sh39_partition_ci_request(d_buffer_text(changed), negative); d_buffer_destroy(changed);
         if !rejected { return false; } index = index + 1;

@@ -363,11 +363,10 @@ unsafe text sh39_decoded_field(text source, text name) {
 
 unsafe bool sh39_decoded_field_contracts() {
     usize before = compiler_live_allocation_bytes();
-    text[8] invalid = {"{}", "{\"value\":null}", "{\"value\":true}", "{\"value\":7}",
-        "{\"value\":[]}", "{\"value\":{}}", "{\"value\":\"a\",\"value\":\"b\"}", "{\"value\":\"bad\\q\"}"};
+    text invalid = "{}\0{\"value\":null}\0{\"value\":true}\0{\"value\":7}\0{\"value\":[]}\0{\"value\":{}}\0{\"value\":\"a\",\"value\":\"b\"}\0{\"value\":\"bad\\q\"}\0";
     usize index = 0;
     while index < 8 {
-        text value = sh39_decoded_field(invalid[index], "value");
+        text value = sh39_decoded_field(sh39_ci_table_value(invalid, index), "value");
         if text.byte_length(value) != 0 || memory.load_usize(reinterpret(ptr byte, &value)) != 0 { return false; }
         sh28_platform_release_text(value); index = index + 1;
     }

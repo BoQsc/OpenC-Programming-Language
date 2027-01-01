@@ -29,8 +29,8 @@ text sh39_data_input(bool ownership, usize index) {
     if index == 0 { return "tests/sh39/data/native_verifier/main.p"; }
     if index == 1 { return "tests/sh39/data/ownership/definitions.p"; }
     if index < 12 {
-        text[10] paths = {"standard_library/system.data/source/data.p", "standard_library/system.data/source/collections.p", "standard_library/system.data/source/stream_json.p", "standard_library/system.utility/source/utility.p", "standard_library/system.memory/source/memory.p", "standard_library/system.text/source/text.p", "standard_library/system.io/source/io.p", "standard_library/system.file/source/file.p", "standard_library/system.process/source/process.p", "standard_library/system.path/source/path.p"};
-        return paths[index - 2];
+        text paths = "standard_library/system.data/source/data.p\0standard_library/system.data/source/collections.p\0standard_library/system.data/source/stream_json.p\0standard_library/system.utility/source/utility.p\0standard_library/system.memory/source/memory.p\0standard_library/system.text/source/text.p\0standard_library/system.io/source/io.p\0standard_library/system.file/source/file.p\0standard_library/system.process/source/process.p\0standard_library/system.path/source/path.p\0";
+        return sh39_ci_table_value(paths, index - 2);
     }
     if ownership {
         if index < 27 { return text.concat("tests/sh39/data/ownership/", text.concat(sh39_data_case_name(true, index - 12), ".p")); }
@@ -68,12 +68,12 @@ unsafe bool sh39_data_project(text root, text directory) {
     DBuffer project = d_buffer_create(16384);
     d_put(project, "{\"name\":\"sh39-maintained-data-verifier\",\"edition\":\"OpenC 1.0\",\"profile\":\"standard\",\"target\":\"windows-x86_64\",\"modules\":{\"app.main\":[");
     cli_json_text(project, sh39_library_join(root, sh39_data_input(false, 0))); d_put(project, "]");
-    text[8] modules = {"data", "utility", "memory", "text", "io", "file", "process", "path"};
+    text modules = "data\0utility\0memory\0text\0io\0file\0process\0path\0";
     usize index = 0;
     while index < 8 {
-        d_put(project, ",\"system."); d_put(project, modules[index]); d_put(project, "\":[");
-        text prefix = text.concat(text.concat("standard_library/system.", modules[index]), "/source/");
-        cli_json_text(project, sh39_library_join(root, text.concat(prefix, text.concat(modules[index], ".p"))));
+        d_put(project, ",\"system."); d_put(project, sh39_ci_table_value(modules, index)); d_put(project, "\":[");
+        text prefix = text.concat(text.concat("standard_library/system.", sh39_ci_table_value(modules, index)), "/source/");
+        cli_json_text(project, sh39_library_join(root, text.concat(prefix, text.concat(sh39_ci_table_value(modules, index), ".p"))));
         if index == 0 {
             d_put_byte(project, 44); cli_json_text(project, sh39_library_join(root, text.concat(prefix, "collections.p")));
             d_put_byte(project, 44); cli_json_text(project, sh39_library_join(root, text.concat(prefix, "stream_json.p")));

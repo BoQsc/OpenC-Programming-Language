@@ -3,35 +3,11 @@ import system.text;
 struct Sh39Language37Case { text name; text source; bool accepted; i32 exit_code; }
 
 Sh39Language37Case sh39_language37_case(usize index) {
-    text[23] names = {"own-type-overrides-imports", "own-constructor-overrides-imports", "initializer-diagnostic-lf", "initializer-diagnostic-crlf", "loop-failed-output-publication", "imported-type", "missing-type-import", "imported-call", "missing-call-import", "missing-full-call-import", "private-call", "short-constructor", "mixed-constructor", "qualified-constructor", "ambiguous-type", "qualified-collision", "private-type", "idempotent-import", "unknown-type", "comment-is-not-import", "separate-success-and-failure", "failed-output-publication", "conditional-failed-output-publication"};
-    text[23] sources = {
-        "import library.alpha;\nimport library.beta;\nstruct Item { u64 number; }\ni32 main() { return cast(i32, size_of(Item)); }",
-        "import library.alpha;\nimport library.beta;\nstruct Item { i32 number; }\ni32 main() { Item value = Item{number = 9}; return value.number; }",
-        "// Unicode 世界🙂\ni32 main() {\n    i32 invalid = true;\n    return 0;\n}",
-        "// Unicode 世界🙂\r\ni32 main() {\r\n    i32 invalid = true;\r\n    return 0;\r\n}",
-        "status example(bool first, bool second, out i32 result) { while first { result = 7; if second { break; } return status{code = 0}; } return status{code = 3}; }\ni32 main() { return 0; }",
-        "import library.alpha;\ni32 main() { return cast(i32, size_of(Item)); }",
-        "i32 main() { return cast(i32, size_of(Item)); }",
-        "import library.alpha;\ni32 main() { return alpha.visible(); }",
-        "i32 main() { return alpha.visible(); }",
-        "i32 main() { return library.alpha.visible(); }",
-        "import library.alpha;\ni32 main() { return alpha.hidden(); }",
-        "import library.alpha;\ni32 main() { Item value = Item{number = 7}; return value.number; }",
-        "import library.alpha;\ni32 main() { Item value = alpha.Item{number = 7}; return value.number; }",
-        "import library.alpha;\ni32 main() { alpha.Item value = alpha.Item{number = 7}; return value.number; }",
-        "import library.alpha;\nimport library.beta;\ni32 main() { return cast(i32, size_of(Item)); }",
-        "import library.alpha;\nimport library.beta;\ni32 main() { return cast(i32, size_of(beta.Item)); }",
-        "import library.alpha;\ni32 main() { return cast(i32, size_of(Secret)); }",
-        "import library.alpha;\nimport library.alpha;\ni32 main() { return alpha.visible(); }",
-        "i32 main() { return cast(i32, size_of(Unknown)); }",
-        "// import library.alpha;\ni32 main() { return alpha.visible(); }",
-        "status example(bool success, out i32 result) { if success { result = 7; return status{code = 0}; } return status{code = 3}; }\ni32 main() { i32 result; status attempted = example(false, out result); if attempted.ok { return result; } return 0; }",
-        "status example(out i32 result) { result = 7; return status{code = 3}; }\ni32 main() { return 0; }",
-        "status example(bool success, out i32 result) { if success { result = 7; } return status{code = 3}; }\ni32 main() { return 0; }"
-    };
+    text names = "own-type-overrides-imports\0own-constructor-overrides-imports\0initializer-diagnostic-lf\0initializer-diagnostic-crlf\0loop-failed-output-publication\0imported-type\0missing-type-import\0imported-call\0missing-call-import\0missing-full-call-import\0private-call\0short-constructor\0mixed-constructor\0qualified-constructor\0ambiguous-type\0qualified-collision\0private-type\0idempotent-import\0unknown-type\0comment-is-not-import\0separate-success-and-failure\0failed-output-publication\0conditional-failed-output-publication\0";
+    text sources = "import library.alpha;\nimport library.beta;\nstruct Item { u64 number; }\ni32 main() { return cast(i32, size_of(Item)); }\0import library.alpha;\nimport library.beta;\nstruct Item { i32 number; }\ni32 main() { Item value = Item{number = 9}; return value.number; }\0// Unicode 世界🙂\ni32 main() {\n    i32 invalid = true;\n    return 0;\n}\0// Unicode 世界🙂\r\ni32 main() {\r\n    i32 invalid = true;\r\n    return 0;\r\n}\0status example(bool first, bool second, out i32 result) { while first { result = 7; if second { break; } return status{code = 0}; } return status{code = 3}; }\ni32 main() { return 0; }\0import library.alpha;\ni32 main() { return cast(i32, size_of(Item)); }\0i32 main() { return cast(i32, size_of(Item)); }\0import library.alpha;\ni32 main() { return alpha.visible(); }\0i32 main() { return alpha.visible(); }\0i32 main() { return library.alpha.visible(); }\0import library.alpha;\ni32 main() { return alpha.hidden(); }\0import library.alpha;\ni32 main() { Item value = Item{number = 7}; return value.number; }\0import library.alpha;\ni32 main() { Item value = alpha.Item{number = 7}; return value.number; }\0import library.alpha;\ni32 main() { alpha.Item value = alpha.Item{number = 7}; return value.number; }\0import library.alpha;\nimport library.beta;\ni32 main() { return cast(i32, size_of(Item)); }\0import library.alpha;\nimport library.beta;\ni32 main() { return cast(i32, size_of(beta.Item)); }\0import library.alpha;\ni32 main() { return cast(i32, size_of(Secret)); }\0import library.alpha;\nimport library.alpha;\ni32 main() { return alpha.visible(); }\0i32 main() { return cast(i32, size_of(Unknown)); }\0// import library.alpha;\ni32 main() { return alpha.visible(); }\0status example(bool success, out i32 result) { if success { result = 7; return status{code = 0}; } return status{code = 3}; }\ni32 main() { i32 result; status attempted = example(false, out result); if attempted.ok { return result; } return 0; }\0status example(out i32 result) { result = 7; return status{code = 3}; }\ni32 main() { return 0; }\0status example(bool success, out i32 result) { if success { result = 7; } return status{code = 3}; }\ni32 main() { return 0; }\0";
     i32[23] exits = {8, 9, -1, -1, -1, 4, -1, 7, -1, -1, -1, 7, 7, 7, -1, 8, -1, 7, -1, -1, 0, -1, -1};
     if index >= 23 { return Sh39Language37Case{name = "", source = "", accepted = false, exit_code = -1}; }
-    return Sh39Language37Case{name = names[index], source = sources[index], accepted = exits[index] >= 0, exit_code = exits[index]};
+    return Sh39Language37Case{name = sh39_ci_table_value(names, index), source = sh39_ci_table_value(sources, index), accepted = exits[index] >= 0, exit_code = exits[index]};
 }
 
 unsafe bool sh39_language37_project(text directory, text name, bool reversed, bool script) {

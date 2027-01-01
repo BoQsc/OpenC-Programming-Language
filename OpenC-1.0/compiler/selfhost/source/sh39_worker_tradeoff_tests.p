@@ -17,11 +17,11 @@ unsafe bool sh39_worker_tradeoff_contracts() {
         valid = two.ok && four.ok && report.ok && accepted == expected[index] && sh39_json_valid(d_buffer_text(report)) && valid; index = index + 1;
     }
     two.length = 0; four.length = 0; sh39_worker_tradeoff_test_case(96, two); sh39_worker_tradeoff_test_case(128, four);
-    text[9] before = {"\"byte_exact\":true", "\"byte_exact\":true", "\"peak_job_private_bytes\":100663296", "\"peak_job_private_bytes\":100663296", "\"peak_job_private_bytes\":100663296", "\"peak_job_private_bytes\":100663296", "aaaaaaaa", "\"output_sha256\":", "\"byte_exact\":true"};
-    text[9] after = {"\"byte_exact\":false", "\"byte_exact\":\"true\"", "\"peak_job_private_bytes\":\"100663296\"", "\"peak_job_private_bytes\":-1", "\"peak_job_private_bytes\":1.5", "\"missing_peak\":100663296", "bbbbbbbb", "\"missing_sha256\":", "\"byte_exact\":null"};
+    text before = "\"byte_exact\":true\0\"byte_exact\":true\0\"peak_job_private_bytes\":100663296\0\"peak_job_private_bytes\":100663296\0\"peak_job_private_bytes\":100663296\0\"peak_job_private_bytes\":100663296\0aaaaaaaa\0\"output_sha256\":\0\"byte_exact\":true\0";
+    text after = "\"byte_exact\":false\0\"byte_exact\":\"true\"\0\"peak_job_private_bytes\":\"100663296\"\0\"peak_job_private_bytes\":-1\0\"peak_job_private_bytes\":1.5\0\"missing_peak\":100663296\0bbbbbbbb\0\"missing_sha256\":\0\"byte_exact\":null\0";
     DBuffer changed = d_buffer_create(4096); index = 0;
     while index < 9 {
-        changed.length = 0; report.length = 0; sh39_library_replace(changed, d_buffer_text(two), before[index], after[index]);
+        changed.length = 0; report.length = 0; sh39_library_replace(changed, d_buffer_text(two), sh39_ci_table_value(before, index), sh39_ci_table_value(after, index));
         valid = changed.ok && d_buffer_text(changed) != d_buffer_text(two) && !sh39_worker_tradeoff_case(d_buffer_text(changed), d_buffer_text(four), 33554432, 134217728, true, report) && report.ok && valid; index = index + 1;
     }
     d_buffer_destroy(two); d_buffer_destroy(four); d_buffer_destroy(report); d_buffer_destroy(changed); return valid;

@@ -22,8 +22,8 @@ unsafe bool sh39_windows_backend_gate_literal(text filename, text marker, ref DB
 
 unsafe bool sh39_windows_backend_gate_sources(text root, ref Sh39CoreRun run) {
     bool passed = sh39_library_hash(sh39_library_join(root, "compiler/selfhost/sh28_generate_content.py"), "0052ebbcbbdbfde4036c3512bc17b68ba24aafef6b8d5b98dab6a16bb9a73298");
-    text[10] paths = {"compiler/selfhost/sh28_generate_content.py", "compiler/selfhost/source/sh39_windows_backend_gate_files.p", "compiler/selfhost/source/sh39_windows_backend_gate_fixtures.p", "compiler/selfhost/source/sh39_windows_backend_gate_windows.p", "compiler/selfhost/source/sh39_windows_backend_gate_bootstrap.p", "compiler/selfhost/source/sh39_resources_templates.p", "standard_library/windows.foundation/source/foundation.p", "standard_library/windows.window/source/window.p", "standard_library/windows.raw/generated/windows.raw.foundation.p", "standard_library/windows.raw/generated/windows.raw.window.p"};
-    usize index = 0; while index < 10 { passed = sh39_platform_bind(root, paths[index], run.bindings) && passed; index = index + 1; }
+    text paths = "compiler/selfhost/sh28_generate_content.py\0compiler/selfhost/source/sh39_windows_backend_gate_files.p\0compiler/selfhost/source/sh39_windows_backend_gate_fixtures.p\0compiler/selfhost/source/sh39_windows_backend_gate_windows.p\0compiler/selfhost/source/sh39_windows_backend_gate_bootstrap.p\0compiler/selfhost/source/sh39_resources_templates.p\0standard_library/windows.foundation/source/foundation.p\0standard_library/windows.window/source/window.p\0standard_library/windows.raw/generated/windows.raw.foundation.p\0standard_library/windows.raw/generated/windows.raw.window.p\0";
+    usize index = 0; while index < 10 { passed = sh39_platform_bind(root, sh39_ci_table_value(paths, index), run.bindings) && passed; index = index + 1; }
     DBuffer helper = d_buffer_create(32768); DBuffer starter = d_buffer_create(8192);
     DBuffer expected = d_buffer_create(32768); ptr byte expected_owner = reinterpret(ptr byte, &expected); scope d_buffer_destroy_owner(expected_owner);
     bool expected_loaded = sh39_windows_backend_gate_helper_source(root, expected);

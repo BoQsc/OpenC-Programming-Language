@@ -71,7 +71,7 @@ unsafe i32 sh39_release_intent_test_cases(text image, text root, text request_fi
     if sh39_library_attributes(output) != 4294967295 || !sh39_library_mkdir(output) { return 1; }
     DBuffer original_request = sh39_library_read(request_file, 1048576); DBuffer rows = d_buffer_create(1048576);
     if !original_request.ok { d_buffer_destroy(original_request); d_buffer_destroy(rows); return 1; }
-    text[27] names = {"positive", "publication-eligibility", "unknown-field", "duplicate-field", "string-boolean", "traversal", "missing-qualification-hash", "wrong-intent-hash", "wrong-qualification-hash", "candidate-state-local", "candidate-state-publish", "wrong-version", "protected-source-edit", "compiler-markdown-edit", "qualified-compiler-mismatch", "unknown-source-commit", "corpus-drift", "wrong-schema-upgrade", "wrong-owner", "wrong-authorization-time", "noninteger-artifact-id", "malformed-json", "unprotected-document-edit", "empty-qualification", "empty-source-commit", "missing-publication-mode", "positive-after-restore"};
+    text names = "positive\0publication-eligibility\0unknown-field\0duplicate-field\0string-boolean\0traversal\0missing-qualification-hash\0wrong-intent-hash\0wrong-qualification-hash\0candidate-state-local\0candidate-state-publish\0wrong-version\0protected-source-edit\0compiler-markdown-edit\0qualified-compiler-mismatch\0unknown-source-commit\0corpus-drift\0wrong-schema-upgrade\0wrong-owner\0wrong-authorization-time\0noninteger-artifact-id\0malformed-json\0unprotected-document-edit\0empty-qualification\0empty-source-commit\0missing-publication-mode\0positive-after-restore\0";
     text intent_path = sh39_release_input(root, "@repository/.github/release-intent-1.0.1.json");
     text qualified_path = sh39_release_input(root, "@repository/.github/release-evidence/v1.0.1/qualification.json");
     usize index = 0; usize passed = 0; bool restored_all = true;
@@ -115,7 +115,7 @@ unsafe i32 sh39_release_intent_test_cases(text image, text root, text request_fi
                 prepared = cli_workflow_sha256(mutation_path, hash) && sh39_release_intent_test_replace(request, sh39_library_field(d_buffer_text(request), key), d_buffer_text(hash)) && prepared; d_buffer_destroy(hash);
             }
         }
-        text case_output = sh39_resources_join(output, names[index]); text request_path = text.concat(case_output, ".json");
+        text case_output = sh39_resources_join(output, sh39_ci_table_value(names, index)); text request_path = text.concat(case_output, ".json");
         prepared = request.ok && sh39_write_new(request_path, d_buffer_text(request)) && prepared;
         DBuffer command = d_buffer_create(65536); native_put_quoted(command, image); d_put(command, " tool release-intent-actor "); native_put_quoted(command, root); d_put_byte(command, 32); native_put_quoted(command, request_path); d_put_byte(command, 32); native_put_quoted(command, case_output);
         Sh39Capture capture = sh39_capture_create(1048576); bool ran = prepared && command.ok && sh39_process_capture(d_buffer_text(command), root, "", 30000, capture);
@@ -128,7 +128,7 @@ unsafe i32 sh39_release_intent_test_cases(text image, text root, text request_fi
         if index == 2 || index == 3 || index == 4 || index == 5 || index == 6 || index == 21 || index == 25 { result = result && sh39_library_attributes(case_output) == 4294967295; }
         if case_receipt.ok { result = result && sh39_json_field(d_buffer_text(case_receipt), "publication_attempted") == "false" && sh39_json_field(d_buffer_text(case_receipt), "release_authorized") == "false"; }
         result = result && restored; restored_all = restored_all && restored; if result { passed = passed + 1; }
-        if index != 0 { d_put(rows, ","); } d_put(rows, "{\"name\":"); cli_json_text(rows, names[index]); d_put(rows, ",\"expected_accept\":"); native_put_bool(rows, expected); d_put(rows, ",\"actual_accept\":"); native_put_bool(rows, accepted); d_put(rows, ",\"prepared\":"); native_put_bool(rows, prepared); d_put(rows, ",\"restored\":"); native_put_bool(rows, restored); d_put(rows, ",\"passed\":"); native_put_bool(rows, result); d_put(rows, ",\"measurement\":"); sh39_capture_report(rows, capture); d_put(rows, "}");
+        if index != 0 { d_put(rows, ","); } d_put(rows, "{\"name\":"); cli_json_text(rows, sh39_ci_table_value(names, index)); d_put(rows, ",\"expected_accept\":"); native_put_bool(rows, expected); d_put(rows, ",\"actual_accept\":"); native_put_bool(rows, accepted); d_put(rows, ",\"prepared\":"); native_put_bool(rows, prepared); d_put(rows, ",\"restored\":"); native_put_bool(rows, restored); d_put(rows, ",\"passed\":"); native_put_bool(rows, result); d_put(rows, ",\"measurement\":"); sh39_capture_report(rows, capture); d_put(rows, "}");
         d_buffer_destroy(case_receipt); d_buffer_destroy(command); sh39_capture_destroy_owner(reinterpret(ptr byte, &capture)); d_buffer_destroy(original); d_buffer_destroy(changed_file); d_buffer_destroy(request);
         sh28_platform_release_text(receipt_path); sh28_platform_release_text(case_output); sh28_platform_release_text(request_path);
         if mutation_path != "" && mutation_path != intent_path && mutation_path != qualified_path { sh28_platform_release_text(mutation_path); }
@@ -221,10 +221,7 @@ unsafe bool sh39_release_local_test_cli(text root, text output, text compiler, r
     DBuffer compiler_hash = d_buffer_create(65); bool complete = original.ok && cli_workflow_sha256(compiler, compiler_hash);
     text[14] patterns = {"\"operation\":\"verify-local\"", "\"operation\":\"verify-local\"", digest, relative, relative, relative,
         "\"qualification_sha256\":\"", "\"qualification\":\"", "openc.sh39.release_request.v1", ",\"qualification_sha256\":\"", digest, "\"operation\":\"verify-local\"", "\"schema\":", "\"qualification\":"};
-    text[14] replacements = {"\"operation\":\"verify-local\",\"operation\":\"verify-local\"", "\"operation\":\"verify-local\",\"budget\":1",
-        "0000000000000000000000000000000000000000000000000000000000000000", "../escape.json", "/absolute.json", "C:/absolute.json",
-        "\"qualification_sha256\":null,\"unused\":\"", "\"qualification\":null,\"unused\":\"", "invalid.schema", ",\"unknown\":\"",
-        "8814DEADE2CC4AAEFefda021df84772cfa984e5040d174fd4c42b9a67f5980b2", "\"operation\":\"publish\"", "\"schema\":true,\"unused\":", "\"qualification\":false,\"unused\":"};
+    text replacements = "\"operation\":\"verify-local\",\"operation\":\"verify-local\"\0\"operation\":\"verify-local\",\"budget\":1\00000000000000000000000000000000000000000000000000000000000000000\0../escape.json\0/absolute.json\0C:/absolute.json\0\"qualification_sha256\":null,\"unused\":\"\0\"qualification\":null,\"unused\":\"\0invalid.schema\0,\"unknown\":\"\08814DEADE2CC4AAEFefda021df84772cfa984e5040d174fd4c42b9a67f5980b2\0\"operation\":\"publish\"\0\"schema\":true,\"unused\":\0\"qualification\":false,\"unused\":\0";
     usize index = 0;
     while index < 16 {
         DBuffer label = d_buffer_create(64); d_put(label, "cli-"); d_put_usize(label, index);
@@ -233,7 +230,7 @@ unsafe bool sh39_release_local_test_cli(text root, text output, text compiler, r
         if index == 15 { request_path = sh39_library_join(output, "cli-0.json"); destination = sh39_library_join(output, "cli-0"); }
         DBuffer request = d_buffer_create(4096);
         if index == 0 || index == 15 { d_put(request, d_buffer_text(original)); }
-        else { sh39_library_replace(request, d_buffer_text(original), patterns[index - 1], replacements[index - 1]); }
+        else { sh39_library_replace(request, d_buffer_text(original), patterns[index - 1], sh39_ci_table_value(replacements, index - 1)); }
         DBuffer before = d_buffer_create(1);
         if index == 15 { d_buffer_destroy(before); before = sh39_library_read(sh39_library_join(destination, "release-receipt.json"), 131072); }
         bool prepared = request.ok;
@@ -367,19 +364,19 @@ unsafe usize sh39_release_set_cli_tests(text compiler, text output, text intent,
     DBuffer digest = d_buffer_create(65); DBuffer source = d_buffer_create(1024); d_put(source, intent);
     winmd_sha256_hex(source.data, source.length, digest);
     bool ready = digest.ok && digest.length == 64 && sh39_library_write(sh39_library_join(output, "intent.json"), source);
-    text[12] labels = {"valid", "tampered-vsix", "extra-file", "nested-extra-file", "missing-file", "empty-checksum-file", "digest-relabelled-empty-checksums", "missing-gate", "premature-authorization", "record-self-inclusion", "duplicate-artifact", "wrong-commit"};
+    text labels = "valid\0tampered-vsix\0extra-file\0nested-extra-file\0missing-file\0empty-checksum-file\0digest-relabelled-empty-checksums\0missing-gate\0premature-authorization\0record-self-inclusion\0duplicate-artifact\0wrong-commit\0";
     usize index = 0; usize passed = 0;
     while index < 12 {
-        DBuffer request = d_buffer_create(8192); sh39_release_set_cli_request(labels[index], intent_relative, d_buffer_text(digest), request);
-        if ready && sh39_release_set_cli_observe(compiler, output, output, text.concat("cli-", labels[index]), request, index == 0, report) { passed = passed + 1; }
+        DBuffer request = d_buffer_create(8192); sh39_release_set_cli_request(sh39_ci_table_value(labels, index), intent_relative, d_buffer_text(digest), request);
+        if ready && sh39_release_set_cli_observe(compiler, output, output, text.concat("cli-", sh39_ci_table_value(labels, index)), request, index == 0, report) { passed = passed + 1; }
         d_buffer_destroy(request); index = index + 1;
     }
     DBuffer baseline = d_buffer_create(8192); sh39_release_set_cli_request("valid", intent_relative, d_buffer_text(digest), baseline);
     text[14] patterns = {"\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", "\"published\":false", d_buffer_text(digest), "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", intent_relative, intent_relative};
-    text[14] replacements = {"\"published\":\"false\"", "\"published\":0", "\"published\":null", "\"published\":true", "\"published\":[]", "\"published\":{}", "\"published\":false,\"published\":false", "\"published\":false,\"extra\":true", "\"published\":false,\"directory\":\"other\"", "\"published\":false,\"commit\":\"bad\"", "0000000000000000000000000000000000000000000000000000000000000000", "bad", "../intent.json", "C:/intent.json"};
+    text replacements = "\"published\":\"false\"\0\"published\":0\0\"published\":null\0\"published\":true\0\"published\":[]\0\"published\":{}\0\"published\":false,\"published\":false\0\"published\":false,\"extra\":true\0\"published\":false,\"directory\":\"other\"\0\"published\":false,\"commit\":\"bad\"\00000000000000000000000000000000000000000000000000000000000000000\0bad\0../intent.json\0C:/intent.json\0";
     index = 0;
     while index < 14 {
-        DBuffer request = d_buffer_create(8192); sh39_library_replace(request, d_buffer_text(baseline), patterns[index], replacements[index]);
+        DBuffer request = d_buffer_create(8192); sh39_library_replace(request, d_buffer_text(baseline), patterns[index], sh39_ci_table_value(replacements, index));
         DBuffer name = d_buffer_create(64); d_put(name, "cli-request-rejection-"); d_put_usize(name, index);
         if ready && sh39_release_set_cli_observe(compiler, output, output, d_buffer_text(name), request, false, report) { passed = passed + 1; }
         d_buffer_destroy(name); d_buffer_destroy(request); index = index + 1;
@@ -394,10 +391,10 @@ unsafe i32 sh39_release_set_test_run(text image, text root, text output, bool an
     DBuffer report = d_buffer_create(65536); d_put(report, "{\"schema\":\"openc.sh39.release_set_component.v1\",\"scope\":\"publication-directory-verifier-not-assembly-candidate-or-publishing\",\"implementation_language\":\"OpenC\",\"foreign_runtime_invoked\":false,\"admitted\":");
     native_put_bool(report, admitted); d_put(report, ",\"cases\":[");
     text intent = "{\"version\":\"1.0.1\",\"release_scope\":\"windows_x86_64_hosted\"}"; text commit = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-    text[12] labels = {"valid", "tampered-vsix", "extra-file", "nested-extra-file", "missing-file", "empty-checksum-file", "digest-relabelled-empty-checksums", "missing-gate", "premature-authorization", "record-self-inclusion", "duplicate-artifact", "wrong-commit"};
+    text labels = "valid\0tampered-vsix\0extra-file\0nested-extra-file\0missing-file\0empty-checksum-file\0digest-relabelled-empty-checksums\0missing-gate\0premature-authorization\0record-self-inclusion\0duplicate-artifact\0wrong-commit\0";
     DBuffer first = d_buffer_create(65536); DBuffer second = d_buffer_create(65536); usize index = 0; usize passed = 0;
     while index < 12 {
-        text directory = sh39_library_join(output, labels[index]); bool ready = admitted && sh39_release_set_fixture(directory, index == 6);
+        text directory = sh39_library_join(output, sh39_ci_table_value(labels, index)); bool ready = admitted && sh39_release_set_fixture(directory, index == 6);
         if index == 1 { ready = sh39_library_put_file(sh39_library_join(directory, "OpenC-vscode-1.0.1.vsix"), "tampered") && ready; }
         if index == 2 { ready = sh39_library_put_file(sh39_library_join(directory, "extra.bin"), "extra") && ready; }
         if index == 3 { ready = sh39_library_mkdir(sh39_library_join(directory, "nested")) && sh39_library_put_file(sh39_library_join(directory, "nested/extra.bin"), "extra") && ready; }
@@ -411,7 +408,7 @@ unsafe i32 sh39_release_set_test_run(text image, text root, text output, bool an
         DBuffer snapshot = d_buffer_create(65536); DBuffer errors = d_buffer_create(4096); bool observed = false;
         if ready { observed = sh39_release_verify_set(directory, intent, commit, false, snapshot, errors); }
         bool okay = ready && observed == (index == 0); if index == 0 && observed { d_put(first, d_buffer_text(snapshot)); }
-        if index != 0 { d_put_byte(report, 44); } d_put(report, "{\"name\":"); sh39_library_json(report, labels[index]); d_put(report, ",\"observed\":"); native_put_bool(report, observed);
+        if index != 0 { d_put_byte(report, 44); } d_put(report, "{\"name\":"); sh39_library_json(report, sh39_ci_table_value(labels, index)); d_put(report, ",\"observed\":"); native_put_bool(report, observed);
         d_put(report, ",\"diagnostics\":"); sh39_library_json(report, d_buffer_text(errors)); d_put(report, ",\"status\":"); sh39_put_status(report, okay); d_put_byte(report, 125);
         if okay { passed = passed + 1; } d_buffer_destroy(errors); d_buffer_destroy(snapshot); index = index + 1;
     }

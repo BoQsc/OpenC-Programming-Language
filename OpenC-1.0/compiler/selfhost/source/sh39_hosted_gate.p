@@ -244,9 +244,9 @@ unsafe bool sh39_hosted_inventory(ref Sh39ReferenceGate gate, ref Sh39ReferenceG
         }
         valid = unit.ok && valid; sh39_unit_destroy(unit); module_index = module_index + 1;
     }
-    text[8] legacy = {"text.copy_utf8_slice_unchecked", "text.from_utf8", "text.slice", "text.concat", "memory.alloc", "memory.free", "memory.store_usize", "memory.load_usize"};
+    text legacy = "text.copy_utf8_slice_unchecked\0text.from_utf8\0text.slice\0text.concat\0memory.alloc\0memory.free\0memory.store_usize\0memory.load_usize\0";
     usize index = 0;
-    while index < 8 { valid = sh39_gate_assert(gate, text.concat("legacy-builtin:", legacy[index]), sh39_gate_name_find(calls, legacy[index]) < calls.records.length) && valid; index = index + 1; }
+    while index < 8 { valid = sh39_gate_assert(gate, text.concat("legacy-builtin:", sh39_ci_table_value(legacy, index)), sh39_gate_name_find(calls, sh39_ci_table_value(legacy, index)) < calls.records.length) && valid; index = index + 1; }
     return valid && signatures != 0;
 }
 

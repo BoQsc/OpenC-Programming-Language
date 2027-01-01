@@ -36,10 +36,8 @@ unsafe void sh39_contract38_fixtures(ref Sh39ReferenceGate gate, ref Sh39Referen
         }
         index = index + 1;
     }
-    text[15] required = {"maximum-parts", "too-many-parts", "text-empty", "maximum-text-result", "text-result-limit", "no-resource-conversion",
-        "no-unsafe-pointer-conversion", "unknown-qualified-function", "compile-failure-no-effects", "failure-cleanup",
-        "unsupported-f64-foreign-before-effects", "transitive-foreign-before-effects", "input-eof", "input-line-limit", "input-invalid-utf8"};
-    index = 0; while index < 15 { unique = sh39_contract38_fixture(fixtures, required[index]) < fixtures.nodes.length && unique; index = index + 1; }
+    text required = "maximum-parts\0too-many-parts\0text-empty\0maximum-text-result\0text-result-limit\0no-resource-conversion\0no-unsafe-pointer-conversion\0unknown-qualified-function\0compile-failure-no-effects\0failure-cleanup\0unsupported-f64-foreign-before-effects\0transitive-foreign-before-effects\0input-eof\0input-line-limit\0input-invalid-utf8\0";
+    index = 0; while index < 15 { unique = sh39_contract38_fixture(fixtures, sh39_ci_table_value(required, index)) < fixtures.nodes.length && unique; index = index + 1; }
     sh39_contract38_case(gate, "test_cross_mode_inventory_is_complete", unique && observations.records.length != 0);
     sh39_gate_names_destroy(observations);
     bool expected = true; index = 0;
@@ -60,11 +58,10 @@ unsafe void sh39_contract38_fixtures(ref Sh39ReferenceGate gate, ref Sh39Referen
         *(invalid.data + 1) == cast(byte, 10) && sh39_scripting_input(sh39_jraw(fixtures, large_input), large) && large.length == 65538 && expected;
     sh39_contract38_case(gate, "test_parts_and_input_are_independent_expected_values", expected);
     d_buffer_destroy(invalid); d_buffer_destroy(large);
-    text[9] overrides = {"user-print-declaration", "user-declaration-type-check", "override-fixed-functions", "override-custom-arity",
-        "override-no-extra-parts", "override-type-check", "override-write-and-fail-ordinary", "override-identical-sdk-trusted", "override-modified-sdk-fixed-signature"};
+    text overrides = "user-print-declaration\0user-declaration-type-check\0override-fixed-functions\0override-custom-arity\0override-no-extra-parts\0override-type-check\0override-write-and-fail-ordinary\0override-identical-sdk-trusted\0override-modified-sdk-fixed-signature\0";
     bool modes = true; index = 0;
     while index < 9 {
-        usize row = sh39_contract38_fixture(fixtures, overrides[index]); usize count = 2; if index < 2 { count = 3; }
+        usize row = sh39_contract38_fixture(fixtures, sh39_ci_table_value(overrides, index)); usize count = 2; if index < 2 { count = 3; }
         modes = row < fixtures.nodes.length && sh39_contract38_modes(fixtures, row) == count && modes;
         if count == 2 { modes = sh39_contract38_mode(fixtures, row, 0) == "script" && sh39_contract38_mode(fixtures, row, 1) == "native-script" && modes; }
         index = index + 1;

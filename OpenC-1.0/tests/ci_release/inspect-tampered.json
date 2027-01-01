@@ -1,0 +1,1 @@
+{"schema":"openc.ci_release_request.v1","operation":"inspect","root":"OpenC-1.0","artifact_root":"OpenC-1.0/build-output/ci-streamline/negative-candidate","output":"OpenC-1.0/build-output/ci-streamline/negative-tampered","source_commit":"462defd3da444eb2aaf028b8450398ac383934dc","release_tag":""}

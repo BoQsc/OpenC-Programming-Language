@@ -6,8 +6,8 @@ unsafe bool sh39_network_project(text root, text directory) {
     DBuffer registration = sh39_library_read(sh39_library_join(root, "standard_library/openc.project.json"), 131072); text modules = sh39_library_raw(d_buffer_text(registration), "modules");
     DBuffer project = d_buffer_create(32768); ptr byte owner = reinterpret(ptr byte, &project); scope d_buffer_destroy_owner(owner);
     d_put(project, "{\"edition\":\"OpenC 1.0\",\"profile\":\"standard\",\"target\":\"windows-x86_64\",\"modules\":{\"app.main\":[\"main.p\"]");
-    text[8] names = {"io", "memory", "process", "text", "file", "path", "http", "net"}; usize index = 0; bool okay = registration.ok;
-    while index < 8 { text module = text.concat("system.", names[index]); text list = sh39_library_raw(modules, module); JsonState state = JsonState{cursor = 0, failed = false}; usize count = 0;
+    text names = "io\0memory\0process\0text\0file\0path\0http\0net\0"; usize index = 0; bool okay = registration.ok;
+    while index < 8 { text module = text.concat("system.", sh39_ci_table_value(names, index)); text list = sh39_library_raw(modules, module); JsonState state = JsonState{cursor = 0, failed = false}; usize count = 0;
         d_put_byte(project, 44); sh39_library_json(project, module); d_put(project, ":[");
         while !state.failed { text raw = sh39_library_next(list, state); if raw == "" { break; } if count != 0 { d_put_byte(project, 44); } sh39_library_json(project, text.concat("@openc/standard_library/", sh39_library_decode(raw))); count = count + 1; }
         d_put_byte(project, 93); if state.failed || count == 0 { okay = false; } index = index + 1;

@@ -8,10 +8,9 @@ import system.text;
 struct Sh39FastPair { Sh28Host host; Sh28Child first; Sh28Child second; }
 
 usize sh39_fast_lane(text name) {
-    text[13] names = {"evaluator", "module-graph-windows", "cli-regression", "project-regression", "lsp", "semantic-lsp",
-        "sh37-language", "sh37-libraries", "sh37-console", "sh37-programs-native", "sh37-programs-script", "sh37-generator-tests", "sh38-contract-tests"};
+    text names = "evaluator\0module-graph-windows\0cli-regression\0project-regression\0lsp\0semantic-lsp\0sh37-language\0sh37-libraries\0sh37-console\0sh37-programs-native\0sh37-programs-script\0sh37-generator-tests\0sh38-contract-tests\0";
     usize index = 0;
-    while index < 13 { if names[index] == name { return index % 2; } index = index + 1; }
+    while index < 13 { if sh39_ci_table_value(names, index) == name { return index % 2; } index = index + 1; }
     return 2;
 }
 

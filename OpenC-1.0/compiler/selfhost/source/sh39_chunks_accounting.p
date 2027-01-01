@@ -24,13 +24,13 @@ unsafe bool sh39_chunks_accounting(text timing, bool chunked, text selection) {
     usize[4] walls = {0, 0, 0, 0}; text wall_array = sh39_library_raw(profile, "chunk_walls_ms"); JsonState wall_state = JsonState{cursor = 0, failed = false}; usize index = 0;
     if sh39_release_array_count(wall_array) != 4 { return false; }
     while index < 4 { usize number; status parsed = sh39_release_uint(sh39_library_next(wall_array, wall_state), out number); if !parsed.ok { valid = false; } else { walls[index] = number; } index = index + 1; }
-    text[8] part_keys = {"lex_parse_ms", "index_ms", "acceptance_ms", "expression_ms", "assignment_ms", "calls_ms", "ir_lower_ms", "native_emit_ms"}; usize[8] parts = {0, 0, 0, 0, 0, 0, 0, 0};
+    text part_keys = "lex_parse_ms\0index_ms\0acceptance_ms\0expression_ms\0assignment_ms\0calls_ms\0ir_lower_ms\0native_emit_ms\0"; usize[8] parts = {0, 0, 0, 0, 0, 0, 0, 0};
     text[7] critical_keys = {"type_queries", "type_cache_hits", "type_uncached", "type_failures", "assignment_type_queries", "assignment_type_cache_hits", "assignment_type_uncached"}; usize[7] critical_counts = {0, 0, 0, 0, 0, 0, 0};
-    text[11] query_keys = {"validation_queries", "validation_cache_hits", "validation_uncached", "validation_failures", "assignment_queries", "assignment_cache_hits", "assignment_uncached", "validation_distinct_uncached", "validation_repeated_uncached", "assignment_distinct_uncached", "assignment_repeated_uncached"}; usize[11] counts = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    text query_keys = "validation_queries\0validation_cache_hits\0validation_uncached\0validation_failures\0assignment_queries\0assignment_cache_hits\0assignment_uncached\0validation_distinct_uncached\0validation_repeated_uncached\0assignment_distinct_uncached\0assignment_repeated_uncached\0"; usize[11] counts = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     text[7] declaration_keys = {"parse_retained_ms", "source_reread_ms", "predeclare_ms", "source_read_ms", "lex_ms", "parse_ms", "compact_ms"}; usize[7] declaration_counts = {0, 0, 0, 0, 0, 0, 0};
-    index = 0; while index < 8 { parts[index] = sh39_chunks_uint(critical, part_keys[index], valid); index = index + 1; }
+    index = 0; while index < 8 { parts[index] = sh39_chunks_uint(critical, sh39_ci_table_value(part_keys, index), valid); index = index + 1; }
     index = 0; while index < 7 { critical_counts[index] = sh39_chunks_uint(critical, critical_keys[index], valid); declaration_counts[index] = sh39_chunks_uint(declarations, declaration_keys[index], valid); index = index + 1; }
-    index = 0; while index < 11 { counts[index] = sh39_chunks_uint(queries, query_keys[index], valid); index = index + 1; }
+    index = 0; while index < 11 { counts[index] = sh39_chunks_uint(queries, sh39_ci_table_value(query_keys, index), valid); index = index + 1; }
     text kinds = sh39_library_raw(queries, "validation_uncached_by_kind"); if !sh39_release_object(kinds, "\nname\nliteral\nunary\nbinary\nassignment\ncall\nother\n", 7) { return false; }
     text[7] kind_keys = {"name", "literal", "unary", "binary", "assignment", "call", "other"}; usize kind_total = 0; index = 0;
     while index < 7 { usize number = sh39_chunks_uint(kinds, kind_keys[index], valid); if number > ~cast(usize, 0) - kind_total { valid = false; } else { kind_total = kind_total + number; } index = index + 1; }

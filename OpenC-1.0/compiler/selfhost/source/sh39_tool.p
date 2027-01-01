@@ -182,6 +182,9 @@ unsafe i32 sh39_tool_command() {
         if command == "qualify" { return sh39_qualify_command(); }
         if command == "workflow" { return sh39_workflow_command(); }
         if command == "ci" { return sh39_ci_command(); }
+        if command == "ci-build-check" { return sh39_ci_build_check_command(); }
+        if command == "ci-release" { return sh39_ci_release_command(); }
+        if command == "ci-release-check" { return sh39_ci_release_check_command(); }
         if command == "ci-contract-check" { return sh39_ci_contract_check(); }
         if command == "ci-freeze-check" { return sh39_ci_freeze_check(); }
         if command == "release" { return sh39_release_command(); }
@@ -256,6 +259,9 @@ unsafe i32 sh39_tool_command() {
     io.println("  openc tool worker-tradeoff-check|resource-codec-check (native policy and codec regressions)");
     io.println("  openc tool release --root=ROOT --request=JSON --output=FRESH_DIRECTORY (candidate|acquire-candidate|validate-intent|collect-hosted|fetch-hosted|verify-archives|verify-evidence|verify-set|verify-local|publish|validate-legacy-intent|legacy-build|legacy-package)");
     io.println("  openc tool release-workflow REQUEST.json (native guarded CI release requests; mode exported only after validated intent)");
+    io.println("  openc tool ci-build-check REQUEST.json (guarded build receipt and 12 MiB image check; not qualification)");
+    io.println("  openc tool ci-release REQUEST.json (inspect full qualification or publish the unchanged qualified image)");
+    io.println("  openc tool ci-release-check REQUEST.json (offline release/tag/build-receipt contracts)");
     io.println("    publish requires explicit current owner intent, pinned notes and authenticated approval; verification never authorizes publication.");
     io.println("Size goal: 12 MiB. At 20 MiB, architecture revision is required.");
     return 0;

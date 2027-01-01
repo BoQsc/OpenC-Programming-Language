@@ -20,12 +20,12 @@ unsafe void sh39_release_approved_tests(ref Sh39ReferenceGate gate) {
     text metadata = "{\"id\":9,\"expired\":false,\"size_in_bytes\":17,\"digest\":\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"name\":\"OpenC-1.0.1-release-candidate-8-2\",\"workflow_run\":{\"id\":8,\"head_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}";
     text attempt = "{\"id\":8,\"run_attempt\":2,\"head_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"status\":\"completed\",\"conclusion\":\"success\"}";
     sh39_gate_case(gate, "approved-artifact-id-run-attempt-commit-digest-and-live-metadata-positive", sh39_release_approved_metadata(approved, metadata, attempt));
-    text[14] before = {"\"id\":9", "\"expired\":false", "\"size_in_bytes\":17", "\"size_in_bytes\":17", "sha256:bbbb", "candidate-8-2", "\"id\":8", "aaaaaaaa", "\"id\":8", "\"run_attempt\":2", "aaaaaaaa", "completed", "success", "\"run_attempt\":2"};
-    text[14] after = {"\"id\":10", "\"expired\":true", "\"size_in_bytes\":0", "\"size_in_bytes\":536870913", "sha256:cccc", "candidate-8-3", "\"id\":7", "cccccccc", "\"id\":7", "\"run_attempt\":3", "cccccccc", "in_progress", "failure", "\"run_attempt\":\"2\""};
+    text before = "\"id\":9\0\"expired\":false\0\"size_in_bytes\":17\0\"size_in_bytes\":17\0sha256:bbbb\0candidate-8-2\0\"id\":8\0aaaaaaaa\0\"id\":8\0\"run_attempt\":2\0aaaaaaaa\0completed\0success\0\"run_attempt\":2\0";
+    text after = "\"id\":10\0\"expired\":true\0\"size_in_bytes\":0\0\"size_in_bytes\":536870913\0sha256:cccc\0candidate-8-3\0\"id\":7\0cccccccc\0\"id\":7\0\"run_attempt\":3\0cccccccc\0in_progress\0failure\0\"run_attempt\":\"2\"\0";
     bool rejected = true; usize index = 0; DBuffer mutation = d_buffer_create(4096);
     while index < 14 {
         mutation.length = 0; text source = metadata; if index >= 8 { source = attempt; }
-        sh39_library_replace(mutation, source, before[index], after[index]);
+        sh39_library_replace(mutation, source, sh39_ci_table_value(before, index), sh39_ci_table_value(after, index));
         bool admitted = false; if index < 8 { admitted = sh39_release_approved_metadata(approved, d_buffer_text(mutation), attempt); }
         else { admitted = sh39_release_approved_metadata(approved, metadata, d_buffer_text(mutation)); }
         rejected = mutation.ok && !admitted && rejected; index = index + 1;

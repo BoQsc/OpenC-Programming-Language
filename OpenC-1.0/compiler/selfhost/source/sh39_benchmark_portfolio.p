@@ -183,11 +183,11 @@ unsafe bool sh39_benchmark_portfolio_ci_contracts() {
     text source = "{\"schema\":\"openc.sh39.cache_portfolio_request.v1\",\"root\":\".\",\"output\":\"artifacts/portfolio\"}";
     Sh39BenchmarkPortfolioOptions options = Sh39BenchmarkPortfolioOptions{root = "", output = ""};
     if !sh39_benchmark_portfolio_ci_request(source, options) || options.root == options.output { return false; }
-    text[9] patterns = {"\"output\":\"artifacts/portfolio\"", "\"root\":\".\"", "\"root\":\".\"", "\"root\":\".\"", "\"root\":\".\"", "\"output\":\"artifacts/portfolio\"", "openc.sh39.cache_portfolio_request.v1", ",\"output\":\"artifacts/portfolio\"", "\"output\":\"artifacts/portfolio\""};
-    text[9] replacements = {"\"output\":\"artifacts/portfolio\",\"extra\":0", "\"root\":\".\",\"root\":\".\"", "\"root\":null", "\"root\":\"\"", "\"root\":\"\\u0000\"", "\"output\":\".\"", "other", "", "\"output\":false"};
+    text patterns = "\"output\":\"artifacts/portfolio\"\0\"root\":\".\"\0\"root\":\".\"\0\"root\":\".\"\0\"root\":\".\"\0\"output\":\"artifacts/portfolio\"\0openc.sh39.cache_portfolio_request.v1\0,\"output\":\"artifacts/portfolio\"\0\"output\":\"artifacts/portfolio\"\0";
+    text replacements = "\"output\":\"artifacts/portfolio\",\"extra\":0\0\"root\":\".\",\"root\":\".\"\0\"root\":null\0\"root\":\"\"\0\"root\":\"\\u0000\"\0\"output\":\".\"\0other\0\0\"output\":false\0";
     usize index = 0;
     while index < 9 {
-        DBuffer changed = d_buffer_create(4096); sh39_library_replace(changed, source, patterns[index], replacements[index]);
+        DBuffer changed = d_buffer_create(4096); sh39_library_replace(changed, source, sh39_ci_table_value(patterns, index), sh39_ci_table_value(replacements, index));
         Sh39BenchmarkPortfolioOptions negative = Sh39BenchmarkPortfolioOptions{root = "", output = ""};
         bool rejected = changed.ok && !sh39_benchmark_portfolio_ci_request(d_buffer_text(changed), negative); d_buffer_destroy(changed);
         if !rejected { return false; } index = index + 1;

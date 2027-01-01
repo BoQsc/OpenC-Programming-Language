@@ -21,10 +21,10 @@ unsafe bool sh39_contract38_matrix_protocol() {
     if !report.ok || !sh39_qualification_complete_report(d_buffer_text(report), image, frozen) { return false; }
     Sh39CD context = cd_context("", "", ""); ptr byte owner = reinterpret(ptr byte, &context); scope cd_destroy(owner);
     ptr Sh39CDNode original = cd_parse(context, d_buffer_text(report));
-    text[11] fields = {"partial", "inventory_only", "same_binary_orchestration", "required_gate_count", "passed_gates", "unsupported_first_party_ports", "unverified_first_party_ports", "compiler_sha256", "controller_sha256", "source_freeze_sha256", "fast_lanes_joined_before_serial"};
-    text[11] values = {"true", "true", "false", "86", "86", "1", "1", "null", "null", "null", "false"}; index = 0;
+    text fields = "partial\0inventory_only\0same_binary_orchestration\0required_gate_count\0passed_gates\0unsupported_first_party_ports\0unverified_first_party_ports\0compiler_sha256\0controller_sha256\0source_freeze_sha256\0fast_lanes_joined_before_serial\0";
+    text values = "true\0true\0false\086\086\01\01\0null\0null\0null\0false\0"; index = 0;
     while index < 11 {
-        ptr Sh39CDNode changed = cd_copy(context, original); cd_set(context, changed, fields[index], cd_parse(context, values[index]));
+        ptr Sh39CDNode changed = cd_copy(context, original); cd_set(context, changed, sh39_ci_table_value(fields, index), cd_parse(context, sh39_ci_table_value(values, index)));
         report.length = 0; cd_emit(changed, report);
         if !context.ok || !report.ok || sh39_qualification_complete_report(d_buffer_text(report), image, frozen) { return false; } index = index + 1;
     }
@@ -62,11 +62,11 @@ unsafe void sh39_contract38_matrix(ref Sh39ReferenceGate gate, ref Sh39Reference
     sh39_contract38_case(gate, "test_data_gate_uses_exact_frozen_bootstrap_project", sh39_qualification_requires_project("sh38-data") &&
         sh39_contract38_source(gate, "compiler/selfhost/source/sh39_qualification.p", "name, options.source_project, family_report") &&
         sh39_contract38_source(gate, "compiler/selfhost/source/sh39_library_gates_run.p", "batches.runtime_project, directory"));
-    text[9] obligations = {"text-builders", "collections", "numeric-roundtrip", "json", "paths-files", "process-streams", "time-deadlines", "encoding-checksums", "limits-cleanup"};
+    text obligations = "text-builders\0collections\0numeric-roundtrip\0json\0paths-files\0process-streams\0time-deadlines\0encoding-checksums\0limits-cleanup\0";
     bool coverage = true; index = 0;
     while index < 9 {
         bool found = false; usize group_index = 0;
-        while group_index < count { usize entry = sh39_jat(contract, groups, group_index); found = found || sh39_contract38_has(contract, sh39_jfield(contract, entry, "coverage"), obligations[index]); group_index = group_index + 1; }
+        while group_index < count { usize entry = sh39_jat(contract, groups, group_index); found = found || sh39_contract38_has(contract, sh39_jfield(contract, entry, "coverage"), sh39_ci_table_value(obligations, index)); group_index = group_index + 1; }
         coverage = coverage && found; index = index + 1;
     }
     sh39_contract38_case(gate, "test_coverage_moves_to_owning_tracks_without_dropping_obligations", coverage);

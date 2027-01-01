@@ -56,11 +56,10 @@ unsafe void cd_retained_stream_tests(ref Sh39ReferenceGate gate) {
         prefix_index = prefix_index + 1;
     }
     cd_retained_case(gate, "test_unlocated_warning_shaped_user_stderr_is_never_consumed", preserved);
-    text[9] locations = {"byte=2 length=1", "source=1", "source=1 byte=2", "source=1 length=1", "source=1 byte=-2 length=1", "source=1 byte=2 length=1garbage",
-        "source=1 byte=2 length=1 line=0 column=3", "source=1 byte=2 length=1 line=1 column=0", "source=1 byte=18446744073709551615 length=1"};
+    text locations = "byte=2 length=1\0source=1\0source=1 byte=2\0source=1 length=1\0source=1 byte=-2 length=1\0source=1 byte=2 length=1garbage\0source=1 byte=2 length=1 line=0 column=3\0source=1 byte=2 length=1 line=1 column=0\0source=1 byte=18446744073709551615 length=1\0";
     preserved = true; usize index = 0;
     while index < 9 {
-        wire = cd_join(context, cd_join(context, "warning[OPENC-STMT-UNREACHABLE-001] ", locations[index]), "\n");
+        wire = cd_join(context, cd_join(context, "warning[OPENC-STMT-UNREACHABLE-001] ", sh39_ci_table_value(locations, index)), "\n");
         preserved = cd_program_stderr(context, wire) == wire && !cd_expected_warnings_only(context, wire, allowed) && preserved; index = index + 1;
     }
     cd_retained_case(gate, "test_partial_or_malformed_warning_locations_are_not_diagnostics", preserved);

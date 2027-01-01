@@ -125,9 +125,9 @@ unsafe bool sh39_contract38_driver_binding(text root, text output) {
     bool ready = base.ok && driver.ok && cli_release_ensure_directory(path.directory(base_path)) && cli_release_ensure_directory(path.directory(driver_path)) &&
         cli_release_ensure_directory(resolved) && sh39_library_write(base_path, base) && sh39_library_write(driver_path, driver);
     DBuffer profile = d_buffer_create(131072); bool valid = ready && sh39_network_profile_from(directory, resolved, "", profile);
-    text[12] fields = {"hardware_requirements", "host_profile_schema", "driver_source", "driver_sha256", "independent_of_openc", "transport", "minimum_simultaneous_connections", "minimum_completed_requests", "minimum_duration_seconds", "maximum_p99_latency_ms", "maximum_server_private_bytes", "required_scenarios"};
+    text fields = "hardware_requirements\0host_profile_schema\0driver_source\0driver_sha256\0independent_of_openc\0transport\0minimum_simultaneous_connections\0minimum_completed_requests\0minimum_duration_seconds\0maximum_p99_latency_ms\0maximum_server_private_bytes\0required_scenarios\0";
     usize index = 0;
-    while valid && index < 12 { valid = sh39_network_profile_value_equal(sh39_json_field(d_buffer_text(profile), fields[index]), sh39_json_field(d_buffer_text(base), fields[index])); index = index + 1; }
+    while valid && index < 12 { valid = sh39_network_profile_value_equal(sh39_json_field(d_buffer_text(profile), sh39_ci_table_value(fields, index)), sh39_json_field(d_buffer_text(base), sh39_ci_table_value(fields, index))); index = index + 1; }
     DBuffer before = d_buffer_create(64); text profile_path = sh39_library_join(resolved, "network-load-profile.json"); valid = valid && cli_workflow_sha256(profile_path, before);
     valid = valid && sh39_library_put_file(driver_path, "unit modified driver authority, never executed\n");
     DBuffer rejected = d_buffer_create(131072);

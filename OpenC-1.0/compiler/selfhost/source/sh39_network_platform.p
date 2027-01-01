@@ -28,8 +28,8 @@ unsafe usize sh39_network_proc(ref Sh39NetworkApi api, usize index, ptr byte arg
 unsafe bool sh39_network_api_open(ref Sh39NetworkApi api) {
     usize library; status loaded = sh28_platform_library_open("ws2_32.dll", out library); if !loaded.ok { return false; } api.library = library;
     api.procedures = memory.alloc(128); if api.procedures == null { return false; }
-    text[16] names = {"WSASocketW", "ioctlsocket", "connect", "bind", "listen", "getsockname", "accept", "send", "recv", "closesocket", "WSAPoll", "setsockopt", "getsockopt", "WSAGetLastError", "WSAStartup", "WSACleanup"};
-    usize index = 0; while index < 16 { usize address; status resolved = sh28_platform_symbol(library, names[index], out address); if !resolved.ok { return false; } memory.store_usize(api.procedures + index * 8, address); index = index + 1; }
+    text names = "WSASocketW\0ioctlsocket\0connect\0bind\0listen\0getsockname\0accept\0send\0recv\0closesocket\0WSAPoll\0setsockopt\0getsockopt\0WSAGetLastError\0WSAStartup\0WSACleanup\0";
+    usize index = 0; while index < 16 { usize address; status resolved = sh28_platform_symbol(library, sh39_ci_table_value(names, index), out address); if !resolved.ok { return false; } memory.store_usize(api.procedures + index * 8, address); index = index + 1; }
     ptr byte data = memory.alloc(512); if data == null { return false; } scope memory.free(data); usize[2] arguments = {514, sh28_address(data)};
     if sh39_network_proc(api, 14, reinterpret(ptr byte, &arguments), 2) != 0 { return false; } api.ready = true; return true;
 }

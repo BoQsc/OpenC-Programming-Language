@@ -222,24 +222,20 @@ unsafe bool sh39_release_hosted_tests(text compiler, text root, text output, ref
     text metadata = "{\"id\":100,\"workflow_run\":{\"id\":22,\"head_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"size_in_bytes\":4096,\"expired\":false,\"name\":\"fixture-22-1\",\"digest\":\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}";
     sh39_gate_case(gate, "five-distinct-artifacts-two-independent-production-module-attempts", qualification.ok && sh39_release_hosted_shape(spec));
     sh39_gate_case(gate, "workflow-attempt-and-artifact-positive-binding", sh39_release_hosted_metadata(proof, source, attempt, metadata));
-    text[14] shape_from = {"openc.sh27.release_qualification.v1", "\"compiler_source_commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", "\"compiler_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"",
-        "\"run_id\":22", "\"attempt\":1", "\"artifact_id\":100", "\"artifact_id\":101", "\"attempt\":2", "\"kind\":\"representative\"", "\"proofs\":[",
-        "\"artifact_id\":102", "\"attempt\":3", "\"run_id\":22", "\"artifact_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\""};
-    text[14] shape_to = {"wrong", "\"compiler_source_commit\":\"short\"", "\"compiler_sha256\":\"short\"", "\"run_id\":0", "\"attempt\":0", "\"artifact_id\":0", "\"artifact_id\":100", "\"attempt\":1", "\"kind\":\"modules\"", "\"proofs\":[],\"unused\":[", "\"artifact_id\":102.0", "\"attempt\":\"3\"", "\"run_id\":-22", "\"artifact_sha256\":\"short\""};
+    text shape_from = "openc.sh27.release_qualification.v1\0\"compiler_source_commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\0\"compiler_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\0\"run_id\":22\0\"attempt\":1\0\"artifact_id\":100\0\"artifact_id\":101\0\"attempt\":2\0\"kind\":\"representative\"\0\"proofs\":[\0\"artifact_id\":102\0\"attempt\":3\0\"run_id\":22\0\"artifact_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\0";
+    text shape_to = "wrong\0\"compiler_source_commit\":\"short\"\0\"compiler_sha256\":\"short\"\0\"run_id\":0\0\"attempt\":0\0\"artifact_id\":0\0\"artifact_id\":100\0\"attempt\":1\0\"kind\":\"modules\"\0\"proofs\":[],\"unused\":[\0\"artifact_id\":102.0\0\"attempt\":\"3\"\0\"run_id\":-22\0\"artifact_sha256\":\"short\"\0";
     usize index = 0;
     while index < 14 {
-        DBuffer changed = d_buffer_create(32768); sh39_library_replace(changed, spec, shape_from[index], shape_to[index]);
-        sh39_gate_case(gate, text.concat("qualification-shape-reject-", shape_to[index]), changed.ok && d_buffer_text(changed) != spec && !sh39_release_hosted_shape(d_buffer_text(changed)));
+        DBuffer changed = d_buffer_create(32768); sh39_library_replace(changed, spec, sh39_ci_table_value(shape_from, index), sh39_ci_table_value(shape_to, index));
+        sh39_gate_case(gate, text.concat("qualification-shape-reject-", sh39_ci_table_value(shape_to, index)), changed.ok && d_buffer_text(changed) != spec && !sh39_release_hosted_shape(d_buffer_text(changed)));
         d_buffer_destroy(changed); index = index + 1;
     }
-    text[15] metadata_from = {"\"id\":100", "\"id\":22", "\"size_in_bytes\":4096", "\"size_in_bytes\":4096", "\"expired\":false", "\"expired\":false", "fixture-22-1", "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "\"id\":100", "\"id\":100", "\"size_in_bytes\":4096", "\"expired\":false", "fixture-22-1", "\"workflow_run\":"};
-    text[15] metadata_to = {"\"id\":101", "\"id\":23", "\"size_in_bytes\":0", "\"size_in_bytes\":536870913", "\"expired\":true", "\"expired\":null", "fixture-22-2", "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-        "cccccccccccccccccccccccccccccccccccccccc", "\"id\":100.0", "\"id\":\"100\"", "\"size_in_bytes\":-1", "\"expired\":\"false\"", "fixture-122-1", "\"unbound_workflow\":"};
+    text metadata_from = "\"id\":100\0\"id\":22\0\"size_in_bytes\":4096\0\"size_in_bytes\":4096\0\"expired\":false\0\"expired\":false\0fixture-22-1\0sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\0\"id\":100\0\"id\":100\0\"size_in_bytes\":4096\0\"expired\":false\0fixture-22-1\0\"workflow_run\":\0";
+    text metadata_to = "\"id\":101\0\"id\":23\0\"size_in_bytes\":0\0\"size_in_bytes\":536870913\0\"expired\":true\0\"expired\":null\0fixture-22-2\0sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\0cccccccccccccccccccccccccccccccccccccccc\0\"id\":100.0\0\"id\":\"100\"\0\"size_in_bytes\":-1\0\"expired\":\"false\"\0fixture-122-1\0\"unbound_workflow\":\0";
     index = 0;
     while index < 15 {
-        DBuffer changed = d_buffer_create(32768); sh39_library_replace(changed, metadata, metadata_from[index], metadata_to[index]);
-        sh39_gate_case(gate, text.concat("artifact-metadata-reject-", metadata_to[index]), changed.ok && d_buffer_text(changed) != metadata && !sh39_release_hosted_metadata(proof, source, attempt, d_buffer_text(changed)));
+        DBuffer changed = d_buffer_create(32768); sh39_library_replace(changed, metadata, sh39_ci_table_value(metadata_from, index), sh39_ci_table_value(metadata_to, index));
+        sh39_gate_case(gate, text.concat("artifact-metadata-reject-", sh39_ci_table_value(metadata_to, index)), changed.ok && d_buffer_text(changed) != metadata && !sh39_release_hosted_metadata(proof, source, attempt, d_buffer_text(changed)));
         d_buffer_destroy(changed); index = index + 1;
     }
     text[6] attempt_from = {"\"id\":22", "\"run_attempt\":1", "completed", "success", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "\"run_attempt\":1"};
@@ -250,11 +246,11 @@ unsafe bool sh39_release_hosted_tests(text compiler, text root, text output, ref
         sh39_gate_case(gate, text.concat("workflow-attempt-reject-", attempt_to[index]), changed.ok && d_buffer_text(changed) != attempt && !sh39_release_hosted_metadata(proof, source, d_buffer_text(changed), metadata));
         d_buffer_destroy(changed); index = index + 1;
     }
-    text[8] extensions = {"raw.JsOn", "raw.LoG", "raw.TxT", "raw.json.exe", "json", "x.json", "x.log", "x.txt"};
+    text extensions = "raw.JsOn\0raw.LoG\0raw.TxT\0raw.json.exe\0json\0x.json\0x.log\0x.txt\0";
     index = 0;
     while index < 8 {
         bool expected = index != 3 && index != 4;
-        sh39_gate_case(gate, text.concat("retained-extension-", extensions[index]), sh39_release_hosted_extension(extensions[index]) == expected); index = index + 1;
+        sh39_gate_case(gate, text.concat("retained-extension-", sh39_ci_table_value(extensions, index)), sh39_release_hosted_extension(sh39_ci_table_value(extensions, index)) == expected); index = index + 1;
     }
     sh39_release_hosted_test_archive(gate.output, gate); sh39_release_hosted_lane_cases(root, gate); sh39_release_hosted_cache_cases(gate); sh39_release_upload_cases(gate); d_buffer_destroy(qualification);
     bool passed = sh39_gate_finish(gate, 75, report); sh39_gate_destroy(gate); return passed;

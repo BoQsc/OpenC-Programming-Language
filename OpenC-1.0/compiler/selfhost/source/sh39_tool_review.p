@@ -2,7 +2,7 @@ import system.memory;
 import system.text;
 
 text sh39_tool_review_path() { return "docs/sh39/maintained-tool-review.json"; }
-text sh39_tool_review_sha256() { return "17ee859054271b39c654e80828d9fcb01bbbd92d4188f09b273060fb369ed01e"; }
+text sh39_tool_review_sha256() { return "5370c165e99bc6e125ddb6b0afc6ad4e894fcd04432d4c79b378af1371f2726e"; }
 
 unsafe bool sh39_tool_review_bytes(text source) {
     DBuffer digest = d_buffer_create(65);

@@ -3,8 +3,7 @@ import system.memory;
 import system.text;
 
 text sh39_slsp_case_name(usize index) {
-    text[23] names = {"semantic_capabilities", "completion_capability", "safe_rename_capability", "multi_document_synchronization", "document_symbols", "typed_symbol_details", "function_symbols", "typed_hover", "cross_document_definition", "project_references", "reference_order", "deterministic_completion", "project_root_boundary", "prepare_rename", "project_safe_rename", "rename_edit_order", "unsafe_rename_rejected", "rename_collision_rejected", "synchronized_close_removes_symbols", "semantic_session_shutdown", "open_order_independent_transcript", "semantic_transcript_schema", "standalone_native_provenance"};
-    if index < 23 { return names[index]; } return "";
+    return sh39_ci_table_name("semantic_capabilities\ncompletion_capability\nsafe_rename_capability\nmulti_document_synchronization\ndocument_symbols\ntyped_symbol_details\nfunction_symbols\ntyped_hover\ncross_document_definition\nproject_references\nreference_order\ndeterministic_completion\nproject_root_boundary\nprepare_rename\nproject_safe_rename\nrename_edit_order\nunsafe_rename_rejected\nrename_collision_rejected\nsynchronized_close_removes_symbols\nsemantic_session_shutdown\nopen_order_independent_transcript\nsemantic_transcript_schema\nstandalone_native_provenance\n", index);
 }
 
 unsafe bool sh39_slsp_position(text position, usize line, usize character) {

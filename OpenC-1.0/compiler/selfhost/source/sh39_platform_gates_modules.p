@@ -24,13 +24,13 @@ unsafe usize sh39_platform_project_count(text document) {
 }
 
 unsafe void sh39_platform_modules(text compiler, text root, text output, ref Sh39PlatformChecks checks, ref DBuffer observations, ref DBuffer bindings) {
-    text[12] modules = {"foundation", "file", "memory", "process", "thread", "console", "window", "graphics", "resources", "network", "registry", "shell"};
+    text modules = "foundation\0file\0memory\0process\0thread\0console\0window\0graphics\0resources\0network\0registry\0shell\0";
     DBuffer registration = sh39_library_read(sh39_library_join(root, "standard_library/openc.project.json"), 131072); text registered_modules = sh39_library_raw(d_buffer_text(registration), "modules");
     bool registered = registration.ok; bool authored = true; bool separated = true; bool statuses = true; bool utf = false; bool unsafe_view = false; bool options = true;
     DBuffer combined = d_buffer_create(524288); ptr byte combined_owner = reinterpret(ptr byte, &combined); scope d_buffer_destroy_owner(combined_owner);
     bool inputs = sh39_platform_bind(root, "standard_library/openc.project.json", bindings); usize index = 0;
     while index < 12 {
-        text name = modules[index]; text relative = text.concat(text.concat(text.concat("standard_library/windows.", name), "/source/"), text.concat(name, ".p"));
+        text name = sh39_ci_table_value(modules, index); text relative = text.concat(text.concat(text.concat("standard_library/windows.", name), "/source/"), text.concat(name, ".p"));
         inputs = sh39_platform_bind(root, relative, bindings) && inputs; DBuffer source = sh39_library_read(sh39_library_join(root, relative), 131072); text value = d_buffer_text(source);
         registered = sh39_library_raw(registered_modules, text.concat("windows.", name)) != "" && registered; authored = source.ok && authored; d_put_raw(combined, source.data, source.length); d_put_byte(combined, 10);
         if index < 5 || index == 6 || index == 7 { separated = native_contains(value, text.concat(text.concat("import windows.raw.", name), ";")) && separated; }

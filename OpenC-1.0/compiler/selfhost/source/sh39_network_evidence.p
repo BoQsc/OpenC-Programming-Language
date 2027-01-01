@@ -41,11 +41,11 @@ unsafe bool sh39_network_metrics_valid(text load, text profile) {
     text actor = sh39_json_field(load, "native_driver");
     if sh39_json_field(actor, "implementation_language") != "\"OpenC\"" || sh39_json_field(actor, "foreign_driver_invoked") != "false" ||
         sh39_json_field(actor, "status") != "\"PASS\"" { return false; }
-    text[9] fields = {"simultaneous_connections", "completed_requests", "minimum_requests_per_connection", "duration_ms", "median_ms", "p95_ms", "p99_latency_ms", "max_ms", "latency_samples"};
+    text fields = "simultaneous_connections\0completed_requests\0minimum_requests_per_connection\0duration_ms\0median_ms\0p95_ms\0p99_latency_ms\0max_ms\0latency_samples\0";
     usize index = 0;
     while index < 9 {
-        text value = sh39_json_field(load, fields[index]);
-        if value == "" || value != sh39_json_field(actor, fields[index]) { return false; }
+        text value = sh39_json_field(load, sh39_ci_table_value(fields, index));
+        if value == "" || value != sh39_json_field(actor, sh39_ci_table_value(fields, index)) { return false; }
         index = index + 1;
     }
     usize connections = sh39_json_integer(load, "simultaneous_connections"); usize requests = sh39_json_integer(load, "completed_requests");

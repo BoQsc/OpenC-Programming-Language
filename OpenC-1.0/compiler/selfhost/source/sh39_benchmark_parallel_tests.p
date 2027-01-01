@@ -34,11 +34,11 @@ unsafe bool sh39_parallel_tests(text compiler, text root, text output, ref DBuff
     Sh39ReferenceGate gate = sh39_gate_create(compiler, root, output, "sh39-native-parallel-contracts", false);
     sh39_gate_assert(gate, "native-parallel-and-shared-statistics-bound", sh39_gate_bind(gate, "compiler/selfhost/source/sh39_benchmark_parallel.p") && sh39_gate_bind(gate, "compiler/selfhost/source/sh39_benchmark_parallel_tests.p") && sh39_gate_bind(gate, "compiler/selfhost/source/sh39_benchmark_revision_model.p"));
     text request = sh39_parallel_test_request(); sh39_gate_case(gate, "parallel-eight-field-native-request", sh39_parallel_shape(request));
-    text[15] before = {"\"pairs\":3", "\"pairs\":3", "\"pairs\":3", "\"pairs\":3", "\"source_chunks\":2", "\"source_chunks\":2", "\"source_chunks\":2", "\"source_chunks\":2", "\"require_gain\":false", "\"require_gain\":false", "control_flow", "\"root\":\".\"", "\"output\":", "\"pairs\":3", "\"pairs\":3"};
-    text[15] after = {"\"pairs\":2", "\"pairs\":32", "\"pairs\":3.5", "\"pairs\":\"3\"", "\"source_chunks\":1", "\"source_chunks\":8", "\"source_chunks\":\"2\"", "\"source_chunks\":null", "\"require_gain\":\"false\"", "\"require_gain\":null", "unknown_workload", "\"root\":true", "\"unexpected\":", "\"pairs\":3,\"pairs\":3", "\"pairs\":3,\"unknown\":0"};
+    text before = "\"pairs\":3\0\"pairs\":3\0\"pairs\":3\0\"pairs\":3\0\"source_chunks\":2\0\"source_chunks\":2\0\"source_chunks\":2\0\"source_chunks\":2\0\"require_gain\":false\0\"require_gain\":false\0control_flow\0\"root\":\".\"\0\"output\":\0\"pairs\":3\0\"pairs\":3\0";
+    text after = "\"pairs\":2\0\"pairs\":32\0\"pairs\":3.5\0\"pairs\":\"3\"\0\"source_chunks\":1\0\"source_chunks\":8\0\"source_chunks\":\"2\"\0\"source_chunks\":null\0\"require_gain\":\"false\"\0\"require_gain\":null\0unknown_workload\0\"root\":true\0\"unexpected\":\0\"pairs\":3,\"pairs\":3\0\"pairs\":3,\"unknown\":0\0";
     usize index = 0;
     while index < 15 {
-        DBuffer changed = d_buffer_create(4096); sh39_library_replace(changed, request, before[index], after[index]); DBuffer name = d_buffer_create(64); d_put(name, "parallel-request-rejection-"); d_put_usize(name, index);
+        DBuffer changed = d_buffer_create(4096); sh39_library_replace(changed, request, sh39_ci_table_value(before, index), sh39_ci_table_value(after, index)); DBuffer name = d_buffer_create(64); d_put(name, "parallel-request-rejection-"); d_put_usize(name, index);
         sh39_gate_case(gate, d_buffer_text(name), changed.ok && d_buffer_text(changed) != request && !sh39_parallel_shape(d_buffer_text(changed))); d_buffer_destroy(name); d_buffer_destroy(changed); index = index + 1;
     }
     ptr byte metrics = memory.alloc(1984); bool allocated = metrics != null; if allocated { usize offset = 0; while offset < 1984 { write_usize(metrics, offset, 0); offset = offset + 8; } }

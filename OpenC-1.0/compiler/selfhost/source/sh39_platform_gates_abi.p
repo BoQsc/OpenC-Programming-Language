@@ -2,13 +2,13 @@ import system.memory;
 import system.text;
 
 text sh39_platform_abi_name(usize index) {
-    text[12] names = {"integer_six", "float_four", "aggregate_pair", "indirect_aggregate", "hidden_aggregate_return", "callback_call", "stack_alignment", "nonvolatile_inner", "nonvolatile_outer", "variadic_float_duplicate", "nonvolatile_vector_inner", "nonvolatile_vector_outer"};
-    if index >= 12 { return ""; } return names[index];
+    text names = "integer_six\0float_four\0aggregate_pair\0indirect_aggregate\0hidden_aggregate_return\0callback_call\0stack_alignment\0nonvolatile_inner\0nonvolatile_outer\0variadic_float_duplicate\0nonvolatile_vector_inner\0nonvolatile_vector_outer\0";
+    if index >= 12 { return ""; } return sh39_ci_table_value(names, index);
 }
 
 text sh39_platform_abi_hex(usize index) {
-    text[12] code = {"4889c84801d04c01c04c01c848034424284803442430c3", "f20f58c1f20f58c2f20f58c3c3", "4889c84831d0c3", "488b01c3", "4889114889c8c3", "4883ec284889c84889d1ffd04883c428c3", "4889e04883e00fc3", "534889cb4889d84883c0015bc3", "534883ec204889c848bb88776655443322114889d1ffd04889d84883c4205bc3", "66480f7ec84839d00f94c00fb6c0c3", "4883ec28f30f7f74241066480f6ef166480f7ef0f30f6f7424104883c428c3", "4883ec28f30f7f7424104889c84889d148ba78695a4b3c2d1e0f66480f6ef2ffd066480f7ef0f30f6f7424104883c428c3"};
-    if index >= 12 { return ""; } return code[index];
+    text code = "4889c84801d04c01c04c01c848034424284803442430c3\0f20f58c1f20f58c2f20f58c3c3\04889c84831d0c3\0488b01c3\04889114889c8c3\04883ec284889c84889d1ffd04883c428c3\04889e04883e00fc3\0534889cb4889d84883c0015bc3\0534883ec204889c848bb88776655443322114889d1ffd04889d84883c4205bc3\066480f7ec84839d00f94c00fb6c0c3\04883ec28f30f7f74241066480f6ef166480f7ef0f30f6f7424104883c428c3\04883ec28f30f7f7424104889c84889d148ba78695a4b3c2d1e0f66480f6ef2ffd066480f7ef0f30f6f7424104883c428c3\0";
+    if index >= 12 { return ""; } return sh39_ci_table_value(code, index);
 }
 
 unsafe usize sh39_platform_abi_export(usize library, text name) { usize address; status found = sh28_platform_symbol(library, name, out address); if !found.ok { return 0; } return address; }

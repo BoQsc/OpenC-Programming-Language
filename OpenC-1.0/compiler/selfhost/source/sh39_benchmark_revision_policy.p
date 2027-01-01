@@ -92,11 +92,11 @@ unsafe bool sh39_benchmark_revision_request_contracts() {
     text source = "{\"schema\":\"openc.sh39.paired_revision_request.v1\",\"root\":\".\",\"seed\":\"seed.exe\",\"baseline_ref\":\"HEAD~1\",\"pairs\":\"11\",\"workload\":\"large_functions\",\"output\":\"build-output/pairs.json\",\"allow_binary_difference\":true,\"require_gain\":true}";
     Sh39BenchmarkRevisionOptions positive = Sh39BenchmarkRevisionOptions{root = "", seed = "", baseline = "", output = "", workload = "", pairs = 11, allow_difference = false, require_gain = false, started = 0};
     if !sh39_benchmark_revision_request(source, positive) || positive.pairs != 11 || !positive.allow_difference || !positive.require_gain || positive.baseline != "HEAD~1" { return false; }
-    text[12] patterns = {"\"pairs\":\"11\"", "\"pairs\":\"11\"", "\"pairs\":\"11\"", "\"pairs\":\"11\"", "\"require_gain\":true", "\"require_gain\":true", "\"require_gain\":true", "\"allow_binary_difference\":true", "\"large_functions\"", "\"HEAD~1\"", "\"require_gain\":true", "\"root\":\".\""};
-    text[12] replacements = {"\"pairs\":11", "\"pairs\":\"2\"", "\"pairs\":\"32\"", "\"pairs\":\"999999999999999999999\"", "\"require_gain\":false", "\"require_gain\":\"true\"", "\"require_gain\":null", "\"allow_binary_difference\":false", "\"other\"", "\"\"", "\"require_gain\":true,\"unknown\":0", "\"root\":\".\",\"root\":\".\""};
+    text patterns = "\"pairs\":\"11\"\0\"pairs\":\"11\"\0\"pairs\":\"11\"\0\"pairs\":\"11\"\0\"require_gain\":true\0\"require_gain\":true\0\"require_gain\":true\0\"allow_binary_difference\":true\0\"large_functions\"\0\"HEAD~1\"\0\"require_gain\":true\0\"root\":\".\"\0";
+    text replacements = "\"pairs\":11\0\"pairs\":\"2\"\0\"pairs\":\"32\"\0\"pairs\":\"999999999999999999999\"\0\"require_gain\":false\0\"require_gain\":\"true\"\0\"require_gain\":null\0\"allow_binary_difference\":false\0\"other\"\0\"\"\0\"require_gain\":true,\"unknown\":0\0\"root\":\".\",\"root\":\".\"\0";
     usize index = 0;
     while index < 12 {
-        DBuffer changed = d_buffer_create(4096); sh39_library_replace(changed, source, patterns[index], replacements[index]);
+        DBuffer changed = d_buffer_create(4096); sh39_library_replace(changed, source, sh39_ci_table_value(patterns, index), sh39_ci_table_value(replacements, index));
         Sh39BenchmarkRevisionOptions negative = Sh39BenchmarkRevisionOptions{root = "", seed = "", baseline = "", output = "", workload = "", pairs = 11, allow_difference = false, require_gain = false, started = 0};
         bool rejected = changed.ok && !sh39_benchmark_revision_request(d_buffer_text(changed), negative); d_buffer_destroy(changed);
         if !rejected { return false; } index = index + 1;

@@ -18,9 +18,9 @@ unsafe bool sh39_production_contracts() {
     changed.length = 0; sh39_library_replace(changed, golden, "long long", "long"); passed = passed && changed.ok && d_buffer_text(d_source) == d_buffer_text(changed);
     text request = "{\"schema\":\"openc.sh39.production_corpus_request.v1\",\"root\":\".\",\"output\":\"fresh\",\"compiler\":\"openc.exe\",\"comparators\":{\"msvc\":null,\"clang\":null,\"ldc\":null,\"dmd\":null},\"runs\":20,\"source_chunks\":\"auto\"}";
     passed = passed && sh39_production_shape(request);
-    text[9] invalid_before = {"\"runs\":20", "\"runs\":20", "\"runs\":20", "\"source_chunks\":\"auto\"", "\"root\":\".\"", "\"dmd\":null", "\"compiler\":\"openc.exe\"", "\"output\":\"fresh\"", "\"schema\":\"openc.sh39.production_corpus_request.v1\""};
-    text[9] invalid_after = {"\"runs\":2", "\"runs\":32", "\"runs\":\"20\"", "\"source_chunks\":3", "\"root\":\"\"", "\"dmd\":12", "\"compiler\":null", "\"output\":\"fresh\",\"output\":\"other\"", "\"schema\":\"unknown\""}; index = 0;
-    while index < 9 { changed.length = 0; sh39_library_replace(changed, request, invalid_before[index], invalid_after[index]); passed = passed && changed.ok && !sh39_production_shape(d_buffer_text(changed)); index = index + 1; }
+    text invalid_before = "\"runs\":20\0\"runs\":20\0\"runs\":20\0\"source_chunks\":\"auto\"\0\"root\":\".\"\0\"dmd\":null\0\"compiler\":\"openc.exe\"\0\"output\":\"fresh\"\0\"schema\":\"openc.sh39.production_corpus_request.v1\"\0";
+    text invalid_after = "\"runs\":2\0\"runs\":32\0\"runs\":\"20\"\0\"source_chunks\":3\0\"root\":\"\"\0\"dmd\":12\0\"compiler\":null\0\"output\":\"fresh\",\"output\":\"other\"\0\"schema\":\"unknown\"\0"; index = 0;
+    while index < 9 { changed.length = 0; sh39_library_replace(changed, request, sh39_ci_table_value(invalid_before, index), sh39_ci_table_value(invalid_after, index)); passed = passed && changed.ok && !sh39_production_shape(d_buffer_text(changed)); index = index + 1; }
     d_buffer_destroy(changed); d_buffer_destroy(openc); d_buffer_destroy(c_source); d_buffer_destroy(d_source); return passed;
 }
 

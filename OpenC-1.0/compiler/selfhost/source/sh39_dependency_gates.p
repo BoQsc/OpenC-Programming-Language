@@ -59,11 +59,11 @@ unsafe bool sh39_dependency_sdk(text root, text directory, ref DBuffer bindings)
     text modules = sh39_library_raw(d_buffer_text(original), "modules");
     DBuffer project = d_buffer_create(32768);
     d_put(project, "{\"edition\":\"OpenC 1.0\",\"profile\":\"standard\",\"target\":\"windows-x86_64\",\"modules\":{\"app\":[\"main.p\"]");
-    text[9] names = {"file", "io", "memory", "path", "process", "text", "task", "host", "archive"};
+    text names = "file\0io\0memory\0path\0process\0text\0task\0host\0archive\0";
     bool okay = original.ok && sh39_library_hash_input(sh39_library_join(root, "standard_library/openc.project.json"), 131072, bindings);
     usize index = 0;
     while index < 9 {
-        text module = text.concat("system.", names[index]); text list = sh39_library_raw(modules, module);
+        text module = text.concat("system.", sh39_ci_table_value(names, index)); text list = sh39_library_raw(modules, module);
         d_put_byte(project, 44); sh39_library_json(project, module); d_put(project, ":[");
         JsonState state = JsonState{cursor = 0, failed = false}; usize count = 0;
         while !state.failed {

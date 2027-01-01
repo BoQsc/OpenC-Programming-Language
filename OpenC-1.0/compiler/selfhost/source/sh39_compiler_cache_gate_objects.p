@@ -50,7 +50,7 @@ unsafe bool sh39_cc_frontend_corruptions(ref Sh39ContentGate gate, text project,
     bool readable = true; usize type_offset = cli_zip_read_u32(original.data, original.length, 24, readable); usize symbol_offset = cli_zip_read_u32(original.data, original.length, 28, readable); usize detail_offset = cli_zip_read_u32(original.data, original.length, 32, readable);
     usize[7] offsets = {0,4,24,symbol_offset,symbol_offset + 16,detail_offset + 16,type_offset + 728};
     usize[7] values = {0,4294967295,0,4294967295,4294967295,4294967295,18};
-    text[9] names = {"frontend-checksum", "frontend-version", "frontend-extent", "frontend-symbol-kind", "frontend-symbol-span", "frontend-symbol-owner", "frontend-type-cycle", "frontend-oversize", "frontend-missing"};
+    text names = "frontend-checksum\0frontend-version\0frontend-extent\0frontend-symbol-kind\0frontend-symbol-span\0frontend-symbol-owner\0frontend-type-cycle\0frontend-oversize\0frontend-missing\0";
     valid = valid && readable; usize index = 0;
     while valid && index < 9 {
         bool written = false;
@@ -60,7 +60,7 @@ unsafe bool sh39_cc_frontend_corruptions(ref Sh39ContentGate gate, text project,
             if written { status saved = file.write_bytes(path, changed.data, changed.length); written = saved.ok; } d_buffer_destroy(changed);
         } else if index == 7 { written = sh39_cc_sized_file(path, 8388609); }
         else { written = sh39_cc_delete(path, false); }
-        Sh39CacheBuild result = sh39_cc_build_result(); bool built = written && sh39_cc_artifact(gate, gate.compiler, project, names[index], true, 32, prefix, result);
+        Sh39CacheBuild result = sh39_cc_build_result(); bool built = written && sh39_cc_artifact(gate, gate.compiler, project, sh39_ci_table_value(names, index), true, 32, prefix, result);
         bool misses = built && sh39_cc_counter(result, "frontend_cache", "predeclare_hits", "0");
         if index < 7 { misses = misses && sh39_cc_counter(result, "frontend_cache", "resolution_hits", "0"); }
         misses = misses && sh39_cc_counter(result, "object_cache", "hits", "32") && d_buffer_text(result.hash) == expected_hash;

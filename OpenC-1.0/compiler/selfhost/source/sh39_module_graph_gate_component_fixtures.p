@@ -2,8 +2,8 @@ import system.file;
 import system.text;
 
 unsafe text sh39_mgc_name(usize ordinal) {
-    text[18] names = {"transitive-real-records", "private-export-rejected", "missing-import", "imported-source-read-error", "imported-syntax-error", "cycle-three-modules", "explicit-content-override", "empty-project-absolute-source", "embedded-memory-module", "ambiguous-import-qualifier", "cross-source-import-qualifier", "imported-source-parser-budget", "ambiguous-entry-identity", "required-manifest-missing", "aggregate-ast-budget", "buffered-imported-flow-diagnostic", "root-validation-deferred-to-caller", "all-source-gate-still-checks-root"};
-    if ordinal >= 18 { return ""; } return names[ordinal];
+    text names = "transitive-real-records\0private-export-rejected\0missing-import\0imported-source-read-error\0imported-syntax-error\0cycle-three-modules\0explicit-content-override\0empty-project-absolute-source\0embedded-memory-module\0ambiguous-import-qualifier\0cross-source-import-qualifier\0imported-source-parser-budget\0ambiguous-entry-identity\0required-manifest-missing\0aggregate-ast-budget\0buffered-imported-flow-diagnostic\0root-validation-deferred-to-caller\0all-source-gate-still-checks-root\0";
+    if ordinal >= 18 { return ""; } return sh39_ci_table_value(names, ordinal);
 }
 
 unsafe text sh39_mgc_expected_rule(usize ordinal) {

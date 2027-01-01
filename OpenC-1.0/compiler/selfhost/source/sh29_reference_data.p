@@ -105,6 +105,9 @@ void sh29_print_reference_help() {
     io.println("  openc tool bootstrap --root=ROOT --output=FRESH-DIRECTORY (--freeze-source | --source-freeze=FILE [--seed=EXE --seed-sha256=SHA256])");
     io.println("  openc tool bootstrap|qualify|workflow [--root=ROOT] [--output=DIRECTORY]");
     io.println("  openc tool ci REQUEST-FILE");
+    io.println("  openc tool ci-build-check REQUEST.json (guarded build receipt and 12 MiB image check; not qualification)");
+    io.println("  openc tool ci-release REQUEST.json (inspect full qualification or publish the unchanged qualified image)");
+    io.println("  openc tool ci-release-check REQUEST.json (offline release/tag/build-receipt contracts)");
     io.println("  openc tool demos ROOT FRESH_OUTPUT [--check-only]");
     io.println("  openc tool demos ROOT FRESH_OUTPUT [--check-only] (all six maintained demos, exact native CLI output)");
     io.println("  openc tool flow-baseline REQUEST.json");

@@ -62,13 +62,13 @@ unsafe bool sh39_library_protocol_contract(text root, text group) {
     text digest = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"; text project = "unit-frozen-project.json";
     DBuffer report = d_buffer_create(2097152); ptr byte report_owner = reinterpret(ptr byte, &report); scope d_buffer_destroy_owner(report_owner);
     if !spec.ok || !sh39_library_protocol_fixture(d_buffer_text(spec), group, project, false, report) || !sh39_library_report_shape(d_buffer_text(report), d_buffer_text(spec), group, digest, project) { io.error("Library protocol positive fixture failed: "); io.error(group); io.error("\n"); return false; }
-    text[10] names = {"partial", "coverage", "status", "compiler_sha256", "execution", "libraries", "observations", "passed", "source_and_compiler_unchanged", "cases"};
-    text[10] values = {"true", "[]", "\"FAIL\"", "null", "\"native\"", "\"disk-diagnostic\"", "0", "0", "false", "[]"};
+    text names = "partial\0coverage\0status\0compiler_sha256\0execution\0libraries\0observations\0passed\0source_and_compiler_unchanged\0cases\0";
+    text values = "true\0[]\0\"FAIL\"\0null\0\"native\"\0\"disk-diagnostic\"\00\00\0false\0[]\0";
     usize mutation = 0;
     while mutation < 23 {
         Sh39CD context = cd_context("", "", ""); ptr byte owner = reinterpret(ptr byte, &context); scope cd_destroy(owner);
         ptr Sh39CDNode changed = cd_parse(context, d_buffer_text(report));
-        if mutation < 10 { cd_set(context, changed, names[mutation], cd_parse(context, values[mutation])); }
+        if mutation < 10 { cd_set(context, changed, sh39_ci_table_value(names, mutation), cd_parse(context, sh39_ci_table_value(values, mutation))); }
         else {
             ptr Sh39CDNode rows = cd_get(changed, "cases"); ptr Sh39CDNode first = cd_at(rows, 0);
             if mutation == 10 { (*rows).child = (*(*rows).child).next; }

@@ -24,13 +24,9 @@ text sh39_release_workflow_mode(text action, bool authorized, bool publish_on_pu
 }
 
 unsafe bool sh39_release_workflow_output(text mode) {
-    text filename = sh39_benchmark_revision_environment("GITHUB_OUTPUT");
-    if filename == "" { return true; } scope sh28_platform_release_text(filename);
-    DBuffer previous = sh39_library_read(filename, 65536); DBuffer output = d_buffer_create(65600);
-    bool valid = previous.ok; if valid { d_put(output, d_buffer_text(previous)); if output.length != 0 && byte_at_or_zero(d_buffer_text(output), output.length - 1) != 10 { d_put_byte(output, 10); } }
+    DBuffer output = d_buffer_create(text.byte_length(mode) + 7);
     d_put(output, "mode="); d_put(output, mode); d_put_byte(output, 10);
-    status written = status{code = 1}; if valid && output.ok { written = file.write_text(filename, d_buffer_text(output)); }
-    d_buffer_destroy(previous); d_buffer_destroy(output); return valid && written.ok;
+    bool valid = output.ok && sh39_ci_export(d_buffer_text(output)); d_buffer_destroy(output); return valid;
 }
 
 unsafe bool sh39_release_workflow_run(text source) {

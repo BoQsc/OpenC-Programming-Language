@@ -1,4 +1,4 @@
-openc.sh28.release_source_additions.v1	1	3409
+openc.sh28.release_source_additions.v1	1	3415
 CONTRIBUTING.md
 GOVERNANCE.md
 LICENSE
@@ -634,8 +634,13 @@ compiler/selfhost/source/sh39_chunks.p
 compiler/selfhost/source/sh39_chunks_accounting.p
 compiler/selfhost/source/sh39_chunks_tests.p
 compiler/selfhost/source/sh39_ci.p
+compiler/selfhost/source/sh39_ci_build_check.p
 compiler/selfhost/source/sh39_ci_freeze_tests.p
 compiler/selfhost/source/sh39_ci_gate_requests.p
+compiler/selfhost/source/sh39_ci_release.p
+compiler/selfhost/source/sh39_ci_release_inspect.p
+compiler/selfhost/source/sh39_ci_release_publish.p
+compiler/selfhost/source/sh39_ci_release_tests.p
 compiler/selfhost/source/sh39_codec.p
 compiler/selfhost/source/sh39_compiler_cache_gate.p
 compiler/selfhost/source/sh39_compiler_cache_gate_bounded.p
@@ -1360,6 +1365,7 @@ docs/sh39/assessment-policy.md
 docs/sh39/asset-gates.md
 docs/sh39/benchmark-portfolio.md
 docs/sh39/benchmark-revision.md
+docs/sh39/ci-lanes.md
 docs/sh39/compiler-cache.md
 docs/sh39/compiler-memory.md
 docs/sh39/content-gates.md

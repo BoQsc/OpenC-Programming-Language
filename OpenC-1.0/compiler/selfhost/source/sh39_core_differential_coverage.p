@@ -2,12 +2,10 @@ import system.text;
 
 unsafe ptr Sh39CDNode cd_coverage_row(ref Sh39CD context, ptr Sh39CDNode source) {
     ptr Sh39CDNode result = cd_obj(context);
-    text[22] fields = {"id", "origin", "kind", "expected", "status", "rules", "completes", "entry_depth", "frontend_only", "behavior_parity",
-        "diagnostic_rule", "diagnostic_comparison", "warning_comparison", "native_ir_opcodes", "native_ir_calls", "native_ir_entry_candidates",
-        "source_hosted_call_candidates", "native_contract_pass", "native_catalog_contract", "reasons", "native_build_mode", "script_phase"};
+    text fields = "id\0origin\0kind\0expected\0status\0rules\0completes\0entry_depth\0frontend_only\0behavior_parity\0diagnostic_rule\0diagnostic_comparison\0warning_comparison\0native_ir_opcodes\0native_ir_calls\0native_ir_entry_candidates\0source_hosted_call_candidates\0native_contract_pass\0native_catalog_contract\0reasons\0native_build_mode\0script_phase\0";
     usize index = 0;
     while index < 22 {
-        text field = fields[index]; index = index + 1;
+        text field = sh39_ci_table_value(fields, index); index = index + 1;
         if cd_get(source, field) != null { cd_set(context, result, field, cd_copy(context, cd_get(source, field))); }
     }
     return result;

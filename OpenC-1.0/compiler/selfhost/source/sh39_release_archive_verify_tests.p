@@ -96,9 +96,9 @@ unsafe void sh39_release_archive_verify_contracts(ref Sh39ReferenceGate gate) {
     bool prepared = sh39_library_mkdir(output) && sh39_library_mkdir(root) && sh39_library_mkdir(archives) && sh39_release_archive_fixture(root);
     sh39_gate_case(gate, "independent-archive-verifier-fixture-created", prepared);
     sh39_gate_case(gate, "all-1585-full-casefold-mappings-and-idempotence-invalid-utf8", sh39_release_archive_fold_contract());
-    text[18] names = {"unicode-binary-positive", "ASCII-case-duplicate", "sharp-s-expansion-duplicate", "Greek-final-sigma-duplicate", "ligature-expansion-duplicate", "astral-case-duplicate", "dotted-I-expansion-duplicate", "exact-duplicate", "missing-manifest", "unlisted-member", "duplicate-manifest-line", "wrong-manifest-hash", "uppercase-historical-extension", "nested-casefolded-dub-json", "casefolded-toolchain-directory", "wrong-distribution-prefix", "manifest-lists-itself", "empty-ZIP"};
+    text names = "unicode-binary-positive\0ASCII-case-duplicate\0sharp-s-expansion-duplicate\0Greek-final-sigma-duplicate\0ligature-expansion-duplicate\0astral-case-duplicate\0dotted-I-expansion-duplicate\0exact-duplicate\0missing-manifest\0unlisted-member\0duplicate-manifest-line\0wrong-manifest-hash\0uppercase-historical-extension\0nested-casefolded-dub-json\0casefolded-toolchain-directory\0wrong-distribution-prefix\0manifest-lists-itself\0empty-ZIP\0";
     usize index = 0;
-    while index < 18 { usize profile = index; if profile == 17 { profile = 18; } sh39_gate_case(gate, names[index], prepared && sh39_release_archive_case(root, output, profile)); index = index + 1; }
+    while index < 18 { usize profile = index; if profile == 17 { profile = 18; } sh39_gate_case(gate, sh39_ci_table_value(names, index), prepared && sh39_release_archive_case(root, output, profile)); index = index + 1; }
     text source_a = sh39_library_join(archives, "source-a.zip"); text source_b = sh39_library_join(archives, "source-b.zip");
     text standalone_a = sh39_library_join(archives, "standalone-a.zip"); text standalone_b = sh39_library_join(archives, "standalone-b.zip");
     bool built = prepared && sh39_release_archive_fixture_source(root, source_a) && sh39_release_archive_fixture_source(root, source_b) && sh39_release_archive_fixture_standalone(standalone_a, 0) && sh39_release_archive_fixture_standalone(standalone_b, 0);
