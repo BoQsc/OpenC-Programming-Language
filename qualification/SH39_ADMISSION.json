@@ -1,25 +1,25 @@
 {
   "schema": "openc.sh39.admission.v1",
   "status": "ADMITTED",
-  "recorded_on": "2026-12-29",
-  "source_commit": "e9a8cf7e310b9ec791a3a69db5c2136de5c4c3be",
-  "source_delivery_record": "qualification/SH39_DELIVERY.json",
-  "source_delivery_record_sha256": "a023d2d3411e377b95b2bc8d8230ef09aca9b6993ef5670703e7be8531fcb7cd",
-  "original_admission_archive": "qualification/history/SH39_ADMISSION-3248e20.json",
-  "source_freeze_sha256": "44aa04e090bd1b57364216f3754a95fca89ca70da0398ccdd4618b85c50ead77",
+  "recorded_on": "2027-01-01",
+  "source_commit": "462defd3da444eb2aaf028b8450398ac383934dc",
+  "hosted_run_id": 53141558079,
+  "original_admission_archive": "qualification/history/SH39_ADMISSION-before-7bcea70e6685.json",
+  "original_admission_sha256": "393eeb355a07433204349863e6659dada49bdc2155a7c7006133224322e39f7d",
+  "source_freeze_sha256": "ce84af961251f5d12db9322365c87ac2aa9d233966685fbc5ef5f914c343562c",
   "controller": {
     "path": ".github/bootstrap/openc-sh39-bootstrap.exe",
-    "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
-    "bytes": 12548608,
+    "sha256": "7bcea70e668564a288effe5087430fae0aee24d10e2afc292837d6248c7c2eb1",
+    "bytes": 12546048,
     "size_goal_bytes": 12582912,
     "size_goal_met": true,
-    "below_goal_bytes": 34304,
+    "below_goal_bytes": 36864,
     "revision_warning_bytes": 20971520
   },
   "qualification": {
     "status": "PASS",
-    "record": "qualification/SH39_QUALIFICATION.json",
-    "record_sha256": "887c6e5f2d87745963690e4bc0e950d27e9053de0055253ab0eee13d6517e3bf",
+    "record": "qualification/SH39_HOSTED_QUALIFICATION.json",
+    "record_sha256": "9216cbf7942247440a93d37cb4c6ff76538b585351ae6b3acd58f222d548a221",
     "actual_generations": 20,
     "passed_gates": 87,
     "required_gates": 87,
@@ -27,7 +27,7 @@
     "administrator_isolation_and_cleanup_passed": true,
     "historical_or_partial_rows_imported": false,
     "original_record_preserved": true,
-    "source_commit_binding_corrected_by_delivery_record": true
+    "new_image_qualified_in_its_own_complete_hosted_run": true
   },
   "retained_baseline": {
     "path": ".github/bootstrap/openc-sh27-baseline.exe",
@@ -40,7 +40,7 @@
     "commit_variable": "OPENC_SH39_INPUTS_COMMIT",
     "commit_value_rule": "The immutable commit containing this admission, its evidence and both exact input images; configured outside the source tree to avoid self-reference",
     "controller_variable": "OPENC_SH39_CONTROLLER_SHA256",
-    "controller_value": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+    "controller_value": "7bcea70e668564a288effe5087430fae0aee24d10e2afc292837d6248c7c2eb1",
     "native_schema_parses_this_as_an_automatic_certificate": false,
     "boundary": "Explicit maintainer-reviewed registration; native requests separately enforce the configured controller digest and frozen baseline digest"
   },

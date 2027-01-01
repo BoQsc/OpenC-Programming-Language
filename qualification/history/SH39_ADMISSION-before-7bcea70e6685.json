@@ -1,0 +1,50 @@
+{
+  "schema": "openc.sh39.admission.v1",
+  "status": "ADMITTED",
+  "recorded_on": "2026-12-29",
+  "source_commit": "e9a8cf7e310b9ec791a3a69db5c2136de5c4c3be",
+  "source_delivery_record": "qualification/SH39_DELIVERY.json",
+  "source_delivery_record_sha256": "a023d2d3411e377b95b2bc8d8230ef09aca9b6993ef5670703e7be8531fcb7cd",
+  "original_admission_archive": "qualification/history/SH39_ADMISSION-3248e20.json",
+  "source_freeze_sha256": "44aa04e090bd1b57364216f3754a95fca89ca70da0398ccdd4618b85c50ead77",
+  "controller": {
+    "path": ".github/bootstrap/openc-sh39-bootstrap.exe",
+    "sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+    "bytes": 12548608,
+    "size_goal_bytes": 12582912,
+    "size_goal_met": true,
+    "below_goal_bytes": 34304,
+    "revision_warning_bytes": 20971520
+  },
+  "qualification": {
+    "status": "PASS",
+    "record": "qualification/SH39_QUALIFICATION.json",
+    "record_sha256": "887c6e5f2d87745963690e4bc0e950d27e9053de0055253ab0eee13d6517e3bf",
+    "actual_generations": 20,
+    "passed_gates": 87,
+    "required_gates": 87,
+    "same_binary_orchestration": true,
+    "administrator_isolation_and_cleanup_passed": true,
+    "historical_or_partial_rows_imported": false,
+    "original_record_preserved": true,
+    "source_commit_binding_corrected_by_delivery_record": true
+  },
+  "retained_baseline": {
+    "path": ".github/bootstrap/openc-sh27-baseline.exe",
+    "sha256": "7c6f7bbaa5b9ed737a23c5779c560e54e0954d51f8756c412aad7f5ab05d42f5",
+    "bytes": 8189952,
+    "role": "Historical comparison input only; not a runtime dependency",
+    "historical_certificates_rewritten": false
+  },
+  "ci_registration": {
+    "commit_variable": "OPENC_SH39_INPUTS_COMMIT",
+    "commit_value_rule": "The immutable commit containing this admission, its evidence and both exact input images; configured outside the source tree to avoid self-reference",
+    "controller_variable": "OPENC_SH39_CONTROLLER_SHA256",
+    "controller_value": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+    "native_schema_parses_this_as_an_automatic_certificate": false,
+    "boundary": "Explicit maintainer-reviewed registration; native requests separately enforce the configured controller digest and frozen baseline digest"
+  },
+  "gui_requalified": false,
+  "stable_release_qualification_claimed": false,
+  "publication_authorized_by_this_record": false
+}

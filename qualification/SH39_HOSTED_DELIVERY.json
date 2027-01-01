@@ -1,0 +1,46 @@
+{
+  "schema": "openc.sh39.hosted_delivery.v1",
+  "status": "BYTE_IDENTICAL_QUALIFIED_ARTIFACT_PROMOTION",
+  "recorded_on": "2027-01-01",
+  "qualified_source_commit": "462defd3da444eb2aaf028b8450398ac383934dc",
+  "qualified_hosted_run": 53141558079,
+  "qualification_record": "qualification/SH39_HOSTED_QUALIFICATION.json",
+  "qualification_record_sha256": "9216cbf7942247440a93d37cb4c6ff76538b585351ae6b3acd58f222d548a221",
+  "compiler": {
+    "sha256": "7bcea70e668564a288effe5087430fae0aee24d10e2afc292837d6248c7c2eb1",
+    "bytes": 12546048,
+    "exact_hosted_stage20_copy": true,
+    "rebuilt_for_delivery": false,
+    "binary_modified_after_qualification": false
+  },
+  "native_source_recheck_after_seed_copy": {
+    "exit_code": 0,
+    "elapsed_ms": 78250,
+    "hosted_input_count": 8907,
+    "delivered_input_count": 8907,
+    "all_input_paths_lengths_and_sha256_equal": true,
+    "changed_qualified_inputs": 0,
+    "hosted_freeze_sha256": "ce84af961251f5d12db9322365c87ac2aa9d233966685fbc5ef5f914c343562c",
+    "delivered_freeze_sha256": "b3567af38f6b1626636e8721e17b84ef5d525d760c6d41f101744fd0a746954e",
+    "manifest_digest_difference": "Native manifests retain different absolute input roots on the GitHub runner and local host; all 8907 input entries are byte-identical",
+    "report": "qualification/sh39/7bcea70e668564a2/delivery-source-freeze.json",
+    "measurement": "qualification/sh39/7bcea70e668564a2/delivery-freeze.measure.json",
+    "measurement_sha256": "1aaadca7381bc0f77d5c1d8e640a79f47199299c1cee8482384095e02b3f7f19"
+  },
+  "promotion": {
+    "source_code_changed": false,
+    "generated_resources_refreshed_after_qualification": false,
+    "changes": "Advance the admitted image to exact hosted stage20 bytes and record native qualification/admission evidence outside the frozen source scope",
+    "previous_seed_sha256": "bdcb20e2ec6e53616bdad5e064087324bb21ab89b93b17becef805fa4c23a067",
+    "previous_admission": "qualification/history/SH39_ADMISSION-before-7bcea70e6685.json",
+    "previous_admission_sha256": "393eeb355a07433204349863e6659dada49bdc2155a7c7006133224322e39f7d",
+    "full_qualification_repeated_for_delivery": false,
+    "metadata_promotion_commit_skips_duplicate_push_ci": true,
+    "reason": "The complete hosted 20-generation and 87-gate run has already passed on these exact image/source bytes; artifact promotion is not another compiler build or source change",
+    "short_old_seed_component_run_to_recheck": 53141558457
+  },
+  "historical_certificates_modified": false,
+  "failed_component_rows_imported": false,
+  "new_qualification_run_claimed_by_delivery": false,
+  "publication_is_separate": true
+}
