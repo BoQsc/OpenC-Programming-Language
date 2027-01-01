@@ -2,7 +2,7 @@ import system.memory;
 import system.text;
 
 text sh39_tool_review_path() { return "docs/sh39/maintained-tool-review.json"; }
-text sh39_tool_review_sha256() { return "5370c165e99bc6e125ddb6b0afc6ad4e894fcd04432d4c79b378af1371f2726e"; }
+text sh39_tool_review_sha256() { return "a3f4d1af119b58339f668aebf3943f518bacade3068dca7028067d7980246bd7"; }
 
 unsafe bool sh39_tool_review_bytes(text source) {
     DBuffer digest = d_buffer_create(65);
@@ -44,7 +44,7 @@ unsafe bool sh39_tool_review_workflows(text root, text entries, bool preserved, 
 unsafe DBuffer sh39_tool_review_load(text root) {
     DBuffer source = sh39_library_read(sh39_audit_path(root, sh39_tool_review_path()), 524288);
     bool valid = source.ok && sh39_tool_review_bytes(d_buffer_text(source));
-    valid = valid && sh39_tool_review_workflows(root, sh39_library_raw(d_buffer_text(source), "workflow_sources"), false, 12) &&
+    valid = valid && sh39_tool_review_workflows(root, sh39_library_raw(d_buffer_text(source), "workflow_sources"), false, 13) &&
         sh39_tool_review_workflows(root, sh39_library_raw(d_buffer_text(source), "preserved_product_workflows"), true, 5);
     JsonState state = JsonState{cursor = 0, failed = false}; usize count = 0; usize native = 0; usize historical = 0;
     text entries = sh39_library_raw(d_buffer_text(source), "resolutions");
@@ -70,7 +70,7 @@ unsafe bool sh39_tool_review_contracts(text root) {
     bool valid = source.ok && sh39_tool_review_gate("sh39-compiler-runtime") && !sh39_tool_review_gate("unported-placeholder") &&
         sh39_tool_review_status(d_buffer_text(source), "compiler/selfhost/verify_sh28_eval.py", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") == 0 &&
         sh39_tool_review_status(d_buffer_text(source), "unreviewed-tool.py", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa") == 0;
-    text[4] fields = {"\"required_product_gates\": 87", "\"required_bootstrap_generations\": 20", "\"historical_is_not_pass\": true", "\"unknown_sources_fail\": true"}; usize index = 0;
-    while index < 4 { changed.length = 0; sh39_library_replace(changed, d_buffer_text(source), fields[index], "\"unknown\": false"); valid = valid && changed.ok && d_buffer_text(changed) != d_buffer_text(source) && !sh39_tool_review_bytes(d_buffer_text(changed)); index = index + 1; }
+    text fields = "\"required_product_gates\": 87\0\"required_bootstrap_generations\": 20\0\"historical_is_not_pass\": true\0\"unknown_sources_fail\": true\0"; usize index = 0;
+    while index < 4 { changed.length = 0; sh39_library_replace(changed, d_buffer_text(source), sh39_ci_table_value(fields, index), "\"unknown\": false"); valid = valid && changed.ok && d_buffer_text(changed) != d_buffer_text(source) && !sh39_tool_review_bytes(d_buffer_text(changed)); index = index + 1; }
     d_buffer_destroy(source); d_buffer_destroy(changed); return valid;
 }

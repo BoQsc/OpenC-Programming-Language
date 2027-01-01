@@ -9,6 +9,6 @@ permissions:
 
 jobs:
   native-freshness:
-    uses: ./.github/workflows/openc-sh39.yml
+    uses: ./.github/workflows/openc-native-checks.yml
     with:
       preflight_only: true

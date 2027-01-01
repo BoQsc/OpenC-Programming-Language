@@ -13,6 +13,9 @@ present. The third must fail before credential acquisition, network access,
 output-directory creation, or publication. Unknown/duplicate request inputs must
 exit 64. Use fresh output directories for each run.
 
+`check-nested-output.json` must succeed without precreating any of its output
+parents. Existing final output directories still fail closed.
+
 The check request has exactly `schema`, `output`, `release_tag`, and boolean
 `publication_required`. Its schema is `openc.ci_release_check.v1`. Empty tags
 are accepted only when publication is not required; malformed nonempty tags

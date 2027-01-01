@@ -75,7 +75,7 @@ jobs:
           }
 
   integrity:
-    uses: ./.github/workflows/openc-sh39.yml
+    uses: ./.github/workflows/openc-native-checks.yml
     with:
       component_gate: sh39-ci-controller
 

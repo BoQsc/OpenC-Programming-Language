@@ -9,11 +9,15 @@
   "workflow_sources": [
     {
       "path": "@repository/.github/workflows/openc-docs.yml",
-      "sha256": "c9410627fb50c573be096a1bb547da387d3d6a8559241e5f078cfa64a69a1f9e"
+      "sha256": "17b1515376267ab2888d8b2307177b1a4c091d7fd68a1cca060e64ba7fec65fb"
     },
     {
       "path": "@repository/.github/workflows/openc-module-coff-proof.yml",
-      "sha256": "ea16de8cb0c2780579398d5b3877ab7deb8f837d9482bf20bdf2de4da2a8c4fe"
+      "sha256": "1830867d22fd9196e78f161c3ea01054e6f03cfc81ee32cc3d0ece11b3084972"
+    },
+    {
+      "path": "@repository/.github/workflows/openc-native-checks.yml",
+      "sha256": "f66fe50b52a1f9af8a6f238a2a38f7a074f9243bd24f46888c474e3d161f4bd5"
     },
     {
       "path": "@repository/.github/workflows/openc-post-release.yml",
@@ -21,11 +25,11 @@
     },
     {
       "path": "@repository/.github/workflows/openc-release-1.0.1.yml",
-      "sha256": "36afa4d2dd911b496bac8c29b6c9f2910133a2ed4d86dc8a8bdb5d51e99799b8"
+      "sha256": "93a3f76e24a49d6a5ec5da16c84387800531be56123841316ee7bad4b52f3a38"
     },
     {
       "path": "@repository/.github/workflows/openc-release-integrity-tests.yml",
-      "sha256": "986bf92121cbf0583500924cd1edd813591829d81429b4ea808c9567f5bd8fde"
+      "sha256": "12b635105f5d15d9bf82d3d3375ee638a68ee6f700cd9e8c227626a17e6ec628"
     },
     {
       "path": "@repository/.github/workflows/openc-release.yml",
@@ -33,27 +37,27 @@
     },
     {
       "path": "@repository/.github/workflows/openc-sh28.yml",
-      "sha256": "b7ccae4513d6b6c3f863d849d08713fdc85b52a24a2e4f2cb49f7eda71efe289"
+      "sha256": "a7070c4491657a9e149e6578caebd2a53eeb7b62ea0e35a651f97faed0dbfee0"
     },
     {
       "path": "@repository/.github/workflows/openc-sh29.yml",
-      "sha256": "43a7e0229d9c8791e5609ba86f9c052dae2a521507994f5098e42df660378d85"
+      "sha256": "c1239131c277aaf186ac710b581383f95973650d28a0ecc0a86e5e0942ab1656"
     },
     {
       "path": "@repository/.github/workflows/openc-sh30.yml",
-      "sha256": "9c0cc63f604789828f94745d2b5000b8f3d07ca8443ab4b1e541ffd323417af5"
+      "sha256": "1a38acc022f9e5c7b2be59cfc7fcd8602742c1414e915893377dd546ccd1a383"
     },
     {
       "path": "@repository/.github/workflows/openc-sh37.yml",
-      "sha256": "804d37cc682b041da01c1779c5c97062dcb45b159ceda83720bb7a84f1acb01e"
+      "sha256": "c0ea0490f64beb52d8a78e059a289deff9237de0b22806246aabbff455a24f6c"
     },
     {
       "path": "@repository/.github/workflows/openc-sh38.yml",
-      "sha256": "9ecee2f980b466b34dc78d80865e012301d42efa7dec04d76b23da809b9efbc0"
+      "sha256": "738d00fd4689e8b1eee964308a7a6254d788b8fcf31637516825bba0714d304e"
     },
     {
       "path": "@repository/.github/workflows/openc-sh39.yml",
-      "sha256": "3861bfdf7943143a70facd2344621f2f6cc3129794ca386956ba4088bb2cc69a"
+      "sha256": "0f947888649dac6fa0f53237c8155550c437f9a789af2141f7fc7b6517d0c247"
     }
   ],
   "preserved_product_workflows": [

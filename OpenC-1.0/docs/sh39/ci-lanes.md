@@ -1,6 +1,10 @@
 # OpenC CI lanes
 
 Use `.github/workflows/openc-sh39.yml` for current CI and manual qualification.
+Reusable callers use `.github/workflows/openc-native-checks.yml`, which contains
+only read-only verification jobs. The central entry calls the separate publisher
+after successful full qualification; read-only callers never request an elevated
+publication job, even a skipped one.
 First-party checks execute inside OpenC. Official SHA-pinned checkout and artifact
 actions are platform transport, not first-party JavaScript implementations. Their
 Node runtime is not an OpenC product dependency. Windows APIs and Git for Windows

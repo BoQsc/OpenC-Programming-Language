@@ -45,9 +45,9 @@ unsafe bool sh39_ci_build_measured(text source) {
     text measured = sh39_library_raw(source, "measurement");
     text rules = "{\"launched\":true,\"supervision_complete\":true,\"guarded_before_execution\":true,\"root_only_process_limit\":false,\"timed_out\":false,\"memory_limit_exceeded\":false,\"output_limit_exceeded\":false,\"exit_code\":0,\"private_limit_bytes\":268435456,\"job_private_limit_bytes\":268435456,\"working_set_limit_bytes\":67108864,\"sample_interval_ms\":5,\"launch_error\":0,\"private_limit_enforcement\":\"hard-inherited-process-before-resume\",\"job_limit_enforcement\":\"hard-job-before-resume\"}";
     if !sh39_ci_release_fields(measured, rules, "{}") { return false; }
-    text[3] names = {"sampled_peak_private_bytes", "peak_job_private_bytes", "peak_working_set_bytes"}; usize index = 0;
+    text names = "sampled_peak_private_bytes\0peak_job_private_bytes\0peak_working_set_bytes\0"; usize index = 0;
     while index < 3 {
-        usize value = sh39_release_positive(measured, names[index]); usize limit = 268435456; if index == 2 { limit = 67108864; }
+        usize value = sh39_release_positive(measured, sh39_ci_table_value(names, index)); usize limit = 268435456; if index == 2 { limit = 67108864; }
         if value == 0 || value > limit { return false; } index = index + 1;
     }
     return true;

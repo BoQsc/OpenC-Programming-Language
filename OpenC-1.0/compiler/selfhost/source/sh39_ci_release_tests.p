@@ -1,5 +1,6 @@
 import system.io;
 import system.memory;
+import system.path;
 import system.process;
 import system.text;
 
@@ -61,7 +62,9 @@ unsafe i32 sh39_ci_release_check_command() {
     DBuffer request = sh39_library_read(process.argument(2), 65536); ptr byte request_owner = reinterpret(ptr byte, &request); scope d_buffer_destroy_owner(request_owner);
     if !request.ok || !sh39_ci_release_check_shape(d_buffer_text(request)) { io.error("error[OPENC-CI-RELEASE-CHECK]: invalid request or RC tag; no contracts or qualification started\n"); return 64; }
     text output = sh39_decoded_field(d_buffer_text(request), "output"); scope sh28_platform_release_text(output);
-    if sh39_library_attributes(output) != 4294967295 || !sh39_library_mkdir(output) { return 1; }
+    if sh39_library_attributes(output) != 4294967295 || !cli_release_ensure_directory(path.directory(output)) || !sh39_library_mkdir(output) {
+        io.error("error[OPENC-CI-OUTPUT]: output must be fresh and its parent directory writable\n"); return 1;
+    }
     bool release = sh39_ci_release_contracts(); bool build = sh39_ci_build_contracts(); bool valid = release && build;
     DBuffer report = d_buffer_create(1024); ptr byte report_owner = reinterpret(ptr byte, &report); scope d_buffer_destroy_owner(report_owner);
     d_put(report, "{\"schema\":\"openc.ci_release_contract.v1\",\"offline\":true,\"credential_environment_read\":false,\"publication_attempted\":false,\"qualification_claimed\":false,\"release_contracts\":"); native_put_bool(report, release); d_put(report, ",\"build_contracts\":"); native_put_bool(report, build); d_put(report, ",\"status\":"); sh39_put_status(report, valid); d_put(report, "}\n");

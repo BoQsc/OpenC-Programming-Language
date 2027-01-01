@@ -10,6 +10,6 @@ permissions:
 jobs:
   current-native-product:
     name: Current 87-gate language and tooling matrix, not historical GUI certification
-    uses: ./.github/workflows/openc-sh39.yml
+    uses: ./.github/workflows/openc-native-checks.yml
     with:
       preflight_only: false

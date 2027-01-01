@@ -1,5 +1,6 @@
 import system.io;
 import system.memory;
+import system.path;
 import system.process;
 import system.text;
 
@@ -77,7 +78,7 @@ unsafe bool sh39_ci_release_run(text request) {
     text output = sh39_decoded_field(request, "output"); scope sh28_platform_release_text(output);
     DBuffer manifest = d_buffer_create(8192); ptr byte manifest_owner = reinterpret(ptr byte, &manifest); scope d_buffer_destroy_owner(manifest_owner);
     bool valid = sh39_ci_release_inspect(request, artifact, manifest);
-    if !valid || sh39_library_attributes(output) != 4294967295 || !sh39_library_mkdir(output) { return false; }
+    if !valid || sh39_library_attributes(output) != 4294967295 || !cli_release_ensure_directory(path.directory(output)) || !sh39_library_mkdir(output) { return false; }
     text report = sh39_library_join(output, "inspection.json"); scope sh28_platform_release_text(report);
     valid = sh39_write_new(report, d_buffer_text(manifest));
     if valid && sh39_library_field(request, "operation") == "publish" { valid = sh39_ci_release_publish(request, artifact, output, d_buffer_text(manifest)); }

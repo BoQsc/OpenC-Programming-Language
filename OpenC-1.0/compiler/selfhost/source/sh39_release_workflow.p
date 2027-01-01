@@ -44,8 +44,8 @@ unsafe bool sh39_release_workflow_run(text source) {
         mode = sh39_release_workflow_mode(sh39_library_field(source, "action"), sh39_library_field(d_buffer_text(intent), "status") == "AUTHORIZED", sh39_library_raw(d_buffer_text(intent), "publish_on_push") == "true");
         ready = ready && mode != "" && sh39_release_object(request, "\nschema\noperation\nintent\nintent_sha256\nqualification_sha256\nfor_publication\n", 6) && sh39_library_raw(request, "for_publication") == "false";
         d_put(selected, "{\"schema\":\"openc.sh39.release_request.v1\",\"operation\":\"validate-intent\"");
-        text[3] names = {"intent", "intent_sha256", "qualification_sha256"}; usize index = 0;
-        while index < 3 { d_put_byte(selected, 44); cli_json_text(selected, names[index]); d_put_byte(selected, 58); d_put(selected, sh39_library_raw(request, names[index])); index = index + 1; }
+        text names = "intent\0intent_sha256\0qualification_sha256\0"; usize index = 0;
+        while index < 3 { d_put_byte(selected, 44); cli_json_text(selected, sh39_ci_table_value(names, index)); d_put_byte(selected, 58); d_put(selected, sh39_library_raw(request, sh39_ci_table_value(names, index))); index = index + 1; }
         d_put(selected, ",\"for_publication\":"); native_put_bool(selected, mode == "publish"); d_put_byte(selected, 125);
         d_buffer_destroy(intent); sh28_platform_release_text(intent_path);
     } else { d_put(selected, request); }
@@ -68,9 +68,9 @@ unsafe bool sh39_release_workflow_run(text source) {
 unsafe bool sh39_release_workflow_contracts() {
     text valid = "{\"schema\":\"openc.sh39.release_workflow_request.v1\",\"root\":\".\",\"output\":\"fresh\",\"action\":\"verify\",\"request\":{\"schema\":\"openc.sh39.release_request.v1\",\"operation\":\"validate-intent\"}}";
     DBuffer changed = d_buffer_create(4096); bool passed = sh39_release_workflow_shape(valid);
-    text[7] before = {"\"action\":\"verify\"", "\"root\":\".\"", "\"output\":\"fresh\"", "\"operation\":\"validate-intent\"", "\"request\":{", "\"root\":\".\"", "\"action\":\"verify\""};
-    text[7] after = {"\"action\":\"yes\"", "\"root\":null", "\"output\":\"\"", "\"operation\":\"publish\"", "\"request\":{\"schema\":null,", "\"root\":\".\",\"root\":\"other\"", "\"action\":true"}; usize index = 0;
-    while index < 7 { changed.length = 0; sh39_library_replace(changed, valid, before[index], after[index]); passed = passed && changed.ok && !sh39_release_workflow_shape(d_buffer_text(changed)); index = index + 1; }
+    text before = "\"action\":\"verify\"\0\"root\":\".\"\0\"output\":\"fresh\"\0\"operation\":\"validate-intent\"\0\"request\":{\0\"root\":\".\"\0\"action\":\"verify\"\0";
+    text after = "\"action\":\"yes\"\0\"root\":null\0\"output\":\"\"\0\"operation\":\"publish\"\0\"request\":{\"schema\":null,\0\"root\":\".\",\"root\":\"other\"\0\"action\":true\0"; usize index = 0;
+    while index < 7 { changed.length = 0; sh39_library_replace(changed, valid, sh39_ci_table_value(before, index), sh39_ci_table_value(after, index)); passed = passed && changed.ok && !sh39_release_workflow_shape(d_buffer_text(changed)); index = index + 1; }
     passed = passed && sh39_release_workflow_mode("auto", true, true) == "publish" && sh39_release_workflow_mode("auto", false, true) == "verify" && sh39_release_workflow_mode("auto", true, false) == "verify" && sh39_release_workflow_mode("publish", false, true) == "" && sh39_release_workflow_mode("verify", true, true) == "verify" && sh39_release_workflow_mode("unknown", true, true) == "";
     d_buffer_destroy(changed); return passed;
 }
